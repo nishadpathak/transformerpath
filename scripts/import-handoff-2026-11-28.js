@@ -269,7 +269,6 @@ enrichRows.forEach(function (row) {
     const maker = findMaker(row.company);
     if (maker) {
       if (fields.city && blankPlace(maker.row[1])) maker.row[1] = fields.city;
-      typeCodes(fields.product_types).forEach(function (code) { addType(maker.row, code); });
       if (fields.founded_year && /^\d{4}$/.test(fields.founded_year) && !maker.row[5]) {
         if (maker.row.length < 5) maker.row[4] = maker.row[4] || '';
         maker.row[5] = fields.founded_year;
