@@ -314,6 +314,16 @@ check('All 26 component families have scope and evidence prompts, not instructio
   (repairLibrary.match(/<dt>Evidence to request<\/dt>/g) || []).length === 26 &&
   repairLibrary.includes('Scoping reference, not field instructions.'));
 
+for (const file of ['learn/factory-path/index.html', 'learn/factory-path/handover/index.html', 'learn/installation-path/index.html',
+  'learn/repair-path/index.html', 'learn/repair-path/components/index.html']) {
+  const page = readFile(file) || '';
+  check(file + ' makes the paid next step optional and leaves the practice free',
+    (page.match(/data-learning-bridge/g) || []).length === 1 &&
+    page.includes('href="/pricing.html#engineers"') && page.includes('href="/learn.html#design-curriculum"') &&
+    page.includes('The practice on this page stays free.') &&
+    !page.includes('buy.stripe.com') && !page.includes('/checkout/?product='));
+}
+
 /* ── Summary ─────────────────────────────────────────────── */
 console.log('\n=== SUMMARY ===');
 if (warnings.length) {
