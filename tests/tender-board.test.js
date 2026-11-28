@@ -28,6 +28,23 @@ check('Compras.gov.br acceptance excludes other paths, identifiers and lookalike
   !isOfficialProcurementUrl(brazilNotice.replace('26340105000082026', 'abc')) &&
   !isOfficialProcurementUrl(brazilNotice.replace('https:', 'http:')) &&
   !isOfficialProcurementUrl(brazilNotice.replace('.gov.br/', '.gov.br.example.com/')));
+const northCarolina = require('../data/tender-notices.json').notices.filter(n => ['11-26-0005','26-74'].includes(n.official_reference));
+check('two source-checked North Carolina records are in the curated intake', northCarolina.length === 2);
+for (const n of northCarolina) {
+  const u = new URL(n.official_source_url);
+  check(n.official_reference + ' validates', !validateNotice(n).length);
+  check(n.official_reference + ' rejects HTTP, lookalikes, and unrelated paths',
+    !isOfficialProcurementUrl(n.official_source_url.replace('https:', 'http:')) &&
+    !isOfficialProcurementUrl(n.official_source_url.replace(u.hostname, u.hostname + '.example.com')) &&
+    !isOfficialProcurementUrl(u.origin + '/'));
+  const rows = tenders.filter(t => t.official_reference === n.official_reference && t.country === 'United States');
+  check(n.official_reference + ' resolves once to the exact Eastern close and original notice', rows.length === 1 &&
+    rows[0].close_at === n.close_at && rows[0].official_procurement_url === n.official_source_url);
+  if (rows.length === 1) {
+    const slice = rows[0].status === 'CLOSED' ? expiredSlice : openSlice;
+    check(n.official_reference + ' is in the correct board section', slice.includes(n.title));
+  }
+}
 check('product and region filters exist', html.indexOf('id="productFilter"') >= 0 && html.indexOf('id="regionFilter"') >= 0);
 check('expired view is hidden by default', /id="expiredView" hidden/.test(html));
 check('alert CTA uses the partner constant', html.indexOf('data-tender-cta="1"') >= 0 && html.indexOf('href="' + TENDER_PARTNER_URL + '"') >= 0);
