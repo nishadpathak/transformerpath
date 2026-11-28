@@ -249,6 +249,7 @@ window.__TP_LOGISTICS__ = ${logJson};
       '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../logistics.html">Logistics</a> › ' + esc(row.company_name) + '</nav>' +
       '<h1>' + esc(row.company_name) + '</h1>' +
       '<p>' + esc(row.description || '') + '</p>' +
+      require('./lib/stated-profile').extraFacts(row) +
       '<p>Location: ' + esc(loc || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
       (row.verification_source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.verification_source) + '. Checked ' + esc(row.verification_date || '—') + '.</p>' : '') +
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.company_name, compact: true }) +

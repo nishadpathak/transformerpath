@@ -3,11 +3,11 @@
   "generated": "2026-11-06T05:26:49.480Z",
   "count": 1785,
   "counts": {
-    "manufacturers": 1051,
+    "manufacturers": 1050,
     "component_suppliers": 471,
     "machinery_manufacturers": 20,
     "testing_laboratories": 140,
-    "services": 71,
+    "services": 72,
     "logistics": 12,
     "associations": 8,
     "education": 7,
@@ -60582,30 +60582,23 @@
       "id": "cmp:refortrafo",
       "canonical_id": "cmp:refortrafo",
       "roles": [
-        "Transformer Manufacturer"
+        "Transformer repair and service"
       ],
-      "kind": "manufacturer",
+      "kind": "service",
       "name": "Refortrafo",
       "slug": "refortrafo",
       "country": "Brazil",
       "region": "Latin America",
       "website": "https://www.refortrafo.com.br",
       "headquarters": "",
-      "product_codes": [
-        "PT",
-        "DT"
-      ],
+      "product_codes": [],
       "capability_labels": [
-        "Power transformer",
-        "Distribution transformer"
+        "Transformer repair",
+        "Transformer service"
       ],
       "transformer_types": {
-        "power": {
-          "__present": true
-        },
-        "distribution": {
-          "__present": true
-        },
+        "power": {},
+        "distribution": {},
         "dry_type": {},
         "special": {}
       },
