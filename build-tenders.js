@@ -126,6 +126,8 @@ function addTender(o) {
   const key = ci(o.title + '|' + o.buyer + '|' + o.country);
   if (seen[key]) return null;
   seen[key] = 1;
+  const tenderId = 'T-' + slugify(o.title).slice(0, 32).replace(/-+$/, '');
+  if (tenders.some(function (row) { return row.tender_id === tenderId; })) return null;
   const closeAt = parseCloseInstant(o.close_at || o.deadline_raw || '');
   const deadline = parseDeadline(closeAt || o.deadline_raw || o.expected_raw || '');
   const status = deriveStatus(o.stage, o.expected_raw, closeAt || deadline);
@@ -133,7 +135,7 @@ function addTender(o) {
     ? o.project_country
     : ((o.country != null && String(o.country).trim() !== '') ? o.country : null);
   tenders.push(Object.assign({}, o, {
-    tender_id: 'T-' + slugify(o.title).slice(0, 32).replace(/-+$/, ''),
+    tender_id: tenderId,
     project_country: projectCountry,
     buyer_country: o.buyer_country != null ? o.buyer_country : null,
     supplier_country: o.supplier_country != null ? o.supplier_country : null,
@@ -413,7 +415,9 @@ function tenderPage(t) {
   const closed = t.status === 'CLOSED';
   const projLink = t.project_slug ? '<a href="../../projects/' + esc(t.project_slug) + '/" style="color:var(--accent)">' + esc(t.full_title || t.title) + '</a>' : esc(t.full_title || t.title);
   const linkText = esc(t.source || 'Official notice');
-  const srcLinks = (t.source_urls || []).filter(Boolean).map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + linkText + '</a>').join(' · ') || '—';
+  const srcLinks = (t.source_urls || []).filter(Boolean).map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener"' +
+    (u === t.official_procurement_url && isOfficialProcurementUrl(u) ? ' data-track="tender_notice_opened" data-track-placement="detail"' : '') +
+    ' style="color:var(--accent)">' + linkText + '</a>').join(' · ') || '—';
   const scopeBadge = { CONFIRMED: '<span class="cls-badge cls-CONFIRMED">CONFIRMED</span>', INFERRED: '<span class="cls-badge cls-INFERRED">INFERRED</span>', UNKNOWN: '<span class="cls-badge cls-UNKNOWN">UNKNOWN</span>' }[t.transformer_scope] || '';
   const statusNote = (T_STATUS_LEGEND[t.status] || '') + (t.open_withheld ? ' This record is not shown as open because the linked source is not a verified official procurement portal.' : '');
   const rows = [
@@ -530,7 +534,7 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
       (t.status === 'CLOSED' ? '<span class="st st-closed">Expired</span>' : '') +
       (confirmed ? '<span class="scope-badge">Confirmed transformer scope</span>' : '') +
       '<span class="t-meta">' + esc(bits.join(' · ')) + '</span>' +
-      (official ? '<a class="t-notice" href="' + esc(official) + '" target="_blank" rel="noopener">Official notice</a>' : '') +
+      (official ? '<a class="t-notice" href="' + esc(official) + '" target="_blank" rel="noopener" data-track="tender_notice_opened" data-track-placement="board">Official notice</a>' : '') +
       '</div>';
   }
   const expiredRows = tenders.filter(function (t) { return t.status === 'CLOSED'; })

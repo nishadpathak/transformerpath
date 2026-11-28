@@ -40,6 +40,7 @@ const { stampHtml } = require('./adsense-inject');
 const { ensureLegalFooter } = require('./lib/legal-footer');
 const { ensureSiteX, chromeGaps } = require('./lib/site-x');
 const { ensureSkipTarget } = require('./lib/skip-target');
+const { rootAbsoluteAssets } = require('./lib/shadow-asset-paths');
 
 const DIST = 'dist';
 
@@ -69,6 +70,7 @@ const FILES_FROM_MIXED_DIRS = [
   'lib/component-availability.js', // Availability listings, off unless the flag is on
   'lib/saved-design.js',        // calculator save/open snapshot helper
   'lib/dga-interpret.js',       // free DGA interpreter; the PDF is built in the function
+  'lib/eu-core-duty.js',        // duty checker: EU incorporated-core safeguard estimate
   'lib/commissioning-jobs.js',  // HV/MV board filter; payment does not publish a row
   'lib/learning-catalog.js',    // Skills Passport and engineer-track progress catalog
   'js/tp-grid-calc.js',         // Grid Lab formulas; js/ is not copied wholesale
@@ -183,7 +185,10 @@ const INTERNAL_ROOT_HTML = new Set(['gcc-weekly-pack.html']);
 for (const f of fs.readdirSync('.')) {
   if (CONFLICT_COPY.test(f)) { skippedConflicts.push(f); continue; }
   if (INTERNAL_ROOT_HTML.has(f)) continue;
-  if (f.endsWith('.html')) { copyFile(f, f); count++; }
+  if (f.endsWith('.html')) {
+    copyFile(f, f);
+    count++;
+  }
   else if (ROOT_CSS_RE.test(f)) { copyFile(f, f); count++; }
 }
 
@@ -291,7 +296,13 @@ let stampErrors = 0;
     try { html = fs.readFileSync(p, 'utf8'); }
     catch (err) { console.error('  ! unreadable ' + rel); stampErrors++; continue; }
     let next;
-    try { next = ensureSkipTarget(ensureSiteX(ensureLegalFooter(stampHtml(html, rel)))); }
+    try {
+      next = ensureSkipTarget(ensureSiteX(ensureLegalFooter(stampHtml(html, rel))));
+      // Netlify also serves published root files at /name/, even without an
+      // explicit rewrite or sibling directory. Their links still belong to
+      // the site root. Preserve intentional local links in real subdirectories.
+      if (!rel.includes('/')) next = rootAbsoluteAssets(next);
+    }
     catch (err) {
       console.error('  ! adsense stamp failed for ' + rel + ': ' + err.message);
       stampErrors++;

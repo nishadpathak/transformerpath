@@ -16,6 +16,7 @@
   check.addEventListener('click', function () {
     var option = ui.querySelector('input[name="fat-outcome"]:checked');
     feedback.textContent = option ? reasoning[option.value] : 'Choose a disposition, then check your decision.';
+    if (option && option.value === 'hold' && window.TPFactoryProgress) window.TPFactoryProgress.complete('fat');
     if (!option) {
       var first = ui.querySelector('input');
       if (first) first.focus();

@@ -282,7 +282,7 @@ function renderEvents(html) {
     // Absolute date is the primary, timezone-stable label; the relative badge is
     // recomputed client-side (data-rel="<start date>", data-rel-end="<end date>") so it can never go stale
     // between builds (a crawl can never see "Today" or "Live now" for a passed event).
-    return `<div class="up-next-card"><span class="up-next-abs">${fmt(ev.s)} → ${fmt(ev.e)}</span><h3>${esc(ev.n)}</h3><span class="up-next-rel" data-rel="${esc(ev.s)}" data-rel-end="${esc(ev.e)}">${lbl}</span><div class="venue">📍 ${esc(ev.v)} — ${esc(ev.c)}, ${esc(ev.co)}</div><a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">View →</a> <a class="btn btn-outline btn-sm" href="${esc('map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a></div>`;
+    return `<div class="up-next-card"><span class="up-next-abs">${fmt(ev.s)} → ${fmt(ev.e)}</span><h3>${esc(ev.n)}</h3><span class="up-next-rel" data-rel="${esc(ev.s)}" data-rel-end="${esc(ev.e)}">${lbl}</span><div class="venue">📍 ${esc(ev.v)} — ${esc(ev.c)}, ${esc(ev.co)}</div><a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">View →</a> <a class="btn btn-outline btn-sm" href="${esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a></div>`;
   }).join('\n');
 
   function eventCard(ev) {
@@ -299,7 +299,7 @@ function renderEvents(html) {
       <div style="display:flex; gap:8px; flex-wrap:wrap">
         ${ev.u ? `<a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">Official site →</a>` : '<span>Official site: Not yet published by organiser</span>'}
         ${eventHref(ev, { fallbackListing: false }) ? `<a class="btn btn-outline btn-sm" href="${esc(eventHref(ev, { fallbackListing: false }))}">Event page →</a>` : ''}
-        <a class="btn btn-outline btn-sm" href="${esc('map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a>
+        <a class="btn btn-outline btn-sm" href="${esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a>
         ${trav ? tpAff.calendarLinks({ slug: resolveEventSlug(ev.n) || ev.n, city: ev.c, checkIn: ev.s, checkOut: ev.e, disclosureHref: 'affiliate-disclosure.html' }) : ''}
         ${icsHref(ev) ? `<a class="btn btn-outline btn-sm" data-aff="calendar" data-ev="${esc(ev.n)}" href="${esc(icsHref(ev))}">📅 Add</a>` : ''}
       </div>
@@ -580,7 +580,6 @@ function renderManufacturers(html) {
   try { JSON.parse(fs.readFileSync('data/company-slugs.json', 'utf8')).forEach(function (c) { CSMAP[censusNameKey(c.name)] = c.slug; }); } catch (e) {}
   const csl = (m) => CSMAP[censusNameKey(m[0])];
   const paidListings = require('./lib/paid-listings');
-  const claimListing = require('./lib/claim-listing');
   const eventBadges = require('./event-badges');
   const availability = require('./lib/availability');
   const availabilityBySlug = availability.load();
@@ -595,16 +594,12 @@ function renderManufacturers(html) {
     }
     return '';
   };
-  const verifyCtas = (name, slug) => {
-    const claim = claimListing.linkHtml(slug);
-    const paid = (!slug || paidListings.isVerifiedManufacturer(slug, paidDoc))
-      ? ''
-      : paidListings.verifiedManufacturerCtasHtml({ companySlug: slug, trackName: name, compact: true });
-    if (!paid) {
-      return '<div class="mfr-verify-ctas" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%;min-width:0">' + claim + '</div>';
-    }
-    return paid.replace(/(<div class="mfr-verify-ctas"[^>]*>)/, '$1' + claim);
-  };
+  const verifyCtas = (name, slug) => paidListings.profileClaimBlockHtml({
+    companySlug: slug,
+    trackName: name,
+    earned: !!(slug && paidListings.isVerifiedManufacturer(slug, paidDoc)),
+    compact: true
+  });
   const tpills = (types) => { if (!types) return ''; return types.split(',').map((t) => t.trim()).filter(Boolean).map((t) => `<span class="tpill t-${t}">${esc(TNAME[t] || t)}</span>`).join(''); };
   const ownedProfiles = ownedProfileSlugs(DATA, CSMAP);
   const visibleMakers = (list) => (list || []).filter((m) => !aliasRowHidden(m[0], CSMAP, ownedProfiles));

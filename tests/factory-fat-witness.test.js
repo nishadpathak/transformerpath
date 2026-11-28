@@ -26,6 +26,19 @@ assert.equal((html.match(/type="radio" name="fat-outcome"/g) || []).length, 3);
 assert(!/<form\b|mailto:|<input[^>]*type="(?:submit|email)"/i.test(html), 'no form or collection');
 assert(!/fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML/i.test(js), 'exercise is side-effect free');
 
+const progressJs = fs.readFileSync(path.join(lesson, '..', 'progress.js'), 'utf8');
+assert(!/fetch\s*\(|XMLHttpRequest|sendBeacon/i.test(progressJs), 'practice progress never uses the network');
+const memory = new Map();
+const window = {localStorage: {
+  getItem: key => memory.get(key) ?? null,
+  setItem: (key, value) => memory.set(key, value),
+  removeItem: key => memory.delete(key),
+}};
+vm.runInNewContext(progressJs, {window});
+const tracker = window.TPFactoryProgress;
+assert.equal(tracker.complete('unrelated'), false);
+assert.equal(tracker.read().length, 0);
+
 const feedback = {textContent:''};
 let selected = null;
 let focused = 0;
@@ -37,7 +50,7 @@ const ui = {
 };
 const check = {addEventListener: (type, fn) => { events['check:' + type] = fn; }};
 const elements = {'fat-interactive':ui, 'fat-check':check, 'fat-feedback':feedback};
-vm.runInNewContext(js, {document:{getElementById: id => elements[id]}});
+vm.runInNewContext(js, {window, document:{getElementById: id => elements[id]}});
 assert.equal(ui.hidden, false);
 events['check:click']();
 assert.equal(focused, 1);
@@ -52,5 +65,19 @@ for (const [value, expected] of [
   assert.equal(feedback.textContent, '');
   events['check:click']();
   assert.match(feedback.textContent, expected);
+  assert.equal(tracker.read().includes('fat'), value !== 'accept');
+
 }
+assert(tracker.complete('fat'));
+assert.equal(tracker.read().length, 1, 'completion is idempotent');
+assert(tracker.complete('insulation'));
+assert.equal(tracker.read().join(','), 'insulation,fat');
+assert(tracker.reset());
+assert.equal(tracker.read().length, 0);
+const blocked = {};
+Object.defineProperty(blocked, 'localStorage', {get() { throw new Error('blocked'); }});
+vm.runInNewContext(progressJs, {window: blocked});
+assert.equal(blocked.TPFactoryProgress.read().length, 0);
+assert.equal(blocked.TPFactoryProgress.complete('fat'), false);
+assert.equal(blocked.TPFactoryProgress.reset(), false);
 console.log('FAT witness case: fictional evidence, no-JS walkthrough, source links, decision feedback, and no submissions verified.');

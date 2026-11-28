@@ -123,6 +123,7 @@
     const complete = matched.size === keys.length;
     say('Placed: ' + names[chosen] + '. ' + registry[chosen].role +
       (complete ? ' All five parts are in place. Try the 3D cutaway or start over.' : ''), 'correct');
+    if (complete && window.TPFactoryProgress) window.TPFactoryProgress.complete('insulation');
     (complete ? reset : part).focus();
   });
 

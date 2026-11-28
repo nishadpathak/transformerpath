@@ -14,6 +14,8 @@
   <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
   <link rel="stylesheet" href="./path.css">
+  <script src="./progress.js" defer></script>
+  <script src="./map.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the Factory Path</a>
@@ -26,7 +28,14 @@
       <p class="eyebrow">TransformerPath Learn / Free learning map</p>
       <h1 id="title">Transformer Factory Path</h1>
       <p>Follow one illustrative oil-filled transformer from design to handover. Two stations let you practise; the other four explain what to look for.</p>
-      <a class="button primary" href="#station-insulation">Find the first practice station ↓</a>
+      <a class="button primary" href="#station-insulation" id="factory-next">Find the first practice station ↓</a>
+      <section class="path-progress" id="factory-progress" hidden aria-labelledby="progress-title">
+        <h2 id="progress-title">Your practice progress</h2>
+        <p id="factory-progress-status" role="status"></p>
+        <progress id="factory-progress-value" aria-label="Practice stations completed" value="0" max="2"></progress>
+        <p>Saved in this browser only. No account, grade or certificate.</p>
+        <button id="factory-reset" class="button" type="button">Reset practice progress</button>
+      </section>
     </section>
     <section aria-labelledby="map-title">
       <div class="map-heading">
@@ -59,7 +68,7 @@
             <div class="station-head"><h3 id="station-insulation-title">Insulation assembly</h3><span class="badge play">Practice station</span></div>
             <p>Match five solid-insulation components to a winding section: see what supports, separates or leaves space for cooling oil.</p>
             <a class="button primary" href="/learn/insulation-assembly/">Start the Insulation Lab <span aria-hidden="true">→</span></a>
-            <p class="station-note">Interactive 2D schematic with optional 3D cutaway</p>
+            <p class="station-note">Interactive 2D schematic with optional 3D cutaway <strong id="progress-insulation" hidden>· Completed on this device</strong></p>
           </article>
         </li>
         <li>
@@ -77,7 +86,7 @@
             <div class="station-head"><h3 id="station-fat-title">Factory acceptance testing</h3><span class="badge play">Practice station</span></div>
             <p>Review a simulated Factory Acceptance Test (FAT) case and decide what the supplied evidence supports.</p>
             <a class="button primary" href="/learn/factory-path/fat/">Start the simulated FAT case <span aria-hidden="true">→</span></a>
-            <p class="station-note">Fictional evidence, not a real transformer acceptance decision</p>
+            <p class="station-note">Fictional evidence, not a real transformer acceptance decision <strong id="progress-fat" hidden>· Completed on this device</strong></p>
           </article>
         </li>
         <li>
