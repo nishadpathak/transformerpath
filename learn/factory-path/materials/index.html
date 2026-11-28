@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer Materials Receiving Desk | TransformerPath Learn</title>
+<meta name="description" content="Practise checking a receiving record, tracing a lot and holding a material substitution in a free simulated transformer factory lesson.">
+<link rel="canonical" href="https://transformerpath.com/learn/factory-path/materials/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Transformer Materials Receiving Desk | TransformerPath">
+<meta property="og:description" content="Three fictional transformer-material deliveries. What would you release, and what would you hold for review?">
+<meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="stylesheet" href="../path.css">
+<link rel="stylesheet" href="./materials.css">
+<script src="../progress.js" defer></script>
+<script src="./materials.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the receiving case</a>
+<header class="top"><div class="shell top-inner"><a class="brand" href="/">Transformer<span>Path</span></a><span class="tpnav-utils"><a href="/learn/factory-path/">← Factory Path</a></span></div></header>
+<main class="shell" id="main" tabindex="-1">
+  <section class="intro" aria-labelledby="title">
+    <p class="eyebrow">Factory Path / Station 1 / 5-minute practice</p>
+    <h1 id="title">Materials Receiving Desk</h1>
+    <p>Three deliveries are waiting for the same fictional oil-filled transformer. You’re checking the paperwork before any material reaches production. Look for an approved material, a matching lot and a recorded receiving inspection.</p>
+  </section>
+  <aside class="scope" aria-label="Training scope"><strong>Simulation only.</strong> The codes, deliveries and rules below are fictional. Do not use this exercise to accept, reject or handle real materials. Follow your factory’s procedures and the applicable purchase specification.</aside>
+  <section class="desk" aria-labelledby="desk-heading">
+    <h2 id="desk-heading">Shift manifest</h2>
+    <p>Case rule: release only material that matches the approved instruction and can be traced to its receipt and certificate, with the required receiving check recorded. Hold unresolved items for the authorised team. A hold is not a rejection.</p>
+    <ol class="desk-loads" role="list">
+      <li class="desk-card">
+        <p class="eyebrow">Delivery 01</p><h3>Core steel</h3>
+        <dl><dt>Approved material</dt><dd><code>SIM-CORE-A</code></dd><dt>Package label</dt><dd><code>SIM-CORE-A / CS-417</code></dd><dt>Certificate</dt><dd><code>SIM-CORE-A / CS-417</code></dd><dt>Receiving check</dt><dd>Recorded; no discrepancy in this case.</dd></dl>
+        <fieldset data-question="core" hidden><legend>Choose a disposition for the core steel</legend></fieldset>
+      </li>
+      <li class="desk-card">
+        <p class="eyebrow">Delivery 02</p><h3>Winding conductor</h3>
+        <dl><dt>Approved material</dt><dd><code>SIM-COND-B</code></dd><dt>Package label</dt><dd><code>SIM-COND-B / WC-284</code></dd><dt>Certificate</dt><dd><code>SIM-COND-B / WC-248</code></dd><dt>Receiving check</dt><dd>Recorded; lot on the certificate differs.</dd></dl>
+        <fieldset data-question="conductor" hidden><legend>Choose a disposition for the conductor</legend></fieldset>
+      </li>
+      <li class="desk-card">
+        <p class="eyebrow">Delivery 03</p><h3>Insulating pressboard</h3>
+        <dl><dt>Approved material</dt><dd><code>SIM-BOARD-C</code></dd><dt>Package label</dt><dd><code>SIM-BOARD-D / PB-036</code></dd><dt>Certificate</dt><dd><code>SIM-BOARD-D / PB-036</code></dd><dt>Receiving check</dt><dd>Recorded; no approved change in the case file.</dd></dl>
+        <fieldset data-question="board" hidden><legend>Choose a disposition for the pressboard</legend></fieldset>
+      </li>
+    </ol>
+    <div class="desk-actions" id="desk-actions" hidden>
+      <button class="button primary" id="desk-check" type="button">Check my decisions</button>
+      <button class="button" id="desk-reset" type="button">Clear my selections</button>
+    </div>
+    <p id="desk-status" class="desk-result" role="status" aria-atomic="true"></p>
+    <noscript><p>The interactive choices need JavaScript. The worked case below is available without it.</p></noscript>
+    <details class="desk-notes"><summary>Read the worked case</summary>
+      <ol>
+        <li><strong>Core steel:</strong> release in the simulation. Material, lot and certificate agree and the receiving check is recorded.</li>
+        <li><strong>Winding conductor:</strong> hold for traceability. The package says <code>WC-284</code>; the certificate says <code>WC-248</code>. Have the records reconciled. Do not relabel the package or treat the mismatch as proof of a physical defect.</li>
+        <li><strong>Pressboard:</strong> hold for design and quality review. Matching paperwork for <code>SIM-BOARD-D</code> does not make it the approved <code>SIM-BOARD-C</code>. The case requires an authorised decision on the proposed change.</li>
+      </ol>
+      <p>Three different questions: Is it the approved material? Is this document for this lot? Has the required inspection been recorded?</p>
+    </details>
+  </section>
+  <section class="desk" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Where this fits in a factory</h2>
+    <p>Receiving evidence follows material into later production records. These references provide real examples of material receipt and documentation; the rules and exercise above are not taken from either source.</p>
+    <ul>
+      <li><a href="https://www.hitachihyoron.com/rev/archive/2023/r2023_04/pdf/04a02.pdf">Hitachi Review: transformer manufacturing flow, Figure 3</a></li>
+      <li><a href="https://www.tatapower.com/content/dam/tatapoweraemsitesprogram/tatapower/pdf-root/tenders/2025/march/CC26VJS001-OLA%20of%202%20yrs%20for%20Supply%20of%20Oil%20DT%20for%20Mumbai.pdf">Tata Power: oil-filled distribution transformer bid and raw-material records</a></li>
+    </ul>
+    <a class="button primary" href="/learn/insulation-assembly/">Next practice: Insulation Lab <span aria-hidden="true">→</span></a>
+  </section>
+</main>
+<footer class="shell footer"><a href="/learn/factory-path/">Back to the Factory Path</a><nav class="tp-legal" aria-label="Policies"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a></nav></footer>
+</body>
+</html>

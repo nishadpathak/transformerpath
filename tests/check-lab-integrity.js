@@ -239,6 +239,18 @@ BAD_PHRASES.forEach(([label, rx]) => {
 check('Illustrative oil flow labelled',  labEng.includes('ILLUSTRATIVE') || labHtml.includes('Illustrative') || labHtml.includes('illustrative'));
 check('Illustrative arrangement note',   labEng.includes('Illustrative arrangement') || labHtml.includes('Illustrative arrangement'));
 
+/* ── Factory Path: Materials Receiving Desk ───────────── */
+console.log('\n=== FACTORY PATH: MATERIALS DESK ===');
+const receiving = readFile('learn/factory-path/materials/index.html') || '';
+const receivingJs = readFile('learn/factory-path/materials/materials.js') || '';
+const pathMap = readFile('learn/factory-path/index.html') || '';
+const pathProgress = readFile('learn/factory-path/progress.js') || '';
+check('Materials lesson is linked from the map', pathMap.includes('href="/learn/factory-path/materials/"'));
+check('Materials lesson canonical and simulation label', receiving.includes('href="https://transformerpath.com/learn/factory-path/materials/"') && receiving.includes('Simulation only.'));
+check('Exactly three receiving decisions with a no-script walkthrough', (receiving.match(/data-question=/g) || []).length === 3 && receiving.includes('Read the worked case'));
+check('Materials choices send nothing and only mark existing local progress', receivingJs.includes("complete('materials')") && !/fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|innerHTML/.test(receivingJs));
+check('Map counts three practices and local tracking recognises materials', pathMap.includes('value="0" max="3"') && pathProgress.includes("['materials', 'insulation', 'fat']"));
+
 /* ── Summary ─────────────────────────────────────────────── */
 console.log('\n=== SUMMARY ===');
 if (warnings.length) {

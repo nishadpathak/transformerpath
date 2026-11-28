@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
   const key = 'tpFactoryPathPractice:v1';
-  const stations = ['insulation', 'fat'];
+  const stations = ['materials', 'insulation', 'fat'];
   function read() {
     try {
       const data = JSON.parse(global.localStorage.getItem(key));

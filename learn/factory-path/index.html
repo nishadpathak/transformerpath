@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Transformer Factory Path | TransformerPath Learn</title>
-  <meta name="description" content="An educational map of six transformer factory stations. Try the free Insulation Assembly Lab and a simulated Factory Acceptance Test case.">
+  <meta name="description" content="An educational map of six transformer factory stations. Try materials receiving, insulation assembly and a simulated Factory Acceptance Test.">
   <link rel="canonical" href="https://transformerpath.com/learn/factory-path/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TransformerPath">
   <meta property="og:title" content="Transformer Factory Path | TransformerPath Learn">
-  <meta property="og:description" content="Follow six learning stations, from design to handover. Assemble insulation and review a simulated Factory Acceptance Test case.">
+  <meta property="og:description" content="Follow six learning stations, from design to handover. Review materials, assemble insulation and practise a simulated Factory Acceptance Test.">
   <meta property="og:url" content="https://transformerpath.com/learn/factory-path/">
   <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
@@ -27,12 +27,12 @@
     <section class="intro" aria-labelledby="title">
       <p class="eyebrow">TransformerPath Learn / Free learning map</p>
       <h1 id="title">Transformer Factory Path</h1>
-      <p>Follow one illustrative oil-filled transformer from design to handover. Two stations let you practise; the other four explain what to look for.</p>
-      <a class="button primary" href="#station-insulation" id="factory-next">Find the first practice station ↓</a>
+      <p>Follow one illustrative oil-filled transformer from design to handover. Three stations let you practise; the other three explain what to look for.</p>
+      <a class="button primary" href="#station-materials" id="factory-next">Find the first practice station ↓</a>
       <section class="path-progress" id="factory-progress" hidden aria-labelledby="progress-title">
         <h2 id="progress-title">Your practice progress</h2>
         <p id="factory-progress-status" role="status"></p>
-        <progress id="factory-progress-value" aria-label="Practice stations completed" value="0" max="2"></progress>
+        <progress id="factory-progress-value" aria-label="Practice stations completed" value="0" max="3"></progress>
         <p>Saved in this browser only. No account, grade or certificate.</p>
         <button id="factory-reset" class="button" type="button">Reset practice progress</button>
       </section>
@@ -43,14 +43,12 @@
         <p class="map-key"><span class="badge play">Practice station</span> <span class="badge">Reading overview</span></p>
       </div>
       <ol class="route" role="list">
-        <li>
-          <article class="station" aria-labelledby="station-design">
-            <div class="station-head"><h3 id="station-design">Design &amp; materials</h3><span class="badge">Overview</span></div>
-            <p>Connect the design brief to the roles of steel, conductors and insulation.</p>
-            <details><summary>Open station overview</summary>
-              <p>Which material carries magnetic flux, which carries current, and which keeps those paths electrically separated?</p>
-              <a href="/learn/design/module-1/">Read the fundamentals lesson</a>
-            </details>
+        <li id="station-materials" tabindex="-1">
+          <article class="station playable" aria-labelledby="station-design">
+            <div class="station-head"><h3 id="station-design">Design &amp; materials</h3><span class="badge play">Practice station</span></div>
+            <p>You’re at the receiving desk. Match three deliveries to their documents, and decide what to release in the simulation and what to hold.</p>
+            <a class="button primary" href="/learn/factory-path/materials/">Start the Materials Desk <span aria-hidden="true">→</span></a>
+            <p class="station-note">Three fictional deliveries; no live approval <strong id="progress-materials" hidden>· Completed on this device</strong></p>
           </article>
         </li>
         <li>
