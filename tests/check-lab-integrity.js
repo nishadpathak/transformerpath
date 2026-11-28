@@ -324,6 +324,26 @@ for (const file of ['learn/factory-path/index.html', 'learn/factory-path/handove
     !page.includes('buy.stripe.com') && !page.includes('/checkout/?product='));
 }
 
+// Keep a direct, script-free route back to the Learn hub on every path page.
+const publicPathPages = ['learn/insulation-assembly/index.html'];
+function collectPathPages(dir) {
+  for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+    const relative = dir + '/' + entry.name;
+    if (entry.isDirectory()) collectPathPages(relative);
+    else if (entry.name === 'index.html') publicPathPages.push(relative);
+  }
+}
+for (const dir of ['factory-path', 'installation-path', 'repair-path']) {
+  collectPathPages('learn/' + dir);
+}
+for (const file of publicPathPages) {
+  const header = (readFile(file) || '').match(/<header\b[^>]*>[\s\S]*?<\/header>/i)?.[0] || '';
+  check(file + ' has a direct TP Learn link in the header',
+    (header.match(/<a\b[^>]*href="\/learn\.html"[^>]*>\s*TP Learn\s*<\/a>/g) || []).length === 1);
+}
+check('TP Learn keeps the entry points to all three practice paths',
+  ['factory-path', 'installation-path', 'repair-path'].every(name => learnEntry.includes('href="/learn/' + name + '/"')));
+
 /* ── Summary ─────────────────────────────────────────────── */
 console.log('\n=== SUMMARY ===');
 if (warnings.length) {

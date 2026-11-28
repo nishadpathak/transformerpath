@@ -15,6 +15,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
 .top-inner, .top-inner .tpnav-utils { display: flex; align-items: center; }
 .top-inner { flex-wrap: wrap; justify-content: space-between; column-gap: 12px; }
 .top-inner .tpnav-utils { gap: 4px; }
+.top-inner .path-links { flex-wrap: wrap; column-gap: 12px; }
 .top a { display: inline-flex; align-items: center; min-height: 52px; }
 .top .tp-x-link { min-width: 44px; justify-content: center; }
 .brand { color: var(--text); font-weight: 850; font-size: 1.12rem; text-decoration: none; }
