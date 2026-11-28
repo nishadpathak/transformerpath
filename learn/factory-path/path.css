@@ -12,7 +12,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
 .skip-link:focus { transform: none; }
 .shell { width: min(930px, calc(100% - 2 * clamp(12px, 4vw, 32px))); margin-inline: auto; }
 .top { border-bottom: 1px solid var(--border); background: #102038; }
-.top-inner, .top-inner .tpnav-utils { display: flex; align-items: center; }
+.top-inner, .top-inner .tpnav-utils, .top-inner .path-links { display: flex; align-items: center; }
 .top-inner { flex-wrap: wrap; justify-content: space-between; column-gap: 12px; }
 .top-inner .tpnav-utils { gap: 4px; }
 .top-inner .path-links { flex-wrap: wrap; column-gap: 12px; }
