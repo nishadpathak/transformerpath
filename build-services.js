@@ -253,7 +253,7 @@ ${eventBadges.mountHtml()}
 </body>
 </html>`;
 
-  fs.writeFileSync('services.html', html);
+  fs.writeFileSync('services.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('services.html built (' + SERVICES.length + ' service & repair companies)');
   SERVICES.filter(function (row) { return row.profile_page; }).forEach(function (row) {
     const slug = serviceSlug(row);

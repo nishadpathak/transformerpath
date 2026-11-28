@@ -504,7 +504,7 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
 </body>
 </html>`;
 
-  fs.writeFileSync('laboratories.html', html);
+  fs.writeFileSync('laboratories.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('build-laboratories.js wrote laboratories.html with', LABS.length, 'records (SSR + dynamic stats + client esc)');
   LABS.filter(function (lab) { return lab.profile_page; }).forEach(function (lab) {
     const slug = labSlug(lab);

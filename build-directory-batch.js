@@ -84,7 +84,7 @@ function hub(section, rows) {
     cards +
     '</main>\n' + FOOT + '\n<script>window.__TP_SECTION__=' + embedded + ';</script>\n</body></html>\n';
   if (outreach.leaked(html) || outreach.leakedPlace(html)) throw new Error('outreach or place flag leaked into ' + section.hub);
-  fs.writeFileSync(section.hub, html);
+  fs.writeFileSync(section.hub, require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log(section.hub + ' wrote ' + rows.length);
 }
 
