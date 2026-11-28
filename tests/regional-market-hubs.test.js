@@ -92,3 +92,16 @@ for (const [d,m] of [['north-america','north-america'],['oceania','australia']])
   assert.ok(fs.readFileSync('directory/region/' + d + '/index.html','utf8').includes('href="/markets/' + m + '/"'));
 }
 console.log('Regional buyer guides canonical, crawlable, source-linked, with working local destinations.');
+const northAmerica = fs.readFileSync('markets/north-america/index.html','utf8');
+const readiness = northAmerica.split('aria-labelledby="bid-readiness"')[1]?.split('</section>')[0];
+assert.ok(readiness, 'North America has a bid-readiness section');
+assert.equal(Array.from(readiness.matchAll(/type="checkbox" id="(bid-check-[^"]+)"/g), m => m[1]).length, 7);
+assert.equal(new Set(Array.from(readiness.matchAll(/<label for="(bid-check-[^"]+)"/g), m => m[1])).size, 7);
+assert.match(readiness, /type="reset"/);
+assert.doesNotMatch(readiness, /type="submit"|<form[^>]*(?:action|method)=|<script/);
+assert.match(readiness, /href="\/tenders\/country\/united-states\//);
+assert.match(readiness, /href="\/rfq.html"/);
+for (const slug of ['australia','south-america','gcc','europe']) {
+  assert.doesNotMatch(fs.readFileSync('markets/' + slug + '/index.html','utf8'), /id="bid-readiness"/);
+}
+console.log('North America bid checklist: local-only controls and RFQ routes passed');
