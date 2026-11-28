@@ -32,6 +32,7 @@ let SLUGS = []; try { SLUGS = JSON.parse(fs.readFileSync('data/company-slugs.jso
 let TIERS = []; try { TIERS = JSON.parse(fs.readFileSync('data/manufacturer-tiers.json', 'utf8')); } catch (e) {}
 let PROV = []; try { PROV = JSON.parse(fs.readFileSync('data/manufacturer-provenance.json', 'utf8')); } catch (e) {}
 let DEV = []; try { DEV = JSON.parse(fs.readFileSync('data/company-developments.json', 'utf8')); } catch (e) {}
+let STATED_PROFILES = {}; try { STATED_PROFILES = JSON.parse(fs.readFileSync('data/stated-profiles.json', 'utf8')); } catch (e) {}
 const { canonicalCountry } = require('./lib/market-country');
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9\u3400-\u9fff]+/g, ' ').trim().replace(/\s+/g, ' ');
 function sameCountry(a, b) {
@@ -397,18 +398,7 @@ Object.keys(censusByName).forEach((name) => {
     if (hit.tier === 'pro') { rec.commercial_status = 'SUPPLIER_PRO'; rec.featured = true; rec.listing_tier = 'pro'; rec.verified = true; }
     else if (hit.tier === 'verified') { rec.commercial_status = 'VERIFIED'; rec.featured = true; rec.listing_tier = 'verified'; rec.verified = true; }
   } catch (e) { /* overlay optional */ }
-  try {
-    const stated = JSON.parse(fs.readFileSync('data/stated-profiles.json', 'utf8'))[rec.slug];
-    if (stated && typeof stated === 'object') {
-      rec.stated_profile = stated;
-      const drop = [];
-      if (stated.product_types) drop.push('Classified transformer product types');
-      if (stated.max_voltage_kv) drop.push('Maximum voltage rating');
-      if (stated.kva_range) drop.push('Maximum unit MVA / rating');
-      if (stated.certifications && stated.certifications.length) drop.push('Standards compliance (IEC/IEEE) & ISO certifications');
-      if (rec.missing_fields) rec.missing_fields = rec.missing_fields.filter(function (item) { return drop.indexOf(item) < 0; });
-    }
-  } catch (e) { /* sidecar is optional */ }
+  if (STATED_PROFILES[rec.slug]) rec.stated_profile = STATED_PROFILES[rec.slug];
   out.push(rec);
 });
 

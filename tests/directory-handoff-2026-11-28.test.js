@@ -17,6 +17,9 @@ const acutran = intel.companies.find(function (row) { return row.slug === 'acutr
 const stated = JSON.parse(read('data/stated-profiles.json'));
 check('Acutran keeps the supplied range and voltage', stated['acutran-transformers'] && stated['acutran-transformers'].kva_range === '10 VA - 3 MVA' && stated['acutran-transformers'].max_voltage_kv === '34.5');
 check('company pages read the stated-profile file', read('build-company-pages.js').indexOf('data/stated-profiles.json') >= 0);
+const intelBuilder = read('build-manufacturer-intel.js');
+const attachAt = intelBuilder.indexOf('rec.stated_profile = STATED_PROFILES');
+check('stated text does not clear sourced completeness gaps', attachAt >= 0 && intelBuilder.slice(attachAt, attachAt + 250).indexOf('missing_fields') < 0);
 const acutranPage = read('manufacturers/acutran-transformers/index.html');
 check('Acutran page shows the stated block', acutranPage.indexOf('Stated on the company site') >= 0 && acutranPage.indexOf('34.5 kV') >= 0 && acutranPage.indexOf('tp-prov-tick') < 0);
 
