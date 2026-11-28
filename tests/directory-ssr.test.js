@@ -21,10 +21,13 @@ assert(empty.indexOf('—') >= 0, 'missing vendor fields render an em dash');
 const root = ssr.directoryRoot(companies, JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8')));
 assert(root.indexOf('class="dir-list"') >= 0, 'directory list is prerendered');
 assert(root.indexOf('class="dir-controls"') >= 0, 'directory controls exist for the script');
-assert(root.indexOf('Showing <b>' + companies.length + '</b> of ' + companies.length) >= 0, 'directory count matches the index');
+assert(root.includes('Showing ' + Math.min(60, companies.length) + ' of ' + companies.length + ' directory records'), 'SSR distinguishes visible rows from the index total');
+assert(root.includes('class="dir-results-status" role="status" tabindex="-1"'), 'results count can receive keyboard focus after paging');
+assert(root.includes('if interactive filters are unavailable'), 'fallback explains the static result limit');
 assert(root.indexOf('Loading the directory index') < 0, 'directory is not a loading placeholder');
 assert((root.match(/class="kg-card"/g) || []).length === Math.min(60, companies.length), 'directory shows the first page of rows');
 const makerCard = ssr.directoryCard({ kind: 'manufacturer', slug: 'bemag-transformer', name: 'Bemag Transformer', country: 'Canada', evidence: 'UNKNOWN' });
+assert(makerCard.includes('href="/manufacturers/bemag-transformer/"'), 'manufacturer profile links work from the slash alias');
 assert(makerCard.indexOf('href="/claim-listing/bemag-transformer/"') >= 0, 'manufacturer cards link to the claim page');
 const labCard = ssr.directoryCard({ kind: 'testing_laboratory', slug: 'some-lab', name: 'Some Lab', country: 'Canada', evidence: 'UNKNOWN' });
 assert(labCard.indexOf('claim-listing') < 0, 'non-manufacturer cards do not use the manufacturer claim form');
@@ -50,6 +53,16 @@ assert(vendors.indexOf('while (selCountry.options.length > 1)') >= 0, 'script re
 assert(directory.indexOf('Loading the directory index') < 0, 'directory loading text is gone');
 assert(directory.indexOf('class="dir-list"') >= 0, 'directory rows are in the page');
 assert(directory.indexOf(companies[0].name) >= 0, 'first directory record is in the static HTML');
+
+const searchStart = directory.indexOf('id="dirQ"');
+const firstResults = directory.indexOf('class="dir-list"');
+assert(searchStart > 0 && searchStart < firstResults, 'search precedes results');
+assert(firstResults < directory.indexOf('data-featured-slot="directory"'), 'paid promotion does not interrupt sourcing');
+assert(firstResults < directory.indexOf('Directory coverage and evidence'), 'coverage detail follows results');
+assert(directory.includes('href="#dirLanding"') && directory.includes('id="dirLanding"'), 'role browsing stays reachable');
+execFileSync(process.execPath, ['build_ssr.js', 'manufacturers.html'], { stdio: 'inherit' });
+const manufacturers = fs.readFileSync('manufacturers.html', 'utf8');
+assert(manufacturers.indexOf('href="#search"') < manufacturers.indexOf('id="census-method"'), 'manufacturer search jump precedes methodology');
 
 const countryFiles = fs.readdirSync('manufacturers').filter(function (name) { return name.endsWith('.html'); });
 assert(countryFiles.length > 80, 'country listing pages are present');
