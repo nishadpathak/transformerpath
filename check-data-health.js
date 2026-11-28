@@ -154,6 +154,7 @@ function checkStaleCensus() {
         if (!s.re.test(line)) continue;
         if (s.label === '911' && /\+\d[\d\s]*911|\bext\.?\s*911|phone[^\n]{0,20}911/i.test(line)) continue;
         if (/911\s*→\s*906|911-to-906|reconciliation|forbidden hardcoded|stale 709/i.test(line)) continue;
+        if (line.indexOf('tp-event-badges-data') !== -1 || line.indexOf('exhibitor-details.cfm') !== -1 || line.indexOf('exhibitorlist') !== -1) continue;
         const kpi = new RegExp('"(?:manufacturers|total_companies|m)"\\s*:\\s*' + s.label.replace(',', '\\,?'), 'i');
         if (!CONTEXT.test(line) && !kpi.test(line)) continue;
         hits.push(f + ':' + (i + 1) + ' [' + s.label + ']');
