@@ -239,6 +239,40 @@ BAD_PHRASES.forEach(([label, rx]) => {
 check('Illustrative oil flow labelled',  labEng.includes('ILLUSTRATIVE') || labHtml.includes('Illustrative') || labHtml.includes('illustrative'));
 check('Illustrative arrangement note',   labEng.includes('Illustrative arrangement') || labHtml.includes('Illustrative arrangement'));
 
+/* ── Factory Path: Materials Receiving Desk ───────────── */
+console.log('\n=== FACTORY PATH: MATERIALS DESK ===');
+const receiving = readFile('learn/factory-path/materials/index.html') || '';
+const receivingJs = readFile('learn/factory-path/materials/materials.js') || '';
+const pathMap = readFile('learn/factory-path/index.html') || '';
+const pathProgress = readFile('learn/factory-path/progress.js') || '';
+check('Materials lesson is linked from the map', pathMap.includes('href="/learn/factory-path/materials/"'));
+check('Materials lesson canonical and simulation label', receiving.includes('href="https://transformerpath.com/learn/factory-path/materials/"') && receiving.includes('Simulation only.'));
+check('Exactly three receiving decisions with a no-script walkthrough', (receiving.match(/data-question=/g) || []).length === 3 && receiving.includes('Read the worked case'));
+check('Materials choices send nothing and only mark existing local progress', receivingJs.includes("complete('materials')") && !/fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|innerHTML/.test(receivingJs));
+check('Map counts six practices and local tracking preserves all tracks', pathMap.includes('value="0" max="6"') && pathProgress.includes("['materials', 'winding', 'insulation', 'tank', 'fat', 'handover']"));
+
+const followThrough = [
+  ['winding', '/learn/insulation-assembly/'],
+  ['tank', '/learn/factory-path/fat/'],
+  ['handover', '/learn/factory-path/'],
+];
+for (const [station, next] of followThrough) {
+  const route = '/learn/factory-path/' + station + '/';
+  const scene = readFile(route.slice(1) + 'index.html') || '';
+  check(station + ' has map entry, canonical, three choices and a worked case',
+    pathMap.includes('href="' + route + '"') && scene.includes('href="https://transformerpath.com' + route + '"') &&
+    (scene.match(/data-case-question/g) || []).length === 3 && (scene.match(/data-case-answer=/g) || []).length === 3 &&
+    scene.includes('Read the worked case') && scene.includes('Simulation only.'));
+  check(station + ' leads to ' + next, scene.includes('href="' + next + '"'));
+}
+const caseEngine = readFile('learn/factory-path/cases.js') || '';
+check('Six-station map shows six playables', (pathMap.match(/class="station playable"/g) || []).length === 6);
+check('New cases reuse local progress only', caseEngine.includes('TPFactoryProgress.complete(station)') &&
+  !/fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|innerHTML/.test(caseEngine));
+check('Insulation and FAT advance to the next practical stations',
+  (readFile('learn/insulation-assembly/index.html') || '').includes('href="/learn/factory-path/tank/">Next practice') &&
+  (readFile('learn/factory-path/fat/index.html') || '').includes('href="/learn/factory-path/handover/">Next practice'));
+
 /* ── Summary ─────────────────────────────────────────────── */
 console.log('\n=== SUMMARY ===');
 if (warnings.length) {

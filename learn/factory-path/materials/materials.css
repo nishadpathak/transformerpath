@@ -1,0 +1,22 @@
+.desk { margin-block: 24px; }
+.desk > p { color: var(--muted); }
+.desk-loads { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 12px; list-style: none; padding: 0; }
+.desk-card { min-width: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 15px; }
+.desk-card dl { margin-block: 10px 15px; }
+.desk-card dt { color: var(--muted); font-size: .82rem; font-weight: 750; margin-top: 6px; }
+.desk-card dd { margin: 0; overflow-wrap: anywhere; }
+.desk-card code { color: var(--accent); }
+.desk-card fieldset { margin: 0; min-inline-size: 0; border: 0; border-top: 1px solid var(--border); padding: 0; }
+.desk-card legend { font-size: .9rem; font-weight: 760; padding-inline: 0 5px; margin-bottom: 4px; }
+.desk-card label { display: flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; }
+.desk-card label:has(input:checked) { color: var(--accent); }
+.desk-card input { flex: none; width: 18px; height: 18px; accent-color: var(--amber); }
+.desk-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.desk-actions[hidden] { display: none; }
+.desk-actions button { cursor: pointer; font: inherit; font-weight: 750; color: var(--text); background: var(--panel); }
+.desk-actions button.primary { color: #182134; background: var(--amber); }
+.desk-actions button:hover { color: #182134; background: var(--accent); }
+.desk-result:not(:empty) { padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--panel); }
+.desk-feedback { font-size: .9rem; margin: 5px 0 0; color: var(--muted); }
+.desk-feedback:empty { display: none; }
+.desk-notes li, .desk > ul li { margin-block: 8px; }

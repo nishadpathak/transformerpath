@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Transformer Factory Path | TransformerPath Learn</title>
-  <meta name="description" content="An educational map of six transformer factory stations. Try the free Insulation Assembly Lab and a simulated Factory Acceptance Test case.">
+  <meta name="description" content="An educational map of six transformer factory stations. Play six simulated factory stations: receiving, winding, insulation, pre-tank review, acceptance testing and handover.">
   <link rel="canonical" href="https://transformerpath.com/learn/factory-path/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TransformerPath">
   <meta property="og:title" content="Transformer Factory Path | TransformerPath Learn">
-  <meta property="og:description" content="Follow six learning stations, from design to handover. Assemble insulation and review a simulated Factory Acceptance Test case.">
+  <meta property="og:description" content="Follow six learning stations, from design to handover. Practise receiving, winding, insulation, pre-tank review, acceptance testing and handover.">
   <meta property="og:url" content="https://transformerpath.com/learn/factory-path/">
   <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
@@ -27,40 +27,36 @@
     <section class="intro" aria-labelledby="title">
       <p class="eyebrow">TransformerPath Learn / Free learning map</p>
       <h1 id="title">Transformer Factory Path</h1>
-      <p>Follow one illustrative oil-filled transformer from design to handover. Two stations let you practise; the other four explain what to look for.</p>
-      <a class="button primary" href="#station-insulation" id="factory-next">Find the first practice station ↓</a>
+      <p>Follow one illustrative oil-filled transformer from design to handover. Every station is playable, from receiving materials to handing over the final records.</p>
+      <a class="button primary" href="#station-materials" id="factory-next">Find the first practice station ↓</a>
       <section class="path-progress" id="factory-progress" hidden aria-labelledby="progress-title">
         <h2 id="progress-title">Your practice progress</h2>
         <p id="factory-progress-status" role="status"></p>
-        <progress id="factory-progress-value" aria-label="Practice stations completed" value="0" max="2"></progress>
+        <progress id="factory-progress-value" aria-label="Practice stations completed" value="0" max="6"></progress>
         <p>Saved in this browser only. No account, grade or certificate.</p>
         <button id="factory-reset" class="button" type="button">Reset practice progress</button>
       </section>
     </section>
     <section aria-labelledby="map-title">
       <div class="map-heading">
-        <div><h2 id="map-title">Six factory stations</h2><p>Start anywhere. Open an overview or jump straight into a practice station.</p></div>
-        <p class="map-key"><span class="badge play">Practice station</span> <span class="badge">Reading overview</span></p>
+        <div><h2 id="map-title">Six factory stations</h2><p>Start at receiving or jump straight into any practice station.</p></div>
+        <p class="map-key"><span class="badge play">Practice station</span></p>
       </div>
       <ol class="route" role="list">
-        <li>
-          <article class="station" aria-labelledby="station-design">
-            <div class="station-head"><h3 id="station-design">Design &amp; materials</h3><span class="badge">Overview</span></div>
-            <p>Connect the design brief to the roles of steel, conductors and insulation.</p>
-            <details><summary>Open station overview</summary>
-              <p>Which material carries magnetic flux, which carries current, and which keeps those paths electrically separated?</p>
-              <a href="/learn/design/module-1/">Read the fundamentals lesson</a>
-            </details>
+        <li id="station-materials" tabindex="-1">
+          <article class="station playable" aria-labelledby="station-design">
+            <div class="station-head"><h3 id="station-design">Design &amp; materials</h3><span class="badge play">Practice station</span></div>
+            <p>You’re at the receiving desk. Match three deliveries to their documents, and decide what to release in the simulation and what to hold.</p>
+            <a class="button primary" href="/learn/factory-path/materials/">Start the Materials Desk <span aria-hidden="true">→</span></a>
+            <p class="station-note">Three fictional deliveries; no live approval <strong id="progress-materials" hidden>· Completed on this device</strong></p>
           </article>
         </li>
-        <li>
-          <article class="station" aria-labelledby="station-winding">
-            <div class="station-head"><h3 id="station-winding">Core &amp; windings</h3><span class="badge">Overview</span></div>
-            <p>Distinguish the laminated core from the two windings around one limb.</p>
-            <details><summary>Open station overview</summary>
-              <p>Look for the magnetic path in the core and the separate electrical paths in the windings. The insulation station shows how those regions are separated.</p>
-              <a href="/knowledge/transformer-core-build.html">Read about transformer cores</a>
-            </details>
+        <li id="station-winding" tabindex="-1">
+          <article class="station playable" aria-labelledby="station-winding-title">
+            <div class="station-head"><h3 id="station-winding-title">Core &amp; windings</h3><span class="badge play">Practice station</span></div>
+            <p>Identify the magnetic path, spot a superseded winding drawing and check a conductor lot record.</p>
+            <a class="button primary" href="/learn/factory-path/winding/">Start the Core &amp; Windings Bench <span aria-hidden="true">→</span></a>
+            <p class="station-note">Fictional practice <strong id="progress-winding" hidden>· Completed on this device</strong></p>
           </article>
         </li>
         <li id="station-insulation" tabindex="-1">
@@ -71,14 +67,12 @@
             <p class="station-note">Interactive 2D schematic with optional 3D cutaway <strong id="progress-insulation" hidden>· Completed on this device</strong></p>
           </article>
         </li>
-        <li>
-          <article class="station" aria-labelledby="station-active-part">
-            <div class="station-head"><h3 id="station-active-part">Active part &amp; tank</h3><span class="badge">Overview</span></div>
-            <p>Separate what belongs to the active part from what encloses and cools it.</p>
-            <details><summary>Open station overview</summary>
-              <p>Identify the core and windings inside the tank, then consider why moisture control matters for cellulose insulation. Processes and checks depend on the manufacturer and design.</p>
-              <a href="/knowledge/transformer-insulation-drying.html">Read why insulation drying matters</a>
-            </details>
+        <li id="station-tank" tabindex="-1">
+          <article class="station playable" aria-labelledby="station-active-part-title">
+            <div class="station-head"><h3 id="station-active-part-title">Active part &amp; tank</h3><span class="badge play">Practice station</span></div>
+            <p>Review a pre-tank packet. A completed step and a separate release are not the same thing.</p>
+            <a class="button primary" href="/learn/factory-path/tank/">Start the Pre-Tank Review <span aria-hidden="true">→</span></a>
+            <p class="station-note">Fictional practice <strong id="progress-tank" hidden>· Completed on this device</strong></p>
           </article>
         </li>
         <li id="station-fat" tabindex="-1">
@@ -89,14 +83,12 @@
             <p class="station-note">Fictional evidence, not a real transformer acceptance decision <strong id="progress-fat" hidden>· Completed on this device</strong></p>
           </article>
         </li>
-        <li>
-          <article class="station" aria-labelledby="station-handover">
-            <div class="station-head"><h3 id="station-handover">Handover &amp; records</h3><span class="badge">Overview</span></div>
-            <p>See why the test record and open questions matter after work leaves the factory.</p>
-            <details><summary>Open station overview</summary>
-              <p>Distinguish a checked result from a missing or unresolved item. A simulated result or learning badge is not a release or approval.</p>
-              <a href="/knowledge/transformer-acceptance-testing.html">Read the acceptance testing overview</a>
-            </details>
+        <li id="station-handover" tabindex="-1">
+          <article class="station playable" aria-labelledby="station-handover-title">
+            <div class="station-head"><h3 id="station-handover-title">Handover &amp; records</h3><span class="badge play">Practice station</span></div>
+            <p>Choose the current test record, log a transport exception and leave equipment clearance open when required.</p>
+            <a class="button primary" href="/learn/factory-path/handover/">Start the Handover Evidence Desk <span aria-hidden="true">→</span></a>
+            <p class="station-note">Fictional practice <strong id="progress-handover" hidden>· Completed on this device</strong></p>
           </article>
         </li>
       </ol>

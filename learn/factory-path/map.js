@@ -14,18 +14,19 @@
   const bar = document.getElementById('factory-progress-value');
   const reset = document.getElementById('factory-reset');
   const next = document.getElementById('factory-next');
+  const stations = ['materials', 'winding', 'insulation', 'tank', 'fat', 'handover'];
+  const labels = {materials: 'Try the Materials Desk ↓', winding: 'Continue to the Core & Windings Bench ↓', insulation: 'Continue to the Insulation Lab ↓', tank: 'Continue to the Pre-Tank Review ↓', fat: 'Continue to the FAT case ↓', handover: 'Continue to the Handover Evidence Desk ↓'};
   function show() {
     const done = tracker.read();
-    for (const station of ['insulation', 'fat']) {
+    for (const station of stations) {
       document.getElementById('progress-' + station).hidden = !done.includes(station);
     }
-    status.textContent = done.length === 2 ? 'Both practice stations complete.' : done.length + ' of 2 practice stations complete.';
+    status.textContent = done.length === stations.length ? 'All six practice stations complete.' : done.length + ' of ' + stations.length + ' practice stations complete.';
     bar.value = done.length;
     reset.disabled = done.length === 0;
-    const nextStation = done.includes('insulation') && !done.includes('fat') ? 'fat' : 'insulation';
-    next.setAttribute('href', '#station-' + nextStation);
-    next.textContent = done.length === 2 ? 'Revisit the practice stations ↓' :
-      (nextStation === 'fat' ? 'Continue to the FAT case ↓' : 'Find the first practice station ↓');
+    const nextStation = stations.find(function (station) { return !done.includes(station); });
+    next.setAttribute('href', '#station-' + (nextStation || stations[0]));
+    next.textContent = nextStation ? labels[nextStation] : 'Revisit the practice stations ↓';
   }
   reset.addEventListener('click', function () {
     if (!tracker.reset()) { status.textContent = 'This browser did not allow progress to be reset.'; return; }
