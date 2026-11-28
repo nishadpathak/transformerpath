@@ -40,3 +40,17 @@ button.button[disabled] { opacity: .65; }
   .case-tag { margin-bottom: .75rem; width: max-content; max-width: 100%; }
 }
 @media (max-width: 380px) { .jump { grid-template-columns: minmax(0, 1fr); } }
+.record-sheet { padding-inline: 12px; margin: 0 0 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--page); }
+.record-sheet h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.mock-chip { display: inline-block; padding: 3px 7px; border-radius: 100px; background: var(--field-deep); border: 1px solid var(--field-border); color: var(--field-accent); font-size: .72rem; font-weight: 750; }
+.record-lines { margin: 10px 0; }
+.record-lines > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 4px 14px; padding-block: 8px; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.record-lines > div:last-child { border-bottom: 1px solid var(--border); }
+.record-lines dt { font-size: .87rem; font-weight: 750; color: var(--field-accent); }
+.record-lines dd { margin: 0; }
+.record-lines dd span { display: block; color: var(--muted); }
+.record-cue { color: var(--muted); }
+.memo { margin: 1rem 0; padding: clamp(12px, 3vw, 20px); border-radius: 8px; border: 1px solid var(--field-border); background: var(--field-deep); }
+.memo blockquote { margin: 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--field-accent); }
+.memo ul { padding-inline-start: 1.4rem; }
+@media (max-width: 480px) { .record-lines > div { grid-template-columns: minmax(0, 1fr); } }

@@ -296,6 +296,10 @@ for (const [path, next] of [['installation', 'repair'], ['repair', 'installation
     (page.match(/type="radio"/g) || []).length === 12 &&
     (page.match(/data-worked data-answer="[012]"/g) || []).length === 4 &&
     page.includes('Simulation only.') && page.includes('href="/learn/' + next + '-path/"'));
+  check(path + ' has four inspectable documentary exhibits and a separate capstone',
+    (page.match(/data-evidence-detail/g) || []).length === 4 &&
+    (page.match(/class="record-lines"/g) || []).length === 4 &&
+    page.includes('data-model-memo') && page.includes('Nothing is entered or saved here.'));
 }
 
 /* ── Summary ─────────────────────────────────────────────── */

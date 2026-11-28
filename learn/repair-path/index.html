@@ -16,7 +16,7 @@
 <header class="top"><div class="shell top-inner"><a href="/" class="brand">Transformer<span>Path</span></a><a href="/learn.html">TP Learn</a></div></header>
 <main class="shell" id="main" tabindex="-1" data-path="repair">
   <header class="field-hero"><div class="intro"><p class="eyebrow">Asset service desk · Free practice</p><h1>Transformer Repair Path</h1><p>An in-service transformer is under review. Build a defensible case from imperfect records, compare what competing offers actually cover, and hand back a traceable dossier.</p><a class="button primary" href="#intake">Start at station 1 <span aria-hidden="true">↓</span></a></div>
-  <div class="case-tag"><p class="eyebrow">Fictional asset</p><strong>SIM-R-017</strong><span>Service case RE-17</span><span>4 stations · About 12 minutes</span></div></header>
+  <div class="case-tag"><p class="eyebrow">Fictional asset</p><strong>SIM-R-017</strong><span>Service case RE-17</span><span>4 stations + optional handoff exercise</span></div></header>
   <aside class="scope" aria-label="Training scope"><strong>Simulation only.</strong> Review fictional records. This is not a procedure for handling, installing, testing, repairing or energizing equipment, and does not establish site, equipment or operating clearance. Real decisions belong to qualified, authorized teams using unit-specific approved documents.</aside>
   <section class="route-panel" aria-labelledby="route-title"><h2 id="route-title">Your route</h2>
     <div data-progress hidden><progress value="0" max="4" aria-label="Stations completed"></progress><p data-tally role="status" aria-atomic="true"></p><p data-storage>Practice progress is saved on this device only. No account required.</p><button class="button" type="button" data-reset>Reset this path’s progress</button></div>
@@ -26,6 +26,11 @@
   <p class="eyebrow">Station 1 of 4</p><h2 id="intake-title" tabindex="-1">Service intake</h2>
   <p class="question">Which evidence belongs to the asset that triggered the service request?</p>
   <dl class="packet" aria-label="Fictional case records"><div><dt>Owner ticket</dt><dd>RE-17 identifies asset SIM-R-017 and includes its disturbance log.</dd></div><div><dt>Earlier lab report</dt><dd>Report and sample label both match SIM-R-017.</dd></div><div><dt>Latest upload</dt><dd>The report names SIM-R-071, even though the upload is in the RE-17 folder.</dd></div></dl>
+  <details class="record-sheet" data-evidence-detail><summary>Inspect the source records</summary>
+    <h3>Service intake comparison <span class="mock-chip">Fictional</span></h3>
+    <dl class="record-lines"><div><dt>RE-17 · Owner</dt><dd><strong>SIM-R-017</strong><span>Disturbance record linked to the service ticket</span></dd></div><div><dt>LAB-079 · Baseline</dt><dd><strong>SIM-R-017 on report and sample label</strong><span>Retain as unit-matched historical evidence</span></dd></div><div><dt>LAB-102 · New upload</dt><dd><strong>SIM-R-071 on report header</strong><span>Identity conflict; no corrected record yet</span></dd></div></dl>
+    <p class="record-cue">Check the unit on the document itself, not the folder name.</p>
+  </details>
   <form data-decision hidden>
     <fieldset><legend>Choose your response</legend><label><input type="radio" name="intake" value="0"><span>Attach the latest report to this asset because the date matches.</span></label><label><input type="radio" name="intake" value="1"><span>Flag the new report as unmatched, preserve the valid baseline and request a traceable correction.</span></label><label><input type="radio" name="intake" value="2"><span>Discard the entire lab history.</span></label></fieldset>
     <button class="button primary" type="submit">Check my decision</button>
@@ -41,6 +46,11 @@
   <p class="eyebrow">Station 2 of 4</p><h2 id="diagnostics-title" tabindex="-1">Diagnostics review</h2>
   <p class="question">The lab reissued a traceable report for SIM-R-017. What does the whole packet support?</p>
   <dl class="packet" aria-label="Fictional case records"><div><dt>Dissolved gas analysis (DGA)</dt><dd>Reports for this unit show a change from its previous samples.</dd></div><div><dt>Service history</dt><dd>The latest sample follows a documented fluid-processing event.</dd></div><div><dt>Independent evidence</dt><dd>The owner’s protection event report is not yet available.</dd></div></dl>
+  <details class="record-sheet" data-evidence-detail><summary>Inspect the source records</summary>
+    <h3>Diagnostic evidence timeline <span class="mock-chip">Fictional</span></h3>
+    <dl class="record-lines"><div><dt>1 · LAB-079 baseline</dt><dd><strong>SIM-R-017</strong><span>Earlier same-unit report available</span></dd></div><div><dt>2 · SV-23 service history</dt><dd><strong>SIM-R-017</strong><span>Fluid processing recorded before latest sample</span></dd></div><div><dt>3 · LAB-102R corrected report</dt><dd><strong>SIM-R-017</strong><span>Trend change noted; protection event report not yet available</span></dd></div></dl>
+    <p class="record-cue">The sequence is evidence. It is not a diagnosis on its own.</p>
+  </details>
   <form data-decision hidden>
     <fieldset><legend>Choose your response</legend><label><input type="radio" name="diagnostics" value="0"><span>State that winding failure is confirmed.</span></label><label><input type="radio" name="diagnostics" value="1"><span>Close the review as healthy because the fluid was processed.</span></label><label><input type="radio" name="diagnostics" value="2"><span>Document the unit-linked trend and fluid event, then route the packet and missing report for specialist review.</span></label></fieldset>
     <button class="button primary" type="submit">Check my decision</button>
@@ -56,6 +66,11 @@
   <p class="eyebrow">Station 3 of 4</p><h2 id="repair-or-replace-title" tabindex="-1">Repair, refurbish or replace?</h2>
   <p class="question">What comparison can the owner actually rely on today?</p>
   <dl class="packet" aria-label="Fictional case records"><div><dt>Field service offer</dt><dd>Firm price for leak correction only; internal investigation is excluded.</dd></div><div><dt>Workshop offer</dt><dd>Includes a diagnostic stage. Refurbishment scope, outage and price depend on the findings.</dd></div><div><dt>Replacement offer</dt><dd>Budget quote with no confirmed delivery. The owner requires scope, outage assumptions and validation evidence.</dd></div></dl>
+  <details class="record-sheet" data-evidence-detail><summary>Inspect the source records</summary>
+    <h3>Offer comparison record <span class="mock-chip">Fictional</span></h3>
+    <dl class="record-lines"><div><dt>FS-08 · On-site service</dt><dd><strong>Leak correction only</strong><span>Internal diagnostics excluded; no validation of internal condition offered</span></dd></div><div><dt>WS-12 · Workshop</dt><dd><strong>Investigation; proposed refurbishment conditional</strong><span>Final scope, outage and acceptance evidence still to be agreed</span></dd></div><div><dt>RP-03 · Replacement</dt><dd><strong>Budget supply proposal</strong><span>Delivery not confirmed; contingency unresolved</span></dd></div></dl>
+    <p class="record-cue">Compare the scope and risk each offer covers before comparing its price.</p>
+  </details>
   <form data-decision hidden>
     <fieldset><legend>Choose your response</legend><label><input type="radio" name="repair-or-replace" value="0"><span>Compare what is actually included and request missing scope, outage, contingency and validation details.</span></label><label><input type="radio" name="repair-or-replace" value="1"><span>Select the lowest starting price as the least expensive overall option.</span></label><label><input type="radio" name="repair-or-replace" value="2"><span>Treat the replacement delivery date as booked.</span></label></fieldset>
     <button class="button primary" type="submit">Check my decision</button>
@@ -71,6 +86,11 @@
   <p class="eyebrow">Station 4 of 4</p><h2 id="return-records-title" tabindex="-1">Return-to-service dossier</h2>
   <p class="question">The owner chose workshop repair after receiving the missing scope. Can this revised case file be closed?</p>
   <dl class="packet" aria-label="Fictional case records"><div><dt>Approved work order</dt><dd>Revision C covers the component change. The service report says the change was performed.</dd></div><div><dt>Post-repair validation</dt><dd>The serial is correct, but the report cites superseded work order revision B.</dd></div><div><dt>Owner disposition</dt><dd>No asset-owner disposition or separate operating authorization is on record.</dd></div></dl>
+  <details class="record-sheet" data-evidence-detail><summary>Inspect the source records</summary>
+    <h3>Post-repair release file <span class="mock-chip">Fictional</span></h3>
+    <dl class="record-lines"><div><dt>WO-17 Rev C · Owner</dt><dd><strong>SIM-R-017 component replacement</strong><span>Approved scope</span></dd></div><div><dt>SR-44 · Workshop</dt><dd><strong>SIM-R-017 component replacement</strong><span>Work recorded as performed</span></dd></div><div><dt>VR-44 · Validation</dt><dd><strong>SIM-R-017; references WO-17 Rev B</strong><span>Mismatch with approved revision C; owner decision unsigned</span></dd></div></dl>
+    <p class="record-cue">A matching serial number does not cure a scope or revision mismatch.</p>
+  </details>
   <form data-decision hidden>
     <fieldset><legend>Choose your response</legend><label><input type="radio" name="return-records" value="0"><span>Close the case because the service report says the change was done.</span></label><label><input type="radio" name="return-records" value="1"><span>Reconcile validation against the approved scope and route the dossier for owner disposition.</span></label><label><input type="radio" name="return-records" value="2"><span>Treat the workshop’s handback as permission to energize.</span></label></fieldset>
     <button class="button primary" type="submit">Check my decision</button>
@@ -85,6 +105,17 @@
 </article>
   <section class="dossier" id="recap" aria-labelledby="recap-title"><p class="eyebrow">Debrief</p><h2 id="recap-title" tabindex="-1">What can the next team rely on?</h2>
     <p>Keep diagnosis, approved repair scope, post-repair validation and operating authorization distinct. A useful handoff says what the records support, what remains open, and who owns the next decision.</p>
+    <section class="memo" aria-labelledby="memo-title">
+      <p class="eyebrow">Optional transfer exercise · New case</p>
+      <h3 id="memo-title">Write the asset owner’s repair update</h3>
+      <p>A different fictional unit, SIM-R-029, has an approved repair scope at Rev D. Its signed workshop record identifies the correct serial and references Rev D. The post-repair validation summary references Rev C. The owner’s disposition and operating decision are open. Write two sentences for the owner’s asset record.</p>
+      <p>Draft your answer on paper or in your own notes. Nothing is entered or saved here.</p>
+      <details data-model-memo><summary>Compare with a model note</summary>
+        <blockquote>For SIM-R-029, the workshop record links completed work to the correct unit and approved Rev D scope. Ask the validation lead to reconcile the Rev C reference against Rev D, and keep the owner’s disposition and operating authorization open.</blockquote>
+        <p><strong>Check your note:</strong></p>
+        <ul><li>Identify the traceable evidence of work performed.</li><li>Name the validation mismatch and who should resolve it.</li><li>Do not treat workshop handback as clearance.</li></ul>
+      </details>
+    </section>
     <p>This path records practice only. It does not issue a certificate or signoff.</p>
     <a class="button" href="/learn/installation-path/">Explore the Installation Path →</a> <a class="button" href="/learn/factory-path/">Explore the Factory Path →</a>
   </section>
