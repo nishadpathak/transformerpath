@@ -226,7 +226,7 @@ window.__TP_EDUCATION__ = ${eduJson};
 </body>
 </html>`;
 
-  fs.writeFileSync('education.html', html);
+  fs.writeFileSync('education.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('education.html built (' + PROVIDERS.length + ' education providers)');
   PROVIDERS.filter(function (row) { return row.directory_publish === true; }).forEach(function (row) {
     const slug = String(row.id || '').replace(/^edu:/, '');

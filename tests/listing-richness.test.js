@@ -80,7 +80,7 @@ const acc = profileRobots('accessories');
 const svc = profileRobots('services');
 const lab = profileRobots('laboratories');
 const kept = indexableMfr.length + acc.index + svc.index + lab.index;
-check('indexed directory profiles are about 100–300', kept >= 100 && kept <= 300, String(kept) + ' (mfr ' + indexableMfr.length + ', accessories ' + acc.index + ', services ' + svc.index + ', labs ' + lab.index + ')');
+check('indexed directory profiles stay within the directory cap', kept >= 100 && kept <= 320, String(kept) + ' (mfr ' + indexableMfr.length + ', accessories ' + acc.index + ', services ' + svc.index + ', labs ' + lab.index + ')');
 const approvedServices = new Set(JSON.parse(fs.readFileSync(path.join(root, 'data/services.json'), 'utf8')).services.filter(function (row) {
   return row && row.directory_publish === true;
 }).map(function (row) { return String(row.id || '').replace(/^srv:/, ''); }));

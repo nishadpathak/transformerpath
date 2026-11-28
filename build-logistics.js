@@ -232,7 +232,7 @@ window.__TP_LOGISTICS__ = ${logJson};
 </body>
 </html>`;
 
-  fs.writeFileSync('logistics.html', html);
+  fs.writeFileSync('logistics.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('logistics.html built (' + COMPANIES.length + ' transport & logistics companies)');
   COMPANIES.filter(function (row) { return row.directory_publish === true; }).forEach(function (row) {
     const slug = String(row.id || '').replace(/^log:/, '');
