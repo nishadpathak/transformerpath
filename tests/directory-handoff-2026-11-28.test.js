@@ -14,7 +14,9 @@ function read(rel) { return fs.readFileSync(path.join(root, rel), 'utf8'); }
 
 const intel = JSON.parse(read('data/manufacturer-intel.json'));
 const acutran = intel.companies.find(function (row) { return row.slug === 'acutran-transformers'; });
-check('Acutran keeps the supplied range and voltage', acutran && acutran.stated_profile && acutran.stated_profile.kva_range === '10 VA - 3 MVA' && acutran.stated_profile.max_voltage_kv === '34.5');
+const stated = JSON.parse(read('data/stated-profiles.json'));
+check('Acutran keeps the supplied range and voltage', stated['acutran-transformers'] && stated['acutran-transformers'].kva_range === '10 VA - 3 MVA' && stated['acutran-transformers'].max_voltage_kv === '34.5');
+check('company pages read the stated-profile file', read('build-company-pages.js').indexOf('data/stated-profiles.json') >= 0);
 const acutranPage = read('manufacturers/acutran-transformers/index.html');
 check('Acutran page shows the stated block', acutranPage.indexOf('Stated on the company site') >= 0 && acutranPage.indexOf('34.5 kV') >= 0 && acutranPage.indexOf('tp-prov-tick') < 0);
 

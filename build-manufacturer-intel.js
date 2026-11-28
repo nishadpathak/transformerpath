@@ -397,6 +397,18 @@ Object.keys(censusByName).forEach((name) => {
     if (hit.tier === 'pro') { rec.commercial_status = 'SUPPLIER_PRO'; rec.featured = true; rec.listing_tier = 'pro'; rec.verified = true; }
     else if (hit.tier === 'verified') { rec.commercial_status = 'VERIFIED'; rec.featured = true; rec.listing_tier = 'verified'; rec.verified = true; }
   } catch (e) { /* overlay optional */ }
+  try {
+    const stated = JSON.parse(fs.readFileSync('data/stated-profiles.json', 'utf8'))[rec.slug];
+    if (stated && typeof stated === 'object') {
+      rec.stated_profile = stated;
+      const drop = [];
+      if (stated.product_types) drop.push('Classified transformer product types');
+      if (stated.max_voltage_kv) drop.push('Maximum voltage rating');
+      if (stated.kva_range) drop.push('Maximum unit MVA / rating');
+      if (stated.certifications && stated.certifications.length) drop.push('Standards compliance (IEC/IEEE) & ISO certifications');
+      if (rec.missing_fields) rec.missing_fields = rec.missing_fields.filter(function (item) { return drop.indexOf(item) < 0; });
+    }
+  } catch (e) { /* sidecar is optional */ }
   out.push(rec);
 });
 

@@ -23,6 +23,10 @@ const fs = require('fs');
 const tpAff = require('./lib/travelpayouts');
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
+const STATED_PROFILES = (function () {
+  try { return JSON.parse(fs.readFileSync('data/stated-profiles.json', 'utf8')); }
+  catch (e) { return {}; }
+})();
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 const { evidenceBadge, facilityBadge } = require('./lib/provenance-badge');
@@ -668,7 +672,7 @@ function page(r, slug) {
     (typeList.length ? '<h2>Capabilities</h2><div style="margin:4px 0 8px">' + typeHtml + '</div>' : '') +
     (tierTable ? '<h2>Indicative capability data</h2>' + tierTable : '') +
     manufacturerSpecs.renderHtml(SPEC_BY_SLUG[slug]) +
-    require('./lib/stated-profile').manufacturerHtml(intelRec && intelRec.stated_profile) +
+    require('./lib/stated-profile').manufacturerHtml(STATED_PROFILES[slug] || (intelRec && intelRec.stated_profile)) +
     (comps.length ? '<h2>Related components</h2><div>' + compLinks + '</div>' : '') +
     (apps.length ? '<h2>Relevant applications</h2><div>' + appLinks + '</div>' : '') +
     '<h2>Markets</h2><div>' + countryLink + (cityHtml ? ' ' + cityHtml : '') + (marketLink ? ' ' + marketLink : '') + '</div>' +
