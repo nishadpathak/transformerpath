@@ -243,6 +243,7 @@ window.__TP_EDUCATION__ = ${eduJson};
       '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../education.html">Training</a> › ' + esc(row.provider_name) + '</nav>' +
       '<h1>' + esc(row.provider_name) + '</h1>' +
       '<p>' + esc(row.description || '') + '</p>' +
+      require('./lib/stated-profile').extraFacts(row) +
       '<p>Location: ' + esc(loc || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
       (row.verification_source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.verification_source) + '. Checked ' + esc(row.verification_date || '—') + '.</p>' : '') +
       '</main>\n' + FOOT + '\n</body></html>\n';

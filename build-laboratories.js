@@ -108,13 +108,16 @@ function profileRecord(lab) {
   const rec = lab.public_record;
   const loc = esc([lab.city, lab.country].filter(Boolean).join(', '));
   const web = lab.website ? ' · <a href="' + esc(lab.website) + '">Official website</a>' : '';
+  const extras = require('./lib/stated-profile').extraFacts(lab);
   if (!rec) {
     return '<p>Unclaimed listing. Accreditation is not claimed.</p>' +
       '<p>' + esc(lab.description || '') + '</p>' +
+      extras +
       '<p>' + loc + web + '</p>';
   }
   let html = '<p>Unclaimed directory listing. The facts below are copied from the company\'s public website. Checked ' + esc(rec.checked || lab.last_verified || '') + '.</p>';
   html += '<p>' + esc(lab.description || '') + '</p>';
+  html += extras;
   html += '<p>' + loc + web + '</p>';
   (rec.sections || []).forEach(function (section) {
     html += '<h2 style="font-size:1.15rem;margin:22px 0 8px">' + esc(section.heading || '') + '</h2>';
