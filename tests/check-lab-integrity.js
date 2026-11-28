@@ -302,6 +302,18 @@ for (const [path, next] of [['installation', 'repair'], ['repair', 'installation
     page.includes('data-model-memo') && page.includes('Nothing is entered or saved here.'));
 }
 
+const repairsRoute = '/learn/repair-path/components/';
+const libraryFile = repairsRoute.slice(1) + 'index.html';
+const repairLibrary = readFile(libraryFile) || '';
+check('Component Repair Library is linked, canonical and dated',
+  (readFile('learn/repair-path/index.html') || '').includes('href="' + repairsRoute + '"') &&
+  repairLibrary.includes('href="https://transformerpath.com' + repairsRoute + '"') &&
+  !!dateCache.pages?.[libraryFile]);
+check('All 26 component families have scope and evidence prompts, not instructions',
+  (repairLibrary.match(/data-component/g) || []).length === 26 &&
+  (repairLibrary.match(/<dt>Evidence to request<\/dt>/g) || []).length === 26 &&
+  repairLibrary.includes('Scoping reference, not field instructions.'));
+
 /* ── Summary ─────────────────────────────────────────────── */
 console.log('\n=== SUMMARY ===');
 if (warnings.length) {
