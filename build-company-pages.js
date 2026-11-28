@@ -668,6 +668,7 @@ function page(r, slug) {
     (typeList.length ? '<h2>Capabilities</h2><div style="margin:4px 0 8px">' + typeHtml + '</div>' : '') +
     (tierTable ? '<h2>Indicative capability data</h2>' + tierTable : '') +
     manufacturerSpecs.renderHtml(SPEC_BY_SLUG[slug]) +
+    require('./lib/stated-profile').manufacturerHtml(intelRec && intelRec.stated_profile) +
     (comps.length ? '<h2>Related components</h2><div>' + compLinks + '</div>' : '') +
     (apps.length ? '<h2>Relevant applications</h2><div>' + appLinks + '</div>' : '') +
     '<h2>Markets</h2><div>' + countryLink + (cityHtml ? ' ' + cityHtml : '') + (marketLink ? ' ' + marketLink : '') + '</div>' +

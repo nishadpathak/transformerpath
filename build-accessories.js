@@ -125,6 +125,7 @@ function page(s) {
     (s.founded_year ? '<tr><th>Founded</th><td>' + esc(String(s.founded_year)) + '</td></tr>' : '') +
     (s.evidence_source ? '<tr><th>Primary evidence citation</th><td><span style="font-size:.85rem;color:var(--muted)">' + esc(s.evidence_source) + '</span>' + (evidenceUrl ? ' <a href="' + esc(evidenceUrl) + '" target="_blank" rel="noopener">Open source ↗</a>' : '') + '</td></tr>' : '') +
     (s.source_tier ? '<tr><th>Source tier</th><td><span class="tpill" style="color:#10b981;border-color:rgba(16,185,129,.4)">' + esc(s.source_tier) + '</span></td></tr>' : '') +
+    require('./lib/stated-profile').accessoryRows(s) +
     '<tr><th>Provenance</th><td>' + (directoryBadge(s) || '—') + '</td></tr>' +
     '</table>' +
     '<p style="font-size:.78rem;color:var(--muted);margin-top:8px">Directory entries are informational supplier listings and do not imply verification, endorsement or commercial affiliation. Verification reflects a website check on the date recorded; always carry out your own due diligence before a commercial decision.</p>' +
