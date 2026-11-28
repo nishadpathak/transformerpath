@@ -105,3 +105,13 @@ for (const slug of ['australia','south-america','gcc','europe']) {
   assert.doesNotMatch(fs.readFileSync('markets/' + slug + '/index.html','utf8'), /id="bid-readiness"/);
 }
 console.log('North America bid checklist: local-only controls and RFQ routes passed');
+
+const quoteDelivery = northAmerica.split('aria-labelledby="quote-delivery"')[1]?.split('</section>')[0];
+assert.ok(quoteDelivery, 'North America quote milestones exist');
+assert.equal((quoteDelivery.match(/<li>/g) || []).length, 4);
+assert.match(quoteDelivery, /written release to manufacture/);
+assert.match(quoteDelivery, /Ship date versus site date/);
+assert.match(quoteDelivery, /historical examples, not open tenders/);
+for (const [,url] of buyerGuides.guides['north-america'].deliveryExamples) assert.ok(quoteDelivery.includes('href="'+url+'"'));
+for (const slug of ['australia','south-america']) assert.doesNotMatch(fs.readFileSync('markets/'+slug+'/index.html','utf8'), /id="quote-delivery"/);
+console.log('North America quote milestones: four comparable stages and two historical source documents passed');
