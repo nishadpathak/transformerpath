@@ -74,6 +74,9 @@ function scan(file) {
     for (const s of STALE) {
       if (!s.re.test(line)) continue;
       if (isPhoneFalsePositive(line, s.label)) continue;
+      // Exhibitor-list ids such as exhid=709 sit in the event-badge catalog.
+      // That catalog also names manufacturers, so a one-line embed is not a census count.
+      if (line.indexOf('tp-event-badges-data') !== -1 || line.indexOf('exhibitor-details.cfm') !== -1 || line.indexOf('exhibitorlist') !== -1) continue;
       // Reconciliation / migration docs
       if (/911\s*→\s*906|911-to-906|from_count.:\s*911|reconciliation/.test(line)) continue;
       // Must look like manufacturer-count context OR be a KPI field still at 911/709/1002
