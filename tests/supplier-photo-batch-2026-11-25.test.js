@@ -19,7 +19,7 @@ const today = '2026-11-25';
 const slugs = [
   'accord-transformer-and-switchgear-ltd', 'sruti-copper-pvt-ltd', 'hetvi-enterprise',
   'impedance-electrical-power-pvt-ltd', 'phitech-solutions', 'prabha-bidyut-opc-pvt-ltd',
-  'powerstar-electricals-limited', 'duraflux-transformers', 'urja-mac',
+  'duraflux-transformers', 'urja-mac',
   'sansion-power-electric-co-ltd', 'hitech-insulation-chennai', 'saffron-transformer-components-pvt-ltd',
   'antelp-corporation-private-limited'
 ];
