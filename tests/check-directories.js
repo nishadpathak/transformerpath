@@ -44,6 +44,15 @@ function companyFromLabel(label) {
 }
 
 function distinctAllowed(directory, issue) {
+  if (issue.type === 'duplicate-host-prefix') {
+    const got = issue.names.map(compactName).sort();
+    return (integrity.distinct_host_prefixes || []).some(function (entry) {
+      if (entry.directory !== directory || !entry.checked || !entry.reason) return false;
+      const listed = (entry.names || []).map(compactName).filter(Boolean).sort();
+      if (listed.length !== got.length) return false;
+      return listed.every(function (name, i) { return name === got[i]; });
+    });
+  }
   if (issue.type !== 'duplicate-name') return false;
   const got = issue.names.map(companyFromLabel).map(compactName).sort();
   return (integrity.distinct_names || []).some(function (entry) {

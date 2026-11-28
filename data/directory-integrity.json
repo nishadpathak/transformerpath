@@ -261,22 +261,12 @@
     {
       "directory": "manufacturers",
       "name": "GETRA Power",
-      "country": "Colombia",
+      "country": "Italy",
       "field": "city",
       "label": "unknown",
-      "checked": "2026-10-14",
-      "source": null,
-      "note": "The stored URL was a third-party news article, not a company site. City was not on that page. Left empty."
-    },
-    {
-      "directory": "manufacturers",
-      "name": "GETRA Power",
-      "country": "Colombia",
-      "field": "website",
-      "label": "cleared_not_official",
-      "checked": "2026-10-14",
-      "source": "https://www.lenergygroup.com/getra-power-afina-su-estrategia-sobre-latinoamerica-para-posicionarse-como-lider-en-transformadores-de-potencia-y-de-distribucion/",
-      "note": "News article used as the company website. Cleared. No official replacement verified."
+      "checked": "2026-11-28",
+      "source": "https://www.getra.it/",
+      "note": "The company site does not state a separate city for this listing. The public country is Italy."
     },
     {
       "directory": "manufacturers",
@@ -6337,6 +6327,22 @@
       "checked": "2026-11-14",
       "source": "https://www.actom.co.za",
       "note": "Official site checked 2026-11-14. No single city is stated for this group listing."
+    }
+  ],
+  "distinct_host_prefixes": [
+    {
+      "directory": "manufacturers",
+      "names": ["Getra", "GETRA Power"],
+      "checked": "2026-11-28",
+      "reason": "GETRA Power stays a separate profile from Getra. Both use the official Getra site. The listing is not merged.",
+      "source": "https://www.getra.it/"
+    },
+    {
+      "directory": "manufacturers",
+      "names": ["ABB", "ABB INDIA LIMITED"],
+      "checked": "2026-11-28",
+      "reason": "The generic ABB listing and ABB India stay separate profiles. Both official sites are on abb.com.",
+      "source": "https://www.abb.com/"
     }
   ],
   "distinct_names": [
