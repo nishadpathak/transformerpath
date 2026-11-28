@@ -273,6 +273,31 @@ check('Insulation and FAT advance to the next practical stations',
   (readFile('learn/insulation-assembly/index.html') || '').includes('href="/learn/factory-path/tank/">Next practice') &&
   (readFile('learn/factory-path/fat/index.html') || '').includes('href="/learn/factory-path/handover/">Next practice'));
 
+/* ── Installation and Repair Paths ────────────────────── */
+console.log('\n=== FIELD PRACTICE PATHS ===');
+const learnEntry = readFile('learn.html') || '';
+const fieldEngine = readFile('learn/field-practice/field.js') || '';
+const fieldCss = readFile('learn/field-practice/field.css') || '';
+const dateCache = JSON.parse(readFile('data/sitemap-content-dates.json') || '{}');
+check('Field practice uses path-specific browser-only progress and no network calls',
+  fieldEngine.includes("'tpFieldPractice:v1:' + root.dataset.path") &&
+  fieldEngine.includes('event.preventDefault()') && fieldCss.includes('.dossier') &&
+  !/fetch\s*\(|XMLHttpRequest|sendBeacon|innerHTML/.test(fieldEngine));
+for (const [path, next] of [['installation', 'repair'], ['repair', 'installation']]) {
+  const url = '/learn/' + path + '-path/';
+  const file = url.slice(1) + 'index.html';
+  const page = readFile(file) || '';
+  check(path + ' is linked from TP Learn and Factory Path, with a dated canonical',
+    learnEntry.includes('href="' + url + '"') && pathMap.includes('href="' + url + '"') &&
+    page.includes('href="https://transformerpath.com' + url + '"') &&
+    /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dateCache.pages?.[file] || ''));
+  check(path + ' has four stations, twelve options, worked cases and a sister path',
+    (page.match(/data-stop=/g) || []).length === 4 &&
+    (page.match(/type="radio"/g) || []).length === 12 &&
+    (page.match(/data-worked data-answer="[012]"/g) || []).length === 4 &&
+    page.includes('Simulation only.') && page.includes('href="/learn/' + next + '-path/"'));
+}
+
 /* ── Summary ─────────────────────────────────────────────── */
 console.log('\n=== SUMMARY ===');
 if (warnings.length) {
