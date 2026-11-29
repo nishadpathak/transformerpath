@@ -96,7 +96,7 @@ click({
   preventDefault: function () { prevented = true; }
 });
 setTimeout(function () {
-  check('a click follows the tenders Payment Link', prevented && locations.length === 1 && locations[0] === pay.LINKS.csv_tenders.url);
+  check('a click opens checkout-continue for the tenders CSV', prevented && locations.length === 1 && locations[0] === '/checkout/?product=csv_tenders');
   check('the click does not use the anchor href', html.indexOf('href="' + pay.LINKS.csv_tenders.url) === -1);
   if (failed) {
     console.error(failed + ' data page check(s) failed');

@@ -101,6 +101,7 @@ function page(s) {
     (tpmFor(slug) ? '<p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(tpmFor(slug)) + '">' + esc(tpmFor(slug)) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
     '<div class="evmeta"><span><b>Country</b> ' + esc(s.country) + '</span>' + (s.state ? '<span><b>State</b> ' + esc(s.state) + '</span>' : '') + (s.city ? '<span><b>City</b> ' + esc(s.city) + '</span>' : '') + (s.website ? '<span><a href="' + esc(s.website) + '" target="_blank" rel="noopener" style="color:var(--accent)">Official website ↗</a></span>' : '') + (s.email ? '<span><b>Email</b> ' + esc(s.email) + '</span>' : '') + '</div>' +
     '<p class="lead">' + esc(s.description) + '</p>' +
+    require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: s.name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
     exhibitorTags.block(exhibitorTags.forSlug(slug), { claim: true }) +
     ((s.categories && s.categories.length) ? '<h2>Product categories</h2><div style="margin:4px 0 8px">' + catPills(s.categories) + '</div>' : '') +
     compLinks(s) +
