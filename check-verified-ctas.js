@@ -246,14 +246,8 @@ async function audit() {
   // The 16 Oct 2026 manufacturer retirement took the live census under 900.
   if (profiles.pages < 890) violations.push('only ' + profiles.pages + ' profile pages carry the CTA');
   // Plant-alias collapse hides seven census rows, so the rendered board sits below the census floor.
-  const countryLinks = (boardHtml(page).match(/href="\/manufacturers\/[a-z0-9-]+\.html"/g) || []).length;
-  if (board.rows >= 880) {
-    if (client.rows < board.rows) violations.push('live directory rendered ' + client.rows + ' makers, board has ' + board.rows);
-  } else if (countryLinks >= 40 && client.rows >= 880) {
-    /* The index links to the country pages. The directory script still renders the claim and verified CTAs. */
-  } else {
-    violations.push('only ' + board.rows + ' directory rows carry the CTA');
-  }
+  if (board.rows < 880) violations.push('only ' + board.rows + ' directory rows carry the CTA');
+  if (client.rows < board.rows) violations.push('live directory rendered ' + client.rows + ' makers, board has ' + board.rows);
   return { violations: violations, pages: profiles.pages, rows: board.rows, liveRows: client.rows };
 }
 

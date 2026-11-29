@@ -619,12 +619,19 @@ function renderManufacturers(html) {
     const slug = String(country || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     return slug ? '/manufacturers/' + slug + '.html' : '';
   };
+  const makerRow = (m) => {
+    if (/^Served by/i.test(m[0])) return `<div class="mk-row"><span class="note">${esc(m[0])}</span></div>`;
+    const slug = paySlug(m[0]);
+    const nameInner = csl(m) ? `<a class="prof" href="/manufacturers/${csl(m)}/" style="color:var(--accent);font-weight:700">${esc(m[0])}</a>` : `<b>${esc(m[0])}</b>`;
+    const badges = eventBadges.htmlFor({ slug: slug, name: m[0] });
+    return `<div class="mk-row"><span class="mk-name">${nameInner}${badges}</span>${vbadge(m, slug)}${verifyCtas(m[0], slug)}</div>`;
+  };
   const countryCard = (c, label) => {
     const shown = visibleMakers(c.makers);
     const real = shown.filter((m) => !/^Served by/i.test(m[0])).length;
     const href = countryHref(c.country);
-    const link = href ? `<a href="${href}">${esc(label)} manufacturers</a>` : esc(label);
-    return `<div class="ctry-card"><div class="ctry-head"><span class="flag">${esc(c.flag)}</span><h3>${link}</h3><span class="cnt">${real} maker${real !== 1 ? 's' : ''}</span></div><p style="margin:8px 0 0;font-size:.85rem">${href ? `<a href="${href}" style="color:var(--accent);font-weight:700">Open the country page</a>` : ''}</p></div>`;
+    const link = href ? `<a href="${href}">${esc(label)}</a>` : esc(label);
+    return `<div class="ctry-card"><div class="ctry-head"><span class="flag">${esc(c.flag)}</span><h3>${link}</h3><span class="cnt">${real} maker${real !== 1 ? 's' : ''}</span></div>` + shown.map(makerRow).join('') + '</div>';
   };
   const board = regions.filter((rg) => groups[rg]).map((region) =>
     `<div class="region-h">${esc(region)}</div>` + groups[region].map((c) => countryCard(c, c.country)).join('')).join('') +
