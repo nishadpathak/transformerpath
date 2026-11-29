@@ -810,4 +810,15 @@ try {
 })('manufacturers');
 // Slug manifest so other builders can link a maker -> its company entity page,
 // and know which company pages are indexable (vs noindex,follow).
-fs.writeFileSync('data/company-slugs.json', JSON.stringify(Object.keys(records).map(function (k) { const r = records[k]; return { name: r.name, slug: r.slug, country: r.country, indexable: listingRichness.manufacturerIndexable(r) }; }), null, 2));
+const slugManifest = Object.keys(records).map(function (k) { const r = records[k]; return { name: r.name, slug: r.slug, country: r.country, indexable: listingRichness.manufacturerIndexable(r) }; });
+const seenSlug = {};
+slugManifest.forEach(function (row) { seenSlug[row.slug] = true; });
+try {
+  const batchMakers = JSON.parse(fs.readFileSync('data/manufacturer-listings.json', 'utf8'));
+  (batchMakers.companies || []).forEach(function (row) {
+    if (!row || !row.slug || seenSlug[row.slug]) return;
+    seenSlug[row.slug] = true;
+    slugManifest.push({ name: row.name, slug: row.slug, country: row.country || '', indexable: false });
+  });
+} catch (e) { /* listings file is optional */ }
+fs.writeFileSync('data/company-slugs.json', JSON.stringify(slugManifest, null, 2));
