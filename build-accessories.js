@@ -157,6 +157,8 @@ console.log('accessory supplier entity pages:', built, '| index,follow:', rich, 
 
 fs.writeFileSync('data/accessories-meta.json', JSON.stringify({ total: indexable, categories: CATEGORIES }, null, 2));
 
+const { accessoryCrawlLinks } = require('./lib/accessory-crawl-links');
+
 /* ── Embed accessories data inline in the /accessories index so it paints with
  * no fetch round-trip (removes the empty-list flash). The interactive category
  * filter + search still run, but as soon as the page loads, not after a JSON
@@ -174,6 +176,9 @@ fs.writeFileSync('data/accessories-meta.json', JSON.stringify({ total: indexable
       row.public_slug = accessoryPublicSlug(row);
     });
     const json = scrubLegacyLabels(JSON.stringify(publicDoc)).replace(/<\/script/gi, '<\\/script');
+    const crawl = accessoryCrawlLinks((publicDoc.suppliers || []).filter(function (row) {
+      return row.public_slug && fs.existsSync('accessories/' + row.public_slug + '/index.html');
+    }));
     if (/never_contact|do_not_contact/i.test(json)) throw new Error('outreach flag leaked into accessories.html');
     const marker = "<script src='data/accessories.json'";
     let s = fs.readFileSync('accessories.html', 'utf8');
@@ -186,6 +191,7 @@ fs.writeFileSync('data/accessories-meta.json', JSON.stringify({ total: indexable
     // Replace the fetch with the inline data (guard against re-application).
     s = s.replace(/fetch\('data\/accessories\.json'\)\.then\(function\(r\)\{return r\.json\(\);\}\)/, 'Promise.resolve(window.__TP_ACCESSORIES__)');
     // Insert the data block immediately before the app IIFE.
+    s = s.replace(/<div id="accList">[\s\S]*?<\/div>/, '<div id="accList">' + crawl + '</div>');
     s = s.replace(/(<script>\s*\(function\(\)\{[\s\S]*?document\.getElementById\('accSearch'\)\.addEventListener)/, inject + badgeMount + '$1');
     fs.writeFileSync('accessories.html', s);
     console.log('accessories.html wrote (inline data, no fetch round-trip)');
