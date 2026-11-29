@@ -16,6 +16,6 @@ check(html.indexOf('id="eventsUpcomingHeading"') !== -1 && html.indexOf('>Upcomi
 check(html.indexOf('function isLiveNow(ev)') !== -1, 'live dates use a date check');
 check(html.indexOf("ev.date_status !== 'CONFIRMED'") !== -1, 'unconfirmed events are not live');
 check(html.indexOf('Showing ${live.length} live now · ${upcoming.length} upcoming') !== -1, 'count names both groups');
-check(/<!--SSR:events-count-->\s*Showing \d+ upcoming events/.test(html), 'prerender count line stays for the existing regression');
+check(/<!--SSR:events-count-->\s*Showing \d+ live now · \d+ upcoming/.test(html), 'prerender count names live and upcoming');
 if (failed) process.exit(1);
 console.log('events split checks passed');

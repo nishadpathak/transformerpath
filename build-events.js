@@ -52,9 +52,10 @@ const ALL = (CANON.canonical_editions || []).map((e) => {
 
 function isPast(ev) { return !!(ev.end && ev.end < TODAY); }
 function travelBlock(ev) {
-  if (!allowsCalendar(ev) || !ev.city) return '';
+  if (isPast(ev) || !allowsCalendar(ev) || !ev.city) return '';
+  const travelSlug = ev.travel_sub || (ev.id === 'step-power-transformers-2027' ? ev.series_slug : (ev.id || ev.series_slug));
   return tpAff.eventWidgets({
-    slug: ev.series_slug || ev.id,
+    slug: travelSlug,
     city: ev.city,
     checkIn: ev.start,
     checkOut: ev.end,
@@ -261,21 +262,15 @@ function shell(title, desc, canonical, body, ld, eventId, flags) {
   flags = flags || {};
   const badge = eventId ? paidListings.featuredEventHtml(eventId, PAID_LISTINGS) : '';
   const withBadge = badge && body.indexOf('</h1>') >= 0 ? body.replace('</h1>', '</h1>' + badge) : (badge + body);
-  const pay = paidListings.featuredEventPayHtml({
+  const pay = flags.past ? '' : paidListings.featuredEventPayHtml({
     eventId: eventId || '',
+    label: 'Organiser? Feature this event, $299',
     formHref: '../../events.html#submit-event',
     className: 'btn btn-amber btn-sm',
     style: 'margin:0 8px 8px 0'
   });
-  /* An online session has no exhibitor floor. The $399 control is an unpaid
-   * offer, so it is omitted. A paid Featured Event badge still renders. */
-  const exhibitorInquiry = flags.online ? '' : paidListings.featuredExhibitorInquiryHtml({
-    eventId: eventId || '',
-    className: 'btn btn-outline'
-  });
-  const offerLine = flags.online
-    ? 'Feature this event on TransformerPath — Featured Event is $299 per event.'
-    : 'Feature your company on TransformerPath — Featured Event is $299 per event. Featured Exhibitor is planned at $399 per event; checkout is not open.';
+  const exhibitorInquiry = '';
+  const offerLine = 'Organiser? Feature this event, $299. Featured Exhibitor checkout is not open.';
   const robots = flags.noindex ? 'noindex,follow' : 'index,follow';
   const role = flags.role ? ' data-tp-event-role="' + esc(flags.role) + '"' : '';
   const eid = flags.eventId ? ' data-tp-event-id="' + esc(flags.eventId) + '"' : '';
@@ -291,10 +286,10 @@ function shell(title, desc, canonical, body, ld, eventId, flags) {
     '<style>.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 90px}.c-wrap h1{font-size:1.8rem;color:var(--ink)}.c-wrap .lead{color:var(--muted)}.c-wrap h2{font-size:1.2rem;margin-top:22px}.c-wrap p{overflow-wrap:anywhere}.evmeta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.92rem}.event-visit{margin:16px 0 20px;padding:16px 18px;border-inline-start:3px solid var(--accent);scroll-margin-top:6rem}.c-wrap .event-visit h2{margin:0 0 8px}.event-visit p{margin:0 0 12px}.event-visit-actions{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}.event-visit-actions a,.event-visit summary{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;line-height:1.3}.event-visit summary{display:list-item;padding-top:13px;cursor:pointer;color:var(--accent);font-weight:700}.event-visit [hidden]{display:none}.event-visit a:focus-visible,.event-visit summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#ep-shanghai-exhibitors{scroll-margin-top:6rem}@media(max-width:500px){.event-visit-actions{align-items:stretch;flex-direction:column}.event-visit-actions a{justify-content:center;text-align:center}}</style>' +
     (ld || '') +
     '</head>\n<body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap"' + role + eid + '>' + withBadge +
-    '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px">' +
+    (flags.past ? '' : ('<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px">' +
     '<div style="font-size:.8rem;color:var(--muted);margin-bottom:12px">' + offerLine + '</div>' +
     pay +
-    exhibitorInquiry + '</div>' +
+    exhibitorInquiry + '</div>')) +
     '<p style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:12px"><a href="../../events.html">Events</a> · <a href="../../exhibitions.html">Exhibitions</a></p>' +
     '</main>\n' + FOOT + '\n<script src="../../analytics.js?v=2" defer></script>\n</body>\n</html>';
 }
@@ -374,7 +369,7 @@ Object.keys(groups).forEach((slug) => {
       '<span><b>Organiser</b> ' + esc(ev.organiser || nullText()) + '</span>' +
       hoursHtml(ev) + attendanceHtml(ev) + '</div>' +
       (ev.official_url ? '<p><a href="' + esc(ev.official_url) + '">Official site</a></p>' : '<p>Official site: ' + esc(nullText()) + '</p>') +
-      (allowsCalendar(ev) && ev.end >= TODAY ? '<p><a href="../../events/ics/' + esc(ev.id) + '.ics">Add to calendar</a></p>' : '') +
+      (allowsCalendar(ev) && ev.end >= TODAY ? '<p><a href="../../events/ics/' + esc(ev.id) + '.ics" download="' + esc(ev.id) + '.ics">Add to calendar</a></p>' : '') +
       travelBlock(ev) + visitorGuideBlock(ev) +
       '<p>' + esc(ev.description || '') + '</p>' +
       notesHtml(ev) +
@@ -410,7 +405,7 @@ Object.keys(groups).forEach((slug) => {
       edBody,
       ldScript(edUrl, edCrumbs, eventInput),
       ev.id,
-      { role: 'edition', eventId: ev.id, noindex: noindex, online: schema.isOnlineEvent(ev),
+      { role: 'edition', eventId: ev.id, noindex: noindex, online: schema.isOnlineEvent(ev), past: pastEd,
         alternates: stepGuide ? stepLocale.alternateTags() : '' }
     ));
     if (stepGuide) {
@@ -444,6 +439,26 @@ Object.keys(regions).forEach((r) => {
   const slug = r.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   fs.writeFileSync('events/calendar-' + slug + '.ics', calendarIcs(regions[r], 'TransformerPath — ' + r));
 });
+
+const pastEvents = ALL.filter((ev) => ev.end && ev.end < TODAY && ev.research_status !== 'REJECTED_NO_EVIDENCE')
+  .sort((a, b) => String(b.end).localeCompare(String(a.end)) || String(b.start || '').localeCompare(String(a.start || '')));
+const pastItems = pastEvents.map((ev) => {
+  const place = [ev.city, ev.country].filter(Boolean).join(', ');
+  return '<li><a href="../' + esc(ev.id) + '/">' + esc(ev.name) + '</a> — ' + esc(dateLine(ev)) + (place ? ', ' + esc(place) : '') + '</li>';
+}).join('');
+const pastBody = '<nav style="font-size:.8rem"><a href="../../events.html">Events</a> › Past events</nav>' +
+  '<h1>Past events</h1>' +
+  '<p class="lead">Ended editions, newest first. Each edition page stays available.</p>' +
+  '<ul>' + pastItems + '</ul>';
+writePage('events/past/index.html', shell(
+  'Past events | TransformerPath',
+  'Ended transformer industry events on TransformerPath, newest first.',
+  'https://transformerpath.com/events/past/',
+  pastBody,
+  '',
+  '',
+  { role: 'archive', past: true }
+));
 
 /* Old public slugs 301. Do not also publish an HTML copy: two pages for
    one series is the duplicate the redirect exists to remove. */
