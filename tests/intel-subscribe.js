@@ -19,7 +19,8 @@ function has(html, needle) { return html.indexOf(needle) !== -1; }
   check(has(intel, needle), 'intel box has ' + needle);
 });
 check(!has(intel, 'functions/watchlist-subscribe'), 'intel box does not call the watchlist function');
-check(has(subscribe, 'form-notify.js') && has(subscribe, "if(!r.ok) throw new Error('Failed')") && has(subscribe, 'briefError'), 'Daily Brief shows thanks only after a successful post');
+const briefForm = (subscribe.match(/<form\b[^>]*id="briefForm"[\s\S]*?<\/form>/) || [''])[0];
+check(has(subscribe, 'form-notify.js') && has(subscribe, "if(!r.ok) throw new Error('Failed')") && has(subscribe, 'briefError') && briefForm.indexOf('id="success"') === -1 && subscribe.indexOf('id="success"') > subscribe.indexOf('id="briefForm"'), 'Daily Brief shows thanks only after a successful post, outside the hidden form');
 check(has(intel, '/form-notify.js') && has(intel, "if(!r.ok) throw new Error('Failed')") && has(intel, 'intelBriefError'), 'intel box shows thanks only after a successful post');
 const listCompany = fs.readFileSync(path.join(root, 'list-company.html'), 'utf8');
 check(has(listCompany, 'form-notify.js') && has(listCompany, "if(!r.ok) throw new Error('Failed')") && has(listCompany, 'lcError') && !has(listCompany, '.then(done).catch(done)'), 'list-company keeps the form when the post fails');
