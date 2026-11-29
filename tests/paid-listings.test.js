@@ -488,7 +488,7 @@ async function main() {
   }
   jsHitsExhibitor('.', exhibitorHits);
   check('exhibitor payment link URL lives in that same constant', exhibitorHits.length === 1 && exhibitorHits[0] === './lib/paid-listings.js', exhibitorHits.join(','));
-  ['events.html', 'pricing.html', 'sponsor.html'].forEach(function (file) {
+  ['events.html', 'pricing.html', 'sponsor.html', 'exhibitions.html'].forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
     check(file + ' shows an exhibitor inquiry without a payment link', html.includes('Ask about Featured Exhibitor') && !html.includes('/checkout/?product=featured_exhibitor') && !html.includes(exhibitorLink));
   });
