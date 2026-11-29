@@ -615,36 +615,20 @@ function renderManufacturers(html) {
   DATA.forEach((c) => { c.makers = c.makers.slice().sort((a, b) => naturalCompare(sortName(a[0]), sortName(b[0]))); });
   Object.keys(groups).forEach((rg) => { groups[rg].sort((a, b) => compareCountries(a.country, b.country)); });
 
+  const countryHref = (country) => {
+    const slug = String(country || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return slug ? '/manufacturers/' + slug + '.html' : '';
+  };
+  const countryCard = (c, label) => {
+    const shown = visibleMakers(c.makers);
+    const real = shown.filter((m) => !/^Served by/i.test(m[0])).length;
+    const href = countryHref(c.country);
+    const link = href ? `<a href="${href}">${esc(label)} manufacturers</a>` : esc(label);
+    return `<div class="ctry-card"><div class="ctry-head"><span class="flag">${esc(c.flag)}</span><h3>${link}</h3><span class="cnt">${real} maker${real !== 1 ? 's' : ''}</span></div><p style="margin:8px 0 0;font-size:.85rem">${href ? `<a href="${href}" style="color:var(--accent);font-weight:700">Open the country page</a>` : ''}</p></div>`;
+  };
   const board = regions.filter((rg) => groups[rg]).map((region) =>
-    `<div class="region-h">${esc(region)}</div>` + groups[region].map((c) => {
-      const shown = visibleMakers(c.makers);
-      const real = shown.filter((m) => !/^Served by/i.test(m[0])).length;
-      return `<div class="ctry-card"><div class="ctry-head"><span class="flag">${esc(c.flag)}</span><h3>${esc(c.country)}</h3><span class="cnt">${real} maker${real !== 1 ? 's' : ''}</span></div>` +
-        shown.map((m) => /^Served by/i.test(m[0])
-          ? `<div class="mk-row"><span class="note">${esc(m[0])}</span></div>`
-          : (function () {
-            const slug = paySlug(m[0]);
-            const flag = availability.forSlug(slug, availabilityBySlug);
-            const nameInner = csl(m) ? `<a class="prof" href="manufacturers/${csl(m)}/" style="color:var(--accent);font-weight:700">${esc(m[0])}</a>` : `<b>${esc(m[0])}</b>`;
-            const badges = eventBadges.htmlFor({ slug: slug, name: m[0] });
-            return `<div class="mk-row"><span class="mk-name">${nameInner}${badges}</span>${vbadge(m, slug)}${flag ? availability.markHtml(flag, slug) : ''}${tpills(m[3])}<span class="city">${esc(m[1] || '')}${m[5] ? ` · est. ${esc(m[5])}` : ''}</span>${declaredOrigin.listingHtml(ORIGIN[slug] || null)}${m[2] ? `<a href="${esc(m[2])}" target="_blank" rel="noopener">Site →</a>` : '<span></span>'}${verifyCtas(m[0], slug)}</div>`;
-          })()).join('') +
-        `</div>`;
-    }).join('')).join('') + (groups[''] ? `<div class="region-h">Country not stated</div>` + groups[''].map((c) => {
-      const shown = visibleMakers(c.makers);
-      const real = shown.filter((m) => !/^Served by/i.test(m[0])).length;
-      return `<div class="ctry-card"><div class="ctry-head"><span class="flag">${esc(c.flag)}</span><h3>Country not stated</h3><span class="cnt">${real} maker${real !== 1 ? 's' : ''}</span></div>` +
-        shown.map((m) => /^Served by/i.test(m[0])
-          ? `<div class="mk-row"><span class="note">${esc(m[0])}</span></div>`
-          : (function () {
-            const slug = paySlug(m[0]);
-            const flag = availability.forSlug(slug, availabilityBySlug);
-            const nameInner = csl(m) ? `<a class="prof" href="manufacturers/${csl(m)}/" style="color:var(--accent);font-weight:700">${esc(m[0])}</a>` : `<b>${esc(m[0])}</b>`;
-            const badges = eventBadges.htmlFor({ slug: slug, name: m[0] });
-            return `<div class="mk-row"><span class="mk-name">${nameInner}${badges}</span>${vbadge(m, slug)}${flag ? availability.markHtml(flag, slug) : ''}${tpills(m[3])}<span class="city">${esc(m[1] || '')}${m[5] ? ` · est. ${esc(m[5])}` : ''}</span>${declaredOrigin.listingHtml(ORIGIN[slug] || null)}${m[2] ? `<a href="${esc(m[2])}" target="_blank" rel="noopener">Site →</a>` : '<span></span>'}${verifyCtas(m[0], slug)}</div>`;
-          })()).join('') +
-        `</div>`;
-    }).join('') : '');
+    `<div class="region-h">${esc(region)}</div>` + groups[region].map((c) => countryCard(c, c.country)).join('')).join('') +
+    (groups[''] ? `<div class="region-h">Country not stated</div>` + groups[''].map((c) => countryCard(c, 'Country not stated')).join('') : '');
 
   const censusMakers = DATA.reduce((s, c) => s + c.makers.filter((m) => !/^Served by/i.test(m[0])).length, 0);
   const makers = DATA.reduce((s, c) => s + visibleMakers(c.makers).filter((m) => !/^Served by/i.test(m[0])).length, 0);
@@ -678,7 +662,7 @@ function renderManufacturers(html) {
     const slug = c.country.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     if (!slug) return '';
     const n = c.makers.filter((m) => !/^Served by/i.test(m[0])).length;
-    return `<a href="manufacturers/${slug}.html" style="color:var(--accent)">${esc(c.country)} (${n})</a>`;
+    return `<a href="/manufacturers/${slug}.html" style="color:var(--accent)">${esc(c.country)} (${n})</a>`;
   }).filter(Boolean).join(' | ');
   html = html.replace(/<p style="font-size:\.8rem;line-height:1\.9">[\s\S]*?<\/p>/, '<p style="font-size:.8rem;line-height:1.9">' + jump + '</p>');
 
@@ -694,7 +678,7 @@ function renderManufacturers(html) {
       earnedSlugs.push(String(row.company_slug).trim().toLowerCase());
     }
   });
-  html = html.replace(/const VERIFIED_MANUFACTURER_PAY_URL = [^;]*;/, 'const VERIFIED_MANUFACTURER_PAY_URL = ' + JSON.stringify(paidListings.VERIFIED_MANUFACTURER_PAYMENT_LINK) + ';');
+  html = html.replace(/const VERIFIED_MANUFACTURER_PAY_URL = [^;]*;/, 'const VERIFIED_MANUFACTURER_PAY_URL = "/checkout/?product=verified_manufacturer";');
   html = html.replace(/const AVAILABILITY = [^;]*;/, 'const AVAILABILITY = ' + JSON.stringify(availabilityBySlug) + ';');
   html = html.replace(/const EARNED_VERIFIED_SLUGS = [^;]*;/, 'const EARNED_VERIFIED_SLUGS = ' + JSON.stringify(earnedSlugs) + ';');
   html = html.replace(/const MAKER_ALIAS = [^;]*;/, 'const MAKER_ALIAS = ' + JSON.stringify(aliasSlugs) + ';');
