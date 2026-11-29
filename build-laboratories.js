@@ -196,9 +196,7 @@ function render() {
   const independentCount = LABS.filter(independentVerified).length;
 
   const countryOptions = uniqueCountries.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('\n        ');
-  const initialCardsHtml = '<nav class="lab-crawl" aria-label="Testing laboratories">' + LABS.filter(function (lab) { return lab.profile_page; }).map(function (lab) {
-    return '<a href="/laboratories/' + esc(labSlug(lab)) + '/">' + esc(lab.name) + '</a>';
-  }).join(' ') + '</nav>';
+  const initialCardsHtml = LABS.map(renderCardServer).join('');
   const labsJson = JSON.stringify(LABS.map(function (lab) {
     const slug = labSlug(lab);
     const copy = outreach.publicCopy(lab);
@@ -504,7 +502,6 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
   }
   renderCards();
 });
-renderCards();
 </script>
 <script src="analytics.js" defer></script>
 </body>
