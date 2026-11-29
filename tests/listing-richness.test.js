@@ -63,6 +63,7 @@ check('service stub page is noindex', /noindex/.test(robots('services/utb-transf
 check('laboratory stub page still exists', exists('laboratories/zera-india-private-limited/index.html'));
 check('a laboratory with no website stays noindex', /noindex/.test(robots('laboratories/tuv-rheinland-shanghai-co-ltd/index.html')));
 check('the laboratory builder indexes a profile that has a public website', fs.readFileSync(path.join(root, 'build-laboratories.js'), 'utf8').indexOf('listingRichness.filled(lab.website)') !== -1);
+check('a laboratory with a public website is index,follow', /index,follow/.test(robots('laboratories/zera-india-private-limited/index.html')));
 check('service hub stays indexable', /content="index,follow"/.test(robots('services.html')));
 check('laboratory hub stays indexable', /content="index,follow"/.test(robots('laboratories.html')));
 
@@ -111,12 +112,12 @@ fs.readdirSync(path.join(root, 'laboratories')).forEach(function (name) {
   const tag = robots(path.join('laboratories', name, 'index.html'));
   const sourcedSite = filledWebsite(labRows[name]);
   if (approvedLabs.has(name) || sourcedSite) {
-    if (!/index,follow/.test(tag) && !/noindex/.test(tag)) labIndexErrors.push(name + ' has no robots tag');
+    if (!/index,follow/.test(tag)) labIndexErrors.push(name + ' should be indexable');
   } else if (!/noindex/.test(tag)) {
     labIndexErrors.push(name + ' should stay noindex');
   }
 });
-check('laboratory profiles without a website stay noindex', labIndexErrors.length === 0, labIndexErrors.slice(0, 8).join(', '));
+check('laboratory profiles with a website are indexable and the rest stay noindex', labIndexErrors.length === 0, labIndexErrors.slice(0, 8).join(', '));
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 check('thin manufacturer is out of the sitemap', sitemap.indexOf('/manufacturers/acme-electric-hubbell/') === -1);
