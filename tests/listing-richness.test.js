@@ -63,7 +63,8 @@ check('service stub page is noindex', /noindex/.test(robots('services/utb-transf
 check('laboratory stub page still exists', exists('laboratories/zera-india-private-limited/index.html'));
 check('a laboratory with no website stays noindex', /noindex/.test(robots('laboratories/tuv-rheinland-shanghai-co-ltd/index.html')));
 check('the laboratory builder indexes a profile that has a public website', fs.readFileSync(path.join(root, 'build-laboratories.js'), 'utf8').indexOf('listingRichness.filled(lab.website)') !== -1);
-check('a laboratory with a public website is index,follow', /index,follow/.test(robots('laboratories/zera-india-private-limited/index.html')));
+check('a laboratory with a public website is index,follow', /content="index,follow"/.test(robots('laboratories/zera-india-private-limited/index.html')));
+check('a laboratory with a public website is in the sitemap', fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').indexOf('https://transformerpath.com/laboratories/zera-india-private-limited/') !== -1);
 check('service hub stays indexable', /content="index,follow"/.test(robots('services.html')));
 check('laboratory hub stays indexable', /content="index,follow"/.test(robots('laboratories.html')));
 
@@ -75,7 +76,7 @@ function profileRobots(dir) {
     if (!fs.existsSync(file)) return;
     const tag = robots(path.join(dir, name, 'index.html'));
     if (/noindex/.test(tag)) noindex++;
-    else if (/index,follow/.test(tag)) index++;
+    else if (/content="index,follow"/.test(tag)) index++;
   });
   return { index: index, noindex: noindex };
 }
@@ -93,7 +94,7 @@ fs.readdirSync(path.join(root, 'services')).forEach(function (name) {
   if (!fs.existsSync(file)) return;
   const tag = robots(path.join('services', name, 'index.html'));
   if (approvedServices.has(name)) {
-    if (!/index,follow/.test(tag)) serviceIndexErrors.push(name + ' should be indexable');
+    if (!/content="index,follow"/.test(tag)) serviceIndexErrors.push(name + ' should be indexable');
   } else if (!/noindex/.test(tag)) {
     serviceIndexErrors.push(name + ' should stay noindex');
   }
@@ -112,7 +113,7 @@ fs.readdirSync(path.join(root, 'laboratories')).forEach(function (name) {
   const tag = robots(path.join('laboratories', name, 'index.html'));
   const sourcedSite = filledWebsite(labRows[name]);
   if (approvedLabs.has(name) || sourcedSite) {
-    if (!/index,follow/.test(tag)) labIndexErrors.push(name + ' should be indexable');
+    if (!/content="index,follow"/.test(tag)) labIndexErrors.push(name + ' should be indexable');
   } else if (!/noindex/.test(tag)) {
     labIndexErrors.push(name + ' should stay noindex');
   }
