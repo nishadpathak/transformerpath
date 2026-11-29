@@ -227,7 +227,7 @@ a.plain:hover { text-decoration:underline; }
   <div class="container">
     <h1>Daily <span>Intel</span></h1>
     <p>Curated global transformer market briefings, utility tenders, material benchmarks, and factory intelligence.</p>
-    <form class="intel-subscribe" name="subscribe" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="newsletter_signup" style="margin:16px 0 0;max-width:36rem;padding:14px 16px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(8,18,30,.55)">
+    <form class="intel-subscribe" id="intelBriefForm" name="subscribe" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="newsletter_signup" style="margin:16px 0 0;max-width:36rem;padding:14px 16px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(8,18,30,.55)">
       <input type="hidden" name="form-name" value="subscribe">
       <p hidden><label>Leave empty: <input name="bot-field"></label></p>
       <input type="hidden" name="name" value="">
@@ -240,8 +240,28 @@ a.plain:hover { text-decoration:underline; }
         <input id="intel-brief-email" type="email" name="email" required placeholder="you@company.com" autocomplete="email" style="flex:1;min-width:12rem;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#0d1b2e;color:#fff">
         <button type="submit" style="padding:8px 14px;border:0;border-radius:8px;background:#f5a623;color:#0d1b2e;font-weight:800;cursor:pointer">Subscribe</button>
       </div>
+      <p id="intelBriefError" style="display:none;margin:8px 0 0;color:#fecaca;font-size:.82rem">That did not send. Try again, or email <a href="mailto:hello@transformerpath.com" style="color:#f5a623">hello@transformerpath.com</a>.</p>
+      <p id="intelBriefThanks" style="display:none;margin:8px 0 0;color:#bbf7d0;font-size:.82rem">Thanks. Check your email to confirm the Daily Brief.</p>
       <p style="margin:8px 0 0;font-size:.82rem"><a href="subscribe.html" style="color:#f5a623">All fields</a> · <a href="privacy.html" style="color:#f5a623">Privacy</a></p>
     </form>
+    <script>
+    (function(){
+      var f=document.getElementById('intelBriefForm'); if(!f) return;
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        if(window.TP_NOTIFY) window.TP_NOTIFY(f);
+        if(!f.checkValidity()){ f.reportValidity(); return; }
+        var btn=f.querySelector('button[type="submit"]');
+        var err=document.getElementById('intelBriefError');
+        if(btn) btn.disabled=true;
+        if(err) err.style.display='none';
+        fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+          .then(function(r){ if(!r.ok) throw new Error('Failed'); f.querySelector('button').style.display='none'; document.getElementById('intelBriefThanks').style.display='block'; })
+          .catch(function(){ if(btn) btn.disabled=false; if(err) err.style.display='block'; });
+      });
+    })();
+    </script>
+    <script src="/form-notify.js" defer></script>
   </div>
 </section>
 
