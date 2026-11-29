@@ -19,6 +19,11 @@ function has(html, needle) { return html.indexOf(needle) !== -1; }
   check(has(intel, needle), 'intel box has ' + needle);
 });
 check(!has(intel, 'functions/watchlist-subscribe'), 'intel box does not call the watchlist function');
+check(has(subscribe, 'form-notify.js') && has(subscribe, "if(!r.ok) throw new Error('Failed')") && has(subscribe, 'briefError'), 'Daily Brief shows thanks only after a successful post');
+check(has(intel, '/form-notify.js') && has(intel, "if(!r.ok) throw new Error('Failed')") && has(intel, 'intelBriefError'), 'intel box shows thanks only after a successful post');
+const listCompany = fs.readFileSync(path.join(root, 'list-company.html'), 'utf8');
+check(has(listCompany, 'form-notify.js') && has(listCompany, "if(!r.ok) throw new Error('Failed')") && has(listCompany, 'lcError') && !has(listCompany, '.then(done).catch(done)'), 'list-company keeps the form when the post fails');
+check(!has(fs.readFileSync(path.join(root, 'exhibitions.html'), 'utf8'), '/checkout/?product=featured_exhibitor'), 'exhibitions page does not open featured exhibitor checkout');
 const functions = fs.readdirSync(path.join(root, 'functions'));
 check(functions.indexOf('intel-subscribe.js') === -1, 'no new intel subscribe function');
 if (failed) process.exit(1);

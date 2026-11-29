@@ -138,7 +138,7 @@
       <h2>Subscribe to Daily Brief</h2>
       <p class="desc">Get daily market intelligence, tenders, grid updates, and equipment news from the global transformer industry. No spam, one email per day.</p>
 
-      <form name="subscribe" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="newsletter_signup">
+      <form name="subscribe" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="newsletter_signup" id="briefForm">
         <input type="hidden" name="form-name" value="subscribe"><p hidden><label>Leave empty: <input name="bot-field"></label></p>
         <div class="form-group">
           <label for="email">Email Address *</label>
@@ -173,10 +173,29 @@
 
         <p class="notice">✓ We respect your inbox. Unsubscribe anytime. Your data is private.</p>
 
+        <p id="briefError" style="display:none;color:#b91c1c;margin-top:12px">That did not send. Try again, or email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
         <div class="success-msg" id="success">
           ✓ Thank you! Check your email to confirm your subscription.
         </div>
       </form>
+      <script>
+      (function(){
+        var f=document.getElementById('briefForm'); if(!f) return;
+        f.addEventListener('submit',function(e){
+          e.preventDefault();
+          if(window.TP_NOTIFY) window.TP_NOTIFY(f);
+          if(!f.checkValidity()){ f.reportValidity(); return; }
+          var btn=f.querySelector('button[type="submit"]');
+          var err=document.getElementById('briefError');
+          if(btn) btn.disabled=true;
+          if(err) err.style.display='none';
+          fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+            .then(function(r){ if(!r.ok) throw new Error('Failed'); f.style.display='none'; document.getElementById('success').style.display='block'; })
+            .catch(function(){ if(btn) btn.disabled=false; if(err) err.style.display='block'; });
+        });
+      })();
+      </script>
+      <script src="form-notify.js" defer></script>
     </div>
 
     <div style="text-align: center; margin-top: 60px; color: var(--muted);">
