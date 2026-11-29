@@ -160,6 +160,20 @@
   status = 301
   force = true
 
+# /terms and /terms/ are the same document as /terms.html. Slash URLs were
+# requesting relative assets under /terms/.
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms/"
+  to = "/terms.html"
+  status = 301
+  force = true
+
 # The class-and-region summary owns /lead-times/. The older row tracker
 # stays published at /factory-capacity/.
 [[redirects]]
