@@ -164,6 +164,8 @@ function session(product, where, status) {
     const allowedProductFiles = {
       'lib/csv-exports.js': true,
       'lib/csv-pay.js': true,
+      'lib/checkout-gate.js': true,
+      'lib/paid-listings.js': true,
       'functions/csv-download.js': true,
       'build-csv-exports.js': true,
       'build-data-page.js': true,
