@@ -31,6 +31,9 @@ assert(fs.existsSync('manufacturers/uae.html'), 'the UAE filter uses the existin
 
 const client = fs.readFileSync('tp-directory.js', 'utf8');
 assert(client.includes("s === 'United Arab Emirates') return 'UAE'"), 'the live filter uses the same UAE key');
+assert(client.includes('country = countryKey(params.get(\'country\'))'), 'a United Arab Emirates query uses the UAE filter');
+const vendors = fs.readFileSync('vendors.html', 'utf8');
+assert(vendors.includes('countryKey(c.country)') && !vendors.includes('countries[c.country]'), 'the vendors script does not split UAE from United Arab Emirates');
 
 const crawl = accessoryCrawlLinks([
   { name: 'Camtel A/S', public_slug: 'camtel-a-s', verification_status: 'unclaimed' },

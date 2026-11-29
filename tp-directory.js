@@ -102,7 +102,7 @@
           return;
         }
         if (params.get('kind')) kind = params.get('kind');
-        if (params.get('country')) country = params.get('country');
+        if (params.get('country')) country = countryKey(params.get('country'));
         if (params.get('minKv')) minKv = parseInt(params.get('minKv'), 10) || 0;
         var landing = document.getElementById('dirLanding');
         if (q && landing) landing.style.display = 'none';

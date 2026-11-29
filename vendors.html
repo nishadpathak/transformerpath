@@ -280,6 +280,11 @@ Transformer OEMs (1,000+)
   var activeVolt = '';
   var q = '';
   var country = '';
+  function countryKey(value) {
+    var s = String(value || '').trim();
+    if (s === 'UAE' || s === 'United Arab Emirates') return 'UAE';
+    return s;
+  }
   var selectedSuppliers = new Set();
 
   var KIND_LABELS = {
@@ -364,7 +369,7 @@ Transformer OEMs (1,000+)
   function render() {
     var filtered = DATA.filter(function(c) {
       if (activeKind && c.kind !== activeKind) return false;
-      if (country && c.country !== country) return false;
+      if (country && countryKey(c.country) !== countryKey(country)) return false;
       if (activeVolt && !matchesVolt(c, activeVolt)) return false;
       if (q) {
         var text = [
@@ -452,7 +457,8 @@ Transformer OEMs (1,000+)
       var comp = DATA.filter(function(c) { return c.kind === 'component_supplier'; }).length;
       var countries = {};
       DATA.forEach(function(c) {
-        if (c.country) countries[c.country] = (countries[c.country] || 0) + 1;
+        var countryName = countryKey(c.country);
+        if (countryName) countries[countryName] = (countries[countryName] || 0) + 1;
       });
       function publicCountLabel(n) {
         n = Math.floor(Number(n));
