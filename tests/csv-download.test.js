@@ -190,6 +190,10 @@ function session(product, where, status) {
     }
     walkProductIds('.');
     check('no page names a CSV product or a CSV Payment Link', productHits.length === 0);
+    const catalog = require('../lib/paid-listings');
+    ['csv_directory', 'csv_tenders', 'csv_awards', 'csv_bundle'].forEach(function (id) {
+      check(id + ' returns to the download page', catalog.PAYMENT_LINKS[id].successPath === '/data/download?session_id={CHECKOUT_SESSION_ID}');
+    });
 
     const toml = fs.readFileSync('netlify.toml', 'utf8');
     check('build generates the CSVs', toml.indexOf('node build-csv-exports.js') !== -1);
