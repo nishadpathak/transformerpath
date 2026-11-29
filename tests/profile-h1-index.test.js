@@ -43,6 +43,6 @@ assert(crawl.includes('href="/accessories/camtel-a-s/"'), 'accessory names are r
 assert(!crawl.includes('hidden-co'), 'unverified rows stay out of the crawl list');
 
 const listing = fs.readFileSync('build-directory-batch.js', 'utf8');
-assert(listing.includes('profileClaimBlockHtml'), 'manufacturer listings use the standard claim module');
+assert(listing.includes('profileClaimBlockHtml') && listing.includes('omitClaimLink'), 'manufacturer listings keep Featured and Verified when the claim page is missing');
 
 console.log('profile h1 and index checks passed');
