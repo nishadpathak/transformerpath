@@ -5256,7 +5256,7 @@
     "country": "Brazil",
     "region": "Latin America",
     "organiser": "CIGRE-Brasil",
-    "official_url": "https://cigreworkspot.com.br/",
+    "official_url": "https://cigreworkspot.com.br/?utm_source=transformerpath",
     "source_url": "https://cigreworkspot.com.br/",
     "source_checked_at": "2026-11-24",
     "relevance_tier": "CORE",
@@ -5286,7 +5286,7 @@
     "co": "Brazil",
     "r": "Latin America",
     "v": "Minascentro",
-    "u": "https://cigreworkspot.com.br/",
+    "u": "https://cigreworkspot.com.br/?utm_source=transformerpath",
     "d": "Technical workshop on power transformers, reactors, high-voltage equipment, substations and materials, with technical papers and tutorials."
   },
   {
@@ -5298,29 +5298,33 @@
     "start": "2027-03-03",
     "end": "2027-03-05",
     "date_status": "CONFIRMED",
-    "venue": "Hotel InterContinental Medellín",
+    "venue": "Hotel InterContinental Medellín - Movich",
     "city": "Medellín",
     "country": "Colombia",
     "region": "Latin America",
-    "organiser": null,
-    "official_url": "https://step-latam.com/en/",
-    "source_url": "https://step-latam.com/en/",
-    "source_checked_at": "2026-11-24",
+    "organiser": "Power Transformer Engineering S.A.S. (PTE)",
+    "official_url": "https://step-latam.com/en/?utm_source=transformerpath",
+    "source_url": "https://step-latam.com/en/?utm_source=transformerpath",
+    "source_checked_at": "2026-11-27",
     "relevance_tier": "CORE",
     "relevance_reason": "Dedicated power transformer industry programme.",
-    "description": "Power-transformer seminar in Medellín with organiser-confirmed dates of 3–5 March 2027. The organiser says existing registrations remain valid.",
+    "description": "2nd edition of STEP, which the organiser calls Latin America's leading power transformers event. 3–5 March 2027 at Hotel InterContinental Medellín - Movich, Medellín, Colombia. The official site lists 3 days, 5 expert panels and 25 speakers, covering power-transformer acquisition, diagnosis, operation, maintenance and life extension, plus a trade fair. The event was rescheduled to these dates; the organiser says registration remains open and existing registrations remain valid.",
     "research_status": null,
     "stats": {
       "exhibitors": null,
       "visitors": null,
       "countries": null,
       "area_sqm": null,
-      "speakers": null
+      "speakers": 25
     },
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://step-latam.com/en/registro/?utm_source=transformerpath",
+      "cost_note": "General access USD 600, described by the organiser as excluded from VAT. Corporate discounts: 5–9 tickets 5%, 10–14 tickets 10%, 15+ tickets 15%. Payment is collected in Colombian pesos. Existing registrations remain valid for the new dates.",
+      "free_for_qualified": false
+    },
     "markets": [
       "colombia"
     ],
@@ -5332,9 +5336,41 @@
     "c": "Medellín",
     "co": "Colombia",
     "r": "Latin America",
-    "v": "Hotel InterContinental Medellín",
-    "u": "https://step-latam.com/en/",
-    "d": "Power-transformer seminar in Medellín with organiser-confirmed dates of 3–5 March 2027. The organiser says existing registrations remain valid."
+    "v": "Hotel InterContinental Medellín - Movich",
+    "u": "https://step-latam.com/en/?utm_source=transformerpath",
+    "d": "2nd edition of STEP, which the organiser calls Latin America's leading power transformers event. 3–5 March 2027 at Hotel InterContinental Medellín - Movich, Medellín, Colombia. The official site lists 3 days, 5 expert panels and 25 speakers, covering power-transformer acquisition, diagnosis, operation, maintenance and life extension, plus a trade fair. The event was rescheduled to these dates; the organiser says registration remains open and existing registrations remain valid.",
+    "street": "Calle 16 # 28-51, Variante Las Palmas",
+    "timezone": "America/Bogota",
+    "hours_label": "timezone not labelled by the organiser; treated as America/Bogota (UTC-5)",
+    "attendance": "offline",
+    "hours": [
+      {
+        "date": "2027-03-03",
+        "open": "08:00",
+        "close": "18:30"
+      },
+      {
+        "date": "2027-03-04",
+        "open": "08:00",
+        "close": "18:30"
+      },
+      {
+        "date": "2027-03-05",
+        "open": "08:00",
+        "close": "18:30"
+      }
+    ],
+    "ics_dtstart": "20270303T130000Z",
+    "ics_dtend": "20270303T233000Z",
+    "ics_rrule": "FREQ=DAILY;COUNT=3",
+    "ics_location": "Hotel InterContinental Medellín - Movich, Calle 16 # 28-51, Variante Las Palmas, Medellín, Colombia",
+    "jsonld": {
+      "country_code": "CO",
+      "start_clock": "08:00",
+      "end_clock": "18:30",
+      "offer_price": "600",
+      "offer_currency": "USD"
+    }
   },
   {
     "id": "world-utilities-congress-2027",
@@ -5350,7 +5386,7 @@
     "country": "UAE",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://www.worldutilitiescongress.com/",
+    "official_url": "https://www.worldutilitiescongress.com/?utm_source=transformerpath",
     "source_url": "https://www.worldutilitiescongress.com/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -5378,7 +5414,7 @@
     "co": "UAE",
     "r": "Middle East",
     "v": "ADNEC Centre Abu Dhabi",
-    "u": "https://www.worldutilitiescongress.com/",
+    "u": "https://www.worldutilitiescongress.com/?utm_source=transformerpath",
     "d": "Utilities congress covering power generation, transmission and grids, and distribution. Official page: 25–27 May 2027 at ADNEC Centre Abu Dhabi, hosted by TAQA."
   },
   {
@@ -5446,7 +5482,7 @@
     "country": "Australia",
     "region": "Oceania",
     "organiser": null,
-    "official_url": "https://cigreaustralia.org.au/events/",
+    "official_url": "https://cigreaustralia.org.au/events/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -5474,7 +5510,7 @@
     "co": "Australia",
     "r": "Oceania",
     "v": "Cairns Convention Centre",
-    "u": "https://cigreaustralia.org.au/events/",
+    "u": "https://cigreaustralia.org.au/events/?utm_source=transformerpath",
     "d": "CIGRE Australia regional symposium — transformers, grid integration, renewables interconnection. ⚠ UNCONFIRMED: no 2026 Cairns symposium listed on the CIGRE Australia events calendar (verified 3 Aug 2026). Next Australian conference is Gold Coast, 17-19 Aug 2027. Do not book travel on these dates."
   },
   {
@@ -5538,7 +5574,7 @@
     "country": "Poland",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://energetab.pl/",
+    "official_url": "https://energetab.pl/?utm_source=transformerpath",
     "source_url": "https://energetab.pl/",
     "source_checked_at": "2026-11-05",
     "relevance_tier": "CORE",
@@ -5566,7 +5602,7 @@
     "co": "Poland",
     "r": "Europe",
     "v": "ZIAD Bielsko-Biała Exhibition Grounds",
-    "u": "https://energetab.pl/",
+    "u": "https://energetab.pl/?utm_source=transformerpath",
     "d": "Official ENERGETAB page: the 40th edition is 14-16 September 2027 in Bielsko-Biała."
   },
   {
@@ -8409,7 +8445,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": "Energy Support GmbH",
-    "official_url": "https://tlm-konferenz.de/",
+    "official_url": "https://tlm-konferenz.de/?utm_source=transformerpath",
     "source_url": "https://tlm-konferenz.de/",
     "source_checked_at": "2026-11-24",
     "relevance_tier": "CORE",
@@ -8439,7 +8475,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Congress Union Celle",
-    "u": "https://tlm-konferenz.de/",
+    "u": "https://tlm-konferenz.de/?utm_source=transformerpath",
     "d": "Technical conference and exhibition on transformer maintenance, diagnostics and service life, under the scientific direction of Leibniz University Hannover’s Schering Institute."
   },
   {
@@ -8456,7 +8492,7 @@
     "country": "Saudi Arabia",
     "region": "Middle East",
     "organiser": "Riyadh Exhibitions Company",
-    "official_url": "https://saudielenex.com/",
+    "official_url": "https://saudielenex.com/?utm_source=transformerpath",
     "languagepath_visit_url": null,
     "source_url": "https://saudielenex.com/faqs/",
     "source_checked_at": "2026-10-20",
@@ -8499,7 +8535,7 @@
     "co": "Saudi Arabia",
     "r": "Middle East",
     "v": "Riyadh International Convention & Exhibition Center",
-    "u": "https://saudielenex.com/",
+    "u": "https://saudielenex.com/?utm_source=transformerpath",
     "d": "Official organiser FAQ checked 20 Oct 2026 lists 1-4 November 2027 at the Riyadh International Convention & Exhibition Center. The FAQ gives public hours for 1 November 2027 and 2-4 November 2027. A January 2026 brochure had listed 16-19 November 2026."
   },
   {
@@ -8944,8 +8980,8 @@
     "country": "Morocco",
     "region": "Africa",
     "organiser": "FENELEC",
-    "official_url": "https://fenelec.com/wp-content/uploads/2026/04/FENELEC-INFO-N%C2%B0205-MARS-2026-.pdf",
-    "source_url": "https://fenelec.com/wp-content/uploads/2026/04/FENELEC-INFO-N%C2%B0205-MARS-2026-.pdf",
+    "official_url": "https://elecexpo.ma/?utm_source=transformerpath",
+    "source_url": "https://elecexpo.ma/?utm_source=transformerpath",
     "source_checked_at": "2026-11-24",
     "relevance_tier": "CORE",
     "relevance_reason": null,
@@ -8964,7 +9000,7 @@
     "registration": null,
     "markets": null,
     "intel_links": null,
-    "lifecycle_status": "CONFIRMED_UPCOMING",
+    "lifecycle_status": "COMPLETED",
     "n": "Elec Expo 2026 — Morocco (with EneR & Tronica)",
     "s": "2026-11-25",
     "e": "2026-11-28",
@@ -8972,7 +9008,7 @@
     "co": "Morocco",
     "r": "Africa",
     "v": "Foire Internationale de Casablanca (OFEC)",
-    "u": "https://fenelec.com/wp-content/uploads/2026/04/FENELEC-INFO-N%C2%B0205-MARS-2026-.pdf",
+    "u": "https://elecexpo.ma/?utm_source=transformerpath",
     "d": "FENELEC confirms Elec Expo alongside EneR Event and Tronica Expo at the Casablanca International Fair, opposite the Hassan II Mosque. The three shows span electrical equipment, renewables and electronics."
   },
   {
@@ -8989,7 +9025,7 @@
     "country": "Ghana",
     "region": "Africa",
     "organiser": null,
-    "official_url": "https://www.powerenergyghana.com/",
+    "official_url": "https://www.powerenergyghana.com/?utm_source=transformerpath",
     "source_url": "https://www.powerenergyghana.com/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -9017,7 +9053,7 @@
     "co": "Ghana",
     "r": "Africa",
     "v": "The Palms Convention Center",
-    "u": "https://www.powerenergyghana.com/",
+    "u": "https://www.powerenergyghana.com/?utm_source=transformerpath",
     "d": "Ghana's leading power & electrical industry expo — generation, T&D, renewables for West Africa."
   },
   {
@@ -9272,7 +9308,7 @@
     "country": "Japan",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://en.www.low-cf.jp/east/en/outline.html",
+    "official_url": "https://en.www.low-cf.jp/east/en/outline.html?utm_source=transformerpath",
     "source_url": "https://en.www.low-cf.jp/east/en/outline.html",
     "source_checked_at": "2026-11-24",
     "relevance_tier": "CORE",
@@ -9302,8 +9338,11 @@
     "co": "Japan",
     "r": "Asia",
     "v": "Tokyo Big Sight",
-    "u": "https://en.www.low-cf.jp/east/en/outline.html",
-    "d": "The organiser names this edition ENEX 2027, but confirms it takes place in December 2026. The Tokyo exhibition covers energy efficiency, energy management and related technologies."
+    "u": "https://en.www.low-cf.jp/east/en/outline.html?utm_source=transformerpath",
+    "d": "The organiser names this edition ENEX 2027, but confirms it takes place in December 2026. The Tokyo exhibition covers energy efficiency, energy management and related technologies.",
+    "notes": [
+      "The organiser moved this edition to 16–18 December 2026. Tokyo Big Sight is closed in January and February 2027. Source: https://www.low-cf.jp/east/en/outline.html"
+    ]
   },
   {
     "id": "world-future-energy-summit-2027",
@@ -9319,7 +9358,7 @@
     "country": "UAE",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://www.worldfutureenergysummit.com/",
+    "official_url": "https://www.worldfutureenergysummit.com/?utm_source=transformerpath",
     "languagepath_visit_url": "https://languagepath.org/events/visiting/world-future-energy-summit-2027/",
     "source_url": "https://www.worldfutureenergysummit.com/",
     "source_checked_at": "2026-10-15",
@@ -9350,7 +9389,7 @@
     "co": "UAE",
     "r": "Middle East",
     "v": "ADNEC Centre Abu Dhabi",
-    "u": "https://www.worldfutureenergysummit.com/",
+    "u": "https://www.worldfutureenergysummit.com/?utm_source=transformerpath",
     "d": "Flagship MENA energy summit covering grid, storage, smart utilities and T&D infrastructure."
   },
   {
@@ -9361,18 +9400,18 @@
     "type": "conference",
     "start": "2027-01-17",
     "end": "2027-01-21",
-    "date_status": "PROJECTED",
-    "venue": "JW Marriott San Antonio Hill Country",
+    "date_status": "CONFIRMED",
+    "venue": "San Antonio Marriott Rivercenter on the River Walk",
     "city": "San Antonio",
     "country": "USA",
     "region": "Americas",
-    "organiser": null,
-    "official_url": "https://pestechnical.org/",
-    "source_url": null,
-    "source_checked_at": null,
+    "organiser": "IEEE Power & Energy Society",
+    "official_url": "https://pestechnical.org/?utm_source=transformerpath",
+    "source_url": "https://pestechnical.org/?utm_source=transformerpath",
+    "source_checked_at": "2026-11-27",
     "relevance_tier": "CORE",
     "relevance_reason": null,
-    "description": "Joint meeting of IEEE PES Transformers, Substations, Switchgear and Insulated Conductors Committees.",
+    "description": "IEEE PES Joint Technical Committee Meeting, 17–21 January 2027 at the San Antonio Marriott Rivercenter on the River Walk, San Antonio, Texas. Registration is open.",
     "research_status": null,
     "stats": {
       "exhibitors": null,
@@ -9384,21 +9423,33 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://web.cvent.com/event/61db1465-a5e6-4c44-8de6-b200d82e4c50/summary?utm_source=transformerpath",
+      "cost_note": "Registration is open. Hours were not published as a single show clock.",
+      "free_for_qualified": false
+    },
     "markets": [
       "usa"
     ],
     "intel_links": null,
-    "lifecycle_status": "DATE_TBC",
+    "lifecycle_status": "CONFIRMED_UPCOMING",
     "n": "IEEE PES Joint Technical Committee Meeting 2027",
     "s": "2027-01-17",
     "e": "2027-01-21",
     "c": "San Antonio",
     "co": "USA",
     "r": "Americas",
-    "v": "JW Marriott San Antonio Hill Country",
-    "u": "https://pestechnical.org/",
-    "d": "Joint meeting of IEEE PES Transformers, Substations, Switchgear and Insulated Conductors Committees."
+    "v": "San Antonio Marriott Rivercenter on the River Walk",
+    "u": "https://pestechnical.org/?utm_source=transformerpath",
+    "d": "IEEE PES Joint Technical Committee Meeting, 17–21 January 2027 at the San Antonio Marriott Rivercenter on the River Walk, San Antonio, Texas. Registration is open.",
+    "street": "101 Bowie Street",
+    "attendance": "offline",
+    "ics_all_day": true,
+    "jsonld": {
+      "country_code": "US",
+      "address_region": "TX",
+      "postal_code": "78205"
+    }
   },
   {
     "id": "powergen-international-2027",
@@ -9459,17 +9510,17 @@
     "start": "2027-01-20",
     "end": "2027-01-22",
     "date_status": "CONFIRMED",
-    "venue": "Istanbul Expo Centre",
+    "venue": "WOW Istanbul Hotel",
     "city": "Istanbul",
     "country": "Turkey",
     "region": "Eurasia",
-    "organiser": null,
-    "official_url": "https://www.expointurkey.org/electricity-eurasia-2027",
-    "source_url": "https://www.expointurkey.org/electricity-eurasia-2027",
-    "source_checked_at": "2026-10-15",
+    "organiser": "TG Expo",
+    "official_url": "https://electricityeurasia.com/en/?utm_source=transformerpath",
+    "source_url": "https://electricityeurasia.com/en/?utm_source=transformerpath",
+    "source_checked_at": "2026-11-27",
     "relevance_tier": "HIGH",
     "relevance_reason": null,
-    "description": "Regional electricity and power equipment exhibition for Turkey, Caucasus and Central Asia markets.",
+    "description": "Electricity Eurasia, 20–22 January 2027 at WOW Istanbul Hotel, Istanbul. The organiser lists fair visiting hours and does not print a street address or a timezone.",
     "research_status": null,
     "stats": {
       "exhibitors": null,
@@ -9493,9 +9544,31 @@
     "c": "Istanbul",
     "co": "Turkey",
     "r": "Eurasia",
-    "v": "Istanbul Expo Centre",
-    "u": "https://www.expointurkey.org/electricity-eurasia-2027",
-    "d": "Regional electricity and power equipment exhibition for Turkey, Caucasus and Central Asia markets."
+    "v": "WOW Istanbul Hotel",
+    "u": "https://electricityeurasia.com/en/?utm_source=transformerpath",
+    "d": "Electricity Eurasia, 20–22 January 2027 at WOW Istanbul Hotel, Istanbul. The organiser lists fair visiting hours and does not print a street address or a timezone.",
+    "timezone": "Europe/Istanbul",
+    "hours_label": "timezone not printed by the organiser; treated as Europe/Istanbul (UTC+3)",
+    "attendance": "offline",
+    "ics_span": true,
+    "hours": [
+      {
+        "date": "2027-01-20",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-01-21",
+        "open": "10:00",
+        "close": "18:00"
+      },
+      {
+        "date": "2027-01-22",
+        "open": "10:00",
+        "close": "17:00"
+      }
+    ],
+    "ics_location": "WOW Istanbul Hotel, Istanbul, Turkey"
   },
   {
     "id": "dynamic-ratings-asset-maintenance-strategies-2027",
@@ -9561,7 +9634,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.cooperative.com/conferences-education/meetings/techadvantage/",
+    "official_url": "https://www.cooperative.com/conferences-education/meetings/techadvantage/?utm_source=transformerpath",
     "source_url": "https://www.cooperative.com/conferences-education/meetings/techadvantage/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -9591,7 +9664,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "San Diego Convention Center",
-    "u": "https://www.cooperative.com/conferences-education/meetings/techadvantage/",
+    "u": "https://www.cooperative.com/conferences-education/meetings/techadvantage/?utm_source=transformerpath",
     "d": "US rural electric cooperatives annual meeting & expo — distribution utilities and T&D vendors."
   },
   {
@@ -9673,7 +9746,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://e-world-essen.com/en/",
+    "official_url": "https://e-world-essen.com/en/?utm_source=transformerpath",
     "source_url": "https://e-world-essen.com/en/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -9703,7 +9776,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Messe Essen",
-    "u": "https://e-world-essen.com/en/",
+    "u": "https://e-world-essen.com/en/?utm_source=transformerpath",
     "d": "Europe's leading utility trade fair — T&D, grid digitisation, retail energy."
   },
   {
@@ -9720,7 +9793,7 @@
     "country": "Nigeria",
     "region": "Africa",
     "organiser": null,
-    "official_url": "https://powerelecnigeria.com/",
+    "official_url": "https://powerelecnigeria.com/?utm_source=transformerpath",
     "source_url": "https://powerelecnigeria.com/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -9748,7 +9821,7 @@
     "co": "Nigeria",
     "r": "Africa",
     "v": "Landmark Centre, Victoria Island",
-    "u": "https://powerelecnigeria.com/",
+    "u": "https://powerelecnigeria.com/?utm_source=transformerpath",
     "d": "International power, solar, renewable & electrical industry fair for Nigeria & West Africa."
   },
   {
@@ -9765,7 +9838,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": "Messe Dortmund GmbH",
-    "official_url": "https://www.messe-elektrotechnik.de/",
+    "official_url": "https://www.messe-elektrotechnik.de/?utm_source=transformerpath",
     "source_url": "https://www.messe-dortmund.de/unser-messekalender/messekalender/messe-detail/elektrotechnik-2027/",
     "source_checked_at": "2026-11-05",
     "relevance_tier": "HIGH",
@@ -9795,7 +9868,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Messe Dortmund (Westfalenhallen)",
-    "u": "https://www.messe-elektrotechnik.de/",
+    "u": "https://www.messe-elektrotechnik.de/?utm_source=transformerpath",
     "d": "Messe Dortmund lists elektrotechnik 2027 as 16-18 February 2027 at Messe Dortmund."
   },
   {
@@ -9863,7 +9936,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": "Doble Engineering Company",
-    "official_url": "https://www.doble.com/event/2027-international-conference-of-doble-clients/",
+    "official_url": "https://www.doble.com/event/2027-international-conference-of-doble-clients/?utm_source=transformerpath",
     "source_url": "https://www.doble.com/event/2027-international-conference-of-doble-clients/",
     "source_checked_at": "2026-10-14",
     "relevance_tier": "CORE",
@@ -9893,7 +9966,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "",
-    "u": "https://www.doble.com/event/2027-international-conference-of-doble-clients/",
+    "u": "https://www.doble.com/event/2027-international-conference-of-doble-clients/?utm_source=transformerpath",
     "d": "Official Doble event page checked 14 Oct 2026: 21–26 March 2027 in Boston, MA. The page does not name a hotel, so the previous Omni Boston venue is not kept."
   },
   {
@@ -9960,7 +10033,7 @@
     "country": "South Africa",
     "region": "Africa",
     "organiser": null,
-    "official_url": "https://africaenergyindaba.com/",
+    "official_url": "https://africaenergyindaba.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -9990,7 +10063,7 @@
     "co": "South Africa",
     "r": "Africa",
     "v": "Cape Town International Convention Centre (CTICC)",
-    "u": "https://africaenergyindaba.com/",
+    "u": "https://africaenergyindaba.com/?utm_source=transformerpath",
     "d": "19th Africa Energy Indaba — continental power, grid, transmission and investment conference."
   },
   {
@@ -10007,7 +10080,7 @@
     "country": "Russia",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.cabex.ru/",
+    "official_url": "https://www.cabex.ru/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -10035,7 +10108,7 @@
     "co": "Russia",
     "r": "Europe",
     "v": "Timiryazev Center Exhibition Complex",
-    "u": "https://www.cabex.ru/",
+    "u": "https://www.cabex.ru/?utm_source=transformerpath",
     "d": "Russia's key cable & wire industry exhibition — 200+ exhibitors incl. winding wire and conductor for transformer makers."
   },
   {
@@ -10052,7 +10125,7 @@
     "country": "South Africa",
     "region": "Africa",
     "organiser": null,
-    "official_url": "https://africaenergyindaba.com/events/td-africa/",
+    "official_url": "https://africaenergyindaba.com/events/td-africa/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -10082,7 +10155,7 @@
     "co": "South Africa",
     "r": "Africa",
     "v": "Cape Town International Convention Centre (CTICC)",
-    "u": "https://africaenergyindaba.com/events/td-africa/",
+    "u": "https://africaenergyindaba.com/events/td-africa/?utm_source=transformerpath",
     "d": "Dedicated African transmission & distribution conference & expo — grid, substations and transformer assets (with Africa Energy Indaba)."
   },
   {
@@ -10099,7 +10172,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.messe-stuttgart.de/eltefa/en/",
+    "official_url": "https://www.messe-stuttgart.de/eltefa/en/?utm_source=transformerpath",
     "source_url": "https://www.messe-stuttgart.de/eltefa/en/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -10129,7 +10202,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Messe Stuttgart",
-    "u": "https://www.messe-stuttgart.de/eltefa/en/",
+    "u": "https://www.messe-stuttgart.de/eltefa/en/?utm_source=transformerpath",
     "d": "Southern Germany's leading electrical-industry fair (400+ exhibitors, 22k visitors) — Netze BW region."
   },
   {
@@ -10146,7 +10219,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://apec-conf.org/",
+    "official_url": "https://apec-conf.org/?utm_source=transformerpath",
     "source_url": "https://apec-conf.org/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -10176,7 +10249,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Ernest N. Morial Convention Center",
-    "u": "https://apec-conf.org/",
+    "u": "https://apec-conf.org/?utm_source=transformerpath",
     "d": "World's largest applied power electronics conference — SiC/GaN, magnetics, grid-tie converters."
   },
   {
@@ -10193,7 +10266,7 @@
     "country": "Japan",
     "region": "Asia",
     "organiser": "Institute of Electrical Engineers of Japan",
-    "official_url": "https://www.iee.jp/blog/taikai2027/",
+    "official_url": "https://www.iee.jp/blog/taikai2027/?utm_source=transformerpath",
     "source_url": "https://www.iee.jp/blog/taikai2027/",
     "source_checked_at": "2026-11-24",
     "relevance_tier": "CORE",
@@ -10223,7 +10296,7 @@
     "co": "Japan",
     "r": "Asia",
     "v": "Kanazawa University, Kakuma Campus",
-    "u": "https://www.iee.jp/blog/taikai2027/",
+    "u": "https://www.iee.jp/blog/taikai2027/?utm_source=transformerpath",
     "d": "The IEEJ national convention brings together electrical-engineering research in Kanazawa. The organiser confirms dates and the Kakuma Campus venue; check the official programme for individual sessions."
   },
   {
@@ -10240,7 +10313,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.netaworld.org/about/neta-events",
+    "official_url": "https://www.netaworld.org/about/neta-events?utm_source=transformerpath",
     "source_url": "https://www.netaworld.org/about/neta-events",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "CORE",
@@ -10270,7 +10343,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Rosen Shingle Creek",
-    "u": "https://www.netaworld.org/about/neta-events",
+    "u": "https://www.netaworld.org/about/neta-events?utm_source=transformerpath",
     "d": "InterNational Electrical Testing Association — premier conference for transformer/breaker testing technicians."
   },
   {
@@ -10287,7 +10360,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": "InterNational Electrical Testing Association",
-    "official_url": "https://www.netaworld.org/about/neta-events",
+    "official_url": "https://www.netaworld.org/about/neta-events?utm_source=transformerpath",
     "source_url": "https://www.netaworld.org/about/neta-events",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "CORE",
@@ -10317,7 +10390,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Fort Worth Convention Center",
-    "u": "https://www.netaworld.org/about/neta-events",
+    "u": "https://www.netaworld.org/about/neta-events?utm_source=transformerpath",
     "d": "NETA PowerTest conference for electrical testing technicians, including transformer and breaker testing."
   },
   {
@@ -10334,7 +10407,7 @@
     "country": "India",
     "region": "Asia",
     "organiser": "India Smart Grid Forum",
-    "official_url": "http://www.isuw.in/",
+    "official_url": "http://www.isuw.in/?utm_source=transformerpath",
     "source_url": "http://www.isuw.in/",
     "source_checked_at": "2026-10-20",
     "relevance_tier": "HIGH",
@@ -10364,7 +10437,7 @@
     "co": "India",
     "r": "Asia",
     "v": "",
-    "u": "http://www.isuw.in/",
+    "u": "http://www.isuw.in/?utm_source=transformerpath",
     "d": "Official isuw.in page checked 20 Oct 2026: TESS 2027 in New Delhi, 5-10 April 2027 (day 1 on 5 April through day 6 on 10 April). The page names New Delhi and does not name a hall."
   },
   {
@@ -10381,7 +10454,7 @@
     "country": "New Zealand",
     "region": "Oceania",
     "organiser": null,
-    "official_url": "https://downstream.co.nz/",
+    "official_url": "https://downstream.co.nz/?utm_source=transformerpath",
     "source_url": "https://downstream.co.nz/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -10409,7 +10482,7 @@
     "co": "New Zealand",
     "r": "Oceania",
     "v": "Tākina Wellington Convention Centre",
-    "u": "https://downstream.co.nz/",
+    "u": "https://downstream.co.nz/?utm_source=transformerpath",
     "d": "New Zealand's leading energy-sector conference — Transpower, EDBs, grid security and electrification investment."
   },
   {
@@ -10426,7 +10499,7 @@
     "country": "Czech Republic",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.bvv.cz/en/amper/",
+    "official_url": "https://www.bvv.cz/en/amper/?utm_source=transformerpath",
     "source_url": "https://www.bvv.cz/en/amper/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -10454,7 +10527,7 @@
     "co": "Czech Republic",
     "r": "Europe",
     "v": "Brno Exhibition Centre (BVV)",
-    "u": "https://www.bvv.cz/en/amper/",
+    "u": "https://www.bvv.cz/en/amper/?utm_source=transformerpath",
     "d": "Electrical engineering, electronics and energy trade fair. Official page: 16–18 March 2027 at the Brno Exhibition Centre."
   },
   {
@@ -10532,7 +10605,7 @@
     "country": "Japan",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.wsew.jp/spring/en-gb.html",
+    "official_url": "https://www.wsew.jp/spring/en-gb.html?utm_source=transformerpath",
     "source_url": "https://www.wsew.jp/spring/en-gb.html",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "CORE",
@@ -10562,7 +10635,7 @@
     "co": "Japan",
     "r": "Asia",
     "v": "Tokyo Big Sight",
-    "u": "https://www.wsew.jp/spring/en-gb.html",
+    "u": "https://www.wsew.jp/spring/en-gb.html?utm_source=transformerpath",
     "d": "Japan's largest energy show — PV, smart grid, batteries, power conversion for utility transformer integrators."
   },
   {
@@ -10579,7 +10652,7 @@
     "country": "Egypt",
     "region": "Africa",
     "organiser": null,
-    "official_url": "https://www.egypes.com/",
+    "official_url": "https://www.egypes.com/?utm_source=transformerpath",
     "source_url": "https://www.egypes.com/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -10609,7 +10682,7 @@
     "co": "Egypt",
     "r": "Africa",
     "v": "Egypt International Exhibition Center (EIEC)",
-    "u": "https://www.egypes.com/",
+    "u": "https://www.egypes.com/?utm_source=transformerpath",
     "d": "10th edition — North Africa & Mediterranean energy platform spanning power, grids, renewables."
   },
   {
@@ -10626,7 +10699,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": "Deutsche Messe AG",
-    "official_url": "https://www.hannovermesse.de/en/",
+    "official_url": "https://www.hannovermesse.de/en/?utm_source=transformerpath",
     "source_url": "https://www.hannovermesse.de/en/",
     "source_checked_at": "2026-10-14",
     "relevance_tier": "ADJACENT",
@@ -10656,7 +10729,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Hannover Exhibition Grounds",
-    "u": "https://www.hannovermesse.de/en/",
+    "u": "https://www.hannovermesse.de/en/?utm_source=transformerpath",
     "d": "Official hannovermesse.de page checked 14 Oct 2026: next show 5–8 April 2027."
   },
   {
@@ -10673,7 +10746,7 @@
     "country": "South Africa",
     "region": "Africa",
     "organiser": "VUKA Group",
-    "official_url": "https://www.enlit-africa.com/",
+    "official_url": "https://www.enlit-africa.com/?utm_source=transformerpath",
     "source_url": "https://www.enlit-africa.com/",
     "source_checked_at": "2026-10-14",
     "relevance_tier": "HIGH",
@@ -10703,7 +10776,7 @@
     "co": "South Africa",
     "r": "Africa",
     "v": "Cape Town International Convention Centre",
-    "u": "https://www.enlit-africa.com/",
+    "u": "https://www.enlit-africa.com/?utm_source=transformerpath",
     "d": "Official Enlit Africa page checked 14 Oct 2026: 11–13 May 2027 at the Cape Town International Convention Centre."
   },
   {
@@ -10720,7 +10793,7 @@
     "country": "Russia",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.renwex.ru/",
+    "official_url": "https://www.renwex.ru/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -10748,7 +10821,7 @@
     "co": "Russia",
     "r": "Europe",
     "v": "Timiryazev Center Exhibition Complex",
-    "u": "https://www.renwex.ru/",
+    "u": "https://www.renwex.ru/?utm_source=transformerpath",
     "d": "8th Expocentre exhibition for renewables, energy saving & e-mobility — grid-connection equipment from Russia, Belarus, China. Date est."
   },
   {
@@ -10765,7 +10838,7 @@
     "country": "Indonesia",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://smartenergy-indonesia.com/",
+    "official_url": "https://smartenergy-indonesia.com/?utm_source=transformerpath",
     "source_url": "https://smartenergy-indonesia.com/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -10793,7 +10866,7 @@
     "co": "Indonesia",
     "r": "Asia",
     "v": "JIExpo Kemayoran",
-    "u": "https://smartenergy-indonesia.com/",
+    "u": "https://smartenergy-indonesia.com/?utm_source=transformerpath",
     "d": "Indonesia's smart grid & renewable energy exhibition — grid technology, storage and power distribution."
   },
   {
@@ -10810,7 +10883,7 @@
     "country": "Denmark",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://pemd.theiet.org/pemd-europe-2027/",
+    "official_url": "https://pemd.theiet.org/pemd-europe-2027/?utm_source=transformerpath",
     "source_url": "https://pemd.theiet.org/pemd-europe-2027/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -10838,7 +10911,7 @@
     "co": "Denmark",
     "r": "Europe",
     "v": "",
-    "u": "https://pemd.theiet.org/pemd-europe-2027/",
+    "u": "https://pemd.theiet.org/pemd-europe-2027/?utm_source=transformerpath",
     "d": "IET conference on power electronics, machines and drives, held with Aalborg University. Official page: 26–27 April 2027 in Denmark. The city is not stated."
   },
   {
@@ -10855,7 +10928,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.etg-kongress.com/",
+    "official_url": "https://www.etg-kongress.com/?utm_source=transformerpath",
     "source_url": "https://www.etg-kongress.com/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -10885,7 +10958,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Heidelberg Congress Center",
-    "u": "https://www.etg-kongress.com/",
+    "u": "https://www.etg-kongress.com/?utm_source=transformerpath",
     "d": "VDE ETG power-engineering congress. Official page: 26–27 April 2027 at Heidelberg Congress Center."
   },
   {
@@ -10949,7 +11022,7 @@
     "country": "Turkey",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.wire-eurasia.com/",
+    "official_url": "https://www.wire-eurasia.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -10979,7 +11052,7 @@
     "co": "Turkey",
     "r": "Europe",
     "v": "TÜYAP Fair & Congress Center",
-    "u": "https://www.wire-eurasia.com/",
+    "u": "https://www.wire-eurasia.com/?utm_source=transformerpath",
     "d": "Wire, cable & winding wire fair — directly relevant to transformer coil & conductor supply chain."
   },
   {
@@ -10996,7 +11069,7 @@
     "country": "Mozambique",
     "region": "Africa",
     "organiser": null,
-    "official_url": "https://mmec-moz.com/",
+    "official_url": "https://mmec-moz.com/?utm_source=transformerpath",
     "source_url": "https://mmec-moz.com/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -11024,7 +11097,7 @@
     "co": "Mozambique",
     "r": "Africa",
     "v": "Joaquim Chissano International Conference Centre",
-    "u": "https://mmec-moz.com/",
+    "u": "https://mmec-moz.com/?utm_source=transformerpath",
     "d": "EDM grid expansion, HV interconnects and IPP power for Southern Africa."
   },
   {
@@ -11041,7 +11114,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://berlin.cwiemeevents.com/",
+    "official_url": "https://berlin.cwiemeevents.com/?utm_source=transformerpath",
     "source_url": "https://berlin.cwiemeevents.com/",
     "source_checked_at": "2026-10-14",
     "relevance_tier": "CORE",
@@ -11071,7 +11144,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Messe Berlin, South Entrance, Messedamm 22, D-14055 Berlin",
-    "u": "https://berlin.cwiemeevents.com/",
+    "u": "https://berlin.cwiemeevents.com/?utm_source=transformerpath",
     "d": "Official CWIEME Berlin page checked 14 Oct 2026: 27–29 April 2027 at Messe Berlin."
   },
   {
@@ -11088,7 +11161,7 @@
     "country": "Sweden",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://en.elfack.com/",
+    "official_url": "https://en.elfack.com/?utm_source=transformerpath",
     "source_url": "https://en.elfack.com/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -11116,7 +11189,7 @@
     "co": "Sweden",
     "r": "Europe",
     "v": "Svenska Mässan",
-    "u": "https://en.elfack.com/",
+    "u": "https://en.elfack.com/?utm_source=transformerpath",
     "d": "Northern Europe's largest electricity & energy trade fair — power transmission, smart grids, electrical installations."
   },
   {
@@ -11133,7 +11206,7 @@
     "country": "United Kingdom",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.all-energy.co.uk/",
+    "official_url": "https://www.all-energy.co.uk/?utm_source=transformerpath",
     "source_url": "https://www.all-energy.co.uk/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "CORE",
@@ -11163,7 +11236,7 @@
     "co": "United Kingdom",
     "r": "Europe",
     "v": "SEC Glasgow (Scottish Event Campus)",
-    "u": "https://www.all-energy.co.uk/",
+    "u": "https://www.all-energy.co.uk/?utm_source=transformerpath",
     "d": "UK renewables & grid event — power conversion, substation, offshore-wind transformer focus."
   },
   {
@@ -11180,7 +11253,7 @@
     "country": "Uzbekistan",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://power-uzbekistan.uz/",
+    "official_url": "https://power-uzbekistan.uz/?utm_source=transformerpath",
     "source_url": "https://power-uzbekistan.uz/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -11208,7 +11281,7 @@
     "co": "Uzbekistan",
     "r": "Asia",
     "v": "CAEx Uzbekistan",
-    "u": "https://power-uzbekistan.uz/",
+    "u": "https://power-uzbekistan.uz/?utm_source=transformerpath",
     "d": "Uzbekistan international energy exhibition — power generation, T&D and electrical equipment."
   },
   {
@@ -11237,7 +11310,7 @@
     "programme": null,
     "deadlines": null,
     "registration": {
-      "url": "https://omansustainabilityweek.com/index/registration",
+      "url": "https://omansustainabilityweek.com/index/registration?utm_source=transformerpath",
       "cost_note": "Not published."
     },
     "markets": null,
@@ -11293,7 +11366,7 @@
     "country": "India",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.powerandutilitiesindia.com/",
+    "official_url": "https://www.powerandutilitiesindia.com/?utm_source=transformerpath",
     "languagepath_visit_url": "https://languagepath.org/events/visiting/power-and-utilities-india-2027/",
     "source_url": "https://www.powerandutilitiesindia.com/",
     "source_checked_at": "2026-10-15",
@@ -11324,7 +11397,7 @@
     "co": "India",
     "r": "Asia",
     "v": "Jio World Convention Centre",
-    "u": "https://www.powerandutilitiesindia.com/",
+    "u": "https://www.powerandutilitiesindia.com/?utm_source=transformerpath",
     "d": "Official powerandutilitiesindia.com page checked 15 Oct 2026: 19–21 May 2027 at the Jio World Convention Centre, Mumbai."
   },
   {
@@ -11341,7 +11414,7 @@
     "country": "United Kingdom",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.utilityweeklive.co.uk/",
+    "official_url": "https://www.utilityweeklive.co.uk/?utm_source=transformerpath",
     "source_url": "https://www.utilityweeklive.co.uk/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -11371,7 +11444,7 @@
     "co": "United Kingdom",
     "r": "Europe",
     "v": "NEC Birmingham (Halls 17/18)",
-    "u": "https://www.utilityweeklive.co.uk/",
+    "u": "https://www.utilityweeklive.co.uk/?utm_source=transformerpath",
     "d": "UK's only pan-utility exhibition — 200+ exhibitors across electricity networks, grid infrastructure, digitalisation."
   },
   {
@@ -11388,7 +11461,7 @@
     "country": "Japan",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.jecafair.jp/",
+    "official_url": "https://www.jecafair.jp/?utm_source=transformerpath",
     "source_url": "https://www.jecafair.jp/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -11418,7 +11491,7 @@
     "co": "Japan",
     "r": "Asia",
     "v": "INTEX Osaka",
-    "u": "https://www.jecafair.jp/",
+    "u": "https://www.jecafair.jp/?utm_source=transformerpath",
     "d": "Japan's electrical-installation exhibition. Official page: 26–28 May 2027 at INTEX Osaka."
   },
   {
@@ -11435,7 +11508,7 @@
     "country": "Japan",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.japanenergyevent.com/",
+    "official_url": "https://www.japanenergyevent.com/?utm_source=transformerpath",
     "source_url": "https://www.japanenergyevent.com/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -11465,7 +11538,7 @@
     "co": "Japan",
     "r": "Asia",
     "v": "Tokyo Big Sight",
-    "u": "https://www.japanenergyevent.com/",
+    "u": "https://www.japanenergyevent.com/?utm_source=transformerpath",
     "d": "dmg events' national energy-transition exhibition — power generation, grid infrastructure and hydrogen with utility buyers."
   },
   {
@@ -11482,7 +11555,7 @@
     "country": "Malaysia",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.tenagaexpo.com/",
+    "official_url": "https://www.tenagaexpo.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -11510,7 +11583,7 @@
     "co": "Malaysia",
     "r": "Asia",
     "v": "Kuala Lumpur Convention Centre (KLCC)",
-    "u": "https://www.tenagaexpo.com/",
+    "u": "https://www.tenagaexpo.com/?utm_source=transformerpath",
     "d": "SE Asia's premier power & electrical industry show. Provisional — annual June cadence at KLCC, exact dates TBC."
   },
   {
@@ -11527,7 +11600,7 @@
     "country": "China",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://en.china-epower.com/",
+    "official_url": "https://en.china-epower.com/?utm_source=transformerpath",
     "languagepath_visit_url": "https://languagepath.org/events/visiting/epower-2027/",
     "source_url": "https://en.china-epower.com/",
     "source_checked_at": "2026-10-15",
@@ -11558,7 +11631,7 @@
     "co": "China",
     "r": "Asia",
     "v": "Shanghai New International Expo Centre (SNIEC)",
-    "u": "https://en.china-epower.com/",
+    "u": "https://en.china-epower.com/?utm_source=transformerpath",
     "d": "China international electric power and smart grid exhibition at the Shanghai New International Expo Centre."
   },
   {
@@ -11575,7 +11648,7 @@
     "country": "Russia",
     "region": "Europe",
     "organiser": "EXPOCENTRE",
-    "official_url": "https://www.elektro-expo.ru/en/",
+    "official_url": "https://www.elektro-expo.ru/en/?utm_source=transformerpath",
     "source_url": "https://www.elektro-expo.ru/en/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -11603,7 +11676,7 @@
     "co": "Russia",
     "r": "Europe",
     "v": "Crocus Expo, Moscow",
-    "u": "https://www.elektro-expo.ru/en/",
+    "u": "https://www.elektro-expo.ru/en/?utm_source=transformerpath",
     "d": "International exhibition for electrical equipment, lighting and building automation. Official page: 8–10 June 2027 at Crocus Expo, Moscow."
   },
   {
@@ -11620,7 +11693,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.eei.org/Events/_Local/eei-annual-meeting",
+    "official_url": "https://www.eei.org/Events/_Local/eei-annual-meeting?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -11650,7 +11723,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "JW Marriott Grande Lakes",
-    "u": "https://www.eei.org/Events/_Local/eei-annual-meeting",
+    "u": "https://www.eei.org/Events/_Local/eei-annual-meeting?utm_source=transformerpath",
     "d": "EEI annual — US utility CEO summit shaping T&D capex, rate cases, grid policy."
   },
   {
@@ -11737,7 +11810,7 @@
     "country": "Australia",
     "region": "Oceania",
     "organiser": null,
-    "official_url": "https://www.energyweek.com.au/",
+    "official_url": "https://www.energyweek.com.au/?utm_source=transformerpath",
     "source_url": "https://www.energyweek.com.au/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -11765,7 +11838,7 @@
     "co": "Australia",
     "r": "Oceania",
     "v": "Melbourne Convention & Exhibition Centre (MCEC)",
-    "u": "https://www.energyweek.com.au/",
+    "u": "https://www.energyweek.com.au/?utm_source=transformerpath",
     "d": "Australia's flagship energy convention — transmission, networks, storage and grid investment streams."
   },
   {
@@ -11782,11 +11855,11 @@
     "country": "China",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://shanghai.cwiemeevents.com/",
+    "official_url": "https://shanghai.cwiemeevents.com/?utm_source=transformerpath",
     "source_url": "https://shanghai.cwiemeevents.com/Web/page/829/cws?lng=en",
     "source_checked_at": "2026-11-28",
     "timezone": "Asia/Shanghai",
-    "hours_label": "Shanghai local time: Asia/Shanghai, UTC+8",
+    "hours_label": "China Standard Time (Shanghai local time: Asia/Shanghai, UTC+8)",
     "hours_source_url": "https://shanghai.cwiemeevents.com/Web/page/829/cws?lng=en",
     "ics_all_day": true,
     "hours": [
@@ -11833,7 +11906,7 @@
     "co": "China",
     "r": "Asia",
     "v": "Shanghai World Expo Exhibition & Convention Center",
-    "u": "https://shanghai.cwiemeevents.com/",
+    "u": "https://shanghai.cwiemeevents.com/?utm_source=transformerpath",
     "d": "The organiser lists show hours at the Shanghai World Expo Exhibition & Convention Center. Hours are interpreted in Shanghai local time (Asia/Shanghai, UTC+8); the organiser gives local clock times without a timezone label. The calendar download remains an all-day date block; use the daily show hours when planning your visit."
   },
   {
@@ -11850,7 +11923,7 @@
     "country": "Vietnam",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://entechhanoi.vn/en/home/",
+    "official_url": "https://entechhanoi.vn/en/home/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -11878,7 +11951,7 @@
     "co": "Vietnam",
     "r": "Asia",
     "v": "I.C.E Hanoi International Exhibition Center",
-    "u": "https://entechhanoi.vn/en/home/",
+    "u": "https://entechhanoi.vn/en/home/?utm_source=transformerpath",
     "d": "North Vietnam energy & environment tech expo. Provisional — annual June cadence, exact dates TBC."
   },
   {
@@ -11895,7 +11968,7 @@
     "country": "Thailand",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.asew-expo.com/",
+    "official_url": "https://www.asew-expo.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -11923,7 +11996,7 @@
     "co": "Thailand",
     "r": "Asia",
     "v": "Queen Sirikit National Convention Center (QSNCC)",
-    "u": "https://www.asew-expo.com/",
+    "u": "https://www.asew-expo.com/?utm_source=transformerpath",
     "d": "Thailand's largest energy event. Provisional — annual July cadence at QSNCC, exact dates TBC."
   },
   {
@@ -11940,7 +12013,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": "IEEE Power & Energy Society",
-    "official_url": "https://pes-gm.org/",
+    "official_url": "https://pes-gm.org/?utm_source=transformerpath",
     "source_url": "https://pes-gm.org/",
     "source_checked_at": "2026-10-20",
     "relevance_tier": "HIGH",
@@ -11998,7 +12071,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Hilton San Francisco Union Square, 333 O'Farrell Street, San Francisco, CA 94102",
-    "u": "https://pes-gm.org/",
+    "u": "https://pes-gm.org/?utm_source=transformerpath",
     "d": "Paper deadline 10 Nov 2026. Official pes-gm.org pages checked 20 Oct 2026: 25–29 July 2027 at Hilton San Francisco Union Square. Theme: Grid Modernization: Scaling the Grid for Emerging Demand. Full papers, maximum five pages, PES Authors Kit, online submission."
   },
   {
@@ -12015,7 +12088,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": "IEEE Power & Energy Society",
-    "official_url": "https://pes-gm.org/",
+    "official_url": "https://pes-gm.org/?utm_source=transformerpath",
     "source_url": "https://pes-gm.org/",
     "source_checked_at": "2026-10-14",
     "relevance_tier": "HIGH",
@@ -12045,7 +12118,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Marriott Marquis",
-    "u": "https://pes-gm.org/",
+    "u": "https://pes-gm.org/?utm_source=transformerpath",
     "d": "Official pes-gm.org page checked 14 Oct 2026 lists upcoming meetings: 23–27 July 2028, Washington, D.C., Marriott Marquis."
   },
   {
@@ -12062,7 +12135,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": "IEEE Power & Energy Society",
-    "official_url": "https://pes-gm.org/",
+    "official_url": "https://pes-gm.org/?utm_source=transformerpath",
     "source_url": "https://pes-gm.org/",
     "source_checked_at": "2026-10-20",
     "relevance_tier": "HIGH",
@@ -12092,7 +12165,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Baird Center",
-    "u": "https://pes-gm.org/",
+    "u": "https://pes-gm.org/?utm_source=transformerpath",
     "d": "Official pes-gm.org page checked 20 Oct 2026 lists 29 July-2 August 2029 in Milwaukee, Wisconsin, at the Baird Center."
   },
   {
@@ -12109,7 +12182,7 @@
     "country": "Japan",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://tf.jma.or.jp/en/index.html",
+    "official_url": "https://tf.jma.or.jp/en/index.html?utm_source=transformerpath",
     "source_url": "https://tf.jma.or.jp/en/index.html",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "CORE",
@@ -12139,7 +12212,7 @@
     "co": "Japan",
     "r": "Asia",
     "v": "Tokyo Big Sight East Hall",
-    "u": "https://tf.jma.or.jp/en/index.html",
+    "u": "https://tf.jma.or.jp/en/index.html?utm_source=transformerpath",
     "d": "Japan's transformer, motor & power supply technology fair — key Asian sourcing event."
   },
   {
@@ -12156,7 +12229,7 @@
     "country": "Australia",
     "region": "Oceania",
     "organiser": null,
-    "official_url": "https://cigreaustralia.org.au/events/",
+    "official_url": "https://cigreaustralia.org.au/events/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -12184,7 +12257,7 @@
     "co": "Australia",
     "r": "Oceania",
     "v": "Gold Coast Convention and Exhibition Centre",
-    "u": "https://cigreaustralia.org.au/events/",
+    "u": "https://cigreaustralia.org.au/events/?utm_source=transformerpath",
     "d": "CIGRE Australia conferences on distribution & energy resources (CIDER) and substation protection, automation & control (SEAPAC)."
   },
   {
@@ -12201,7 +12274,7 @@
     "country": "Greece",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://ish2027.gr/",
+    "official_url": "https://ish2027.gr/?utm_source=transformerpath",
     "source_url": "https://ish2027.gr/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -12229,7 +12302,7 @@
     "co": "Greece",
     "r": "Europe",
     "v": "Thessaloniki Concert Hall",
-    "u": "https://ish2027.gr/",
+    "u": "https://ish2027.gr/?utm_source=transformerpath",
     "d": "International Symposium on High Voltage Engineering. Official page: 29 August–3 September 2027 at the Thessaloniki Concert Hall."
   },
   {
@@ -12246,7 +12319,7 @@
     "country": "India",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.powergen-india.com/",
+    "official_url": "https://www.powergen-india.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -12276,7 +12349,7 @@
     "co": "India",
     "r": "Asia",
     "v": "Yashobhoomi (IICC), Dwarka",
-    "u": "https://www.powergen-india.com/",
+    "u": "https://www.powergen-india.com/?utm_source=transformerpath",
     "d": "India's premier power generation & utility event. Provisional — annual September cadence, exact dates TBC."
   },
   {
@@ -12293,7 +12366,7 @@
     "country": "France",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.jicable27.com/",
+    "official_url": "https://www.jicable27.com/?utm_source=transformerpath",
     "source_url": "https://www.jicable27.com/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "HIGH",
@@ -12323,7 +12396,7 @@
     "co": "France",
     "r": "Europe",
     "v": "Lyon Convention Centre",
-    "u": "https://www.jicable27.com/",
+    "u": "https://www.jicable27.com/?utm_source=transformerpath",
     "d": "International conference on insulated power cables and accessories. Official page: 5–9 September 2027 at the Lyon Convention Centre. Jicable lists this as the 12th edition."
   },
   {
@@ -12424,7 +12497,7 @@
     "country": "Brazil",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.fiee.com.br/",
+    "official_url": "https://www.fiee.com.br/?utm_source=transformerpath",
     "source_url": "https://www.fiee.com.br/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -12454,7 +12527,7 @@
     "co": "Brazil",
     "r": "Americas",
     "v": "São Paulo Expo",
-    "u": "https://www.fiee.com.br/",
+    "u": "https://www.fiee.com.br/?utm_source=transformerpath",
     "d": "Latin American electrical-industry exhibition. Official page: 14–17 September 2027 at São Paulo Expo."
   },
   {
@@ -12471,7 +12544,7 @@
     "country": "Indonesia",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.electricindonesia.com/",
+    "official_url": "https://www.electricindonesia.com/?utm_source=transformerpath",
     "source_url": "https://www.electricindonesia.com/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -12499,7 +12572,7 @@
     "co": "Indonesia",
     "r": "Asia",
     "v": "Jakarta International Expo",
-    "u": "https://www.electricindonesia.com/",
+    "u": "https://www.electricindonesia.com/?utm_source=transformerpath",
     "d": "ASEAN's largest power exhibition. Provisional — annual September cadence at JIExpo, exact dates TBC."
   },
   {
@@ -12516,7 +12589,7 @@
     "country": "Canada",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.cigre-exhibition.com/canada2027/",
+    "official_url": "https://www.cigre-exhibition.com/canada2027/?utm_source=transformerpath",
     "source_url": "https://www.cigre-exhibition.com/canada2027/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -12546,7 +12619,7 @@
     "co": "Canada",
     "r": "Americas",
     "v": "The Westin Harbour Castle",
-    "u": "https://www.cigre-exhibition.com/canada2027/",
+    "u": "https://www.cigre-exhibition.com/canada2027/?utm_source=transformerpath",
     "d": "CIGRE Energy Forum and SC B5 Protection and Automation colloquium in Toronto, with a technical exhibition."
   },
   {
@@ -12633,7 +12706,7 @@
     "country": "UAE",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://www.wetex.ae/",
+    "official_url": "https://www.wetex.ae/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -12663,7 +12736,7 @@
     "co": "UAE",
     "r": "Middle East",
     "v": "Dubai World Trade Centre",
-    "u": "https://www.wetex.ae/",
+    "u": "https://www.wetex.ae/?utm_source=transformerpath",
     "d": "DEWA's water, energy & environment expo. Date est. (annual, October)."
   },
   {
@@ -12680,7 +12753,7 @@
     "country": "United Kingdom",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://acdc.theiet.org/acdc-global-2027/",
+    "official_url": "https://acdc.theiet.org/acdc-global-2027/?utm_source=transformerpath",
     "source_url": "https://acdc.theiet.org/acdc-global-2027/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -12710,7 +12783,7 @@
     "co": "United Kingdom",
     "r": "Europe",
     "v": "SEC, Glasgow",
-    "u": "https://acdc.theiet.org/acdc-global-2027/",
+    "u": "https://acdc.theiet.org/acdc-global-2027/?utm_source=transformerpath",
     "d": "IET conference on HVDC, HVAC and FACTS transmission. Official edition page: 1–3 March 2027 at SEC, Glasgow."
   },
   {
@@ -12727,7 +12800,7 @@
     "country": "France",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.enlit.world/enlit-europe/about",
+    "official_url": "https://www.enlit.world/enlit-europe/about?utm_source=transformerpath",
     "source_url": "https://www.enlit.world/enlit-europe/about",
     "source_checked_at": "2026-11-24",
     "relevance_tier": "HIGH",
@@ -12755,7 +12828,7 @@
     "co": "France",
     "r": "Europe",
     "v": "",
-    "u": "https://www.enlit.world/enlit-europe/about",
+    "u": "https://www.enlit.world/enlit-europe/about?utm_source=transformerpath",
     "d": "Energy-transition summit and exhibition with grid and power-sector exhibitors. The organiser confirms 16–18 November 2027 in Paris, France."
   },
   {
@@ -12772,7 +12845,7 @@
     "country": "Australia",
     "region": "Oceania",
     "organiser": null,
-    "official_url": "https://www.all-energy.com.au/",
+    "official_url": "https://www.all-energy.com.au/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -12800,7 +12873,7 @@
     "co": "Australia",
     "r": "Oceania",
     "v": "Melbourne Convention & Exhibition Centre (MCEC)",
-    "u": "https://www.all-energy.com.au/",
+    "u": "https://www.all-energy.com.au/?utm_source=transformerpath",
     "d": "Australia clean-energy flagship — T&D, BESS and substation equipment. Date est."
   },
   {
@@ -12817,7 +12890,7 @@
     "country": "Brazil",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.wire-south-america.com/",
+    "official_url": "https://www.wire-south-america.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -12847,7 +12920,7 @@
     "co": "Brazil",
     "r": "Americas",
     "v": "São Paulo Expo",
-    "u": "https://www.wire-south-america.com/",
+    "u": "https://www.wire-south-america.com/?utm_source=transformerpath",
     "d": "Biennial wire, cable & coil-winding machinery fair — directly relevant to transformer winding suppliers. Date est."
   },
   {
@@ -12864,7 +12937,7 @@
     "country": "Portugal",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.inmrworldcongress.com/",
+    "official_url": "https://www.inmrworldcongress.com/?utm_source=transformerpath",
     "source_url": "https://www.inmrworldcongress.com/",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -12892,7 +12965,7 @@
     "co": "Portugal",
     "r": "Europe",
     "v": "Algarve Congress Centre, Marina Vilamoura",
-    "u": "https://www.inmrworldcongress.com/",
+    "u": "https://www.inmrworldcongress.com/?utm_source=transformerpath",
     "d": "Congress and exhibition on transmission and distribution components, including insulators, arresters and bushings. Official page: 7–10 November 2027 at the Algarve Congress Centre, Marina Vilamoura."
   },
   {
@@ -12909,7 +12982,7 @@
     "country": "UAE",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://www.adipec.com/",
+    "official_url": "https://www.adipec.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -12939,7 +13012,7 @@
     "co": "UAE",
     "r": "Middle East",
     "v": "Abu Dhabi National Exhibition Centre (ADNEC)",
-    "u": "https://www.adipec.com/",
+    "u": "https://www.adipec.com/?utm_source=transformerpath",
     "d": "Energy transition, T&D & smart grid. Date est. (annual, early November)."
   },
   {
@@ -12956,7 +13029,7 @@
     "country": "Thailand",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.cigre.org/GB/events/cigre-symposia",
+    "official_url": "https://www.cigre.org/GB/events/cigre-symposia?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -12984,7 +13057,7 @@
     "co": "Thailand",
     "r": "Asia",
     "v": "Queen Sirikit National Convention Center (QSNCC)",
-    "u": "https://www.cigre.org/GB/events/cigre-symposia",
+    "u": "https://www.cigre.org/GB/events/cigre-symposia?utm_source=transformerpath",
     "d": "CIGRE Asia-Pacific symposium — regional T&D, transformer & grid technology focus."
   },
   {
@@ -13001,7 +13074,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.powertranstech.com/",
+    "official_url": "https://www.powertranstech.com/?utm_source=transformerpath",
     "source_url": "https://www.powertranstech.com/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "CORE",
@@ -13031,7 +13104,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Koelnmesse",
-    "u": "https://www.powertranstech.com/",
+    "u": "https://www.powertranstech.com/?utm_source=transformerpath",
     "d": "Specialised T&D technology trade fair — transformers, switchgear, cables, substations."
   },
   {
@@ -13048,7 +13121,7 @@
     "country": "India",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://ieema.org/event/trafotech-global-2/",
+    "official_url": "https://ieema.org/event/trafotech-global-2/?utm_source=transformerpath",
     "source_url": "https://ieema.org/event/trafotech-global-2/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "CORE",
@@ -13078,7 +13151,7 @@
     "co": "India",
     "r": "Asia",
     "v": "Pragati Maidan / India Habitat Centre (TBC)",
-    "u": "https://ieema.org/event/trafotech-global-2/",
+    "u": "https://ieema.org/event/trafotech-global-2/?utm_source=transformerpath",
     "d": "trafotechglobal.ieema.org checked 15 Oct 2026 loads X2S Tech, an unrelated software site, so it is not the source. The working IEEMA page https://ieema.org/event/trafotech-global-2/ publishes the 13th Trafotech Global as 4–6 December 2025 at The Manekshaw Centre, New Delhi, and does not publish a 2027 edition. The December 2027 dates on this row stay unconfirmed."
   },
   {
@@ -13095,7 +13168,7 @@
     "country": "China",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.epchinashow.com/",
+    "official_url": "https://www.epchinashow.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13125,7 +13198,7 @@
     "co": "China",
     "r": "Asia",
     "v": "Shanghai New International Expo Centre (SNIEC)",
-    "u": "https://www.epchinashow.com/",
+    "u": "https://www.epchinashow.com/?utm_source=transformerpath",
     "d": "China's biggest power equipment show. Date est. (annual, early December)."
   },
   {
@@ -13142,7 +13215,7 @@
     "country": "India",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://elecxpo.com",
+    "official_url": "https://elecxpo.com?utm_source=transformerpath",
     "source_url": "https://elecxpo.com",
     "source_checked_at": "2026-10-16",
     "relevance_tier": "CORE",
@@ -13172,7 +13245,7 @@
     "co": "India",
     "r": "Asia",
     "v": "Chennai Trade Centre",
-    "u": "https://elecxpo.com",
+    "u": "https://elecxpo.com?utm_source=transformerpath",
     "d": "India electrical, electronics and power exhibition — transformers, T&D, switchgear and electrical equipment. Official page: 10–12 September 2027 at the Chennai Trade Centre."
   },
   {
@@ -13189,7 +13262,7 @@
     "country": "UAE",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://www.worldfutureenergysummit.com/",
+    "official_url": "https://www.worldfutureenergysummit.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13219,7 +13292,7 @@
     "co": "UAE",
     "r": "Middle East",
     "v": "ADNEC Centre Abu Dhabi",
-    "u": "https://www.worldfutureenergysummit.com/",
+    "u": "https://www.worldfutureenergysummit.com/?utm_source=transformerpath",
     "d": "Flagship MENA energy summit covering grid, storage, smart utilities and T&D infrastructure. Date est."
   },
   {
@@ -13236,7 +13309,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.powergen.com/",
+    "official_url": "https://www.powergen.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13266,7 +13339,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "",
-    "u": "https://www.powergen.com/",
+    "u": "https://www.powergen.com/?utm_source=transformerpath",
     "d": "North American power-generation flagship. Date est. (annual, mid-January)."
   },
   {
@@ -13283,7 +13356,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.distributech.com/",
+    "official_url": "https://www.distributech.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13313,7 +13386,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Ernest N. Morial Convention Center",
-    "u": "https://www.distributech.com/",
+    "u": "https://www.distributech.com/?utm_source=transformerpath",
     "d": "Leading T&D event moves to New Orleans for 2028. Dates in this row were not re-read from an official edition page on 14 Oct 2026."
   },
   {
@@ -13330,7 +13403,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://e-world-essen.com/en/",
+    "official_url": "https://e-world-essen.com/en/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13360,7 +13433,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Messe Essen",
-    "u": "https://e-world-essen.com/en/",
+    "u": "https://e-world-essen.com/en/?utm_source=transformerpath",
     "d": "Europe's leading utility trade fair — T&D, grid digitisation, retail energy. Date est."
   },
   {
@@ -13377,7 +13450,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.cooperative.com/conferences-education/meetings/techadvantage/",
+    "official_url": "https://www.cooperative.com/conferences-education/meetings/techadvantage/?utm_source=transformerpath",
     "source_url": "https://www.cooperative.com/conferences-education/meetings/techadvantage/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "HIGH",
@@ -13407,7 +13480,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Ernest N. Morial Convention Center",
-    "u": "https://www.cooperative.com/conferences-education/meetings/techadvantage/",
+    "u": "https://www.cooperative.com/conferences-education/meetings/techadvantage/?utm_source=transformerpath",
     "d": "US rural electric cooperatives annual meeting & expo."
   },
   {
@@ -13424,7 +13497,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.hannovermesse.de/",
+    "official_url": "https://www.hannovermesse.de/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13454,7 +13527,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Hannover Exhibition Grounds",
-    "u": "https://www.hannovermesse.de/",
+    "u": "https://www.hannovermesse.de/?utm_source=transformerpath",
     "d": "Industrial automation & energy infrastructure. Date est. (annual, mid-late April)."
   },
   {
@@ -13471,7 +13544,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": "IEEE Power & Energy Society",
-    "official_url": "https://ieeet-d.org/",
+    "official_url": "https://ieeet-d.org/?utm_source=transformerpath",
     "source_url": "https://ieeet-d.org/",
     "source_checked_at": "2026-10-20",
     "relevance_tier": "HIGH",
@@ -13501,7 +13574,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Georgia World Congress Center",
-    "u": "https://ieeet-d.org/",
+    "u": "https://ieeet-d.org/?utm_source=transformerpath",
     "d": "Official ieeet-d.org page checked 20 Oct 2026: 24-27 April 2028 at the Georgia World Congress Center, Atlanta, GA."
   },
   {
@@ -13518,7 +13591,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://berlin.cwiemeevents.com/",
+    "official_url": "https://berlin.cwiemeevents.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -13548,7 +13621,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Messe Berlin",
-    "u": "https://berlin.cwiemeevents.com/",
+    "u": "https://berlin.cwiemeevents.com/?utm_source=transformerpath",
     "d": "Europe's leading coil-winding & electrical manufacturing fair. Date est. (annual, mid-May)."
   },
   {
@@ -13565,7 +13638,7 @@
     "country": "USA",
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.coiltech.us/",
+    "official_url": "https://www.coiltech.us/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -13595,7 +13668,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Suburban Collection Showplace",
-    "u": "https://www.coiltech.us/",
+    "u": "https://www.coiltech.us/?utm_source=transformerpath",
     "d": "US Coiltech. Date est. (annual, June)."
   },
   {
@@ -13612,7 +13685,7 @@
     "country": "Malaysia",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.tenagaexpo.com/",
+    "official_url": "https://www.tenagaexpo.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13640,7 +13713,7 @@
     "co": "Malaysia",
     "r": "Asia",
     "v": "Kuala Lumpur Convention Centre (KLCC)",
-    "u": "https://www.tenagaexpo.com/",
+    "u": "https://www.tenagaexpo.com/?utm_source=transformerpath",
     "d": "SE Asia's premier power & electrical industry show. Provisional — annual June cadence at KLCC, exact dates TBC."
   },
   {
@@ -13657,7 +13730,7 @@
     "country": "China",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://en.china-epower.com/",
+    "official_url": "https://en.china-epower.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13687,7 +13760,7 @@
     "co": "China",
     "r": "Asia",
     "v": "Shanghai New International Expo Centre (SNIEC)",
-    "u": "https://en.china-epower.com/",
+    "u": "https://en.china-epower.com/?utm_source=transformerpath",
     "d": "Annual China Int'l Electric Power & Smart Grid Exhibition. Provisional — annual June cadence at SNIEC, exact dates TBC."
   },
   {
@@ -13704,7 +13777,7 @@
     "country": "China",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://shanghai.cwiemeevents.com/",
+    "official_url": "https://shanghai.cwiemeevents.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -13734,7 +13807,7 @@
     "co": "China",
     "r": "Asia",
     "v": "Shanghai World Expo Exhibition & Convention Center",
-    "u": "https://shanghai.cwiemeevents.com/",
+    "u": "https://shanghai.cwiemeevents.com/?utm_source=transformerpath",
     "d": "Asia's flagship coil-winding & transformer-manufacturing show. Date est. (annual, June)."
   },
   {
@@ -13751,7 +13824,7 @@
     "country": "Vietnam",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://entechhanoi.vn/en/home/",
+    "official_url": "https://entechhanoi.vn/en/home/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13779,7 +13852,7 @@
     "co": "Vietnam",
     "r": "Asia",
     "v": "I.C.E Hanoi International Exhibition Center",
-    "u": "https://entechhanoi.vn/en/home/",
+    "u": "https://entechhanoi.vn/en/home/?utm_source=transformerpath",
     "d": "North Vietnam energy & environment tech expo. Provisional — annual June cadence, exact dates TBC."
   },
   {
@@ -13796,7 +13869,7 @@
     "country": "Thailand",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.asew-expo.com/",
+    "official_url": "https://www.asew-expo.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13824,7 +13897,7 @@
     "co": "Thailand",
     "r": "Asia",
     "v": "Queen Sirikit National Convention Center (QSNCC)",
-    "u": "https://www.asew-expo.com/",
+    "u": "https://www.asew-expo.com/?utm_source=transformerpath",
     "d": "Thailand's largest energy event. Provisional — annual July cadence at QSNCC, exact dates TBC."
   },
   {
@@ -13841,7 +13914,7 @@
     "country": "France",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://session.cigre.org/",
+    "official_url": "https://session.cigre.org/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13871,7 +13944,7 @@
     "co": "France",
     "r": "Europe",
     "v": "Palais des Congrès",
-    "u": "https://session.cigre.org/",
+    "u": "https://session.cigre.org/?utm_source=transformerpath",
     "d": "Biennial global power-systems mega-event. Dates in this row were not re-read from an official edition page on 14 Oct 2026."
   },
   {
@@ -13888,7 +13961,7 @@
     "country": "UAE",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://www.middleeast-energy.com/",
+    "official_url": "https://www.middleeast-energy.com/?utm_source=transformerpath",
     "source_url": "https://www.middleeast-energy.com/en/home.html",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "CORE",
@@ -13918,7 +13991,7 @@
     "co": "UAE",
     "r": "Middle East",
     "v": "",
-    "u": "https://www.middleeast-energy.com/",
+    "u": "https://www.middleeast-energy.com/?utm_source=transformerpath",
     "d": "Homepage checked 15 Oct 2026 publishes 11–13 May 2027 at Dubai Exhibition Centre, Expo City, and does not publish 2028 dates. Dates are not announced."
   },
   {
@@ -13935,7 +14008,7 @@
     "country": "India",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.powergen-india.com/",
+    "official_url": "https://www.powergen-india.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -13965,7 +14038,7 @@
     "co": "India",
     "r": "Asia",
     "v": "Yashobhoomi (IICC), Dwarka",
-    "u": "https://www.powergen-india.com/",
+    "u": "https://www.powergen-india.com/?utm_source=transformerpath",
     "d": "India's premier power generation & utility event. Provisional — annual September cadence, exact dates TBC."
   },
   {
@@ -13982,7 +14055,7 @@
     "country": "Saudi Arabia",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://saudiindustrialseries.com/",
+    "official_url": "https://saudiindustrialseries.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -14012,7 +14085,7 @@
     "co": "Saudi Arabia",
     "r": "Middle East",
     "v": "Riyadh International Exhibition & Conference Center",
-    "u": "https://saudiindustrialseries.com/",
+    "u": "https://saudiindustrialseries.com/?utm_source=transformerpath",
     "d": "Vision 2030-aligned industrial showcase — strong T&D focus. Date est. (annual, Sept)."
   },
   {
@@ -14029,7 +14102,7 @@
     "country": "Indonesia",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.electricindonesia.com/",
+    "official_url": "https://www.electricindonesia.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -14057,7 +14130,7 @@
     "co": "Indonesia",
     "r": "Asia",
     "v": "JIExpo Kemayoran",
-    "u": "https://www.electricindonesia.com/",
+    "u": "https://www.electricindonesia.com/?utm_source=transformerpath",
     "d": "ASEAN's largest power exhibition. Provisional — annual September cadence at JIExpo, exact dates TBC."
   },
   {
@@ -14074,7 +14147,7 @@
     "country": "Italy",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.coiltech.it/",
+    "official_url": "https://www.coiltech.it/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -14104,7 +14177,7 @@
     "co": "Italy",
     "r": "Europe",
     "v": "Fiera Pordenone",
-    "u": "https://www.coiltech.it/",
+    "u": "https://www.coiltech.it/?utm_source=transformerpath",
     "d": "Italian Coiltech. Date est. (annual, September)."
   },
   {
@@ -14121,7 +14194,7 @@
     "country": "India",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.transtechindia.com/",
+    "official_url": "https://www.transtechindia.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "CORE",
@@ -14151,7 +14224,7 @@
     "co": "India",
     "r": "Asia",
     "v": "YASHOBHOOMI (India International Convention & Expo Centre)",
-    "u": "https://www.transtechindia.com/",
+    "u": "https://www.transtechindia.com/?utm_source=transformerpath",
     "d": "India's specialised transformer conference & expo. Date est. (annual, October)."
   },
   {
@@ -14168,7 +14241,7 @@
     "country": "UAE",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://www.wetex.ae/",
+    "official_url": "https://www.wetex.ae/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -14198,7 +14271,7 @@
     "co": "UAE",
     "r": "Middle East",
     "v": "Dubai World Trade Centre",
-    "u": "https://www.wetex.ae/",
+    "u": "https://www.wetex.ae/?utm_source=transformerpath",
     "d": "DEWA's water, energy & environment expo. Date est. (annual, October)."
   },
   {
@@ -14215,7 +14288,7 @@
     "country": "UAE",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://www.adipec.com/",
+    "official_url": "https://www.adipec.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -14245,7 +14318,7 @@
     "co": "UAE",
     "r": "Middle East",
     "v": "Abu Dhabi National Exhibition Centre (ADNEC)",
-    "u": "https://www.adipec.com/",
+    "u": "https://www.adipec.com/?utm_source=transformerpath",
     "d": "Energy transition, T&D & smart grid. Date est. (annual, early November)."
   },
   {
@@ -14262,7 +14335,7 @@
     "country": "Europe",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.enlit-europe.com/",
+    "official_url": "https://www.enlit-europe.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -14290,7 +14363,7 @@
     "co": "Europe",
     "r": "Europe",
     "v": "",
-    "u": "https://www.enlit-europe.com/",
+    "u": "https://www.enlit-europe.com/?utm_source=transformerpath",
     "d": "Europe's leading energy-transition show. Date est. (annual, November)."
   },
   {
@@ -14307,7 +14380,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.powertranstech.com/",
+    "official_url": "https://www.powertranstech.com/?utm_source=transformerpath",
     "source_url": "https://www.powertranstech.com/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "CORE",
@@ -14337,7 +14410,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "Koelnmesse",
-    "u": "https://www.powertranstech.com/",
+    "u": "https://www.powertranstech.com/?utm_source=transformerpath",
     "d": "Specialised T&D fair — transformers, switchgear, substations."
   },
   {
@@ -14354,7 +14427,7 @@
     "country": "China",
     "region": "Asia",
     "organiser": null,
-    "official_url": "https://www.epchinashow.com/",
+    "official_url": "https://www.epchinashow.com/?utm_source=transformerpath",
     "source_url": null,
     "source_checked_at": null,
     "relevance_tier": "HIGH",
@@ -14384,7 +14457,7 @@
     "co": "China",
     "r": "Asia",
     "v": "Shanghai New International Expo Centre (SNIEC)",
-    "u": "https://www.epchinashow.com/",
+    "u": "https://www.epchinashow.com/?utm_source=transformerpath",
     "d": "China's biggest power equipment show. Date est. (annual, early December)."
   },
   {
@@ -14401,7 +14474,7 @@
     "country": "UAE",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://www.intersolar.ae/",
+    "official_url": "https://www.intersolar.ae/?utm_source=transformerpath",
     "source_url": "https://www.intersolar.ae/",
     "source_checked_at": "2026-10-15",
     "relevance_tier": "ADJACENT",
@@ -14437,7 +14510,7 @@
     "co": "UAE",
     "r": "Middle East",
     "v": "Dubai Exhibition Centre, Expo City",
-    "u": "https://www.intersolar.ae/",
+    "u": "https://www.intersolar.ae/?utm_source=transformerpath",
     "d": "Official intersolar.ae page checked 15 Oct 2026 prints “Exhibition & Conference: May 11–13, 2027, Dubai Exhibition Center (DEC)”. The same page also still says Middle East Energy will host the show at Dubai World Trade Centre. The dated header is the date and venue used here. Call for abstracts on that page is open until 12 January 2027."
   },
   {
@@ -14454,7 +14527,7 @@
     "country": null,
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://techcon.info/",
+    "official_url": "https://techcon.info/?utm_source=transformerpath",
     "source_url": "https://techcon.info/",
     "source_checked_at": "2026-10-14",
     "relevance_tier": "ADJACENT",
@@ -14482,7 +14555,7 @@
     "co": "",
     "r": "Americas",
     "v": "",
-    "u": "https://techcon.info/",
+    "u": "https://techcon.info/?utm_source=transformerpath",
     "d": "Official techcon.info page checked 14 Oct 2026 says to stay tuned for 2027. Dates are not published."
   },
   {
@@ -14544,7 +14617,7 @@
     "country": null,
     "region": "Americas",
     "organiser": null,
-    "official_url": "https://www.transformerscommittee.org/meetings/",
+    "official_url": "https://www.transformerscommittee.org/meetings/?utm_source=transformerpath",
     "source_url": "https://www.transformerscommittee.org/meetings/",
     "source_checked_at": "2026-10-14",
     "relevance_tier": "CORE",
@@ -14572,7 +14645,7 @@
     "co": "",
     "r": "Americas",
     "v": "",
-    "u": "https://www.transformerscommittee.org/meetings/",
+    "u": "https://www.transformerscommittee.org/meetings/?utm_source=transformerpath",
     "d": "Official meetings index checked 14 Oct 2026 lists 2026 meetings only. Fall 2027 is not published."
   },
   {
@@ -14589,7 +14662,7 @@
     "country": null,
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://cigre-gccpower.com/",
+    "official_url": "https://cigre-gccpower.com/?utm_source=transformerpath",
     "source_url": "https://cigre-gccpower.com/",
     "source_checked_at": "2026-10-14",
     "relevance_tier": "HIGH",
@@ -14617,7 +14690,7 @@
     "co": "",
     "r": "Middle East",
     "v": "",
-    "u": "https://cigre-gccpower.com/",
+    "u": "https://cigre-gccpower.com/?utm_source=transformerpath",
     "d": "Official cigre-gccpower.com page checked 14 Oct 2026 still publishes only the 2026 Muscat edition."
   },
   {
@@ -14634,7 +14707,7 @@
     "country": null,
     "region": "Africa",
     "organiser": null,
-    "official_url": "https://www.africa-energy-forum.com/",
+    "official_url": "https://www.africa-energy-forum.com/?utm_source=transformerpath",
     "source_url": "https://www.africa-energy-forum.com/",
     "source_checked_at": "2026-10-14",
     "relevance_tier": "HIGH",
@@ -14662,7 +14735,7 @@
     "co": "",
     "r": "Africa",
     "v": "",
-    "u": "https://www.africa-energy-forum.com/",
+    "u": "https://www.africa-energy-forum.com/?utm_source=transformerpath",
     "d": "Official africa-energy-forum.com page checked 14 Oct 2026 publishes only 16–19 June 2026. A 2027 edition is not announced."
   },
   {
@@ -14679,7 +14752,7 @@
     "country": "Oman",
     "region": "Middle East",
     "organiser": null,
-    "official_url": "https://omanpetroleumandenergyshow.com/home",
+    "official_url": "https://omanpetroleumandenergyshow.com/home?utm_source=transformerpath",
     "source_url": "https://omanpetroleumandenergyshow.com/home",
     "source_checked_at": "2026-10-14",
     "relevance_tier": "ADJACENT",
@@ -14707,7 +14780,7 @@
     "co": "Oman",
     "r": "Middle East",
     "v": "Oman Convention & Exhibition Centre (OCEC)",
-    "u": "https://omanpetroleumandenergyshow.com/home",
+    "u": "https://omanpetroleumandenergyshow.com/home?utm_source=transformerpath",
     "d": "Official omanpetroleumandenergyshow.com page checked 14 Oct 2026: 26–28 April 2027, OCEC, Muscat."
   },
   {
@@ -14975,7 +15048,7 @@
     "city": "Nairobi",
     "country": "Kenya",
     "region": "Africa",
-    "official_url": "https://expogr.com/kenyaenergy/",
+    "official_url": "https://expogr.com/kenyaenergy/?utm_source=transformerpath",
     "source_url": "https://www.expogr.com/kenyaenergy/venue_timings.php",
     "source_checked_at": "2026-10-20",
     "relevance_tier": "HIGH",
@@ -14989,7 +15062,7 @@
     "co": "Kenya",
     "r": "Africa",
     "v": "Carnivore Exhibition Grounds",
-    "u": "https://expogr.com/kenyaenergy/",
+    "u": "https://expogr.com/kenyaenergy/?utm_source=transformerpath",
     "d": "14th Power & Energy Kenya, 16–18 June 2027 at Carnivore Exhibition Grounds, Nairobi. The July 2026 edition is a different event."
   },
   {
@@ -15435,7 +15508,7 @@
     "city": "Orlando",
     "country": "USA",
     "region": "Americas",
-    "official_url": "https://ewh.ieee.org/soc/pes/switchgear/meetings/meetings.html",
+    "official_url": "https://ewh.ieee.org/soc/pes/switchgear/meetings/meetings.html?utm_source=transformerpath",
     "source_url": "https://ewh.ieee.org/soc/pes/switchgear/meetings/meetings.html",
     "source_checked_at": "2026-10-20",
     "relevance_tier": "CORE",
@@ -15449,7 +15522,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "Hyatt Regency Orlando",
-    "u": "https://ewh.ieee.org/soc/pes/switchgear/meetings/meetings.html",
+    "u": "https://ewh.ieee.org/soc/pes/switchgear/meetings/meetings.html?utm_source=transformerpath",
     "d": "IEEE PES Switchgear Committee spring meeting, 4-8 April 2027 at Hyatt Regency Orlando. Committee meeting, not a trade show."
   },
   {
@@ -15532,26 +15605,34 @@
     "start": "2027-01-11",
     "end": "2027-01-15",
     "date_status": "CONFIRMED",
-    "venue": null,
-    "city": null,
-    "country": null,
-    "region": null,
+    "venue": "Hilton New Orleans Riverside",
+    "city": "New Orleans",
+    "country": "USA",
+    "region": "Americas",
     "official_url": "https://www.doble.com/event/2027-life-of-a-transformer-seminar/?utm_source=transformerpath",
     "source_url": "https://www.doble.com/event/2027-life-of-a-transformer-seminar/",
     "source_checked_at": "2026-11-13",
     "relevance_tier": "CORE",
     "relevance_reason": "Doble Engineering in-person Life of a Transformer seminar, 11-15 January 2027. The city is not published.",
-    "description": "Doble Engineering in-person seminar, 11-15 January 2027, with the industry expo on 11-13 January. Paid training: 5-day $2,790, 1-day from $495. The city is not published.",
+    "description": "Doble Life of a Transformer seminar, 11–15 January 2027 at the Hilton New Orleans Riverside, New Orleans. Hours differ between the registration page and Doble’s calendar export, so the calendar file stays all-day.",
     "lifecycle_status": "CONFIRMED_UPCOMING",
     "n": "Doble Life of a Transformer Seminar 2027",
     "s": "2027-01-11",
     "e": "2027-01-15",
-    "c": "",
-    "co": "",
-    "r": "",
-    "v": "",
+    "c": "New Orleans",
+    "co": "USA",
+    "r": "Americas",
+    "v": "Hilton New Orleans Riverside",
     "u": "https://www.doble.com/event/2027-life-of-a-transformer-seminar/?utm_source=transformerpath",
-    "d": "Doble Engineering in-person seminar, 11-15 January 2027, with the industry expo on 11-13 January. Paid training: 5-day $2,790, 1-day from $495. The city is not published."
+    "d": "Doble Life of a Transformer seminar, 11–15 January 2027 at the Hilton New Orleans Riverside, New Orleans. Hours differ between the registration page and Doble’s calendar export, so the calendar file stays all-day.",
+    "street": "Two Poydras Street",
+    "attendance": "offline",
+    "ics_all_day": true,
+    "jsonld": {
+      "country_code": "US",
+      "address_region": "LA",
+      "postal_code": "70130"
+    }
   },
   {
     "edition_label": null,
@@ -15582,7 +15663,7 @@
     "city": "San Diego",
     "country": "USA",
     "region": "Americas",
-    "official_url": "https://www.iesna.com/flagship/",
+    "official_url": "https://www.iesna.com/flagship/?utm_source=transformerpath",
     "source_url": "https://www.iesna.com/flagship/",
     "source_checked_at": "2026-10-20",
     "relevance_tier": "HIGH",
@@ -15596,7 +15677,7 @@
     "co": "USA",
     "r": "Americas",
     "v": "San Diego Convention Center",
-    "u": "https://www.iesna.com/flagship/",
+    "u": "https://www.iesna.com/flagship/?utm_source=transformerpath",
     "d": "Intersolar and Energy Storage North America 2027, 9-11 February 2027 at the San Diego Convention Center."
   },
   {
@@ -15894,7 +15975,7 @@
     "programme": null,
     "deadlines": null,
     "registration": {
-      "url": "https://meicaexpo.com/visitor-registration",
+      "url": "https://meicaexpo.com/visitor-registration?utm_source=transformerpath",
       "cost_note": "Not published."
     },
     "markets": null,
@@ -15937,7 +16018,7 @@
     "programme": null,
     "deadlines": null,
     "registration": {
-      "url": "https://worldenergycongress.org/world-energy-congress-2027-registration",
+      "url": "https://worldenergycongress.org/world-energy-congress-2027-registration?utm_source=transformerpath",
       "cost_note": "Standard early-bird USD 3,000 until 15 January 2027, then USD 3,900."
     },
     "markets": null,
@@ -15980,7 +16061,7 @@
     "programme": null,
     "deadlines": null,
     "registration": {
-      "url": "https://www.hydrogenccs-menaexpo.com/registration",
+      "url": "https://www.hydrogenccs-menaexpo.com/registration?utm_source=transformerpath",
       "cost_note": "Exhibition entry is free. Conference access is paid."
     },
     "markets": null,
@@ -16011,7 +16092,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.thesmartere.de/",
+    "official_url": "https://www.thesmartere.de/?utm_source=transformerpath",
     "source_url": "https://www.thesmartere.de/",
     "source_checked_at": "2026-11-28",
     "relevance_tier": "HIGH",
@@ -16042,7 +16123,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "",
-    "u": "https://www.thesmartere.de/",
+    "u": "https://www.thesmartere.de/?utm_source=transformerpath",
     "d": "EM-Power Europe 2027, 8–10 June 2027 in Munich. Part of The smarter E Europe."
   },
   {
@@ -16059,7 +16140,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.thesmartere.de/",
+    "official_url": "https://www.thesmartere.de/?utm_source=transformerpath",
     "source_url": "https://www.thesmartere.de/",
     "source_checked_at": "2026-11-28",
     "relevance_tier": "HIGH",
@@ -16090,7 +16171,7 @@
     "co": "Germany",
     "r": "Europe",
     "v": "",
-    "u": "https://www.thesmartere.de/",
+    "u": "https://www.thesmartere.de/?utm_source=transformerpath",
     "d": "Intersolar Europe 2027, 8–10 June 2027 in Munich. Part of The smarter E Europe."
   },
   {
@@ -16107,7 +16188,7 @@
     "country": "Germany",
     "region": "Europe",
     "organiser": null,
-    "official_url": "https://www.thesmartere.de/",
+    "official_url": "https://www.thesmartere.de/?utm_source=transformerpath",
     "source_url": "https://www.thesmartere.de/",
     "source_checked_at": "2026-11-28",
     "relevance_tier": "HIGH",
@@ -16138,7 +16219,364 @@
     "co": "Germany",
     "r": "Europe",
     "v": "",
-    "u": "https://www.thesmartere.de/",
+    "u": "https://www.thesmartere.de/?utm_source=transformerpath",
     "d": "ees Europe 2027, 8–10 June 2027 in Munich. Part of The smarter E Europe."
+  },
+  {
+    "edition_label": null,
+    "type": "conference",
+    "date_status": "CONFIRMED",
+    "lifecycle_status": "CONFIRMED_UPCOMING",
+    "source_checked_at": "2026-11-27",
+    "research_status": null,
+    "stats": {
+      "exhibitors": null,
+      "visitors": null,
+      "countries": null,
+      "area_sqm": null,
+      "speakers": null
+    },
+    "key_exhibitors": null,
+    "programme": null,
+    "deadlines": null,
+    "markets": null,
+    "intel_links": null,
+    "attendance": "offline",
+    "ics_all_day": true,
+    "id": "edist-2027",
+    "series_slug": "edist",
+    "travel_sub": "edist-2027",
+    "name": "EDIST 2027",
+    "start": "2027-01-19",
+    "end": "2027-01-21",
+    "venue": "The Westin Harbour Castle, Toronto",
+    "city": "Toronto",
+    "country": "Canada",
+    "region": "Americas",
+    "organiser": "Electricity Distributors Association",
+    "official_url": "https://www.eda-on.ca/EVENTS/EDIST?utm_source=transformerpath",
+    "source_url": "https://www.eda-on.ca/EVENTS/EDIST?utm_source=transformerpath",
+    "relevance_tier": "HIGH",
+    "relevance_reason": "Electricity distribution conference and tradeshow with an official engineering stream covering asset management, grid modernization and system reliability, and transformer manufacturers on the official exhibitor list.",
+    "description": "EDIST Conference & Exhibition 2027, themed Powering Growth: From Vision to Execution, 19–21 January 2027 at The Westin Harbour Castle, Toronto. Organised by the Electricity Distributors Association. Technical sessions and a tradeshow for the electricity distribution sector. Official pages list 39 speaker sessions across five streams, including Engineering.",
+    "registration": {
+      "url": "https://www.eda-on.ca/EVENTS/EDIST/en/registration?utm_source=transformerpath",
+      "cost_note": "Paid attendee registration is open. Official page lists full delegate, day-pass and trade-show options, priced in dollars plus HST. The 2027 tradeshow is sold out.",
+      "free_for_qualified": false
+    },
+    "street": "1 Harbour Square",
+    "notes": [
+      "Street address is the hotel’s published address: 1 Harbour Square, Toronto, Ontario, Canada, M5J 1A6. The organiser names the hotel and city, not the street."
+    ],
+    "ics_location": "The Westin Harbour Castle, Toronto, Ontario, Canada",
+    "jsonld": {
+      "country_code": "CA",
+      "address_region": "ON",
+      "postal_code": "M5J 1A6"
+    },
+    "n": "EDIST 2027",
+    "s": "2027-01-19",
+    "e": "2027-01-21",
+    "c": "Toronto",
+    "co": "Canada",
+    "r": "Americas",
+    "v": "The Westin Harbour Castle, Toronto",
+    "u": "https://www.eda-on.ca/EVENTS/EDIST?utm_source=transformerpath",
+    "d": "EDIST Conference & Exhibition 2027, themed Powering Growth: From Vision to Execution, 19–21 January 2027 at The Westin Harbour Castle, Toronto. Organised by the Electricity Distributors Association. Technical sessions and a tradeshow for the electricity distribution sector. Official pages list 39 speaker sessions across five streams, including Engineering."
+  },
+  {
+    "edition_label": null,
+    "type": "conference",
+    "date_status": "CONFIRMED",
+    "lifecycle_status": "CONFIRMED_UPCOMING",
+    "source_checked_at": "2026-11-27",
+    "research_status": null,
+    "stats": {
+      "exhibitors": null,
+      "visitors": null,
+      "countries": null,
+      "area_sqm": null,
+      "speakers": null
+    },
+    "key_exhibitors": null,
+    "programme": null,
+    "deadlines": null,
+    "markets": null,
+    "intel_links": null,
+    "attendance": "offline",
+    "ics_all_day": true,
+    "id": "ieee-pes-international-meeting-2027",
+    "series_slug": "ieee-pes-international-meeting",
+    "travel_sub": "ieee-pes-international-meeting-2027",
+    "name": "IEEE PES International Meeting 2027",
+    "start": "2027-01-10",
+    "end": "2027-01-13",
+    "venue": "China National Convention Center (CNCC)",
+    "city": "Beijing",
+    "country": "China",
+    "region": "Asia",
+    "organiser": "IEEE Power & Energy Society",
+    "official_url": "https://www.pes-im.org/?utm_source=transformerpath",
+    "source_url": "https://www.pes-im.org/?utm_source=transformerpath",
+    "relevance_tier": "HIGH",
+    "relevance_reason": "IEEE PES international meeting on power and energy systems. Not a transformer-only event.",
+    "description": "2nd IEEE Power & Energy Society International Meeting, 10–13 January 2027 at the China National Convention Center, Beijing, themed AI-Empowered Low-Carbon Energy Transition. Organised by IEEE PES in partnership with North China Electric Power University and Tsinghua University.",
+    "registration": {
+      "url": "https://pesim2027.uauuu.com/registration.html?utm_source=transformerpath",
+      "cost_note": "Paid registration open; early-bird rates before 1 Dec 2026 (e.g. Non-Member Full Conference RMB 5,000 / US$ 735; RMB 5,500 / US$ 800 from 1 Dec 2026).",
+      "free_for_qualified": false
+    },
+    "notes": [
+      "Venue street address not published by the organiser."
+    ],
+    "jsonld": {
+      "country_code": "CN"
+    },
+    "n": "IEEE PES International Meeting 2027",
+    "s": "2027-01-10",
+    "e": "2027-01-13",
+    "c": "Beijing",
+    "co": "China",
+    "r": "Asia",
+    "v": "China National Convention Center (CNCC)",
+    "u": "https://www.pes-im.org/?utm_source=transformerpath",
+    "d": "2nd IEEE Power & Energy Society International Meeting, 10–13 January 2027 at the China National Convention Center, Beijing, themed AI-Empowered Low-Carbon Energy Transition. Organised by IEEE PES in partnership with North China Electric Power University and Tsinghua University."
+  },
+  {
+    "edition_label": null,
+    "type": "conference",
+    "date_status": "CONFIRMED",
+    "lifecycle_status": "CONFIRMED_UPCOMING",
+    "source_checked_at": "2026-11-27",
+    "research_status": null,
+    "stats": {
+      "exhibitors": null,
+      "visitors": null,
+      "countries": null,
+      "area_sqm": null,
+      "speakers": null
+    },
+    "key_exhibitors": null,
+    "programme": null,
+    "deadlines": null,
+    "markets": null,
+    "intel_links": null,
+    "attendance": "offline",
+    "ics_all_day": true,
+    "id": "ieee-pes-grid-edge-2027",
+    "series_slug": "ieee-pes-grid-edge",
+    "travel_sub": "ieee-pes-grid-edge-2027",
+    "name": "IEEE PES Grid Edge 2027",
+    "start": "2027-04-19",
+    "end": "2027-04-22",
+    "venue": "Calvin L. Rampton Salt Palace Convention Center",
+    "city": "Salt Lake City",
+    "country": "USA",
+    "region": "Americas",
+    "organiser": "IEEE Power & Energy Society",
+    "official_url": "https://pes-gridedge.org/?utm_source=transformerpath",
+    "source_url": "https://pes-gridedge.org/?utm_source=transformerpath",
+    "relevance_tier": "HIGH",
+    "relevance_reason": "IEEE PES conference on the customer-utility interface. Not a transformer-only event. PacifiCorp is the host utility on the official home page.",
+    "description": "2027 IEEE PES Grid Edge Technologies Conference & Exposition, 19–22 April 2027 at the Calvin L. Rampton Salt Palace Convention Center, Salt Lake City, Utah. Official focus is innovation at the customer-utility interface, including distributed energy resources, storage and demand management.",
+    "registration": {
+      "url": "https://pes-gridedge.org/attend/registration-information/?utm_source=transformerpath",
+      "cost_note": "Paid; advance rates through 15 Mar 2027 (e.g. Non-Member $1,065, IEEE PES Member $710), late rates after.",
+      "free_for_qualified": false
+    },
+    "notes": [
+      "Street address of the Salt Palace is not published on the official home page."
+    ],
+    "jsonld": {
+      "country_code": "US",
+      "address_region": "UT"
+    },
+    "n": "IEEE PES Grid Edge 2027",
+    "s": "2027-04-19",
+    "e": "2027-04-22",
+    "c": "Salt Lake City",
+    "co": "USA",
+    "r": "Americas",
+    "v": "Calvin L. Rampton Salt Palace Convention Center",
+    "u": "https://pes-gridedge.org/?utm_source=transformerpath",
+    "d": "2027 IEEE PES Grid Edge Technologies Conference & Exposition, 19–22 April 2027 at the Calvin L. Rampton Salt Palace Convention Center, Salt Lake City, Utah. Official focus is innovation at the customer-utility interface, including distributed energy resources, storage and demand management."
+  },
+  {
+    "edition_label": "45th Electrical Insulation Conference",
+    "type": "conference",
+    "date_status": "CONFIRMED",
+    "lifecycle_status": "CONFIRMED_UPCOMING",
+    "source_checked_at": "2026-11-27",
+    "research_status": null,
+    "stats": {
+      "exhibitors": null,
+      "visitors": null,
+      "countries": null,
+      "area_sqm": null,
+      "speakers": null
+    },
+    "key_exhibitors": null,
+    "programme": null,
+    "deadlines": null,
+    "markets": null,
+    "intel_links": null,
+    "attendance": "offline",
+    "ics_all_day": true,
+    "id": "ieee-eic-2027",
+    "series_slug": "ieee-eic-and-ipmhvc",
+    "travel_sub": "ieee-eic-2027",
+    "name": "IEEE EIC 2027",
+    "start": "2027-06-06",
+    "end": "2027-06-09",
+    "venue": "Crowne Plaza, Kitchener",
+    "city": "Kitchener",
+    "country": "Canada",
+    "region": "Americas",
+    "organiser": "IEEE Dielectrics and Electrical Insulation Society",
+    "official_url": "https://ieee-eic.org/?utm_source=transformerpath",
+    "source_url": "https://ieee-eic.org/?utm_source=transformerpath",
+    "relevance_tier": "HIGH",
+    "relevance_reason": "Electrical insulation conference. Official pages list transformers among the application topics. The 2027 pages describe EIC only, not a co-located IPMHVC meeting.",
+    "description": "45th Electrical Insulation Conference (EIC), 6–9 June 2027 at the Crowne Plaza, Kitchener, Ontario, Canada. Sponsored by the IEEE Dielectrics and Electrical Insulation Society. Official scope is the practical application of electrical insulating systems, materials and diagnostics, including transformers among other equipment.",
+    "registration": {
+      "url": "https://ieee-eic.org/?utm_source=transformerpath",
+      "cost_note": "A dedicated public registration URL was not published on the pages checked.",
+      "free_for_qualified": false
+    },
+    "notes": [
+      "The organiser says “the Crowne Plaza” in Kitchener and does not publish a street address."
+    ],
+    "jsonld": {
+      "country_code": "CA",
+      "address_region": "ON"
+    },
+    "n": "IEEE EIC 2027",
+    "s": "2027-06-06",
+    "e": "2027-06-09",
+    "c": "Kitchener",
+    "co": "Canada",
+    "r": "Americas",
+    "v": "Crowne Plaza, Kitchener",
+    "u": "https://ieee-eic.org/?utm_source=transformerpath",
+    "d": "45th Electrical Insulation Conference (EIC), 6–9 June 2027 at the Crowne Plaza, Kitchener, Ontario, Canada. Sponsored by the IEEE Dielectrics and Electrical Insulation Society. Official scope is the practical application of electrical insulating systems, materials and diagnostics, including transformers among other equipment."
+  },
+  {
+    "edition_label": null,
+    "type": "conference",
+    "date_status": "CONFIRMED",
+    "lifecycle_status": "CONFIRMED_UPCOMING",
+    "source_checked_at": "2026-11-27",
+    "research_status": null,
+    "stats": {
+      "exhibitors": null,
+      "visitors": null,
+      "countries": null,
+      "area_sqm": null,
+      "speakers": null
+    },
+    "key_exhibitors": null,
+    "programme": null,
+    "deadlines": null,
+    "markets": null,
+    "intel_links": null,
+    "attendance": "offline",
+    "ics_all_day": true,
+    "id": "the-transformer-association-spring-meeting-2027",
+    "series_slug": "the-transformer-association-spring-meeting",
+    "travel_sub": "the-transformer-association-spring-meeting-2027",
+    "name": "TTA 2027 Spring Meeting",
+    "start": "2027-04-20",
+    "end": "2027-04-22",
+    "venue": "Hilton Rosemont/Chicago O'Hare",
+    "city": "Rosemont",
+    "country": "USA",
+    "region": "Americas",
+    "organiser": "The Transformer Association",
+    "official_url": "https://www.transformer-assn.org/events/tta-2027-spring-meeting?utm_source=transformerpath",
+    "source_url": "https://www.transformer-assn.org/events/tta-2027-spring-meeting?utm_source=transformerpath",
+    "relevance_tier": "CORE",
+    "relevance_reason": "The Transformer Association’s own spring meeting.",
+    "description": "TTA 2027 Spring Meeting, 20–22 April 2027 at the Hilton Rosemont/Chicago O'Hare, Rosemont, Illinois. Organised by The Transformer Association. Official page says additional details are to be announced.",
+    "registration": {
+      "url": "https://www.transformer-assn.org/events/tta-2027-spring-meeting?utm_source=transformerpath",
+      "cost_note": "Additional details to be announced. No public ticket link was confirmed.",
+      "free_for_qualified": false
+    },
+    "street": "5550 North River Road",
+    "notes": [
+      "The official page also prints a stray “TTA 2026 Spring Meeting” sub-heading above the April 2027 dates. The meeting title and dates used here are 2027."
+    ],
+    "jsonld": {
+      "country_code": "US",
+      "address_region": "IL",
+      "postal_code": "60018-5231"
+    },
+    "n": "TTA 2027 Spring Meeting",
+    "s": "2027-04-20",
+    "e": "2027-04-22",
+    "c": "Rosemont",
+    "co": "USA",
+    "r": "Americas",
+    "v": "Hilton Rosemont/Chicago O'Hare",
+    "u": "https://www.transformer-assn.org/events/tta-2027-spring-meeting?utm_source=transformerpath",
+    "d": "TTA 2027 Spring Meeting, 20–22 April 2027 at the Hilton Rosemont/Chicago O'Hare, Rosemont, Illinois. Organised by The Transformer Association. Official page says additional details are to be announced."
+  },
+  {
+    "edition_label": null,
+    "type": "conference",
+    "date_status": "CONFIRMED",
+    "lifecycle_status": "CONFIRMED_UPCOMING",
+    "source_checked_at": "2026-11-27",
+    "research_status": null,
+    "stats": {
+      "exhibitors": null,
+      "visitors": null,
+      "countries": null,
+      "area_sqm": null,
+      "speakers": null
+    },
+    "key_exhibitors": null,
+    "programme": null,
+    "deadlines": null,
+    "markets": null,
+    "intel_links": null,
+    "attendance": "offline",
+    "ics_all_day": true,
+    "id": "ieee-pes-gtd-latin-america-2027",
+    "series_slug": "ieee-pes-gtd-latin-america",
+    "travel_sub": "ieee-pes-gtd-latin-america-2027",
+    "name": "IEEE PES GT&D Latin America 2027",
+    "start": "2027-03-08",
+    "end": "2027-03-10",
+    "venue": "Venue not yet published by the organiser",
+    "city": "Medellín",
+    "country": "Colombia",
+    "region": "Latin America",
+    "organiser": "IEEE PES",
+    "official_url": "https://gtdla27.ieee.org.co/?utm_source=transformerpath",
+    "source_url": "https://gtdla27.ieee.org.co/?utm_source=transformerpath",
+    "relevance_tier": "HIGH",
+    "relevance_reason": "IEEE PES generation, transmission and distribution conference and exposition. Same city and week cluster as STEP 2027. Not merged with STEP.",
+    "description": "IEEE PES GT&D Latin America Conference & Exposition 2027, 8–10 March 2027 in Medellín, Colombia. Official pages confirm the dates and city. The organiser has not yet published the exact venue. Conference and exposition format; paper submission was open on 27 Nov 2026; registration was described as coming soon.",
+    "registration": {
+      "url": "https://gtdla27.ieee.org.co/?utm_source=transformerpath",
+      "cost_note": "Registration was described as coming soon on 27 Nov 2026. Paper submission was open.",
+      "free_for_qualified": false
+    },
+    "notes": [
+      "The exact venue is not yet published. The official plan page says the address will be published later."
+    ],
+    "jsonld": {
+      "country_code": "CO"
+    },
+    "n": "IEEE PES GT&D Latin America 2027",
+    "s": "2027-03-08",
+    "e": "2027-03-10",
+    "c": "Medellín",
+    "co": "Colombia",
+    "r": "Latin America",
+    "v": "Venue not yet published by the organiser",
+    "u": "https://gtdla27.ieee.org.co/?utm_source=transformerpath",
+    "d": "IEEE PES GT&D Latin America Conference & Exposition 2027, 8–10 March 2027 in Medellín, Colombia. Official pages confirm the dates and city. The organiser has not yet published the exact venue. Conference and exposition format; paper submission was open on 27 Nov 2026; registration was described as coming soon."
   }
 ]

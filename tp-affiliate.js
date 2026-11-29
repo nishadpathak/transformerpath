@@ -58,7 +58,48 @@
     loadEmerald();
   }
 
+  function addDays(iso, n) {
+    var d = new Date(iso + 'T12:00:00Z');
+    if (isNaN(d.getTime())) return '';
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function platformDay() {
+    var g = new Date(Date.now() + 4 * 60 * 60 * 1000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return g.getUTCFullYear() + '-' + p(g.getUTCMonth() + 1) + '-' + p(g.getUTCDate());
+  }
+  /* checkIn is never before the UTC+4 platform day. Recomputed on each view. */
+  function refreshStays() {
+    var today = platformDay();
+    document.querySelectorAll('[data-event-start]').forEach(function (el) {
+      var start = el.getAttribute('data-event-start') || '';
+      var end = el.getAttribute('data-event-end') || start;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) return;
+      var checkIn = addDays(start, -1);
+      if (!checkIn || checkIn < today) checkIn = today;
+      var checkOut = addDays(end, 1);
+      var minOut = addDays(checkIn, 1);
+      if (!checkOut || checkOut < minOut) checkOut = minOut;
+      if (el.tagName === 'A' && el.getAttribute('data-aff') === 'hotel') {
+        try {
+          var u = new URL(el.href, location.origin);
+          if (u.hostname.indexOf('hotellook.com') !== -1) {
+            u.searchParams.set('checkIn', checkIn);
+            u.searchParams.set('checkOut', checkOut);
+            el.href = u.toString();
+          }
+        } catch (e) {}
+      }
+      var cin = el.querySelector && el.querySelector('input[name="checkIn"], [data-tp-depart]');
+      var cout = el.querySelector && el.querySelector('input[name="checkOut"], [data-tp-return]');
+      if (cin) cin.value = checkIn;
+      if (cout) cout.value = checkOut;
+    });
+  }
+
   function bind() {
+    refreshStays();
     var nodes = document.querySelectorAll('.tp-aff');
     if (!nodes.length) return;
     if ('IntersectionObserver' in window) {

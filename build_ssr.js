@@ -263,15 +263,29 @@ function renderEvents(html) {
      same event can show two different date-confidence states on one page. Only
      confirmed-date events are eligible for the strip at all, because every card in
      it carries a relative-time claim. */
-  function listingGroup(ev) {
-    const t = String((ev && ev.type) || '').toLowerCase();
-    if (t === 'webinar') return 'webinar';
-    if (t === 'workshop') return 'workshop';
+  function listingGroup() {
     return 'calendar';
+  }
+  function isLiveRow(ev) {
+    if (!ev || ev.date_status !== 'CONFIRMED') return false;
+    const start = String(ev.s || ev.start || '');
+    const end = String(ev.e || ev.end || '');
+    return /^\d{4}-\d{2}-\d{2}$/.test(start) && /^\d{4}-\d{2}-\d{2}$/.test(end) && start <= TODAY && TODAY <= end;
+  }
+  function placeLine(ev) {
+    const missing = 'Not yet published by organiser';
+    const venue = ev.v || missing;
+    const city = ev.c || missing;
+    const bits = [];
+    if (venue === missing && city === missing) bits.push(missing);
+    else bits.push(venue + ' — ' + city);
+    if (ev.co) bits.push(ev.co);
+    if (ev.r) bits.push(ev.r);
+    return bits.join(', ').replace(missing + ', ' + missing, missing);
   }
   const upEligible = EVENTS.filter((ev) => {
     if (!isUpcoming(ev, TODAY)) return false;
-    if (listingGroup(ev) !== 'calendar') return false;
+    if (isLiveRow(ev)) return false;
     const st = evState(ev).st;
     return st.key === 'CONFIRMED_UPCOMING' || st.key === 'LIVE';
   });
@@ -289,31 +303,33 @@ function renderEvents(html) {
     const soon = allowsCalendar(ev) && showSoonBadge(ev, TODAY);
     const trav = travelable(ev);
     const dateLbl = dateLine(ev);
-    const venueLbl = `${esc(ev.v) || 'Not yet published by organiser'} — ${esc(ev.c) || 'Not yet published by organiser'}, ${esc(ev.co)}`;
     const kind = listingGroup(ev);
+    const travelSlug = ev.id === 'step-power-transformers-2027' ? 'step-power-transformers' : (ev.id || '');
     return `<div class="intel-item event-card" data-start="${esc(ev.s)}" data-end="${esc(ev.e)}" data-event-kind="${kind}">
       <h3>${esc(ev.n)}${soon ? '<span class="badge-soon">Soon</span>' : ''}${badgeHTML(ev)}</h3>
       <div class="dates">${dateLbl}${relLabel(ev)}</div>
-      <div class="venue">📍 ${venueLbl}${esc(ev.r) ? ' · ' + esc(ev.r) : ''}</div>
+      <div class="venue">📍 ${esc(placeLine(ev))}</div>
       <p style="color:var(--muted); font-size:.92rem; margin-bottom:10px">${esc(ev.d)}</p>
       <div style="display:flex; gap:8px; flex-wrap:wrap">
         ${ev.u ? `<a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">Official site →</a>` : '<span>Official site: Not yet published by organiser</span>'}
         ${eventHref(ev, { fallbackListing: false }) ? `<a class="btn btn-outline btn-sm" href="${esc(eventHref(ev, { fallbackListing: false }))}">Event page →</a>` : ''}
         <a class="btn btn-outline btn-sm" href="${esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a>
-        ${trav ? tpAff.calendarLinks({ slug: resolveEventSlug(ev.n) || ev.n, city: ev.c, checkIn: ev.s, checkOut: ev.e, disclosureHref: 'affiliate-disclosure.html' }) : ''}
-        ${icsHref(ev) ? `<a class="btn btn-outline btn-sm" data-aff="calendar" data-ev="${esc(ev.n)}" href="${esc(icsHref(ev))}">📅 Add</a>` : ''}
+        ${trav ? tpAff.calendarLinks({ slug: travelSlug, city: ev.c, checkIn: ev.s, checkOut: ev.e, disclosureHref: 'affiliate-disclosure.html' }) : ''}
+        ${icsHref(ev) ? `<a class="btn btn-outline btn-sm" data-aff="calendar" data-ev="${esc(ev.n)}" href="${esc(icsHref(ev))}" download="${esc(ev.id || 'event')}.ics">📅 Add</a>` : ''}
       </div>
     </div>`;
   }
-  const GROUP_HEAD = { workshop: 'Workshops', webinar: 'Webinars' };
-  const cards = ['calendar', 'workshop', 'webinar'].map((kind) => {
-    const rows = list.filter((ev) => listingGroup(ev) === kind);
-    if (!rows.length) return '';
-    const head = GROUP_HEAD[kind] ? `<h2 class="event-group">${GROUP_HEAD[kind]}</h2>\n` : '';
-    return head + rows.map(eventCard).join('\n');
-  }).filter(Boolean).join('\n');
+  const liveRows = list.filter(isLiveRow);
+  const upcomingRows = list.filter((ev) => !isLiveRow(ev));
+  const cards = upcomingRows.map(eventCard).join('\n');
+  const liveCards = liveRows.map(eventCard).join('\n');
 
   html = inject(html, '<div id="grid">', 'events-grid', cards);
+  if (liveCards) {
+    html = html.replace('id="eventsLiveHeading" class="events-split" hidden', 'id="eventsLiveHeading" class="events-split"');
+    html = html.replace('id="liveNow" class="event-split-list" hidden>', 'id="liveNow" class="event-split-list">');
+  }
+  html = html.replace(/(<div id="liveNow" class="event-split-list">)([\s\S]*?)(<\/div>\s*<h2 id="eventsUpcomingHeading")/, '$1' + liveCards + '$3');
   html = inject(html, '<div id="upNext" class="up-next" aria-label="Upcoming events">', 'events-upnext', upNext);
   const depthConfirmed = EVENTS.filter((ev) => ev.date_status === 'CONFIRMED' && ev.source_url && ev.source_checked_at && ev.end && ev.end >= TODAY).length;
   const depthProjected = EVENTS.filter((ev) => ev.date_status === 'PROJECTED' && (!ev.end || ev.end >= TODAY)).length;
@@ -325,7 +341,7 @@ function renderEvents(html) {
     return ev.end >= TODAY;
   }).map((ev) => ev.country)).size;
   const depthOther = list.length - depthConfirmed - depthProjected;
-  const countText = 'Showing ' + list.length + ' upcoming events. ' +
+  const countText = 'Showing ' + liveRows.length + ' live now · ' + upcomingRows.length + ' upcoming. ' +
     depthConfirmed + ' upcoming confirmed · ' + depthProjected + ' projected' +
     (depthOther > 0 ? ' · ' + depthOther + ' dates not confirmed' : '') +
     ' · ' + depthCountries + ' countries hosting';

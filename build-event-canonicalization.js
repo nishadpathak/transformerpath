@@ -11,11 +11,20 @@ const { dubaiToday } = require('./lib/event-display');
 
 const events = loadEvents();
 const today = dubaiToday();
+const KEEP = new Set(['CANCELLED', 'POSTPONED', 'REJECTED_NO_EVIDENCE', 'RESEARCH_REQUIRED']);
 const editions = events.map((rec) => {
   const resolved = status.resolveStatus(Object.assign({}, rec, { tz: 'Asia/Dubai' }));
+  /* The platform day after `end`, a dated row is completed. Undated rows
+   * stay as they are. Rejected, cancelled and postponed rows are not flipped. */
+  let key = resolved.key;
+  let reason = resolved.reason;
+  if (rec.end && rec.end < today && !KEEP.has(key) && rec.research_status !== 'REJECTED_NO_EVIDENCE') {
+    key = 'COMPLETED';
+    reason = 'end date before the UTC+4 platform day';
+  }
   return Object.assign({}, rec, {
-    lifecycle_status: resolved.key,
-    status_reason: resolved.reason,
+    lifecycle_status: key,
+    status_reason: reason,
   });
 });
 
