@@ -244,15 +244,15 @@ files.forEach(function (file) {
   if (/^events\/[^/]+\/index\.html$/.test(rel)) {
     const role = catalog.eventRoleOf(source);
     const eventNodes = nodes.filter(function (n) { return n['@type'] === 'Event'; });
-    if (!eventNodes.length) fail(rel + ': missing Event');
     if (role === 'hub') {
-      eventNodes.forEach(function (n) {
-        if (n.startDate || String(n.eventStatus || '').indexOf('EventScheduled') !== -1) {
-          fail(rel + ': series hub claims a dated occurrence');
-        }
-        schema.validateEventNode(n).forEach(function (err) { fail(rel + ': ' + err); });
+      const seriesNodes = nodes.filter(function (n) { return n['@type'] === 'CollectionPage'; });
+      if (!seriesNodes.length) fail(rel + ': series hub is missing CollectionPage');
+      if (eventNodes.length) fail(rel + ': series hub is typed as Event');
+      seriesNodes.forEach(function (n) {
+        if (n.startDate) fail(rel + ': series hub claims a dated occurrence');
       });
-    } else if (!/http-equiv=["']refresh["']/i.test(source)) {
+    } else if (!eventNodes.length) fail(rel + ': missing Event');
+    else if (!/http-equiv=["']refresh["']/i.test(source)) {
       const id = catalog.eventIdOf(source);
       const byId = id ? cat.events.filter(function (ev) { return ev && ev.id === id; }) : [];
       const rec = byId.length === 1 ? byId[0] : catalog.matchEvent(cat.events, html.h1(source));

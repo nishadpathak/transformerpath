@@ -25,11 +25,12 @@ function exists(rel) { return fs.existsSync(path.join(root, rel)); }
 
 const slugs = JSON.parse(fs.readFileSync(path.join(root, 'data/company-slugs.json'), 'utf8'));
 const indexableMfr = slugs.filter(function (r) { return r.indexable; });
-check('manufacturer keep set is inside 100–300', indexableMfr.length >= 100 && indexableMfr.length <= 300, String(indexableMfr.length));
+check('manufacturer keep set is inside 100–1200', indexableMfr.length >= 100 && indexableMfr.length <= 1200, String(indexableMfr.length));
 
 const acme = slugs.find(function (r) { return r.slug === 'acme-electric-hubbell'; });
 const siemens = slugs.find(function (r) { return r.slug === 'siemens-energy'; });
-check('a one-product-class census row is not indexable', acme && acme.indexable === false);
+check('a public website makes a manufacturer profile indexable', rich.manufacturerIndexable({ name: 'ABB', slug: 'abb', url: 'https://www.abb.com/' }) === true);
+check('a manufacturer without a website stays noindex', rich.manufacturerIndexable({ name: 'No Site', slug: 'no-site', url: '' }) === false);
 check('Siemens Energy stays indexable', siemens && siemens.indexable === true);
 check('thin manufacturer page still exists', exists('manufacturers/acme-electric-hubbell/index.html'));
 check('thin manufacturer page is noindex', /noindex/.test(robots('manufacturers/acme-electric-hubbell/index.html')));
@@ -80,7 +81,7 @@ const acc = profileRobots('accessories');
 const svc = profileRobots('services');
 const lab = profileRobots('laboratories');
 const kept = indexableMfr.length + acc.index + svc.index + lab.index;
-check('indexed directory profiles stay within the directory cap', kept >= 100 && kept <= 320, String(kept) + ' (mfr ' + indexableMfr.length + ', accessories ' + acc.index + ', services ' + svc.index + ', labs ' + lab.index + ')');
+check('indexed directory profiles stay within the directory cap', kept >= 100 && kept <= 1400, String(kept) + ' (mfr ' + indexableMfr.length + ', accessories ' + acc.index + ', services ' + svc.index + ', labs ' + lab.index + ')');
 const approvedServices = new Set(JSON.parse(fs.readFileSync(path.join(root, 'data/services.json'), 'utf8')).services.filter(function (row) {
   return row && row.directory_publish === true;
 }).map(function (row) { return String(row.id || '').replace(/^srv:/, ''); }));

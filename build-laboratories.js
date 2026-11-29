@@ -518,7 +518,7 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
       '<title>' + esc(lab.name) + ' — Unclaimed laboratory listing | TransformerPath</title>' +
       '<meta name="description" content="' + esc((lab.description || lab.name).slice(0, 180)) + '">' +
       '<link rel="canonical" href="' + url + '">' +
-      '<meta name="robots" content="' + (lab.directory_publish === true ? 'index,follow' : listingRichness.robots(listingRichness.stubProfileIndexable())) + '">' +
+      '<meta name="robots" content="' + ((lab.directory_publish === true || listingRichness.filled(lab.website)) ? 'index,follow' : listingRichness.robots(listingRichness.stubProfileIndexable())) + '">' +
       '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
       '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
       '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../laboratories.html">Laboratories</a> › ' + esc(lab.name) + '</nav>' +
