@@ -870,3 +870,9 @@ h1 a.event-badge, h2 a.event-badge, .kg-card-title + a.event-badge { font-size: 
   }
 }
 
+/* The manual-review sentence stays in the form markup for the no-JavaScript
+ * post, and is shown on the received page. It stays hidden while the form
+ * is still being filled in. */
+.claim-page .claim-confirm { display: none; }
+.claim-received .claim-confirm { display: block; }
+

@@ -86,7 +86,7 @@ function page(opts) {
     + '<link rel="stylesheet" href="/tp-nav.css?v=14">\n'
     + '<link rel="stylesheet" href="/tp-feedback.css?v=14">\n'
     + css + '\n</head>\n<body>\n'
-    + HEAD + '\n<main id="main" tabindex="-1" class="claim-page">\n'
+    + HEAD + '\n<main id="main" tabindex="-1" class="claim-page' + (opts.received ? ' claim-received' : '') + '">\n'
     + opts.main + '\n</main>\n'
     + FOOT + '\n'
     + '<script src="/analytics.js?v=7" defer></script>\n'
@@ -103,7 +103,7 @@ function formMain(row) {
   const providerOnly = !!(row && row.providerOnly);
   return '<h1>Claim this listing</h1>'
   + '<p>Tell TransformerPath what to correct on ' + (providerOnly ? 'this service provider listing' : 'a manufacturer listing') + '. The directory does not change until a person checks the claim.</p>'
-  + '<p class="claim-confirm" role="status">' + CONFIRM + '</p>'
+  + '<p class="claim-confirm" role="status" hidden>' + CONFIRM + '</p>'
   + '<p class="claim-note">Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a></p>'
   + '<form id="claimListingForm" class="claim-form" name="claim-listing" method="POST" action="/claim-listing/received/" data-netlify="true" data-netlify-honeypot="bot-field">'
   + '<input type="hidden" name="form-name" value="claim-listing">'
@@ -165,6 +165,7 @@ const receivedHtml = page({
   title: 'Claim received — TransformerPath',
   description: 'TransformerPath reviews listing claims manually. Corrected data appears once verified.',
   canonical: 'https://transformerpath.com/claim-listing/received/',
+  received: true,
   main: receivedMain,
   extra: '<script src="/claim-listing.js" defer></script>\n'
 });
@@ -192,7 +193,7 @@ fs.writeFileSync(path.join(claimRoot, 'not-found', 'index.html'), notFoundHtml);
 const claimLib = require(path.join(root, 'lib/claim-listing'));
 const claimIndex = claimLib.buildClaimIndex(root);
 const providerClaims = claimLib.providerOnlyClaimSlugs(root);
-if (!htmlOnly) fs.writeFileSync(path.join(root, 'data/claim-listing-index.json'), JSON.stringify(claimIndex, null, 2) + '\n');
+fs.writeFileSync(path.join(root, 'data/claim-listing-index.json'), JSON.stringify(claimIndex, null, 2) + '\n');
 const slugs = Object.keys(claimIndex);
 slugs.forEach(function (slug) {
   const row = claimIndex[slug];
