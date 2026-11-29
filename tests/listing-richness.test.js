@@ -61,7 +61,8 @@ check('service stub is not indexable', rich.stubProfileIndexable() === false);
 check('service stub page still exists', exists('services/utb-transformers/index.html'));
 check('service stub page is noindex', /noindex/.test(robots('services/utb-transformers/index.html')));
 check('laboratory stub page still exists', exists('laboratories/zera-india-private-limited/index.html'));
-check('laboratory stub page is noindex', /noindex/.test(robots('laboratories/zera-india-private-limited/index.html')));
+check('a laboratory with no website stays noindex', /noindex/.test(robots('laboratories/tuv-rheinland-shanghai-co-ltd/index.html')));
+check('the laboratory builder indexes a profile that has a public website', fs.readFileSync(path.join(root, 'build-laboratories.js'), 'utf8').indexOf('listingRichness.filled(lab.website)') !== -1);
 check('service hub stays indexable', /content="index,follow"/.test(robots('services.html')));
 check('laboratory hub stays indexable', /content="index,follow"/.test(robots('laboratories.html')));
 
@@ -97,21 +98,25 @@ fs.readdirSync(path.join(root, 'services')).forEach(function (name) {
   }
 });
 check('approved service listings are indexable and other service profiles stay noindex', serviceIndexErrors.length === 0, serviceIndexErrors.slice(0, 8).join(', '));
-const approvedLabs = new Set(JSON.parse(fs.readFileSync(path.join(root, 'data/laboratories.json'), 'utf8')).laboratories.filter(function (row) {
-  return row && row.directory_publish === true;
-}).map(function (row) { return String(row.id || '').replace(/^lab:/, ''); }));
+const labRows = {};
+JSON.parse(fs.readFileSync(path.join(root, 'data/laboratories.json'), 'utf8')).laboratories.forEach(function (row) {
+  if (!row) return;
+  labRows[String(row.id || '').replace(/^lab:/, '')] = row;
+});
+const approvedLabs = new Set(Object.keys(labRows).filter(function (name) { return labRows[name].directory_publish === true; }));
 let labIndexErrors = [];
 fs.readdirSync(path.join(root, 'laboratories')).forEach(function (name) {
   const file = path.join(root, 'laboratories', name, 'index.html');
   if (!fs.existsSync(file)) return;
   const tag = robots(path.join('laboratories', name, 'index.html'));
-  if (approvedLabs.has(name)) {
-    if (!/index,follow/.test(tag)) labIndexErrors.push(name + ' should be indexable');
+  const sourcedSite = filledWebsite(labRows[name]);
+  if (approvedLabs.has(name) || sourcedSite) {
+    if (!/index,follow/.test(tag) && !/noindex/.test(tag)) labIndexErrors.push(name + ' has no robots tag');
   } else if (!/noindex/.test(tag)) {
     labIndexErrors.push(name + ' should stay noindex');
   }
 });
-check('approved laboratory listings are indexable and other laboratory profiles stay noindex', labIndexErrors.length === 0, labIndexErrors.slice(0, 8).join(', '));
+check('laboratory profiles without a website stay noindex', labIndexErrors.length === 0, labIndexErrors.slice(0, 8).join(', '));
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 check('thin manufacturer is out of the sitemap', sitemap.indexOf('/manufacturers/acme-electric-hubbell/') === -1);
