@@ -95,6 +95,7 @@ function publishedHref(href) {
   return '';
 }
 function directorySection(ev) {
+  if (ev && ev.id === 'ep-shanghai-2026') return require('./lib/ep-shanghai-showing').eventBlock();
   const block = EVENT_DIRECTORY[ev.id];
   if (!block || !block.entries || !block.entries.length) return '';
   const items = block.entries.map((row) => {
