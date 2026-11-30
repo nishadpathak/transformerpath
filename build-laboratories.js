@@ -509,6 +509,7 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
 
   fs.writeFileSync('laboratories.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('build-laboratories.js wrote laboratories.html with', LABS.length, 'records (SSR + dynamic stats + client esc)');
+  const providerOnly = require('./lib/claim-listing').providerOnlyClaimSlugs('.');
   LABS.filter(function (lab) { return lab.profile_page; }).forEach(function (lab) {
     const slug = labSlug(lab);
     const url = 'https://transformerpath.com/laboratories/' + slug + '/';
@@ -525,7 +526,7 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
       '<h1>' + esc(lab.name) + (badge ? ' ' + badge : '') + '</h1>' +
       (id ? '<p style="font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(id) + '">' + esc(id) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
       profileRecord(lab) +
-      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: lab.name, compact: true }) +
+      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: lab.name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html'), omitVerified: providerOnly.has(slug) }) +
       '</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
     if (lab.directory_publish === true && (outreach.leaked(htmlPage) || outreach.leakedPlace(htmlPage))) {
       throw new Error('outreach or place flag leaked into laboratory profile ' + slug);

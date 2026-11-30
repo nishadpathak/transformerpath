@@ -27,15 +27,14 @@ const learn = fs.readFileSync(path.join(root, 'learn.html'), 'utf8');
 const pricing = fs.readFileSync(path.join(root, 'pricing.html'), 'utf8');
 const offers = [
   ['199', '/checkout/?product=learning', 'Learning', 'https://buy.stripe.com/8x27sE3pS4dfak8c1AfYY0p'],
-  ['599', '/checkout/?product=engineering_pro', 'Engineering Pro', 'https://buy.stripe.com/fZu00c3pScJL1NC3v4fYY01'],
-  ['1999', '/checkout/?product=engineering_team', 'Engineering Team', 'https://buy.stripe.com/aFacMY6C4aBD2RG2r0fYY02']
+  ['599', '/checkout/?product=engineering_pro', 'Engineering Pro', 'https://buy.stripe.com/fZu00c3pScJL1NC3v4fYY01']
 ];
 check(learn.indexOf('"@type": "Course"') !== -1, 'learn.html has Course markup');
 const courseJson = learn.match(/<script type="application\/ld\+json">(\{"@context": "https:\/\/schema.org", "@type": "Course"[\s\S]*?)<\/script>/);
 check(!!courseJson, 'Course JSON-LD is present');
 if (courseJson) {
   const course = JSON.parse(courseJson[1]);
-  check(Array.isArray(course.offers) && course.offers.length === 3, 'Course lists the three live offers');
+  check(Array.isArray(course.offers) && course.offers.length === 2, 'Course lists the two open offers');
   offers.forEach(function (row, i) {
     const offer = course.offers[i] || {};
     check(offer.price === row[0] && offer.url === row[1] && offer.name === row[2], row[2] + ' offer matches the live checkout');
@@ -45,8 +44,9 @@ const paid = require('../lib/paid-listings');
 offers.forEach(function (row) {
   check(pricing.indexOf('href="' + row[1] + '"') !== -1 && pricing.indexOf('href="' + row[3] + '"') === -1, 'pricing page gates the ' + row[2] + ' checkout');
 });
+check(pricing.indexOf('href="/checkout/?product=engineering_team"') === -1, 'pricing does not open Engineering Team checkout');
 check(paid.PAYMENT_LINKS.learning.url === offers[0][3], 'Learning Payment Link is unchanged');
 check(paid.PAYMENT_LINKS.engineering_pro.url === offers[1][3], 'Engineering Pro Payment Link is unchanged');
-check(paid.PAYMENT_LINKS.engineering_team.url === offers[2][3], 'Engineering Team Payment Link is unchanged');
+check(paid.PAYMENT_LINKS.engineering_team.url === 'https://buy.stripe.com/aFacMY6C4aBD2RG2r0fYY02', 'Engineering Team Payment Link is unchanged');
 if (failed) process.exit(1);
 console.log('schema checks passed');

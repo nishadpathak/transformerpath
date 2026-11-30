@@ -362,6 +362,7 @@ document.getElementById('catPills').addEventListener('click', function(e) {
       '<p>Location: ' + esc(loc || '—') + (m.website ? ' · <a href="' + esc(m.website) + '">Official website</a>' : '') + '</p>' +
       (m.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(m.source) + '. Checked ' + esc(m.last_verified || '—') + '.</p>' : '') +
       '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +
+      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: m.slug, trackName: m.name, omitClaimLink: !fs.existsSync('claim-listing/' + m.slug + '/index.html') }) +
       '</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
     if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into ' + url);
     fs.mkdirSync('machinery/' + m.slug, { recursive: true });

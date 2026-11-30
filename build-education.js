@@ -245,6 +245,7 @@ window.__TP_EDUCATION__ = ${eduJson};
       '<p>' + esc(row.description || '') + '</p>' +
       require('./lib/stated-profile').extraFacts(row) +
       '<p>Location: ' + esc(loc || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
+      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.provider_name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
       (row.verification_source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.verification_source) + '. Checked ' + esc(row.verification_date || '—') + '.</p>' : '') +
       '</main>\n' + FOOT + '\n</body></html>\n';
     if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into training profile ' + slug);

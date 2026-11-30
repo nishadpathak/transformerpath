@@ -102,6 +102,23 @@ function buyer() {
   assert.strictEqual(forbiddenUrl.searchParams.get('client_reference_id'), 'ormazabal');
   assert.ok(forbiddenUrl.searchParams.get('prefilled_promo_code') == null);
 
+  global.fetch = async function (url) {
+    const u = String(url);
+    if (u.indexOf('/v1/payment_links') !== -1) {
+      return { ok: false, status: 403, json: async function () { return { error: { code: 'more_permissions_required' } }; } };
+    }
+    return { ok: false, status: 500, json: async function () { return { error: { code: 'api_error' } }; } };
+  };
+  const csvForbidden = await post({ product: 'csv_tenders', email: 'buyer@example.com' });
+  const csvBody = JSON.parse(csvForbidden.body);
+  const csvUrl = new URL(csvBody.url);
+  assert.strictEqual(csvForbidden.statusCode, 200);
+  assert.strictEqual(csvBody.payment_link, true);
+  assert.strictEqual(csvBody.fallback_reason, 'stripe_403');
+  assert.strictEqual(csvUrl.hostname, 'buy.stripe.com');
+  assert.strictEqual(csvUrl.searchParams.get('prefilled_email'), 'buyer@example.com');
+  assert.ok(csvUrl.href.indexOf(paid.PAYMENT_LINKS.csv_tenders.url) === 0);
+
   global.fetch = async function () {
     return { ok: true, status: 200, json: async function () { return { id: 'cs_bad', url: paid.PAYMENT_LINKS.verified_manufacturer.url + '?prefilled_email=buyer%40example.com' }; } };
   };

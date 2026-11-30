@@ -42,7 +42,8 @@
       .then(function (res) { return res.ok ? res.json() : {}; })
       .then(function (doc) {
         var plans = doc && doc.plans && typeof doc.plans === 'object' ? doc.plans : {};
-        go(plans[product] || '');
+        if (!plans[product]) return;
+        go('/checkout/?product=' + encodeURIComponent(product));
       })
       .catch(function () {});
   }

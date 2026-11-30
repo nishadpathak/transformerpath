@@ -164,12 +164,15 @@ function session(product, where, status) {
     const allowedProductFiles = {
       'lib/csv-exports.js': true,
       'lib/csv-pay.js': true,
+      'lib/checkout-gate.js': true,
+      'lib/paid-listings.js': true,
       'functions/csv-download.js': true,
       'build-csv-exports.js': true,
       'build-data-page.js': true,
       'data.html': true,
       'tests/csv-download.test.js': true,
-      'tests/data-page.test.js': true
+      'tests/data-page.test.js': true,
+      'tests/checkout-continue.test.js': true
     };
     const productHits = [];
     function walkProductIds(dir) {
@@ -188,6 +191,10 @@ function session(product, where, status) {
     }
     walkProductIds('.');
     check('no page names a CSV product or a CSV Payment Link', productHits.length === 0);
+    const catalog = require('../lib/paid-listings');
+    ['csv_directory', 'csv_tenders', 'csv_awards', 'csv_bundle'].forEach(function (id) {
+      check(id + ' returns to the download page', catalog.PAYMENT_LINKS[id].successPath === '/data/download?session_id={CHECKOUT_SESSION_ID}');
+    });
 
     const toml = fs.readFileSync('netlify.toml', 'utf8');
     check('build generates the CSVs', toml.indexOf('node build-csv-exports.js') !== -1);
