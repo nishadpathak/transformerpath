@@ -64,6 +64,9 @@ function visible(html) {
   check(name + ' is noindex', /<meta name="robots" content="noindex,follow">/.test(html));
   check(name + ' states the manual review confirmation', html.indexOf(CONFIRM) >= 0);
 });
+check('the form hides the manual review confirmation while it is being filled in', /<p class="claim-confirm"[^>]*hidden/.test(form));
+check('the received page shows the manual review confirmation', received.indexOf('claim-received') >= 0 && !/<p class="claim-confirm"[^>]*hidden/.test(received));
+check('site css hides the confirmation except on the received page', fs.readFileSync(path.join(root, 'style.css'), 'utf8').indexOf('.claim-received .claim-confirm { display: block; }') >= 0);
 check('sitemap leaves the noindex claim page out', sitemap.indexOf('claim-listing') === -1);
 check('form posts to Netlify without JavaScript', /method="POST"/.test(form) && /action="\/claim-listing\/received\/"/.test(form) && /data-netlify="true"/.test(form) && /name="form-name" value="claim-listing"/.test(form));
 check('honeypot is present and not required', /data-netlify-honeypot="bot-field"/.test(form) && /name="bot-field"/.test(form) && !/name="bot-field"[^>]*required/.test(form));

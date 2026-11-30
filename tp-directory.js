@@ -33,6 +33,11 @@
     var href = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? '/claim-listing/' + slug + '/' : '/claim-listing/';
     return '<a class="btn btn-outline btn-sm claim-listing-link" href="' + esc(href) + '" data-claim-listing="1">Claim this listing</a>';
   }
+  function countryKey(country) {
+    var s = String(country || '').trim();
+    if (s === 'UAE' || s === 'United Arab Emirates') return 'UAE';
+    return s;
+  }
   function countrySortKey(name) {
     var n = String(name == null ? '' : name).trim().replace(/\s+/g, ' ');
     var m = n.match(/^The\s+(.+)$/i);
@@ -97,7 +102,7 @@
           return;
         }
         if (params.get('kind')) kind = params.get('kind');
-        if (params.get('country')) country = params.get('country');
+        if (params.get('country')) country = countryKey(params.get('country'));
         if (params.get('minKv')) minKv = parseInt(params.get('minKv'), 10) || 0;
         var landing = document.getElementById('dirLanding');
         if (q && landing) landing.style.display = 'none';
@@ -140,7 +145,7 @@
     var words = q.toLowerCase().split(/\s+/).filter(Boolean).filter(function (w) { return !STOPWORDS[w]; });
     return DATA.filter(function (c) {
       if (kind && c.kind !== kind) return false;
-      if (country && c.country !== country) return false;
+      if (country && countryKey(c.country) !== country) return false;
       if (evFilter && c.evidence !== evFilter) return false;
       if (onlyMultiPlant && (!c.factories || c.factories.length <= 1)) return false;
       if (shippableOnly && !(c.kind === 'manufacturer' && AVAIL_LABELS[c.availability])) return false;
@@ -318,7 +323,8 @@
     var hits = applyFilters();
     var facets = { countries: {}, kinds: {} };
     DATA.forEach(function (c) {
-      facets.countries[c.country] = (facets.countries[c.country] || 0) + 1;
+      var countryName = countryKey(c.country);
+      facets.countries[countryName] = (facets.countries[countryName] || 0) + 1;
       facets.kinds[c.kind] = (facets.kinds[c.kind] || 0) + 1;
     });
     var countries = Object.keys(facets.countries).sort(compareCountries);
