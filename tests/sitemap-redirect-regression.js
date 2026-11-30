@@ -43,6 +43,9 @@ check('turkey country directory target exists', fs.existsSync(path.join(root, 'd
 check('/directory?region redirects to manufacturers', /from = "\/directory"\s+to = "\/manufacturers\.html"\s+status = 301\s+force = true\s+query = \{region = ":region"\}/.test(toml));
 check('/directory?country redirects to manufacturers', /from = "\/directory"\s+to = "\/manufacturers\.html"\s+status = 301\s+force = true\s+query = \{country = ":country"\}/.test(toml));
 check('bare /directory still maps to the hub', permanentMap(root).get('/directory') === '/directory.html');
+check('short PowerStar URLs 301 to the manufacturer profile', permanentMap(root).get('/accessories/powerstar/') === '/manufacturers/powerstar-electricals-limited/' && permanentMap(root).get('/manufacturers/powerstar/') === '/manufacturers/powerstar-electricals-limited/');
+check('privacy has one URL', permanentMap(root).get('/privacy') === '/privacy.html' && permanentMap(root).get('/privacy/') === '/privacy.html' && permanentMap(root).get('/privacy-policy') === '/privacy.html');
+check('terms has one URL', permanentMap(root).get('/terms') === '/terms.html' && permanentMap(root).get('/terms/') === '/terms.html');
 
 retired.RULES.forEach(function (pair) {
   check(pair[0] + ' 301 in netlify.toml', hasRule('netlify.toml', pair[0], pair[1]));

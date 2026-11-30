@@ -34,10 +34,18 @@ check(filled.indexOf('</nav></div></footer>') !== -1, 'the added links sit insid
 
 const toml = fs.readFileSync('netlify.toml', 'utf8');
 const redirects = fs.readFileSync('_redirects', 'utf8');
-check(toml.indexOf('from = "/privacy-policy"\n  to = "/privacy"\n  status = 301') !== -1, 'netlify.toml 301s /privacy-policy to /privacy');
-check(toml.indexOf('from = "/privacy-policy/"\n  to = "/privacy"\n  status = 301') !== -1, 'netlify.toml 301s /privacy-policy/ to /privacy');
-check(redirects.indexOf('/privacy-policy     /privacy     301') !== -1, '_redirects 301s /privacy-policy');
-check(redirects.indexOf('/privacy-policy.html     /privacy     301') !== -1, '_redirects 301s /privacy-policy.html');
+check(toml.indexOf('from = "/privacy-policy"\n  to = "/privacy.html"\n  status = 301') !== -1, 'netlify.toml 301s /privacy-policy to /privacy.html');
+check(toml.indexOf('from = "/privacy"\n  to = "/privacy.html"\n  status = 301') !== -1, 'netlify.toml 301s /privacy to /privacy.html');
+check(toml.indexOf('from = "/terms"\n  to = "/terms.html"\n  status = 301') !== -1, 'netlify.toml 301s /terms to /terms.html');
+check(toml.indexOf('from = "/terms/"\n  to = "/terms.html"\n  status = 301') !== -1, 'netlify.toml 301s /terms/ to /terms.html');
+check(redirects.indexOf('/privacy-policy     /privacy.html     301') !== -1, '_redirects 301s /privacy-policy');
+check(redirects.indexOf('/privacy     /privacy.html     301') !== -1, '_redirects 301s /privacy');
+check(redirects.indexOf('/terms     /terms.html     301') !== -1, '_redirects 301s /terms');
+check(redirects.indexOf('/terms/    /terms.html     301') !== -1, '_redirects 301s /terms/');
+['privacy.html', 'terms.html'].forEach(function (file) {
+  const page = fs.readFileSync(file, 'utf8');
+  check(page.indexOf('href="/style.css') !== -1 && page.indexOf('href="style.css') === -1 && page.indexOf('src="consent.js') === -1, file + ' keeps root asset paths for the slash URL');
+});
 check(fs.readFileSync('build-topic-hubs.js', 'utf8').indexOf('href="/privacy.html"') !== -1, 'topic hub builder keeps the Privacy link');
 const companyBuilder = fs.readFileSync('build-company-pages.js', 'utf8');
 check(companyBuilder.indexOf("require('./lib/legal-footer')") !== -1 && /ensureLegalFooter\(/.test(companyBuilder), 'company page builder keeps the legal footer on alias redirects');

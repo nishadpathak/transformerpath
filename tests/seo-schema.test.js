@@ -56,6 +56,10 @@ assert(orgStreet.address.addressLocality === 'Apodaca' && orgStreet.address.addr
 const noSite = schema.entryNode('https://transformerpath.com/manufacturers/x/', { name: 'No Site Co', country: 'India' });
 assert(!noSite.url, 'missing website is omitted rather than replaced with the profile URL');
 
+const seriesHub = schema.eventNode('https://transformerpath.com/events/ep-shanghai/', {
+  name: 'EP Shanghai', description: 'Editions of EP Shanghai.', seriesHub: true, status: 'MONITORING', start: '', city: '', country: ''
+});
+assert(seriesHub['@type'] === 'CollectionPage' && !seriesHub.startDate && seriesHub['@type'] !== 'Event', 'a series hub is a CollectionPage without a date');
 const confirmed = schema.eventNode('https://transformerpath.com/events/wetex/', {
   name: 'WETEX 2026 (28th edition)', status: 'CONFIRMED_UPCOMING',
   start: '2026-10-20', end: '2026-10-22', city: 'Dubai', country: 'UAE', venue: 'Dubai World Trade Centre'
@@ -533,6 +537,9 @@ assert(/four/i.test(lead.draftTitle) && /lead times/i.test(lead.draftTitle), 'le
 const gccTitle = eventSeo.eventProfileTitle(seoCat.events.filter(function (ev) { return ev && ev.id === 'gcc-power-2025'; })[0] || { name: 'GCC POWER 2025 / CIGRE 21st Conference (Kuwait)', date_status: 'CONFIRMED', start: '2025-11-10', end: '2025-11-12', city: 'Kuwait City' });
 assert(gccTitle.length >= 50 && gccTitle.length <= 60, 'GCC title is about 60 characters ' + gccTitle.length + ' ' + gccTitle);
 
+const buchholzH1 = 'What Is a Buchholz Relay and What Does It Protect?';
+const buchholzTitle = fitWindow(buchholzH1, 50, 60, [' | TransformerPath']);
+assert(buchholzTitle.indexOf('Buchholz') !== -1 && buchholzTitle.length >= 50 && buchholzTitle.length <= 60, 'Buchholz title keeps the subject ' + buchholzTitle);
 const cutDesc = fitWindow('Bharat Heavy Electricals Ltd. is listed as a transformer accessory supplier for Bushings (HV, LV) in New Delhi, India. Listed IEEMA member supplying transformer bushings and related high-voltage equipment to utilities across the region and beyond.', 140, 160, []);
 assert(cutDesc.length >= 140 && cutDesc.length <= 160, 'cut description window ' + cutDesc.length);
 assert(/[.…]$/.test(cutDesc) && !/\btransformer$/.test(cutDesc), 'cut description does not stop mid-phrase ' + cutDesc);

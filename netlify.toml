@@ -128,22 +128,49 @@
   status = 404
   force = true
 
-# AdSense and older links still request /privacy-policy. The policy lives at /privacy.
+# AdSense and older links still request /privacy-policy. The policy lives at /privacy.html.
 [[redirects]]
   from = "/privacy-policy"
-  to = "/privacy"
+  to = "/privacy.html"
   status = 301
   force = true
 
 [[redirects]]
   from = "/privacy-policy/"
-  to = "/privacy"
+  to = "/privacy.html"
   status = 301
   force = true
 
 [[redirects]]
   from = "/privacy-policy.html"
-  to = "/privacy"
+  to = "/privacy.html"
+  status = 301
+  force = true
+
+# One privacy URL. /privacy and /privacy.html both resolved; the canonical is privacy.html.
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/"
+  to = "/privacy.html"
+  status = 301
+  force = true
+
+# /terms and /terms/ are the same document as /terms.html. Slash URLs were
+# requesting relative assets under /terms/.
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms/"
+  to = "/terms.html"
   status = 301
   force = true
 
@@ -381,6 +408,30 @@
 
 [[redirects]]
   from = "/accessories/powerstar-electricals-limited/"
+  to = "/manufacturers/powerstar-electricals-limited/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/accessories/powerstar"
+  to = "/manufacturers/powerstar-electricals-limited/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/accessories/powerstar/"
+  to = "/manufacturers/powerstar-electricals-limited/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/manufacturers/powerstar"
+  to = "/manufacturers/powerstar-electricals-limited/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/manufacturers/powerstar/"
   to = "/manufacturers/powerstar-electricals-limited/"
   status = 301
   force = true

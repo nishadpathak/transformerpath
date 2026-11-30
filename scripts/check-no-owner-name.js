@@ -86,6 +86,11 @@ function stripEventTitles(text) {
     text = text.split(raw).join(' ');
     const enc = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     if (enc !== raw) text = text.split(enc).join(' ');
+    [ev.id, ev.series_slug].forEach(function (slug) {
+      const id = String(slug || '');
+      if (id.length >= 8 && phraseRe.test(id)) text = text.split(id).join(' ');
+      phraseRe.lastIndex = 0;
+    });
   });
   phraseRe.lastIndex = 0;
   return text;
