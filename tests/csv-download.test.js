@@ -171,7 +171,8 @@ function session(product, where, status) {
       'build-data-page.js': true,
       'data.html': true,
       'tests/csv-download.test.js': true,
-      'tests/data-page.test.js': true
+      'tests/data-page.test.js': true,
+      'tests/checkout-continue.test.js': true
     };
     const productHits = [];
     function walkProductIds(dir) {

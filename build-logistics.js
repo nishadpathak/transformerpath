@@ -234,6 +234,7 @@ window.__TP_LOGISTICS__ = ${logJson};
 
   fs.writeFileSync('logistics.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('logistics.html built (' + COMPANIES.length + ' transport & logistics companies)');
+  const providerOnly = require('./lib/claim-listing').providerOnlyClaimSlugs('.');
   COMPANIES.filter(function (row) { return row.directory_publish === true; }).forEach(function (row) {
     const slug = String(row.id || '').replace(/^log:/, '');
     const url = 'https://transformerpath.com/logistics/' + slug + '/';
@@ -252,7 +253,7 @@ window.__TP_LOGISTICS__ = ${logJson};
       require('./lib/stated-profile').extraFacts(row) +
       '<p>Location: ' + esc(loc || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
       (row.verification_source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.verification_source) + '. Checked ' + esc(row.verification_date || '—') + '.</p>' : '') +
-      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.company_name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
+      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.company_name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html'), omitVerified: providerOnly.has(slug) }) +
       '</main>\n' + FOOT + '\n</body></html>\n';
     if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into logistics profile ' + slug);
     fs.mkdirSync('logistics/' + slug, { recursive: true });
