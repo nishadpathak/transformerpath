@@ -183,6 +183,13 @@
   var prefilled = q.get('prefilled_email') || '';
   if (!from && document.referrer) from = document.referrer;
   var form = document.getElementById('checkout-gate');
+  if (product.trim() === 'engineering_team') {
+    document.getElementById('checkout-title').textContent = 'Engineering Team';
+    document.getElementById('checkout-price').textContent = 'Checkout is not open. Shared team seats are not included yet.';
+    form.hidden = true;
+    form.querySelectorAll('input, button').forEach(function (control) { control.disabled = true; });
+    return;
+  }
   if (product.trim() === 'featured_exhibitor') {
     document.getElementById('checkout-title').textContent = 'Featured Exhibitor';
     document.getElementById('checkout-price').textContent = 'Checkout is not open. If you already paid, use the sponsor form to submit your details.';

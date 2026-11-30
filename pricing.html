@@ -255,7 +255,7 @@ table.cmp .n { color:var(--border); }
           <li><span class="ok">✓</span> Everything in Engineering Pro workspace</li>
         </ul>
         <p class="roadmap">On the roadmap (not included yet): <span data-feature="engineering_team_seats" data-delivery="coming_soon">Up to 10 team members on one plan <span class="tp-soon">Coming soon</span></span>; <span data-feature="shared_design_library" data-delivery="coming_soon">Shared team project workspace &amp; design library <span class="tp-soon">Coming soon</span></span>; <span data-feature="shared_access_link" data-delivery="coming_soon">A shared team access link <span class="tp-soon">Coming soon</span></span>; <span data-feature="team_rollout" data-delivery="coming_soon">Written team rollout guide <span class="tp-soon">Coming soon</span></span>.</p>
-        <div class="tp-checkout-email"><a class="cta primary" id="ctaEnterprise" href="/checkout/?product=engineering_team" target="_blank" rel="noopener" data-track="learning_checkout_started" data-track-plan="Engineering Team">Unlock Engineering Team — $1,999 →</a></div>
+        <p class="tp-soon" style="margin:12px 0 0">Coming soon. Shared team seats are not included yet. There is no checkout for Engineering Team.</p>
         <div class="fine">Single payment · 12 months access · no auto-renewal</div>
       </div>
 
@@ -531,7 +531,7 @@ table.cmp .n { color:var(--border); }
   var LINKS = {
     learner:      '/checkout/?product=learning',
     professional: '/checkout/?product=engineering_pro',
-    enterprise:   '/checkout/?product=engineering_team'
+    enterprise:   ''
   };
   Object.keys(LINKS).forEach(function(tier){
     var a = document.getElementById('cta' + tier.charAt(0).toUpperCase() + tier.slice(1));

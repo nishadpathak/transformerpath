@@ -270,7 +270,9 @@ exports.handler = async function (event) {
         missing: err.missing
       });
     }
-    if (err && err.step === 'session') {
+    const csvProduct = product.indexOf('csv_') === 0;
+    const priceLookupFailed = err && (err.message === 'price' || err.step === 'payment_links' || err.step === 'line_items' || err.step === 'prices');
+    if (err && err.code !== 'payment_link_inactive' && (err.step === 'session' || (csvProduct && priceLookupFailed))) {
       const fallbackUrl = checkoutSession.paymentLinkFallback(product, {
         email: email,
         slug: slug,

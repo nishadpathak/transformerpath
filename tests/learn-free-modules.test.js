@@ -29,9 +29,9 @@ check(paid.PAYMENT_LINKS.engineering_team.amountCents === 199900, 'Engineering T
 
 const learn = fs.readFileSync(path.join(root, 'learn.html'), 'utf8');
 const pricing = fs.readFileSync(path.join(root, 'pricing.html'), 'utf8');
-check(learn.indexOf('href="/checkout/?product=learning"') !== -1 && learn.indexOf('href="/checkout/?product=engineering_pro"') !== -1 && learn.indexOf('href="/checkout/?product=engineering_team"') !== -1, 'learn.html gates all three checkouts');
+check(learn.indexOf('href="/checkout/?product=learning"') !== -1 && learn.indexOf('href="/checkout/?product=engineering_pro"') !== -1 && learn.indexOf('href="/checkout/?product=engineering_team"') === -1, 'learn.html gates Learning and Engineering Pro and does not sell Engineering Team');
 check(learn.indexOf('href="' + LEARNING + '"') === -1 && learn.indexOf('href="' + PRO + '"') === -1 && learn.indexOf('href="' + TEAM + '"') === -1, 'learn.html has no raw Payment Link href');
-check(pricing.indexOf('href="/checkout/?product=learning"') !== -1 && pricing.indexOf('href="/checkout/?product=engineering_pro"') !== -1 && pricing.indexOf('href="/checkout/?product=engineering_team"') !== -1, 'pricing.html gates all three checkouts');
+check(pricing.indexOf('href="/checkout/?product=learning"') !== -1 && pricing.indexOf('href="/checkout/?product=engineering_pro"') !== -1 && pricing.indexOf('href="/checkout/?product=engineering_team"') === -1, 'pricing.html gates Learning and Engineering Pro and does not sell Engineering Team');
 check(learn.indexOf('$199 one-time payment · 12 months access') !== -1, 'Learning price label is unchanged');
 check(learn.indexOf('$599 one-time payment · 12 months access') !== -1, 'Engineering Pro price label is unchanged');
 check(learn.indexOf('$1,999 one-time payment · 12 months access') !== -1, 'Engineering Team price label is unchanged');
