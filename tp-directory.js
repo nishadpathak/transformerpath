@@ -142,12 +142,6 @@
 
   var STOPWORDS = { manufacturer:1, manufacturers:1, supplier:1, suppliers:1, company:1, companies:1, transformer:1, transformers:1, factory:1, factories:1, for:1, the:1, a:1, an:1, and:1, make:1, makers:1, of:1, in:1, with:1, need:1 };
 
-  function isPinned(c) {
-    if (!c) return false;
-    if (c.featured || c.verified) return true;
-    var tier = String(c.listing_tier || c.commercial_status || '').toLowerCase();
-    return tier === 'pro' || tier === 'verified' || tier === 'supplier_pro';
-  }
   function applyFilters() {
     var words = q.toLowerCase().split(/\s+/).filter(Boolean).filter(function (w) { return !STOPWORDS[w]; });
     var hits = DATA.filter(function (c) {
@@ -175,8 +169,7 @@
       return true;
     });
     var pinned = [];
-    var rest = [];
-    hits.forEach(function (row) { (isPinned(row) ? pinned : rest).push(row); });
+    var rest = hits.slice();
     return pinned.concat(rest);
   }
 

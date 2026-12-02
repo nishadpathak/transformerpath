@@ -120,12 +120,21 @@
 # END retired-url-redirects
 
 # BEGIN batch-2-merges
-/manufacturers/getra-power/  /manufacturers/getra/  301
-/manufacturers/getra-power  /manufacturers/getra/  301
-/manufacturers/hainan-jinpan-jinpan-group-guilin-yangzhou/  /manufacturers/jinpan-smart-grid-jst/  301
-/manufacturers/hainan-jinpan-jinpan-group-guilin-yangzhou  /manufacturers/jinpan-smart-grid-jst/  301
-/manufacturers/transfomax-trafomaks/  /manufacturers/transfomax-transformator/  301
-/manufacturers/transfomax-trafomaks  /manufacturers/transfomax-transformator/  301
-/manufacturers/tesar-rands-group/  /manufacturers/tesar-s-r-l/  301
-/manufacturers/tesar-rands-group  /manufacturers/tesar-s-r-l/  301
+# 301! forces the redirect when a stub file is also published.
+/manufacturers/getra-power/  /manufacturers/getra/  301!
+/manufacturers/getra-power  /manufacturers/getra/  301!
+/manufacturers/hainan-jinpan-jinpan-group-guilin-yangzhou/  /manufacturers/jinpan-smart-grid-jst/  301!
+/manufacturers/hainan-jinpan-jinpan-group-guilin-yangzhou  /manufacturers/jinpan-smart-grid-jst/  301!
+/manufacturers/transfomax-trafomaks/  /manufacturers/transfomax-transformator/  301!
+/manufacturers/transfomax-trafomaks  /manufacturers/transfomax-transformator/  301!
+/manufacturers/tesar-rands-group/  /manufacturers/tesar-s-r-l/  301!
+/manufacturers/tesar-rands-group  /manufacturers/tesar-s-r-l/  301!
+/claim-listing/getra-power/  /claim-listing/getra/  301!
+/claim-listing/getra-power  /claim-listing/getra/  301!
+/claim-listing/hainan-jinpan-jinpan-group-guilin-yangzhou/  /claim-listing/jinpan-smart-grid-jst/  301!
+/claim-listing/hainan-jinpan-jinpan-group-guilin-yangzhou  /claim-listing/jinpan-smart-grid-jst/  301!
+/claim-listing/transfomax-trafomaks/  /claim-listing/transfomax-transformator/  301!
+/claim-listing/transfomax-trafomaks  /claim-listing/transfomax-transformator/  301!
+/claim-listing/tesar-rands-group/  /claim-listing/tesar-s-r-l/  301!
+/claim-listing/tesar-rands-group  /claim-listing/tesar-s-r-l/  301!
 # END batch-2-merges

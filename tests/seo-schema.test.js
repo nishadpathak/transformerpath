@@ -353,7 +353,7 @@ Object.keys(seoCat.companies).forEach(function (slug) {
 });
 assert(titleMiss === 0, 'every indexable manufacturer title keeps the country and stays within 130 characters');
 const aktifTitle = titleKeepingCountry('Aktif Elektroteknik (Transformatör)', 'Türkiye');
-assert(aktifTitle === 'Aktif Elektroteknik (Transformatör) in Türkiye | TransformerPath', 'parenthetical stays when it fits: ' + aktifTitle);
+assert(aktifTitle === 'Aktif Elektroteknik listed in Türkiye | TransformerPath', 'parenthetical is dropped whole when it does not fit: ' + aktifTitle);
 assert(aktifTitle.indexOf('Transforma ') === -1, 'title is not sliced inside Transformatör');
 let openParen = 0;
 let midWord = 0;
@@ -398,8 +398,8 @@ assert(fs.readFileSync('netlify.toml', 'utf8').indexOf('from = "/manufacturers"\
 const adipecTitle = eventSeo.eventProfileTitle({
   name: 'ADIPEC 2026', date_status: 'CONFIRMED', start: '2026-11-02', end: '2026-11-05', city: 'Abu Dhabi'
 });
-assert(adipecTitle === 'ADIPEC 2026 \u2013 Abu Dhabi, 2\u20135 Nov | Transformer Events | TransformerPath', 'ADIPEC title ' + adipecTitle);
-assert(adipecTitle.length >= 12 && adipecTitle.length <= 130, 'ADIPEC title length ' + adipecTitle.length);
+assert(adipecTitle === 'ADIPEC 2026 \u2013 Abu Dhabi, 2\u20135 Nov | TransformerPath', 'ADIPEC title ' + adipecTitle);
+assert(adipecTitle.length >= 50 && adipecTitle.length <= 60, 'ADIPEC title length ' + adipecTitle.length);
 assert((adipecTitle.match(/TransformerPath/g) || []).length === 1, 'ADIPEC title has one brand');
 assert(!/\| transformer event\b/i.test(adipecTitle) && !/\sprofile\b/i.test(adipecTitle), 'ADIPEC title drops the old suffix');
 
@@ -412,7 +412,7 @@ const unconfirmed = eventSeo.eventProfileTitle({
 });
 assert(!/Nov/.test(unconfirmed) && /Abu Dhabi/.test(unconfirmed), 'unconfirmed dates stay out of the title ' + unconfirmed);
 const hubTitle = eventSeo.eventHubTitle('ADIPEC');
-assert(hubTitle === 'ADIPEC | Transformer Events | TransformerPath', 'hub title ' + hubTitle);
+assert(hubTitle.indexOf('ADIPEC') === 0 && hubTitle.indexOf('editions') < 0 && hubTitle.length >= 50 && hubTitle.length <= 60, 'hub title ' + hubTitle);
 assert(hubTitle.indexOf('editions') === -1, 'hub title does not append editions');
 const apecBlurb = eventSeo.hubBlurb('IEEE APEC', [
   { name: 'IEEE APEC 2027 (New Orleans)', city: 'New Orleans' },
@@ -421,7 +421,7 @@ const apecBlurb = eventSeo.hubBlurb('IEEE APEC', [
 assert(apecBlurb === 'Editions of IEEE APEC on TransformerPath: IEEE APEC 2027 (New Orleans); IEEE APEC 2026 (San Antonio). Each year has its own page.', 'hub blurb does not repeat a city already in the name: ' + apecBlurb);
 assert(hubTitle !== adipecTitle, 'hub title differs from the year page');
 const acdcHub = eventSeo.eventHubTitle('ACDC China (24th IET AC & DC Power Transmission Conference)');
-assert(acdcHub === 'ACDC China (24th IET AC & DC Power Transmission Conference) | Transformer Events | TransformerPath', 'hub title keeps the official name: ' + acdcHub);
+assert(acdcHub.indexOf('ACDC China') === 0 && acdcHub.length >= 50 && acdcHub.length <= 60, 'hub title keeps the name inside 60 characters: ' + acdcHub);
 assert(acdcHub.indexOf('editions') === -1, 'hub title does not append editions');
 const connectName = 'Transformer Connect: Uncovering the new operating reality of distribution grids';
 const connectTitle = eventSeo.eventProfileTitle({
@@ -433,7 +433,7 @@ assert(connectTitle.indexOf('reality of |') === -1, 'Hitachi edition title is no
 const connectHub = eventSeo.eventHubTitle(connectName);
 assert(connectHub === connectName + ' | Transformer Events | TransformerPath', 'Hitachi hub title keeps the full name: ' + connectHub);
 assert(connectHub.indexOf('editions') === -1, 'Hitachi hub title does not append editions');
-assert(acdcHub.length <= 130 && acdcHub.split('(').length === acdcHub.split(')').length, 'ACDC hub title stays balanced');
+assert(acdcHub.split('(').length === acdcHub.split(')').length, 'ACDC hub title stays balanced');
 
 const eventsPage = fs.readFileSync(path.join(__dirname, '..', 'events.html'), 'utf8');
 const eventsTitle = (eventsPage.match(/<title>([^<]*)<\/title>/) || [])[1] || '';

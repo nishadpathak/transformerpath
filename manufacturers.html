@@ -638,9 +638,6 @@ async function loadData() {
         c.makers.sort((a,b) => {
           var aS = /^Served by/i.test(a[0]), bS = /^Served by/i.test(b[0]);
           if (aS && !bS) return 1; if (!aS && bS) return -1;
-          var aPin = (a[4]==='P'||a[4]==='V') ? 0 : 1;
-          var bPin = (b[4]==='P'||b[4]==='V') ? 0 : 1;
-          if (aPin !== bPin) return aPin - bPin;
           return sortName(a[0]).localeCompare(sortName(b[0]), undefined, {sensitivity:'base', numeric:true});
         });
       }

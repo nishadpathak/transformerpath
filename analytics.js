@@ -337,12 +337,15 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   document.addEventListener('click', function (e) {
     var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!link) return;
+    // The profile already records official_website_click. A second event on the same click is a double fire.
+    if (link.getAttribute('data-track')) return;
     var href = link.getAttribute('href') || '';
     if (!/^https?:\/\//i.test(href)) return;
     if (/transformerpath\.com|googletagmanager|google-analytics|stripe\.com|linkedin\.com/i.test(href)) return;
     var where = cleanPath(location.pathname);
-    if (!/^\/(manufacturers|laboratories|accessories|logistics|epc)\//.test(where)) return;
-    track('company_website_click', { page: where, url: href });
+    var section = where.match(/^\/(laboratories|accessories|logistics|epc)\/([a-z0-9_-]+)\/?$/);
+    if (!section) return;
+    track('company_website_click', { kind: section[1], source: section[2] });
   }, true);
 
   window.addEventListener('tp-consent-changed', syncConsent);

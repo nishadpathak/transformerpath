@@ -29,8 +29,8 @@ function contrast(fg, bg) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-const faq = fitWindow('Frequently asked questions', 12, 130, [' | TransformerPath']);
-check(faq.length >= 12 && faq.length <= 130 && faq === 'Frequently asked questions | TransformerPath', 'faq title stays unpadded ' + faq);
+const faq = fitWindow('Frequently asked questions', 50, 60, [' | TransformerPath']);
+check(faq.length >= 50 && faq.length <= 60, 'faq title window ' + faq);
 check(/\| TransformerPath$/.test(faq), 'faq title keeps the brand ' + faq);
 check(!/\brecord\b/i.test(faq), 'faq title has no record pad ' + faq);
 

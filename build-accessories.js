@@ -124,6 +124,7 @@ function page(s) {
     (s.thickness_range_mm ? '<tr><th>Thickness / dimensions</th><td>' + esc(s.thickness_range_mm) + '</td></tr>' : '') +
     (s.standards && s.standards.length ? '<tr><th>Technical standards</th><td>' + esc((Array.isArray(s.standards) ? s.standards.join(', ') : s.standards)) + '</td></tr>' : '') +
     (s.founded_year ? '<tr><th>Founded</th><td>' + esc(String(s.founded_year)) + '</td></tr>' : '') +
+    (s.legal_note ? '<tr><th>Legal entity</th><td>' + esc(s.legal_note) + (s.legal_note_source ? ' <a href="' + esc(s.legal_note_source) + '" target="_blank" rel="noopener">Source</a>' : '') + '</td></tr>' : '') +
     (s.evidence_source ? '<tr><th>Primary evidence citation</th><td><span style="font-size:.85rem;color:var(--muted)">' + esc(s.evidence_source) + '</span>' + (evidenceUrl ? ' <a href="' + esc(evidenceUrl) + '" target="_blank" rel="noopener">Open source ↗</a>' : '') + '</td></tr>' : '') +
     (s.source_tier ? '<tr><th>Source tier</th><td><span class="tpill" style="color:#10b981;border-color:rgba(16,185,129,.4)">' + esc(s.source_tier) + '</span></td></tr>' : '') +
     require('./lib/stated-profile').accessoryRows(s) +

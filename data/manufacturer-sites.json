@@ -6384,7 +6384,7 @@
     "brand": "Getra",
     "url": "https://www.getra.it/",
     "slug": "getra",
-    "siteCount": 1,
+    "siteCount": 2,
     "sites": [
       {
         "name": "Getra",
@@ -6399,6 +6399,21 @@
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:getra:marcianise",
+        "brand_slug": "getra"
+      },
+      {
+        "name": "GETRA Power",
+        "city": "—",
+        "country": "Italy",
+        "region": "Europe",
+        "url": "https://www.getra.it/",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "",
         "brand_slug": "getra"
       }
     ],
@@ -17363,7 +17378,7 @@
     "brand": "Jinpan Smart Grid (JST)",
     "url": "https://www.jst.com.cn/",
     "slug": "jinpan-smart-grid-jst",
-    "siteCount": 1,
+    "siteCount": 2,
     "sites": [
       {
         "name": "Jinpan Smart Grid (JST)",
@@ -17379,6 +17394,20 @@
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:jinpan-smart-grid-jst:haikou-hainan",
+        "brand_slug": "jinpan-smart-grid-jst"
+      },
+      {
+        "name": "Hainan Jinpan (Jinpan Group; Guilin, Yangzhou)",
+        "city": "Haikou, Hainan",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.jst.com.cn/",
+        "products": [
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hainan-jinpan-jinpan-group-guilin-yangzhou:haikou",
         "brand_slug": "jinpan-smart-grid-jst"
       }
     ],
