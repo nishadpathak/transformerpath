@@ -25,6 +25,7 @@ const eventSeo = require('./lib/event-seo');
 const stepLocale = require('./lib/step-locale');
 const { applyEventVisitorSpotlight } = require('./lib/event-visitor-spotlight');
 const enlit = require('./lib/event-enlit-registration');
+const epFloor = require('./lib/ep-shanghai-floor');
 const PAID_LISTINGS = paidListings.load();
 
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
@@ -366,7 +367,7 @@ Object.keys(groups).forEach((slug) => {
       '<h1>' + esc(ev.name) + '</h1>' + (stepGuide ? stepLocale.handoffLink('en') : '') +
       '<p>' + (badge || '') + '</p>' +
       '<p class="lead">' + esc(dateLine(ev)) + '</p>' +
-      deadlineCallout(ev) + visitorCtaHtml(ev) + enlit.registration(ev, TODAY, 'edition') +
+      deadlineCallout(ev) + visitorCtaHtml(ev) + epFloor.editionBlock(ev.id) + enlit.registration(ev, TODAY, 'edition') +
       '<p>This page is the ' + esc(ev.name) + ' edition. <a href="../' + esc(slug) + '/">All ' + esc(seriesName) + ' editions</a> are listed on the series hub.</p>' +
       '<div class="evmeta"><span><b>Venue</b> ' + esc(ev.venue || nullText()) + '</span>' +
       '<span><b>City</b> ' + esc(ev.city || nullText()) + '</span>' +
