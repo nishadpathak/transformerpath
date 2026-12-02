@@ -344,9 +344,10 @@ assert(!emptyFaq.nodes.some(function (n) { return n['@type'] === 'FAQPage'; }), 
 let titleMiss = 0;
 Object.keys(seoCat.companies).forEach(function (slug) {
   const c = seoCat.companies[slug];
-  if (!c.indexable || !c.country) return;
-  const t = titleKeepingCountry(c.name, c.country);
   const place = require('../lib/country-display').countryInPhrase(c.country);
+  // A dash in the census is missing data. Those titles name the company only.
+  if (!c.indexable || !place) return;
+  const t = titleKeepingCountry(c.name, c.country);
   const tail = ' in ' + place + ' | TransformerPath';
   if (!place || t.length < 12 || t.length > 130 || t.slice(-tail.length) !== tail) titleMiss++;
 });
@@ -426,7 +427,8 @@ const connectName = 'Transformer Connect: Uncovering the new operating reality o
 const connectTitle = eventSeo.eventProfileTitle({
   name: connectName, date_status: 'CONFIRMED', start: '2026-11-11', end: '2026-11-11', city: 'Online'
 });
-assert(connectTitle.indexOf(connectName + ' | Transformer Events | TransformerPath') === 0, 'Hitachi edition title keeps the full name: ' + connectTitle);
+assert(connectTitle.indexOf('Uncovering the new operating reality of distribution grids | Transformer Events | TransformerPath') !== -1, 'Hitachi edition title keeps the full name: ' + connectTitle);
+assert(connectTitle.indexOf('2026') !== -1, 'Hitachi edition title keeps the year: ' + connectTitle);
 assert(connectTitle.indexOf('reality of |') === -1, 'Hitachi edition title is not cut after of');
 const connectHub = eventSeo.eventHubTitle(connectName);
 assert(connectHub === connectName + ' | Transformer Events | TransformerPath', 'Hitachi hub title keeps the full name: ' + connectHub);

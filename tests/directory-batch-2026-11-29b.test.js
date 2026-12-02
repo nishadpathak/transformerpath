@@ -20,6 +20,8 @@ check('Uptegraff range is 15 MVA', stated['r-e-uptegraff-mfg'].kva_range === 'up
 const slugs = JSON.parse(fs.readFileSync(path.join(root, 'data/company-slugs.json'), 'utf8'));
 function slug(id) { return slugs.find(function (row) { return row.slug === id; }); }
 check('Toshiba legal name keeps its slug', slug('toshiba-energy-systems').name === 'Toshiba Corporation');
+const tiers = JSON.parse(fs.readFileSync(path.join(root, 'data/manufacturer-tiers.json'), 'utf8'));
+check('Toshiba dossier uses the legal name', tiers.some(function (row) { return row.name === 'Toshiba Corporation' && row.site === 'https://www.global.toshiba/ww/company/energy.html'; }) && !tiers.some(function (row) { return row.name === 'Toshiba Energy Systems'; }));
 check('PVJ country is India', slug('pvj-power-solutions-pvt-ltd').country === 'India');
 check('merged slugs leave the census map', !slug('getra-power') && !slug('tesar-rands-group') && slug('tesar-gulf'));
 
