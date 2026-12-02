@@ -7,8 +7,8 @@ const floor = require('../lib/ep-shanghai-floor');
 
 const root = path.resolve(__dirname, '..');
 const doc = floor.load(root);
-const DURING = new Date('2026-12-05T15:59:59Z');
-const AFTER = new Date('2026-12-05T16:00:00Z');
+const DURING = new Date('2026-12-02T12:00:00+08:00');
+const AFTER = new Date('2026-12-06T00:01:00+08:00');
 const html = floor.blockHtml(doc, DURING);
 const bakedPast = floor.blockHtml(doc, AFTER);
 const hrefs = [...html.matchAll(/<td data-label="Exhibitor"><a href="([^"]+)">([^<]+)<\/a>/g)];
@@ -52,8 +52,11 @@ hrefs.forEach((m) => {
 });
 
 assert.equal(floor.sortRows(doc.rows).at(-1).booth, '2F71');
-assert.equal(floor.isPast(new Date('2026-12-05T15:59:59Z'), doc), false);
-assert.equal(floor.isPast(new Date('2026-12-05T16:00:00Z'), doc), true);
+assert.equal(floor.CUTOFF_INSTANT, '2026-12-06T00:00:00+08:00');
+assert.equal(floor.isPast(new Date('2026-12-02T12:00:00+08:00')), false);
+assert.equal(floor.isPast(new Date('2026-12-05T23:59:59+08:00')), false);
+assert.equal(floor.isPast(new Date('2026-12-06T00:00:00+08:00')), true);
+assert.equal(floor.isPast(new Date('2026-12-06T00:01:00+08:00')), true);
 
 function clockAt(iso) {
   const fixed = Date.parse(iso);
@@ -69,51 +72,55 @@ function elFromTag(tag, text) {
   for (const match of tag.matchAll(/([\w:-]+)="([^"]*)"/g)) attrs[match[1]] = match[2];
   return { textContent: text, hidden: /\shidden[\s>]/.test(tag), getAttribute: (name) => attrs[name] };
 }
+function dateScripts(source) {
+  return [...source.matchAll(/<script>(\(function\(\)\{var past=Date\.now\(\)>=Date\.parse\([\s\S]*?)<\/script>/g)].map((match) => match[1]);
+}
 function runBlock(source, iso) {
   const headingTag = source.match(/<h2 id="ep-shanghai-exhibiting-heading"[^>]*>/)[0];
   const headingText = source.match(/<h2 id="ep-shanghai-exhibiting-heading"[^>]*>([^<]*)</)[1];
   const ctaTag = source.match(/<p id="ep-shanghai-featured-cta"[^>]*>/)[0];
   const heading = elFromTag(headingTag, headingText);
   const cta = elFromTag(ctaTag, '');
-  const scripts = [...source.matchAll(/<script>(\(function\(\)\{function epShDate[\s\S]*?)<\/script>/g)].map((match) => match[1]);
-  assert.equal(scripts.length, 2);
-  const ctx = {
+  const scripts = dateScripts(source);
+  assert.equal(scripts.length, 1, 'the page has one Asia/Shanghai date check');
+  assert.equal(source.includes('function today'), false);
+  assert.equal(source.includes('getElementById("exhibiting-here")'), false);
+  vm.runInNewContext(scripts[0], {
     Date: clockAt(iso),
-    Intl: Intl,
-    document: { getElementById: (id) => id.endsWith('heading') ? heading : cta }
-  };
-  scripts.forEach((script) => vm.runInNewContext(script, ctx));
+    document: {
+      getElementById: (id) => id.endsWith('heading') ? heading : id.endsWith('cta') ? cta : null,
+      querySelectorAll: () => []
+    }
+  });
   return { heading, cta };
 }
-const staleDuring = runBlock(html, '2026-12-05T15:59:59Z');
-assert.equal(staleDuring.heading.textContent, 'Exhibiting here');
-assert.equal(staleDuring.cta.hidden, false);
-const staleAfter = runBlock(html, '2026-12-05T16:00:00Z');
-assert.equal(staleAfter.heading.textContent, 'Exhibited at EP Shanghai 2026');
-assert.equal(staleAfter.cta.hidden, true);
-assert.equal(/^Exhibiting\b/.test(staleAfter.heading.textContent), false);
-const bakedStillPast = runBlock(bakedPast, '2026-12-06T12:00:00+08:00');
-assert.equal(bakedStillPast.heading.textContent, 'Exhibited at EP Shanghai 2026');
-assert.equal(bakedStillPast.cta.hidden, true);
-const bakedBefore = runBlock(bakedPast, '2026-12-05T23:59:59+08:00');
-assert.equal(bakedBefore.heading.textContent, 'Exhibiting here');
-assert.equal(bakedBefore.cta.hidden, false);
+const on2Dec = runBlock(html, '2026-12-02T12:00:00+08:00');
+assert.equal(on2Dec.heading.textContent, 'Exhibiting here');
+assert.equal(on2Dec.cta.hidden, false);
+const on6Dec = runBlock(html, '2026-12-06T00:01:00+08:00');
+assert.equal(on6Dec.heading.textContent, 'Exhibited at EP Shanghai 2026');
+assert.equal(on6Dec.cta.hidden, true);
+assert.equal(/^Exhibiting\b/.test(on6Dec.heading.textContent), false);
+const bakedCorrected = runBlock(bakedPast, '2026-12-02T12:00:00+08:00');
+assert.equal(bakedCorrected.heading.textContent, 'Exhibiting here');
+assert.equal(bakedCorrected.cta.hidden, false);
 
 function visibleStand(line) {
   return line.match(/<a href="[^"]+"[^>]*>([^<]+)<\/a>/)[1];
 }
 function runStand(line, iso) {
   const tag = line.match(/<p class="ep-stand-tag"[^>]*>/)[0];
-  const text = visibleStand(line);
-  const anchor = { textContent: text };
-  const node = elFromTag(tag, text);
-  node.classList = { contains: (name) => name === 'ep-stand-tag' };
+  const anchor = { textContent: visibleStand(line) };
+  const node = elFromTag(tag, anchor.textContent);
   node.querySelector = () => anchor;
-  const script = line.match(/<script>(\(function\(\)\{function epShDate[\s\S]*?)<\/script>/)[1];
-  vm.runInNewContext(script, {
+  const scripts = dateScripts(line);
+  assert.equal(scripts.length, 1);
+  vm.runInNewContext(scripts[0], {
     Date: clockAt(iso),
-    Intl: Intl,
-    document: { currentScript: { previousElementSibling: node }, querySelector: () => node }
+    document: {
+      getElementById: () => null,
+      querySelectorAll: () => [node]
+    }
   });
   return anchor.textContent;
 }
@@ -128,9 +135,9 @@ doc.stand_tags.forEach((row) => {
   assert.equal(/^Exhibiting\b/.test(visibleStand(later)), false);
   assert.match(line, new RegExp('data-current-label="' + showing.replace(/[()]/g, '\\$&') + '"'));
   assert.match(line, new RegExp('data-past-label="' + showed.replace(/[()]/g, '\\$&') + '"'));
-  assert.equal(runStand(line, '2026-12-05T15:59:59Z'), showing);
-  assert.equal(runStand(line, '2026-12-05T16:00:00Z'), showed);
-  assert.equal(/^Exhibiting\b/.test(runStand(line, '2026-12-06T00:00:00+08:00')), false);
+  assert.equal(runStand(line, '2026-12-02T12:00:00+08:00'), showing);
+  assert.equal(runStand(line, '2026-12-06T00:01:00+08:00'), showed);
+  assert.equal(/^Exhibiting\b/.test(runStand(later, '2026-12-02T12:00:00+08:00')), true);
   assert.match(line, /href="https:\/\/exhibitors\.emagecompany\.com\/electricity\/epshanghai2026\.html"/);
   assert.equal(line.indexOf('<h1'), -1);
   assert.equal(fs.existsSync(path.join(root, 'manufacturers', row.slug, 'index.html')), true, row.slug);
@@ -156,5 +163,11 @@ assert.doesNotMatch(section, /featured_event/);
 const ld = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
 assert.equal(ld['@graph'].find((node) => node['@type'] === 'Event').offers.url,
   'https://www.epchinashow.com/EP/visitor-preregistration/register/eng/?utm_source=transformerpath');
+const pageNow = runBlock(page, '2026-12-02T12:00:00+08:00');
+assert.equal(pageNow.heading.textContent, 'Exhibiting here');
+assert.equal(pageNow.cta.hidden, false);
+const pageLater = runBlock(page, '2026-12-06T00:01:00+08:00');
+assert.equal(pageLater.heading.textContent, 'Exhibited at EP Shanghai 2026');
+assert.equal(pageLater.cta.hidden, true);
 
 console.log('EP Shanghai floor block OK');
