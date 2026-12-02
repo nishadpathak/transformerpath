@@ -8,3 +8,10 @@
 @media print{.print-controls{display:none!important}:root{background:#fff;font:11pt/1.38 system-ui,sans-serif;color:#111}.sheet{width:auto;max-width:none;margin:0}.sheet .panel{border:0;margin:0;padding:0}.sheet h1{font-size:23pt}.sheet h2{font-size:13pt}.fieldlist li{break-inside:avoid}.sheet .eyebrow{color:#333}}
 
 @media print{.printable-review > :not(.sheet){display:none!important}}
+
+/* The distribution build adds the site's social links after copying this page. */
+.top{position:relative}
+.top .shell{padding-inline-end:3.1rem}
+.top > .tp-x-link{position:absolute;right:max(1rem,calc((100% - 64rem)/2));top:.45rem;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:.45rem}
+.tp-x-follow{display:inline-flex;align-items:center;gap:.4rem;margin-top:.5rem;min-height:44px}
+.tp-x-follow svg{width:1em;height:1em}
