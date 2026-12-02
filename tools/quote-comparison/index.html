@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'">
+  <meta name="description" content="Compare two written transformer quotes against the same buyer requirements and capture source references and open questions.">
+  <title>Compare two transformer quotes | TransformerPath</title>
+  <link rel="stylesheet" href="/tools/quote-comparison/workbench.css">
+  <script defer src="/tools/quote-comparison/workbench.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="qc-header">
+    <div class="qc-wrap qc-top">
+      <a class="qc-brand" href="/index.html">Transformer<span>Path</span></a>
+      <nav aria-label="Buyer navigation"><a href="/buyers-guide.html">Buyer’s Guide</a><a href="/rfq.html">RFQ</a></nav>
+    </div>
+  </header>
+  <main class="qc-wrap" id="main">
+    <p class="qc-kicker">Buyers &amp; suppliers</p>
+    <h1>Compare two transformer quotes</h1>
+    <p class="qc-lead">Already have two written quotes? Put them against the same purchase requirement. Mark what is missing, what is different, and what has to be confirmed in writing before you decide.</p>
+    <aside class="qc-note" aria-label="Privacy and scope">
+      <strong>Local-only working sheet.</strong> Entries stay in this tab and are not sent or saved by this tool. Download a text copy only if your project rules allow it. This tool does not match suppliers, send an RFQ, rank offers or confirm compliance.
+    </aside>
+    <noscript><p>Enable JavaScript to use the local worksheet. You can still write down the RFQ revision, quoted configuration, total delivered price and basis, on-site date, FAT scope, warranty and deviations for each offer.</p></noscript>
+    <section id="qc-workbench" hidden>
+      <div class="qc-card">
+        <h2>1. Identify the records</h2>
+        <div id="qc-records" class="qc-records"></div>
+      </div>
+      <h2>2. Compare each requirement</h2>
+      <p>Use the same currency, delivery location, scope and date convention where possible. Leave unknown fields blank. For each written claim, note the quote page or clause. Checking entries does not verify that the claim is true.</p>
+      <div id="qc-lines"></div>
+      <section class="qc-card">
+        <h2>3. Check the decision record</h2>
+        <p>Capture what still needs asking and who owns the follow-up. Take the result to the buyer’s designated commercial and technical reviewers.</p>
+        <label for="qc-followup">Open questions and owner</label>
+        <textarea id="qc-followup" rows="4" maxlength="2000" autocomplete="off"></textarea>
+        <div class="qc-actions">
+          <button type="button" id="qc-check">Check entries</button>
+          <button type="button" id="qc-download">Download text worksheet</button>
+          <button type="button" id="qc-clear">Clear entries</button>
+        </div>
+        <p id="qc-status" role="status" aria-live="polite">No comparison checked yet.</p>
+        <ul id="qc-findings" hidden></ul>
+      </section>
+    </section>
+    <aside class="qc-note">
+      <strong>Still waiting for quotes?</strong> <a href="/rfq.html#part-rfq-form">Prepare an RFQ</a> or <a href="/supplier-shortlist.html">request a sourced shortlist</a>. Neither this sheet nor a directory listing indicates supplier consent, a confirmed factory slot or stock.
+    </aside>
+  </main>
+  <footer class="qc-wrap qc-footer"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></footer>
+</body>
+</html>

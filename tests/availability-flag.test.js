@@ -27,6 +27,7 @@ rows.forEach(function (row) {
       /^https:\/\/\S+$/.test(row.availability_source) &&
       /^\d{4}-\d{2}-\d{2}$/.test(row.availability_checked));
   const mark = availability.markHtml(row, row.slug);
+  check(row.slug + " is reference only, not shippable", row.availability === "stock_reference" && !availability.shippable(map[row.slug]));
   check(row.slug + ' badge links the existing claim form',
     mark.indexOf('data-availability="' + row.availability + '"') !== -1 &&
       mark.indexOf('href="/claim-listing/' + row.slug + '/"') !== -1 &&
@@ -53,11 +54,11 @@ function row(flagged) {
   const node = {
     attrs: {},
     hidden: false,
-    children: flagged ? [{ attrs: { 'data-availability': 'in_stock' } }] : [],
+    children: flagged ? [{ getAttribute: () => '2099-01-01' }] : [],
     getAttribute: function (name) { return this.attrs[name]; },
     setAttribute: function (name, value) { this.attrs[name] = value; },
     querySelector: function (sel) {
-      if (sel !== '[data-availability]') return null;
+      if (sel !== '[data-shippable]') return null;
       return this.children[0] || null;
     }
   };
@@ -81,6 +82,13 @@ check('shippable filter keeps only flagged rows', sampleRows[0].hidden === false
 button.onclick();
 check('shippable filter restores the full list', sampleRows.every(function (item) { return item.hidden === false; }) && button.getAttribute('aria-pressed') === 'false');
 
+const synthetic = {slug:'fixture',availability:'unit_stock',availability_source:'https://example.invalid/unit/SIM-1',availability_checked:'2026-12-01',availability_expires:'2026-12-05',availability_scope:'SIM 500 kVA',availability_reference:'SIM-1',availability_location:'Fixture stock location'};
+check('dated, unit-specific stock qualifies only in its validity window', availability.shippable(synthetic,'2026-12-02') && !availability.shippable(synthetic,'2026-12-06') && !availability.shippable(synthetic,'2026-11-30'));
+check('a factory slot, broad capability, invalid date and missing ID never qualify as stock',
+  !availability.shippable({...synthetic,availability:'factory_slot'},'2026-12-02') &&
+  !availability.shippable({...synthetic,availability:'capability'},'2026-12-02') &&
+  !availability.shippable({...synthetic,availability_checked:'2026-11-31'},'2026-12-02') &&
+  !availability.shippable({...synthetic,availability_reference:''},'2026-12-02'));
 if (failed) {
   console.error('AVAILABILITY FLAG FAILED (' + failed + ')');
   process.exit(1);

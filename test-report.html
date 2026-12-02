@@ -147,13 +147,14 @@
   <div class="wrap" style="padding-top:0;padding-bottom:0">
     <h1>Transformer Test Report Generator</h1>
     <p>Enter routine test results from your test bay and generate a formatted, standards-referenced PDF report — ratio, resistance, no-load loss, load loss &amp; impedance, insulation resistance and dielectric tests, per IEC 60076-1 §11. This tool formats the report from values you enter; it does not connect to test equipment.</p>
-    <p style="font-size:.85rem;color:var(--muted)"><b>Test report drafting, not certified.</b> The output is a draft for your own engineer to check and sign. It is not a type-test or routine-test certificate and TransformerPath does not witness, verify or certify any test.</p>
+    <p style="font-size:.85rem;color:var(--muted)"><b>Test report drafting, not certified.</b> Enter only measured values and cite the applicable purchase specification. Selected results are operator-entered, never automatic. The output is a draft for your own engineer to check and sign. It is not a type-test or routine-test certificate and TransformerPath does not witness, verify or certify any test.</p>
     <p><a href="/test-report-sample.pdf" style="color:#fff;font-weight:700;text-decoration:underline">Example report (PDF)</a>. Project, client, manufacturer and serial number read as a redacted sample.</p>
   </div>
 </div>
 
 <div class="wrap">
 
+  <p><a href="/calculator.html">First-pass Design Workbench</a> · <a href="/learn/factory-path/fat/">Review a factory evidence package</a> · <a href="/learn/installation-path/">Prepare the site handover</a></p>
   <div class="card">
     <h2>1 · Test object &amp; reference<span class="tag">nameplate data</span></h2>
     <div class="row3">
@@ -185,8 +186,8 @@
   <div class="card">
     <h2>2 · Winding resistance<span class="tag">routine — IEC 60076-1 §11.1.1</span></h2>
     <div class="row2">
-      <div><label>Ambient / oil temperature at test (°C)</label><input id="rTemp" type="number" value="25"></div>
-      <div><label>Reference temperature for correction (°C)</label><input id="rRefT" type="number" value="75"></div>
+      <div><label>Ambient / oil temperature at test (°C)</label><input id="rTemp" type="number" placeholder="Enter recorded value"></div>
+      <div><label>Reference temperature for correction (°C)</label><input id="rRefT" type="number" placeholder="Enter recorded value"></div>
     </div>
     <div class="phlabel">HV winding resistance, line-to-line (Ω)</div>
     <div class="row3">
@@ -212,16 +213,16 @@
     </div>
     <div class="row2">
       <div><label>Phase displacement check</label>
-        <select id="vPhase"><option>Confirmed — matches nameplate vector group</option><option>Not confirmed / deviation observed</option></select>
+        <select id="vPhase"><option>Not recorded</option><option>Confirmed — matches nameplate vector group</option><option>Not confirmed / deviation observed</option></select>
       </div>
-      <div><label>Tolerance reference</label><input id="vTol" type="text" value="±0.5% of declared ratio (IEC 60076-1)"></div>
+      <div><label>Tolerance reference</label><input id="vTol" type="text" placeholder="Enter the contract requirement and standard edition"></div>
     </div>
   </div>
 
   <div class="card">
     <h2>4 · No-load loss &amp; current<span class="tag">routine — §11.1.4</span></h2>
     <div class="row4">
-      <div><label>Test voltage (% of rated)</label><input id="nlVpct" type="number" value="100"></div>
+      <div><label>Test voltage (% of rated)</label><input id="nlVpct" type="number" placeholder="Enter recorded value"></div>
       <div><label>No-load loss, measured (kW)</label><input id="nlLoss" type="number" step="0.001" placeholder="e.g. 1.35"></div>
       <div><label>No-load loss, guaranteed (kW)</label><input id="nlGtee" type="number" step="0.001" placeholder="e.g. 1.40"></div>
       <div><label>Excitation current (% of rated)</label><input id="nlI0" type="number" step="0.01" placeholder="e.g. 0.9"></div>
@@ -231,14 +232,14 @@
   <div class="card">
     <h2>5 · Load loss &amp; short-circuit impedance<span class="tag">routine — §11.1.3</span></h2>
     <div class="row4">
-      <div><label>Test current (% of rated)</label><input id="llIpct" type="number" value="100"></div>
+      <div><label>Test current (% of rated)</label><input id="llIpct" type="number" placeholder="Enter recorded value"></div>
       <div><label>Load loss at ref. temp (kW)</label><input id="llLoss" type="number" step="0.001" placeholder="e.g. 10.8"></div>
       <div><label>Load loss, guaranteed (kW)</label><input id="llGtee" type="number" step="0.001" placeholder="e.g. 11.5"></div>
       <div><label>Impedance voltage, measured (%)</label><input id="llZ" type="number" step="0.01" placeholder="e.g. 5.02"></div>
     </div>
     <div class="row2">
       <div><label>Impedance voltage, declared (%)</label><input id="llZd" type="number" step="0.01" placeholder="e.g. 5.00"></div>
-      <div><label>Tolerance reference</label><input id="llTol" type="text" value="±10% of declared Z (IEC 60076-1 Table 4)"></div>
+      <div><label>Tolerance reference</label><input id="llTol" type="text" placeholder="Enter the applicable contract requirement"></div>
     </div>
   </div>
 
@@ -250,7 +251,7 @@
       <div><label>HV–LV (MΩ)</label><input id="irHvLv" type="number" placeholder="e.g. 7800"></div>
     </div>
     <div class="row2">
-      <div><label>Test voltage (V DC)</label><input id="irVdc" type="number" value="2500"></div>
+      <div><label>Test voltage (V DC)</label><input id="irVdc" type="number" placeholder="Enter the voltage from the test record"></div>
       <div><label>Test instrument</label><input id="irInst" type="text" placeholder="e.g. Megger MIT525"></div>
     </div>
   </div>
@@ -261,7 +262,7 @@
       <div><label>Separate-source AC withstand</label><input id="dSep" type="text" placeholder="e.g. 28 kV / 1 min"></div>
       <div><label>Induced AC withstand</label><input id="dInd" type="text" placeholder="e.g. 2× rated V / 1 min"></div>
       <div><label>Result</label>
-        <select id="dResult"><option>PASS — no breakdown or flashover</option><option>FAIL — see remarks</option></select>
+        <select id="dResult"><option>Not recorded</option><option>PASS — no breakdown or flashover</option><option>FAIL — see remarks</option></select>
       </div>
     </div>
   </div>
@@ -270,7 +271,7 @@
     <h2>8 · Overall result &amp; remarks</h2>
     <div class="row2">
       <div><label>Overall test result</label>
-        <select id="ovResult"><option>PASS — all routine tests within guarantee/tolerance</option><option>CONDITIONAL PASS — see remarks</option><option>FAIL — see remarks</option></select>
+        <select id="ovResult"><option>Not assessed</option><option>PASS — operator-entered; see evidence</option><option>CONDITIONAL PASS — see remarks</option><option>FAIL — see remarks</option></select>
       </div>
       <div><label>Report reference no.</label><input id="ovRef" type="text" placeholder="e.g. TR-2026-0142"></div>
     </div>
@@ -321,6 +322,7 @@ function pdfSan(s){
   }).join("").replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
 }
 const V=id=>{const el=document.getElementById(id);return el?el.value:"";};
+const testValue=(id,unit="")=>V(id).trim()?V(id).trim()+unit:"Not recorded";
 
 function downloadTestReportPDF(){
   const NAVY="0.05 0.17 0.31",BLUE="0.05 0.37 0.66",GREY="0.36 0.42 0.50",BLACK="0 0 0",GREEN="0.04 0.47 0.29",RED="0.75 0.15 0.18";
@@ -329,7 +331,7 @@ function downloadTestReportPDF(){
   const T=(x,yy,s,f,sz,col)=>{cur+=`BT /${f} ${sz} Tf ${col||BLACK} rg 1 0 0 1 ${x} ${yy} Tm (${pdfSan(s)}) Tj ET\n`;};
   const L=(x1,y1,x2,y2,w,col)=>{cur+=`${col||"0.72 0.78 0.84"} RG ${w||0.7} w ${x1} ${y1} m ${x2} ${y2} l S\n`;};
   newPage();
-  T(60,y,"TRANSFORMER TEST REPORT","F2",16,NAVY);y-=16;
+  T(60,y,"DRAFT TRANSFORMER TEST REPORT","F2",16,NAVY);y-=16;
   T(60,y,"Routine test results — "+V('tStd'),"F1",9.5,GREY);y-=13;
   T(60,y,"Generated "+new Date().toISOString().slice(0,10)+"  -  transformerpath.com/test-report.html","F1",8.5,GREY);y-=8;
   L(60,y,535,y,1.2,"0.05 0.37 0.66");y-=20;
@@ -344,31 +346,31 @@ function downloadTestReportPDF(){
   kv("Test date",V('tDate')); kv("Tested by",V('tBy')); kv("Witnessed by",V('tWitness'));
 
   section("2 · Winding Resistance (IEC 60076-1 §11.1.1)");
-  kv("Test / reference temperature",V('rTemp')+" degC / "+V('rRefT')+" degC");
-  kv("HV resistance U-V / V-W / W-U (ohm)",V('rHvUV')+" / "+V('rHvVW')+" / "+V('rHvWU'));
-  kv("LV resistance u-v / v-w / w-u (ohm)",V('rLvUV')+" / "+V('rLvVW')+" / "+V('rLvWU'));
+  kv("Test / reference temperature",V('rTemp')+" degC / "+testValue('rRefT'," degC"));
+  kv("HV resistance U-V / V-W / W-U (ohm)",testValue('rHvUV')+" / "+testValue('rHvVW')+" / "+testValue('rHvWU'));
+  kv("LV resistance u-v / v-w / w-u (ohm)",testValue('rLvUV')+" / "+testValue('rLvVW')+" / "+testValue('rLvWU'));
 
   section("3 · Voltage Ratio & Phase Displacement (§11.1.2)");
   kv("Tap position tested",V('vTap')); kv("Declared ratio",V('vDeclared')); kv("Measured ratio",V('vMeasured'));
-  kv("Deviation",V('vDev')+" %"); kv("Phase displacement",V('vPhase')); kv("Tolerance",V('vTol'));
+  kv("Deviation",testValue('vDev'," %")); kv("Phase displacement",V('vPhase')); kv("Tolerance",V('vTol'));
 
   section("4 · No-load Loss & Current (§11.1.4)");
-  kv("Test voltage",V('nlVpct')+" % of rated"); kv("No-load loss — measured / guaranteed",V('nlLoss')+" kW / "+V('nlGtee')+" kW");
-  kv("Excitation current",V('nlI0')+" % of rated");
+  kv("Test voltage",testValue('nlVpct'," % of rated")); kv("No-load loss — measured / guaranteed",V('nlLoss')+" kW / "+testValue('nlGtee'," kW"));
+  kv("Excitation current",testValue('nlI0'," % of rated"));
 
   section("5 · Load Loss & Short-circuit Impedance (§11.1.3)");
-  kv("Test current",V('llIpct')+" % of rated"); kv("Load loss — measured / guaranteed",V('llLoss')+" kW / "+V('llGtee')+" kW");
-  kv("Impedance voltage — measured / declared",V('llZ')+" % / "+V('llZd')+" %"); kv("Tolerance",V('llTol'));
+  kv("Test current",testValue('llIpct'," % of rated")); kv("Load loss — measured / guaranteed",V('llLoss')+" kW / "+testValue('llGtee'," kW"));
+  kv("Impedance voltage — measured / declared",testValue('llZ'," %")+" / "+testValue('llZd'," %")); kv("Tolerance",V('llTol'));
 
   section("6 · Insulation Resistance");
-  kv("HV-Earth / LV-Earth / HV-LV",V('irHvE')+" / "+V('irLvE')+" / "+V('irHvLv')+" Mohm");
-  kv("Test voltage",V('irVdc')+" V DC"); kv("Instrument",V('irInst'));
+  kv("HV-Earth / LV-Earth / HV-LV",testValue('irHvE')+" / "+testValue('irLvE')+" / "+testValue('irHvLv')+" Mohm");
+  kv("Test voltage",testValue('irVdc'," V DC")); kv("Instrument",V('irInst'));
 
   section("7 · Dielectric Tests (§11.1.5)");
   kv("Separate-source AC withstand",V('dSep')); kv("Induced AC withstand",V('dInd')); kv("Result",V('dResult'));
 
   if(y<100)newPage();
-  y-=6; T(60,y,"Overall Result","F2",12,BLUE);y-=18;
+  y-=6; T(60,y,"Overall Result (operator-entered, not verified)","F2",12,BLUE);y-=18;
   const ov=V('ovResult'); const col=ov.startsWith("PASS")?GREEN:(ov.startsWith("FAIL")?RED:"0.65 0.42 0.05");
   T(60,y,ov,"F2",12.5,col);y-=16;
   kv("Report reference no.",V('ovRef'));

@@ -83,7 +83,7 @@
         STATS = pair[1] || {};
         AVAIL = {};
         ((pair[2] && pair[2].companies) || []).forEach(function (row) {
-          if (!row || !AVAIL_LABELS[row.availability]) return;
+          if (!row || !Object.prototype.hasOwnProperty.call(AVAIL_LABELS,row.availability)) return;
           if (!/^https:\/\/\S+$/.test(String(row.availability_source || ''))) return;
           if (!/^\d{4}-\d{2}-\d{2}$/.test(String(row.availability_checked || ''))) return;
           AVAIL[String(row.slug || '').trim().toLowerCase()] = row;
@@ -95,6 +95,10 @@
           c.availability = row.availability;
           c.availability_source = row.availability_source;
           c.availability_checked = row.availability_checked;
+          c.availability_scope = row.availability_scope;
+          c.availability_reference = row.availability_reference;
+          c.availability_location = row.availability_location;
+          c.availability_expires = row.availability_expires;
         });
         var params = new URLSearchParams(window.location.search);
         if (params.get('q')) {
@@ -133,13 +137,25 @@
   // ── State ────────────────────────────────────────────────────────────────
   var q = '', kind = '', country = '', type = '', minKv = 0, evFilter = '', onlyMultiPlant = false, minComp = 0, shippableOnly = false;
   var AVAIL = {};
-  var AVAIL_LABELS = { available_now: 'Available now', remanufactured: 'Remanufactured', in_stock: 'In stock' };
+  var AVAIL_LABELS = { capability: 'Can make (sourced scope)', factory_slot: 'Factory slot (dated evidence)', unit_stock: 'In-stock evidence', stock_reference: 'Availability reference only' };
   var AVAIL_PRICES = 'Featured $299/yr, Featured + Verified $699/yr, Component Sponsor $199/mo.';
   var wired = false;
   var PAGE_SIZE = 60, pageNumber = 1;
   var compare = {}; // id -> true
 
   var STOPWORDS = { manufacturer:1, manufacturers:1, supplier:1, suppliers:1, company:1, companies:1, transformer:1, transformers:1, factory:1, factories:1, for:1, the:1, a:1, an:1, and:1, make:1, makers:1, of:1, in:1, with:1, need:1 };
+
+  function shippable(c) {
+    if (c.kind !== 'manufacturer' || c.availability !== 'unit_stock' ||
+        !c.availability_scope || !c.availability_reference || !c.availability_location ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(c.availability_expires || '')) return false;
+    var checked = Date.parse(c.availability_checked), expires = Date.parse(c.availability_expires);
+    var today = new Date().toISOString().slice(0,10);
+    return Number.isFinite(checked) && Number.isFinite(expires) &&
+      new Date(checked).toISOString().slice(0,10) === c.availability_checked &&
+      new Date(expires).toISOString().slice(0,10) === c.availability_expires &&
+      c.availability_checked <= today && today <= c.availability_expires && expires - checked <= 7 * 864e5;
+  }
 
   function applyFilters() {
     var words = q.toLowerCase().split(/\s+/).filter(Boolean).filter(function (w) { return !STOPWORDS[w]; });
@@ -148,7 +164,7 @@
       if (country && countryKey(c.country) !== country) return false;
       if (evFilter && c.evidence !== evFilter) return false;
       if (onlyMultiPlant && (!c.factories || c.factories.length <= 1)) return false;
-      if (shippableOnly && !(c.kind === 'manufacturer' && AVAIL_LABELS[c.availability])) return false;
+      if (shippableOnly && !shippable(c)) return false;
       var compScore = c.completeness_score != null ? c.completeness_score : (c.research_completeness ? Math.min(100, c.research_completeness * 15) : 40);
       if (minComp > 0 && compScore < minComp) return false;
       if (type) {
@@ -221,6 +237,8 @@
       esc(AVAIL_LABELS[c.availability]) + '</span> ' +
       '<a class="avail-source" href="' + esc(c.availability_source) + '" target="_blank" rel="noopener">Source</a> ' +
       '<span class="avail-checked">checked ' + esc(c.availability_checked) + '</span> ' +
+      (c.availability_expires ? '<span>Evidence through ' + esc(c.availability_expires) + '; reconfirm before ordering.</span> ' : '') +
+      (c.availability_scope ? '<span>' + esc(c.availability_scope) + (c.availability_reference ? ' · ' + esc(c.availability_reference) : '') + (c.availability_location ? ' · ' + esc(c.availability_location) : '') + '</span> ' : '') +
       '<span class="avail-claim">Seller: <a class="avail-claim-link" href="' + esc(href) + '">claim this listing</a>. ' +
       esc(AVAIL_PRICES) + '</span></span>';
   }
@@ -249,7 +267,7 @@
     var kindIcon = KIND_ICONS[c.kind] || '🏢';
     var kindText = KIND_LABELS[c.kind] || c.kind;
 
-    var flagged = !!(c.kind === 'manufacturer' && AVAIL_LABELS[c.availability]);
+    var flagged = shippable(c);
     return '<div class="kg-card"' + (flagged ? ' data-shippable="1" data-availability="' + esc(c.availability) + '"' : '') + ' data-id="' + esc(c.id) + '">' +
       '<div class="kg-card-check">' +
         '<input type="checkbox" aria-label="Compare ' + esc(c.name) + '" data-cmp="' + esc(c.id) + '"' + (selected ? ' checked' : '') + '>' +
@@ -525,7 +543,7 @@
         '<tr><td>Capabilities / Products</td>' + rows.map(function (c) { return '<td>' + (c.capability_labels || []).slice(0, 5).join(', ') + '</td>'; }).join('') + '</tr>' +
         '<tr><td>Documented Standards</td>' + rows.map(function (c) { return '<td>' + esc((c.certs || []).join(', ') || '—') + '</td>'; }).join('') + '</tr>' +
         '<tr><td>Manufacturing Facilities</td>' + rows.map(function (c) { return '<td>🏭 ' + c.factories.length + ' recorded plant(s)</td>'; }).join('') + '</tr>' +
-        '<tr><td>Shippable units</td>' + rows.map(function (c) { return '<td>' + esc(AVAIL_LABELS[c.availability] || '—') + '</td>'; }).join('') + '</tr>' +
+        '<tr><td>Availability evidence</td>' + rows.map(function (c) { return '<td>' + esc(AVAIL_LABELS[c.availability] || '—') + '</td>'; }).join('') + '</tr>' +
         '<tr><td>Profile Completeness</td>' + rows.map(function (c) {
           var score = (c.completeness_score != null ? c.completeness_score : (c.research_completeness ? Math.min(100, c.research_completeness * 15) : 40));
           return '<td><b>' + score + '%</b> (' + esc(c.provenance_type || 'Not stated') + ')</td>';

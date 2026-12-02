@@ -61,8 +61,9 @@ check('shippable filter chip is on spare-capacity', spare.indexOf('data-shippabl
 check('availability column is on spare-capacity', spare.indexOf('<th>Availability</th>') !== -1);
 check('empty capacity cells are a dash', (spare.match(/data-label="Capacity note">—/g) || []).length === rows.length - noted.length);
 const spareRows = spare.split('<tr id="m-').slice(1);
-const flaggedSpare = spareRows.filter(function (row) { return row.indexOf('data-availability="in_stock"') !== -1; });
-check('hammond is the sourced in-stock row', flaggedSpare.length === 1 && flaggedSpare[0].indexOf('hammond-power-solutions') === 0, String(flaggedSpare.length));
+const flaggedSpare = spareRows.filter(function (row) { return row.indexOf('data-availability="stock_reference"') !== -1; });
+check('hammond is a dated availability reference, not stock', flaggedSpare.length === 1 && flaggedSpare[0].indexOf('hammond-power-solutions') === 0, String(flaggedSpare.length));
+check("unproven listings do not pass the shippable filter", !spareRows.some(row => /data-shippable="1"/.test(row)));
 check('unset availability cells are a dash', (spare.match(/data-label="Availability">—/g) || []).length === rows.length - flaggedSpare.length);
 
 rows.forEach(function (row) {
