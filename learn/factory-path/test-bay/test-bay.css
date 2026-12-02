@@ -15,3 +15,9 @@
 .top > .tp-x-link{position:absolute;right:max(1rem,calc((100% - 64rem)/2));top:.45rem;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:.45rem}
 .tp-x-follow{display:inline-flex;align-items:center;gap:.4rem;margin-top:.5rem;min-height:44px}
 .tp-x-follow svg{width:1em;height:1em}
+
+.case-menu{padding-left:1.25rem}.case-menu a{display:inline-flex;align-items:center;min-height:44px}
+.case-draft{display:block;width:100%;padding:.65rem;border:1px solid #758d9c;border-radius:.4rem;font:inherit;color:inherit;resize:vertical;margin-top:.35rem}
+.case-draft:focus-visible{outline:3px solid #996013;outline-offset:3px}
+.fine-print,.trace figcaption{font-size:.9rem;color:var(--muted)}
+.trace{margin:1rem 0 0;max-width:32rem}.trace svg{width:100%;height:auto;display:block}
