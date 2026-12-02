@@ -180,7 +180,21 @@
 </header>
 <main id="main" tabindex="-1" class="directory-wrap">
   <h1 style="font-size:2rem;color:var(--ink);margin-bottom:8px;overflow-wrap:anywhere">Transformer Industry Directory</h1>
-  <p class="sub" style="color:var(--muted);margin-bottom:24px">Sourced transformer-industry verticals — manufacturers, components, labs, services, logistics and buyers. Counts come from the live census, not invented totals.</p>
+  <p class="sub" style="color:var(--muted);margin-bottom:24px">Sourced transformer-industry verticals — manufacturers, components, labs, services, logistics and buyers. Counts come from the live census, not invented totals. RFQ routing is coming soon.</p>
+  <section id="audience-start" aria-label="Start here" style="margin-bottom:28px">
+    <h2 style="font-size:1.2rem;color:var(--ink);margin:0 0 10px">Start here</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+      <a href="/rfq.html#part-rfq-form" data-track="rfq_started" data-track-kind="buyer" class="card" style="text-decoration:none;padding:16px;border-radius:12px;border:1px solid var(--border)">
+        <h3 style="margin:0 0 6px;color:var(--ink)">Buyers</h3>
+        <p style="margin:0;color:var(--text);font-size:.92rem">Search this directory, compare sourced profiles, then post a requirement. A qualified match can be offered, answered, or closed on the RFQ board.</p>
+      </a>
+      <a href="/list-company.html" data-track="supplier_claim_started" data-track-kind="seller" class="card" style="text-decoration:none;padding:16px;border-radius:12px;border:1px solid var(--border)">
+        <h3 style="margin:0 0 6px;color:var(--ink)">Sellers</h3>
+        <p style="margin:0;color:var(--text);font-size:.92rem">List a company or claim a profile. Featured and Verified are badges. They do not change who is introduced or how a reply is laid out.</p>
+      </a>
+    </div>
+    <p style="font-size:.8rem;color:var(--muted);margin:10px 0 0">Qualified matches use the existing site analytics on the RFQ board. This directory does not store a separate match count. RFQ routing is coming soon.</p>
+  </section>
   <section class="tp-featured-slot" data-featured-slot="directory" aria-label="Featured" style="background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;margin:16px 0"><p style="margin:0 0 8px"><span style="display:inline-block;background:var(--amber);color:var(--navy);font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px">Featured</span></p><p class="tp-featured-placeholder" style="margin:0;font-size:1.05rem;font-weight:800;color:var(--ink)">Your company here</p><p style="color:var(--muted);font-size:.88rem;margin:6px 0 0">No company has bought this featured listing. The slot stays empty until a paid listing is reviewed. Featured is a paid placement, not a recommendation.</p><p style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a class="btn btn-amber btn-sm" href="/checkout/?product=featured_listing" data-featured-listing-pay="1">Featured Listing — $299/yr plus tax</a><a class="btn btn-outline btn-sm" href="/checkout/?product=featured_verified" data-featured-verified-pay="1">Featured + Verified — $699/yr plus tax</a><a href="/pricing.html#featured-listings" style="color:var(--accent);font-weight:700">Pricing</a></p></section>
 
   <!-- Decision & Procurement Tools Grid -->

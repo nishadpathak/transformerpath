@@ -27,6 +27,19 @@
 .legal p, .legal li { color:var(--text); font-size:.97rem; margin-bottom:12px; }
 .legal ul { padding-left:22px; margin-bottom:12px; }
 .legal a { color:var(--accent); font-weight:600; }
+.audience-start { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:0 0 22px; }
+.audience-start a, .audience-start article { display:block; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; text-decoration:none; min-width:0; }
+.rfq-replies { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(220px,1fr); gap:12px; overflow-x:auto; align-items:stretch; }
+.rfq-reply-col { border:1px solid var(--border); border-radius:12px; padding:12px; background:var(--card); min-width:0; }
+.rfq-reply-head { display:flex; flex-wrap:wrap; gap:6px; align-items:center; min-height:2.4em; margin-bottom:8px; }
+.rfq-badge { font-size:.68rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; border:1px solid var(--border); border-radius:999px; padding:2px 7px; }
+.rfq-badge-empty { opacity:.7; }
+.rfq-k { font-weight:800; color:var(--ink); }
+.rfq-kind { font-size:.78rem; color:var(--muted); margin:8px 0 0; }
+.stage-list { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:8px 0 0; }
+.stage-list li { border:1px solid var(--border); border-radius:999px; padding:4px 10px; font-size:.82rem; font-weight:700; }
+#request-path label { font-weight: 600; }
+#request-path input[type="radio"] { width: auto; padding: 0; margin: 0 8px 0 0; vertical-align: -2px; }
 </style>
 <script src="consent.js" defer></script>
     <link rel="stylesheet" href="tp-nav.css?v=14">
@@ -130,6 +143,49 @@
       <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">Workflow: <a href="search.html">Search</a> → <a href="compare.html">Compare</a> → Technical schedule → RFQ → supplier match. Listing is not TransformerPath Verified status.</p>
     </div>
 
+    <section id="audience-start" aria-label="Start here">
+      <h2 style="font-size:1.15rem;color:var(--ink);margin:0 0 10px">Start here</h2>
+      <div class="audience-start">
+        <a href="#part-rfq-form" data-track="rfq_started" data-track-kind="buyer">
+          <h3 style="margin:0 0 6px;color:var(--ink)">Buyers</h3>
+          <p style="margin:0;color:var(--text);font-size:.9rem">Post a requirement on this page. A qualified match can be offered to at most 5 suppliers. Your name, email, and phone stay off the public board.</p>
+        </a>
+        <a href="list-company.html" data-track="supplier_claim_started" data-track-kind="seller">
+          <h3 style="margin:0 0 6px;color:var(--ink)">Sellers</h3>
+          <p style="margin:0;color:var(--text);font-size:.9rem">List a company or claim a profile. Featured and Verified are badges. They do not move a supplier up the reply columns.</p>
+        </a>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);margin:-8px 0 22px">Qualified matches use the existing site analytics. Offered, answered, and closed are recorded on the existing <code>rfq_submitted</code> event. This page does not add a match database.</p>
+    </section>
+
+    <section id="record-kinds" aria-label="Record types" style="margin-bottom:22px">
+      <h2 style="font-size:1.15rem;color:var(--ink);margin:0 0 10px">What a line on this page means</h2>
+      <div class="audience-start">
+        <article style="border-color:#7eb6d6"><h3 style="margin:0 0 6px;color:var(--ink)">Evidence · public</h3><p style="margin:0;color:var(--text);font-size:.88rem">A public source. Not an introduction and not a confirmed offer.</p></article>
+        <article style="border-color:#7dba9a"><h3 style="margin:0 0 6px;color:var(--ink)">Evidence · catalog</h3><p style="margin:0;color:var(--text);font-size:.88rem">A catalog line. Not an introduction and not a confirmed offer.</p></article>
+        <article style="border-color:var(--amber)"><h3 style="margin:0 0 6px;color:var(--ink)">Introduction</h3><p style="margin:0;color:var(--text);font-size:.88rem">A directory introduction. Not evidence of a fit and not a confirmed offer.</p></article>
+        <article style="border-color:#3d8b5f"><h3 style="margin:0 0 6px;color:var(--ink)">Confirmed offer</h3><p style="margin:0;color:var(--text);font-size:.88rem">A supplier reply to one request. Not a public catalog line and not an introduction.</p></article>
+      </div>
+    </section>
+
+    <section id="requestStages" aria-label="Request stage" style="margin-bottom:22px">
+      <h2 style="font-size:1.15rem;color:var(--ink);margin:0 0 6px">Request stage</h2>
+      <p style="margin:0;color:var(--muted);font-size:.9rem">Each public request shows one stage. The buyer's name, email, phone, and company are not on this page. Contact is released only with consent.</p>
+      <ol class="stage-list">
+        <li>Received</li>
+        <li>Offered</li>
+        <li>Reply in</li>
+        <li>Closed</li>
+      </ol>
+    </section>
+
+    <section id="replyCompare" aria-label="Supplier replies" style="margin-bottom:22px">
+      <h2 style="font-size:1.15rem;color:var(--ink);margin:0 0 6px">Replies to one request</h2>
+      <p style="margin:0 0 10px;color:var(--muted);font-size:.9rem">Suppliers who replied are shown side by side, in one layout: deviations, delivery, and commercial terms. Featured and Verified are badges. They do not change position or column width. MVA and kV are marked checked only when a cited profile rating covers the request. Lead time is stated by the supplier and is never marked checked.</p>
+      <p id="replyCompareEmpty" style="color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:16px;margin:0">No supplier reply is on file. Supplier replies are not stored yet, so this layout has nothing to show. Nothing here is an example reply.</p>
+      <div id="replyCompareRows"></div>
+    </section>
+
     <!-- ===== TECHNICAL SPECIFICATION & SCHEDULE BUILDER (TRACK 1) ===== -->
     <div class="card" style="margin-bottom:32px; border:1px solid rgba(245,166,35,.35); background:linear-gradient(180deg, rgba(13,27,46,.95) 0%, rgba(13,27,46,.8) 100%);">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
@@ -217,34 +273,80 @@
     <div id="liveRfqs"></div>
     <div id="reviewedMatches" style="margin-bottom:28px"></div>
     <script src="lib/rfq-leads.js"></script>
+    <script src="lib/rfq-board.js"></script>
     <script>
-    /* Public cards are redacted. Reviewed matches are capped at 5. Neither list starts with a lead. */
+    /* Public cards are redacted. Reviewed matches are capped at 5. Neither list starts with a lead.
+       Reply columns render only suppliers the public file marks as replied. */
     (function(){
       function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+      var profiles=[];
+      var listings=[];
+      var stageTracked={};
+      function withListings(replies){
+        var bySlug={};
+        listings.forEach(function(row){ if(row&&row.slug) bySlug[row.slug]=row; });
+        return (replies||[]).map(function(reply){
+          var hit=bySlug[reply.slug];
+          if(!hit) return reply;
+          var copy={};
+          Object.keys(reply).forEach(function(key){ copy[key]=reply[key]; });
+          if(!copy.listing_tier) copy.listing_tier=hit.listing_tier||hit.tier||'';
+          if(copy.featured!==true && hit.featured===true) copy.featured=true;
+          if(copy.verified!==true && hit.verified===true) copy.verified=true;
+          return copy;
+        });
+      }
+      function trackStage(stage, key){
+        if(stage!=='reply in' && stage!=='closed') return;
+        if(stageTracked[key]) return;
+        stageTracked[key]=1;
+        var hit=window.TPRfqBoard && TPRfqBoard.qualifiedMatchTrack(stage);
+        try { if(hit && window.TP_EVENT) window.TP_EVENT(hit.event, hit.props); } catch(_trackError) {}
+      }
       function paint(doc){
         var host=document.getElementById('liveRfqs');
         var cards=(doc&&doc.cards)||[];
-        var rows=cards.map(function(card){ return window.TPRfqLeads?TPRfqLeads.redact(card):{}; });
+        var rows=cards.map(function(card){ return window.TPRfqBoard?TPRfqBoard.publicRequest(card): (window.TPRfqLeads?TPRfqLeads.redact(card):{}); });
         if(!rows.length){
-          host.innerHTML='<p style="text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:22px;margin-bottom:18px">No open RFQs yet. Posted RFQs appear here with buyer name, email, and phone never shown publicly.</p>';
+          host.innerHTML='<p style="text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:22px;margin-bottom:18px">No open RFQs yet. Posted RFQs appear here with buyer name, email, and phone never shown publicly. The stage is received, offered, reply in, or closed.</p>';
         } else {
-          host.innerHTML=rows.map(function(r){
-            return '<div class="card" style="margin-bottom:14px"><b style="color:var(--ink)">'+esc(r.category)+'</b><p style="color:var(--muted);font-size:.92rem;margin:6px 0">'+esc(r.detail)+'</p><span style="font-size:.8rem;color:var(--accent);font-weight:700">'+esc(r.country)+' · '+esc(r.rating)+' · '+esc(r.voltage)+' · deadline '+esc(r.deadline)+'</span><p style="margin-top:8px;color:var(--muted);font-size:.85rem">'+esc(r.contact)+'</p></div>';
+          host.innerHTML=rows.map(function(r, index){
+            trackStage(r.stage, r.stage+'|'+index+'|'+r.category+'|'+r.deadline);
+            return '<div class="card" style="margin-bottom:14px"><b style="color:var(--ink)">'+esc(r.category)+'</b> <span style="font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--border);border-radius:999px;padding:2px 8px">'+esc(r.stage)+'</span><p style="color:var(--muted);font-size:.92rem;margin:6px 0">'+esc(r.detail)+'</p><span style="font-size:.8rem;color:var(--accent);font-weight:700">'+esc(r.country)+' · '+esc(r.rating)+' · '+esc(r.voltage)+' · deadline '+esc(r.deadline)+'</span><p style="margin-top:8px;color:var(--muted);font-size:.85rem">'+esc(r.contact)+'</p></div>';
           }).join('');
         }
+        var replyHost=document.getElementById('replyCompareRows');
+        var replyEmpty=document.getElementById('replyCompareEmpty');
+        var blocks=cards.map(function(card){
+          var view=window.TPRfqBoard?TPRfqBoard.publicRequest(card):{category:card.category||'',rating:card.rating||''};
+          var cols=window.TPRfqBoard?TPRfqBoard.compareReplies(card, withListings(card.replies||[]), profiles):[];
+          if(!cols.length) return '';
+          return '<h3 style="font-size:1rem;color:var(--ink);margin:14px 0 8px">'+esc(view.category)+' · '+esc(view.rating)+' · '+esc(view.voltage)+'</h3><div class="rfq-replies">'+TPRfqBoard.replyColumnsHtml(cols)+'</div>';
+        }).join('');
+        if(replyHost) replyHost.innerHTML=blocks;
+        if(replyEmpty) replyEmpty.style.display=blocks?'none':'block';
         var matchHost=document.getElementById('reviewedMatches');
         var matches=(doc&&doc.matches)||[];
+        var intro=window.TPRfqBoard?TPRfqBoard.kindLabel('introduction'):{label:'Introduction',note:''};
         if(!matches.length){
-          matchHost.innerHTML='<p style="color:var(--muted);font-size:.9rem;margin:0 0 28px">No reviewed supplier matches. A reviewed lead is offered to at most 5 suppliers, in the matcher’s existing order. None are on file.</p>';
+          matchHost.innerHTML='<p style="color:var(--muted);font-size:.9rem;margin:0 0 28px"><b>'+esc(intro.label)+'.</b> No reviewed supplier matches. A reviewed lead is offered to at most 5 suppliers, in the matcher’s existing order. None are on file. '+esc(intro.note)+'</p>';
           return;
         }
         matchHost.innerHTML=matches.map(function(row){
           var suppliers=(window.TPRfqLeads?TPRfqLeads.billableMatches(row.suppliers||[]):(row.suppliers||[]).slice(0,5));
-          return '<div class="card" style="margin-bottom:12px"><b style="color:var(--ink)">Reviewed match</b><p style="color:var(--muted);font-size:.88rem;margin:6px 0">'+suppliers.map(function(s){ return esc(s.name||s.slug||''); }).join(' · ')+'</p><p style="color:var(--muted);font-size:.8rem;margin:0">'+suppliers.length+' of at most 5. Buyer contact is not on this page.</p></div>';
+          return '<div class="card" style="margin-bottom:12px"><b style="color:var(--ink)">Reviewed match</b> <span class="rfq-kind">'+esc(intro.label)+'. '+esc(intro.note)+'</span><p style="color:var(--muted);font-size:.88rem;margin:6px 0">'+suppliers.map(function(s){ return esc(s.name||s.slug||''); }).join(' · ')+'</p><p style="color:var(--muted);font-size:.8rem;margin:0">'+suppliers.length+' of at most 5. Buyer contact is not on this page.</p></div>';
         }).join('');
       }
       paint({cards:[],matches:[]});
-      fetch('data/rfq-public.json').then(function(r){ return r.json(); }).then(paint).catch(function(){ paint({cards:[],matches:[]}); });
+      Promise.all([
+        fetch('data/rfq-public.json').then(function(r){ return r.json(); }).catch(function(){ return {cards:[],matches:[]}; }),
+        fetch('data/sourced-spec-fields.json').then(function(r){ return r.json(); }).catch(function(){ return {companies:[]}; }),
+        fetch('data/listing-tiers.json').then(function(r){ return r.json(); }).catch(function(){ return {listings:[]}; })
+      ]).then(function(parts){
+        profiles=(parts[1]&&parts[1].companies)||[];
+        listings=(parts[2]&&parts[2].listings)||[];
+        paint(parts[0]||{cards:[],matches:[]});
+      }).catch(function(){ paint({cards:[],matches:[]}); });
     })();
     </script>
 
@@ -269,15 +371,21 @@
         <div class="row" style="grid-template-columns:1fr">
           <div><label for="fld_email">Email *</label><input id="fld_email" type="email" name="email" required placeholder="you@company.com"></div>
         </div>
+        <fieldset id="request-path" style="border:1px solid var(--border);border-radius:12px;padding:14px 14px 4px;margin:0 0 16px">
+          <legend style="font-weight:700;color:var(--ink);padding:0 6px">Request path</legend>
+          <label style="display:block;margin:0 0 8px"><input type="radio" name="request_path" value="equipment" checked> New or listed equipment</label>
+          <label style="display:block;margin:0 0 8px"><input type="radio" name="request_path" value="part_or_surplus"> Part or surplus unit (not in a public stock list)</label>
+          <p id="partPathNote" hidden style="font-size:.82rem;color:var(--muted);margin:0 0 12px">This path uses the component categories already on this form. It is for a part or a surplus unit that is not on a public stock list. TransformerPath does not publish that unit as stock, adds no price, and takes no commission.</p>
+        </fieldset>
         <div class="row">
           <div><label for="fld_country">Country *</label><input id="fld_country" type="text" name="country" required placeholder="Delivery country"></div>
           <div><label for="fld_category">Category *</label><select id="fld_category" name="category" required>
               <option value="">Select…</option>
-              <option>Power Transformer</option><option>Distribution Transformer</option><option>Dry-Type / Cast Resin</option>
-              <option>Bushings</option><option>Tap-Changers (OLTC/DETC)</option>
-              <option>Insulation Materials</option><option>Transformer Oil & Fluids</option>
-              <option>Radiators / Cooling</option><option>Monitoring & Protection</option>
-              <option>Testing / Site Services</option><option>Other Components</option>
+              <option data-request-path="equipment">Power Transformer</option><option data-request-path="equipment">Distribution Transformer</option><option data-request-path="equipment">Dry-Type / Cast Resin</option>
+              <option data-request-path="component">Bushings</option><option data-request-path="component">Tap-Changers (OLTC/DETC)</option>
+              <option data-request-path="component">Insulation Materials</option><option data-request-path="component">Transformer Oil & Fluids</option>
+              <option data-request-path="component">Radiators / Cooling</option><option data-request-path="component">Monitoring & Protection</option>
+              <option data-request-path="component">Testing / Site Services</option><option data-request-path="component">Other Components</option>
             </select>
           </div>
         </div>
@@ -600,14 +708,39 @@
         '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">Matched from the source-backed TransformerPath census on category, reported rating/voltage and manufacturing geography. Match order is research completeness. It is not a ranking, not a score and not an endorsement. Availability and delivery dates have not been confirmed.</p>';
       html += (matches || []).map(function(m){
         var mva=m.reported_mva?(' · '+esc(m.reported_mva)):''; var kv=m.reported_voltage?(' · '+esc(m.reported_voltage)):'';
-        return '<div style="padding:9px 12px;border-bottom:1px solid var(--border);font-size:.9rem"><a href="manufacturers/'+esc(m.slug)+'/" style="color:var(--accent);font-weight:700">'+esc(m.name)+'</a> <span style="color:var(--muted);font-size:.8rem">'+esc(m.country||'')+mva+kv+'</span><div style="font-size:.8rem;color:var(--muted);margin-top:2px">'+(m.reasons||[]).map(esc).join(' · ')+'</div></div>';
+        var kind=window.TPRfqBoard?TPRfqBoard.classifyItem(m):'';
+        var kindInfo=kind&&window.TPRfqBoard?TPRfqBoard.kindLabel(kind):null;
+        var kindHtml=kindInfo?'<div class="rfq-kind">'+esc(kindInfo.label)+'. '+esc(kindInfo.note)+'</div>':'';
+        return '<div style="padding:9px 12px;border-bottom:1px solid var(--border);font-size:.9rem"><a href="manufacturers/'+esc(m.slug)+'/" style="color:var(--accent);font-weight:700">'+esc(m.name)+'</a> <span style="color:var(--muted);font-size:.8rem">'+esc(m.country||'')+mva+kv+'</span>'+kindHtml+'<div style="font-size:.8rem;color:var(--muted);margin-top:2px">'+(m.reasons||[]).map(esc).join(' · ')+'</div></div>';
       }).join('');
+      try {
+        var hit=(qualified && offered.length && window.TPRfqBoard)?TPRfqBoard.qualifiedMatchTrack('offered'):null;
+        if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', hit ? hit.props : {});
+      } catch(_telemetryError) {}
       result.innerHTML=html; result.style.display='block';
     }
     if(!window.TP_RFQ){ paint([]); return; }
     window.TP_RFQ.match({category:category,rating:rating,voltage:voltage,destination:dest}).then(paint).catch(function(){ paint([]); });
   }
-  if(!f || !result) return; // no form on this page
+    if(!f || !result) return; // no form on this page
+  var pathNote=document.getElementById('partPathNote');
+  var categoryEl=document.getElementById('fld_category');
+  function requestPath(){ var picked=f.querySelector('input[name="request_path"]:checked'); return picked?picked.value:'equipment'; }
+  function applyPath(){
+    var path=requestPath();
+    if(pathNote) pathNote.hidden=path!=='part_or_surplus';
+    if(!categoryEl) return;
+    Array.prototype.forEach.call(categoryEl.options, function(opt){
+      var mark=opt.getAttribute('data-request-path');
+      var keep=path!=='part_or_surplus' || mark==='component' || opt.value==='';
+      opt.disabled=!keep;
+      opt.hidden=!!mark && !keep;
+    });
+    var selected=categoryEl.options[categoryEl.selectedIndex];
+    if(selected && selected.disabled) categoryEl.value='';
+  }
+  f.addEventListener('change', function(ev){ if(ev.target && ev.target.name==='request_path') applyPath(); });
+  applyPath();
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var err=document.getElementById('rfqFormError');
@@ -621,6 +754,7 @@
         problems.push(reason.charAt(0).toUpperCase() + reason.slice(1) + '.');
       });
     }
+    if(requestPath()==='part_or_surplus' && window.TPRfqBoard && TPRfqBoard.COMPONENT_CATEGORIES.indexOf(val('fld_category'))===-1) problems.push('Choose a component category for a part or surplus unit.');
     if(!document.getElementById('fld_consent').checked) problems.push('Consent is required.');
     if(problems.length){ if(err){ err.style.display='block'; err.textContent=problems.join(' '); } return; }
     if(err) err.style.display='none';
@@ -644,7 +778,7 @@
         country: val('fld_country'), category: val('fld_category'), quantity: val('fld_qty'),
         rating: val('fld_rating'), voltage: val('fld_voltage'), standard: val('fld_standard'),
         details: val('fld_details'), deadline: val('fld_deadline'), delivery_by: val('fld_delivery_by'), budget: val('fld_budget'),
-        destination: val('fld_dest'), supplier_shortlist: val('fld_supplier_shortlist'),
+        destination: val('fld_dest'), supplier_shortlist: val('fld_supplier_shortlist'), request_path: requestPath(),
         slot_confirmed: val('fld_slot_confirmed'), slot_confirmed_on: val('fld_slot_confirmed_on'),
         slot_reference: val('fld_slot_reference'), spec_freeze_date: val('fld_spec_freeze'),
         price_impact_after_freeze: val('fld_price_impact'), delivery_impact_after_freeze: val('fld_delivery_impact'),
@@ -658,7 +792,6 @@
       body: JSON.stringify(rfqPayload())
     }).then(function(r){ return r.json(); }).catch(function(){ return { qualified: false, reasons: ['The automatic check did not complete.'] }; });
     Promise.all([stored, notified, reviewed]).then(function(parts){
-      try { if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', {}); } catch(_telemetryError) { /* Storage success does not depend on analytics. */ }
       runMatching(parts[2] || { qualified: false, reasons: ['The automatic check did not complete.'] }, parts[1] || {});
     }).catch(function(){
       if(err){ err.style.display='block'; err.textContent='The RFQ was not stored. Nothing was confirmed. Try again or email hello@transformerpath.com.'; }
