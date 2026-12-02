@@ -42,6 +42,7 @@ function profile(section, row) {
     '<h1>' + esc(row.name) + '</h1>' +
     (row.category ? '<p style="color:var(--muted)">' + esc(outreach.scrubPublic(row.category)) + '</p>' : '') +
     '<p>' + esc(outreach.scrubPublic(row.description || '')) + '</p>' +
+    (section.dir === 'manufacturers' ? require('./lib/ep-shanghai-floor').standTagHtml(row.slug) : '') +
     require('./lib/stated-profile').extraFacts(row) +
     '<p>Location: ' + esc(loc) + (row.website ? ' · <a href="' + esc(row.website) + '"' + (section.dir === 'manufacturers' ? ' target="_blank" rel="noopener nofollow" data-track="official_website_click" data-track-manufacturer="' + esc(row.name) + '"' : '') + '>Official website</a>' : '') + '</p>' +
     (row.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.source) + '. Checked ' + esc(row.last_verified || '—') + '.</p>' : '') +

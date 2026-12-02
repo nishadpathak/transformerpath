@@ -154,6 +154,8 @@ const h1At = builder.indexOf("'<h1>'");
 const tagAt = builder.indexOf('epFloor.standTagHtml(slug)');
 assert.ok(h1At > 0 && tagAt > h1At, 'stand line is outside the h1 template');
 assert.match(fs.readFileSync(path.join(root, 'build-events.js'), 'utf8'), /epFloor\.editionBlock\(ev\.id\)/);
+const batch = fs.readFileSync(path.join(root, 'build-directory-batch.js'), 'utf8');
+assert.ok(batch.indexOf("'</h1>'") < batch.indexOf('standTagHtml(row.slug)'), 'listing stand line stays outside the h1');
 
 const page = fs.readFileSync(path.join(root, 'events/ep-shanghai-2026/index.html'), 'utf8');
 assert.equal((page.match(/id="exhibiting-here"/g) || []).length, 1);
