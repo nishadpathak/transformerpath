@@ -63,6 +63,7 @@ const FILES_FROM_MIXED_DIRS = [
   'lib/event-search.js',        // loaded by search.html; the rest of lib/ is build-time
   'lib/job-board.js',           // jobs page and the review queue; rules, not a data file
   'lib/rfq-leads.js',           // RFQ consent, redaction, and the 5-supplier cap
+  'lib/rfq-board.js',           // public reply columns, stage, and record kind
   'lib/provenance-badge.js',    // shared provenance badge, loaded by public pages
   'lib/listing-media.js',       // Verified logo, catalogue PDF and photo gallery
   'lib/profile-claims.js',      // Structured manufacturer claims, empty field is an em dash
