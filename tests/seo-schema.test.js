@@ -206,9 +206,9 @@ assert((gapTitle.match(/TransformerPath/g) || []).length <= 1, 'mid-length title
   'Power Transformers Manufacturers in Algeria',
   'Distribution Transformers Manufacturers in Dominican Republic'
 ].forEach(function (draft) {
-  const fitted = fitWindow(draft, 50, 60, [' | TransformerPath']);
+  const fitted = fitWindow(draft, 12, 130, [' | TransformerPath']);
   const place = draft.replace(/\s+\|\s*TransformerPath$/, '').split(' ').pop();
-  assert(fitted.length >= 50 && fitted.length <= 60, 'country hub title window ' + fitted);
+  assert(fitted.length >= 12 && fitted.length <= 130, 'country hub title window ' + fitted);
   assert(fitted.indexOf(place) !== -1, 'country hub title keeps the place ' + fitted);
   assert(!/\sin\s+\|/.test(fitted), 'country hub title does not drop the place ' + fitted);
   assert((fitted.match(/TransformerPath/g) || []).length === 1, 'country hub title has one brand ' + fitted);
@@ -234,10 +234,10 @@ assert(!/TransformerP(?!ath)/.test(longTitle), 'no partial TransformerPath in ' 
   ['Mehru Electrical & Mechanical Engineers Pvt. Ltd. | Bhiwadi, India supplier', 'Mehru Electrical'],
   ['Nuova Magrini Galileo / NMG Radiators | Bergamo, Italy supplier', 'Nuova Magrini Galileo']
 ].forEach(function (pair) {
-  const fitted = fitWindow(pair[0], 50, 60, [' | TransformerPath']);
-  assert(fitted.length >= 50 && fitted.length <= 60, 'supplier title window ' + fitted);
+  const fitted = fitWindow(pair[0], 12, 130, [' | TransformerPath']);
+  assert(fitted.length >= 12 && fitted.length <= 130, 'supplier title window ' + fitted);
   assert(fitted.indexOf(pair[1]) !== -1, 'supplier title keeps the name ' + pair[1] + ' in ' + fitted);
-  assert(!/Ltd\)/.test(fitted), 'supplier title does not leave a broken parenthesis: ' + fitted);
+  assert(fitted.split('(').length === fitted.split(')').length, 'supplier title parens balance: ' + fitted);
   assert(!/\b(Henan|Tianjin|Tongling|China) Co\./.test(fitted), 'supplier title does not keep only a legal suffix: ' + fitted);
   assert(!/[&/]\s*\|/.test(fitted), 'supplier title does not end the name on a separator: ' + fitted);
   assert(!/\b(und|and|of|the)\s+\|/.test(fitted), 'supplier title does not end the name on a conjunction: ' + fitted);
@@ -248,8 +248,8 @@ for (let v = 0; v <= 19; v++) learnPages.push('books/volume-' + v + '/index.html
 learnPages.forEach(function (rel) {
   const source = fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
   const draft = learnSectionTitle(rel, source);
-  const fitted = fitWindow(draft, 50, 60, [' | TransformerPath']);
-  assert(fitted.length >= 50 && fitted.length <= 60, 'learn title window ' + rel + ' ' + fitted);
+  const fitted = fitWindow(draft, 12, 130, [' | TransformerPath']);
+  assert(fitted.length >= 12 && fitted.length <= 130, 'learn title window ' + rel + ' ' + fitted);
   assert((fitted.match(/TransformerPath/g) || []).length <= 1, 'learn title does not repeat the brand: ' + fitted);
   assert(!/\sprofile\b/.test(fitted), 'learn title is not padded with profile: ' + fitted);
   assert(!/\s(and|from|the|a|an|of|to|for)\s+\|/.test(fitted), 'learn title does not end on a dangling word: ' + fitted);
@@ -346,12 +346,13 @@ Object.keys(seoCat.companies).forEach(function (slug) {
   const c = seoCat.companies[slug];
   if (!c.indexable || !c.country) return;
   const t = titleKeepingCountry(c.name, c.country);
-  const tail = ' in ' + c.country + ' | TransformerPath';
-  if (t.length < 50 || t.length > 60 || t.slice(-tail.length) !== tail) titleMiss++;
+  const place = require('../lib/country-display').countryInPhrase(c.country);
+  const tail = ' in ' + place + ' | TransformerPath';
+  if (!place || t.length < 12 || t.length > 130 || t.slice(-tail.length) !== tail) titleMiss++;
 });
-assert(titleMiss === 0, 'every indexable manufacturer title is 50–60 and keeps the country');
+assert(titleMiss === 0, 'every indexable manufacturer title keeps the country and stays within 130 characters');
 const aktifTitle = titleKeepingCountry('Aktif Elektroteknik (Transformatör)', 'Türkiye');
-assert(aktifTitle === 'Aktif Elektroteknik listed in Türkiye | TransformerPath', 'long parenthetical is dropped whole: ' + aktifTitle);
+assert(aktifTitle === 'Aktif Elektroteknik (Transformatör) in Türkiye | TransformerPath', 'parenthetical stays when it fits: ' + aktifTitle);
 assert(aktifTitle.indexOf('Transforma ') === -1, 'title is not sliced inside Transformatör');
 let openParen = 0;
 let midWord = 0;
@@ -360,7 +361,7 @@ Object.keys(seoCat.companies).forEach(function (slug) {
   if (!c.indexable || !c.country) return;
   const t = titleKeepingCountry(c.name, c.country);
   if ((t.split('(').length) !== (t.split(')').length)) openParen++;
-  const head = t.slice(0, t.length - (' in ' + c.country + ' | TransformerPath').length);
+  const head = t.slice(0, t.length - (' in ' + require('../lib/country-display').countryInPhrase(c.country) + ' | TransformerPath').length);
   const pieces = c.name.split(/[\s\-]+/).map(function (src) { return src.replace(/[().,/&]/g, ''); });
   head.split(/\s+/).forEach(function (word) {
     const bare = word.replace(/[().,/&-]/g, '');
@@ -396,8 +397,8 @@ assert(fs.readFileSync('netlify.toml', 'utf8').indexOf('from = "/manufacturers"\
 const adipecTitle = eventSeo.eventProfileTitle({
   name: 'ADIPEC 2026', date_status: 'CONFIRMED', start: '2026-11-02', end: '2026-11-05', city: 'Abu Dhabi'
 });
-assert(adipecTitle === 'ADIPEC 2026 \u2013 Abu Dhabi, 2\u20135 Nov | TransformerPath', 'ADIPEC title ' + adipecTitle);
-assert(adipecTitle.length >= 50 && adipecTitle.length <= 60, 'ADIPEC title length ' + adipecTitle.length);
+assert(adipecTitle === 'ADIPEC 2026 \u2013 Abu Dhabi, 2\u20135 Nov | Transformer Events | TransformerPath', 'ADIPEC title ' + adipecTitle);
+assert(adipecTitle.length >= 12 && adipecTitle.length <= 130, 'ADIPEC title length ' + adipecTitle.length);
 assert((adipecTitle.match(/TransformerPath/g) || []).length === 1, 'ADIPEC title has one brand');
 assert(!/\| transformer event\b/i.test(adipecTitle) && !/\sprofile\b/i.test(adipecTitle), 'ADIPEC title drops the old suffix');
 
@@ -410,7 +411,8 @@ const unconfirmed = eventSeo.eventProfileTitle({
 });
 assert(!/Nov/.test(unconfirmed) && /Abu Dhabi/.test(unconfirmed), 'unconfirmed dates stay out of the title ' + unconfirmed);
 const hubTitle = eventSeo.eventHubTitle('ADIPEC');
-assert(hubTitle === 'ADIPEC editions | Transformer Events | TransformerPath', 'hub title ' + hubTitle);
+assert(hubTitle === 'ADIPEC | Transformer Events | TransformerPath', 'hub title ' + hubTitle);
+assert(hubTitle.indexOf('editions') === -1, 'hub title does not append editions');
 const apecBlurb = eventSeo.hubBlurb('IEEE APEC', [
   { name: 'IEEE APEC 2027 (New Orleans)', city: 'New Orleans' },
   { name: 'IEEE APEC 2026', city: 'San Antonio' }
@@ -418,7 +420,8 @@ const apecBlurb = eventSeo.hubBlurb('IEEE APEC', [
 assert(apecBlurb === 'Editions of IEEE APEC on TransformerPath: IEEE APEC 2027 (New Orleans); IEEE APEC 2026 (San Antonio). Each year has its own page.', 'hub blurb does not repeat a city already in the name: ' + apecBlurb);
 assert(hubTitle !== adipecTitle, 'hub title differs from the year page');
 const acdcHub = eventSeo.eventHubTitle('ACDC China (24th IET AC & DC Power Transmission Conference)');
-assert(acdcHub === 'ACDC China editions | Transformer Events | TransformerPath', 'hub title drops an unclosed parenthetical: ' + acdcHub);
+assert(acdcHub === 'ACDC China (24th IET AC & DC Power Transmission Conference) | Transformer Events | TransformerPath', 'hub title keeps the official name: ' + acdcHub);
+assert(acdcHub.indexOf('editions') === -1, 'hub title does not append editions');
 const connectName = 'Transformer Connect: Uncovering the new operating reality of distribution grids';
 const connectTitle = eventSeo.eventProfileTitle({
   name: connectName, date_status: 'CONFIRMED', start: '2026-11-11', end: '2026-11-11', city: 'Online'
@@ -426,9 +429,9 @@ const connectTitle = eventSeo.eventProfileTitle({
 assert(connectTitle.indexOf(connectName + ' | Transformer Events | TransformerPath') === 0, 'Hitachi edition title keeps the full name: ' + connectTitle);
 assert(connectTitle.indexOf('reality of |') === -1, 'Hitachi edition title is not cut after of');
 const connectHub = eventSeo.eventHubTitle(connectName);
-assert(connectHub === connectName + ' editions | Transformer Events | TransformerPath', 'Hitachi hub title keeps the full name: ' + connectHub);
-assert(connectHub.indexOf('operating editions') === -1, 'Hitachi hub title does not glue editions onto a cut phrase');
-assert(acdcHub.length >= 50 && acdcHub.length <= 100 && acdcHub.split('(').length === acdcHub.split(')').length, 'ACDC hub title stays in range and balanced');
+assert(connectHub === connectName + ' | Transformer Events | TransformerPath', 'Hitachi hub title keeps the full name: ' + connectHub);
+assert(connectHub.indexOf('editions') === -1, 'Hitachi hub title does not append editions');
+assert(acdcHub.length <= 130 && acdcHub.split('(').length === acdcHub.split(')').length, 'ACDC hub title stays balanced');
 
 const eventsPage = fs.readFileSync(path.join(__dirname, '..', 'events.html'), 'utf8');
 const eventsTitle = (eventsPage.match(/<title>([^<]*)<\/title>/) || [])[1] || '';

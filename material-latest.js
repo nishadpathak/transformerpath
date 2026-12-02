@@ -34,7 +34,7 @@
         var r = map[el.getAttribute('data-m-obs')];
         if (!r || !r.observation_date) return;
         var observed = fmtObs(r.observation_date);
-        if (isHistorical(r)) {
+        if (isHistorical(r) || r.id === 'copper' || r.id === 'aluminium') {
           el.textContent = 'prices as of ' + observed + ', updated when a new LME official settlement is recorded';
           el.style.color = 'var(--muted, #9fb0c4)';
           el.setAttribute('title', 'Historical market reference. There is no automatic price feed. The date is the observation recorded in the materials data.');

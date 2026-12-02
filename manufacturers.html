@@ -117,7 +117,7 @@
   "name": "TransformerPath Transformer Manufacturers Directory",
   "description": "A growing, sourced directory of transformer manufacturers and suppliers — power, distribution and dry-type — listed by country. Not a complete worldwide census of every workshop.",
   "url": "https://transformerpath.com/manufacturers.html",
-  "size": 1035,
+  "size": 1031,
   "keywords": "power transformers, distribution transformers, dry-type, cast resin, transformer manufacturers",
   "creator": { "@type": "Organization", "name": "TransformerPath", "url": "https://transformerpath.com/" }
 }
@@ -167,8 +167,6 @@
         <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
         <div class="tpnav-more-panel" role="menu">
           <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/map.html" role="menuitem">Industry Map</a>
-          <a href="/grids.html" role="menuitem">Global Grids</a>
           
           <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
           <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
@@ -294,11 +292,11 @@
       <select id="fExport" aria-label="Export market"><option value="">Any sourced export market</option></select>
       <p id="evidenceLegend" style="color:var(--muted);font-size:.78rem;margin:8px 0 0">Verified facts and company declarations are labelled separately. A verified fact was checked against a source other than the supplier statement. A company declaration is quoted from the supplier and linked. An empty field is —. <a href="/supplier-passport.html">Supplier Qualification Passport is coming soon</a>.</p>
     </div>
-    <p class="avail-filters"><button type="button" class="avail-chip" id="shippableChip" data-shippable-filter="1" aria-pressed="false">Shippable units</button></p>
+    <p class="avail-filters"><button type="button" class="avail-chip" id="shippableChip" data-shippable-filter="1" aria-pressed="false">Shippable units</button> <button type="button" class="avail-chip" id="slotsChip" data-slots-filter="1" aria-pressed="false">Open production slots</button></p>
     <p class="geo-share" style="color:var(--muted);font-size:.78rem;margin:-2px 0 8px;overflow-wrap:anywhere">Region and country combine with search and category. The address keeps ?region= and ?country= so a filtered view can be shared.</p>
     <p class="declared-origin-note" style="color:var(--muted);font-size:.78rem;margin:-2px 0 12px">Buyers may need origin information for grid equipment under upcoming rules in the United States and the European Union. Declared origin is the country of manufacture a supplier states on its own site or in a filing. Where no statement is on file, the field shows —. This is not legal advice.</p>
     <p style="color:var(--muted);font-size:.78rem;margin:-6px 0 12px">Voltage and annual MVA use the sourced tier record. Cooling class and test evidence use the sourced spec record. Standards use either record. A maker with no sourced figure for an active filter is hidden. Countries stay in pages of 20.</p>
-    <p style="color:var(--muted); font-size:.85rem; margin-bottom:14px" id="count" data-listed-count="1035">
+    <p style="color:var(--muted); font-size:.85rem; margin-bottom:14px" id="count" data-listed-count="1031">
 <!--SSR:mfg-count-->
 Showing 1,000+ companies across 90 countries
 <!--/SSR:mfg-count-->
@@ -506,9 +504,10 @@ function addFilterOption(select, value, label){
 
 async function loadData() {
   try {
-    const [res, slugRes] = await Promise.all([
+    const [res, slugRes, slotRes] = await Promise.all([
       fetch(DATA_URL),
-      fetch('/data/company-slugs.json').catch(function(){ return null; })
+      fetch('/data/company-slugs.json').catch(function(){ return null; }),
+      fetch('/data/production-slots.json').catch(function(){ return null; })
     ]);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
@@ -516,6 +515,10 @@ async function loadData() {
     if (slugRes && slugRes.ok) {
       const slugList = await slugRes.json();
       (slugList || []).forEach(function(c){ if (c && c.name && c.slug) SLUGS[slugKey(c.name)] = c.slug; });
+    }
+    if (slotRes && slotRes.ok) {
+      const slotDoc = await slotRes.json();
+      PRODUCTION_SLOTS = (slotDoc && slotDoc.slots) || {};
     }
     try {
       const tierRes = await fetch('/data/listing-tiers.json');
@@ -635,6 +638,9 @@ async function loadData() {
         c.makers.sort((a,b) => {
           var aS = /^Served by/i.test(a[0]), bS = /^Served by/i.test(b[0]);
           if (aS && !bS) return 1; if (!aS && bS) return -1;
+          var aPin = (a[4]==='P'||a[4]==='V') ? 0 : 1;
+          var bPin = (b[4]==='P'||b[4]==='V') ? 0 : 1;
+          if (aPin !== bPin) return aPin - bPin;
           return sortName(a[0]).localeCompare(sortName(b[0]), undefined, {sensitivity:'base', numeric:true});
         });
       }
@@ -759,6 +765,14 @@ function availabilityMark(name){
   return '<span class="avail-mark" data-availability="' + row.availability + '"><span class="avail-badge" style="display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(245,166,35,.16);border:1px solid var(--amber);color:var(--ink)">' + AVAIL_LABELS[row.availability] + '</span> <a class="avail-source" href="' + row.availability_source + '" target="_blank" rel="noopener">Source</a> <span class="avail-checked">checked ' + row.availability_checked + '</span> <span class="avail-claim">Seller: <a class="avail-claim-link" href="' + href + '">claim this listing</a>. ' + AVAIL_PRICES + '</span></span>';
 }
 let shippableOnly = false;
+let slotsOnly = false;
+let PRODUCTION_SLOTS = {};
+function displayCountry(raw){
+  var s=String(raw==null?'':raw).replace(/\s+/g,' ').trim();
+  if(!s||s==='—'||s==='-'||s==='–') return '';
+  var map={'united states':'USA','united states of america':'USA','usa':'USA','turkey':'Türkiye','turkiye':'Türkiye','türkiye':'Türkiye','united arab emirates':'UAE','uae':'UAE','czech republic':'Czechia','czechia':'Czechia'};
+  return map[s.toLowerCase()]||s;
+}
 function makerRow(m){
   if(/^Served by/i.test(m[0])) return `<div class="mk-row"><span class="note">${m[0]}</span></div>`;
   const slug = makerSlug(m[0]);
@@ -850,7 +864,8 @@ function fillGeoFilters(){
     var n = realMakers(c).length;
     if (!n || !c.country) return;
     if (region && c.region !== region) return;
-    countryCounts[c.country] = (countryCounts[c.country] || 0) + n;
+    var shownCountry = displayCountry(c.country) || c.country;
+    countryCounts[shownCountry] = (countryCounts[shownCountry] || 0) + n;
   });
   Object.keys(countryCounts).sort(countryCompare).forEach(function(name){
     addOption(fCountry, name, name + ' (' + countryCounts[name] + ')');
@@ -890,17 +905,23 @@ function renderBoard(){
   const specOn=!!(fKv.value||fMva.value||fCert.value||fCool.value||fTest.value);
   const originOn=!!(fOrigin&&fOrigin.value);
   const claimOn=!!((fEvidence&&fEvidence.value)||(fFactory&&fFactory.value)||(fExport&&fExport.value));
-  const filtered=!!(q||r||cc||ty||specOn||originOn||shippableOnly||claimOn);
+  const filtered=!!(q||r||cc||ty||specOn||originOn||shippableOnly||slotsOnly||claimOn);
   let list=DATA.map(c=>{
     let makers=(c.makers||[]).filter(function(m){ return m && !hideAliasDuplicate(m[0]); });
     if(shippableOnly) makers=makers.filter(m=>/^Served by/i.test(m[0]) ? false : !!availabilityFor(m[0]));
+    if(slotsOnly) makers=makers.filter(m=>{
+      if(/^Served by/i.test(m[0])) return false;
+      var slug=paySlug(m[0]);
+      var slot=slug && PRODUCTION_SLOTS[slug];
+      return !!(slot && /^\d{4}-\d{2}-\d{2}$/.test(String(slot.date||'')));
+    });
     if(ty) makers=makers.filter(m=>/^Served by/i.test(m[0]) ? false : (m[3]||'').split(',').map(x=>x.trim()).includes(ty));
     if(q) makers=makers.filter(m=>(m[0]+' '+(m[1]||'')+' '+c.country).toLowerCase().includes(q));
     if(specOn) makers=makers.filter(m=>/^Served by/i.test(m[0]) ? false : passesSpec(m[0]));
     if(originOn) makers=makers.filter(m=>/^Served by/i.test(m[0]) ? false : passesOrigin(m[0]));
     if(claimOn) makers=makers.filter(m=>/^Served by/i.test(m[0]) ? false : passesClaims(m[0]));
     return {...c, makers};
-  }).filter(c=>{ if(r&&c.region!==r) return false; if(cc&&c.country!==cc) return false; return c.makers.some(m=>!/^Served by/i.test(m[0])); });
+  }).filter(c=>{ if(r&&c.region!==r) return false; if(cc&&displayCountry(c.country)!==cc&&c.country!==cc) return false; return c.makers.some(m=>!/^Served by/i.test(m[0])); });
   list.sort((a,b)=>countryCompare(a.country, b.country));
   const pages=Math.max(1, Math.ceil(list.length/COUNTRIES_PER_PAGE));
   if(page>pages) page=pages;
@@ -921,7 +942,7 @@ function renderBoard(){
     `<div class="region-h">${region}</div>`+groups[region].map(c=>{
       const real=c.makers.filter(m=>!/^Served by/i.test(m[0])).length;
       const open = expand || real<=6;
-      return `<div class="ctry-card${open?'':' collapsed'}" data-country="${c.country}"><div class="ctry-head" role="button" tabindex="0" aria-expanded="${open?'true':'false'}"><span class="flag">${c.flag}</span><h3>${c.country}</h3><span class="cnt">${real} maker${real!==1?'s':''}</span><span class="ctry-toggle">${open?'Hide':'Show'}</span></div><div class="mk-rows">`+
+      return `<div class="ctry-card${open?'':' collapsed'}" data-country="${displayCountry(c.country)||c.country}"><div class="ctry-head" role="button" tabindex="0" aria-expanded="${open?'true':'false'}"><span class="flag">${c.flag}</span><h3>${displayCountry(c.country)||c.country}</h3><span class="cnt">${real} maker${real!==1?'s':''}</span><span class="ctry-toggle">${open?'Hide':'Show'}</span></div><div class="mk-rows">`+
         c.makers.map(makerRow).join('')+
         `<p style="margin:8px 0 0;font-size:.8rem"><a href="/manufacturers/${countrySlug(c.country)}.html" style="color:var(--accent);font-weight:700">Country page →</a></p></div></div>`;
     }).join('')).join('')+pagerHtml(list.length);
@@ -955,6 +976,12 @@ document.getElementById('board').addEventListener('click',function(ev){
   el.addEventListener('change',()=>{ if(geoSilent) return; page=1; render(); });
 });
 const shippableChip=document.getElementById('shippableChip');
+const slotsChip=document.getElementById('slotsChip');
+if(slotsChip) slotsChip.addEventListener('click',function(){
+  slotsOnly=!slotsOnly;
+  slotsChip.setAttribute('aria-pressed', slotsOnly ? 'true' : 'false');
+  page=1; render();
+});
 if(shippableChip) shippableChip.addEventListener('click',function(){
   shippableOnly=!shippableOnly;
   shippableChip.setAttribute('aria-pressed', shippableOnly ? 'true' : 'false');

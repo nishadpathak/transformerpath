@@ -324,7 +324,26 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
     if (/^\/verified(?:\/|\.html|$)/.test(path)) track('verified_view', {});
     var profile = /^\/manufacturers\/([a-z0-9_-]+)\/?$/.exec(path);
     if (profile) track('manufacturer_view', { manufacturer: profile[1] });
+    var lab = /^\/laboratories\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (lab) track('laboratory_view', { laboratory: lab[1] });
+    var accessory = /^\/accessories\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (accessory) track('accessory_view', { accessory: accessory[1] });
+    var logistics = /^\/logistics\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (logistics) track('logistics_view', { logistics: logistics[1] });
+    var epc = /^\/epc\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (epc) track('epc_view', { epc: epc[1] });
   }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (!/^https?:\/\//i.test(href)) return;
+    if (/transformerpath\.com|googletagmanager|google-analytics|stripe\.com|linkedin\.com/i.test(href)) return;
+    var where = cleanPath(location.pathname);
+    if (!/^\/(manufacturers|laboratories|accessories|logistics|epc)\//.test(where)) return;
+    track('company_website_click', { page: where, url: href });
+  }, true);
 
   window.addEventListener('tp-consent-changed', syncConsent);
   window.addEventListener('storage', function (event) {

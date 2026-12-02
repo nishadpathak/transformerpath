@@ -304,7 +304,7 @@ TYPE_HUBS.forEach(function (th) {
     const cslug = slugify(countryName);
     const comboDir = typeDir + '/' + cslug;
     fs.mkdirSync(comboDir, { recursive: true });
-    const comboTitle = th.name + ' Manufacturers in ' + countryName;
+    const comboTitle = th.name.replace(/\s*Transformers$/i, ' transformers').replace(/^./, function (ch) { return ch.toUpperCase(); }) + ' in ' + require('./lib/country-display').countryInPhrase(countryName);
     const comboLead = 'Directory of ' + th.name.toLowerCase() + ' manufacturers and suppliers based in ' + countryName + ' with technical capabilities and official website links.';
     const comboHtml = renderHub(
       comboTitle,

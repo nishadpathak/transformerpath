@@ -656,6 +656,7 @@ function page(r, slug) {
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../manufacturers.html" style="color:var(--accent)">Manufacturers</a>' + (crumbCountry ? ' › ' + crumbCountry : '') + ' › ' + esc(r.name) + '</nav>' +
     '<h1>' + esc(r.name) + '</h1>' +
     (function () { const badge = eventBadges.htmlFor({ slug: slug, name: r.name }); return badge ? '<p class="profile-events" style="margin:8px 0 0">' + badge + '</p>' : ''; })() +
+    require('./lib/production-slots').profileHtml(slug) +
     '<p class="profile-follow" style="margin:8px 0 0"><button class="follow-btn" data-follow-type="company" data-follow-subject="' + esc(r.name) + '" data-follow-label="' + esc(r.name) + '" title="Follow this manufacturer in My TransformerPath">Follow</button></p>' +
     (function () { const flag = availability.forSlug(slug, AVAILABILITY); return flag ? '<p style="margin:8px 0 0">' + availability.markHtml(flag, slug) + '</p>' : ''; })() +
     (tpmFor(r.slug) ? '<p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">Permanent company ID ' + copyIdBtn(tpmFor(r.slug)) + ' <span style="opacity:.75">(stable census identity — not a certification)</span></p>' : '') +

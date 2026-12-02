@@ -95,9 +95,6 @@
   "comel-belgrade": {
     "city": "Belgrade"
   },
-  "transfomax-trafomaks": {
-    "city": "Şanlıurfa"
-  },
   "matlakse": {
     "city": "Bloemfontein",
     "product_types": "oil-immersed; dry-type; power; distribution; special",
@@ -530,13 +527,15 @@
     "founded_year": "2006"
   },
   "guangxi-mingdian-electric-co-ltd": {
-    "product_types": "oil-immersed; dry-type; power"
+    "product_types": "oil-immersed; dry-type; power",
+    "founded_year": "2012"
   },
   "hebei-ansheng-electric-power-equipment-co-ltd": {
     "product_types": "oil-immersed; dry-type; power; distribution",
     "standards": "IEC 60076; ANSI C57",
     "certifications": "ISO 9001",
-    "founded_year": "2008"
+    "founded_year": "2008",
+    "export_markets": "Exported to 60+ countries"
   },
   "eaglerise-electric-and-electronic-china-co-ltd": {
     "product_types": "oil-immersed; dry-type; power; distribution"
@@ -553,7 +552,8 @@
     "cooling_types": "ONAF; ONAN",
     "standards": "IEC 60076",
     "certifications": "ISO 9001",
-    "founded_year": "2007"
+    "founded_year": "2007",
+    "export_markets": "sold to 38 countries"
   },
   "jiangsu-xinhong-electrical-equipment-co-ltd": {
     "product_types": "oil-immersed; dry-type; power; distribution",
@@ -573,7 +573,8 @@
   },
   "shaanxi-qt-power-group-co-ltd": {
     "product_types": "oil-immersed; dry-type; distribution",
-    "certifications": "ISO 9001"
+    "certifications": "ISO 9001",
+    "founded_year": "2007"
   },
   "xu-chang-zhong-tian-yu-guang-dian-qi-ji-shu-you-xian-gong-si": {
     "product_types": "oil-immersed; dry-type; power; distribution; special"
@@ -586,7 +587,9 @@
     "product_types": "oil-immersed; dry-type; power; distribution; OLTC; special",
     "cooling_types": "ONAN",
     "standards": "IEC 60076",
-    "certifications": "ISO 9001; ISO 14001; ISO 45001"
+    "certifications": "ISO 9001; ISO 14001; ISO 45001",
+    "founded_year": "2003",
+    "max_voltage_kv": "230"
   },
   "zhong-bian-ji-tuan-shang-hai-bian-ya-qi-you-xian-gong-si": {
     "product_types": "oil-immersed; dry-type; power; distribution; special",
@@ -602,7 +605,9 @@
   "i-p-l-products": {
     "product_types": "dry-type; power; distribution; special",
     "max_voltage_kv": "132",
-    "certifications": "ISO 9001"
+    "certifications": "ISO 9001",
+    "kva_range": "up to 25 MVA",
+    "founded_year": "1974"
   },
   "kotia-transformers-pvt-ltd": {
     "product_types": "oil-immersed; dry-type; power; distribution; special",
@@ -631,11 +636,15 @@
     "kva_range": "100 kVA - 12.5 MVA",
     "cooling_types": "ONAN",
     "standards": "IEC 60076; IEC 60076-11; IS 2026",
-    "certifications": "ISO 9001"
+    "certifications": "ISO 9001",
+    "founded_year": "2010"
   },
   "r-e-uptegraff-mfg": {
     "product_types": "oil-immersed; dry-type; power; distribution; special",
-    "standards": "IEEE C57"
+    "standards": "IEEE C57",
+    "kva_range": "up to 15 MVA",
+    "founded_year": "1925",
+    "city": "Scottdale"
   },
   "star-delta-transformers-ltd": {
     "product_types": "power; distribution; special",
@@ -659,12 +668,17 @@
   },
   "texas-transformers-and-equipment": {
     "product_types": "oil-immersed; dry-type; power; distribution",
-    "certifications": "CE marking"
+    "certifications": "CE marking",
+    "city": "Dallas"
   },
   "trafotaipu": {
-    "product_types": "oil-immersed; power"
+    "product_types": "oil-immersed; power",
+    "founded_year": "1967"
   },
   "hyosung-t-and-d-india-pvt-ltd": {
     "certifications": "ISO 9001; ISO 14001; ISO 45001"
+  },
+  "transfomax-transformator": {
+    "city": "Şanlıurfa"
   }
 }
