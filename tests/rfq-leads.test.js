@@ -41,6 +41,13 @@ function sample(over) {
 
 var good = leads.qualify(sample(), '2026-10-15', []);
 check('a consented calendar-date RFQ can be qualified', good.qualified === true, good.reasons.join('; '));
+const hanDetails = '需要两台三相油浸配电变压器，额定容量分别为一百和四百千伏安，按项目规范提供图纸及出厂例行试验报告，交付至的黎波里。';
+const han = leads.qualify(sample({ details: hanDetails }), '2026-10-15', []);
+check('a substantive Simplified Chinese RFQ needs no spaces to qualify', han.qualified === true, han.reasons.join('; '));
+check('a short Chinese description still fails', leads.qualify(sample({ details: '需要变压器' }), '2026-10-15', []).qualified === false);
+check('punctuation does not qualify a Chinese description', leads.qualify(sample({ details: '电力' + '，'.repeat(50) }), '2026-10-15', []).qualified === false);
+check('Chinese language does not bypass consent', leads.qualify(sample({ details: hanDetails, consent: false }), '2026-10-15', []).qualified === false);
+
 check('free webmail is not qualified', leads.qualify(sample({ email: 'amina@gmail.com' }), '2026-10-15').qualified === false);
 check('a quarter is not a billable deadline', leads.qualify(sample({ deadline: 'Q2 2027' }), '2026-10-15').qualified === false);
 check('a bare year is not a billable deadline', leads.qualify(sample({ deadline: '2027' }), '2026-10-15').qualified === false);

@@ -32,4 +32,11 @@ assert.deepEqual(rows[0].categories, ['Power transformers / 电力变压器','Dr
 assert(renderDirectory(rows).includes('&lt;fictitious&gt;'));
 assert(!renderDirectory(rows).includes('data-china-select='));
 assert.match(read('rfq.html'), /id="fld_consent"[^>]*required/);
+for (const path of ['markets/china/index.html','rfq.html','list-company.html']) {
+  const page = read(path);
+  assert(page.includes('data-china-switch'));
+  assert(page.includes('/markets/china/locale.js'));
+  assert(page.includes('/markets/china/strings.js'));
+}
+assert.match(read('markets/china/strings.js'), /最多 5 家匹配的供应商/);
 console.log('China hub: canonical path, bilingual categories, deduplicated profiles, dated evidence and private RFQ entry passed.');

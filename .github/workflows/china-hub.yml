@@ -11,4 +11,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: node build-markets.js && node tests/china-market-hub.test.js && node tests/rfq-routing-copy.test.js
+      - run: node build-markets.js && node tests/china-market-hub.test.js && node tests/rfq-routing-copy.test.js && node tests/rfq-leads.test.js
