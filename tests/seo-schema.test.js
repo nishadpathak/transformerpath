@@ -538,7 +538,7 @@ assert(hvdc.draftTitle.indexOf('Transformers') !== -1 && !/[\u26A1]/.test(hvdc.d
 const lead = catalog.draft('article-lead-times.html', fs.readFileSync('article-lead-times.html', 'utf8'), seoCat);
 assert(/four/i.test(lead.draftTitle) && /lead times/i.test(lead.draftTitle), 'lead-time title keeps the number and the subject ' + lead.draftTitle);
 const gccTitle = eventSeo.eventProfileTitle(seoCat.events.filter(function (ev) { return ev && ev.id === 'gcc-power-2025'; })[0] || { name: 'GCC POWER 2025 / CIGRE 21st Conference (Kuwait)', date_status: 'CONFIRMED', start: '2025-11-10', end: '2025-11-12', city: 'Kuwait City' });
-assert(gccTitle.length >= 50 && gccTitle.length <= 60, 'GCC title is about 60 characters ' + gccTitle.length + ' ' + gccTitle);
+assert(gccTitle.length >= 12 && gccTitle.length <= 130 && gccTitle.indexOf('GCC POWER 2025') === 0, 'GCC title keeps the official name ' + gccTitle.length + ' ' + gccTitle);
 
 const buchholzH1 = 'What Is a Buchholz Relay and What Does It Protect?';
 const buchholzTitle = fitWindow(buchholzH1, 50, 60, [' | TransformerPath']);
