@@ -346,7 +346,7 @@ function downloadTestReportPDF(){
   kv("Test date",V('tDate')); kv("Tested by",V('tBy')); kv("Witnessed by",V('tWitness'));
 
   section("2 · Winding Resistance (IEC 60076-1 §11.1.1)");
-  kv("Test / reference temperature",V('rTemp')+" degC / "+testValue('rRefT'," degC"));
+  kv("Test / reference temperature",testValue('rTemp'," degC")+" / "+testValue('rRefT'," degC"));
   kv("HV resistance U-V / V-W / W-U (ohm)",testValue('rHvUV')+" / "+testValue('rHvVW')+" / "+testValue('rHvWU'));
   kv("LV resistance u-v / v-w / w-u (ohm)",testValue('rLvUV')+" / "+testValue('rLvVW')+" / "+testValue('rLvWU'));
 
@@ -355,11 +355,11 @@ function downloadTestReportPDF(){
   kv("Deviation",testValue('vDev'," %")); kv("Phase displacement",V('vPhase')); kv("Tolerance",V('vTol'));
 
   section("4 · No-load Loss & Current (§11.1.4)");
-  kv("Test voltage",testValue('nlVpct'," % of rated")); kv("No-load loss — measured / guaranteed",V('nlLoss')+" kW / "+testValue('nlGtee'," kW"));
+  kv("Test voltage",testValue('nlVpct'," % of rated")); kv("No-load loss — measured / guaranteed",testValue('nlLoss'," kW")+" / "+testValue('nlGtee'," kW"));
   kv("Excitation current",testValue('nlI0'," % of rated"));
 
   section("5 · Load Loss & Short-circuit Impedance (§11.1.3)");
-  kv("Test current",testValue('llIpct'," % of rated")); kv("Load loss — measured / guaranteed",V('llLoss')+" kW / "+testValue('llGtee'," kW"));
+  kv("Test current",testValue('llIpct'," % of rated")); kv("Load loss — measured / guaranteed",testValue('llLoss'," kW")+" / "+testValue('llGtee'," kW"));
   kv("Impedance voltage — measured / declared",testValue('llZ'," %")+" / "+testValue('llZd'," %")); kv("Tolerance",V('llTol'));
 
   section("6 · Insulation Resistance");
