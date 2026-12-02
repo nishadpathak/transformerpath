@@ -2,7 +2,15 @@
 const fs=require('node:fs'), assert=require('node:assert/strict'), vm=require('node:vm');
 const dir='learn/university/losses-lab/';
 const html=fs.readFileSync(dir+'index.html','utf8'), js=fs.readFileSync(dir+'lab.js','utf8');
-assert.match(fs.readFileSync('learn.html','utf8'),/href="\/learn\/university\/losses-lab\/"/);
+assert.match(fs.readFileSync('learn.html','utf8'),/href="\/learn\/university\/"/);
+const path = fs.readFileSync('learn/university/index.html','utf8');
+for (const id of ['university','technical-institutes','university-assignment','institute-assignment','for-instructors']) assert.ok(path.includes('id="'+id+'"'));
+assert.ok(path.includes('href="./losses-lab/"'));
+assert.ok(html.includes('src="/brand/logo-horizontal.svg"') && path.includes('src="/brand/logo-horizontal.svg"'));
+for (const link of ['/learn/design/module-1/','/transformer-lab.html','/learn/insulation-assembly/','/learn/installation-path/','/contact.html']) {
+  assert.ok(path.includes(link) && fs.existsSync('.'+link+(link.endsWith('/')?'index.html':'')));
+}
+assert.ok(!/<form\b|<iframe\b|buy.stripe.com/.test(path));
 assert.match(html,/96\.53%/); assert.match(html,/95\.69%/); assert.match(html,/70\.7%/);
 assert.match(html,/<noscript>/); assert.match(html,/10-point marking guide/);
 assert.ok(!/\bfetch\(|\blocalStorage\b|\bXMLHttpRequest\b|<form\b|<iframe\b/.test(html+js));
