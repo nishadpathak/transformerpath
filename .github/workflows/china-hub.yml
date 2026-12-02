@@ -1,0 +1,14 @@
+name: China sourcing hub
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  hub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node build-markets.js && node tests/china-market-hub.test.js && node tests/rfq-routing-copy.test.js

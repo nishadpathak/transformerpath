@@ -20,6 +20,7 @@ const { recordOnMarket } = require('./lib/market-country');
 const { formatDayUTC } = require('./lib/intel-freshness');
 const { isUpcoming } = require('./lib/event-status');
 const stepLocale = require('./lib/step-locale');
+const chinaHub = require('./lib/china-market-hub');
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
@@ -684,17 +685,18 @@ function suppliersFor(m) {
 const fmt = function (d) { try { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
 
 function marketPage(m) {
+  const isChina = m.slug === 'china';
   const isIndia = m.slug === 'india';
   const regionalSlug = regional.regionForCountry(m.gridsName);
   const buyerRegionalSlug = Object.keys(buyerRegional.guides).find(function (slug) {
     return buyerRegional.guides[slug].cards.some(function (card) { return card[1] === '/markets/' + m.slug + '/'; });
   });
-  const pageTitle = isIndia ? 'India Transformer Hub' : 'Transformer Industry — ' + m.name;
+  const pageTitle = isIndia ? 'India Transformer Hub' : isChina ? 'China Transformer Sourcing Hub' : 'Transformer Industry — ' + m.name;
   const metaTitle = isIndia ? 'India Transformer Hub: Suppliers, News and Tenders' :
-    m.slug === 'china' ? 'China Transformer Market: Suppliers and Tenders' : pageTitle;
+    isChina ? 'China Transformer Sourcing Hub and Directory' : pageTitle;
   const pageDescription = isIndia
     ? 'India transformer news, buyer tenders with IST submission times, contract awards and sourced supplier clusters across manufacturing, materials, testing and service.'
-    : m.blurb.slice(0, 155);
+    : isChina ? 'Search China transformer manufacturers and component suppliers, compare quoted lead times, and prepare a private RFQ.' : m.blurb.slice(0, 155);
   const mk = makersFor(m); const g = gridsFor(m);
   const evs = eventsFor(m); const intel = intelFor(m);
   const utl = (g && g.grids) ? g.grids : [];
@@ -784,10 +786,10 @@ function marketPage(m) {
     '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="index,follow">' +
     '<link rel="stylesheet" href="../../style.css?v=12"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin><link rel="preconnect" href="https://www.google-analytics.com"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
     '<style>.c-wrap{max-width:940px;margin:0 auto;padding:44px 20px 90px}.c-wrap h1{font-size:1.9rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem;max-width:760px}.c-wrap .mk-row{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.92rem}.c-wrap .mk-row b{color:var(--ink)}.c-wrap .mk-row .city{color:var(--muted);font-size:.82rem}.c-wrap .mk-row .prof{color:var(--accent);font-size:.78rem;font-weight:600;margin-left:auto}.c-wrap h2{font-size:1.25rem;color:var(--ink);margin-top:26px}.c-wrap .tpill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.74rem;color:var(--text);margin:3px 4px 3px 0}.stats{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.stats .s{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 16px}.stats .s b{color:var(--accent);font-size:1.15rem;display:block}.stats .s span{color:var(--muted);font-size:.78rem}.tbl-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch}.vbadge{color:var(--green);font-weight:700;font-size:.78rem}</style>' + schema +
-    (isIndia ? indiaHub.renderHeadings() : '') + '</head>\n<body>\n' + HEAD + '\n<main class="c-wrap" data-market="' + esc(m.slug) + '" data-market-country="' + esc(m.gridsName) + '">' +
+    (isIndia ? indiaHub.renderHeadings() : '') + (isChina ? '<link rel="stylesheet" href="/tp-nav.css?v=13"><link rel="stylesheet" href="/markets/china/hub.css?v=1"><script src="/markets/china/hub.js?v=1" defer></script>' : '') + '</head>\n<body>\n' + HEAD + '\n<main class="c-wrap" data-market="' + esc(m.slug) + '" data-market-country="' + esc(m.gridsName) + '">' +
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../markets.html" style="color:var(--accent)">Markets</a> › ' + esc(m.name) + '</nav>' +
     '<h1>' + m.flag + ' ' + esc(pageTitle) + '</h1>' +
-    '<p class="lead">' + esc(isIndia ? 'Explore the Indian transformer ecosystem: see what buyers are procuring, track capacity and grid news, and find suppliers by region and capability.' : m.blurb) + '</p>' +
+    (isChina ? chinaHub.renderHeader() + chinaHub.renderDirectory(chinaHub.directoryRows(mk, localSuppliers, csl)) + chinaHub.renderQuoteCheck() + chinaHub.renderPlantEvidence() : '<p class="lead">' + esc(isIndia ? 'Explore the Indian transformer ecosystem: see what buyers are procuring, track capacity and grid news, and find suppliers by region and capability.' : m.blurb) + '</p>') +
     (isIndia ? indiaHub.renderNav() + indiaHub.renderTenders(INDIA_TENDERS) + indiaHub.renderNews() + indiaHub.renderDirectory() : '') +
     (regionalSlug ? '<p class="market-parent"><a href="' + regional.pathFor(regionalSlug) + '">' + esc(regional.CONFIG[regionalSlug].label) + ' transformer market hub</a></p>' : '') +
     (buyerRegionalSlug ? '<p class="market-parent"><a href="' + buyerRegional.pathFor(buyerRegionalSlug) + '">' + esc(buyerRegional.guides[buyerRegionalSlug].label) + ' transformer sourcing guide</a></p>' : '') +
@@ -826,22 +828,22 @@ function marketPage(m) {
     '<h2>Grid &amp; utilities</h2>' + (utlHtml || '<p style="color:var(--muted)">See the grid directory for operator details.</p>') +
     '<h2>Confirmed manufacturing plants &amp; facilities (' + plantFigure(facs.length) + ')</h2>' + facsHtml +
     (researchHtml ? '<h2>Facility research queue (' + research.length + ')</h2>' + researchHtml : '') +
-    '<h2>Transformer manufacturers</h2><p style="font-size:.85rem;color:var(--muted)">' + mkCount + ' manufacturers tracked in the ' + esc(m.name) + ' census — the same unique-company count as the figure above. <a href="../../manufacturers/' + slugify(m.manufName) + '.html" style="color:var(--accent)">All ' + esc(m.name) + ' manufacturers →</a></p>' + (mkHtml || '<p style="color:var(--muted)">No manufacturers listed yet.</p>') +
+    (isChina ? '' : '<h2>Transformer manufacturers</h2><p style="font-size:.85rem;color:var(--muted)">' + mkCount + ' manufacturers tracked in the ' + esc(m.name) + ' census — the same unique-company count as the figure above. <a href="../../manufacturers/' + slugify(m.manufName) + '.html" style="color:var(--accent)">All ' + esc(m.name) + ' manufacturers →</a></p>' + (mkHtml || '<p style="color:var(--muted)">No manufacturers listed yet.</p>')) +
     (isIndia ? indiaSupplierIdentity() : '') +
     (isIndia ? '' : renderMarketProcurement(tenders, m)) +
     (isIndia ? '<section class="india-module" id="india-awards" aria-labelledby="india-awards-title"><h2 id="india-awards-title">India transformer contract awards</h2>' + awardsHtml + '<p><a href="/awards.html">Browse the full awards board</a></p></section>' : '<h2>Recent transformer contract awards (' + awards.length + ')</h2>' + awardsHtml) +
-    '<h2>Component &amp; material suppliers in this market</h2>' + localSupHtml +
+    (isChina ? '' : '<h2>Component &amp; material suppliers in this market</h2>' + localSupHtml) +
     '<h2>Components &amp; accessories directory</h2><div style="margin:4px 0">' + compHtml + '</div>' +
     '<h2>Business activity</h2>' + biHtml +
     (isIndia ? '' : '<h2>Projects &amp; intelligence</h2><ul>' + intelHtml + '</ul>') +
-    '<h2>Upcoming events</h2><ul>' + evHtml + '</ul>' +
+    '<h2' + (isChina ? ' id="china-events"' : '') + '>Upcoming events</h2><ul>' + evHtml + '</ul>' +
     (m.slug === 'colombia' && evs.some(function (ev) { return ev.id === stepLocale.ID; }) ? stepLocale.handoffLink('en') : '') +
     '<h2>Technical context</h2><ul>' + techHtml + '</ul>' +
     '<h2>Frequently asked</h2>' + faqHtml +
     '<h2>Related reading</h2><div style="margin:4px 0 8px">' + kmapFor(m).map(function (s) { return '<a class="tpill" href="../../knowledge/' + s + '.html">' + esc(knowLabel(s)) + '</a>'; }).join(' ') + '</div>' +
     tpAff.tripOffers({ slug: m.slug, place: 'a site visit in ' + m.name, prefix: '../../', disclosureHref: '../../affiliate-disclosure.html' }) +
-    '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px"><b style="color:var(--text)">Find transformer suppliers in ' + esc(m.name) + '</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a requirement and TransformerPath will match it against the ' + esc(m.name) + ' and regional manufacturing base.</p>' +
-    '<a class="btn btn-amber" href="../../rfq.html" data-track="rfq_started" data-track-component_category="' + esc(m.name) + ' market">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../../list-company.html" data-track="supplier_claim_started" data-track-component_category="' + esc(m.name) + ' market">Are you a supplier here? Get Verified →</a></div>' +
+    (isChina ? '' : '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px"><b style="color:var(--text)">Find transformer suppliers in ' + esc(m.name) + '</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a requirement and TransformerPath will match it against the ' + esc(m.name) + ' and regional manufacturing base.</p>' +
+    '<a class="btn btn-amber" href="../../rfq.html" data-track="rfq_started" data-track-component_category="' + esc(m.name) + ' market">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../../list-company.html" data-track="supplier_claim_started" data-track-component_category="' + esc(m.name) + ' market">Are you a supplier here? Get Verified →</a></div>') +
     '<div style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:8px">Learn more: <a href="../../knowledge.html" style="color:var(--accent);font-weight:600">Knowledge</a> · <a href="../../applications.html" style="color:var(--accent);font-weight:600">Applications</a> · <a href="../../components.html" style="color:var(--accent);font-weight:600">Components</a> · <a href="../../books.html" style="color:var(--accent);font-weight:600">Books</a> · <a href="../../academy.html" style="color:var(--accent);font-weight:600">Academy</a></div>' +
     '</main>\n' + FOOT + '\n<script src="../../analytics.js?v=2" defer></script>\n</body>\n</html>';
 }

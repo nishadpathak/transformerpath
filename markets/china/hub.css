@@ -1,0 +1,24 @@
+.china-hero,.china-section{margin:16px 0 26px}
+.china-hero{padding:clamp(14px,3vw,26px);border:1px solid var(--border);border-left:4px solid var(--amber);border-radius:14px;background:var(--card)}
+.china-hero p,.china-section p{max-width:73ch}
+.china-eyebrow,.china-section h2 small{color:var(--muted);font-size:.86rem;font-weight:600}
+.china-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0}
+.china-actions a,.china-section a{overflow-wrap:anywhere}
+.china-actions .btn,.china-section button{min-height:44px}
+.china-jump a{padding:10px 0}
+.china-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));gap:10px;align-items:end}
+.china-filters label{display:grid;gap:4px;min-width:0;font-size:.86rem}
+.china-filters input,.china-filters select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:7px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.china-shortlist{padding:12px 14px;margin:16px 0;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.china-shortlist p{margin:4px 0;font-size:.88rem}
+.china-shortlist ul{margin:8px 0;padding-left:20px}
+.china-list{list-style:none;padding:0;margin:8px 0;border:1px solid var(--border);border-radius:10px}
+.china-row{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 12px}
+.china-row+.china-row{border-top:1px solid var(--border)}
+.china-row-info{min-width:0;overflow-wrap:anywhere}
+.china-row-info small{display:block;color:var(--muted)}
+.china-row button{flex:none}
+.china-row button[aria-pressed="true"]{border-color:var(--accent);font-weight:700}
+.china-row[hidden],.china-section [hidden]{display:none}
+.china-section :focus-visible,.china-hero :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.c-wrap[data-market="china"] .mk-row{flex-wrap:wrap;overflow-wrap:anywhere}
