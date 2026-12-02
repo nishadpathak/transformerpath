@@ -708,8 +708,14 @@ const slugsUsed = {};
 let indexed = 0, noindexed = 0, rich = 0;
 const list = Object.keys(records).map(function (k) { return records[k]; });
 // ensure unique slugs — prefer explicit canonical_slug from aliases
+const priorSlugByName = {};
+try {
+  JSON.parse(fs.readFileSync('data/company-slugs.json', 'utf8')).forEach(function (row) {
+    if (row && row.name && row.slug) priorSlugByName[row.name] = row.slug;
+  });
+} catch (e) { /* first build has no manifest */ }
 list.forEach(function (r) {
-  let slug = r.canonical_slug || slugify(r.name) || censusSlug(r.name); let k = 2;
+  let slug = r.canonical_slug || priorSlugByName[r.name] || slugify(r.name) || censusSlug(r.name); let k = 2;
   if (!slug) throw new Error('empty company slug for ' + r.name);
   const base = slug;
   while (slugsUsed[slug]) { k++; slug = base + '-' + k; }
@@ -754,7 +760,11 @@ Object.keys(require('./lib/company-aliases').ALIASES).forEach(function (k) {
   ['elsewedy-electric', 'elsewedy-electric-transformers'],
   ['smit-transformers', 'royal-smit-transformers-b-v-sgb-smit-group'],
   ['jshp-transformer-jiangsu', 'jiangsu-huapeng-jshp-huapeng-group'],
-  ['hitachi-energy-global-hq', 'hitachi-energy']
+  ['hitachi-energy-global-hq', 'hitachi-energy'],
+  ['getra-power', 'getra'],
+  ['hainan-jinpan-jinpan-group-guilin-yangzhou', 'jinpan-smart-grid-jst'],
+  ['transfomax-trafomaks', 'transfomax-transformator'],
+  ['tesar-rands-group', 'tesar-s-r-l']
 ].forEach(function (pair) { aliasRedirectSlugs[pair[0]] = pair[1]; });
 
 Object.keys(aliasRedirectSlugs).forEach(function (src) {
