@@ -69,6 +69,22 @@ courses.forEach(function (course) {
   check(sitemap.indexOf('<loc>' + url + '</loc>') !== -1, rel + ' is in the sitemap');
 });
 
+const factoryLesson = fs.readFileSync(path.join(root, 'learn/volume-3/module-1/index.html'), 'utf8');
+const factoryExercise = fs.readFileSync(path.join(root, 'learn/factory-path/fat/index.html'), 'utf8');
+check(factoryLesson.includes(courses.find((course) => course.volume === 3).body), 'factory-test public lesson matches its source generator');
+check(learn.includes('href="/learn/factory-path/fat/">Practice reviewing a factory test packet') &&
+      factoryExercise.includes('href="/learn/volume-3/module-1/">Review routine, type and special tests') &&
+      factoryLesson.includes('href="/learn/factory-path/fat/">Practice reviewing a factory test packet') &&
+      factoryLesson.includes('href="/learn/installation-path/">Installation Path'), 'Learn, FAT evidence practice, the reading and Installation Path are connected');
+check(factoryLesson.includes('Do not classify a sound or impulse test from its name alone') &&
+      factoryLesson.includes('It does not prove a failure') &&
+      factoryLesson.includes('A FAT review is not site acceptance'), 'FAT lesson distinguishes test category, incomplete evidence and acceptance');
+check(['webstore.iec.ch/en/publication/588', 'webstore.iec.ch/en/publication/601', 'standards.ieee.org/ieee/C57.12.90/', 'jip33.iogp.org/latest-version-of-jip33-document-published-s-720-transformers-iec-v1-01/']
+      .every((source) => factoryLesson.includes('href="https://' + source)), 'FAT lesson links to its institutional references');
+check(!learn.includes('Interactive learning and engineering tools — included with 12 months access.') &&
+      learn.includes('Free on-screen first-pass sizing') &&
+      learn.includes('Indicative teaching values, not a compliance check'), 'Learn differentiates free tools, paid features and non-compliance estimates');
+
 const track = fs.readFileSync(path.join(root, 'engineer-track/module-1.html'), 'utf8');
 check(track.indexOf('>Free<') !== -1, 'engineer-track module 1 is marked Free');
 check(track.indexOf('href="/checkout/?product=learning"') !== -1 && track.indexOf('Upgrade to Learning — $199') !== -1 && track.indexOf('href="' + LEARNING + '"') === -1, 'engineer-track module 1 names Learning at $199');

@@ -138,21 +138,24 @@ const COURSES = [
     id: 'volume-3',
     volume: 3,
     h1: 'Module 1 — Factory test promises',
-    lead: 'Routine, type, and special tests are different promises. This module says what each word commits the factory to show before a unit ships.',
+    lead: 'Learn how to review routine, type and special test evidence for a liquid-immersed power transformer, and what an incomplete factory report can and cannot prove.',
     body: [
-      p('Volume 3 is factory testing, from the measurements made on every unit to the investigations made when a design is new. This module separates three words that invitations like to blur: routine, type, and special. It does not write a test plan for a serial number. That plan stays on the paid plan, judged against the edition the contract names.'),
-      h2('Three lists, not one phrase'),
-      p('A routine test is the list performed on every unit of that contract. It is how this serial number shows that it meets the rating: ratio, winding resistance, losses, impedance, and the dielectric checks the chosen standard puts on the routine list. A type test is evidence about the design. Temperature rise, and a lightning impulse when the standard places it there, are the usual examples. One unit’s type test can cover a design. It does not, by itself, re-prove the next serial number. A special test is what the contract adds: a short-circuit withstand test, a sound-level measurement, a zero-sequence measurement, or another item the base list does not contain. An invitation that says “full factory tests” has not chosen any of the three lists.'),
-      p('IEC 60076-1 names the general test structure in IEC practice. The dielectric tests sit in IEC 60076-3. IEEE C57.12.90 is the test code many IEEE contracts use beside IEEE C57.12.00. The two codes are not a single merged list. A ratio limit, a loss tolerance, and the order of dielectric tests have to be read from the edition you named. This module does not invent a combined table.'),
-      h2('What the report has to show'),
-      p('A number without its conditions is not a result. Resistance needs the oil temperature at which it was measured, because copper resistance moves with temperature and load loss is corrected to a reference temperature. Load loss and impedance need the current they were taken at, and the correction to rated current if the test was run lower. No-load loss needs rated voltage and rated frequency. A report that prints only the raw meter reading has not yet met the guarantee. The tolerance that applies is the one in the contract’s edition, or the tighter band the contract wrote in its place.'),
+      p('A factory acceptance test (FAT) package can contain results for the unit you are buying and evidence from a representative design. Do not assume they prove the same thing. These examples use liquid-immersed power transformers. They teach you how to review evidence, not how to perform a test or accept equipment.'),
+      h2('Three categories, three kinds of evidence'),
       ul([
-        'Routine means this serial number. Type means this design. Special means the contract asked for it.',
-        '“Full tests” is not a list. Name the standard, the edition, and any special items.',
-        'Correct load loss to the reference temperature. Do not file the cold reading as the guarantee.',
-        'Do not merge an IEC list and an IEEE list into one column without saying which rule won.'
+        '<strong>Routine tests:</strong> Look for the results required for each unit and verify they are tied to the serial number you are reviewing. Ratio and winding resistance are examples; the named standard and purchase order define the actual test schedule.',
+        '<strong>Type tests:</strong> A report can show that a representative design meets a requirement such as temperature rise. Before relying on an earlier report, check whether the agreed requirements allow it and whether its design and rating apply to the ordered unit. A recent report is not necessarily a relevant report.',
+        '<strong>Special tests:</strong> These are tests agreed in addition to the routine and type requirements. Do not classify a sound or impulse test from its name alone: check the named edition, transformer class and agreed test schedule.'
       ]),
-      p('The sequence of a real factory day, including which dielectric test comes last, is a later module and stays on the paid plan.')
+      p('If the enquiry says “full factory tests”, ask for a schedule: which standard and edition apply, what must be tested on this unit, what representative evidence is acceptable, what the limits are and what needs a witness. A witness requirement does not by itself change the test category.'),
+      h2('What to check in the report'),
+      p('Match the serial, rating and relevant test configuration to the order. For winding resistance and load loss, check that the report records the temperature basis and any required corrections under the agreed method. Check the measured and reference conditions where applicable. A raw reading without the required correction or context is insufficient to judge acceptance. It does not prove a failure.'),
+      p('Example: The contract gives a load-loss limit at a reference temperature, and the report only gives the measured loss. Do not mark the result “pass” or “fail” by comparing those two numbers. Ask for the missing conditions and the result on the agreed basis. Then compare it with the contractual limit and tolerance.'),
+      h2('Try it on a fictional FAT package'),
+      p('<a href="/learn/factory-path/fat/">Practice reviewing a factory test packet</a>. A FAT review is not site acceptance, permission to ship or authorization to energize. The <a href="/learn/installation-path/">Installation Path</a> shows how site acceptance records and handover differ.'),
+      h2('Primary references'),
+      p('<a href="https://webstore.iec.ch/en/publication/588">IEC 60076-1</a> covers general requirements and <a href="https://webstore.iec.ch/en/publication/601">IEC 60076-3</a> covers insulation levels and dielectric tests. <a href="https://standards.ieee.org/ieee/C57.12.90/10944/">IEEE C57.12.90</a> describes test methods for equipment within its scope and is used alongside applicable requirements such as IEEE C57.12.00. The editions in your contract determine the requirements; IEC and IEEE are not one interchangeable test list.'),
+      p('<a href="https://jip33.iogp.org/latest-version-of-jip33-document-published-s-720-transformers-iec-v1-01/">IOGP S-720</a> is one sector-specific example of supplementing IEC requirements with procurement, documentation and quality requirements. It is not a universal test schedule.')
     ].join('')
   },
   {
