@@ -3,7 +3,6 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { resolveCompanyAlias } = require('../lib/company-aliases');
 
 const root = path.join(__dirname, '..');
 let failed = 0;
@@ -50,9 +49,9 @@ function find(name) {
 }
 const getra = find('Getra');
 check('Getra keeps the official Italy profile', getra && getra.country === 'Italy' && getra.maker[2] === 'https://www.getra.it/');
-check('GETRA Power stays a site of Getra', find('GETRA Power') && resolveCompanyAlias('GETRA Power').slug === 'getra');
+check('GETRA Power is merged and is not a second census row', !find('GETRA Power'));
 check('Tesar S.r.l. keeps the R&S website and Tesar Gulf stays separate', find('Tesar S.r.l.') && find('Tesar S.r.l.').maker[2] === 'https://the-rsgroup.com/tesar/' && find('Tesar Gulf'));
-check('Hainan Jinpan stays a site of Jinpan Smart Grid', find('Hainan Jinpan (Jinpan Group; Guilin, Yangzhou)') && resolveCompanyAlias('Hainan Jinpan (Jinpan Group; Guilin, Yangzhou)').slug === 'jinpan-smart-grid-jst' && find('Jinpan Smart Grid (JST)').maker[2] === 'https://www.jst.com.cn/');
+check('Hainan Jinpan is merged into Jinpan Smart Grid', !find('Hainan Jinpan (Jinpan Group; Guilin, Yangzhou)') && find('Jinpan Smart Grid (JST)') && find('Jinpan Smart Grid (JST)').maker[2] === 'https://www.jst.com.cn/');
 check('Transfomax (Trafomaks) is merged into Transfomax Transformator', !find('Transfomax (Trafomaks)') && find('Transfomax Transformator') && find('Transfomax Transformator').maker[2] === 'https://www.transfomax.com/');
 
 const stated = JSON.parse(fs.readFileSync(path.join(root, 'data/stated-profiles.json'), 'utf8'));
