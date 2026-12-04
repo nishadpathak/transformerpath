@@ -729,7 +729,7 @@ function renderIntel(html) {
     return `<div class="card">
       <div class="card-title"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(it.title)}</a> ${badges}</div>
       <div class="card-snippet">${esc(it.snippet)}</div>
-      <div class="card-meta">${val}${src}<a class="tp-li-share-inline" data-linkedin-share data-url="${esc(url)}" href="#" rel="noopener" title="Share this item on LinkedIn">LinkedIn</a></div>
+      <div class="card-meta">${val}${src}<a class="tp-li-share-inline" data-linkedin-share data-url="${esc(url)}" href="${esc('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url))}" rel="noopener" title="Share this item on LinkedIn">LinkedIn</a></div>
     </div>`;
   }
 

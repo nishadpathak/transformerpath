@@ -108,6 +108,45 @@ const inventory = Object.keys(groups).map(function (url) {
   };
 }).sort(function (a, b) { return b.siteCount - a.siteCount; });
 
+/* These listings were merged into the brand profile. They stay site rows,
+ * not a second public company. The census no longer carries them. */
+[
+  {
+    url: 'https://www.getra.it/',
+    site: {
+      name: 'GETRA Power',
+      city: '—',
+      country: 'Italy',
+      region: 'Europe',
+      url: 'https://www.getra.it/',
+      products: ['PT', 'DT'],
+      status: 'UNCLEAR',
+      source: 'TransformerPath census (site list; status unclassified)'
+    }
+  },
+  {
+    url: 'https://www.jst.com.cn/',
+    site: {
+      name: 'Hainan Jinpan (Jinpan Group; Guilin, Yangzhou)',
+      city: 'Haikou, Hainan',
+      country: 'China',
+      region: 'East Asia',
+      url: 'https://www.jst.com.cn/',
+      products: ['DRY'],
+      status: 'UNCLEAR',
+      source: 'TransformerPath census (site list; status unclassified)'
+    }
+  }
+].forEach(function (extra) {
+  const group = inventory.find(function (g) { return normUrl(g.url) === normUrl(extra.url); });
+  if (!group || group.sites.some(function (s) { return s.name === extra.site.name; })) return;
+  const place = slugify(extra.site.city || '');
+  extra.site.facility_id = 'fac:' + group.slug + ':' + (place || slugify(extra.site.country || extra.site.name));
+  extra.site.brand_slug = group.slug;
+  group.sites.push(extra.site);
+  group.siteCount = group.sites.length;
+});
+
 fs.mkdirSync('data', { recursive: true });
 fs.writeFileSync('data/manufacturer-sites.json', JSON.stringify(inventory, null, 2));
 

@@ -34,9 +34,10 @@
     return '<a class="btn btn-outline btn-sm claim-listing-link" href="' + esc(href) + '" data-claim-listing="1">Claim this listing</a>';
   }
   function countryKey(country) {
-    var s = String(country || '').trim();
-    if (s === 'UAE' || s === 'United Arab Emirates') return 'UAE';
-    return s;
+    var s = String(country || '').replace(/\s+/g, ' ').trim();
+    if (!s || s === '—' || s === '-' || s === '–') return s;
+    var map = { 'united states': 'USA', 'united states of america': 'USA', usa: 'USA', turkey: 'Türkiye', turkiye: 'Türkiye', 'türkiye': 'Türkiye', 'united arab emirates': 'UAE', uae: 'UAE', 'czech republic': 'Czechia', czechia: 'Czechia' };
+    return map[s.toLowerCase()] || s;
   }
   function countrySortKey(name) {
     var n = String(name == null ? '' : name).trim().replace(/\s+/g, ' ');
@@ -131,7 +132,7 @@
   }
 
   // ── State ────────────────────────────────────────────────────────────────
-  var q = '', kind = '', country = '', type = '', minKv = 0, evFilter = '', onlyMultiPlant = false, minComp = 0, shippableOnly = false;
+  var q = '', kind = '', country = '', type = '', minKv = 0, evFilter = '', onlyMultiPlant = false, minComp = 0, shippableOnly = false, slotsOnly = false;
   var AVAIL = {};
   var AVAIL_LABELS = { available_now: 'Available now', remanufactured: 'Remanufactured', in_stock: 'In stock' };
   var AVAIL_PRICES = 'Featured $299/yr, Featured + Verified $699/yr, Component Sponsor $199/mo.';
@@ -143,12 +144,13 @@
 
   function applyFilters() {
     var words = q.toLowerCase().split(/\s+/).filter(Boolean).filter(function (w) { return !STOPWORDS[w]; });
-    return DATA.filter(function (c) {
+    var hits = DATA.filter(function (c) {
       if (kind && c.kind !== kind) return false;
       if (country && countryKey(c.country) !== country) return false;
       if (evFilter && c.evidence !== evFilter) return false;
       if (onlyMultiPlant && (!c.factories || c.factories.length <= 1)) return false;
       if (shippableOnly && !(c.kind === 'manufacturer' && AVAIL_LABELS[c.availability])) return false;
+      if (slotsOnly && !(c.open_production_slot || (c.production_slot && /^\d{4}-\d{2}-\d{2}$/.test(String(c.production_slot.date || ''))))) return false;
       var compScore = c.completeness_score != null ? c.completeness_score : (c.research_completeness ? Math.min(100, c.research_completeness * 15) : 40);
       if (minComp > 0 && compScore < minComp) return false;
       if (type) {
@@ -166,6 +168,9 @@
       }
       return true;
     });
+    var pinned = [];
+    var rest = hits.slice();
+    return pinned.concat(rest);
   }
 
   function evBadge(e) { return '<span class="ev-badge ' + (EV_CLASS[e] || 'ev-unknown') + '">' + esc(EV[e] || e) + '</span>'; }
@@ -360,6 +365,8 @@
           p.classList.toggle('on', !!onlyMultiPlant);
         } else if (p.getAttribute('data-toggle') === 'shippable') {
           p.classList.toggle('on', !!shippableOnly);
+        } else if (p.getAttribute('data-toggle') === 'slots') {
+          p.classList.toggle('on', !!slotsOnly);
         } else if (p.hasAttribute('data-set-ev')) {
           p.classList.toggle('on', evFilter === p.getAttribute('data-set-ev'));
         } else if (p.hasAttribute('data-set-mincomp')) {
@@ -439,6 +446,7 @@
         '<button class="kg-quick-pill ' + (minKv === 765 ? 'on' : '') + '" data-set-minkv="765">⚡ 765 kV (UHV)</button>' +
         '<button class="kg-quick-pill ' + (onlyMultiPlant ? 'on' : '') + '" data-toggle="multiPlant">🏭 Multi-Plant OEMs</button>' +
         '<button class="kg-quick-pill ' + (shippableOnly ? 'on' : '') + '" data-toggle="shippable">Shippable units</button>' +
+        '<button class="kg-quick-pill ' + (slotsOnly ? 'on' : '') + '" data-toggle="slots">Open production slots</button>' +
         '<button class="kg-quick-pill ' + (evFilter === 'CONFIRMED' ? 'on' : '') + '" data-set-ev="CONFIRMED">✅ Confirmed Evidence</button>' +
         '<button class="kg-quick-pill ' + (minComp === 70 ? 'on' : '') + '" data-set-mincomp="70">⭐ ≥70% Profile Completeness</button>' +
       '</div>' +
@@ -611,6 +619,12 @@
     shipPills.forEach(function (p) {
       p.addEventListener('click', function () {
         shippableOnly = !shippableOnly;
+        render();
+      });
+    });
+    root.querySelectorAll('[data-toggle="slots"]').forEach(function (p) {
+      p.addEventListener('click', function () {
+        slotsOnly = !slotsOnly;
         render();
       });
     });

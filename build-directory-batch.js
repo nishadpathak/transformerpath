@@ -48,7 +48,7 @@ function profile(section, row) {
     '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +
     ((section.dir === 'manufacturers' || section.dir === 'epc') ? require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: row.slug, trackName: row.name, omitClaimLink: !fs.existsSync('claim-listing/' + row.slug + '/index.html') }) : '') +
     (section.dir === 'manufacturers' ? '<p><a href="../../correct-company.html?company=' + encodeURIComponent(row.name) + '" data-track="manufacturer_correction_started" data-track-manufacturer="' + esc(row.name) + '">Suggest a correction →</a></p>' : '') +
-    '</main>\n' + FOOT + '\n</body></html>\n';
+    '</main>\n' + FOOT + '\n' + (section.dir === 'epc' ? '<script src="../../analytics.js" defer></script>\n' : '') + '</body></html>\n';
   if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into ' + url);
   fs.mkdirSync(section.dir + '/' + row.slug, { recursive: true });
   fs.writeFileSync(section.dir + '/' + row.slug + '/index.html', page);

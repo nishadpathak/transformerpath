@@ -446,7 +446,7 @@ function tenderPage(t) {
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../tenders.html" style="color:var(--accent)">Transformer Tenders</a> › ' + esc(t.region) + ' › ' + esc(t.title) + '</nav>' +
     (closed ? '<p class="closed-banner" role="status">Closed. The submission deadline has passed.</p>' : '') +
     '<h1>' + esc(t.title) + ' <button class="follow-btn" data-follow-type="tender" data-follow-subject="' + esc(t.title) + '" data-follow-label="' + esc(t.title) + '" title="Follow this tender in My TransformerPath">Follow</button></h1>' +
-    '<p class="lead">' + (t.summary ? esc(t.summary) : ('A ' + esc(t.statusLabel.toLowerCase()) + ' transformer-relevant procurement opportunity, tracked as an entity (not an article) by TransformerPath. Derived from public, source-backed signals; never fabricated.')) + '</p>' +
+    '<p class="lead">' + (t.summary ? esc(t.summary) : ((/^[aeiou]/i.test(t.statusLabel || '') ? 'An ' : 'A ') + esc(String(t.statusLabel || '').toLowerCase()) + ' transformer-relevant procurement opportunity, tracked as an entity (not an article) by TransformerPath. Derived from public, source-backed signals; never fabricated.')) + '</p>' +
     '<div class="cw-meta"><span><b>Status</b> ' + esc(t.statusLabel) + '</span><span><b>Country</b> ' + esc(t.country || '—') + '</span>' + (t.voltage ? '<span><b>Voltage</b> ' + esc(t.voltage) + '</span>' : '') + '<span><b>Scope</b> ' + esc(t.transformer_scope) + '</span></div>' +
     '<table>' + rows + '</table>' +
     (t.project_slug ? '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Related project</h2><p>' + projLink + '</p>' : '') +
@@ -519,7 +519,7 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
     const buyer = t.buyer || t.utility || '';
     const buyerCountry = t.buyer_country || t.country || '';
     const dated = dateLabel(t.deadline);
-    const when = dated ? ('Deadline ' + dated) : (deadlineLabel(t.deadline) || '');
+    const when = dated ? ('Deadline ' + dated) : (t.status === 'UNDATED' ? 'Deadline not stated' : (deadlineLabel(t.deadline) || ''));
     const official = isOfficialProcurementUrl(t.official_procurement_url) ? t.official_procurement_url : '';
     const bits = [];
     if (buyer) bits.push('Buyer ' + buyer);
@@ -529,8 +529,13 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
     else if (CATEGORY_LABEL[t.category]) bits.push(CATEGORY_LABEL[t.category]);
     if (t.source) bits.push(t.source);
     if (ref) bits.push(ref);
+    const published = String(t.publication_date || '').slice(0, 10);
+    const today = new Date().toISOString().slice(0, 10);
+    const ageDays = (/^\d{4}-\d{2}-\d{2}$/.test(published) ? (Date.parse(today + 'T00:00:00Z') - Date.parse(published + 'T00:00:00Z')) / 86400000 : 99);
+    const isNew = ageDays >= 0 && ageDays < 7;
     return '<div class="t-row" data-scope="' + esc(t.transformer_scope || '') + '" data-category="' + esc(t.category || '') + '" data-product="' + esc(product ? product.slug : '') + '" data-region="' + esc(t.region || '') + '" data-country="' + esc(t.country || '') + '" data-title="' + esc(t.title || '') + '" data-buyer="' + esc(buyer) + '" data-ref="' + esc(ref) + '" data-expired="' + (t.status === 'CLOSED' ? '1' : '0') + '"><a class="t-title" href="tenders/' + esc(slugify(t.title)) + '/">' + esc(t.title) + '</a>' +
       '<span class="st ' + (stCls[t.status] || 'st-unknown') + '">' + esc(t.statusLabel) + '</span>' +
+      (isNew ? '<span class="new-badge">NEW</span>' : '') +
       (t.status === 'CLOSED' ? '<span class="st st-closed">Expired</span>' : '') +
       (confirmed ? '<span class="scope-badge">Confirmed transformer scope</span>' : '') +
       '<span class="t-meta">' + esc(bits.join(' · ')) + '</span>' +

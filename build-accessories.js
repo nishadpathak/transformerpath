@@ -101,6 +101,7 @@ function page(s) {
     (tpmFor(slug) ? '<p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(tpmFor(slug)) + '">' + esc(tpmFor(slug)) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
     '<div class="evmeta"><span><b>Country</b> ' + esc(s.country) + '</span>' + (s.state ? '<span><b>State</b> ' + esc(s.state) + '</span>' : '') + (s.city ? '<span><b>City</b> ' + esc(s.city) + '</span>' : '') + (s.website ? '<span><a href="' + esc(s.website) + '" target="_blank" rel="noopener" style="color:var(--accent)">Official website ↗</a></span>' : '') + (s.email ? '<span><b>Email</b> ' + esc(s.email) + '</span>' : '') + '</div>' +
     '<p class="lead">' + esc(s.description) + '</p>' +
+    (s.event_note && String(s.description || '').indexOf(s.event_note) === -1 ? '<p data-event-note="1">' + esc(s.event_note) + '</p>' : '') +
     require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: s.name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
     exhibitorTags.block(exhibitorTags.forSlug(slug), { claim: true }) +
     ((s.categories && s.categories.length) ? '<h2>Product categories</h2><div style="margin:4px 0 8px">' + catPills(s.categories) + '</div>' : '') +
@@ -124,6 +125,7 @@ function page(s) {
     (s.thickness_range_mm ? '<tr><th>Thickness / dimensions</th><td>' + esc(s.thickness_range_mm) + '</td></tr>' : '') +
     (s.standards && s.standards.length ? '<tr><th>Technical standards</th><td>' + esc((Array.isArray(s.standards) ? s.standards.join(', ') : s.standards)) + '</td></tr>' : '') +
     (s.founded_year ? '<tr><th>Founded</th><td>' + esc(String(s.founded_year)) + '</td></tr>' : '') +
+    (s.legal_note ? '<tr><th>Legal entity</th><td>' + esc(s.legal_note) + require('./lib/stated-profile').legalSources(s).map(function (row) { return ' <a href="' + esc(row.url) + '" target="_blank" rel="noopener">' + esc(row.label) + '</a>'; }).join('') + '</td></tr>' : '') +
     (s.evidence_source ? '<tr><th>Primary evidence citation</th><td><span style="font-size:.85rem;color:var(--muted)">' + esc(s.evidence_source) + '</span>' + (evidenceUrl ? ' <a href="' + esc(evidenceUrl) + '" target="_blank" rel="noopener">Open source ↗</a>' : '') + '</td></tr>' : '') +
     (s.source_tier ? '<tr><th>Source tier</th><td><span class="tpill" style="color:#10b981;border-color:rgba(16,185,129,.4)">' + esc(s.source_tier) + '</span></td></tr>' : '') +
     require('./lib/stated-profile').accessoryRows(s) +

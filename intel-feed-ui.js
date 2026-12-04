@@ -102,7 +102,7 @@
       '<span class="src">' + esc(p.sourceName || p.src) + '</span></div>' +
       '<div class="intel-actions">' +
       '<a class="tp-x-post" href="' + esc(xPostHref(p.headline, intelCanonical(p.id))) + '" target="_blank" rel="noopener">Post on X</a>' +
-      '<a class="tp-li-share-inline" data-linkedin-share data-url="' + esc(href) + '" href="#" rel="noopener">LinkedIn</a>' +
+      '<a class="tp-li-share-inline" data-linkedin-share data-url="' + esc(href) + '" href="' + esc('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(href)) + '" rel="noopener">LinkedIn</a>' +
       '<button type="button" class="intel-copy" data-copy="https://transformerpath.com/intel.html#p-' + esc(p.id) + '">Copy link</button>' +
       '<button type="button" class="follow-btn" data-follow-type="region" data-follow-subject="' + esc(p.region) + '" data-follow-label="' + esc(p.region) + '">Follow ' + esc(p.region) + '</button>' +
       '</div></div></article>';

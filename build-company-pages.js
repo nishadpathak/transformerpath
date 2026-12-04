@@ -656,12 +656,17 @@ function page(r, slug) {
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../manufacturers.html" style="color:var(--accent)">Manufacturers</a>' + (crumbCountry ? ' › ' + crumbCountry : '') + ' › ' + esc(r.name) + '</nav>' +
     '<h1>' + esc(r.name) + '</h1>' +
     (function () { const badge = eventBadges.htmlFor({ slug: slug, name: r.name }); return badge ? '<p class="profile-events" style="margin:8px 0 0">' + badge + '</p>' : ''; })() +
+    require('./lib/production-slots').profileHtml(slug) +
     '<p class="profile-follow" style="margin:8px 0 0"><button class="follow-btn" data-follow-type="company" data-follow-subject="' + esc(r.name) + '" data-follow-label="' + esc(r.name) + '" title="Follow this manufacturer in My TransformerPath">Follow</button></p>' +
     (function () { const flag = availability.forSlug(slug, AVAILABILITY); return flag ? '<p style="margin:8px 0 0">' + availability.markHtml(flag, slug) + '</p>' : ''; })() +
     (tpmFor(r.slug) ? '<p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">Permanent company ID ' + copyIdBtn(tpmFor(r.slug)) + ' <span style="opacity:.75">(stable census identity — not a certification)</span></p>' : '') +
     paidListings.manufacturerBadgeHtml(slug, PAID_LISTINGS) +
     listingMediaHtml(slug) +
     '<p class="lead">' + esc(leadText) + '</p>' +
+    (function () {
+      const note = STATED_PROFILES[slug] && STATED_PROFILES[slug].event_note;
+      return note ? '<p data-event-note="1">' + esc(note) + '</p>' : '';
+    })() +
     (tier && tier.tier === 2 ? buyerPageCopy.PROFILE_CROSSLINK : '') +
     '<p style="font-size:.9rem;color:var(--muted);margin:6px 0 0">' + [r.flag || '', shownCountry ? '<b style="color:var(--text)">' + esc(shownCountry) + '</b>' : '', shownCity ? esc(shownCity) : '', '<span style="color:var(--accent)">' + verify + '</span>', r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener nofollow" data-track="official_website_click" data-track-manufacturer="' + esc(r.name) + '" style="color:var(--accent)">Official website ↗</a>' : ''].filter(Boolean).join(' · ') + '</p>' +
     (r.headOffice ? '<p style="font-size:.78rem;color:var(--muted);margin:4px 0 0">Head office' + (r.headOffice.address ? ': ' + esc(r.headOffice.address) : '') + '. <a href="' + esc(r.headOffice.source_url) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(r.headOffice.source_title) + '</a> (checked ' + esc(r.headOffice.retrieved_at) + ').</p>' : '') +
@@ -707,8 +712,14 @@ const slugsUsed = {};
 let indexed = 0, noindexed = 0, rich = 0;
 const list = Object.keys(records).map(function (k) { return records[k]; });
 // ensure unique slugs — prefer explicit canonical_slug from aliases
+const priorSlugByName = {};
+try {
+  JSON.parse(fs.readFileSync('data/company-slugs.json', 'utf8')).forEach(function (row) {
+    if (row && row.name && row.slug) priorSlugByName[row.name] = row.slug;
+  });
+} catch (e) { /* first build has no manifest */ }
 list.forEach(function (r) {
-  let slug = r.canonical_slug || slugify(r.name) || censusSlug(r.name); let k = 2;
+  let slug = r.canonical_slug || priorSlugByName[r.name] || slugify(r.name) || censusSlug(r.name); let k = 2;
   if (!slug) throw new Error('empty company slug for ' + r.name);
   const base = slug;
   while (slugsUsed[slug]) { k++; slug = base + '-' + k; }
@@ -753,7 +764,11 @@ Object.keys(require('./lib/company-aliases').ALIASES).forEach(function (k) {
   ['elsewedy-electric', 'elsewedy-electric-transformers'],
   ['smit-transformers', 'royal-smit-transformers-b-v-sgb-smit-group'],
   ['jshp-transformer-jiangsu', 'jiangsu-huapeng-jshp-huapeng-group'],
-  ['hitachi-energy-global-hq', 'hitachi-energy']
+  ['hitachi-energy-global-hq', 'hitachi-energy'],
+  ['getra-power', 'getra'],
+  ['hainan-jinpan-jinpan-group-guilin-yangzhou', 'jinpan-smart-grid-jst'],
+  ['transfomax-trafomaks', 'transfomax-transformator'],
+  ['tesar-rands-group', 'tesar-s-r-l']
 ].forEach(function (pair) { aliasRedirectSlugs[pair[0]] = pair[1]; });
 
 Object.keys(aliasRedirectSlugs).forEach(function (src) {

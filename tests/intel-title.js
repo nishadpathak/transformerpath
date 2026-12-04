@@ -6,8 +6,8 @@ const path = require('path');
 const catalog = require('../lib/seo-catalog');
 const fit = require('../lib/seo-fit');
 const html = fs.readFileSync(path.join(__dirname, '..', 'intel.html'), 'utf8');
-const visible = 'Daily Transformer Intel — tenders, awards & prices | TransformerPath';
-const title = 'Daily Transformer Intel — tenders, awards &amp; prices | TransformerPath';
+const visible = 'Daily Transformer Intel — tenders and awards | TransformerPath';
+const title = 'Daily Transformer Intel — tenders and awards | TransformerPath';
 const checks = [
   ['<title>' + title + '</title>', 'title element'],
   ['property="og:title" content="' + title + '"', 'og:title'],
@@ -32,9 +32,9 @@ fit.assignUnique([item], 'title', 50, 60);
 if (item.title !== visible) {
   failed++;
   console.error('FAIL seo fit shortened the title to ' + item.title);
-} else console.log('ok seo fit keeps the 68-character title');
+} else console.log('ok seo fit keeps the suggested title');
 const seo = fs.readFileSync(path.join(__dirname, '..', 'check-seo.js'), 'utf8');
-if (seo.indexOf("title === 'Daily Transformer Intel — tenders, awards & prices | TransformerPath'") === -1) {
+if (seo.indexOf("title === 'Daily Transformer Intel — tenders and awards | TransformerPath'") === -1) {
   failed++;
   console.error('FAIL check-seo does not allow this title');
 } else console.log('ok check-seo exemption');

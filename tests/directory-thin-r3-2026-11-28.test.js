@@ -47,12 +47,12 @@ function find(name) {
   }
   return null;
 }
-const getraPower = find('GETRA Power');
 const getra = find('Getra');
-check('GETRA Power is a separate Italy profile on the official site', getraPower && getraPower.country === 'Italy' && getraPower.maker[2] === 'https://www.getra.it/' && getra && getra.maker[2] === 'https://www.getra.it/');
-check('Tesar S.r.l. keeps its own page and gains the R&S website', find('Tesar S.r.l.') && find('Tesar (R&S Group)') && find('Tesar S.r.l.').maker[2] === 'https://the-rsgroup.com/tesar/');
-check('Hainan Jinpan keeps its own page and gains the group website', find('Hainan Jinpan (Jinpan Group; Guilin, Yangzhou)') && find('Jinpan Smart Grid (JST)') && find('Hainan Jinpan (Jinpan Group; Guilin, Yangzhou)').maker[2] === 'https://www.jst.com.cn/');
-check('Transfomax Transformator keeps its own page and gains the company website', find('Transfomax Transformator') && find('Transfomax (Trafomaks)') && find('Transfomax Transformator').maker[2] === 'https://www.transfomax.com/');
+check('Getra keeps the official Italy profile', getra && getra.country === 'Italy' && getra.maker[2] === 'https://www.getra.it/');
+check('GETRA Power is merged and is not a second census row', !find('GETRA Power'));
+check('Tesar S.r.l. keeps the R&S website and Tesar Gulf stays separate', find('Tesar S.r.l.') && find('Tesar S.r.l.').maker[2] === 'https://the-rsgroup.com/tesar/' && find('Tesar Gulf'));
+check('Hainan Jinpan is merged into Jinpan Smart Grid', !find('Hainan Jinpan (Jinpan Group; Guilin, Yangzhou)') && find('Jinpan Smart Grid (JST)') && find('Jinpan Smart Grid (JST)').maker[2] === 'https://www.jst.com.cn/');
+check('Transfomax (Trafomaks) is merged into Transfomax Transformator', !find('Transfomax (Trafomaks)') && find('Transfomax Transformator') && find('Transfomax Transformator').maker[2] === 'https://www.transfomax.com/');
 
 const stated = JSON.parse(fs.readFileSync(path.join(root, 'data/stated-profiles.json'), 'utf8'));
 check('new stated profiles do not carry an untagged short description', !stated['beierbian-group-co-ltd'] || !stated['beierbian-group-co-ltd'].short_description);

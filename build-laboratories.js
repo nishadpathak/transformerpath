@@ -112,11 +112,13 @@ function profileRecord(lab) {
   if (!rec) {
     return '<p>Unclaimed listing. Accreditation is not claimed.</p>' +
       '<p>' + esc(lab.description || '') + '</p>' +
+      (lab.event_note && String(lab.description || '').indexOf(lab.event_note) === -1 ? '<p data-event-note="1">' + esc(lab.event_note) + '</p>' : '') +
       extras +
       '<p>' + loc + web + '</p>';
   }
   let html = '<p>Unclaimed directory listing. The facts below are copied from the company\'s public website. Checked ' + esc(rec.checked || lab.last_verified || '') + '.</p>';
   html += '<p>' + esc(lab.description || '') + '</p>';
+  if (lab.event_note && String(lab.description || '').indexOf(lab.event_note) === -1) html += '<p data-event-note="1">' + esc(lab.event_note) + '</p>';
   html += extras;
   html += '<p>' + loc + web + '</p>';
   (rec.sections || []).forEach(function (section) {
@@ -527,7 +529,7 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
       (id ? '<p style="font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(id) + '">' + esc(id) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
       profileRecord(lab) +
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: lab.name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html'), omitVerified: providerOnly.has(slug) }) +
-      '</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
+      '</main>\n' + FOOT + '\n<script src="../../analytics.js" defer></script>\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
     if (lab.directory_publish === true && (outreach.leaked(htmlPage) || outreach.leakedPlace(htmlPage))) {
       throw new Error('outreach or place flag leaked into laboratory profile ' + slug);
     }

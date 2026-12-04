@@ -58,19 +58,52 @@
       "from": "hitachi-energy-global-hq",
       "to": "hitachi-energy",
       "shared_site": "https://www.hitachienergy.com/"
+    },
+    {
+      "from": "getra-power",
+      "to": "getra",
+      "shared_site": "",
+      "note": "Approved merge 29 Nov 2026. tesar-gulf stays separate."
+    },
+    {
+      "from": "hainan-jinpan-jinpan-group-guilin-yangzhou",
+      "to": "jinpan-smart-grid-jst",
+      "shared_site": "",
+      "note": "Approved merge 29 Nov 2026. tesar-gulf stays separate."
+    },
+    {
+      "from": "transfomax-trafomaks",
+      "to": "transfomax-transformator",
+      "shared_site": "",
+      "note": "Approved merge 29 Nov 2026. tesar-gulf stays separate."
+    },
+    {
+      "from": "tesar-rands-group",
+      "to": "tesar-s-r-l",
+      "shared_site": "",
+      "note": "Approved merge 29 Nov 2026. tesar-gulf stays separate."
     }
   ],
   "not_merged": [
     {
-      "slugs": ["daihen", "daihen-electric"],
+      "slugs": [
+        "daihen",
+        "daihen-electric"
+      ],
       "reason": "DAIHEN is daihen.co.jp in Osaka. Daihen Electric is daihen.co.th in Chachoengsao. Different sites and countries, so they stay separate profiles."
     },
     {
-      "slugs": ["voltamp-transformers", "voltamp-energy-saog-voltamp-power-voltamp-transformers"],
+      "slugs": [
+        "voltamp-transformers",
+        "voltamp-energy-saog-voltamp-power-voltamp-transformers"
+      ],
       "reason": "Voltamp Transformers is voltamptransformers.com in Vadodara, India. Voltamp Energy SAOG is voltampenergy.com in Oman. Different companies."
     },
     {
-      "slugs": ["jiangshan-transformer", "zhejiang-jiangshan-transformer"],
+      "slugs": [
+        "jiangshan-transformer",
+        "zhejiang-jiangshan-transformer"
+      ],
       "reason": "jiangshan-transformer uses jstt.cn and zhejiang-jiangshan-transformer uses jsbtransformer.com. Different domains, left unmerged."
     }
   ]

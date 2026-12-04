@@ -133,7 +133,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
 
   // Only controlled product dimensions, never form data, dynamic URLs,
   // source parameters, personal identifiers, or checkout reference IDs.
-  var DIMENSIONS = ('form tier plan country manufacturer category context book partner source kind region preset presets ' +
+  var DIMENSIONS = ('form tier plan country manufacturer category context book partner source kind region preset presets accessory laboratory logistics epc ' +
     'network paid used score reason pages cooldown_days outcome engaged checked currency value mode ' +
     'loadPercent faultType avr tap t1InService stageId stageName').split(' ');
   function track(name, props) {
@@ -324,7 +324,29 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
     if (/^\/verified(?:\/|\.html|$)/.test(path)) track('verified_view', {});
     var profile = /^\/manufacturers\/([a-z0-9_-]+)\/?$/.exec(path);
     if (profile) track('manufacturer_view', { manufacturer: profile[1] });
+    var lab = /^\/laboratories\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (lab) track('laboratory_view', { laboratory: lab[1] });
+    var accessory = /^\/accessories\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (accessory) track('accessory_view', { accessory: accessory[1] });
+    var logistics = /^\/logistics\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (logistics) track('logistics_view', { logistics: logistics[1] });
+    var epc = /^\/epc\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (epc) track('epc_view', { epc: epc[1] });
   }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+    // The profile already records official_website_click. A second event on the same click is a double fire.
+    if (link.getAttribute('data-track')) return;
+    var href = link.getAttribute('href') || '';
+    if (!/^https?:\/\//i.test(href)) return;
+    if (/transformerpath\.com|googletagmanager|google-analytics|stripe\.com|linkedin\.com/i.test(href)) return;
+    var where = cleanPath(location.pathname);
+    var section = where.match(/^\/(laboratories|accessories|logistics|epc)\/([a-z0-9_-]+)\/?$/);
+    if (!section) return;
+    track('company_website_click', { kind: section[1], source: section[2] });
+  }, true);
 
   window.addEventListener('tp-consent-changed', syncConsent);
   window.addEventListener('storage', function (event) {

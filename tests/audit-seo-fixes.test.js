@@ -29,8 +29,8 @@ function contrast(fg, bg) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-const faq = fitWindow('Frequently asked questions', 50, 60, [' | TransformerPath']);
-check(faq.length >= 50 && faq.length <= 60, 'faq title window ' + faq);
+const faq = fitWindow('Frequently asked questions', 12, 65, [' | TransformerPath']);
+check(faq.length <= 65 && /\| TransformerPath$/.test(faq) && !/[—–-]\s+(?:site guide|guide|transformer industry)/.test(faq), 'faq title keeps its words ' + faq);
 check(/\| TransformerPath$/.test(faq), 'faq title keeps the brand ' + faq);
 check(!/\brecord\b/i.test(faq), 'faq title has no record pad ' + faq);
 

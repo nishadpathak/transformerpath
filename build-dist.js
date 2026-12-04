@@ -138,9 +138,32 @@ const skippedConflicts = [];
 
 function rm(p) { try { fs.rmSync(p, { recursive: true, force: true }); } catch (e) {} }
 
+const OUTREACH_KEYS = {
+  never_contact: 1,
+  do_not_contact: 1,
+  outreach_flag: 1,
+  contact_flag: 1,
+  outreach_flags: 1,
+  no_email_outreach: 1
+};
+function stripOutreach(value) {
+  if (Array.isArray(value)) return value.map(stripOutreach);
+  if (!value || typeof value !== 'object') return value;
+  const out = {};
+  Object.keys(value).forEach(function (key) {
+    if (OUTREACH_KEYS[key]) return;
+    out[key] = stripOutreach(value[key]);
+  });
+  return out;
+}
 function copyFile(src, destRel) {
   const dest = path.join(DIST, destRel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
+  if (destRel.indexOf('data/') === 0 && /\.json$/i.test(destRel)) {
+    const data = JSON.parse(fs.readFileSync(src, 'utf8'));
+    fs.writeFileSync(dest, JSON.stringify(stripOutreach(data), null, 2) + '\n');
+    return;
+  }
   fs.copyFileSync(src, dest);
 }
 

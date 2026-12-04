@@ -243,6 +243,7 @@ window.__TP_EDUCATION__ = ${eduJson};
       '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../education.html">Training</a> › ' + esc(row.provider_name) + '</nav>' +
       '<h1>' + esc(row.provider_name) + '</h1>' +
       '<p>' + esc(row.description || '') + '</p>' +
+      (row.event_note && String(row.description || '').indexOf(row.event_note) === -1 ? '<p data-event-note="1">' + esc(row.event_note) + '</p>' : '') +
       require('./lib/stated-profile').extraFacts(row) +
       '<p>Location: ' + esc(loc || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.provider_name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +

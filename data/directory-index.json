@@ -3,7 +3,7 @@
   "generated": "2026-11-06T05:26:49.480Z",
   "count": 1785,
   "counts": {
-    "manufacturers": 1035,
+    "manufacturers": 1031,
     "component_suppliers": 471,
     "machinery_manufacturers": 20,
     "testing_laboratories": 140,
@@ -28335,96 +28335,6 @@
       "factory_count": 1
     },
     {
-      "id": "cmp:getra-power",
-      "canonical_id": "cmp:getra-power",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "GETRA Power",
-      "slug": "getra-power",
-      "country": "Italy",
-      "region": "Europe",
-      "website": "",
-      "headquarters": "",
-      "product_codes": [
-        "PT",
-        "DT"
-      ],
-      "capability_labels": [
-        "Power transformer",
-        "Distribution transformer"
-      ],
-      "transformer_types": {
-        "power": {
-          "__present": true
-        },
-        "distribution": {
-          "__present": true
-        },
-        "dry_type": {},
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [],
-      "factories": [
-        {
-          "city": "",
-          "country": "Colombia",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "UNKNOWN",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "UNKNOWN",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": ""
-      },
-      "completeness_score": 40,
-      "missing_fields": [
-        "Headquarters address",
-        "Official corporate website",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
-      "research_completeness": 2,
-      "research_status": "UNVERIFIED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": null,
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 0
-    },
-    {
       "id": "cmp:global-transformers-and-switchgear-gts",
       "canonical_id": "cmp:global-transformers-and-switchgear-gts",
       "roles": [
@@ -30001,94 +29911,6 @@
       "verified": false,
       "sources": {
         "website": "https://habt.com.vn",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
-    },
-    {
-      "id": "cmp:hainan-jinpan-jinpan-group-guilin-yangzhou",
-      "canonical_id": "cmp:hainan-jinpan-jinpan-group-guilin-yangzhou",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Hainan Jinpan (Jinpan Group; Guilin, Yangzhou)",
-      "slug": "hainan-jinpan-jinpan-group-guilin-yangzhou",
-      "country": "China",
-      "region": "East Asia",
-      "website": "",
-      "headquarters": "",
-      "product_codes": [
-        "DRY"
-      ],
-      "capability_labels": [
-        "Dry-type"
-      ],
-      "transformer_types": {
-        "power": {},
-        "distribution": {},
-        "dry_type": {
-          "__present": true
-        },
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:hainan-jinpan-jinpan-group-guilin-yangzhou:haikou"
-      ],
-      "factories": [
-        {
-          "city": "Haikou, Hainan",
-          "country": "China",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": ""
-      },
-      "completeness_score": 40,
-      "missing_fields": [
-        "Headquarters address",
-        "Official corporate website",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
-      "research_completeness": 2,
-      "research_status": "RESEARCH_REQUIRED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": null,
         "capability_source": "",
         "capability_note": ""
       },
@@ -48183,10 +48005,10 @@
       "kind": "manufacturer",
       "name": "MEFTA GREEN TRANSFO ENERGY POLAND SP. Z O.O.",
       "slug": "mefta-green-transfo-energy-poland-sp-z-o-o",
-      "country": "—",
+      "country": "Poland",
       "region": "",
       "website": "",
-      "headquarters": "",
+      "headquarters": "Mikołów",
       "product_codes": [],
       "capability_labels": [],
       "transformer_types": {
@@ -58401,10 +58223,10 @@
       "kind": "manufacturer",
       "name": "PVJ Power Solutions Pvt. Ltd.",
       "slug": "pvj-power-solutions-pvt-ltd",
-      "country": "—",
+      "country": "India",
       "region": "",
       "website": "",
-      "headquarters": "",
+      "headquarters": "Nalagarh",
       "product_codes": [],
       "capability_labels": [],
       "transformer_types": {
@@ -59032,7 +58854,7 @@
       "country": "USA",
       "region": "North America",
       "website": "",
-      "headquarters": "",
+      "headquarters": "Scottdale",
       "product_codes": [
         "DT"
       ],
@@ -75574,98 +75396,6 @@
       "factory_count": 1
     },
     {
-      "id": "cmp:tesar-rands-group",
-      "canonical_id": "cmp:tesar-rands-group",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Tesar (R&S Group)",
-      "slug": "tesar-rands-group",
-      "country": "Italy",
-      "region": "Europe",
-      "website": "https://the-rsgroup.com",
-      "headquarters": "",
-      "product_codes": [
-        "DT",
-        "DRY"
-      ],
-      "capability_labels": [
-        "Distribution transformer",
-        "Dry-type"
-      ],
-      "transformer_types": {
-        "power": {},
-        "distribution": {
-          "__present": true
-        },
-        "dry_type": {
-          "__present": true
-        },
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:tesar-rands-group:sissach",
-        "fac:tesar-rands-group:subbiano-arezzo"
-      ],
-      "factories": [
-        {
-          "city": "Subbiano (Arezzo)",
-          "country": "Italy",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": "https://the-rsgroup.com"
-      },
-      "completeness_score": 50,
-      "missing_fields": [
-        "Headquarters address",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-28",
-      "research_completeness": 4,
-      "research_status": "ACTIVE_CONFIRMED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": "https://the-rsgroup.com",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 2
-    },
-    {
       "id": "cmp:tesar-gulf",
       "canonical_id": "cmp:tesar-gulf",
       "roles": [
@@ -76277,10 +76007,10 @@
       "kind": "manufacturer",
       "name": "Texas Transformers and Equipment",
       "slug": "texas-transformers-and-equipment",
-      "country": "—",
+      "country": "USA",
       "region": "",
       "website": "",
-      "headquarters": "",
+      "headquarters": "Dallas",
       "product_codes": [],
       "capability_labels": [],
       "transformer_types": {
@@ -80260,86 +79990,6 @@
       "verified": false,
       "sources": {
         "website": "http://www.transfocorp.com/",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
-    },
-    {
-      "id": "cmp:transfomax-trafomaks",
-      "canonical_id": "cmp:transfomax-trafomaks",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Transfomax (Trafomaks)",
-      "slug": "transfomax-trafomaks",
-      "country": "Türkiye",
-      "region": "Eurasia",
-      "website": "https://www.transfomax.com",
-      "headquarters": "",
-      "product_codes": [],
-      "capability_labels": [],
-      "transformer_types": {
-        "power": {},
-        "distribution": {},
-        "dry_type": {},
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [],
-      "factories": [
-        {
-          "city": "Şanlıurfa",
-          "country": "Türkiye",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": "https://www.transfomax.com"
-      },
-      "completeness_score": 35,
-      "missing_fields": [
-        "Headquarters address",
-        "Classified transformer product types",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
-      "research_completeness": 2,
-      "research_status": "ACTIVE_LIMITED_DATA",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": "https://www.transfomax.com",
         "capability_source": "",
         "capability_note": ""
       },
@@ -95327,7 +94977,7 @@
       "kind": "component_supplier",
       "name": "Baron USA (Baron Purification)",
       "slug": "baron-usa-baron-purification",
-      "country": "United States",
+      "country": "USA",
       "region": "Tennessee",
       "website": "https://www.baronusa.com",
       "headquarters": "Cookeville, United States",
@@ -95840,7 +95490,7 @@
       "kind": "component_supplier",
       "name": "Bicron Electronics Company",
       "slug": "bicron-electronics-company",
-      "country": "United States",
+      "country": "USA",
       "region": "Connecticut",
       "website": "https://www.bicronusa.com",
       "headquarters": "Canaan, United States",
@@ -96418,7 +96068,7 @@
       "kind": "component_supplier",
       "name": "Cargill Inc. (Envirotemp FR3)",
       "slug": "cargill-inc-envirotemp-fr3",
-      "country": "United States",
+      "country": "USA",
       "region": "Minnesota",
       "website": "https://www.envirotempfluids.com",
       "headquarters": "Minneapolis, United States",
@@ -97252,7 +96902,7 @@
       "kind": "component_supplier",
       "name": "Cleveland-Cliffs Inc.",
       "slug": "cleveland-cliffs-inc",
-      "country": "United States",
+      "country": "USA",
       "region": "Ohio",
       "website": "https://www.clevelandcliffs.com",
       "headquarters": "Cleveland, United States",
@@ -97514,7 +97164,7 @@
       "kind": "component_supplier",
       "name": "Cottrell Paper Company",
       "slug": "cottrell-paper-company",
-      "country": "United States",
+      "country": "USA",
       "region": "New York",
       "website": "https://www.cottrellpaper.com",
       "headquarters": "Rock City Falls, United States",
@@ -98226,7 +97876,7 @@
       "kind": "component_supplier",
       "name": "Doble Engineering Company (ESCO Technologies)",
       "slug": "doble-engineering-company-esco-technologies",
-      "country": "United States",
+      "country": "USA",
       "region": "Massachusetts",
       "website": "https://www.doble.com",
       "headquarters": "Watertown, United States",
@@ -98358,7 +98008,7 @@
       "kind": "component_supplier",
       "name": "DuPont (Nomex)",
       "slug": "dupont-nomex",
-      "country": "United States",
+      "country": "USA",
       "region": "Delaware",
       "website": "https://www.dupont.com",
       "headquarters": "Wilmington, United States",
@@ -100170,7 +99820,7 @@
       "kind": "component_supplier",
       "name": "Ergon, Inc. (Ergon Refining)",
       "slug": "ergon-inc-ergon-refining",
-      "country": "United States",
+      "country": "USA",
       "region": "Mississippi",
       "website": "https://www.ergon.com",
       "headquarters": "Jackson, United States",
@@ -100301,7 +99951,7 @@
       "kind": "component_supplier",
       "name": "Essex Furukawa Magnet Wire LLC",
       "slug": "essex-furukawa-magnet-wire-llc",
-      "country": "United States",
+      "country": "USA",
       "region": "Georgia",
       "website": "https://www.essexfurukawa.com",
       "headquarters": "Atlanta, United States",
@@ -101749,7 +101399,7 @@
       "kind": "component_supplier",
       "name": "H-J Enterprises (The H-J Family of Companies)",
       "slug": "h-j-enterprises-the-h-j-family-of-companies",
-      "country": "United States",
+      "country": "USA",
       "region": "Missouri",
       "website": "https://www.h-j.com",
       "headquarters": "High Ridge, United States",
@@ -102911,7 +102561,7 @@
       "kind": "component_supplier",
       "name": "Hilliard Corporation (HILCO)",
       "slug": "hilliard-corporation-hilco",
-      "country": "United States",
+      "country": "USA",
       "region": "New York",
       "website": "https://www.hilliardcorp.com",
       "headquarters": "Elmira, United States",
@@ -105913,7 +105563,7 @@
       "kind": "component_supplier",
       "name": "Krenz & Company",
       "slug": "krenz-and-company",
-      "country": "United States",
+      "country": "USA",
       "region": "Wisconsin",
       "website": "https://www.krenzvent.com/",
       "headquarters": "Germantown, United States",
@@ -106176,7 +105826,7 @@
       "kind": "component_supplier",
       "name": "KTR Radiatoren GmbH / Trantech Radiators",
       "slug": "ktr-radiatoren-gmbh-trantech-radiators",
-      "country": "United States",
+      "country": "USA",
       "region": "South Carolina",
       "website": "https://www.trantechradiators.com",
       "headquarters": "Edgefield, United States",
@@ -107202,7 +106852,7 @@
       "kind": "component_supplier",
       "name": "LumaSense Technologies (Advanced Energy)",
       "slug": "lumasense-technologies-advanced-energy",
-      "country": "United States",
+      "country": "USA",
       "region": "California",
       "website": "https://www.advancedenergy.com",
       "headquarters": "Santa Clara, United States",
@@ -110708,7 +110358,7 @@
       "kind": "component_supplier",
       "name": "PCORE Electric Company (Hubbell Power Systems)",
       "slug": "pcore-electric-company-hubbell-power-systems",
-      "country": "United States",
+      "country": "USA",
       "region": "New York",
       "website": "https://www.hubbell.com",
       "headquarters": "Le Roy, United States",
@@ -111171,7 +110821,7 @@
       "kind": "component_supplier",
       "name": "Phenix Technologies, Inc.",
       "slug": "phenix-technologies-inc",
-      "country": "United States",
+      "country": "USA",
       "region": "Maryland",
       "website": "https://www.phenixtech.com",
       "headquarters": "Accident, United States",
@@ -111749,7 +111399,7 @@
       "slug": "ppc-insulators",
       "country": "Austria",
       "region": "Vienna",
-      "website": "https://www.ppcinsulators.com",
+      "website": "https://www.ppcinsulators.com/",
       "headquarters": "Vienna, Austria",
       "product_codes": [],
       "capability_labels": [
@@ -111805,7 +111455,9 @@
       "factory_count": 0,
       "featured": false,
       "verified": false,
-      "listing_tier": "listed"
+      "listing_tier": "listed",
+      "legal_note": "Legal entity: PPC Austria Holding GmbH (FN 265930z).",
+      "legal_note_source": "https://www.evi.gv.at/f/265930z"
     },
     {
       "id": "cmp:pradeep-sales-and-service-pvt-ltd",
@@ -112400,7 +112052,7 @@
       "kind": "component_supplier",
       "name": "Prolec GE Waukesha",
       "slug": "prolec-ge-waukesha",
-      "country": "United States",
+      "country": "USA",
       "region": "Wisconsin",
       "website": "https://www.waukeshatransformers.com",
       "headquarters": "Waukesha, United States",
@@ -112467,7 +112119,7 @@
       "kind": "component_supplier",
       "name": "Prolec GE Waukesha (Tap Changer Division)",
       "slug": "prolec-ge-waukesha-tap-changer-division",
-      "country": "United States",
+      "country": "USA",
       "region": "Wisconsin",
       "website": "https://www.prolec.energy",
       "headquarters": "Waukesha, United States",
@@ -112723,7 +112375,7 @@
       "kind": "component_supplier",
       "name": "Qualitrol Company",
       "slug": "qualitrol-company",
-      "country": "United States",
+      "country": "USA",
       "region": "New York",
       "website": "https://www.qualitrolcorp.com",
       "headquarters": "Fairport, United States",
@@ -113254,7 +112906,7 @@
       "kind": "component_supplier",
       "name": "Rea Magnet Wire Company, Inc.",
       "slug": "rea-magnet-wire-company-inc",
-      "country": "United States",
+      "country": "USA",
       "region": "Indiana",
       "website": "https://www.reawire.com",
       "headquarters": "Fort Wayne, United States",
@@ -113588,7 +113240,7 @@
       "slug": "russelectric",
       "country": "USA",
       "region": "",
-      "website": "",
+      "website": "https://www.siemens.com/en-us/products/russelectric/",
       "headquarters": "—, USA",
       "product_codes": [],
       "capability_labels": [],
@@ -113637,7 +113289,9 @@
       "factory_count": 0,
       "featured": false,
       "verified": false,
-      "listing_tier": "listed"
+      "listing_tier": "listed",
+      "legal_note": "Part of Siemens Industry, Inc. since 1 Jan 2020.",
+      "legal_note_source": "https://search.gleif.org/#/record/549300IIO4TTC5QH7V41"
     },
     {
       "id": "cmp:ruzgar-trafo",
@@ -116251,7 +115905,7 @@
       "kind": "component_supplier",
       "name": "Spaulding Composites Inc.",
       "slug": "spaulding-composites-inc",
-      "country": "United States",
+      "country": "USA",
       "region": "New Hampshire",
       "website": "https://www.spauldingcom.com",
       "headquarters": "Rochester, United States",
@@ -126649,7 +126303,7 @@
       "kind": "testing_laboratory",
       "name": "Geo-Chem Middle East",
       "slug": "geo-chem-middle-east",
-      "country": "United Arab Emirates",
+      "country": "UAE",
       "region": "Dubai",
       "website": "http://www.geochem.ae/",
       "headquarters": "Dubai, United Arab Emirates",
@@ -133877,7 +133531,7 @@
       "kind": "service_repair",
       "name": "Delta Star Field Services",
       "slug": "delta-star-field-service",
-      "country": "United States",
+      "country": "USA",
       "region": "Virginia",
       "website": "https://www.deltastar.com/field-service/",
       "headquarters": "Lynchburg, United States",
@@ -134011,7 +133665,7 @@
       "kind": "service_repair",
       "name": "Doble Engineering Professional Services",
       "slug": "doble-engineering-services",
-      "country": "United States",
+      "country": "USA",
       "region": "Massachusetts",
       "website": "https://www.doble.com/services/",
       "headquarters": "Watertown, United States",
@@ -135296,7 +134950,7 @@
       "kind": "service_repair",
       "name": "Jordan Transformer",
       "slug": "jordan-transformer",
-      "country": "United States",
+      "country": "USA",
       "region": "Minnesota",
       "website": "https://www.jordantransformer.com/",
       "headquarters": "Jordan, United States",
@@ -137505,7 +137159,7 @@
       "kind": "transport_logistics",
       "name": "Barnhart Crane & Rigging",
       "slug": "barnhart",
-      "country": "United States",
+      "country": "USA",
       "region": "Tennessee",
       "website": "https://www.barnhartcrane.com/",
       "headquarters": "Memphis, United States",
@@ -137577,7 +137231,7 @@
       "kind": "transport_logistics",
       "name": "Bigge Crane and Rigging Co.",
       "slug": "bigge-crane",
-      "country": "United States",
+      "country": "USA",
       "region": "California",
       "website": "https://www.bigge.com/",
       "headquarters": "San Leandro, United States",
@@ -139523,7 +139177,7 @@
       "kind": "education_provider",
       "name": "Doble Engineering — Training",
       "slug": "doble-institute",
-      "country": "United States",
+      "country": "USA",
       "region": "Massachusetts",
       "website": "https://www.doble.com/training/",
       "headquarters": "Watertown, United States",
