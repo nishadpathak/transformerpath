@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* tests/company-timeline-regression.js
- * Kolektor Etra 8 Oct Barajevo item is on the company timeline and /intelligence.
+ * Kolektor Etra 8 Oct Barajevo remains on the company timeline; /intelligence stays recent.
  * TARIL and Voltamp October items are on their timelines.
  * Latest company activity on /intelligence is not older than the newest Intel
  * item that resolves to a company.
@@ -50,7 +50,27 @@ const actAt = intel.indexOf('Latest company activity');
 check('intelligence has Latest company activity', actAt >= 0);
 const nextAt = actAt >= 0 ? intel.indexOf('Companies with structured timelines', actAt) : -1;
 const activity = actAt >= 0 ? intel.slice(actAt, nextAt > actAt ? nextAt : actAt + 40000) : '';
-check('intelligence activity contains Barajevo', /Barajevo/.test(activity));
+// Check all rendered latest rows, not whether a historical fixture stays in view forever.
+// The dated Barajevo assertion on the company profile above still applies.
+const companies = JSON.parse(read('data/entity-events.json')).companies_events;
+const events = Object.entries(companies).flatMap(function ([company, record]) {
+  return (record.events || []).map(function (e) { return { ...e, company }; });
+});
+const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
+const recent = events.filter(e => e.type !== 'reference').concat(events.filter(e => e.type === 'reference')).sort(byDate).slice(0, 60);
+const seen = new Set();
+const distinct = recent.filter(e => {
+  const key = e.company + '|' + e.title;
+  if (seen.has(key)) return false;
+  seen.add(key);
+  return true;
+});
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const expectedLinks = distinct.map(e => esc(e.url) + '|' + esc(e.title));
+const observedLinks = Array.from(activity.matchAll(/<a class="ttl" href="([^"]*)"[^>]*>([^<]*)<\/a>/g), m => m[1] + '|' + m[2]);
+check('latest company activity preserves all recent sourced titles and URLs in order',
+  expectedLinks.length > 0 && JSON.stringify(observedLinks) === JSON.stringify(expectedLinks),
+  'rendered ' + observedLinks.length + ' rows; expected ' + expectedLinks.length);
 
 const dates = activity.match(/20\d{2}-\d{2}-\d{2}/g) || [];
 const latestActivity = dates.slice().sort().pop() || '';
