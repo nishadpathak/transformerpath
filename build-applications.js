@@ -16,6 +16,7 @@
 'use strict';
 const fs = require('fs');
 const { isUpcoming } = require('./lib/event-status');
+const painNotes = require('./lib/pain-point-notes');
 // Root-absolutise header/footer links so they work from nested /applications/ pages.
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
@@ -394,7 +395,13 @@ function page(app) {
   }).join('') || '<li style="color:var(--muted)">No matches yet — check back, or submit an RFQ.</li>';
   const typeHtml = app.types.map(function (t) { return '<span class="tpill">' + t + '</span>'; }).join(' ');
   const faq = app.faq || [];
-  const faqQuestions = faq.length ? faq : [{ q: 'What should ' + app.title.replace(/^Transformers for /, '') + ' buyers look for?', a: app.guide.join(' ') }];
+  function faqItem(f) {
+    if (Array.isArray(f)) return { q: f[0], a: f[1] };
+    return { q: f && f.q, a: f && f.a };
+  }
+  const faqQuestions = (faq.length ? faq : [{ q: 'What should ' + app.title.replace(/^Transformers for /, '') + ' buyers look for?', a: app.guide.join(' ') }])
+    .map(faqItem)
+    .filter(function (f) { return f.q && f.a; });
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faqQuestions.map(function (f) { return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) };
   const schema = '<script type="application/ld+json">' + JSON.stringify(faqSchema) + '</script>' +
@@ -413,6 +420,7 @@ function page(app) {
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../applications.html" style="color:var(--accent)">Applications</a> › ' + esc(app.title) + '</nav>' +
     '<h1>' + app.icon + ' ' + esc(app.title) + '</h1><p class="lead">' + esc(app.intro) + '</p>' +
     '<p style="font-size:.85rem;color:var(--muted)">Relevant transformer types: ' + typeHtml + '</p>' +
+    (app.slug === 'data-centres' ? painNotes.sstHtml() + painNotes.campusHtml() + painNotes.baajaHtml() : '') +
     '<h2 style="font-size:1.25rem;color:var(--ink);margin-top:26px">What ' + esc(app.title.replace('Transformers for ', '') + ' buyers') + ' should look for</h2><ul style="padding-left:20px;line-height:1.7;color:var(--text)">' +
     app.guide.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' +
     specHtml +
