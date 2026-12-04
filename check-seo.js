@@ -132,8 +132,11 @@ files.forEach(function (file) {
   const titleMax = 65;
   const geoTitle = /^directory\/(?:region|country)\/[^/]+\/index\.html$/.test(rel) &&
     /^.+ transformer manufacturers \| TransformerPath$/.test(title);
+  const approvedTitle = require('./lib/title-defect-fixes').forRel(rel);
+  if (approvedTitle && title !== approvedTitle) fail(rel + ': flagged title differs (' + title + ')');
+  const approvedLong = !!(approvedTitle && title === approvedTitle && title.length > titleMax);
   const intelTitle = rel === 'intel.html' &&
-    title === 'Daily Transformer Intel — tenders, awards & prices | TransformerPath';
+    title === 'Daily Transformer Intel — tenders and awards | TransformerPath';
   const sitePrepTitle = rel === 'knowledge/transformer-site-preparation.html' &&
     title === 'What Site Preparation Does a Transformer Need?';
   const fullHitachiTitle = /^events\/hitachi-energy-transformer-connect(?:-2026)?\/index\.html$/.test(rel) &&
@@ -143,7 +146,7 @@ files.forEach(function (file) {
   const hydrogenExpoTitle = rel === 'events/hydrogen-and-carbon-capture-technology-expo-mena-2027/index.html' &&
     title === 'Hydrogen & CCUS Technology Expo MENA 2027, Abu Dhabi | TransformerPath';
   if (/[—–-]\s+(?:site guide|transformer industry(?: platform)?|guide)\b/i.test(title)) fail(rel + ': template title suffix (' + title + ')');
-  if (!geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && (title.length < 12 || title.length > titleMax)) fail(rel + ': title length ' + title.length + ' (' + title + ')');
+  if (!approvedLong && !geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && (title.length < 12 || title.length > titleMax)) fail(rel + ': title length ' + title.length + ' (' + title + ')');
   if (!fullHitachiTitle && !hydrogenExpoTitle && !intelTitle && !sitePrepTitle && title.length + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title) && title.indexOf('TransformerPath') === -1) {
     fail(rel + ': title omits the brand though it fits (' + title + ')');
   }

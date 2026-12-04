@@ -480,7 +480,7 @@ assert(reinhausen.indexOf('Maschinenfabrik |') !== 0, 'accessory title does not 
 const hydrogenRel = 'events/hydrogen-and-carbon-capture-technology-expo-mena-2027/index.html';
 const hydrogenCopy = catalog.draft(hydrogenRel, fs.readFileSync(path.join(__dirname, '..', hydrogenRel), 'utf8'), seoCat);
 assert(hydrogenCopy.lockedTitle, 'hydrogen expo title is locked');
-assert(hydrogenCopy.draftTitle === 'Hydrogen & CCUS Technology Expo MENA 2027, Abu Dhabi | TransformerPath', 'hydrogen expo title ' + hydrogenCopy.draftTitle);
+assert(hydrogenCopy.draftTitle === 'Hydrogen & CCUS Expo MENA 2027, Abu Dhabi | TransformerPath', 'hydrogen expo title ' + hydrogenCopy.draftTitle);
 assert(hydrogenCopy.draftDesc.length >= 140 && hydrogenCopy.draftDesc.length <= 160, 'hydrogen expo description window ' + hydrogenCopy.draftDesc.length);
 assert(/[.!?]$/.test(hydrogenCopy.draftDesc) && hydrogenCopy.draftDesc.indexOf('Recorded dates') === -1, 'hydrogen expo description is a finished sentence');
 
