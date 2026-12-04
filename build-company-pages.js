@@ -663,6 +663,10 @@ function page(r, slug) {
     paidListings.manufacturerBadgeHtml(slug, PAID_LISTINGS) +
     listingMediaHtml(slug) +
     '<p class="lead">' + esc(leadText) + '</p>' +
+    (function () {
+      const note = STATED_PROFILES[slug] && STATED_PROFILES[slug].event_note;
+      return note ? '<p data-event-note="1">' + esc(note) + '</p>' : '';
+    })() +
     (tier && tier.tier === 2 ? buyerPageCopy.PROFILE_CROSSLINK : '') +
     '<p style="font-size:.9rem;color:var(--muted);margin:6px 0 0">' + [r.flag || '', shownCountry ? '<b style="color:var(--text)">' + esc(shownCountry) + '</b>' : '', shownCity ? esc(shownCity) : '', '<span style="color:var(--accent)">' + verify + '</span>', r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener nofollow" data-track="official_website_click" data-track-manufacturer="' + esc(r.name) + '" style="color:var(--accent)">Official website ↗</a>' : ''].filter(Boolean).join(' · ') + '</p>' +
     (r.headOffice ? '<p style="font-size:.78rem;color:var(--muted);margin:4px 0 0">Head office' + (r.headOffice.address ? ': ' + esc(r.headOffice.address) : '') + '. <a href="' + esc(r.headOffice.source_url) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(r.headOffice.source_title) + '</a> (checked ' + esc(r.headOffice.retrieved_at) + ').</p>' : '') +

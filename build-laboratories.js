@@ -112,11 +112,13 @@ function profileRecord(lab) {
   if (!rec) {
     return '<p>Unclaimed listing. Accreditation is not claimed.</p>' +
       '<p>' + esc(lab.description || '') + '</p>' +
+      (lab.event_note && String(lab.description || '').indexOf(lab.event_note) === -1 ? '<p data-event-note="1">' + esc(lab.event_note) + '</p>' : '') +
       extras +
       '<p>' + loc + web + '</p>';
   }
   let html = '<p>Unclaimed directory listing. The facts below are copied from the company\'s public website. Checked ' + esc(rec.checked || lab.last_verified || '') + '.</p>';
   html += '<p>' + esc(lab.description || '') + '</p>';
+  if (lab.event_note && String(lab.description || '').indexOf(lab.event_note) === -1) html += '<p data-event-note="1">' + esc(lab.event_note) + '</p>';
   html += extras;
   html += '<p>' + loc + web + '</p>';
   (rec.sections || []).forEach(function (section) {
