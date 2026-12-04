@@ -10,12 +10,14 @@
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="stylesheet" href="/learn/factory-path/path.css">
 <link rel="stylesheet" href="/learn/field-practice/field.css">
+<link rel="stylesheet" href="/learn/repair-path/service-brief.css">
+<script defer src="/learn/repair-path/service-brief.js"></script>
 <script defer src="/learn/field-practice/field.js"></script>
 </head><body class="repair">
 <a class="skip-link" href="#main">Skip to the path</a>
 <header class="top"><div class="shell top-inner"><a href="/" class="brand">Transformer<span>Path</span></a><a href="/learn.html">TP Learn</a></div></header>
 <main class="shell" id="main" tabindex="-1" data-path="repair">
-  <section class="field-hero" aria-labelledby="path-title"><div class="intro"><p class="eyebrow">Asset service desk · Free practice</p><h1 id="path-title">Transformer Repair Path</h1><p>An in-service transformer is under review. Build a defensible case from imperfect records, compare what competing offers actually cover, and hand back a traceable dossier.</p><a class="button primary" href="#intake">Start at station 1 <span aria-hidden="true">↓</span></a></div>
+  <section class="field-hero" aria-labelledby="path-title"><div class="intro"><p class="eyebrow">Asset service desk · Free practice</p><h1 id="path-title">Transformer Repair Path</h1><p>An in-service transformer is under review. Build a defensible case from imperfect records, compare what competing offers actually cover, and hand back a traceable dossier.</p><a class="button primary" href="#intake">Start at station 1 <span aria-hidden="true">↓</span></a><a class="button brief-entry" href="#service-brief">Build a service quote brief →</a></div>
   <div class="case-tag"><p class="eyebrow">Fictional asset</p><strong>SIM-R-017</strong><span>Service case RE-17</span><span>4 stations + optional handoff exercise</span></div></section>
   <aside class="scope" aria-label="Training scope"><strong>Simulation only.</strong> Review fictional records. This is not a procedure for handling, installing, testing, repairing or energizing equipment, and does not establish site, equipment or operating clearance. Real decisions belong to qualified, authorized teams using unit-specific approved documents.</aside>
   <section class="scope" aria-labelledby="repair-library"><h2 id="repair-library">Need a specific component?</h2><p>Compare possible service scope and evidence to request for 26 component families, including windings, bushings, tap changers, cooling and controls.</p><a class="button" href="/learn/repair-path/components/">Open the Component Repair Library →</a></section>
@@ -128,6 +130,31 @@
 </section>
     <p>This path records practice only. It does not issue a certificate or signoff.</p>
     <a class="button" href="/learn/installation-path/">Explore the Installation Path →</a> <a class="button" href="/learn/factory-path/">Explore the Factory Path →</a>
+  </section>
+  <section class="dossier" id="service-brief" aria-labelledby="brief-title" data-service-brief="repair">
+    <p class="eyebrow">Real project · Optional</p>
+    <h2 id="brief-title">Repair service quote brief</h2>
+    <p>Build a consistent request for field service, workshop repair or a diagnostics-only quote. Keep observations separate from conclusions and ask each service firm to price the same scope.</p>
+    <p>Use non-sensitive summaries and document references only. This builder does not submit your entries or save them as a TransformerPath draft. Download the text for your own review and share it separately only through an approved channel.</p>
+    <div data-brief-local hidden>
+      <fieldset>
+        <legend>Request details</legend>
+        <div class="brief-fields">
+        <div><label for="brief-field-1">Equipment summary</label><p id="brief-field-1-hint">Transformer type, rating and voltage class; use a non-sensitive asset reference.</p><input id="brief-field-1" data-brief-field="Equipment summary" aria-describedby="brief-field-1-hint" autocomplete="off" type="text" maxlength="300"></div>
+        <div><label for="brief-field-2">Service location and timing</label><p id="brief-field-2-hint">Country or region, site or workshop preference, requested outage/delivery window.</p><input id="brief-field-2" data-brief-field="Service location and timing" aria-describedby="brief-field-2-hint" autocomplete="off" type="text" maxlength="300"></div>
+        <div><label for="brief-field-3">Requested scope</label><p id="brief-field-3-hint">Work to quote, limits, items to price separately, and what is outside scope.</p><textarea id="brief-field-3" data-brief-field="Requested scope" aria-describedby="brief-field-3-hint" autocomplete="off" rows="3" maxlength="1200"></textarea></div>
+        <div><label for="brief-field-4">Observations and prior work</label><p id="brief-field-4-hint">Dated observations, previous approved repair or fluid-processing history, and any open question.</p><textarea id="brief-field-4" data-brief-field="Observations and prior work" aria-describedby="brief-field-4-hint" autocomplete="off" rows="3" maxlength="1200"></textarea></div>
+        <div><label for="brief-field-5">Available evidence</label><p id="brief-field-5-hint">References to approved scope, unit-linked test history, drawings or nameplate; do not paste the records.</p><textarea id="brief-field-5" data-brief-field="Available evidence" aria-describedby="brief-field-5-hint" autocomplete="off" rows="3" maxlength="1200"></textarea></div>
+        <div><label for="brief-field-6">Missing evidence and deliverables</label><p id="brief-field-6-hint">Evidence still missing, requested post-work report, turnaround, commercial exclusions and transport responsibility.</p><textarea id="brief-field-6" data-brief-field="Missing evidence and deliverables" aria-describedby="brief-field-6-hint" autocomplete="off" rows="3" maxlength="1200"></textarea></div>
+        </div>
+      </fieldset>
+      <div class="brief-controls"><button class="button primary" type="button" data-brief-generate>Build my draft</button><button class="button" type="button" data-brief-clear>Clear entries</button></div>
+      <p class="brief-status" role="status" aria-atomic="true" data-brief-status></p>
+      <div class="brief-result" data-brief-result hidden><label for="brief-preview">Draft to review</label><textarea id="brief-preview" rows="10" readonly data-brief-preview></textarea><button class="button" type="button" data-brief-download>Download draft text ↓</button></div>
+    </div>
+    <noscript><p>Copy these headings into your own note to prepare a draft without the builder.</p><ul><li><strong>Equipment summary:</strong> Transformer type, rating and voltage class; use a non-sensitive asset reference.</li><li><strong>Service location and timing:</strong> Country or region, site or workshop preference, requested outage/delivery window.</li><li><strong>Requested scope:</strong> Work to quote, limits, items to price separately, and what is outside scope.</li><li><strong>Observations and prior work:</strong> Dated observations, previous approved repair or fluid-processing history, and any open question.</li><li><strong>Available evidence:</strong> References to approved scope, unit-linked test history, drawings or nameplate; do not paste the records.</li><li><strong>Missing evidence and deliverables:</strong> Evidence still missing, requested post-work report, turnaround, commercial exclusions and transport responsibility.</li></ul></noscript>
+    <p>Browse profiles as a starting point. Confirm the provider’s exact service scope, geographic coverage and availability before sending a request. A listing does not confirm job fit or endorsement.</p>
+    <div class="brief-controls"><a class="button" href="/services.html">Browse transformer service firms →</a><a class="button" href="/laboratories.html">Browse test laboratories →</a></div>
   </section>
   <section class="dossier" aria-labelledby="reference-title"><h2 id="reference-title">Further reading</h2><p>The references illustrate evidence and service scope. The cases and answer keys are original and fictional; use project-specific requirements for real work.</p><ul class="sources"><li><a href="https://www.hitachienergy.com/us/en/news-and-events/customer-stories/supporting-grid-resilience-in-macau-condition-assessment-for-transformers-of-cem">Hitachi Energy: DGA and asset history in condition assessment</a></li><li><a href="https://www.hitachienergy.com/products-and-solutions/transformers/transformer-service/upgrade-repair-and-extend/workshop-repairs-for-medium-and-large-power-transformers">Hitachi Energy: workshop diagnostics, agreed repairs and acceptance testing</a></li><li><a href="https://www.omterra.com/global/en/home/services/power-transmission-services/transformer-services.html">Omterra: transformer service and repair scope</a></li></ul></section>
 </main>

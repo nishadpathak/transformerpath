@@ -10,12 +10,14 @@
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="stylesheet" href="/learn/factory-path/path.css">
 <link rel="stylesheet" href="/learn/field-practice/field.css">
+<link rel="stylesheet" href="/learn/repair-path/service-brief.css">
+<script defer src="/learn/repair-path/service-brief.js"></script>
 <script defer src="/learn/field-practice/field.js"></script>
 </head><body class="installation">
 <a class="skip-link" href="#main">Skip to the path</a>
 <header class="top"><div class="shell top-inner"><a href="/" class="brand">Transformer<span>Path</span></a><a href="/learn.html">TP Learn</a></div></header>
 <main class="shell" id="main" tabindex="-1" data-path="installation">
-  <section class="field-hero" aria-labelledby="path-title"><div class="intro"><p class="eyebrow">Site engineering desk · Free practice</p><h1 id="path-title">Transformer Installation Path</h1><p>The factory has handed over the equipment records. Can you keep delivery, site acceptance and owner authorization separate as the transformer moves onto site?</p><a class="button primary" href="#receiving">Start at station 1 <span aria-hidden="true">↓</span></a></div>
+  <section class="field-hero" aria-labelledby="path-title"><div class="intro"><p class="eyebrow">Site engineering desk · Free practice</p><h1 id="path-title">Transformer Installation Path</h1><p>The factory has handed over the equipment records. Can you keep delivery, site acceptance and owner authorization separate as the transformer moves onto site?</p><a class="button primary" href="#receiving">Start at station 1 <span aria-hidden="true">↓</span></a><a class="button brief-entry" href="#service-brief">Build a service quote brief →</a></div>
   <div class="case-tag"><p class="eyebrow">Fictional asset</p><strong>TP-I-2601</strong><span>Commissioning dossier 01</span><span>4 stations + optional handoff exercise</span></div></section>
   <aside class="scope" aria-label="Training scope"><strong>Simulation only.</strong> Review fictional records. This is not a procedure for handling, installing, testing, repairing or energizing equipment, and does not establish site, equipment or operating clearance. Real decisions belong to qualified, authorized teams using unit-specific approved documents.</aside>
   <section class="route-panel" aria-labelledby="route-title"><h2 id="route-title">Your route</h2>
@@ -127,6 +129,31 @@
 </section>
     <p>This path records practice only. It does not issue a certificate or signoff.</p>
     <a class="button" href="/learn/repair-path/">Explore the Repair Path →</a> <a class="button" href="/learn/factory-path/">Explore the Factory Path →</a>
+  </section>
+  <section class="dossier" id="service-brief" aria-labelledby="brief-title" data-service-brief="installation">
+    <p class="eyebrow">Real project · Optional</p>
+    <h2 id="brief-title">Installation service quote brief</h2>
+    <p>Build a quote request for receiving support, installation or commissioning documentation. Describe the work you want priced without implying site readiness or authority to operate.</p>
+    <p>Use non-sensitive summaries and document references only. This builder does not submit your entries or save them as a TransformerPath draft. Download the text for your own review and share it separately only through an approved channel.</p>
+    <div data-brief-local hidden>
+      <fieldset>
+        <legend>Request details</legend>
+        <div class="brief-fields">
+        <div><label for="brief-field-1">Equipment summary</label><p id="brief-field-1-hint">Transformer type, rating and voltage class; use a non-sensitive asset reference.</p><input id="brief-field-1" data-brief-field="Equipment summary" aria-describedby="brief-field-1-hint" autocomplete="off" type="text" maxlength="300"></div>
+        <div><label for="brief-field-2">Service location and timing</label><p id="brief-field-2-hint">Country or region, requested attendance window and owner time zone.</p><input id="brief-field-2" data-brief-field="Service location and timing" aria-describedby="brief-field-2-hint" autocomplete="off" type="text" maxlength="300"></div>
+        <div><label for="brief-field-3">Requested scope</label><p id="brief-field-3-hint">Receiving support, installation support or site evidence review; say who owns each interface.</p><textarea id="brief-field-3" data-brief-field="Requested scope" aria-describedby="brief-field-3-hint" autocomplete="off" rows="3" maxlength="1200"></textarea></div>
+        <div><label for="brief-field-4">Delivery and site records</label><p id="brief-field-4-hint">Receiving exceptions, controlled drawing revision and open site items; do not treat receipt as acceptance.</p><textarea id="brief-field-4" data-brief-field="Delivery and site records" aria-describedby="brief-field-4-hint" autocomplete="off" rows="3" maxlength="1200"></textarea></div>
+        <div><label for="brief-field-5">Available evidence</label><p id="brief-field-5-hint">References to approved scope, packing list, factory report or site evidence matrix; do not paste the records.</p><textarea id="brief-field-5" data-brief-field="Available evidence" aria-describedby="brief-field-5-hint" autocomplete="off" rows="3" maxlength="1200"></textarea></div>
+        <div><label for="brief-field-6">Missing evidence and deliverables</label><p id="brief-field-6-hint">Open interfaces, documentation to be returned, exclusions and what needs owner review.</p><textarea id="brief-field-6" data-brief-field="Missing evidence and deliverables" aria-describedby="brief-field-6-hint" autocomplete="off" rows="3" maxlength="1200"></textarea></div>
+        </div>
+      </fieldset>
+      <div class="brief-controls"><button class="button primary" type="button" data-brief-generate>Build my draft</button><button class="button" type="button" data-brief-clear>Clear entries</button></div>
+      <p class="brief-status" role="status" aria-atomic="true" data-brief-status></p>
+      <div class="brief-result" data-brief-result hidden><label for="brief-preview">Draft to review</label><textarea id="brief-preview" rows="10" readonly data-brief-preview></textarea><button class="button" type="button" data-brief-download>Download draft text ↓</button></div>
+    </div>
+    <noscript><p>Copy these headings into your own note to prepare a draft without the builder.</p><ul><li><strong>Equipment summary:</strong> Transformer type, rating and voltage class; use a non-sensitive asset reference.</li><li><strong>Service location and timing:</strong> Country or region, requested attendance window and owner time zone.</li><li><strong>Requested scope:</strong> Receiving support, installation support or site evidence review; say who owns each interface.</li><li><strong>Delivery and site records:</strong> Receiving exceptions, controlled drawing revision and open site items; do not treat receipt as acceptance.</li><li><strong>Available evidence:</strong> References to approved scope, packing list, factory report or site evidence matrix; do not paste the records.</li><li><strong>Missing evidence and deliverables:</strong> Open interfaces, documentation to be returned, exclusions and what needs owner review.</li></ul></noscript>
+    <p>Browse profiles as a starting point. Confirm the provider’s exact service scope, geographic coverage and availability before sending a request. A listing does not confirm job fit or endorsement.</p>
+    <div class="brief-controls"><a class="button" href="/services.html">Browse transformer service firms →</a><a class="button" href="/laboratories.html">Browse test laboratories →</a></div>
   </section>
   <section class="dossier" aria-labelledby="reference-title"><h2 id="reference-title">Further reading</h2><p>The references illustrate evidence and service scope. The cases and answer keys are original and fictional; use project-specific requirements for real work.</p><ul class="sources"><li><a href="https://www.hitachienergy.com/products-and-solutions/transformers/transformer-service/install-and-commission">Hitachi Energy: installation and commissioning scope</a></li><li><a href="https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/electrical-equipment-sat-16955.pdf">Eaton: example site acceptance specification, §3.35</a></li><li><a href="https://www.nasa.gov/wp-content/uploads/2023/06/rcbandeguidejul04.pdf">NASA: equipment acceptance and turnover, §2.64.2</a></li></ul></section>
 </main>

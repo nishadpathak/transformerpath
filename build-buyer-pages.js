@@ -213,7 +213,7 @@ function spareMain() {
     '<p class="declared-origin-note">' + esc(declaredOrigin.NOTE) + '</p>' +
     '<p>The capacity column is a public, dated note of a capacity expansion, a new plant, or an announced lead time. ' +
     withNotes + ' of ' + ROWS.length + ' rows have such a note. A dash means no note of that kind is on file. The dash is not a statement that the factory is open or full. Ordering ahead is covered in the <a href="/buy-early/">free buying guide</a>. Typical lead times by class and region are on the <a href="/lead-times/">grid lead-time tracker</a>.</p>' +
-    '<p>The availability column is filled only when an official page states that units are available now, remanufactured, or in stock. A dash means no source of that kind is on file. The Shippable units chip keeps the rows that have one of those flags.</p>' +
+    '<p>The availability column separates documented manufacturing scope, dated factory slots, and evidence for a specific stocked unit. A generic stock or remanufacturing page is an availability reference only. A dash means unknown. Shippable units shows only current, dated evidence for a specific unit; reconfirm with the supplier before ordering.</p>' +
     '<!--tp-ad-slot-->' +
     '<form class="filters" id="sc-filters" action="/spare-capacity/" method="get">' +
     '<label>Region<select id="sc-region" name="region"><option value="">Any</option>' + regionOptions + '</select></label>' +
@@ -261,7 +261,7 @@ const FILTER_JS = [
   'var keep=country.value;',
   'var allowed={};',
   'rows.forEach(function(row){',
-  'if(ship&&ship.getAttribute("aria-pressed")==="true"&&row.getAttribute("data-shippable")!=="1")return;',
+  'if(ship&&ship.getAttribute("aria-pressed")==="true"&&(row.getAttribute("data-shippable")!=="1"||(row.getAttribute("data-stock-until")||"")<new Date().toISOString().slice(0,10)))return;',
   'if(region.value&&row.getAttribute("data-region")!==region.value)return;',
   'allowed[row.getAttribute("data-country")]=1;',
   '});',
@@ -280,7 +280,7 @@ const FILTER_JS = [
   'if(country.value&&row.getAttribute("data-country")!==country.value)ok=false;',
   'if(origin.value){var parts=(row.getAttribute("data-origin")||"").split("|");if(parts.indexOf(origin.value)<0)ok=false;}',
   'if(!inRating(row.getAttribute("data-kv"),rating.value))ok=false;',
-  'if(ship&&ship.getAttribute("aria-pressed")==="true"&&row.getAttribute("data-shippable")!=="1")ok=false;',
+  'if(ship&&ship.getAttribute("aria-pressed")==="true"&&(row.getAttribute("data-shippable")!=="1"||(row.getAttribute("data-stock-until")||"")<new Date().toISOString().slice(0,10)))ok=false;',
   'row.hidden=!ok;',
   'if(ok)shown++;',
   '});',
