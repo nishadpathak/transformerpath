@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Industry Events — global calendar | TransformerPath</title>
+<title>Transformer industry events calendar | TransformerPath</title>
 <meta name="description" content="Global transformer & power industry exhibitions and conferences 2026–2028 — CWIEME, CIGRE, Middle East Energy, ELECRAMA, Enlit, WETEX and more.">
 <link rel="canonical" href="https://transformerpath.com/events.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TransformerPath">
-<meta property="og:title" content="Industry Events — global calendar | TransformerPath">
+<meta property="og:title" content="Transformer industry events calendar | TransformerPath">
 <meta property="og:description" content="Global transformer &amp; power industry exhibitions and conferences 2026–2028 — CWIEME, CIGRE, Middle East Energy, ELECRAMA, Enlit, WETEX and more.">
 <meta property="og:url" content="https://transformerpath.com/events.html">
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Industry Events — global calendar | TransformerPath">
+<meta name="twitter:title" content="Transformer industry events calendar | TransformerPath">
 <meta name="twitter:description" content="Global transformer &amp; power industry exhibitions and conferences 2026–2028 — CWIEME, CIGRE, Middle East Energy, ELECRAMA, Enlit, WETEX and more.">
 <meta name="twitter:image" content="https://transformerpath.com/brand/og-image.png">
 <script type="application/ld+json" id="events-ld">
@@ -4400,6 +4400,12 @@ function relLabel(ev){
   if (d <= 31) return '<span class="rel-soon">In '+d+' days</span>';
   return '';
 }
+function icsDownloadName(ev){
+  var id = ev && /^[a-z0-9-]+$/i.test(String(ev.id || '')) ? String(ev.id) : '';
+  if (id) return id + '.ics';
+  var slug = String((ev && (ev.n || ev.name)) || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+  return (slug || 'transformerpath-event') + '.ics';
+}
 function icsHref(ev){
   if (ev && ev.id && Array.isArray(ev.hours) && ev.hours.length) return 'events/ics/' + ev.id + '.ics';
   const dt = d => d.replace(/-/g,'');
@@ -4520,7 +4526,7 @@ function render() {
         ${open ? `<a class="btn btn-outline btn-sm" data-aff="hotel" data-ev="${ev.n.replace(/"/g,'&quot;')}" href="${rootHref(hotelURL(ev))}" target="_blank" rel="noopener sponsored">🏨 Book Hotel</a>` : ''}
         ${open && flightURL(ev) ? `<a class="btn btn-outline btn-sm" data-aff="flights" data-ev="${ev.n.replace(/"/g,'&quot;')}" href="${rootHref(flightURL(ev))}" target="_blank" rel="noopener sponsored">✈ Find Flights</a>` : ""}
         ${open && AFFILIATE.kkdayLink ? `<a class="btn btn-outline btn-sm" data-aff="activities" data-ev="${ev.n.replace(/"/g,'&quot;')}" href="${rootHref(AFFILIATE.kkdayLink)}" target="_blank" rel="noopener sponsored">🎟️ Things to Do</a>` : ""}
-        ${open ? `<a class="btn btn-outline btn-sm" data-aff="calendar" data-ev="${ev.n.replace(/"/g,'&quot;')}" href="${rootHref(icsHref(ev))}" download target="_blank" rel="noopener">📅 Add</a>` : ''}
+        ${open ? `<a class="btn btn-outline btn-sm" data-aff="calendar" data-ev="${ev.n.replace(/"/g,'&quot;')}" href="${rootHref(icsHref(ev))}" download="${icsDownloadName(ev)}" rel="noopener">📅 Add</a>` : ''}
         <button class="btn btn-outline btn-sm" data-save="1" data-type="event" data-id="${ev.n.replace(/"/g,'&quot;')}" data-title="${ev.n.replace(/"/g,'&quot;')}" data-subtitle="${(ev.c+', '+ev.co+' · '+ev.r).replace(/"/g,'&quot;')}" data-url="${ev.u.replace(/"/g,'&quot;')}">🔖 Save</button>
       </div>
     </div>`;
