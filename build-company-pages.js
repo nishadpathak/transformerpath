@@ -37,6 +37,7 @@ const norm = function (s) { return String(s || '').toLowerCase().normalize('NFD'
 const { resolveCompanyAlias, norm: aliasNorm, slugify: censusSlug } = require('./lib/company-aliases');
 const { ensureLegalFooter } = require('./lib/legal-footer');
 const exhibitorTags = require('./lib/exhibitor-tags');
+const epFloor = require('./lib/ep-shanghai-floor');
 const eventBadges = require('./event-badges');
 const headOffice = require('./lib/head-office');
 const HEAD_OFFICES = headOffice.load(__dirname);
@@ -673,6 +674,7 @@ function page(r, slug) {
     (parentLink ? '<p style="font-size:.78rem;color:var(--muted);margin:4px 0 0">Part of <a href="../../manufacturers/' + parentLink.parent_slug + '/" style="color:var(--accent)">' + esc(parentLink.parent_name) + '</a>. <a href="' + esc(parentLink.source_url) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(parentLink.source_note) + '</a> (checked ' + esc(parentLink.retrieved_at) + ').</p>' : '') +
     paidListings.profileClaimBlockHtml({ companySlug: slug, trackName: r.name, earned: earnedVerified }) +
     exhibitorTags.block(exhibitorTags.forSlug(slug), { officialWebsite: r.url }) +
+    epFloor.standTagHtml(slug) +
     trust +
     completenessCard +
     declaredOrigin.profileHtml(DECLARED_BY_SLUG[slug] || null) +
