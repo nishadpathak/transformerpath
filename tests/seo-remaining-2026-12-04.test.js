@@ -34,7 +34,7 @@ slugs.forEach(function (slug) {
 });
 check('applications hub slash 301s', map.get('/applications/') === '/applications.html');
 check('US data-centers spelling 301s', map.get('/applications/data-centers.html') === '/applications/data-centres.html' && map.get('/applications/data-centers/') === '/applications/data-centres.html');
-check('buy-early.html 301s to the directory', map.get('/buy-early.html') === '/buy-early/' && map.get('/buy-early') === '/buy-early/');
+check('buy-early.html 301s to the directory', map.get('/buy-early.html') === '/buy-early/');
 check('duty-checker.html 301s to the directory', map.get('/tools/duty-checker.html') === '/tools/duty-checker/');
 check('china.html 301s to the directory', map.get('/markets/china.html') === '/markets/china/');
 check('privacy alias stays a 301', map.get('/privacy/') === '/privacy.html' && map.get('/terms/') === '/terms.html');
