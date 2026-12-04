@@ -12,34 +12,39 @@
     {
       "id": "lab:kema-labs-arnhem",
       "name": "KEMA Labs (CESI Group) — Arnhem",
-      "country": "Netherlands",
+      "country": "",
       "city": "Arnhem",
       "website": "https://www.cesi.it/labs/arnhem/",
       "third_party_independent": true,
-      "max_voltage_kv": 1200,
-      "short_circuit_capacity": "13000 MVA (six 2100 MVA short-circuit generators)",
+      "max_voltage_kv": null,
+      "short_circuit_capacity": "",
       "capabilities": {
-        "lightning_impulse": true,
-        "switching_impulse": true,
-        "partial_discharge": true,
-        "temperature_rise": true,
-        "short_circuit": true,
-        "sound_level": true,
-        "dielectric_withstand": true,
-        "oil_testing": true,
-        "materials_testing": true,
-        "sfra": true
+        "lightning_impulse": null,
+        "switching_impulse": null,
+        "partial_discharge": null,
+        "temperature_rise": null,
+        "short_circuit": null,
+        "sound_level": null,
+        "dielectric_withstand": null,
+        "oil_testing": null,
+        "materials_testing": null,
+        "sfra": null
       },
-      "accreditation": {
-        "standard": "ISO/IEC 17025",
-        "body": "RvA (Dutch Accreditation Council)",
-        "scope": "Full type and special testing of power and distribution transformers up to 1200 kV",
-        "valid_until": "2028-12-31"
-      },
-      "description": "The premier independent high-power and high-voltage laboratory globally. Capable of full dynamic short-circuit withstand tests on large generator step-up and autotransformers up to 1,200 kV class.",
-      "last_verified": "2026-10-14",
+      "description": "Arnhem KEMA Labs testing location in the CESI group. The official CESI laboratory page for Arnhem lists transformer testing and power and distribution transformers among the equipment and services, and refers to STL / type-test certification under ISO/IEC 17025 and product certification under ISO/IEC 17065.",
+      "last_verified": "2026-12-04",
       "source": "https://www.cesi.it/labs/arnhem/",
-      "rfq_eligible": true
+      "rfq_eligible": true,
+      "public_record": {
+        "checked": "2026-12-04",
+        "sources": [
+          {
+            "url": "https://www.cesi.it/labs/arnhem/",
+            "label": "KEMA Labs Arnhem"
+          }
+        ]
+      },
+      "profile_page": true,
+      "directory_publish": true
     },
     {
       "id": "lab:kema-labs-milan",
@@ -75,35 +80,48 @@
     },
     {
       "id": "lab:veiki-vnl-budapest",
-      "name": "VEIKI-VNL Electric Large Laboratories",
+      "name": "DEKRA TIC Vizsgáló, Ellenőrző, Tanúsító Kft. (formerly VEIKI-VNL Kft.)",
       "country": "Hungary",
       "city": "Budapest",
-      "website": "https://www.veiki-vnl.hu",
+      "website": "https://vnl.hu/",
       "third_party_independent": true,
-      "max_voltage_kv": 800,
-      "short_circuit_capacity": "Direct short-circuit testing for distribution & medium power units up to 100 MVA",
+      "max_voltage_kv": null,
+      "short_circuit_capacity": "",
       "capabilities": {
-        "lightning_impulse": true,
-        "switching_impulse": true,
-        "partial_discharge": true,
-        "temperature_rise": true,
-        "short_circuit": true,
-        "sound_level": true,
-        "dielectric_withstand": true,
-        "oil_testing": true,
-        "materials_testing": false,
-        "sfra": true
+        "lightning_impulse": null,
+        "switching_impulse": null,
+        "partial_discharge": null,
+        "temperature_rise": null,
+        "short_circuit": null,
+        "sound_level": null,
+        "dielectric_withstand": null,
+        "oil_testing": null,
+        "materials_testing": null,
+        "sfra": null
       },
-      "accreditation": {
-        "standard": "ISO/IEC 17025",
-        "body": "NAH (National Accreditation Authority of Hungary)",
-        "scope": "High voltage and high power testing of power grid transformers and switchgear",
-        "valid_until": "2027-10-31"
+      "description": "Budapest independent accredited testing laboratory and product-certification body. The official site states that VEIKI-VNL Kft. has provided laboratory testing and product-certification services as DEKRA TIC Kft. since 28 August 2024, and lists the address H-1158 Budapest, Vasgolyó u. 2-4. The official introduction page states that the laboratory operates to ISO/IEC 17025 and the certification office to ISO/IEC 17065, and that tested equipment includes transformers.",
+      "last_verified": "2026-12-04",
+      "source": "https://vnl.hu/www/",
+      "rfq_eligible": true,
+      "public_record": {
+        "checked": "2026-12-04",
+        "sources": [
+          {
+            "url": "https://vnl.hu/",
+            "label": "VEIKI-VNL / DEKRA TIC"
+          },
+          {
+            "url": "https://vnl.hu/www/",
+            "label": "VEIKI-VNL / DEKRA TIC"
+          },
+          {
+            "url": "https://vnl.hu/www/bemutatkozas",
+            "label": "VEIKI-VNL / DEKRA TIC"
+          }
+        ]
       },
-      "description": "Major European independent test laboratory, STL (Short-Circuit Testing Liaison) member, providing full type test certification for international tenders.",
-      "last_verified": "2026-08-18",
-      "source": "NAH official accreditation listing",
-      "rfq_eligible": true
+      "profile_page": true,
+      "directory_publish": true
     },
     {
       "id": "lab:iph-berlin",
@@ -139,35 +157,44 @@
     },
     {
       "id": "lab:cpri-bengaluru",
-      "name": "Central Power Research Institute (CPRI) — Bengaluru",
+      "name": "Central Power Research Institute (CPRI)",
       "country": "India",
       "city": "Bengaluru",
-      "website": "https://cpri.res.in",
-      "third_party_independent": true,
-      "max_voltage_kv": 1200,
-      "short_circuit_capacity": "Direct short-circuit testing station for transformers up to 250 MVA class",
+      "website": "https://cpri.res.in/",
+      "third_party_independent": false,
+      "max_voltage_kv": null,
+      "short_circuit_capacity": "",
       "capabilities": {
-        "lightning_impulse": true,
-        "switching_impulse": true,
-        "partial_discharge": true,
-        "temperature_rise": true,
-        "short_circuit": true,
-        "sound_level": true,
-        "dielectric_withstand": true,
-        "oil_testing": true,
-        "materials_testing": true,
-        "sfra": true
+        "lightning_impulse": null,
+        "switching_impulse": null,
+        "partial_discharge": null,
+        "temperature_rise": null,
+        "short_circuit": null,
+        "sound_level": null,
+        "dielectric_withstand": null,
+        "oil_testing": null,
+        "materials_testing": null,
+        "sfra": null
       },
-      "accreditation": {
-        "standard": "ISO/IEC 17025",
-        "body": "NABL (National Accreditation Board for Testing and Calibration Laboratories, India)",
-        "scope": "Full electrical, mechanical and chemical testing of power transmission apparatus",
-        "valid_until": "2028-09-30"
+      "description": "Bengaluru power-research institute under the Ministry of Power, Government of India. Official pages state that CPRI is a Government of India Society, list the Head Office at Sadasiva Nagar (P.O), Bengaluru, India, Pincode 560 080, and describe the institute as established in 1960. Official about material includes transformer oil among tested products.",
+      "last_verified": "2026-12-04",
+      "source": "https://cpri.res.in/about-cpri",
+      "rfq_eligible": true,
+      "public_record": {
+        "checked": "2026-12-04",
+        "sources": [
+          {
+            "url": "https://cpri.res.in/",
+            "label": "CPRI"
+          },
+          {
+            "url": "https://cpri.res.in/about-cpri",
+            "label": "CPRI"
+          }
+        ]
       },
-      "description": "Autonomous premier government research institute and testing laboratory in South Asia. Recognized globally by STL, ASTA and utilities across Asia, Middle East and Africa.",
-      "last_verified": "2026-08-25",
-      "source": "CPRI laboratory testing scope & NABL accreditation directory",
-      "rfq_eligible": true
+      "profile_page": true,
+      "directory_publish": true
     },
     {
       "id": "lab:erda-vadodara",
@@ -206,32 +233,41 @@
       "name": "Korea Electrotechnology Research Institute (KERI)",
       "country": "South Korea",
       "city": "Changwon",
-      "website": "https://www.keri.re.kr",
-      "third_party_independent": true,
-      "max_voltage_kv": 800,
-      "short_circuit_capacity": "4,000 MVA high power short-circuit test facility",
+      "website": "https://www.keri.re.kr/",
+      "third_party_independent": false,
+      "max_voltage_kv": null,
+      "short_circuit_capacity": "",
       "capabilities": {
-        "lightning_impulse": true,
-        "switching_impulse": true,
-        "partial_discharge": true,
-        "temperature_rise": true,
-        "short_circuit": true,
-        "sound_level": true,
-        "dielectric_withstand": true,
-        "oil_testing": true,
-        "materials_testing": true,
-        "sfra": true
+        "lightning_impulse": null,
+        "switching_impulse": null,
+        "partial_discharge": null,
+        "temperature_rise": null,
+        "short_circuit": null,
+        "sound_level": null,
+        "dielectric_withstand": null,
+        "oil_testing": null,
+        "materials_testing": null,
+        "sfra": null
       },
-      "accreditation": {
-        "standard": "ISO/IEC 17025",
-        "body": "KOLAS (Korea Laboratory Accreditation Scheme)",
-        "scope": "Type testing and STL-certified reports for international grid apparatus",
-        "valid_until": "2028-05-31"
+      "description": "Changwon electrotechnology research institute. The official English site lists a Changwon Headquarters at 12, Jeongiui-gil, Seongsan-gu, Changwon-si, Gyeongsangnam-do, and describes inspection and certification services for power equipment from low voltage to ultra-high voltage. The official Korean homepage states that KERI develops performance, diagnostic and reliability technology for major power equipment including transformers.",
+      "last_verified": "2026-12-04",
+      "source": "https://www.keri.re.kr/eng/",
+      "rfq_eligible": true,
+      "public_record": {
+        "checked": "2026-12-04",
+        "sources": [
+          {
+            "url": "https://www.keri.re.kr/",
+            "label": "KERI"
+          },
+          {
+            "url": "https://www.keri.re.kr/eng/",
+            "label": "KERI"
+          }
+        ]
       },
-      "description": "Leading East Asian government-funded research institute and high-power test laboratory, full member of STL.",
-      "last_verified": "2026-08-05",
-      "source": "KOLAS official testing laboratory directory",
-      "rfq_eligible": true
+      "profile_page": true,
+      "directory_publish": true
     },
     {
       "id": "lab:doble-engineering-watertown",
@@ -330,7 +366,7 @@
       "description": "Independent Canadian high-voltage laboratory offering transformer and insulation tests as published on its website."
     },
     {
-      "third_party_independent": true,
+      "third_party_independent": false,
       "max_voltage_kv": null,
       "short_circuit_capacity": "See the laboratory’s published scope — not restated here",
       "capabilities": {
@@ -345,21 +381,30 @@
         "materials_testing": null,
         "sfra": null
       },
-      "accreditation": {
-        "standard": "ISO/IEC 17025",
-        "body": "National accreditation body as published by the laboratory",
-        "scope": "As published on the laboratory website",
-        "valid_until": ""
-      },
-      "last_verified": "2026-09-13",
-      "source": "https://www.kinectrics.com/",
+      "last_verified": "2026-12-04",
+      "source": "https://www.kinectrics.com/contact/",
       "rfq_eligible": true,
       "id": "lab:kinectrics",
       "name": "Kinectrics",
       "country": "Canada",
-      "city": "Toronto, ON",
+      "city": "Toronto",
       "website": "https://www.kinectrics.com/",
-      "description": "Independent testing and engineering laboratory serving utilities; transformer and oil/diagnostic services as published."
+      "description": "Toronto testing, inspection and engineering company. Official pages list a North America Head Office at 800 Kipling Ave, Unit 2, Toronto, ON, M8Z 5G5, Canada, and describe Power Transformer Services including transformer failure analysis and transformer moisture removal.",
+      "public_record": {
+        "checked": "2026-12-04",
+        "sources": [
+          {
+            "url": "https://www.kinectrics.com/",
+            "label": "Kinectrics"
+          },
+          {
+            "url": "https://www.kinectrics.com/contact/",
+            "label": "Kinectrics"
+          }
+        ]
+      },
+      "profile_page": true,
+      "directory_publish": true
     },
     {
       "third_party_independent": true,

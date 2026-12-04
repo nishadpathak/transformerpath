@@ -340,14 +340,16 @@ document.getElementById('catPills').addEventListener('click', function(e) {
 </body>
 </html>`;
 
-  fs.writeFileSync('machinery.html', html);
+  fs.writeFileSync('machinery.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('build-machinery.js wrote machinery.html with', MACHINES.length, 'records (SSR + dynamic stats + client esc)');
   const outreach = require('./lib/directory-outreach');
   const eventBadges = require('./event-badges');
   MACHINES.filter(function (m) { return m && m.directory_publish === true && m.slug; }).forEach(function (m) {
     const url = 'https://transformerpath.com/machinery/' + m.slug + '/';
     const loc = m.country === 'GCC' ? 'GCC' : [m.city, m.country].filter(Boolean).join(', ');
-    const badge = eventBadges.htmlFor({ slug: m.slug, name: m.name });
+    const badge = eventBadges.htmlFor({ slug: m.slug, name: m.name }).split(/(?=<a )/).filter(function (part) {
+      return part && !outreach.leaked(part) && !outreach.leakedPlace(part);
+    }).join('');
     const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(m.name) + ' — Machinery | TransformerPath</title>' +
       '<meta name="description" content="' + esc(String(m.transformer_application || m.name).slice(0, 180)) + '">' +
