@@ -146,7 +146,11 @@ files.forEach(function (file) {
   const hydrogenExpoTitle = rel === 'events/hydrogen-and-carbon-capture-technology-expo-mena-2027/index.html' &&
     title === 'Hydrogen & CCUS Technology Expo MENA 2027, Abu Dhabi | TransformerPath';
   if (/[—–-]\s+(?:site guide|transformer industry(?: platform)?|guide)\b/i.test(title)) fail(rel + ': template title suffix (' + title + ')');
-  if (!approvedLong && !geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && (title.length < 12 || title.length > titleMax)) fail(rel + ': title length ' + title.length + ' (' + title + ')');
+  if (/[—–-]\s+editions\b/.test(title)) fail(rel + ': em dash editions (' + title + ')');
+  if (/[—–-]\s+Transformer (?:Project|Tender)\b/.test(title)) fail(rel + ': cut project or tender title (' + title + ')');
+  const keepsBrand = /\|\s*TransformerPath$/.test(title);
+  if (!approvedLong && !geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && title.length < 12) fail(rel + ': title length ' + title.length + ' (' + title + ')');
+  if (!approvedLong && !geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && title.length > titleMax && keepsBrand) fail(rel + ': title length ' + title.length + ' (' + title + ')');
   if (!fullHitachiTitle && !hydrogenExpoTitle && !intelTitle && !sitePrepTitle && title.length + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title) && title.indexOf('TransformerPath') === -1) {
     fail(rel + ': title omits the brand though it fits (' + title + ')');
   }

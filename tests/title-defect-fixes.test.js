@@ -61,6 +61,12 @@ check('Tajikistan grid drops the guide suffix',
 check('DISTRIBUTECH is not cut to industry 2',
   map['events/distributech/index.html'].indexOf('industry 2') === -1 &&
   map['events/distributech/index.html'].indexOf('DISTRIBUTECH International') === 0);
+check('Africa Energy Forum uses editions without an em dash',
+  map['events/africa-energy-forum/index.html'] === 'Africa Energy Forum editions | TransformerPath');
+check('series titles do not keep the em dash editions template',
+  Object.keys(map).every(function (rel) { return !/[—–-]\s+editions\b/.test(map[rel]); }));
+check('Hitachi Connect hub stays under 65 without an em dash editions suffix',
+  map['events/hitachi-energy-transformer-connect/index.html'] === 'Transformer Connect editions | TransformerPath');
 
 const cat = catalog.create();
 ['grids/tajikistan/index.html', 'events/coiltech/index.html', 'events/distributech/index.html', 'intel.html',
