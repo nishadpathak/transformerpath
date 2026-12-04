@@ -340,7 +340,7 @@ document.getElementById('catPills').addEventListener('click', function(e) {
 </body>
 </html>`;
 
-  fs.writeFileSync('machinery.html', html);
+  fs.writeFileSync('machinery.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('build-machinery.js wrote machinery.html with', MACHINES.length, 'records (SSR + dynamic stats + client esc)');
   const outreach = require('./lib/directory-outreach');
   const eventBadges = require('./event-badges');
