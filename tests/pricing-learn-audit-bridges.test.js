@@ -26,7 +26,7 @@ test('Pricing and Learn show individual Engineering Pro scope without claiming a
 
 test('Planned Team scope is separate from comparison and available offers markup', () => {
   assert.match(pricing, /there is no checkout or shared team access/);
-  assert.match(learn, /Not available to purchase\. Shared team access is not available/);
+  assert.match(learn, /Not available to purchase\. Shared team seats are not included yet/);
   assert.doesNotMatch(pricing, /After purchase you'll receive one shared link/);
   assert.doesNotMatch(pricing.match(/<table class="cmp">[\s\S]*?<\/table>/)[0], /Engineering Team/);
   const offers = [...pricing.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
