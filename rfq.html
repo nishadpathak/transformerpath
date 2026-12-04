@@ -248,8 +248,10 @@
     })();
     </script>
 
-    <div class="card">
+    <div class="card" data-china-locale="rfq">
+      <div data-china-switch aria-label="RFQ language"></div>
       <h3 id="part-rfq-form" style="color:var(--ink);margin-bottom:14px">Post your RFQ</h3>
+      <p>The technical calculator and some supplier evidence are in English. You can write your requirements in either language. Keep model numbers, ratings and standards as issued.</p>
       <p id="listingPayNote" style="display:none;color:var(--muted);font-size:.9rem;margin:0 0 12px"></p>
       <div data-jobs-rfq-pay="rfq" hidden style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px"></div>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px">Save the RFQ reference shown on this page after the request is stored. Use it in any follow-up.</p>
@@ -575,6 +577,7 @@
       qualified_by_payment: false
     };
   }
+  function tr(en,zh){ return window.TPChinaLocale ? (zh ? TPChinaLocale.translate(en,zh) : TPChinaLocale.text(en)) : en; }
   function runMatching(decision, note){
     var category=val("fld_category"), rating=val("fld_rating"), voltage=val("fld_voltage"), dest=val("fld_dest");
     var refNo = (document.getElementById('fld_ref') && document.getElementById('fld_ref').value) || '';
@@ -592,9 +595,9 @@
         html += '</div>';
       }
       if(qualified){
-        html += '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">Matched automatically. '+offered.length+' of these suppliers can be offered the lead, and never more than 5. Your name, email, and phone are not shown and are not sent from this page.</p>';
+        html += '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">'+esc(tr('Matched automatically. '+offered.length+' of these suppliers can be offered the lead, and never more than 5. Your name, email, and phone are not shown and are not sent from this page.', '已完成自动匹配。最多可向 '+offered.length+' 家候选供应商提供该询价，且不会超过 5 家。本页不显示、也不发送您的姓名、邮箱或电话。'))+'</p>';
       } else {
-        html += '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">Not offered. '+esc((reasons || []).join('; '))+' The research list is not a billed lead.</p>';
+        html += '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">'+esc(tr('Not offered.'))+' '+esc((reasons || []).map(function(r){return tr(r);}).join('; '))+' '+esc(tr('The research list is not a billed lead.'))+'</p>';
       }
       html += '<div style="font-size:1.1rem;font-weight:800;color:var(--ink);margin-bottom:4px">Potentially relevant manufacturers <span style="color:var(--muted);font-weight:600;font-size:.85rem">('+((matches || []).length)+')</span></div>'+
         '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">Matched from the source-backed TransformerPath census on category, reported rating/voltage and manufacturing geography. Match order is research completeness. It is not a ranking, not a score and not an endorsement. Availability and delivery dates have not been confirmed.</p>';
@@ -603,6 +606,7 @@
         return '<div style="padding:9px 12px;border-bottom:1px solid var(--border);font-size:.9rem"><a href="manufacturers/'+esc(m.slug)+'/" style="color:var(--accent);font-weight:700">'+esc(m.name)+'</a> <span style="color:var(--muted);font-size:.8rem">'+esc(m.country||'')+mva+kv+'</span><div style="font-size:.8rem;color:var(--muted);margin-top:2px">'+(m.reasons||[]).map(esc).join(' · ')+'</div></div>';
       }).join('');
       result.innerHTML=html; result.style.display='block';
+      if(window.TPChinaLocale) TPChinaLocale.refresh();
     }
     if(!window.TP_RFQ){ paint([]); return; }
     window.TP_RFQ.match({category:category,rating:rating,voltage:voltage,destination:dest}).then(paint).catch(function(){ paint([]); });
@@ -615,13 +619,13 @@
     var rating=val('fld_rating'), voltage=val('fld_voltage'), deadline=val('fld_deadline');
     var hasNumber=window.TPRfqLeads && (TPRfqLeads.mvaNumber(rating)>0 || TPRfqLeads.kvNumber(voltage)>0);
     var problems=[];
-    if(!hasNumber) problems.push('Enter a rating in MVA or kVA, or a voltage in kV.');
+    if(!hasNumber) problems.push(tr('Enter a rating in MVA or kVA, or a voltage in kV.'));
     if(window.TPRfqLeads){
       TPRfqLeads.dateErrors(deadline, val('fld_delivery_by'), new Date()).forEach(function(reason){
-        problems.push(reason.charAt(0).toUpperCase() + reason.slice(1) + '.');
+        problems.push(tr(reason.charAt(0).toUpperCase() + reason.slice(1) + '.', tr(reason+'.')));
       });
     }
-    if(!document.getElementById('fld_consent').checked) problems.push('Consent is required.');
+    if(!document.getElementById('fld_consent').checked) problems.push(tr('Consent is required.'));
     if(problems.length){ if(err){ err.style.display='block'; err.textContent=problems.join(' '); } return; }
     if(err) err.style.display='none';
     var stamp=document.getElementById('fld_consent_at'); if(stamp && !stamp.value) stamp.value=new Date().toISOString();
@@ -661,7 +665,7 @@
       try { if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', {}); } catch(_telemetryError) { /* Storage success does not depend on analytics. */ }
       runMatching(parts[2] || { qualified: false, reasons: ['The automatic check did not complete.'] }, parts[1] || {});
     }).catch(function(){
-      if(err){ err.style.display='block'; err.textContent='The RFQ was not stored. Nothing was confirmed. Try again or email hello@transformerpath.com.'; }
+      if(err){ err.style.display='block'; err.textContent=tr('The RFQ was not stored. Nothing was confirmed. Try again or email hello@transformerpath.com.'); }
       result.style.display='none';
     });
   });
@@ -674,5 +678,7 @@
 <script src="tp-feedback.js?v=8" defer></script>
 <script src="listing-payment.js"></script>
 <script src="jobs-rfq-pay.js"></script>
+<script src="/markets/china/strings.js?v=1" defer></script>
+<script src="/markets/china/locale.js?v=1" defer></script>
 </body>
 </html>
