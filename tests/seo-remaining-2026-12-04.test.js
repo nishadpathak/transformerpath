@@ -6,6 +6,9 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 const { collapse, uncutDescription, fitWindow } = require('../lib/seo-fit');
+function decodeAttr(s) {
+  return String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
 const { permanentMap } = require('../lib/site-redirects');
 const catalog = require('../lib/seo-catalog');
 
@@ -129,6 +132,24 @@ markets.concat(slugs.map(function (slug) { return 'applications/' + slug + '.htm
   if (plain.indexOf(desc) === 0 && desc.length < plain.length && /[A-Za-z0-9]/.test(plain.charAt(desc.length))) mid++;
 });
 check('market and application drafts do not stay mid-word', mid === 0, String(mid));
+
+let schemaMismatch = 0;
+markets.forEach(function (name) {
+  const rel = 'markets/' + name + '/index.html';
+  const html = fs.readFileSync(path.join(root, rel), 'utf8');
+  const meta = decodeAttr((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
+  const blocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
+  blocks.forEach(function (block) {
+    const body = block.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '');
+    let data;
+    try { data = JSON.parse(body); } catch (e) { return; }
+    if (!data || data['@type'] !== 'WebPage') return;
+    if (data.description !== meta) schemaMismatch++;
+    const lead = collapse(decodeAttr(((html.match(/<p\b[^>]*class=["'][^"']*\blead\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i) || [])[1] || '').replace(/<[^>]+>/g, ' ')));
+    if (uncutDescription(data.description, lead) !== collapse(data.description)) schemaMismatch++;
+  });
+});
+check('market JSON-LD descriptions match the meta and stay on a word', schemaMismatch === 0, String(schemaMismatch));
 
 if (failed) {
   console.error('SEO REMAINING CHECKS FAILED (' + failed + ')');

@@ -397,15 +397,16 @@ function page(app) {
   const faqQuestions = faq.length ? faq : [{ q: 'What should ' + app.title.replace(/^Transformers for /, '') + ' buyers look for?', a: app.guide.join(' ') }];
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faqQuestions.map(function (f) { return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) };
+  const pageDescription = app.slug === 'data-centres'
+    ? 'Dry-type, ester-filled and compact transformers for hyperscale and AI campuses, with evidenced suppliers, lead-time notes and a free RFQ path.'
+    : app.intro;
   const schema = '<script type="application/ld+json">' + JSON.stringify(faqSchema) + '</script>' +
-    '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: app.title, url: 'https://transformerpath.com/applications/' + app.slug + '.html', description: app.intro }) + '</script>';
+    '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: app.title, url: 'https://transformerpath.com/applications/' + app.slug + '.html', description: pageDescription }) + '</script>';
   const faqHtml = faqQuestions.map(function (f) { return '<div style="margin:12px 0"><b style="color:var(--ink)">' + esc(f.q) + '</b><p style="color:var(--text);margin:4px 0 0;line-height:1.7">' + esc(f.a) + '</p></div>'; }).join('');
 
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + esc(app.title) + ' | TransformerPath</title>' +
-    '<meta name="description" content="' + esc(app.slug === 'data-centres'
-      ? 'Dry-type, ester-filled and compact transformers for hyperscale and AI campuses, with evidenced suppliers, lead-time notes and a free RFQ path.'
-      : app.intro) + '">' +
+    '<meta name="description" content="' + esc(pageDescription) + '">' +
     '<link rel="canonical" href="https://transformerpath.com/applications/' + app.slug + '.html">' +
     '<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=5"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin><link rel="preconnect" href="https://www.google-analytics.com">' +
     '<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">' + schema +
