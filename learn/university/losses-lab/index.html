@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer Losses and Efficiency Lab | TransformerPath</title>
+<meta name="description" content="A free university lab on transformer loading, power factor and efficiency. Includes a printable worksheet and instructor rubric.">
+<link rel="canonical" href="https://transformerpath.com/learn/university/losses-lab/">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./lab.css">
+<script defer src="./lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lab</a>
+<header><div class="shell bar"><a class="brand" href="/"><img src="/brand/logo-horizontal.svg" width="200" height="42" alt="TransformerPath"></a><nav aria-label="Learn navigation"><a href="/learn/university/">University &amp; Training Path</a><a href="/learn.html">TP Learn</a></nav></div></header>
+<main class="shell" id="main" tabindex="-1">
+  <div class="print-brand"><img src="/brand/logo-horizontal.svg" width="158" height="33" alt="TransformerPath"></div>
+  <section class="hero">
+    <p class="eyebrow">University Lab 01 · Electrical Machines</p>
+    <h1>Same kVA. Different efficiency?</h1>
+    <p>Compare two loads on the same transformer. Predict what changes when power factor falls, then use the loss model to check your answer.</p>
+    <p class="tags">30 minutes · Paper or browser · No hardware or account</p>
+  </section>
+  <section class="panel" aria-labelledby="data">
+    <h2 id="data">1. Read the model</h2>
+    <p>A fictional single-phase 10 kVA transformer has <strong>120 W</strong> of constant core loss and <strong>240 W</strong> of winding loss at rated current. Assume sinusoidal steady state, fixed terminal voltage and frequency, fixed winding temperature, and no other losses. At fixed voltage, the load fraction <i>f</i> equals the fraction of rated current. Winding loss is approximated as <strong>240 × f² W</strong>.</p>
+    <dl class="formula"><dt>Output power in watts</dt><dd>Apparent load (kVA) × 1,000 × power factor</dd><dt>Efficiency in percent</dt><dd>Output power ÷ (output power + core loss + winding loss) × 100</dd></dl>
+    <p>Both loads are at <strong>5 kVA</strong>. Load A has power factor <strong>1.00</strong>; Load B has power factor <strong>0.80</strong>. Before calculating, predict whether B increases, decreases, or leaves unchanged the modelled winding loss and efficiency.</p>
+  </section>
+  <section class="panel" aria-labelledby="worksheet">
+    <h2 id="worksheet">2. Complete the worksheet</h2>
+    <p>Show the load fraction and loss calculation. Enter efficiencies to two decimal places. No answers are sent or saved by the lab.</p>
+    <dl class="print-sheet">
+      <dt>Load fraction and modelled winding loss (W)</dt><dd></dd>
+      <dt>Load A output (W) and efficiency (%)</dt><dd></dd>
+      <dt>Load B output (W) and efficiency (%)</dt><dd></dd>
+      <dt>Explain why the losses or efficiencies differ (or do not)</dt><dd></dd>
+      <dt>Extension: At what load fraction do core and winding losses balance?</dt><dd></dd>
+    </dl>
+    <div id="answer-controls" hidden>
+      <div class="inputs">
+        <label for="winding">Winding loss for either load (W)<input id="winding" type="number" inputmode="decimal" min="0" step="any"></label>
+        <label for="eff-a">Load A efficiency (%)<input id="eff-a" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
+        <label for="eff-b">Load B efficiency (%)<input id="eff-b" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
+      </div>
+      <button type="button" id="check">Check calculations</button>
+      <button type="button" id="reset">Reset</button>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </div>
+    <noscript><p>Work on paper. The model answers below work without JavaScript.</p></noscript>
+    <p>For marking, explain what would need to be measured or documented before applying this simplified result to a real transformer.</p>
+    <button type="button" id="print" hidden>Print student handout</button>
+  </section>
+  <section class="panel" id="instructors" aria-labelledby="instructor-title">
+    <h2 id="instructor-title">For instructors and independent learners</h2>
+    <details>
+      <summary>Model answer and 10-point marking guide</summary>
+      <p><strong>Model answer:</strong> Both loads use 5 ÷ 10 = 0.50 of rated current in this model. Winding loss is 240 × 0.50² = 60 W; total loss is 180 W. A delivers 5,000 W and has 96.53% efficiency. B delivers 4,000 W and has 95.69% efficiency. The lower power factor reduces useful real output at the same apparent load and fixed terminal voltage, so modelled efficiency falls while the estimated losses stay the same.</p>
+      <p><strong>Extension:</strong> Solve 240 × f² = 120, giving <i>f</i> ≈ 0.707, or about 70.7% of rated current in this model.</p>
+      <ol>
+        <li>Find the shared load fraction (1) and apply the square law to obtain winding loss (2).</li>
+        <li>Correct output power and efficiency for each case (4 total).</li>
+        <li>Explain lower real output at the same modelled losses (2).</li>
+        <li>Name one limitation, such as temperature, non-sinusoidal current, or added losses (1).</li>
+      </ol>
+      <p><strong>Classroom flow:</strong> 5 minutes to predict, 12 to calculate, 8 to discuss, 5 to review limitations. Prerequisites: VA vs. W, power factor, and single-phase transformer fundamentals.</p>
+    </details>
+    <p><strong>Teaching a class?</strong> This pilot is free. <a href="/contact.html#cForm">Ask about a faculty pilot</a> if you want to discuss additional graded cases or a faculty-led cohort. No institutional package or checkout is live.</p>
+  </section>
+  <section class="sources" aria-labelledby="sources">
+    <h2 id="sources">Background reading</h2>
+    <p><a href="https://www.nptel.ac.in/courses/108105155">IIT Kharagpur’s NPTEL Electrical Machines I</a> covers transformer fundamentals, loading and efficiency. The exercise data and rubric are original to TransformerPath. No affiliation or accreditation is implied.</p>
+    <p>This is a paper or browser exercise, not a procedure for testing energized equipment or accepting a transformer design.</p>
+  </section>
+</main>
+<footer class="shell"><nav aria-label="Site policies"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></nav></footer>
+</body>
+</html>
