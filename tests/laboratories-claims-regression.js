@@ -48,8 +48,8 @@ unsourced.forEach(function (lab) {
 
 const kema = labs.find(function (lab) { return lab.id === 'lab:kema-labs-arnhem'; });
 const kemaCard = card(kema.name);
-check('KEMA keeps its sourced voltage', kemaCard.indexOf(kema.max_voltage_kv + ' kV Peak') >= 0);
-check('KEMA keeps a sourced checkmark', kemaCard.indexOf('✓ Yes') >= 0);
+check('KEMA Arnhem does not restate a voltage the verified profile leaves blank', kema.max_voltage_kv == null && kemaCard.indexOf('kV Peak') < 0);
+check('KEMA Arnhem does not check an unsourced capability', kemaCard.indexOf('✓ Yes') < 0);
 
 const verifiedAccred = labs.filter(function (lab) {
   const body = String((lab.accreditation && lab.accreditation.body) || '');
