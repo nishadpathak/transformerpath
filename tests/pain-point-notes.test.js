@@ -64,10 +64,12 @@ check('RFQ carries the SST note and optional record fields',
   rfq.indexOf('name="sst_architecture"') !== -1 &&
   rfq.indexOf('name="sst_utility_standard"') !== -1 &&
   !/name="sst_architecture"[^>]*required/.test(rfq));
+const accountRecord = rfq.match(/var accountRecord\s*=\s*\{([\s\S]*?)\};/);
 check('SST answers are not saved onto the signed-in RFQ row',
-  rfq.indexOf('sst_architecture: val(') !== -1 &&
-  rfq.indexOf('saveRfq({') !== -1 &&
-  rfq.slice(rfq.indexOf('saveRfq({'), rfq.indexOf('});', rfq.indexOf('saveRfq({'))).indexOf('sst_') === -1);
+  rfq.includes('sst_architecture: val(') &&
+  /window\.TP\.saveRfq\(accountRecord\)/.test(rfq) &&
+  accountRecord && !/\bsst_/i.test(accountRecord[1]) &&
+  /\breference\s*:/.test(accountRecord[1]));
 
 const usa = fs.readFileSync('markets/usa/index.html', 'utf8');
 check('USA page has the dated 45X tracker and BAAJA checklist',
