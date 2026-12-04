@@ -85,7 +85,7 @@ function draftOf(rel) {
 const expect = {
   'directory.html': {
     title: 'Transformer directory: makers, labs, logistics | TransformerPath',
-    description: 'Sourced directory of transformer manufacturers, component suppliers, labs, repair firms and logistics, with an RFQ path. No scores or rankings.'
+    description: 'The transformer industry directory lists makers, labs, repair firms and logistics, with sourced records and an RFQ path. No scores or rankings are applied.'
   },
   'events.html': { title: 'Transformer industry events calendar | TransformerPath' },
   'verified.html': { title: 'Supplier verification | TransformerPath' },
