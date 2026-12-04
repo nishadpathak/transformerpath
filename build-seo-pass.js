@@ -66,6 +66,7 @@ function applyOne(file, item, fontFiles, cache) {
     schema.breadcrumbNode(item.self, item.crumbs)
   ]).concat(item.nodes || []);
   source = html.setGraph(source, schema.graph(nodes));
+  source = html.syncWebPageDescription(source, item.description);
   source = html.ensureCrumbs(source, item.crumbs);
   source = html.setRelated(source, relatedHtml(item.related));
   source = cwv.apply(source, relOf(file), DIST, cache, fontFiles);

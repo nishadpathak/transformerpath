@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 const { collapse, uncutDescription, fitWindow } = require('../lib/seo-fit');
+const seoHtml = require('../lib/seo-html');
 function decodeAttr(s) {
   return String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 }
@@ -150,6 +151,58 @@ markets.forEach(function (name) {
   });
 });
 check('market JSON-LD descriptions match the meta and stay on a word', schemaMismatch === 0, String(schemaMismatch));
+
+function webPageDescription(html) {
+  const blocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
+  let found = '';
+  blocks.forEach(function (block) {
+    const body = block.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '');
+    let data;
+    try { data = JSON.parse(body); } catch (e) { return; }
+    if (data && data['@type'] === 'WebPage' && data.description) found = data.description;
+  });
+  return found;
+}
+function fittedMeta(rel) {
+  const draft = draftOf(rel);
+  return fitWindow(draft.draftDesc, 140, 160, draft.padsDesc);
+}
+const mismatched = ['argentina', 'austria', 'brazil', 'bulgaria', 'canada', 'chile', 'colombia', 'czechia', 'egypt', 'finland', 'france', 'germany', 'india', 'indonesia', 'italy', 'japan', 'kuwait', 'mexico', 'netherlands', 'nigeria', 'norway', 'pakistan', 'peru', 'poland', 'romania', 'saudi-arabia', 'south-africa', 'south-korea', 'spain', 'sweden', 'taiwan', 'thailand', 'turkiye', 'uae', 'united-kingdom', 'uzbekistan', 'venezuela', 'vietnam'];
+let jsonLdGaps = 0;
+mismatched.forEach(function (name) {
+  const rel = 'markets/' + name + '/index.html';
+  const raw = fs.readFileSync(path.join(root, rel), 'utf8');
+  const fitted = fittedMeta(rel);
+  const published = seoHtml.syncWebPageDescription(raw, fitted);
+  const ld = webPageDescription(published);
+  if (ld !== fitted || fitted.length < 140 || fitted.length > 160) jsonLdGaps++;
+  if (name === 'germany' && (!/power…$/.test(fitted) || ld !== fitted)) jsonLdGaps++;
+});
+check('fitted market JSON-LD matches the meta, including the ellipsis', jsonLdGaps === 0, String(jsonLdGaps));
+['china', 'usa'].forEach(function (name) {
+  const rel = 'markets/' + name + '/index.html';
+  const raw = fs.readFileSync(path.join(root, rel), 'utf8');
+  const fitted = fittedMeta(rel);
+  const ld = webPageDescription(seoHtml.syncWebPageDescription(raw, fitted));
+  check(name + ' JSON-LD stays the complete meta', ld === fitted && /\.$/.test(fitted) && fitted.indexOf('…') === -1, fitted);
+});
+['australia', 'europe', 'gcc', 'north-america', 'south-america'].forEach(function (name) {
+  const rel = 'markets/' + name + '/index.html';
+  const file = path.join(root, rel);
+  if (!fs.existsSync(file)) return;
+  const raw = fs.readFileSync(file, 'utf8');
+  check(name + ' hub has no WebPage JSON-LD', webPageDescription(raw) === '' && webPageDescription(seoHtml.syncWebPageDescription(raw, 'unused')) === '');
+});
+let appGaps = 0;
+slugs.forEach(function (slug) {
+  const rel = 'applications/' + slug + '.html';
+  const raw = fs.readFileSync(path.join(root, rel), 'utf8');
+  if (!webPageDescription(raw)) return;
+  const fitted = fittedMeta(rel);
+  const ld = webPageDescription(seoHtml.syncWebPageDescription(raw, fitted));
+  if (ld !== fitted) appGaps++;
+});
+check('application WebPage JSON-LD matches the fitted meta', appGaps === 0, String(appGaps));
 
 if (failed) {
   console.error('SEO REMAINING CHECKS FAILED (' + failed + ')');
