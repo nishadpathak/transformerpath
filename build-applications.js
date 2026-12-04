@@ -344,18 +344,24 @@ const fmt = function (d) { try { return new Date(d).toLocaleDateString('en-GB', 
 
 function page(app) {
   const specialists = app.specialists || [];
+  const splitLabels = app.slug === 'data-centres';
+  const evidenceBadge = splitLabels
+    ? '<span data-record-kind="evidence-public" style="font-size:.7rem;font-weight:700;color:#dbeafe;background:rgba(37,99,235,.28);padding:1px 7px;border-radius:999px;border:1px solid rgba(147,197,253,.55);white-space:nowrap;flex:none">Evidence · public</span>'
+    : '<span style="font-size:.7rem;font-weight:700;color:var(--green);background:rgba(22,163,74,.14);padding:1px 7px;border-radius:999px;border:1px solid rgba(22,163,74,.3)">EVIDENCED</span>';
   const specHtml = specialists.length ? `
-    <h2 style="font-size:1.3rem;color:var(--ink);margin:34px 0 10px">Evidenced Application Specialists (${specialists.length})</h2>
-    <p style="font-size:.88rem;color:var(--muted);margin-bottom:18px">Manufacturers with documented supply track records, certified type tests, or confirmed production facilities for ${esc(app.title.replace(/^Transformers for /, ''))}.</p>
+    <h2 style="font-size:1.3rem;color:var(--ink);margin:34px 0 10px">${splitLabels ? 'Public evidence' : 'Evidenced Application Specialists'} (${specialists.length})</h2>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:18px">${splitLabels
+      ? 'Evidence · public. Each card cites a public manufacturer page. It is not an introduction and not a confirmed offer.'
+      : 'Manufacturers with documented supply track records, certified type tests, or confirmed production facilities for ' + esc(app.title.replace(/^Transformers for /, '')) + '.'}</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:30px">
       ${specialists.map(function (s) {
         const cslug = csl(s.name);
         const nameLink = cslug ? '<a href="../manufacturers/' + cslug + '/" style="color:var(--ink);text-decoration:none;font-weight:700">' + esc(s.name) + '</a>' : '<b style="color:var(--ink)">' + esc(s.name) + '</b>';
-        return '<div class="card" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between">' +
+        return '<div class="card"' + (splitLabels ? ' data-record-kind="evidence-public"' : '') + ' style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between">' +
           '<div>' +
             '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px">' +
               '<h3 style="font-size:1.04rem;margin:0">' + nameLink + '</h3>' +
-              '<span style="font-size:.7rem;font-weight:700;color:var(--green);background:rgba(22,163,74,.14);padding:1px 7px;border-radius:999px;border:1px solid rgba(22,163,74,.3)">EVIDENCED</span>' +
+              evidenceBadge +
             '</div>' +
             '<div style="font-size:.8rem;color:var(--muted);margin-bottom:8px">📍 ' + esc(s.country) + '</div>' +
             '<p style="font-size:.84rem;color:var(--text);line-height:1.5;margin:0 0 12px">' + esc(s.evidence) + '</p>' +
@@ -372,14 +378,17 @@ function page(app) {
   const manuf = makersFor(app.types);
   let mHtml = Object.keys(manuf).sort().map(function (region) {
     const grp = manuf[region];
-    return '<div class="mk-zone"><b style="color:var(--ink)">' + esc(region) + '</b> — ' + grp.length + ' group(s)' +
+    const intro = splitLabels ? '<span data-record-kind="introduction" style="font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--amber);border-radius:999px;padding:1px 7px;margin-right:6px">Introduction</span>' : '';
+    return '<div class="mk-zone">' + intro + '<b style="color:var(--ink)">' + esc(region) + '</b> — ' + grp.length + ' group(s)' +
       grp.map(function (gg) {
         return '<div style="margin:6px 0 0 10px"><span style="color:var(--muted);font-size:.9rem">' + esc(gg.flag || '') + ' <a href="../manufacturers/' + slugify(gg.country) + '.html" style="color:var(--accent)">' + esc(gg.country) + '</a></span>&nbsp;<span style="color:var(--muted);font-size:.8rem">' +
           gg.names.slice(0, 8).map(function (x) { return esc(x[0]); }).join(' · ') + (gg.names.length > 8 ? ' …' : '') + '</span></div>';
       }).join('') + '</div>';
   }).join('');
   const { componentSlugHref } = require('./lib/component-href');
-  const compHtml = app.components.map(function (s) { return '<a class="tpill" href="' + componentSlugHref('../', s) + '">' + esc(COMPONENTS[s] || s) + '</a>'; }).join(' ');
+  const compHtml = app.components.map(function (s) {
+    return '<a class="tpill" ' + (splitLabels ? 'data-record-kind="evidence-catalog" ' : '') + 'href="' + componentSlugHref('../', s) + '">' + esc(COMPONENTS[s] || s) + '</a>';
+  }).join(' ');
   const evHtml = eventsFor(app).map(function (ev) {
     return '<li style="margin:6px 0"><a href="' + esc(ev.u) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(ev.n) + '</a> <span style="color:var(--muted);font-size:.85rem">' + fmt(ev.s) + (ev.e && ev.e !== ev.s ? ' → ' + fmt(ev.e) : '') + ' · ' + esc(ev.c) + ', ' + esc(ev.co) + '</span></li>';
   }).join('') || '<li style="color:var(--muted)">No matches yet — check back, or submit an RFQ.</li>';
@@ -399,6 +408,7 @@ function page(app) {
     '<meta name="robots" content="index,follow"><link rel="stylesheet" href="../style.css?v=5"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin><link rel="preconnect" href="https://www.google-analytics.com">' +
     '<link rel="icon" type="image/svg+xml" href="../brand/favicon.svg">' + schema +
     '<style>.c-wrap{max-width:960px;margin:0 auto;padding:44px 20px 80px}.c-wrap h1{font-size:1.85rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem;max-width:760px}.c-wrap .mk-zone{margin:10px 0;padding:8px 12px;border-bottom:1px solid var(--border)}.c-wrap .tpill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.74rem;color:var(--text);margin:3px 4px 3px 0}</style>' +
+    '<link rel="stylesheet" href="../tp-nav.css?v=14">' +
     '</head>\n<body>\n' + HEAD + '\n<main class="c-wrap">' +
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../applications.html" style="color:var(--accent)">Applications</a> › ' + esc(app.title) + '</nav>' +
     '<h1>' + app.icon + ' ' + esc(app.title) + '</h1><p class="lead">' + esc(app.intro) + '</p>' +
@@ -407,9 +417,14 @@ function page(app) {
     app.guide.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' +
     specHtml +
     '<h2 style="font-size:1.25rem;color:var(--ink);margin-top:32px">Regional Manufacturing Base (General Transformer OEMs)</h2>' +
-    '<p style="font-size:.85rem;color:var(--muted)">General power and distribution transformer makers from the census across key markets. <i>Note: Standard transformer manufacturers do not necessarily produce specialized ' + esc(app.title.replace(/^Transformers for /, '')) + ' equipment without explicit factory certification.</i></p>' +
+    '<p style="font-size:.85rem;color:var(--muted)">' + (splitLabels
+      ? 'Introduction. These are directory names. A name here is not evidence that the maker builds this application, and it is not a confirmed offer. '
+      : '') + 'General power and distribution transformer makers from the census across key markets. <i>Note: Standard transformer manufacturers do not necessarily produce specialized ' + esc(app.title.replace(/^Transformers for /, '')) + ' equipment without explicit factory certification.</i></p>' +
     (mHtml || '<p style="color:var(--muted)">Use the directory to browse makers by country.</p>') +
-    '<h2 style="font-size:1.25rem;color:var(--ink);margin-top:26px">Related components</h2><div style="margin:4px 0 8px">' + compHtml + '</div>' +
+    (splitLabels ? '<h2 id="confirmed-offers" style="font-size:1.25rem;color:var(--ink);margin-top:26px">Confirmed offer</h2><p style="font-size:.88rem;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:16px">No confirmed offer is on file. A confirmed offer is a supplier reply to one request. Supplier replies are not wired to this page, so nothing here is an example offer.</p>' : '') +
+    '<h2 style="font-size:1.25rem;color:var(--ink);margin-top:26px">Related components</h2>' +
+    (splitLabels ? '<p style="font-size:.85rem;color:var(--muted);margin:0 0 8px">Evidence · catalog. Each link is a catalog page. It is not an introduction and not a confirmed offer.</p>' : '') +
+    '<div style="margin:4px 0 8px">' + compHtml + '</div>' +
     '<h2 style="font-size:1.25rem;color:var(--ink);margin-top:26px">Upcoming industry events</h2><ul style="padding-left:20px">' + evHtml + '</ul>' +
     '<h2 style="font-size:1.25rem;color:var(--ink);margin-top:26px">Frequently asked</h2>' + faqHtml +
     '<h2 style="font-size:1.25rem;color:var(--ink);margin-top:26px">Related knowledge</h2><div style="margin:4px 0 8px">' + (KNOWNOW[app.slug] || []).map(function (s) { return '<a class="tpill" href="../knowledge/' + s + '.html">' + esc(knowLabel(s)) + '</a>'; }).join(' ') + '</div>' +
