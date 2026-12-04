@@ -29,6 +29,13 @@ function serviceSlug(row) { return String(row && row.id || '').replace(/^srv:/, 
 
 const DATA = JSON.parse(fs.readFileSync('data/services.json', 'utf8'));
 const SERVICES = DATA.services || [];
+const DESIGN_FACET = 'independent-design';
+function hasDesignOfficeEvidence(row) {
+  const rating = row.design_office_example_kva;
+  return Number.isFinite(rating) && rating >= 250 && rating <= 50000
+    && (row.service_types || []).includes('Transformer design consulting')
+    && typeof row.verification_source === 'string' && /^https:\/\//.test(row.verification_source);
+}
 const { sourcedCardCount } = require('./lib/sourced-card-count');
 const provenanceStat = sourcedCardCount(SERVICES);
 
@@ -37,6 +44,7 @@ function render() {
     const copy = outreach.publicCopy(row);
     const id = tpmFor(serviceSlug(row));
     if (id) copy.permanent_id = id;
+    copy.independent_design_office = hasDesignOfficeEvidence(row);
     return copy;
   })));
   if (outreach.leaked(servJson)) throw new Error('outreach flag leaked into services.html');
@@ -138,18 +146,20 @@ ${HEAD}
       <select id="srvCountry" class="select-input">
         <option value="">All Countries</option>
       </select>
-      <select id="srvType" class="select-input">
+      <select id="srvType" class="select-input" aria-label="Service type">
         <option value="">All Service Types</option>
         <option value="Field Service">Field Service &amp; Assembly</option>
         <option value="Oil Processing">Oil Processing &amp; Vacuum</option>
         <option value="Winding">Winding Repair &amp; Rewind</option>
         <option value="Testing">On-Site Testing &amp; Diagnostics</option>
         <option value="Life Extension">Life Extension &amp; Retrofits</option>
+        <option value="${DESIGN_FACET}">Independent design offices (250 kVA–50 MVA)</option>
       </select>
       <button id="srvReset" class="btn btn-outline btn-sm">Reset</button>
     </div>
   </div>
 
+  <p id="design-offices" hidden style="color:var(--muted);font-size:.9rem">These offices publish a design or development example in the 250 kVA–50 MVA band. An example is not evidence of full-range capability, availability or approval for your specification.</p>
   <div id="srvGrid" class="srv-grid"></div>
 </main>
 
@@ -165,6 +175,11 @@ window.__TP_SERVICES__ = ${servJson};
   const typeSelect = document.getElementById('srvType');
   const resetBtn = document.getElementById('srvReset');
   const grid = document.getElementById('srvGrid');
+  const designNote = document.getElementById('design-offices');
+  const designFacet = '${DESIGN_FACET}';
+  if (new URLSearchParams(window.location.search).get('type') === designFacet) {
+    typeSelect.value = designFacet;
+  }
 
   // Populate countries
   const countries = [...new Set(data.map(d => d.country))].sort();
@@ -183,10 +198,13 @@ window.__TP_SERVICES__ = ${servJson};
     const q = (searchInput.value || '').toLowerCase().trim();
     const cVal = countrySelect.value;
     const tVal = typeSelect.value.toLowerCase();
+    designNote.hidden = tVal !== designFacet;
 
     const filtered = data.filter(d => {
       if (cVal && d.country !== cVal) return false;
-      if (tVal) {
+      if (tVal === designFacet) {
+        if (!d.independent_design_office) return false;
+      } else if (tVal) {
         const typesStr = (d.service_types || []).join(' ').toLowerCase();
         if (!typesStr.includes(tVal)) return false;
       }
@@ -225,6 +243,7 @@ window.__TP_SERVICES__ = ${servJson};
         '<div class="srv-loc">📍 ' + esc(loc) + '</div>' +
         '<div style="margin-bottom:8px">' + kv + mva + '</div>' +
         '<p style="color:var(--text);font-size:.9rem;line-height:1.5;margin:6px 0 12px">' + esc(d.description) + '</p>' +
+        (d.independent_design_office ? '<p style="font-size:.85rem;margin:4px 0 12px"><a href="' + esc(d.verification_source) + '" target="_blank" rel="noopener">Provider-published design evidence ↗</a></p>' : '') +
         '<div class="srv-types">' + typesHtml + '</div>' +
         '<div class="card-foot">' +
           (d.website ? '<a href="' + esc(d.website) + '" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Official Website ↗</a>' : '<span></span>') +
