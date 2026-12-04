@@ -56,6 +56,42 @@ const lae = json('data/machinery.json').machinery.find(function (row) { return r
 const baron = json('data/services.json').services.find(function (row) { return row.id === 'srv:baron-usa'; });
 check('blank city and country stay blank', mammoet.city === '' && mammoet.country === '' && deugro.city === '' && deugro.country === '' && kema.country === '' && georg.city === '' && tuboly.city === '' && tuboly.country === '' && lae.city === '' && lae.country === '' && baron.city === '' && baron.country === '');
 
+const serviceMammoet = json('data/services.json').services.find(function (row) { return row.id === 'srv:mammoet'; });
+const accessoryLae = json('data/accessories.json').suppliers.find(function (row) { return row.name === 'LAE S.r.l.'; });
+const laeMachine = json('data/machinery.json').machinery.find(function (row) { return row.id === 'mach:lae-vertical-winding-tov'; });
+const tubolyMachine = json('data/machinery.json').machinery.find(function (row) { return row.id === 'mach:tuboly-foil-winding-fmt'; });
+const georgMachine = json('data/machinery.json').machinery.find(function (row) { return row.id === 'mach:georg-slitting-sl'; });
+check('services Mammoet country is blank', serviceMammoet.country === '' && serviceMammoet.city === '');
+check('accessory LAE place is blank', accessoryLae.country === '' && accessoryLae.state === '' && accessoryLae.city === '');
+check('sibling product rows do not keep an unsourced place', laeMachine.country === '' && laeMachine.city === '' && tubolyMachine.country === '' && tubolyMachine.city === '' && georgMachine.city === '' && georgMachine.country === 'Germany');
+
+function indexed(slug) {
+  return json('data/directory-index.json').companies.find(function (row) { return row.slug === slug; });
+}
+function company(slug) {
+  return json('data/companies.json').companies.find(function (row) { return row.slug === slug; });
+}
+const indexMammoet = indexed('mammoet');
+const companyMammoet = company('mammoet');
+check('public Mammoet has no country or city', indexMammoet.country === '' && indexMammoet.headquarters === '' && companyMammoet.headquarters.country === '' && companyMammoet.headquarters.city === '');
+const indexDeugro = indexed('deugro') || indexed('deugro-group');
+const companyDeugro = company('deugro') || company('deugro-group');
+check('public deugro has no headquarters', indexDeugro.country === '' && indexDeugro.headquarters === '' && companyDeugro.headquarters.country === '' && companyDeugro.headquarters.city === '');
+const indexLae = indexed('lae-s-r-l');
+const companyLae = company('lae-s-r-l');
+check('public LAE has no city or country', indexLae.country === '' && indexLae.headquarters === '' && companyLae.headquarters.country === '' && companyLae.headquarters.city === '');
+const indexKema = indexed('kema-labs-arnhem');
+const companyKema = company('kema-labs-cesi-group-arnhem');
+check('public KEMA keeps Arnhem and no country', indexKema.country === '' && companyKema.headquarters.city === 'Arnhem' && companyKema.headquarters.country === '');
+check('pre-existing Mammoet and LAE pages remain', fs.existsSync(path.join(root, 'services/mammoet/index.html')) && fs.existsSync(path.join(root, 'accessories/lae-s-r-l/index.html')));
+
+const map = json('data/map-points.json');
+const mapText = JSON.stringify(map.items);
+check('map has no leftover Mammoet, LAE, deugro, or Tuboly place', !/Lugagnano|Lugo \(Ravenna\)|Dällikon|Kreuztal|Utrecht/.test(mapText) && !map.items.some(function (pin) { return pin.n === 'MAMMOET' && pin.c === 'UAE'; }) && !map.items.some(function (pin) { return pin.n === 'deugro group' || pin.n === 'deugro'; }));
+check('blank-country rows are unmapped', ['MAMMOET', 'Mammoet', 'deugro', 'LAE S.r.l.', 'Tuboly-Astronic AG'].every(function (name) {
+  return map.unmapped.rows.some(function (row) { return row.n === name && row.reason === 'no-country'; });
+}));
+
 const dyn = json('data/accessories.json').suppliers.find(function (row) { return row.slug === 'dynamic-ratings'; });
 check('Dynamic Ratings is Sussex, USA', dyn.city === 'Sussex' && dyn.country === 'USA' && dyn.description.indexOf('Melbourne') < 0);
 check('Kinectrics India page is still a different profile', fs.existsSync(path.join(root, 'laboratories/kinectrics-india-private-limited/index.html')));

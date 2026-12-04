@@ -2821,7 +2821,17 @@
     {
       "directory": "services",
       "name": "MAMMOET",
-      "country": "UAE",
+      "country": "",
+      "field": "country",
+      "label": "unknown",
+      "checked": "2026-12-04",
+      "source": "https://www.mammoet.com/about-us/",
+      "note": "The services stub had an unsourced UAE country. Official Mammoet pages fetched 4 Dec 2026 did not state a headquarters country. Left blank."
+    },
+    {
+      "directory": "services",
+      "name": "MAMMOET",
+      "country": "",
       "field": "city",
       "label": "unknown",
       "checked": "2026-10-20",
@@ -2831,7 +2841,7 @@
     {
       "directory": "services",
       "name": "MAMMOET",
-      "country": "UAE",
+      "country": "",
       "field": "website",
       "label": "unknown",
       "checked": "2026-10-20",
@@ -6487,9 +6497,66 @@
       "checked": "2026-12-04",
       "source": "https://www.lae-srl.com/",
       "note": "Official homepage fetched 4 Dec 2026 does not state a headquarters city. Left blank."
+    },
+    {
+      "directory": "machinery",
+      "name": "LAE TOV Series Vertical Winding Machine",
+      "country": "",
+      "field": "country",
+      "label": "unknown",
+      "checked": "2026-12-04",
+      "source": "https://www.lae-srl.com/",
+      "note": "Same official-page check as LAE S.r.l. Headquarters country was not stated. Left blank so the product row does not keep an unsourced country."
+    },
+    {
+      "directory": "machinery",
+      "name": "LAE TOV Series Vertical Winding Machine",
+      "country": "",
+      "field": "city",
+      "label": "unknown",
+      "checked": "2026-12-04",
+      "source": "https://www.lae-srl.com/",
+      "note": "Same official-page check as LAE S.r.l. Headquarters city was not stated. Left blank so the product row does not keep Lugo or Lugagnano."
+    },
+    {
+      "directory": "machinery",
+      "name": "Tuboly-Astronic FMT Foil Winding Machine",
+      "country": "",
+      "field": "country",
+      "label": "unknown",
+      "checked": "2026-12-04",
+      "source": "https://www.tuboly-astronic.ch/",
+      "note": "Same official-page check as Tuboly-Astronic AG. Headquarters country was not stated. Left blank."
+    },
+    {
+      "directory": "machinery",
+      "name": "Tuboly-Astronic FMT Foil Winding Machine",
+      "country": "",
+      "field": "city",
+      "label": "unknown",
+      "checked": "2026-12-04",
+      "source": "https://www.tuboly-astronic.ch/",
+      "note": "Same official-page check as Tuboly-Astronic AG. Headquarters city was not stated. Left blank."
+    },
+    {
+      "directory": "machinery",
+      "name": "GEORG precisioncut High-Precision Slitting Line",
+      "country": "Germany",
+      "field": "city",
+      "label": "unknown",
+      "checked": "2026-12-04",
+      "source": "https://www.georg.com/en/",
+      "note": "Same official-page check as Heinrich Georg. The pages say made in Germany and do not state a headquarters city. Left blank."
     }
   ],
   "distinct_host_prefixes": [
+    {
+      "directory": "machinery",
+      "names": ["Tuboly-Astronic AG", "Tuboly-Astronic FMT Foil Winding Machine"],
+      "checked": "2026-12-04",
+      "reason": "Two product lines of Tuboly-Astronic AG on the same official site. The 4 Dec 2026 homepage check did not state a headquarters, so both rows are blank rather than sharing an unsourced place.",
+      "source": "https://www.tuboly-astronic.ch/"
+    },
     {
       "directory": "manufacturers",
       "names": ["Getra", "GETRA Power"],
