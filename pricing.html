@@ -71,7 +71,7 @@ table.cmp .n { color:var(--border); }
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0d1b2e">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "TransformerPath Learning Access", "description": "Single-payment access to the TransformerPath transformer design course, interactive 3D models, IEC 60076 design calculator, test-report and rating-plate generators and the Design Engineer Track.", "brand": {"@type": "Organization", "name": "TransformerPath"}, "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "199", "highPrice": "1999", "offerCount": "3", "offers": [{"@type": "Offer", "name": "Learning", "price": "199", "priceCurrency": "USD", "description": "Individual learner — 1 seat"}, {"@type": "Offer", "name": "Engineering Pro", "price": "599", "priceCurrency": "USD", "description": "Engineering Pro — 1 seat"}, {"@type": "Offer", "name": "Engineering Team", "price": "1999", "priceCurrency": "USD", "description": "Engineering Team — up to 10 seats"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "TransformerPath Learning Access", "description": "Self-serve, 12-month access to the transformer design course and Design Engineer Track. Engineering Pro additionally includes engineering tools such as bill of materials, costing and report drafting.", "brand": {"@type": "Organization", "name": "TransformerPath"}, "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "199", "highPrice": "599", "offerCount": "2", "offers": [{"@type": "Offer", "name": "Learning", "price": "199", "priceCurrency": "USD", "description": "Individual learner — 1 seat"}, {"@type": "Offer", "name": "Engineering Pro", "price": "599", "priceCurrency": "USD", "description": "Engineering Pro — 1 seat"}]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Intel Pro", "description": "Intel Pro is coming soon. There is no checkout for this plan yet.", "brand": {"@type": "Organization", "name": "TransformerPath"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Verified Manufacturer", "description": "Verified Manufacturer is a $499 one-time payment that covers 12 months, with no auto-renewal. Identity and contact details checked. Not a product certification.", "brand": {"@type": "Organization", "name": "TransformerPath"}, "offers": {"@type": "Offer", "name": "Verified Manufacturer", "price": "499", "priceCurrency": "USD", "description": "$499 one-time payment · covers 12 months. No auto-renewal."}}</script>
     <link rel="stylesheet" href="/tp-nav.css?v=14">
@@ -227,20 +227,21 @@ table.cmp .n { color:var(--border); }
 
       <!-- PROFESSIONAL -->
       <div class="plan feat">
-        <span class="badge">Engineering Workspace</span>
+        <span class="badge">Engineering Tools</span>
         <h3>Engineering Pro</h3>
-        <p class="tag">Engineering workspace — BOM, costing, reports and the tools that are live</p>
+        <p class="tag">Engineering tools for materials, costing and report drafting</p>
         <div class="price">$599<small> / 12 months</small></div>
-        <div class="save">Everything in Learning, plus full engineering workspace:</div>
+        <div class="save">Everything in Learning, plus these tools:</div>
         <ul>
           <li><span class="ok">✓</span> Everything in Learning ($199 tier)</li>
           <li data-feature="bom_costing" data-delivery="built"><span class="plus">+</span> <b>BOM &amp; Active Material Costing</b> (copper, core steel, oil &amp; tank cost models)</li>
-          <li data-feature="pdf_reports" data-delivery="built"><span class="plus">+</span> <b>Automated PDF Engineering Reports</b> (formal calculation sheets &amp; client submittals)</li>
+          <li data-feature="pdf_reports" data-delivery="built"><span class="plus">+</span> <b>Automated PDF Engineering Reports</b> (calculation PDFs for engineering review)</li>
           <li data-feature="rating_plate" data-delivery="built"><span class="plus">+</span> <b>Rating Plate Generator</b> (nameplate drafting laid out per IEC 60076-1 / IEEE C57.12.00; a draft for your engineer to check, not certified)</li>
-          <li data-feature="test_report" data-delivery="built"><span class="plus">+</span> <b>Factory Test Report Generator</b> (routine &amp; type test report drafting; not a test certificate, and not certified)</li>
-          <li data-feature="country_adapter" data-delivery="built"><span class="plus">+</span> <b>Country Design Adapter</b> (auto-tune designs for 50/60 Hz, local standards &amp; grid codes)</li>
+          <li data-feature="test_report" data-delivery="built"><span class="plus">+</span> <b>Factory Test Report Generator</b> (formats entered routine-test results into draft PDFs; does not verify measurements or certify tests)</li>
+          <li data-feature="country_adapter" data-delivery="built"><span class="plus">+</span> <b>Country Design Adapter</b> (explores 50/60 Hz and local design assumptions; does not verify compliance)</li>
         </ul>
         <p class="roadmap">On the roadmap (not included yet): <span data-feature="saved_designs" data-delivery="coming_soon">Saved Designs &amp; Design History <span class="tp-soon">Coming soon</span></span>; <span data-feature="project_workspace" data-delivery="coming_soon">Project Workspace <span class="tp-soon">Coming soon</span></span>; <span data-feature="design_comparison" data-delivery="coming_soon">Side-by-Side Design Comparison <span class="tp-soon">Coming soon</span></span>.</p>
+        <p class="roadmap"><a href="/test-report-sample.pdf">Open the free test-report sample (PDF)</a> · <a href="/test-report.html">See the report generator</a>. It shows the report layout; it is not a certificate or a preview of every generator field.</p>
         <div class="tp-checkout-email"><a class="cta primary" id="ctaProfessional" href="/checkout/?product=engineering_pro" target="_blank" rel="noopener" data-track="learning_checkout_started" data-track-plan="Engineering Pro">Unlock Engineering Pro — $599 →</a></div>
         <div class="fine">Single payment · 12 months access · no auto-renewal · 1 engineer seat</div>
       </div>
@@ -248,15 +249,11 @@ table.cmp .n { color:var(--border); }
       <!-- Team -->
       <div class="plan">
         <h3>Engineering Team</h3>
-        <p class="tag">Team tools &amp; engineering workspace for manufacturers, EPCs and utilities</p>
+        <p class="tag">Planned offer for manufacturers, EPCs and utilities. Not available to purchase.</p>
         <div class="price">$1,999<small> / 12 months</small></div>
-        <div class="save">Everything in Engineering Pro, plus:</div>
-        <ul>
-          <li><span class="ok">✓</span> Everything in Engineering Pro workspace</li>
-        </ul>
+        <div class="save">Planned scope, not available now:</div>
         <p class="roadmap">On the roadmap (not included yet): <span data-feature="engineering_team_seats" data-delivery="coming_soon">Up to 10 team members on one plan <span class="tp-soon">Coming soon</span></span>; <span data-feature="shared_design_library" data-delivery="coming_soon">Shared team project workspace &amp; design library <span class="tp-soon">Coming soon</span></span>; <span data-feature="shared_access_link" data-delivery="coming_soon">A shared team access link <span class="tp-soon">Coming soon</span></span>; <span data-feature="team_rollout" data-delivery="coming_soon">Written team rollout guide <span class="tp-soon">Coming soon</span></span>.</p>
-        <p class="tp-soon" style="margin:12px 0 0">Coming soon. Shared team seats are not included yet. There is no checkout for Engineering Team.</p>
-        <div class="fine">Single payment · 12 months access · no auto-renewal</div>
+        <p class="tp-soon" style="margin:12px 0 0">Not available. There is no checkout or shared team access for Engineering Team.</p>
       </div>
 
     </div>
@@ -413,26 +410,26 @@ table.cmp .n { color:var(--border); }
       <div class="card" style="padding:16px;border-radius:12px"><b>Sponsorship</b><div style="color:var(--accent);font-weight:700;margin:4px 0">from $299</div><p style="color:var(--muted);font-size:.82rem;margin:0">Daily Intel sponsor, event spotlight, category/market sponsor, newsletter sponsor. Every placement is visibly SPONSORED — we never sell editorial conclusions.</p><a href="/sponsor.html" style="font-size:.8rem;font-weight:700;color:var(--accent)">Sponsor &rarr;</a></div>
     </div>
 
-    <div class="section-head" style="margin:30px 0 18px"><h2>Compare plans</h2><p>Every plan is self-serve. The difference is which tools are included and how many seats the plan covers.</p></div>
+    <div class="section-head" style="margin:30px 0 18px"><h2>Compare plans</h2><p>Learning and Engineering Pro are available now. Engineering Team is planned and has no checkout.</p></div>
     <div class="cmp-wrap">
       <table class="cmp">
-        <thead><tr><th>Feature</th><th>Learning<br>$199</th><th>Engineering Pro<br>$599</th><th>Engineering Team<br>$1,999</th></tr></thead>
+        <thead><tr><th>Feature</th><th>Learning<br>$199</th><th>Engineering Pro<br>$599</th></tr></thead>
         <tbody>
-          <tr><td>26-chapter design course, tutorial &amp; academy</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>10 interactive 3D component models + Grid Lab</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Live design calculator</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Design Engineer Track — Levels 1–4</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Saved Designs &amp; Design History <span class="tp-soon">Coming soon</span></td><td class="n">—</td><td class="y">Not yet</td><td class="y">Not yet</td></tr>
-          <tr><td>Project Workspace &amp; Client Files <span class="tp-soon">Coming soon</span></td><td class="n">—</td><td class="y">Not yet</td><td class="y">Not yet</td></tr>
-          <tr><td>BOM &amp; Active Material Costing</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Automated PDF Engineering Reports</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Rating Plate Generator (IEC/IEEE)</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Factory Test Report Generator</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Country Design Adapter (50/60 Hz, grid codes)</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
-          <tr><td>Side-by-side design comparison <span class="tp-soon">Coming soon</span></td><td class="n">—</td><td class="y">Not yet</td><td class="y">Not yet</td></tr>
-          <tr><td>Early access to new content &amp; tools</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>26-chapter design course, tutorial &amp; academy</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>10 interactive 3D component models + Grid Lab</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Live design calculator</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Design Engineer Track — Levels 1–4</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Saved Designs &amp; Design History <span class="tp-soon">Coming soon</span></td><td class="n">—</td><td class="y">Not yet</td></tr>
+          <tr><td>Project Workspace &amp; Client Files <span class="tp-soon">Coming soon</span></td><td class="n">—</td><td class="y">Not yet</td></tr>
+          <tr><td>BOM &amp; Active Material Costing</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Automated PDF Engineering Reports</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Rating Plate Generator (IEC/IEEE)</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Factory Test Report Generator</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Country Design Adapter (50/60 Hz and design assumptions)</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Side-by-side design comparison <span class="tp-soon">Coming soon</span></td><td class="n">—</td><td class="y">Not yet</td></tr>
+          <tr><td>Early access to new content &amp; tools</td><td class="n">—</td><td class="y">✓</td></tr>
           <tr><td>Seats included</td><td>1</td><td>1</td><td>Up to 10 <span class="tp-soon">Coming soon</span></td></tr>
-          <tr><td>Team rollout guide <span class="tp-soon">Coming soon</span></td><td class="n">—</td><td class="n">—</td><td class="n">Not yet</td></tr>
+          <tr><td>Team rollout guide <span class="tp-soon">Coming soon</span></td><td class="n">—</td><td class="n">—</td></tr>
         </tbody>
       </table>
     </div>
@@ -442,23 +439,23 @@ table.cmp .n { color:var(--border); }
       <details>
         <summary>Is this a subscription?</summary>
         <p><strong>Learning</strong> is a single $199 payment for 12 months of access. Checkout runs through Stripe; on return your access unlocks automatically in the browser you paid from, verified server-side.</p>
-        <p><strong>Engineering Pro</strong> and <strong>Engineering Team</strong> are single payments. They unlock everything on that plan for 12 months with no auto-renewal — if you want to continue afterwards, you purchase again.</p>
+        <p><strong>Engineering Pro</strong> is a single $599 payment for 12 months of access, with no auto-renewal. Engineering Team is not available to purchase.</p>
       </details>
       <details>
         <summary>Which plan should I pick?</summary>
-        <p>If you're learning on your own, Learning covers the entire course, the design calculator and the full Design Engineer Track — most people never need more than that. The public 3D explorers on the homepage are free for everyone. Engineering Pro adds the engineering workspace. Engineering Team is for a team sharing one plan.</p>
+        <p>If you're learning on your own, Learning covers the entire course, the design calculator and the full Design Engineer Track — most people never need more than that. The public 3D explorers on the homepage are free for everyone. Engineering Pro adds bill of materials and costing, engineering PDFs, rating-plate and routine-test report drafting, and the country adapter. Saved designs, project workspace and side-by-side comparisons are not included yet.</p>
       </details>
       <details>
         <summary>How do I access my plan after paying?</summary>
         <p>Checkout runs through Stripe. When you return to TransformerPath, your access is unlocked automatically in the browser you paid from — no account or password needed. If you switch devices or clear your browser data, open this page from the device you checked out on, or contact us and we'll help you recover access.</p>
       </details>
       <details>
-        <summary>How does the Engineering Team link work?</summary>
-        <p>After purchase you'll receive one shared link — send it to teammates and each of them unlocks the course in their own browser by opening it once. Shared seats are on the roadmap and are not included yet. There's no per-seat account setup on our side.</p>
+        <summary>Can my team buy shared access now?</summary>
+        <p>No. Engineering Team is planned; there is no checkout or shared team access. Learning and Engineering Pro are individual plans.</p>
       </details>
       <details>
         <summary>Can I try the 3D explorer before paying?</summary>
-        <p>Yes. The interactive construction explorer and the power-transformer 3D workstation are <strong>free to use</strong> — no account required. The <a href="/calculator.html">design calculator</a> stays usable on screen. Each browser can download one watermarked preview PDF; further PDF exports need a paid plan. Paid Learning, Engineering Pro, and Engineering Team plans unlock the design course, Design Engineer Track, and the deeper academy 3D tools.</p>
+        <p>Yes. The interactive construction explorer and the power-transformer 3D workstation are <strong>free to use</strong> — no account required. The <a href="/calculator.html">design calculator</a> stays usable on screen. Each browser can download one watermarked preview PDF; further PDF exports need a paid plan. Learning and Engineering Pro unlock the design course, Design Engineer Track, and the deeper academy 3D tools.</p>
       </details>
       <details>
         <summary>What is your refund policy?</summary>
