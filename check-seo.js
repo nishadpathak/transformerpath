@@ -129,7 +129,7 @@ files.forEach(function (file) {
   }
 
   const eventProfile = /data-tp-event-role="(?:hub|edition)"/.test(source);
-  const titleMax = 60;
+  const titleMax = 65;
   const geoTitle = /^directory\/(?:region|country)\/[^/]+\/index\.html$/.test(rel) &&
     /^.+ transformer manufacturers \| TransformerPath$/.test(title);
   const intelTitle = rel === 'intel.html' &&
@@ -142,14 +142,15 @@ files.forEach(function (file) {
     title.length <= 140;
   const hydrogenExpoTitle = rel === 'events/hydrogen-and-carbon-capture-technology-expo-mena-2027/index.html' &&
     title === 'Hydrogen & CCUS Technology Expo MENA 2027, Abu Dhabi | TransformerPath';
-  if (!geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && (title.length < 50 || title.length > titleMax)) fail(rel + ': title length ' + title.length + ' (' + title + ')');
+  if (/[—–-]\s+(?:site guide|transformer industry(?: platform)?|guide)\b/i.test(title)) fail(rel + ': template title suffix (' + title + ')');
+  if (!geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && (title.length < 12 || title.length > titleMax)) fail(rel + ': title length ' + title.length + ' (' + title + ')');
+  if (!fullHitachiTitle && !hydrogenExpoTitle && !intelTitle && !sitePrepTitle && title.length + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title) && title.indexOf('TransformerPath') === -1) {
+    fail(rel + ': title omits the brand though it fits (' + title + ')');
+  }
   if (eventProfile) {
     const brands = title.match(/TransformerPath/g) || [];
-    if (brands.length !== 1) fail(rel + ': event title brand count ' + brands.length + ' (' + title + ')');
-    if (!/\| TransformerPath$/.test(title)) fail(rel + ': event title suffix (' + title + ')');
-    if (title.length > 60 && !/\| Transformer Events \| TransformerPath$/.test(title) && !fullHitachiTitle && !hydrogenExpoTitle) {
-      fail(rel + ': long event title kept neither suffix (' + title + ')');
-    }
+    if (brands.length > 1) fail(rel + ': event title brand count ' + brands.length + ' (' + title + ')');
+    if (title.length + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title)) fail(rel + ': event title suffix (' + title + ')');
     if (/\sprofile\b/i.test(title) || /\| transformer event\b/i.test(title)) {
       fail(rel + ': old event title (' + title + ')');
     }

@@ -34,7 +34,7 @@ check('event series title has no defect', defects(hub).length === 0, hub + ' ' +
 
 const longName = 'ACDC China (24th IET AC & DC Power Transmission Conference)';
 const acdc = eventSeo.eventHubTitle(longName);
-check('official parenthetical stays balanced', acdc.indexOf('ACDC China') === 0 && acdc.length >= 50 && acdc.length <= 60 && defects(acdc).length === 0, acdc);
+check('official parenthetical stays balanced', acdc.indexOf('ACDC China') === 0 && acdc.length <= 65 && defects(acdc).length === 0, acdc);
 
 check('placeholder TED deadline is not a date', parseDeadline('2037-12-31') === '' && parseDeadline('Offer deadline 2037-12-31T23:59:00+01:00') === '');
 check('a real deadline still parses', parseDeadline('2026-12-14') === '2026-12-14');

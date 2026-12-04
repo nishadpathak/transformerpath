@@ -140,7 +140,8 @@ const inventory = Object.keys(groups).map(function (url) {
 ].forEach(function (extra) {
   const group = inventory.find(function (g) { return normUrl(g.url) === normUrl(extra.url); });
   if (!group || group.sites.some(function (s) { return s.name === extra.site.name; })) return;
-  extra.site.facility_id = 'fac:' + group.slug + ':' + slugify(extra.site.city || extra.site.name);
+  const place = slugify(extra.site.city || '');
+  extra.site.facility_id = 'fac:' + group.slug + ':' + (place || slugify(extra.site.country || extra.site.name));
   extra.site.brand_slug = group.slug;
   group.sites.push(extra.site);
   group.siteCount = group.sites.length;

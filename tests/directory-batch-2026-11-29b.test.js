@@ -45,7 +45,7 @@ let rus = null;
   }
 })(accessories);
 check('PPC keeps its brand name', ppc && ppc.name === 'PPC Insulators' && ppc.legal_note === 'Legal entity: PPC Austria Holding GmbH (FN 265930z).');
-check('Russelectric keeps its brand and the Siemens product page', rus && rus.name === 'Russelectric' && rus.website === 'https://www.siemens.com/en-us/products/russelectric/' && rus.legal_note === 'Part of Siemens Industry, Inc. since 1 Jan 2020.');
+check('Russelectric keeps its brand and the Siemens product page', rus && rus.name === 'Russelectric' && rus.website === 'https://www.siemens.com/en-us/products/russelectric/' && rus.legal_note === 'Acquired by Siemens in March 2019; part of Siemens Industry, Inc. since 1 Jan 2020.');
 
 if (failed) {
   console.error('DIRECTORY BATCH FAILED (' + failed + ')');

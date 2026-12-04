@@ -133,7 +133,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
 
   // Only controlled product dimensions, never form data, dynamic URLs,
   // source parameters, personal identifiers, or checkout reference IDs.
-  var DIMENSIONS = ('form tier plan country manufacturer category context book partner source kind region preset presets ' +
+  var DIMENSIONS = ('form tier plan country manufacturer category context book partner source kind region preset presets accessory laboratory logistics epc ' +
     'network paid used score reason pages cooldown_days outcome engaged checked currency value mode ' +
     'loadPercent faultType avr tap t1InService stageId stageName').split(' ');
   function track(name, props) {

@@ -527,7 +527,7 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
       (id ? '<p style="font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(id) + '">' + esc(id) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
       profileRecord(lab) +
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: lab.name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html'), omitVerified: providerOnly.has(slug) }) +
-      '</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
+      '</main>\n' + FOOT + '\n<script src="../../analytics.js" defer></script>\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
     if (lab.directory_publish === true && (outreach.leaked(htmlPage) || outreach.leakedPlace(htmlPage))) {
       throw new Error('outreach or place flag leaked into laboratory profile ' + slug);
     }
