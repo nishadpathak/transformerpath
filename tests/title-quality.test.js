@@ -3,7 +3,9 @@
  * The SEO pass may run long official names. It does not bolt on guide suffixes.
  */
 'use strict';
-const { titleKeepingCountry } = require('../lib/seo-fit');
+const fs = require('fs');
+const html = require('../lib/seo-html');
+const { titleKeepingCountry, presentTitle } = require('../lib/seo-fit');
 const eventSeo = require('../lib/event-seo');
 const { displayCountry, countryInPhrase } = require('../lib/country-display');
 const { parseDeadline } = require('../lib/deadline');
@@ -51,6 +53,18 @@ samples.forEach(function (title) {
 });
 check('a doubled template word is caught', defects('CORE Transformers transformers in the USA').indexOf('doubled') >= 0);
 check('an unmatched bracket is caught', defects('Blackhillock storage at 400 kV substation)').indexOf('unbalanced') >= 0);
+
+const kingsine = fs.readFileSync('laboratories/kingsine-electric-automation-co-ltd/index.html', 'utf8');
+const watts = fs.readFileSync('rental-emergency/watts-rental/index.html', 'utf8');
+const kingsineName = html.h1(kingsine);
+const wattsName = html.h1(watts);
+check('a laboratory heading drops event badges',
+  kingsineName === 'Kingsine Electric Automation Co., Ltd.' &&
+  presentTitle(kingsineName) === 'Kingsine Electric Automation Co., Ltd. | TransformerPath',
+  kingsineName);
+check('a rental heading drops the sourced label',
+  wattsName.indexOf('Sourced') < 0 && wattsName.indexOf('WATTS Rental') === 0,
+  wattsName);
 
 if (failed) {
   console.error('TITLE QUALITY FAILED (' + failed + ')');
