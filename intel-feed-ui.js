@@ -101,6 +101,7 @@
       (p.value ? '<span class="val">' + esc(p.value) + '</span>' : '') +
       '<span class="src">' + esc(p.sourceName || p.src) + '</span></div>' +
       '<div class="intel-actions">' +
+      (/^\/tenders\/[a-z0-9-]+\/$/.test(p.tenderRecordHref || '') ? '<a href="' + esc(p.tenderRecordHref) + '">View tender record</a>' : '') +
       '<a class="tp-x-post" href="' + esc(xPostHref(p.headline, intelCanonical(p.id))) + '" target="_blank" rel="noopener">Post on X</a>' +
       '<a class="tp-li-share-inline" data-linkedin-share data-url="' + esc(href) + '" href="' + esc('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(href)) + '" rel="noopener">LinkedIn</a>' +
       '<button type="button" class="intel-copy" data-copy="https://transformerpath.com/intel.html#p-' + esc(p.id) + '">Copy link</button>' +

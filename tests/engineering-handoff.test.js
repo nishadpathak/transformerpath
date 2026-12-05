@@ -191,3 +191,61 @@ test('RFQ receiver shows workbench review, retains exact numbers, and leaves ass
   assert.equal(parts,true);
   assert.equal(rendered,true);
 });
+
+function rfqBuilder(){
+  const rfq=readFileSync('rfq.html','utf8');
+  const start=rfq.indexOf('(function(){',rfq.indexOf('/* ====== TECHNICAL SPECIFICATION'));
+  const end=rfq.indexOf('\n</script>',start);
+  assert.ok(start>=0 && end>start);
+  const items={};
+  let copied='';
+  const el=id=>items[id]??={value:'',hidden:true,checked:false,textContent:'',style:{},listeners:{},
+    addEventListener(event,fn){this.listeners[event]=fn;},focus(){},scrollIntoView(){}};
+  runInNewContext(rfq.slice(start,end),{
+    document:{getElementById:el},
+    URLSearchParams,window:{location:{search:''}},
+    navigator:{clipboard:{writeText:async (value)=>{copied=value;}}},
+    fetch(){throw Error('Draft builder must not access the network');}
+  });
+  return {el, set(id,value){el(id).value=value;el(id).listeners.input?.();},copy:async()=>{await el('btnCopySpec').listeners.click();return copied;},
+    insert:()=>el('btnInsertSpec').listeners.click()};
+}
+test('RFQ preview and Copy never infer dielectric or withstand duty from nameplate values',async()=>{
+  const {el,set,copy}=rfqBuilder();
+  assert.equal(el('btnCopySpec').disabled,true);
+  for(const [id,value] of [['spec_rating','2000 kVA'],['spec_hv','34.5'],['spec_lv','2.4']])set(id,value);
+  for(const std of ['IEC 60076','IEEE C57','Both']){
+    set('spec_std',std);
+    const md=await copy();
+    assert.equal(el('specPreviewBox').textContent,md);
+    assert.match(md,/HV 33\.5 A \/ LV 481\.1 A/);
+    assert.match(md,/impedance: Not specified/);
+    assert.match(md,/HV bushing \/ terminal dielectric requirement: Not specified/);
+    assert.match(md,/withstand \(not calculated or assessed\): Not specified/);
+    assert.doesNotMatch(md,/170 \/ 200|60 kV|0\.33 kA|10\.0%/);
+  }
+  set('spec_lv','');
+  assert.equal(el('btnCopySpec').disabled,true);
+  assert.equal(el('btnInsertSpec').disabled,true);
+  assert.match(el('specPreviewBox').textContent,/Not calculated/);
+});
+test('RFQ Insert preserves sourced buyer inputs and earlier form notes without overwriting',async()=>{
+  const {el,set,copy,insert}=rfqBuilder();
+  for(const [id,value] of [['spec_rating','2000 kVA'],['spec_hv','34.5'],['spec_lv','2.4'],
+    ['spec_hw','200 kV BIL'],['spec_ht','150 kV BIL'],['spec_lw','45 kV BIL'],
+    ['spec_source','Austin Energy E-1462, 2015-11-06, §1.2.4']])set(id,value);
+  el('fld_details').value='Buyer notes';
+  const md=await copy();
+  assert.match(md,/HV winding dielectric requirement: 200 kV BIL/);
+  assert.match(md,/HV bushing \/ terminal dielectric requirement: 150 kV BIL/);
+  assert.match(md,/LV winding dielectric requirement: 45 kV BIL/);
+  assert.match(md,/§1\.2\.4/);
+  insert();
+  insert();
+  assert.equal(el('fld_details').value,'Buyer notes\n\n'+md);
+  set('spec_hw','');
+  assert.doesNotMatch(await copy(),/200 kV BIL/);
+  insert();
+  assert.match(el('specStatus').textContent,/earlier draft/);
+  assert.equal(el('fld_details').value,'Buyer notes\n\n'+md);
+});

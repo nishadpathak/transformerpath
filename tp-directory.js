@@ -33,11 +33,23 @@
     var href = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? '/claim-listing/' + slug + '/' : '/claim-listing/';
     return '<a class="btn btn-outline btn-sm claim-listing-link" href="' + esc(href) + '" data-claim-listing="1">Claim this listing</a>';
   }
+  var UNKNOWN_COUNTRY = 'Country not recorded';
+  var countriesByKey = Object.create(null);
+  var countryFacets = Object.create(null);
+  var kindFacets = Object.create(null);
+  var countryHtml = '';
+  var searchable = new WeakMap();
+
+  function listValues(value) {
+    return (Array.isArray(value) ? value : typeof value === 'string' ? value.split(/[;,]/) : [])
+      .filter(function (v) { return typeof v === 'string' && v.trim(); })
+      .map(function (v) { return v.trim(); });
+  }
   function countryKey(country) {
     var s = String(country || '').replace(/\s+/g, ' ').trim();
-    if (!s || s === '—' || s === '-' || s === '–') return s;
+    if (!s || /^[-–—]+$/.test(s) || /^(?:unknown|not stated|n\/a)$/i.test(s)) return UNKNOWN_COUNTRY;
     var map = { 'united states': 'USA', 'united states of america': 'USA', usa: 'USA', turkey: 'Türkiye', turkiye: 'Türkiye', 'türkiye': 'Türkiye', 'united arab emirates': 'UAE', uae: 'UAE', 'czech republic': 'Czechia', czechia: 'Czechia' };
-    return map[s.toLowerCase()] || s;
+    return Object.prototype.hasOwnProperty.call(map, s.toLowerCase()) ? map[s.toLowerCase()] : s;
   }
   function countrySortKey(name) {
     var n = String(name == null ? '' : name).trim().replace(/\s+/g, ' ');
@@ -74,82 +86,157 @@
     return typeof value === 'number' ? value : '—';
   }
 
+  function fetchJson(url) {
+    return fetch(url).then(function (response) {
+      if (!response.ok) throw new Error('Directory data unavailable');
+      return response.json();
+    });
+  }
+
   function load() {
-    Promise.all([
-      fetch('/data/directory-index.json').then(function (r) { return r.json(); }),
-      fetch('/data/site-stats.json').then(function (r) { return r.json(); }).catch(function () { return {}; }),
-      fetch('/data/company-availability.json').then(function (r) { return r.json(); }).catch(function () { return { companies: [] }; })
-    ]).then(function (pair) {
-        var j = pair[0];
-        STATS = pair[1] || {};
-        AVAIL = {};
-        ((pair[2] && pair[2].companies) || []).forEach(function (row) {
-          if (!row || !AVAIL_LABELS[row.availability]) return;
-          if (!/^https:\/\/\S+$/.test(String(row.availability_source || ''))) return;
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(String(row.availability_checked || ''))) return;
-          AVAIL[String(row.slug || '').trim().toLowerCase()] = row;
-        });
-        DATA = j && j.companies || [];
-        DATA.forEach(function (c) {
-          var row = c && c.slug ? AVAIL[String(c.slug).trim().toLowerCase()] : null;
-          if (!row) return;
-          c.availability = row.availability;
-          c.availability_source = row.availability_source;
-          c.availability_checked = row.availability_checked;
-        });
-        var params = new URLSearchParams(window.location.search);
-        if (params.get('q')) {
-          window.location.replace('/search.html?q=' + encodeURIComponent(params.get('q')));
-          return;
-        }
-        if (params.get('kind')) kind = params.get('kind');
-        if (params.get('country')) country = countryKey(params.get('country'));
-        if (params.get('minKv')) minKv = parseInt(params.get('minKv'), 10) || 0;
-        var landing = document.getElementById('dirLanding');
-        if (q && landing) landing.style.display = 'none';
-        render();
-      })
-      .catch(function () {
-        if (root && root.querySelector('.dir-list')) return;
-        if (root) root.innerHTML = '<p style="color:var(--muted)">The directory index could not be loaded. Refresh, or report this page.</p>';
+    if (!root) return;
+    readFilterUrl();
+    var priorQ = root.querySelector('#dirQ');
+    if (priorQ && priorQ.value && !q) q = priorQ.value;
+    if (priorQ) {
+      priorQ.value = q;
+      wire();
+      wired = true;
+    }
+    window.addEventListener('popstate', function () {
+      readFilterUrl();
+      render();
+    });
+    if (q) {
+      var status = root.querySelector('.dir-results-status');
+      if (status) status.textContent = 'Loading searchable directory records…';
+    }
+    fetchJson('/data/directory-index.json').then(function (j) {
+      if (!j || !Array.isArray(j.companies)) throw new Error('Invalid directory index');
+      DATA = j.companies.filter(function (c) { return c && typeof c === 'object'; });
+      DATA.forEach(function (c) {
+        var cc = countryKey(c.country);
+        countriesByKey[cc.toLowerCase()] = cc;
+        countryFacets[cc] = (countryFacets[cc] || 0) + 1;
+        kindFacets[c.kind] = (kindFacets[c.kind] || 0) + 1;
       });
+      countryHtml = countryOptions();
+      render();
+    }).catch(function () {
+      DATA = null;
+      var status = root.querySelector('.dir-results-status');
+      if (!status) {
+        status = document.createElement('p');
+        status.className = 'dir-results-status';
+        status.setAttribute('role', 'status');
+        root.prepend(status);
+      }
+      status.textContent = 'Search is unavailable. Any listings below are the unfiltered directory preview. Refresh to try again.';
+    });
+    // Optional counts and availability never delay basic search.
+    fetchJson('/data/site-stats.json').then(function (j) {
+      STATS = j || {};
+      if (DATA) render(true);
+    }).catch(function () {});
+    fetchJson('/data/company-availability.json').then(function (j) {
+      var rows = j && Array.isArray(j.companies) ? j.companies : [];
+      rows.forEach(function (row) {
+        if (!row || !AVAIL_LABELS[row.availability]) return;
+        if (!/^https:\/\/\S+$/.test(String(row.availability_source || ''))) return;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(row.availability_checked || ''))) return;
+        AVAIL[String(row.slug || '').trim().toLowerCase()] = row;
+      });
+      if (DATA) render(true);
+    }).catch(function () {});
+  }
+
+  function availabilityFor(c) {
+    if (c.kind !== 'manufacturer') return null;
+    return AVAIL[String(c.slug || '').trim().toLowerCase()] || null;
+  }
+
+  function normalizeSearch(value) {
+    return String(value == null ? '' : value).normalize('NFKD')
+      .replace(/\p{M}+/gu, '').toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .replace(/(\d)\s*(kva|mva|kv)\b/g, '$1 $2')
+      .replace(/\b(pad|pole)\s*mount(?:ed|ing)?\b/g, '$1 mount').trim();
   }
 
   function searchText(c) {
+    var cached = searchable.get(c);
+    if (cached !== undefined) return cached;
     var types = [];
     ['power', 'distribution', 'dry_type', 'special'].forEach(function (t) {
-      Object.keys(c.transformer_types && c.transformer_types[t] || {}).forEach(function (k) { if (k !== '__present') types.push(k.replace(/_/g, ' ')); });
+      var group = c.transformer_types && c.transformer_types[t] || {};
+      Object.keys(group).forEach(function (k) { if (k !== '__present' && group[k]) types.push(k); });
     });
-    var fac = (c.factories || []).map(function (f) { return (f.city + ' ' + f.country); }).join(' ');
-    return [
-      c.name, c.country, c.region, c.headquarters,
-      (c.product_codes || []).join(' '),               // raw coded types: PT, GSU, DT, CAST_RESIN, ...
-      (c.capability_labels || []).join(' '),           // human labels
-      types.join(' '),                                 // subtype keys: gsu, autotransformer, ...
-      c.voltage && c.voltage.value, c.mva && c.mva.value,
-      (c.certs || []).join(' '), fac
-    ].join(' ').toLowerCase();
+    var fac = (Array.isArray(c.factories) ? c.factories : []).filter(Boolean)
+      .map(function (f) { return [f.city, f.country].join(' '); }).join(' ');
+    var recordText = normalizeSearch([
+      c.name, c.country, c.region, c.headquarters, countryKey(c.country),
+      listValues(c.product_codes).join(' '), listValues(c.capability_labels).join(' '),
+      types.join(' '), c.voltage && c.voltage.value, c.mva && c.mva.value,
+      listValues(c.certs).join(' '), fac
+    ].join(' '));
+    cached = ' ' + recordText + ' ';
+    searchable.set(c, cached);
+    return cached;
   }
 
   // ── State ────────────────────────────────────────────────────────────────
   var q = '', kind = '', country = '', type = '', minKv = 0, evFilter = '', onlyMultiPlant = false, minComp = 0, shippableOnly = false, slotsOnly = false;
-  var AVAIL = {};
+  var AVAIL = Object.create(null);
   var AVAIL_LABELS = { available_now: 'Available now', remanufactured: 'Remanufactured', in_stock: 'In stock' };
   var AVAIL_PRICES = 'Featured $299/yr, Featured + Verified $699/yr, Component Sponsor $199/mo.';
   var wired = false;
   var PAGE_SIZE = 60, pageNumber = 1;
   var compare = {}; // id -> true
 
-  var STOPWORDS = { manufacturer:1, manufacturers:1, supplier:1, suppliers:1, company:1, companies:1, transformer:1, transformers:1, factory:1, factories:1, for:1, the:1, a:1, an:1, and:1, make:1, makers:1, of:1, in:1, with:1, need:1 };
+  var STOPWORDS = Object.assign(Object.create(null), { manufacturer:1, manufacturers:1, supplier:1, suppliers:1, company:1, companies:1, transformer:1, transformers:1, factory:1, factories:1, for:1, the:1, a:1, an:1, and:1, make:1, makers:1, of:1, in:1, with:1, need:1 });
+
+  var FILTER_KEYS = ['q', 'kind', 'country', 'type', 'minKv', 'evidence', 'multiPlant', 'shippable', 'slots', 'minComp'];
+  var TYPE_OPTIONS = ['power', 'distribution', 'dry_type', 'special'];
+  var VOLTAGE_OPTIONS = ['110', '220', '400', '765'];
+  function readFilterUrl() {
+    var p = new URLSearchParams(window.location.search);
+    q = p.get('q') || '';
+    kind = Object.prototype.hasOwnProperty.call(KIND_LABELS, p.get('kind')) ? p.get('kind') : '';
+    country = p.get('country') ? countryKey(p.get('country')) : '';
+    type = TYPE_OPTIONS.indexOf(p.get('type')) >= 0 ? p.get('type') : '';
+    minKv = VOLTAGE_OPTIONS.indexOf(p.get('minKv')) >= 0 ? Number(p.get('minKv')) : 0;
+    evFilter = Object.prototype.hasOwnProperty.call(EV, p.get('evidence')) ? p.get('evidence') : '';
+    onlyMultiPlant = p.get('multiPlant') === '1';
+    shippableOnly = p.get('shippable') === '1';
+    slotsOnly = p.get('slots') === '1';
+    minComp = p.get('minComp') === '70' ? 70 : 0;
+  }
+
+  function syncFilterUrl() {
+    var url = new URL(window.location.href);
+    var values = [q.trim(), kind, country, type, minKv, evFilter, onlyMultiPlant ? 1 : 0, shippableOnly ? 1 : 0, slotsOnly ? 1 : 0, minComp];
+    FILTER_KEYS.forEach(function (key, i) {
+      if (values[i]) url.searchParams.set(key, values[i]);
+      else url.searchParams.delete(key);
+    });
+    if (url.href !== window.location.href) {
+      try { window.history.replaceState(window.history.state, '', url.href); }
+      catch (e) { /* Filtering does not depend on the History API. */ }
+    }
+  }
 
   function applyFilters() {
-    var words = q.toLowerCase().split(/\s+/).filter(Boolean).filter(function (w) { return !STOPWORDS[w]; });
+    var normalized = normalizeSearch(q);
+    var mountTerms = normalized.match(/\b(?:pad|pole) mount\b/g) || [];
+    var words = normalized.split(' ').filter(Boolean);
+    var primaryWords = words.filter(function (w) { return !STOPWORDS[w]; });
+    words = primaryWords.length ? primaryWords : words;
     var hits = DATA.filter(function (c) {
       if (kind && c.kind !== kind) return false;
       if (country && countryKey(c.country) !== country) return false;
       if (evFilter && c.evidence !== evFilter) return false;
       if (onlyMultiPlant && (!c.factories || c.factories.length <= 1)) return false;
-      if (shippableOnly && !(c.kind === 'manufacturer' && AVAIL_LABELS[c.availability])) return false;
+      if (shippableOnly && !(c.kind === 'manufacturer' && availabilityFor(c))) return false;
       if (slotsOnly && !(c.open_production_slot || (c.production_slot && /^\d{4}-\d{2}-\d{2}$/.test(String(c.production_slot.date || ''))))) return false;
       var compScore = c.completeness_score != null ? c.completeness_score : (c.research_completeness ? Math.min(100, c.research_completeness * 15) : 40);
       if (minComp > 0 && compScore < minComp) return false;
@@ -164,13 +251,12 @@
       if (minKv > 0 && (!c.voltage || !c.voltage.num || c.voltage.num < minKv)) return false;
       if (words.length) {
         var haystack = searchText(c);
-        if (!words.every(function (w) { return haystack.indexOf(w) >= 0; })) return false;
+        if (!words.every(function (w) { return haystack.indexOf(' ' + w) >= 0; })) return false;
+        if (!mountTerms.every(function (term) { return haystack.indexOf(' ' + term + ' ') >= 0; })) return false;
       }
       return true;
     });
-    var pinned = [];
-    var rest = hits.slice();
-    return pinned.concat(rest);
+    return hits;
   }
 
   function evBadge(e) { return '<span class="ev-badge ' + (EV_CLASS[e] || 'ev-unknown') + '">' + esc(EV[e] || e) + '</span>'; }
@@ -218,14 +304,15 @@
   }
 
   function availabilityMark(c) {
-    if (!c || c.kind !== 'manufacturer' || !AVAIL_LABELS[c.availability]) return '';
+    var flag = availabilityFor(c);
+    if (!flag) return '';
     var slug = String(c.slug || '').trim().toLowerCase();
     var href = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? '/claim-listing/' + slug + '/' : '/claim-listing/';
-    return '<span class="avail-mark" data-availability="' + esc(c.availability) + '">' +
+    return '<span class="avail-mark" data-availability="' + esc(flag.availability) + '">' +
       '<span class="avail-badge" style="display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(245,166,35,.16);border:1px solid var(--amber);color:var(--ink)">' +
-      esc(AVAIL_LABELS[c.availability]) + '</span> ' +
-      '<a class="avail-source" href="' + esc(c.availability_source) + '" target="_blank" rel="noopener">Source</a> ' +
-      '<span class="avail-checked">checked ' + esc(c.availability_checked) + '</span> ' +
+      esc(AVAIL_LABELS[flag.availability]) + '</span> ' +
+      '<a class="avail-source" href="' + esc(flag.availability_source) + '" target="_blank" rel="noopener">Source</a> ' +
+      '<span class="avail-checked">checked ' + esc(flag.availability_checked) + '</span> ' +
       '<span class="avail-claim">Seller: <a class="avail-claim-link" href="' + esc(href) + '">claim this listing</a>. ' +
       esc(AVAIL_PRICES) + '</span></span>';
   }
@@ -247,15 +334,14 @@
     if (c.factories && c.factories.length) {
       specsHtml.push('<span class="kg-spec-pill fac">🏭 ' + c.factories.length + ' Plant' + (c.factories.length !== 1 ? 's' : '') + '</span>');
     }
-    if (c.certs && c.certs.length) {
-      specsHtml.push('<span class="kg-spec-pill">📜 ' + esc(c.certs.slice(0, 2).join(', ')) + '</span>');
-    }
+    var certs = listValues(c.certs);
+    if (certs.length) specsHtml.push('<span class="kg-spec-pill">📜 ' + esc(certs.slice(0, 2).join(', ')) + '</span>');
 
     var kindIcon = KIND_ICONS[c.kind] || '🏢';
     var kindText = KIND_LABELS[c.kind] || c.kind;
 
-    var flagged = !!(c.kind === 'manufacturer' && AVAIL_LABELS[c.availability]);
-    return '<div class="kg-card"' + (flagged ? ' data-shippable="1" data-availability="' + esc(c.availability) + '"' : '') + ' data-id="' + esc(c.id) + '">' +
+    var flag = availabilityFor(c);
+    return '<div class="kg-card"' + (flag ? ' data-shippable="1" data-availability="' + esc(flag.availability) + '"' : '') + ' data-id="' + esc(c.id) + '">' +
       '<div class="kg-card-check">' +
         '<input type="checkbox" aria-label="Compare ' + esc(c.name) + '" data-cmp="' + esc(c.id) + '"' + (selected ? ' checked' : '') + '>' +
       '</div>' +
@@ -265,13 +351,13 @@
           '<a class="kg-card-title" href="' + profileUrl(c) + '" data-track="directory_profile_click" data-track-entity="' + esc(c.name) + '" data-track-kind="' + esc(c.kind) + '" data-track-country="' + esc(c.country) + '">' + esc(c.name) + '</a>' +
           ((typeof TPEventBadges !== 'undefined' && TPEventBadges.htmlFor) ? TPEventBadges.htmlFor({ slug: c.slug, name: c.name }) : '') +
           '</span>' +
-          '<span class="kg-card-loc">' + esc(c.country) + (c.region ? ' · ' + esc(c.region) : '') + '</span>' +
+          '<span class="kg-card-loc">' + esc(countryKey(c.country)) + (c.region ? ' · ' + esc(c.region) : '') + '</span>' +
           '<span class="dir-tag" style="background:rgba(245,166,35,.12);border-color:var(--amber);color:var(--text);font-weight:700">' + kindIcon + ' ' + esc(kindText) + '</span>' +
           evBadge(c.evidence) +
           availabilityMark(c) +
         '</div>' +
         (specsHtml.length ? '<div class="kg-card-specs">' + specsHtml.join('') + '</div>' : '') +
-        '<div class="dir-tags">' + (c.capability_labels || []).slice(0, 6).map(function (l) { return '<span class="dir-tag">' + esc(l) + '</span>'; }).join('') + '</div>' +
+        '<div class="dir-tags">' + listValues(c.capability_labels).slice(0, 6).map(function (l) { return '<span class="dir-tag">' + esc(l) + '</span>'; }).join('') + '</div>' +
         '<div class="kg-comp-wrapper">' +
           '<span>Completeness: <b>' + compScore + '%</b></span>' +
           '<span class="kg-comp-bar"><span class="kg-comp-fill ' + compClass + '" style="width:' + compScore + '%"></span></span>' +
@@ -279,7 +365,7 @@
         '</div>' +
       '</div>' +
       '<div class="kg-card-actions">' +
-        '<a class="btn btn-amber btn-sm" href="/rfq.html?company=' + encodeURIComponent(c.name) + '" data-track="rfq_started_directory" data-track-entity="' + esc(c.name) + '">RFQ</a>' +
+        '<a class="btn btn-amber btn-sm" href="/rfq.html?company=' + encodeURIComponent(c.name) + '" data-track="rfq_started_directory" data-track-entity="' + esc(c.name) + '" aria-label="Start an RFQ with ' + esc(c.name) + ' as a supplier preference">Start RFQ</a>' +
         '<a class="btn btn-outline btn-sm" href="' + profileUrl(c) + '" data-track="directory_profile_click" data-track-entity="' + esc(c.name) + '">Profile →</a>' +
         (c.website ? '<a class="btn btn-outline btn-sm" href="' + esc(c.website) + '" target="_blank" rel="noopener" style="font-size:.72rem" data-track="official_website_click" data-track-entity="' + esc(c.name) + '">Site ↗</a>' : '') +
         claimListingLink(c) +
@@ -301,11 +387,12 @@
     var fallback = root.querySelector('.dir-more-note');
     if (fallback) fallback.remove();
     if (countEl) {
-      var label = hits.length ? 'Showing ' + (p.start + 1) + '–' + p.end + ' of ' + hits.length + ' matches' : 'No matches';
+      var label = hits.length === 1 ? 'Showing 1 of 1 match' :
+        hits.length ? 'Showing ' + (p.start + 1) + '–' + p.end + ' of ' + hits.length + ' matches' : 'No matches';
       if (countEl.textContent !== label) countEl.textContent = label;
     }
     list.innerHTML = hits.length ? hits.slice(p.start, p.end).map(cardHtml).join('') :
-      '<div class="card" style="text-align:center;padding:40px;color:var(--muted)"><h3>No matching entities found</h3><p style="margin:8px 0">Try relaxing your search terms or clearing the voltage/evidence filters.</p><button type="button" id="btnResetEmpty" class="btn btn-amber btn-sm">Clear All Filters</button></div>';
+      '<div class="card" style="text-align:center;padding:40px;color:var(--muted)"><h3>No matching entities found</h3><p style="margin:8px 0">Try a different company name, product or filter. No match here does not mean no supplier exists.</p><button type="button" id="btnResetEmpty" class="btn btn-amber btn-sm">Clear All Filters</button></div>';
     var controls = '<button type="button" class="btn btn-outline btn-sm" data-result-step="-1"' + (pageNumber === 1 ? ' disabled' : '') + '>Previous results</button>' +
       '<span>Page ' + pageNumber + ' of ' + p.pages + '</span>' +
       '<button type="button" class="btn btn-outline btn-sm" data-result-step="1"' + (pageNumber === p.pages ? ' disabled' : '') + '>Next results</button>';
@@ -322,35 +409,42 @@
     });
   }
 
-  function render(preservePage) {
-    if (!root) return;
-    if (preservePage !== true) pageNumber = 1;
-    var hits = applyFilters();
-    var facets = { countries: {}, kinds: {} };
-    DATA.forEach(function (c) {
-      var countryName = countryKey(c.country);
-      facets.countries[countryName] = (facets.countries[countryName] || 0) + 1;
-      facets.kinds[c.kind] = (facets.kinds[c.kind] || 0) + 1;
-    });
-    var countries = Object.keys(facets.countries).sort(compareCountries);
+  function countryOptions() {
+    var names = Object.keys(countryFacets).filter(function (name) { return name !== UNKNOWN_COUNTRY; }).sort(compareCountries);
+    var out = '<option value="">All Countries (' + names.length + ')</option>' + names.map(function (cc) {
+      return '<option value="' + esc(cc) + '">' + esc(cc) + ' (' + countryFacets[cc] + ')</option>';
+    }).join('');
+    if (countryFacets[UNKNOWN_COUNTRY]) out += '<option value="' + UNKNOWN_COUNTRY + '">' + UNKNOWN_COUNTRY + ' (' + countryFacets[UNKNOWN_COUNTRY] + ')</option>';
+    return out;
+  }
 
-    var typeOpts = ['power', 'distribution', 'dry_type', 'special'];
-    var typSel = '<option value="">All Transformer Types</option>' + typeOpts.map(function (t) {
+  function syncControl(id, value) {
+    var el = document.getElementById(id);
+    if (el && el.value !== value) el.value = value;
+  }
+
+  function render(preservePage) {
+    if (!root || !DATA) return;
+    if (preservePage !== true) pageNumber = 1;
+    country = country ? countriesByKey[country.toLowerCase()] || '' : '';
+    var hits = applyFilters();
+
+    var typSel = '<option value="">All Transformer Types</option>' + TYPE_OPTIONS.map(function (t) {
       return '<option value="' + t + '"' + (type === t ? ' selected' : '') + '>' + t.replace(/_/g, ' ').replace(/^./, function (ch) { return ch.toUpperCase(); }) + '</option>';
     }).join('');
 
     var tabsConfig = [
       { key: '', label: '🌐 All Ecosystem', count: DATA.length },
-      { key: 'manufacturer', label: '⚡ Manufacturers', count: (typeof STATS.manufacturers === 'number' ? STATS.manufacturers : (facets.kinds.manufacturer || 0)), headline: manufacturerHeadline() },
-      { key: 'component_supplier', label: '🧩 Components & Materials', count: facets.kinds.component_supplier || 0 },
-      { key: 'service_repair', label: '🛠️ Service & Repair', count: facets.kinds.service_repair || 0 },
-      { key: 'transport_logistics', label: '🚢 Logistics', count: facets.kinds.transport_logistics || 0 },
-      { key: 'testing_laboratory', label: '🔬 Testing Labs', count: facets.kinds.testing_laboratory || 0 },
-      { key: 'machinery_manufacturer', label: '⚙️ Machinery', count: facets.kinds.machinery_manufacturer || 0 },
-      { key: 'industry_association', label: '🏛️ Associations', count: facets.kinds.industry_association || 0 },
-      { key: 'education_provider', label: '🎓 Education', count: facets.kinds.education_provider || 0 },
-      { key: 'buyer_procurement', label: '🏢 Buyers', count: facets.kinds.buyer_procurement || 0 },
-      { key: 'media_publication', label: '📰 Media', count: facets.kinds.media_publication || 0 }
+      { key: 'manufacturer', label: '⚡ Manufacturers', count: (typeof STATS.manufacturers === 'number' ? STATS.manufacturers : (kindFacets.manufacturer || 0)), headline: manufacturerHeadline() },
+      { key: 'component_supplier', label: '🧩 Components & Materials', count: kindFacets.component_supplier || 0 },
+      { key: 'service_repair', label: '🛠️ Service & Repair', count: kindFacets.service_repair || 0 },
+      { key: 'transport_logistics', label: '🚢 Logistics', count: kindFacets.transport_logistics || 0 },
+      { key: 'testing_laboratory', label: '🔬 Testing Labs', count: kindFacets.testing_laboratory || 0 },
+      { key: 'machinery_manufacturer', label: '⚙️ Machinery', count: kindFacets.machinery_manufacturer || 0 },
+      { key: 'industry_association', label: '🏛️ Associations', count: kindFacets.industry_association || 0 },
+      { key: 'education_provider', label: '🎓 Education', count: kindFacets.education_provider || 0 },
+      { key: 'buyer_procurement', label: '🏢 Buyers', count: kindFacets.buyer_procurement || 0 },
+      { key: 'media_publication', label: '📰 Media', count: kindFacets.media_publication || 0 }
     ].filter(function (t) { return t.key === '' || t.count > 0; });
 
     var existingControls = root.querySelector('.dir-controls');
@@ -372,32 +466,29 @@
         } else if (p.hasAttribute('data-set-mincomp')) {
           p.classList.toggle('on', minComp === parseInt(p.getAttribute('data-set-mincomp'), 10));
         }
+        p.setAttribute('aria-pressed', String(p.classList.contains('on')));
       });
 
       // Update ecosystem tabs
       var tabBtns = root.querySelectorAll('.kg-tab-btn');
       tabBtns.forEach(function (tb) {
-        tb.classList.toggle('active', tb.getAttribute('data-set-kind') === kind);
+        var active = tb.getAttribute('data-set-kind') === kind;
+        tb.classList.toggle('active', active);
+        tb.setAttribute('aria-pressed', String(active));
       });
 
-      // Update input and select values only if out of sync and not currently focused
-      var elQ = document.getElementById('dirQ');
-      if (elQ && document.activeElement !== elQ && elQ.value !== q) elQ.value = q;
+      syncControl('dirQ', q);
       var elC = document.getElementById('dirCountry');
-      if (elC && document.activeElement !== elC) {
-        if (elC.options.length !== countries.length + 1) {
-          elC.innerHTML = '<option value="">All Countries (' + countries.length + ')</option>' + countries.map(function (cc) {
-            return '<option value="' + esc(cc) + '"' + (country === cc ? ' selected' : '') + '>' + esc(cc) + ' (' + facets.countries[cc] + ')</option>';
-          }).join('');
-        } else if (elC.value !== country) elC.value = country;
+      if (elC && !elC.hasAttribute('data-directory-countries-ready')) {
+        elC.innerHTML = countryHtml;
+        elC.setAttribute('data-directory-countries-ready', '1');
       }
-      var elT = document.getElementById('dirType');
-      if (elT && document.activeElement !== elT && elT.value !== type) elT.value = type;
-      var elK = document.getElementById('dirKv');
-      if (elK && document.activeElement !== elK && elK.value !== String(minKv)) elK.value = String(minKv);
-      var elE = document.getElementById('dirEv');
-      if (elE && document.activeElement !== elE && elE.value !== evFilter) elE.value = evFilter;
-
+      syncControl('dirCountry', country);
+      syncControl('dirType', type);
+      syncControl('dirKv', String(minKv));
+      syncControl('dirEv', evFilter);
+      var allBadge = root.querySelector('[data-set-kind=""] .badge-cnt');
+      if (allBadge) allBadge.textContent = DATA.length;
       renderResults(hits);
 
       if (!wired) { wire(); wired = true; }
@@ -432,7 +523,7 @@
       // Main search & dropdown filter bar
       '<div class="dir-controls">' +
         '<input id="dirQ" type="search" aria-label="Search the supplier directory" placeholder="Company, product or capability (e.g. pressboard, OLTC, 400 kV)" value="' + esc(q) + '">' +
-        '<select id="dirCountry" aria-label="Filter by country"><option value="">All Countries (' + countries.length + ')</option>' + countries.map(function (cc) { return '<option value="' + esc(cc) + '"' + (country === cc ? ' selected' : '') + '>' + esc(cc) + ' (' + facets.countries[cc] + ')</option>'; }).join('') + '</select>' +
+        '<select id="dirCountry" aria-label="Filter by country" data-directory-countries-ready="1">' + countryHtml + '</select>' +
         '<select id="dirType" aria-label="Filter by transformer type">' + typSel + '</select>' +
         '<select id="dirKv" aria-label="Filter by minimum voltage class"><option value="0">Any Voltage Class</option><option value="110"' + (minKv===110?' selected':'') + '>110 kV+ (HV)</option><option value="220"' + (minKv===220?' selected':'') + '>220 kV+ (HV)</option><option value="400"' + (minKv===400?' selected':'') + '>400 kV+ (EHV)</option><option value="765"' + (minKv===765?' selected':'') + '>765 kV+ (UHV)</option></select>' +
         '<select id="dirEv" aria-label="Filter by evidence level"><option value="">Any Evidence Level</option><option value="CONFIRMED"' + (evFilter==='CONFIRMED'?' selected':'') + '>Confirmed</option><option value="COMPANY_REPORTED"' + (evFilter==='COMPANY_REPORTED'?' selected':'') + '>Company Reported</option><option value="INFERRED"' + (evFilter==='INFERRED'?' selected':'') + '>Inferred</option><option value="UNKNOWN"' + (evFilter==='UNKNOWN'?' selected':'') + '>Unknown</option></select>' +
@@ -464,11 +555,11 @@
       // Floating bottom comparison dock
       '<div id="tpCmpDock" class="tp-cmp-dock"></div>';
 
+    syncControl('dirCountry', country);
     renderResults(hits);
     renderCompare();
     renderCmpDock();
-    wire();
-    wired = true;
+    if (!wired) { wire(); wired = true; }
   }
 
   function renderCmpDock() {
@@ -527,18 +618,18 @@
         '<th style="width:180px;background:var(--navy);color:#fff">Field</th>' + rows.map(function (c) { return '<th style="background:var(--navy);color:#fff">' + esc(c.name.slice(0, 32)) + '</th>'; }).join('') +
         '</tr></thead><tbody>' +
         '<tr><td>Entity Classification</td>' + rows.map(function (c) { return '<td><span class="dir-tag" style="font-weight:700">' + (KIND_ICONS[c.kind]||'') + ' ' + esc(KIND_LABELS[c.kind] || c.kind) + '</span></td>'; }).join('') + '</tr>' +
-        '<tr><td>Country / Location</td>' + rows.map(function (c) { return '<td>' + esc(c.country) + (c.region ? ' (' + esc(c.region) + ')' : '') + '</td>'; }).join('') + '</tr>' +
+        '<tr><td>Country / Location</td>' + rows.map(function (c) { return '<td>' + esc(countryKey(c.country)) + (c.region ? ' (' + esc(c.region) + ')' : '') + '</td>'; }).join('') + '</tr>' +
         '<tr><td>Reported Max Voltage</td>' + rows.map(function (c) { return '<td>' + evBadge(c.capability_evidence && c.capability_evidence.voltage) + ' <b>' + esc(c.voltage && c.voltage.value || '—') + '</b></td>'; }).join('') + '</tr>' +
         '<tr><td>Reported Power / Rating</td>' + rows.map(function (c) { return '<td>' + evBadge(c.capability_evidence && c.capability_evidence.mva) + ' <b>' + esc(c.mva && c.mva.value || '—') + '</b></td>'; }).join('') + '</tr>' +
-        '<tr><td>Capabilities / Products</td>' + rows.map(function (c) { return '<td>' + (c.capability_labels || []).slice(0, 5).join(', ') + '</td>'; }).join('') + '</tr>' +
-        '<tr><td>Documented Standards</td>' + rows.map(function (c) { return '<td>' + esc((c.certs || []).join(', ') || '—') + '</td>'; }).join('') + '</tr>' +
+        '<tr><td>Capabilities / Products</td>' + rows.map(function (c) { return '<td>' + esc(listValues(c.capability_labels).slice(0, 5).join(', ')) + '</td>'; }).join('') + '</tr>' +
+        '<tr><td>Documented Standards</td>' + rows.map(function (c) { return '<td>' + esc(listValues(c.certs).join(', ') || '—') + '</td>'; }).join('') + '</tr>' +
         '<tr><td>Manufacturing Facilities</td>' + rows.map(function (c) { return '<td>🏭 ' + c.factories.length + ' recorded plant(s)</td>'; }).join('') + '</tr>' +
-        '<tr><td>Shippable units</td>' + rows.map(function (c) { return '<td>' + esc(AVAIL_LABELS[c.availability] || '—') + '</td>'; }).join('') + '</tr>' +
+        '<tr><td>Shippable units</td>' + rows.map(function (c) { return '<td>' + esc(AVAIL_LABELS[(availabilityFor(c) || {}).availability] || '—') + '</td>'; }).join('') + '</tr>' +
         '<tr><td>Profile Completeness</td>' + rows.map(function (c) {
           var score = (c.completeness_score != null ? c.completeness_score : (c.research_completeness ? Math.min(100, c.research_completeness * 15) : 40));
           return '<td><b>' + score + '%</b> (' + esc(c.provenance_type || 'Not stated') + ')</td>';
         }).join('') + '</tr>' +
-        '<tr><td>Direct Action</td>' + rows.map(function (c) { return '<td><a class="btn btn-amber btn-sm" href="/rfq.html?company=' + encodeURIComponent(c.name) + '">Submit RFQ</a></td>'; }).join('') + '</tr>' +
+        '<tr><td>Direct Action</td>' + rows.map(function (c) { return '<td><a class="btn btn-amber btn-sm" href="/rfq.html?company=' + encodeURIComponent(c.name) + '" aria-label="Start an RFQ with ' + esc(c.name) + ' as a supplier preference">Start RFQ</a></td>'; }).join('') + '</tr>' +
         '</tbody></table>' +
       '</div>';
 
@@ -549,23 +640,27 @@
   }
 
   function wire() {
+    function changeFilters() {
+      syncFilterUrl();
+      render();
+    }
     var elQ = document.getElementById('dirQ');
     var set = function (node, fn) { if (node) node.addEventListener('change', fn); };
-    if (elQ) elQ.addEventListener('input', function () { q = elQ.value; render(); });
-    set(document.getElementById('dirCountry'), function (e) { country = e.target.value; render(); });
-    set(document.getElementById('dirType'), function (e) { type = e.target.value; render(); });
-    set(document.getElementById('dirKv'), function (e) { minKv = parseInt(e.target.value, 10) || 0; render(); });
-    set(document.getElementById('dirEv'), function (e) { evFilter = e.target.value; render(); });
+    if (elQ) elQ.addEventListener('input', function () { q = elQ.value; changeFilters(); });
+    set(document.getElementById('dirCountry'), function (e) { country = e.target.value; changeFilters(); });
+    set(document.getElementById('dirType'), function (e) { type = e.target.value; changeFilters(); });
+    set(document.getElementById('dirKv'), function (e) { minKv = parseInt(e.target.value, 10) || 0; changeFilters(); });
+    set(document.getElementById('dirEv'), function (e) { evFilter = e.target.value; changeFilters(); });
 
     var clr = document.getElementById('dirClear');
     function resetFilters() {
-      q = ''; kind = ''; country = ''; type = ''; minKv = 0; evFilter = ''; onlyMultiPlant = false; shippableOnly = false; minComp = 0;
+      q = ''; kind = ''; country = ''; type = ''; minKv = 0; evFilter = ''; onlyMultiPlant = false; shippableOnly = false; slotsOnly = false; minComp = 0;
       var elQ = document.getElementById('dirQ'); if (elQ) elQ.value = '';
       var elC = document.getElementById('dirCountry'); if (elC) elC.value = '';
       var elT = document.getElementById('dirType'); if (elT) elT.value = '';
       var elK = document.getElementById('dirKv'); if (elK) elK.value = '0';
       var elE = document.getElementById('dirEv'); if (elE) elE.value = '';
-      render();
+      changeFilters();
       if (elQ) elQ.focus();
     }
     if (clr) clr.addEventListener('click', resetFilters);
@@ -575,7 +670,7 @@
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         kind = tab.getAttribute('data-set-kind');
-        render();
+        changeFilters();
       });
     });
 
@@ -585,7 +680,7 @@
       p.addEventListener('click', function () {
         var v = parseInt(p.getAttribute('data-set-minkv'), 10);
         minKv = (minKv === v) ? 0 : v;
-        render();
+        changeFilters();
       });
     });
 
@@ -594,7 +689,7 @@
       p.addEventListener('click', function () {
         var c = parseInt(p.getAttribute('data-set-mincomp'), 10);
         minComp = (minComp === c) ? 0 : c;
-        render();
+        changeFilters();
       });
     });
 
@@ -603,7 +698,7 @@
       p.addEventListener('click', function () {
         var e = p.getAttribute('data-set-ev');
         evFilter = (evFilter === e) ? '' : e;
-        render();
+        changeFilters();
       });
     });
 
@@ -611,7 +706,7 @@
     togglePills.forEach(function (p) {
       p.addEventListener('click', function () {
         onlyMultiPlant = !onlyMultiPlant;
-        render();
+        changeFilters();
       });
     });
 
@@ -619,13 +714,13 @@
     shipPills.forEach(function (p) {
       p.addEventListener('click', function () {
         shippableOnly = !shippableOnly;
-        render();
+        changeFilters();
       });
     });
     root.querySelectorAll('[data-toggle="slots"]').forEach(function (p) {
       p.addEventListener('click', function () {
         slotsOnly = !slotsOnly;
-        render();
+        changeFilters();
       });
     });
 
@@ -633,6 +728,7 @@
     root.addEventListener('change', function (e) {
       var t = e.target.getAttribute && e.target.getAttribute('data-cmp');
       if (t) {
+        if (!DATA) { e.target.checked = false; return; }
         var msg = document.getElementById('dirCompareStatus');
         if (e.target.checked && !compare[t] && Object.keys(compare).filter(function (id) { return compare[id]; }).length >= 5) {
           e.target.checked = false;

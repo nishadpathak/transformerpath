@@ -139,8 +139,8 @@
   <div class="container" style="max-width:920px">
     <div class="section-head" style="margin-bottom:28px">
       <h1>RFQ Board — Buyers Meet Makers</h1>
-      <p>Search the census, compare sourced profiles, build a technical schedule, then submit an RFQ to listed manufacturers and component suppliers.</p>
-      <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">Workflow: <a href="search.html">Search</a> → <a href="compare.html">Compare</a> → Technical schedule → RFQ → supplier match. Listing is not TransformerPath Verified status.</p>
+      <p>Search the census, compare sourced profiles, and submit a request for TransformerPath review. The form does not send your request to suppliers.</p>
+      <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">Workflow: <a href="search.html">Search</a> → <a href="compare.html">Compare</a> → Technical schedule → RFQ review. Directory listing, a supplier preference and automatic suggestions do not confirm a match.</p>
     </div>
 
     <section id="audience-start" aria-label="Start here">
@@ -148,14 +148,14 @@
       <div class="audience-start">
         <a href="#part-rfq-form" data-track="rfq_started" data-track-kind="buyer">
           <h3 style="margin:0 0 6px;color:var(--ink)">Buyers</h3>
-          <p style="margin:0;color:var(--text);font-size:.9rem">Post a requirement on this page. A qualified match can be offered to at most 5 suppliers. Your name, email, and phone stay off the public board.</p>
+          <p style="margin:0;color:var(--text);font-size:.9rem">Send your requirement to TransformerPath for review. Any introduction is handled separately and requires your consent. Your contact fields stay off the public board.</p>
         </a>
         <a href="list-company.html" data-track="supplier_claim_started" data-track-kind="seller">
           <h3 style="margin:0 0 6px;color:var(--ink)">Sellers</h3>
-          <p style="margin:0;color:var(--text);font-size:.9rem">List a company or claim a profile. Featured and Verified are badges. They do not move a supplier up the reply columns.</p>
+          <p style="margin:0;color:var(--text);font-size:.9rem">List a company or claim a profile. Featured listings and identity verification do not change match order.</p>
         </a>
       </div>
-      <p style="font-size:.8rem;color:var(--muted);margin:-8px 0 22px">Qualified matches use the existing site analytics. Offered, answered, and closed are recorded on the existing <code>rfq_submitted</code> event. This page does not add a match database.</p>
+      <p style="font-size:.9rem;color:var(--muted);margin:-8px 0 22px"><strong>After you submit:</strong> save your reference once storage is confirmed. The automatic check may show potential suppliers from the directory. It does not check their availability, make an introduction or send an email to them. Any later routing is manual, limited to at most 5 matched suppliers, and subject to your consent. A reply is not guaranteed.</p>
     </section>
 
     <section id="record-kinds" aria-label="Record types" style="margin-bottom:22px">
@@ -163,14 +163,14 @@
       <div class="audience-start">
         <article style="border-color:#7eb6d6"><h3 style="margin:0 0 6px;color:var(--ink)">Evidence · public</h3><p style="margin:0;color:var(--text);font-size:.88rem">A public source. Not an introduction and not a confirmed offer.</p></article>
         <article style="border-color:#7dba9a"><h3 style="margin:0 0 6px;color:var(--ink)">Evidence · catalog</h3><p style="margin:0;color:var(--text);font-size:.88rem">A catalog line. Not an introduction and not a confirmed offer.</p></article>
-        <article style="border-color:var(--amber)"><h3 style="margin:0 0 6px;color:var(--ink)">Introduction</h3><p style="margin:0;color:var(--text);font-size:.88rem">A directory introduction. Not evidence of a fit and not a confirmed offer.</p></article>
+        <article style="border-color:var(--amber)"><h3 style="margin:0 0 6px;color:var(--ink)">Introduction</h3><p style="margin:0;color:var(--text);font-size:.88rem">A separate introduction after review and consent. A selected supplier or directory suggestion is not an introduction.</p></article>
         <article style="border-color:#3d8b5f"><h3 style="margin:0 0 6px;color:var(--ink)">Confirmed offer</h3><p style="margin:0;color:var(--text);font-size:.88rem">A supplier reply to one request. Not a public catalog line and not an introduction.</p></article>
       </div>
     </section>
 
     <section id="requestStages" aria-label="Request stage" style="margin-bottom:22px">
       <h2 style="font-size:1.15rem;color:var(--ink);margin:0 0 6px">Request stage</h2>
-      <p style="margin:0;color:var(--muted);font-size:.9rem">Each public request shows one stage. The buyer's name, email, phone, and company are not on this page. Contact is released only with consent.</p>
+      <p style="margin:0;color:var(--muted);font-size:.9rem">The public board displays separate, redacted request summaries, not the form you submit. Buyer contact fields are never shown publicly. A supplier preference or automatic suggestion does not change a request to Offered.</p>
       <ol class="stage-list">
         <li>Received</li>
         <li>Offered</li>
@@ -181,8 +181,8 @@
 
     <section id="replyCompare" aria-label="Supplier replies" style="margin-bottom:22px">
       <h2 style="font-size:1.15rem;color:var(--ink);margin:0 0 6px">Replies to one request</h2>
-      <p style="margin:0 0 10px;color:var(--muted);font-size:.9rem">Suppliers who replied are shown side by side, in one layout: deviations, delivery, and commercial terms. Featured and Verified are badges. They do not change position or column width. MVA and kV are marked checked only when a cited profile rating covers the request. Lead time is stated by the supplier and is never marked checked.</p>
-      <p id="replyCompareEmpty" style="color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:16px;margin:0">No supplier reply is on file. Supplier replies are not stored yet, so this layout has nothing to show. Nothing here is an example reply.</p>
+      <p style="margin:0 0 10px;color:var(--muted);font-size:.9rem">When supplier replies are available on the board, this layout compares deviations, delivery and commercial terms. Featured and Verified are badges. They do not change position or column width. MVA and kV are marked checked only when a cited profile rating covers the request. Lead time is stated by the supplier and is never marked checked.</p>
+      <p id="replyCompareEmpty" style="color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:16px;margin:0">No supplier reply is published on the board. This is not a private reply inbox or a record of who received your request.</p>
       <div id="replyCompareRows"></div>
     </section>
 
@@ -192,7 +192,7 @@
         <div>
           <span style="font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--amber); background:rgba(245,166,35,.15); padding:3px 8px; border-radius:6px; border:1px solid rgba(245,166,35,.3);">⚡ Specifier Tool</span>
           <h2 style="font-size:1.4rem; color:var(--ink); margin:8px 0 4px">Technical Schedule &amp; RFQ Builder</h2>
-          <p style="font-size:.88rem; color:var(--muted); margin:0">Generate an IEC 60076 / IEEE C57 technical schedule, calculate currents &amp; BIL, and insert into your RFQ or export.</p>
+          <p style="font-size:.88rem; color:var(--muted); margin:0">Prepare an engineer-review draft for a three-phase, two-winding transformer. Enter the rated line-to-line voltages. Only nominal line currents are calculated; insulation and fault requirements need a buyer specification.</p>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" id="specPresetDist" class="btn btn-outline btn-sm" style="font-size:.78rem">1000 kVA Dist</button>
@@ -202,25 +202,27 @@
         </div>
       </div>
 
+      <p style="font-size:.82rem;color:var(--muted)">Presets are examples only. They do not set requirements or alter the RFQ form.</p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:18px;">
         <div>
           <label for="spec_rating" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Rating (MVA / kVA)</label>
-          <input type="text" id="spec_rating" value="25 MVA" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="text" id="spec_rating" placeholder="e.g. 2000 kVA" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
         </div>
         <div>
           <label for="spec_hv" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">HV Primary Voltage (kV)</label>
-          <input type="number" id="spec_hv" value="66" step="any" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="number" id="spec_hv" step="any" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
         </div>
         <div>
           <label for="spec_lv" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">LV Secondary Voltage (kV)</label>
-          <input type="number" id="spec_lv" value="11" step="any" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="number" id="spec_lv" step="any" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
         </div>
         <div>
           <label for="spec_std" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Standard</label>
           <select id="spec_std" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
-            <option value="IEC 60076" selected>IEC 60076 (International)</option>
+            <option value="">Not specified</option>
+            <option value="IEC 60076">IEC 60076 (International)</option>
             <option value="IEEE C57">IEEE C57 / ANSI (North America)</option>
-            <option value="Both">IEC &amp; IEEE Dual Compliance</option>
+            <option value="Both">Both requested (not assessed)</option>
           </select>
         </div>
       </div>
@@ -229,7 +231,8 @@
         <div>
           <label for="spec_cool" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Cooling Class</label>
           <select id="spec_cool" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
-            <option value="ONAN / ONAF" selected>ONAN / ONAF (Oil Natural / Forced Air)</option>
+            <option value="">Not specified</option>
+            <option value="ONAN / ONAF">ONAN / ONAF (Oil Natural / Forced Air)</option>
             <option value="ONAN">ONAN (Oil Natural / Air Natural)</option>
             <option value="OFAF / ODAF">ODAF / OFAF (Directed Forced Oil)</option>
             <option value="AN / AF (Cast Resin)">AN / AF (Dry-Type / Cast Resin)</option>
@@ -239,35 +242,48 @@
         <div>
           <label for="spec_vec" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Vector Group</label>
           <select id="spec_vec" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
-            <option value="Dyn11" selected>Dyn11 (Delta HV / Star LV +30°)</option>
+            <option value="">Not specified</option>
+            <option value="Dyn11">Dyn11</option>
             <option value="YNd11">YNd11 (Star HV with neutral / Delta LV)</option>
             <option value="YNyn0+d">YNyn0 + tertiary delta (Grid / Autotransformer)</option>
-            <option value="Dyn5">Dyn5 (Delta HV / Star LV -150°)</option>
+            <option value="Dyn5">Dyn5</option>
             <option value="Yy0">Yy0 (Star-Star 0°)</option>
           </select>
         </div>
         <div>
           <label for="spec_imp" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Target Impedance (Z %)</label>
-          <input type="number" id="spec_imp" value="10.0" step="0.1" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="number" id="spec_imp" step="any" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
         </div>
         <div>
           <label for="spec_eval" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Loss Capitalization (A / B)</label>
-          <input type="text" id="spec_eval" value="A = $6.00/W (P₀), B = $1.50/W (Pk)" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="text" id="spec_eval" maxlength="160" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
         </div>
       </div>
 
+      <details style="margin:0 0 16px">
+        <summary>Optional: record buyer-specified values and their source</summary>
+        <p style="font-size:.82rem;color:var(--muted)">Use the buyer's exact units and test or terminal designation. Values are recorded as entered, not validated or selected by this tool.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+          <div><label for="spec_hw" style="display:block;font-size:.82rem">HV winding dielectric requirement</label><input id="spec_hw" type="text" maxlength="200" style="width:100%"></div>
+          <div><label for="spec_ht" style="display:block;font-size:.82rem">HV bushing / terminal dielectric requirement</label><input id="spec_ht" type="text" maxlength="200" style="width:100%"></div>
+          <div><label for="spec_lw" style="display:block;font-size:.82rem">LV winding dielectric requirement</label><input id="spec_lw" type="text" maxlength="200" style="width:100%"></div>
+          <div><label for="spec_lt" style="display:block;font-size:.82rem">LV bushing / terminal dielectric requirement</label><input id="spec_lt" type="text" maxlength="200" style="width:100%"></div>
+          <div><label for="spec_sc" style="display:block;font-size:.82rem">Short-circuit withstand requirement and evidence</label><input id="spec_sc" type="text" maxlength="200" style="width:100%"></div>
+          <div><label for="spec_source" style="display:block;font-size:.82rem">Buyer document, revision and clause</label><input id="spec_source" type="text" maxlength="200" style="width:100%"></div>
+        </div>
+      </details>
+      <div id="specExampleGate" hidden style="margin-bottom:12px"><label><input id="specExampleConfirm" type="checkbox"> I checked that these example ratings match my actual requirement.</label></div>
       <!-- Real-Time Computed Technical Preview -->
-      <div id="specPreviewBox" style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; font-family:monospace; font-size:.84rem; color:var(--text); overflow-x:auto;">
-        <!-- Filled by JS -->
-      </div>
+      <pre id="specPreviewBox" style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; font-family:monospace; font-size:.84rem; color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere"></pre>
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <span style="font-size:.8rem; color:var(--muted)">IEC 60076-1/2/3 &amp; IEEE C57.12.00 design benchmarks</span>
-        <div style="display:flex; gap:8px;">
-          <button type="button" id="btnCopySpec" class="btn btn-outline btn-sm" style="font-size:.82rem">📋 Copy Schedule (MD)</button>
-          <button type="button" id="btnInsertSpec" class="btn btn-amber btn-sm" style="font-size:.82rem">⬇ Insert into RFQ Below</button>
+        <span style="font-size:.8rem; color:var(--muted)">No compliance or withstand assessment.</span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="btnCopySpec" disabled class="btn btn-outline btn-sm" style="font-size:.82rem">📋 Copy Schedule (MD)</button>
+          <button type="button" id="btnInsertSpec" disabled class="btn btn-amber btn-sm" style="font-size:.82rem">⬇ Insert into RFQ Below</button>
         </div>
       </div>
+      <p id="specStatus" role="status" style="margin:10px 0 0;font-size:.82rem"></p>
     </div>
 
     <div id="liveRfqs"></div>
@@ -297,7 +313,7 @@
         });
       }
       function trackStage(stage, key){
-        if(stage!=='reply in' && stage!=='closed') return;
+        if(stage!=='offered' && stage!=='reply in' && stage!=='closed') return;
         if(stageTracked[key]) return;
         stageTracked[key]=1;
         var hit=window.TPRfqBoard && TPRfqBoard.qualifiedMatchTrack(stage);
@@ -308,7 +324,7 @@
         var cards=(doc&&doc.cards)||[];
         var rows=cards.map(function(card){ return window.TPRfqBoard?TPRfqBoard.publicRequest(card): (window.TPRfqLeads?TPRfqLeads.redact(card):{}); });
         if(!rows.length){
-          host.innerHTML='<p style="text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:22px;margin-bottom:18px">No open RFQs yet. Posted RFQs appear here with buyer name, email, and phone never shown publicly. The stage is received, offered, reply in, or closed.</p>';
+          host.innerHTML='<p style="text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:22px;margin-bottom:18px">No public RFQ summaries are listed. Submitting the form does not publish your request here.</p>';
         } else {
           host.innerHTML=rows.map(function(r, index){
             trackStage(r.stage, r.stage+'|'+index+'|'+r.category+'|'+r.deadline);
@@ -329,7 +345,7 @@
         var matches=(doc&&doc.matches)||[];
         var intro=window.TPRfqBoard?TPRfqBoard.kindLabel('introduction'):{label:'Introduction',note:''};
         if(!matches.length){
-          matchHost.innerHTML='<p style="color:var(--muted);font-size:.9rem;margin:0 0 28px"><b>'+esc(intro.label)+'.</b> No reviewed supplier matches. A reviewed lead is offered to at most 5 suppliers, in the matcher’s existing order. None are on file. '+esc(intro.note)+'</p>';
+          matchHost.innerHTML='<p style="color:var(--muted);font-size:.9rem;margin:0 0 28px"><b>'+esc(intro.label)+'.</b> No reviewed supplier introductions are listed. Directory suggestions and supplier preferences are not introductions. '+esc(intro.note)+'</p>';
           return;
         }
         matchHost.innerHTML=matches.map(function(row){
@@ -351,13 +367,14 @@
     </script>
 
     <div class="card">
-      <h3 id="part-rfq-form" style="color:var(--ink);margin-bottom:14px">Post your RFQ</h3>
+      <h3 id="part-rfq-form" style="color:var(--ink);margin-bottom:14px">Submit an RFQ for review</h3>
       <p id="listingPayNote" style="display:none;color:var(--muted);font-size:.9rem;margin:0 0 12px"></p>
       <div data-jobs-rfq-pay="rfq" hidden style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px"></div>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px">Save the RFQ reference shown on this page after the request is stored. Use it in any follow-up.</p>
+      <p id="supplierPreferenceContext" hidden style="font-size:.86rem;color:var(--accent);margin:0 0 12px" role="status"></p>
       <p id="shortlistContext" style="display:none;font-size:.82rem;color:var(--accent);margin:0 0 12px"></p>
 <section id="sst-800v" style="margin:28px 0;padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:var(--card)"><h2 style="font-size:1.25rem;color:var(--ink);margin:0 0 10px">Does an SST or 800 V DC design cancel the conventional order?</h2><p style="color:var(--text);line-height:1.7">No. <a href="https://newsletter.wattanalysis.com/the-transformer-sets-the-date/" target="_blank" rel="noopener">WattAnalysis, 28 November 2026</a> says solid-state transformers and 800-volt distribution “rearrange everything downstream of the substation.” The same briefing says industry tracking puts solid-state transformers in pilot through 2026 and at commercial scale from 2028, and that no product had been publicly listed under the new UL 2877 certification programme as of late November 2026. It says 800 V DC and solid-state transformers “redistribute cost and losses downstream. Neither manufactures a large transformer faster, and neither allocates a grid connection.” It also says that through 2027, while 800-volt deployments scale from pilot toward commercial, Wood Mackenzie’s step-up transformer lead times will remain at or above 140 weeks.</p><p style="color:var(--text);line-height:1.7">A 2027 first-unit date is a plan, not a published lead time. A public post on 30 November 2026 described a 7.4 MW solid-state transformer, inverter and breaker in one box, due in 2027, with no price or lead time (<a href="https://x.com/r_davidjones/status/2127133477703225807" target="_blank" rel="noopener">post</a>). <a href="https://www.datacenterdynamics.com/en/news/tesla-unveils-powercore-solid-state-transformer-platform-aimed-at-data-centers/" target="_blank" rel="noopener">Data Center Dynamics</a> reported Tesla Powercore units “expected to begin operating sometime next year,” and described conventional transformer supply chains as having stretched up to four years. That article does not publish a lead time.</p><p style="color:var(--text);line-height:1.7">Record these five points on the order. A marketing label is not a listing status.</p><ol style="color:var(--text);line-height:1.7;padding-left:1.2rem"><li><b>Architecture.</b> Conventional MV/LV, 800 V DC rack or row conversion, or SST. Record which one the quote is.</li><li><b>Monopolar 800 V or ±400 V.</b> Record which arrangement the quote uses. This page does not choose one.</li><li><b>What still needs a power or GSU unit.</b> Record the power or generator step-up unit that is still on the order. The briefing says an 800 V DC design and an SST do not manufacture a large transformer faster, and do not allocate a grid connection.</li><li><b>Listing or certification status, sourced.</b> Record the maker’s published status under UL 2877, IEEE P3105, and OCP, and the public page that states it. <a href="https://newsletter.wattanalysis.com/the-transformer-sets-the-date/" target="_blank" rel="noopener">WattAnalysis, 28 November 2026</a> states that no product had been publicly listed under UL 2877 as of late November 2026. This page does not add a later count.</li><li><b>Interconnection or type-test standard the serving utility will accept.</b> <a href="https://www.energy-storage.news/ai-data-centre-boom-fuels-interest-in-emerging-solid-state-transformer-technologies-bnef-panel-hears/" target="_blank" rel="noopener">Energy-Storage.news, 4 December 2026</a> reports that there are no unified, mandatory grid-interconnection standards for SST, and that insulation and partial-discharge testing still rely on legacy specifications written for line-frequency transformers. Record the standard the serving utility will accept. This page does not name one for them.</li></ol><p style="color:var(--text);line-height:1.7">The factory-slot checklist on the <a href="/rfq.html#factory-slot">RFQ form</a> is a separate record. This note does not replace it.</p></section>
-      <form name="rfq" method="POST" enctype="multipart/form-data" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="rfq_submitted">
+      <form name="rfq" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="rfq_submitted">
         <input type="hidden" name="reference" id="fld_ref" value="">
         <input type="hidden" name="supplier_shortlist" id="fld_supplier_shortlist" value="">
         <input type="hidden" name="form-name" value="rfq">
@@ -409,7 +426,7 @@
         <div style="margin-bottom:16px"><label for="fld_details">Requirement Details *</label><textarea id="fld_details" rows="5" name="details" required placeholder="Specs, quantity, standards (IEC/ANSI), delivery location, timeline…"></textarea>
         </div>
         <div class="row">
-          <div><label for="fld_deadline">Quote by *</label><input id="fld_deadline" type="date" name="deadline" aria-describedby="rfqQuoteByHelp" required><p id="rfqQuoteByHelp" style="font-size:.78rem;color:var(--muted);margin:6px 0 0">The last day to receive supplier quotes.</p></div>
+          <div><label for="fld_deadline">Quote by *</label><input id="fld_deadline" type="date" name="deadline" aria-describedby="rfqQuoteByHelp" required><p id="rfqQuoteByHelp" style="font-size:.78rem;color:var(--muted);margin:6px 0 0">Your requested deadline for quotes, not a promise of a supplier reply.</p></div>
           <div><label for="fld_delivery_by">Delivery needed by (optional)</label><input id="fld_delivery_by" type="date" name="delivery_by" aria-describedby="rfqDeliveryByHelp"><p id="rfqDeliveryByHelp" style="font-size:.78rem;color:var(--muted);margin:6px 0 0">When the equipment needs to arrive, not when it ships. This is a request, not a confirmed delivery date.</p></div>
         </div>
         <div class="row">
@@ -427,14 +444,17 @@
             </select></div>
             <div><label for="fld_slot_confirmed_on">Confirmation date</label><input id="fld_slot_confirmed_on" type="date" name="slot_confirmed_on" aria-describedby="slotDateHelp"><p id="slotDateHelp" style="font-size:.78rem;color:var(--muted);margin:6px 0 0">The date on the supplier's written confirmation, if you have one.</p></div>
           </div>
-          <div style="margin-bottom:16px"><label for="fld_slot_reference">Confirmation reference or attachment note</label><input id="fld_slot_reference" type="text" name="slot_reference" placeholder="Reference or attachment note"><p style="font-size:.78rem;color:var(--muted);margin:6px 0 0">This form does not upload files. Email the confirmation to <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a> with the RFQ reference in the subject.</p></div>
+          <div style="margin-bottom:16px"><label for="fld_slot_reference">Confirmation reference</label><input id="fld_slot_reference" type="text" name="slot_reference" placeholder="Reference only; no document text"><p style="font-size:.78rem;color:var(--muted);margin:6px 0 0">Record a non-confidential reference. For a specification or confirmation document, see the <a href="#rfq-files">file instructions</a> below.</p></div>
           <div class="row">
             <div><label for="fld_spec_freeze">Spec-freeze deadline</label><input id="fld_spec_freeze" type="date" name="spec_freeze_date" aria-describedby="freezeHelp"><p id="freezeHelp" style="font-size:.78rem;color:var(--muted);margin:6px 0 0">The date by which the supplier asks for the design to be frozen. Ask for it in writing.</p></div>
           </div>
           <div style="margin-bottom:16px"><label for="fld_price_impact">Price impact if the design changes after the freeze</label><textarea id="fld_price_impact" name="price_impact_after_freeze" rows="3" placeholder="What the supplier says happens to price. Get this in writing."></textarea></div>
           <div style="margin-bottom:16px"><label for="fld_delivery_impact">Delivery or slot impact if the design changes after the freeze</label><textarea id="fld_delivery_impact" name="delivery_impact_after_freeze" rows="3" placeholder="What the supplier says happens to delivery or the slot. The impact depends on the supplier's terms. Get this in writing."></textarea></div>
         </fieldset>
-        <p style="font-size:.82rem;color:var(--muted);margin:0 0 16px"><strong>Have a specification file?</strong> After submitting, email it to <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a> with the RFQ reference in the subject. This form does not upload files.</p>
+        <div id="rfq-files" style="font-size:.86rem;color:var(--muted);margin:0 0 16px">
+          <p style="margin:0 0 4px"><strong>Have a specification file?</strong> This form does not upload files.</p>
+          <p style="margin:0">After storage is confirmed, use the RFQ reference in the subject to email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a> separately. Send only documents you are authorized to share with TransformerPath. Emailing a file does not post it to the board or send it to suppliers. For confidential or restricted documents, ask how to share them before attaching anything. The RFQ consent below covers the listed form fields, not emailed files.</p>
+        </div>
         <fieldset id="sst-800v-record" style="border:1px solid var(--border);border-radius:12px;padding:14px 14px 4px;margin:0 0 16px;min-width:0;width:100%;max-width:100%;box-sizing:border-box">
           <legend style="font-weight:700;color:var(--ink);padding:0 6px">SST / 800 V checklist (optional)</legend>
           <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">The note above this form is the sourced checklist. These fields only record what the quote says. They are optional. They do not replace the factory-slot checklist, and they do not certify a product.</p>
@@ -454,11 +474,11 @@
           <div style="margin-bottom:16px"><label for="fld_sst_listing">Listing or certification status (UL 2877 / IEEE P3105 / OCP), with the public source</label><textarea id="fld_sst_listing" name="sst_listing_status" rows="2" placeholder="The maker’s published status and the page that states it. A marketing label is not a status."></textarea></div>
           <div style="margin-bottom:16px"><label for="fld_sst_utility">Interconnection or type-test standard the serving utility will accept</label><textarea id="fld_sst_utility" name="sst_utility_standard" rows="2" placeholder="Name the standard the serving utility has accepted, and where that is written."></textarea></div>
         </fieldset>
-        <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">Buyers submit free. Enter a rating or a voltage. If the automatic checks pass, we match your requirement and can offer it to at most 5 suppliers. Your name, email, and phone are never shown on this page, and this check does not release them.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">Buyers submit free. Enter a rating or a voltage and a quote deadline. Use a non-confidential summary in the form. The check suggests potential suppliers; it does not forward your submission or release your contact details.</p>
         <label style="display:block;font-weight:600;font-size:.9rem;margin:0 0 14px"><input id="fld_consent" type="checkbox" name="consent" value="yes" required> I agree that TransformerPath may send my name, work email, company, and the technical fields in this RFQ to at most 5 matched suppliers so they can respond to this request. This disclosure is to those suppliers, not a processor relationship. I can withdraw consent, and further sends will stop.</label>
         <p id="rfqFormError" role="alert" style="display:none;color:#b91c1c;font-size:.88rem;margin:0 0 12px"></p>
         <button class="btn btn-amber" type="submit" style="width:100%">Submit RFQ →</button>
-        <p style="text-align:center; color:var(--muted); font-size:.85rem; margin-top:12px">Checked automatically. Your contact details are never shown publicly. Contact is released only for an included lead or a confirmed payment, and it stops if you withdraw consent. <a href="supplier-inbox.html" style="color:var(--accent)">Supplier inbox</a> · <a href="privacy.html#rfq-contacts" style="color:var(--accent)">Privacy</a></p>
+        <p style="text-align:center; color:var(--muted); font-size:.85rem; margin-top:12px">Your contact fields are never shown publicly. Any later manual sharing is limited to the consent above. You can withdraw it to stop further sends. <a href="supplier-inbox.html" style="color:var(--accent)">Supplier inbox</a> · <a href="privacy.html#rfq-contacts" style="color:var(--accent)">Privacy</a></p>
       </form>
 
       <div id="rfqResult" style="display:none; margin-top:18px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px"></div>
@@ -494,154 +514,101 @@
 <script>
 /* ====== TECHNICAL SPECIFICATION & SCHEDULE BUILDER (TRACK 1) ====== */
 (function(){
-  function parseMva(s){
-    if(!s) return 25;
-    var str = String(s).toLowerCase();
-    var num = parseFloat(str.replace(/[^\d.]/g, '')) || 25;
-    if(str.indexOf('kva') >= 0) return num / 1000;
-    return num;
+  function el(id){ return document.getElementById(id); }
+  function value(id){ return (el(id)?.value || '').trim(); }
+  function positive(value){
+    return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value) && Number.isFinite(Number(value)) && Number(value)>0 ? Number(value) : null;
   }
-
-  function getBil(kv){
-    var v = parseFloat(kv) || 0;
-    if(v <= 1.1) return { bil: '30 kV / None', pf: '3 kV' };
-    if(v <= 7.2) return { bil: '60 kV', pf: '20 kV' };
-    if(v <= 12) return { bil: '75 / 95 kV', pf: '28 kV' };
-    if(v <= 24) return { bil: '125 / 145 kV', pf: '50 kV' };
-    if(v <= 36) return { bil: '170 / 200 kV', pf: '70 kV' };
-    if(v <= 72.5) return { bil: '325 / 350 kV', pf: '140 kV' };
-    if(v <= 145) return { bil: '550 / 650 kV', pf: '230 / 275 kV' };
-    if(v <= 245) return { bil: '950 / 1050 kV', pf: '395 / 460 kV' };
-    if(v <= 420) return { bil: '1425 kV', pf: '630 kV' };
-    return { bil: '2100 kV', pf: '830 kV' };
+  function rating(value){
+    var m = /^((?:\d+(?:\.\d+)?|\.\d+))\s*(kVA|MVA)$/i.exec(value);
+    if(!m || positive(m[1])===null) return null;
+    var unit = m[2].toLowerCase()==='kva' ? 'kVA' : 'MVA';
+    var kva = Number(m[1]) * (unit==='MVA' ? 1000 : 1);
+    return Number.isFinite(kva) && kva>0 ? {label:m[1]+' '+unit,kva:kva} : null;
   }
-
+  var draftHeading = '### Transformer technical schedule (draft for engineer review)';
+  var examples = false;
+  var review = 'Not specified — confirm with buyer and engineer';
+  function recorded(id){
+    var input = value(id);
+    return input ? input + ' (buyer-entered; not verified)' : review;
+  }
+  function inspect(){
+    var r = rating(value('spec_rating')), hv = positive(value('spec_hv')), lv = positive(value('spec_lv'));
+    var std = value('spec_std'), z = positive(value('spec_imp'));
+    var hvA = r && hv ? r.kva / (Math.sqrt(3) * hv) : null;
+    var lvA = r && lv ? r.kva / (Math.sqrt(3) * lv) : null;
+    var ready = !!(r && hv!==null && lv!==null && hv>=lv && Number.isFinite(hvA) && hvA>0 && Number.isFinite(lvA) && lvA>0);
+    var portable = ready && (!examples || el('specExampleConfirm').checked);
+    var fmtA = function(a){ return a>0 && a<0.05 ? a.toPrecision(3) : a.toFixed(1); };
+    var rows = [
+      draftHeading,
+      '- Rating: ' + (r ? r.label : 'Enter a positive rating with kVA or MVA'),
+      '- Rated line-to-line voltage (HV / LV): ' + (hv!==null && lv!==null && hv>=lv ? value('spec_hv')+' / '+value('spec_lv')+' kV' : 'Enter positive HV ≥ LV in kV'),
+      '- Nominal line currents (3-phase, I = kVA / (√3 × kV line-to-line)): ' + (ready ? 'HV '+fmtA(hvA)+' A / LV '+fmtA(lvA)+' A' : 'Not calculated'),
+      '- Requested standards (scope and editions to confirm; compliance not assessed): ' + (std || review),
+      '- Vector group: ' + (value('spec_vec') || review),
+      '- Cooling: ' + (value('spec_cool') || review),
+      '- Target short-circuit impedance: ' + (z!==null ? value('spec_imp')+'% (buyer-entered; confirm tolerance, reference tap, temperature and rating basis)' : value('spec_imp') ? 'Invalid input — confirm with buyer' : review),
+      '- HV winding dielectric requirement: ' + recorded('spec_hw'),
+      '- HV bushing / terminal dielectric requirement: ' + recorded('spec_ht'),
+      '- LV winding dielectric requirement: ' + recorded('spec_lw'),
+      '- LV bushing / terminal dielectric requirement: ' + recorded('spec_lt'),
+      '- Short-circuit withstand (not calculated or assessed): ' + recorded('spec_sc'),
+      '- Buyer document, revision and clause: ' + (value('spec_source') || 'Not recorded — verify requirements against the controlling specification'),
+      '- Temperature rise and accessories: ' + review,
+      '- Loss capitalization factors: ' + recorded('spec_eval')
+    ];
+    return {r:r,hv:hv,lv:lv,std:std,ready:ready,portable:portable,markdown:rows.join('\n')+'\n'};
+  }
   function renderSchedule(){
-    var ratingStr = document.getElementById('spec_rating').value || '25 MVA';
-    var mva = parseMva(ratingStr);
-    var v1 = parseFloat(document.getElementById('spec_hv').value) || 66;
-    var v2 = parseFloat(document.getElementById('spec_lv').value) || 11;
-    var std = document.getElementById('spec_std').value;
-    var cool = document.getElementById('spec_cool').value;
-    var vec = document.getElementById('spec_vec').value;
-    var imp = parseFloat(document.getElementById('spec_imp').value) || 10;
-    var evalFactors = document.getElementById('spec_eval').value;
-
-    var i1 = (mva * 1000) / (Math.sqrt(3) * v1);
-    var i2 = (mva * 1000) / (Math.sqrt(3) * v2);
-    var iSc = i1 / (imp / 100);
-    var sSc = mva / (imp / 100);
-
-    var bil1 = getBil(v1);
-    var bil2 = getBil(v2);
-
-    var previewHtml = '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">' +
-      '<div>' +
-        '<div style="color:var(--amber); font-weight:700; margin-bottom:6px">⚡ Electrical Ratings</div>' +
-        '<div>Rated Power: <b>' + ratingStr + '</b> (' + mva.toFixed(2) + ' MVA)</div>' +
-        '<div>Voltage Ratio: <b>' + v1 + ' kV / ' + v2 + ' kV</b></div>' +
-        '<div>Primary Full Load Current: <b>' + i1.toFixed(1) + ' A</b></div>' +
-        '<div>Secondary Full Load Current: <b>' + i2.toFixed(1) + ' A</b></div>' +
-        '<div>Vector Group: <b>' + vec + '</b></div>' +
-      '</div>' +
-      '<div>' +
-        '<div style="color:var(--amber); font-weight:700; margin-bottom:6px">🛡 Insulation &amp; Short-Circuit</div>' +
-        '<div>HV Insulation: BIL <b>' + bil1.bil + '</b> (PF ' + bil1.pf + ')</div>' +
-        '<div>LV Insulation: BIL <b>' + bil2.bil + '</b> (PF ' + bil2.pf + ')</div>' +
-        '<div>Impedance (Z%): <b>' + imp.toFixed(1) + '%</b></div>' +
-        '<div>Sym. Fault Current: <b>' + (iSc/1000).toFixed(2) + ' kA</b> (' + sSc.toFixed(0) + ' MVA)</div>' +
-        '<div>Cooling: <b>' + cool + '</b></div>' +
-      '</div>' +
-    '</div>' +
-    '<div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); font-size:.78rem; color:var(--muted)">' +
-      'Standard: <b>' + std + '</b> · Temperature Rise: Top Oil 60 K / Winding Avg 65 K · Capitalisation: ' + evalFactors +
-    '</div>';
-
-    var pBox = document.getElementById('specPreviewBox');
-    if(pBox) pBox.innerHTML = previewHtml;
+    var s=inspect();
+    el('specPreviewBox').textContent = (examples && !s.portable ? 'EXAMPLE ONLY — verify ratings before copying or inserting.\n\n' : '') + s.markdown;
+    el('btnCopySpec').disabled = !s.portable;
+    el('btnInsertSpec').disabled = !s.portable;
   }
-
-  function generateMarkdown(){
-    var ratingStr = document.getElementById('spec_rating').value || '25 MVA';
-    var mva = parseMva(ratingStr);
-    var v1 = parseFloat(document.getElementById('spec_hv').value) || 66;
-    var v2 = parseFloat(document.getElementById('spec_lv').value) || 11;
-    var std = document.getElementById('spec_std').value;
-    var cool = document.getElementById('spec_cool').value;
-    var vec = document.getElementById('spec_vec').value;
-    var imp = parseFloat(document.getElementById('spec_imp').value) || 10;
-    var evalFactors = document.getElementById('spec_eval').value;
-
-    var i1 = (mva * 1000) / (Math.sqrt(3) * v1);
-    var i2 = (mva * 1000) / (Math.sqrt(3) * v2);
-    var iSc = i1 / (imp / 100);
-    var sSc = mva / (imp / 100);
-    var bil1 = getBil(v1);
-    var bil2 = getBil(v2);
-
-    return '### Transformer Technical Schedule (' + ratingStr + ' ' + v1 + '/' + v2 + ' kV)\n' +
-      '- Governing Standard: ' + std + '\n' +
-      '- Rated Capacity: ' + ratingStr + ' (' + mva.toFixed(2) + ' MVA)\n' +
-      '- Voltage Ratio: ' + v1 + ' kV (HV) / ' + v2 + ' kV (LV)\n' +
-      '- Rated Currents: Primary ' + i1.toFixed(1) + ' A | Secondary ' + i2.toFixed(1) + ' A\n' +
-      '- Vector Group & Phase Shift: ' + vec + '\n' +
-      '- Cooling Mode: ' + cool + ' (Top oil rise <= 60 K, Winding rise <= 65 K)\n' +
-      '- Short-Circuit Impedance: ' + imp.toFixed(1) + '% (Withstand duty: ' + sSc.toFixed(0) + ' MVA / ' + (iSc/1000).toFixed(2) + ' kA)\n' +
-      '- Dielectric Withstand (HV): BIL ' + bil1.bil + ' / Power Freq ' + bil1.pf + '\n' +
-      '- Dielectric Withstand (LV): BIL ' + bil2.bil + ' / Power Freq ' + bil2.pf + '\n' +
-      '- Loss Capitalisation: ' + evalFactors + '\n' +
-      '- Accessories Required: Conservator/Breather, Pressure Relief Device, Buchholz Relay, Oil Temp & Winding Temp Indicators, Off-Circuit/On-Load Tap Changer.\n';
-  }
-
-  // Bind preset buttons
-  function setPreset(rating, hv, lv, cool, vec, imp, cat){
-    document.getElementById('spec_rating').value = rating;
-    document.getElementById('spec_hv').value = hv;
-    document.getElementById('spec_lv').value = lv;
-    document.getElementById('spec_cool').value = cool;
-    document.getElementById('spec_vec').value = vec;
-    document.getElementById('spec_imp').value = imp;
-    if(cat && document.getElementById('fld_category')) document.getElementById('fld_category').value = cat;
+  function setPreset(ratingText,hv,lv){
+    examples = true;
+    el('specExampleGate').hidden = false;
+    el('specExampleConfirm').checked = false;
+    el('spec_rating').value = ratingText;
+    el('spec_hv').value = hv;
+    el('spec_lv').value = lv;
+    el('specStatus').textContent = 'Example ratings loaded. Other entries were not changed.';
     renderSchedule();
   }
-
-  document.getElementById('specPresetDist')?.addEventListener('click', function(){ setPreset('1000 kVA', 11, 0.433, 'ONAN', 'Dyn11', 5.0, 'Distribution Transformer'); });
-  document.getElementById('specPresetSub')?.addEventListener('click', function(){ setPreset('25 MVA', 66, 11, 'ONAN / ONAF', 'Dyn11', 10.0, 'Power Transformer'); });
-  document.getElementById('specPresetGrid')?.addEventListener('click', function(){ setPreset('63 MVA', 132, 33, 'ONAN / ONAF', 'YNd11', 12.5, 'Power Transformer'); });
-  document.getElementById('specPresetEHV')?.addEventListener('click', function(){ setPreset('500 MVA', 400, 220, 'OFAF / ODAF', 'YNyn0+d', 16.0, 'Power Transformer'); });
-
-  ['spec_rating','spec_hv','spec_lv','spec_std','spec_cool','spec_vec','spec_imp','spec_eval'].forEach(function(id){
-    var el = document.getElementById(id);
-    if(el){ el.addEventListener('input', renderSchedule); el.addEventListener('change', renderSchedule); }
+  [['specPresetDist','1000 kVA',11,0.433],['specPresetSub','25 MVA',66,11],
+   ['specPresetGrid','63 MVA',132,33],['specPresetEHV','500 MVA',400,220]].forEach(function(p){
+    el(p[0])?.addEventListener('click',function(){setPreset(p[1],p[2],p[3]);});
   });
-
-  // Copy button
-  document.getElementById('btnCopySpec')?.addEventListener('click', function(){
-    var md = generateMarkdown();
-    navigator.clipboard.writeText(md).then(function(){
-      var btn = document.getElementById('btnCopySpec');
-      var old = btn.textContent;
-      btn.textContent = '✅ Copied!';
-      setTimeout(function(){ btn.textContent = old; }, 2000);
-    });
+  ['spec_rating','spec_hv','spec_lv','spec_std','spec_cool','spec_vec','spec_imp','spec_eval',
+   'spec_hw','spec_ht','spec_lw','spec_lt','spec_sc','spec_source','specExampleConfirm'].forEach(function(id){
+    el(id)?.addEventListener('input',renderSchedule);
+    el(id)?.addEventListener('change',renderSchedule);
   });
-
-  // Insert into RFQ
-  document.getElementById('btnInsertSpec')?.addEventListener('click', function(){
-    var md = generateMarkdown();
-    var details = document.getElementById('fld_details');
-    if(details){
-      details.value = md;
-      details.scrollIntoView({ behavior: 'smooth' });
-      details.focus();
+  el('btnCopySpec')?.addEventListener('click',async function(){
+    var s=inspect();
+    if(!s.portable) return;
+    try{
+      await navigator.clipboard.writeText(s.markdown);
+      el('specStatus').textContent='Draft copied. Review it against the buyer specification.';
+    }catch(_){ el('specStatus').textContent='Clipboard unavailable. Select and copy the preview text instead.'; }
+  });
+  el('btnInsertSpec')?.addEventListener('click',function(){
+    var s=inspect(), details=el('fld_details');
+    if(!s.portable || !details) return;
+    var existing=details.value;
+    if(existing.includes(draftHeading) && !existing.includes(s.markdown.trimEnd())){
+      el('specStatus').textContent='An earlier draft is already in Requirement Details. Remove or edit that draft before inserting another.';
+      return;
     }
-    var r = document.getElementById('spec_rating').value;
-    var hv = document.getElementById('spec_hv').value;
-    var lv = document.getElementById('spec_lv').value;
-    var std = document.getElementById('spec_std').value;
-    if(document.getElementById('fld_rating')) document.getElementById('fld_rating').value = r;
-    if(document.getElementById('fld_voltage')) document.getElementById('fld_voltage').value = hv + ' / ' + lv + ' kV';
-    if(document.getElementById('fld_standard')) document.getElementById('fld_standard').value = std.indexOf('IEC')>=0 ? 'IEC 60076' : std.indexOf('IEEE')>=0 ? 'ANSI / IEEE C57' : 'Both';
+    if(!existing.includes(draftHeading)) details.value=(existing.trimEnd()?existing.trimEnd()+'\n\n':'')+s.markdown;
+    if(!el('fld_rating').value.trim()) el('fld_rating').value=s.r.label;
+    if(!el('fld_voltage').value.trim()) el('fld_voltage').value=value('spec_hv')+' / '+value('spec_lv')+' kV';
+    if(!el('fld_standard').value && s.std) el('fld_standard').value=s.std==='IEEE C57' ? 'ANSI / IEEE C57' : s.std;
+    el('specStatus').textContent='Draft inserted. Existing RFQ fields were kept. Check for conflicts before submitting.';
+    details.focus();
+    details.scrollIntoView({behavior:'smooth'});
   });
 
   // Query parameter auto-population
@@ -688,17 +655,22 @@
     if(p.has('voltage')){
       var v = p.get('voltage');
       if(document.getElementById('fld_voltage')) document.getElementById('fld_voltage').value = v;
-      var parts = v.split(/[\/\-]/);
-      if(parts.length >= 2){
-        document.getElementById('spec_hv').value = parseFloat(parts[0]) || 66;
-        document.getElementById('spec_lv').value = parseFloat(parts[1]) || 11;
+      var parts = /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*kV\s*$/i.exec(v);
+      if(parts && positive(parts[1])!==null && positive(parts[2])!==null){
+        el('spec_hv').value = parts[1];
+        el('spec_lv').value = parts[2];
       }
     }
     if(p.has('country') && document.getElementById('fld_country')){ document.getElementById('fld_country').value = p.get('country'); }
     if(p.has('company')){
-      var comp = p.get('company');
+      var comp = (p.get('company') || '').replace(/\s+/g, ' ').trim().slice(0, 160);
       var d = document.getElementById('fld_details');
-      if(d) d.value = 'Inquiry directed to: ' + comp + '\n\n' + (d.value || '');
+      var preference = document.getElementById('supplierPreferenceContext');
+      if(comp && d) d.value = 'Supplier preference for review: ' + comp + '\n\n' + (d.value || '');
+      if(comp && preference){
+        preference.textContent = 'Supplier preference: ' + comp + '. This pre-fills your request for TransformerPath review. It does not contact the supplier or confirm a match.';
+        preference.hidden = false;
+      }
     }
     if(p.has('suppliers')){
       var suppliers = p.get('suppliers');
@@ -707,7 +679,7 @@
       if(hidden) hidden.value = suppliers;
       if(context){
         var count = suppliers.split(',').filter(Boolean).length;
-        context.textContent = 'Shortlist attached: ' + count + ' supplier' + (count === 1 ? '' : 's') + '. The shortlist will be included with the RFQ for review.';
+        context.textContent = 'Shortlist for review: ' + count + ' supplier' + (count === 1 ? '' : 's') + '. It will be included for TransformerPath review. No supplier is contacted by adding a shortlist.';
         context.style.display = count ? 'block' : 'none';
       }
     }
@@ -735,11 +707,9 @@
       qualified_by_payment: false
     };
   }
-  function runMatching(decision, note){
-    var category=val("fld_category"), rating=val("fld_rating"), voltage=val("fld_voltage"), dest=val("fld_dest");
-    var refNo = (document.getElementById('fld_ref') && document.getElementById('fld_ref').value) || '';
+  function runMatching(decision, note, request, dest, refNo){
     function paint(matches){
-      var auto = window.TPRfqLeads ? TPRfqLeads.autoMatch(rfqPayload(), matches || [], new Date()) : { qualified: false, reasons: ['The automatic check did not complete.'], offered: [] };
+      var auto = window.TPRfqLeads ? TPRfqLeads.autoMatch(request, matches || [], new Date()) : { qualified: false, reasons: ['The automatic check did not complete.'], offered: [] };
       var qualified = !!(decision && decision.qualified === true && auto.qualified === true);
       var offered = qualified ? auto.offered : [];
       var reasons = (decision && decision.reasons && decision.reasons.length) ? decision.reasons : auto.reasons;
@@ -747,14 +717,15 @@
       if(refNo){
         html += '<div id="rfqStored" data-rfq-stored="1" style="font-size:.9rem;color:var(--text);margin-bottom:8px">Stored. Your RFQ reference is <b style="color:var(--accent)">'+esc(refNo)+'</b>.';
         if(note && note.reason==='preview_withheld') html += ' This preview recorded the owner notification and did not send an email.';
-        else if(note && note.sent===true) html += ' The site inbox was notified. Suppliers are not emailed from this form.';
-        else html += ' Email notification did not send. Suppliers are not emailed from this form.';
-        html += '</div>';
+        else if(note && note.sent===true) html += ' The TransformerPath inbox was notified.';
+        else html += ' The inbox notification was not confirmed.';
+        html += ' Suppliers are not emailed from this form.';
+        html += '</div><p style="font-size:.85rem;color:var(--muted);margin:0 0 12px">If you have an authorized file to share, <a href="mailto:hello@transformerpath.com?subject='+encodeURIComponent(refNo)+'">email TransformerPath with this reference</a>. See the <a href="#rfq-files">file instructions</a>.</p>';
       }
       if(qualified){
-        html += '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">Matched automatically. '+offered.length+' of these suppliers can be offered the lead, and never more than 5. Your name, email, and phone are not shown and are not sent from this page.</p>';
+        html += '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">Passed the automatic checks. '+offered.length+' potential supplier'+(offered.length===1?'':'s')+' may be considered for manual review. No supplier introduction or reply is confirmed.</p>';
       } else {
-        html += '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">Not offered. '+esc((reasons || []).join('; '))+' The research list is not a billed lead.</p>';
+        html += '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">The automatic check did not qualify this request. '+esc((reasons || []).join('; '))+' Suggestions, if shown, are for research only.</p>';
       }
       html += '<div style="font-size:1.1rem;font-weight:800;color:var(--ink);margin-bottom:4px">Potentially relevant manufacturers <span style="color:var(--muted);font-weight:600;font-size:.85rem">('+((matches || []).length)+')</span></div>'+
         '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">Matched from the source-backed TransformerPath census on category, reported rating/voltage and manufacturing geography. Match order is research completeness. It is not a ranking, not a score and not an endorsement. Availability and delivery dates have not been confirmed.</p>';
@@ -766,13 +737,12 @@
         return '<div style="padding:9px 12px;border-bottom:1px solid var(--border);font-size:.9rem"><a href="manufacturers/'+esc(m.slug)+'/" style="color:var(--accent);font-weight:700">'+esc(m.name)+'</a> <span style="color:var(--muted);font-size:.8rem">'+esc(m.country||'')+mva+kv+'</span>'+kindHtml+'<div style="font-size:.8rem;color:var(--muted);margin-top:2px">'+(m.reasons||[]).map(esc).join(' · ')+'</div></div>';
       }).join('');
       try {
-        var hit=(qualified && offered.length && window.TPRfqBoard)?TPRfqBoard.qualifiedMatchTrack('offered'):null;
-        if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', hit ? hit.props : {});
+        if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', {});
       } catch(_telemetryError) {}
       result.innerHTML=html; result.style.display='block';
     }
     if(!window.TP_RFQ){ paint([]); return; }
-    window.TP_RFQ.match({category:category,rating:rating,voltage:voltage,destination:dest}).then(paint).catch(function(){ paint([]); });
+    window.TP_RFQ.match({category:request.category,rating:request.rating,voltage:request.voltage,destination:dest}).then(paint).catch(function(){ paint([]); });
   }
     if(!f || !result) return; // no form on this page
   var pathNote=document.getElementById('partPathNote');
@@ -812,19 +782,18 @@
     if(err) err.style.display='none';
     var stamp=document.getElementById('fld_consent_at'); if(stamp && !stamp.value) stamp.value=new Date().toISOString();
     var reference=ref();
-    if(window.TP && window.TP.saveRfq){
-      window.TP.saveRfq({reference:reference, category:val("fld_category"), quantity:val("fld_qty"), rating:val("fld_rating"), voltage:val("fld_voltage"), standard:val("fld_standard"), destination:val("fld_dest"), slot_confirmed:val("fld_slot_confirmed"), slot_confirmed_on:val("fld_slot_confirmed_on"), slot_reference:val("fld_slot_reference"), spec_freeze_date:val("fld_spec_freeze"), price_impact_after_freeze:val("fld_price_impact"), delivery_impact_after_freeze:val("fld_delivery_impact")});
-    }
+    var accountRecord = {reference:reference, category:val("fld_category"), quantity:val("fld_qty"), rating:val("fld_rating"), voltage:val("fld_voltage"), standard:val("fld_standard"), destination:val("fld_dest"), slot_confirmed:val("fld_slot_confirmed"), slot_confirmed_on:val("fld_slot_confirmed_on"), slot_reference:val("fld_slot_reference"), spec_freeze_date:val("fld_spec_freeze"), price_impact_after_freeze:val("fld_price_impact"), delivery_impact_after_freeze:val("fld_delivery_impact")};
+    var request = rfqPayload();
+    var dest = val('fld_dest');
     var data=new FormData(f);
+    var button=f.querySelector('button[type="submit"]');
+    if(button) button.disabled=true;
     var stored=fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams(data).toString()
     }).then(function(r){ if(!r.ok) throw new Error('store'); return true; });
-    var notified=fetch('/.netlify/functions/notify', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
+    var notification = JSON.stringify({
         form: 'rfq', 'form-name': 'rfq', reference: reference,
         name: val('fld_name'), company: val('fld_company'), email: val('fld_email'),
         country: val('fld_country'), category: val('fld_category'), quantity: val('fld_qty'),
@@ -839,19 +808,28 @@
         sst_utility_standard: val('fld_sst_utility'),
         consent: 'yes', consent_version: val('fld_consent_version'),
         consent_at: val('fld_consent_at')
-      })
-    }).then(function(r){ return r.json(); }).catch(function(){ return { sent: false, reason: 'error' }; });
-    var reviewed=fetch('/.netlify/functions/review-rfq', {
+      });
+    function notifyInbox(){ return fetch('/.netlify/functions/notify', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(rfqPayload())
-    }).then(function(r){ return r.json(); }).catch(function(){ return { qualified: false, reasons: ['The automatic check did not complete.'] }; });
-    Promise.all([stored, notified, reviewed]).then(function(parts){
-      runMatching(parts[2] || { qualified: false, reasons: ['The automatic check did not complete.'] }, parts[1] || {});
-    }).catch(function(){
-      if(err){ err.style.display='block'; err.textContent='The RFQ was not stored. Nothing was confirmed. Try again or email hello@transformerpath.com.'; }
+      body: notification
+    }).then(function(r){ return r.json(); }).catch(function(){ return { sent: false, reason: 'error' }; }); }
+    function reviewRequest(){ return fetch('/.netlify/functions/review-rfq', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(request)
+    }).then(function(r){ return r.json(); }).catch(function(){ return { qualified: false, reasons: ['The automatic check did not complete.'] }; }); }
+    stored.then(function(){
+      if(window.TP && window.TP.saveRfq) {
+        try { Promise.resolve(window.TP.saveRfq(accountRecord)).catch(function(){}); } catch(_accountError) {}
+      }
+      return Promise.all([notifyInbox(), reviewRequest()]).then(function(parts){
+        runMatching(parts[1] || { qualified: false, reasons: ['The automatic check did not complete.'] }, parts[0] || {}, request, dest, reference);
+      });
+    }, function(){
+      if(err){ err.style.display='block'; err.textContent='RFQ storage was not confirmed. No supplier was contacted by this form. If the problem persists, email hello@transformerpath.com.'; }
       result.style.display='none';
-    });
+    }).finally(function(){ if(button) button.disabled=false; });
   });
 })();
 </script>

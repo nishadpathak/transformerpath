@@ -19,6 +19,8 @@ const path = require('path');
 const { lookup, parseSourceName } = require('./lib/intel-source-normalizer');
 const { closedReason, itemIsActive } = require('./lib/intel-activity');
 const { classifyEquipmentScope, scopeHeadline, scopeBadgeText } = require('./lib/intel-equipment-scope');
+const { isOfficialProcurementUrl } = require('./lib/tender-sources');
+const { slugify: tenderSlug } = require('./lib/tender-sitemap');
 const { H2_PROJECTS_ACTIVE, H2_HISTORICAL_REFERENCE } = require('./build-intel-audit');
 
 const TODAY_STR = new Date().toISOString().slice(0, 10);
@@ -187,6 +189,20 @@ const PRESSBOARD = (extractConst(html, 'PRESSBOARD') || []).filter(Boolean);
 const TECH_WATCH = extractConst(html, 'TECH_WATCH') || {};
 
 const tendersDoc = readJson('data/tenders.json', { tenders: [] });
+// The news source remains the headline link. Only add a record link when
+// an opted-in intake's exact official notice maps to one generated page.
+const handoffSources = new Set((readJson('data/tender-notices.json', {}).notices || [])
+  .filter(function (n) { return n.intel_handoff === true; })
+  .map(function (n) { return n.official_source_url; }));
+const tenderRecordBySource = new Map();
+(tendersDoc.tenders || []).forEach(function (t) {
+  const source = t.official_procurement_url;
+  if (!handoffSources.has(source) || !t.source_verified || !isOfficialProcurementUrl(source)) return;
+  const slug = tenderSlug(t.title);
+  if (!slug || !fs.existsSync(path.join('tenders', slug, 'index.html'))) return;
+  const target = '/tenders/' + slug + '/';
+  tenderRecordBySource.set(source, tenderRecordBySource.has(source) ? '' : target);
+});
 const awardsDoc = readJson('data/awards.json', { awards: [] });
 const materialsDoc = readJson('data/materials-latest.json', { rows: [] });
 
@@ -211,6 +227,8 @@ function applyEquipmentScope(p, sourceItem) {
 function pushPost(p, sourceItem) {
   if (!p || !p.headline) return;
   applyEquipmentScope(p, sourceItem);
+  const recordHref = tenderRecordBySource.get(p.url);
+  if (recordHref) p.tenderRecordHref = recordHref;
   const key = (p.url || p.headline).toLowerCase();
   if (seen[key]) return;
   seen[key] = true;
@@ -649,7 +667,9 @@ function ssrCard(p) {
     '<span class="intel-region">' + esc(p.region) + '</span>' +
     (p.value ? '<span class="val">' + esc(p.value) + '</span>' : '') +
     '<span class="src">' + esc(p.sourceName || p.src) + '</span></div>' +
-    '<div class="intel-actions"><a class="tp-x-post" href="' + esc(xPostHref(p.headline, intelCanonical(p.id))) + '" target="_blank" rel="noopener">Post on X</a></div>' +
+    '<div class="intel-actions">' +
+    (p.tenderRecordHref ? '<a href="' + esc(p.tenderRecordHref) + '">View tender record</a>' : '') +
+    '<a class="tp-x-post" href="' + esc(xPostHref(p.headline, intelCanonical(p.id))) + '" target="_blank" rel="noopener">Post on X</a></div>' +
     '</div></article>';
 }
 
