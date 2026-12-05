@@ -17,7 +17,11 @@ const pages = [
 
 pages.forEach(function (file) {
   const html = fs.readFileSync(file, 'utf8');
-  assert(html.indexOf('RFQ routing is coming soon') >= 0, file + ' states RFQ routing is coming soon');
+  if (file === 'directory.html' && html.includes('This pre-fills your request for TransformerPath review.')) {
+    assert(html.includes('It does not contact the supplier or confirm a match.'), 'Directory describes a preference, not routing');
+  } else {
+    assert(html.includes('RFQ routing is coming soon'), file + ' does not advertise live supplier routing');
+  }
   assert(html.indexOf('pre-qualified RFQ') < 0, file + ' does not promise pre-qualified RFQs');
   assert(html.indexOf('receive routed inquiries') < 0, file + ' does not promise routed inquiries');
   assert(!/\b\d+\s+pre-qualified\b/i.test(html), file + ' does not promise an RFQ count');

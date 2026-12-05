@@ -16,8 +16,8 @@ assert.deepEqual([...quick.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
 ]);
 assert.ok(hero.indexOf('class="home-search"') < hero.indexOf('class="home-wayfinding"'), 'search is the first task');
 assert.ok(page.indexOf(hero) < page.indexOf('class="home-hero-banner"'), 'mobile image does not obstruct primary tasks');
-assert.ok(page.indexOf('class="home-hero-banner"') < page.indexOf('id="ticker"'), 'ticker remains below mobile banner');
-assert.ok(page.indexOf('id="ticker"') < page.indexOf('id="hero-live-pill"'), 'sourced coverage is the second section');
+assert.ok(page.indexOf('class="home-hero-banner"') < page.indexOf('id="market-shortcuts"'), 'market shortcuts remain below mobile banner');
+assert.ok(page.indexOf('id="market-shortcuts"') < page.indexOf('id="hero-live-pill"'), 'sourced coverage is the second section');
 assert.match(hero, /href="\/rfq\.html"/);
 assert.match(hero, /href="power3d\.html"/);
 assert.match(hero, /aria-controls="heroVideoModal"/);
