@@ -23,22 +23,25 @@ function setup() {
     scrollIntoView(){},select(){this.selected=true;}
   });
   let copied;
+  const saved=new Map();
+  const location={href:"calculator.html"};
   const scope={
     document:{getElementById:element,body:{appendChild(a){links.push(a);}},createElement(tag){
       assert.equal(tag,'a'); return {click(){this.clicked=true;},remove(){this.removed=true;}};
     }},
     URL:{createObjectURL(blob){downloads.push(blob);return 'blob:local-test';},revokeObjectURL(){}},
     Blob, setTimeout(fn){fn();},
+    sessionStorage:{setItem(k,v){saved.set(k,v);}},window:{location},
     navigator:{clipboard:{writeText:async draft=>{copied=draft;}}},
     fetch(){throw new Error('The draft must not access a network');}
   };
   const api=runInNewContext(
     between('const MU0=', 'const DEFAULTS=') + between('const DEFAULTS=', '// REC mirrors') +
     between('let LASTBOM=[];', 'function renderBOM(') +
-    between('// This handoff takes a fresh input snapshot.', '\ncalc();') +
-    '\n({design,buildBOM,activeMaterialSubtotal,engineeringDraft,downloadEngineeringDraft,copyDesignMarkdown,'+
+    between('function pushToRFQ()', '\ncalc();') +
+    '\n({design,buildBOM,activeMaterialSubtotal,engineeringDraft,downloadEngineeringDraft,copyDesignMarkdown,pushToRFQ,'+
     'setMode:(t,std)=>{TTYPE=t;CURSTD=std;}})', scope);
-  return {api,scope,element,downloads,links,copied:()=>copied};
+  return {api,scope,element,downloads,links,saved,location,copied:()=>copied};
 }
 test('design values and traceable estimates from the workbench',()=>{
   const {api}=setup();
@@ -129,4 +132,62 @@ test('subtotal is active materials only and fails closed for missing or invalid 
   const tap=power.find(x=>x.active==='tap');
   assert.ok(tap && tap.qty>0);
   assert.equal(api.activeMaterialSubtotal(power,true),power.filter(x=>x.active).reduce((v,x)=>v+x.qty*x.price,0));
+});
+
+test('RFQ handoff preserves the MVA unit and never sends design data in the URL',()=>{
+  const {api,element,saved,location}=setup();
+  api.setMode('power','ieee');
+  for(const [k,v] of Object.entries({skva:'50',hv:'132000',lv:'33000',vec:'YNd1',cool:'ONAF'}))element(k).value=v;
+  api.pushToRFQ();
+  assert.equal(location.href,'rfq.html?workbench=1#workbench-rfq-review');
+  const x=JSON.parse(saved.get('tp-workbench-rfq-v1'));
+  assert.equal(x.rating,'50 MVA');
+  assert.equal(x.voltage,'132 / 33 kV');
+  assert.equal(x.vector,'YNd1');
+  assert.equal(x.cooling,'ONAF');
+  for(const key of ['impedance','price','company'])assert.ok(!(key in x));
+});
+test('cast-resin handoff preserves exact 12,470 volts and declines invalid input',()=>{
+  const {api,element,saved,location}=setup();
+  api.setMode('cast','ieee');
+  for(const [k,v] of Object.entries({hv:'12470',lv:'400',vec:'Dyn1',cool:'AN'}))element(k).value=v;
+  api.pushToRFQ();
+  const x=JSON.parse(saved.get('tp-workbench-rfq-v1'));
+  assert.equal(x.voltage,'12.47 / 0.4 kV');
+  assert.equal(x.vector,'Dyn1');
+  assert.equal(x.construction,'Cast-resin dry-type');
+  location.href='calculator.html';
+  saved.clear();
+  element('hv').value='';
+  api.pushToRFQ();
+  assert.equal(location.href,'calculator.html');
+  assert.equal(saved.size,0);
+});
+test('RFQ receiver shows workbench review, retains exact numbers, and leaves assumptions open',()=>{
+  const rfq = readFileSync('rfq.html','utf8');
+  const entry = rfq.slice(rfq.indexOf('  function loadQueryParams(){'),rfq.indexOf('  loadQueryParams();')+'  loadQueryParams();'.length);
+  const els={};
+  const el=id=>els[id]??={value:'',textContent:'',style:{},hidden:true};
+  const key='tp-workbench-rfq-v1';
+  let raw=JSON.stringify({rating:'500 kVA',voltage:'12.47 / 0.4 kV',construction:'Cast-resin dry-type',standard:'IEEE C57',cooling:'AN',vector:'Dyn1',impedance:'4.5%'});
+  let rendered=false, parts=false;
+  const scope={URLSearchParams,window:{location:{search:'?workbench=1'},TPParts:{rfqPrefill(){parts=true;}}},
+    document:{getElementById:el,readyState:'complete'},
+    sessionStorage:{getItem(k){assert.equal(k,key);return raw;},removeItem(k){assert.equal(k,key);raw=null;}},
+    renderSchedule(){rendered=true;}
+  };
+  runInNewContext(entry,scope);
+  assert.equal(raw,null);
+  assert.equal(el('fld_rating').value,'500 kVA');
+  assert.equal(el('fld_voltage').value,'12.47 / 0.4 kV');
+  assert.equal(el('fld_standard').value,'');
+  assert.equal(el('fld_details').value,'');
+  assert.equal(el('technical-schedule-builder').hidden,true);
+  assert.match(el('workbench-rfq-context').textContent,/Cast-resin.*IEEE C57.*AN.*Dyn1/);
+  assert.doesNotMatch(el('workbench-rfq-context').textContent,/4\.5%/);
+  assert.equal(rendered,false);
+  scope.window.location.search='?parts=one-test-id';
+  runInNewContext(entry,scope);
+  assert.equal(parts,true);
+  assert.equal(rendered,true);
 });

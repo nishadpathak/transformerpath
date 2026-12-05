@@ -187,7 +187,7 @@
     </section>
 
     <!-- ===== TECHNICAL SPECIFICATION & SCHEDULE BUILDER (TRACK 1) ===== -->
-    <div class="card" style="margin-bottom:32px; border:1px solid rgba(245,166,35,.35); background:linear-gradient(180deg, rgba(13,27,46,.95) 0%, rgba(13,27,46,.8) 100%);">
+    <div id="technical-schedule-builder" class="card" style="margin-bottom:32px; border:1px solid rgba(245,166,35,.35); background:linear-gradient(180deg, rgba(13,27,46,.95) 0%, rgba(13,27,46,.8) 100%);">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
         <div>
           <span style="font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--amber); background:rgba(245,166,35,.15); padding:3px 8px; border-radius:6px; border:1px solid rgba(245,166,35,.3);">⚡ Specifier Tool</span>
@@ -372,6 +372,11 @@
         <div class="row" style="grid-template-columns:1fr">
           <div><label for="fld_email">Email *</label><input id="fld_email" type="email" name="email" required placeholder="you@company.com"></div>
         </div>
+        <section id="workbench-rfq-review" hidden aria-labelledby="workbench-rfq-title" style="margin:0 0 16px;padding:14px;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere">
+          <h4 id="workbench-rfq-title" style="margin-top:0">Review your workbench design before submitting</h4>
+          <p id="workbench-rfq-context"></p>
+          <p style="margin-bottom:0">When a draft is available, only rating and exact line voltages are filled in below. Confirm the rest against your approved specification, including the required impedance. No design estimates or prices were copied. Use the <a href="calculator.html#engineering-handoff">workbench technical schedule draft</a> instead of the generic example schedule. Nothing has been submitted.</p>
+        </section>
         <fieldset id="request-path" style="border:1px solid var(--border);border-radius:12px;padding:14px 14px 4px;margin:0 0 16px">
           <legend style="font-weight:700;color:var(--ink);padding:0 6px">Request path</legend>
           <label style="display:block;margin:0 0 8px"><input type="radio" name="request_path" value="equipment" checked> New or listed equipment</label>
@@ -650,6 +655,33 @@
         else fromParts();
       }
       renderSchedule();
+      return;
+    }
+    if(p.get('workbench')==='1'){
+      var review = document.getElementById('workbench-rfq-review');
+      var summary = document.getElementById('workbench-rfq-context');
+      var builder = document.getElementById('technical-schedule-builder');
+      builder.hidden = true;
+      builder.style.display = 'none';
+      review.hidden = false;
+      var source = null;
+      try {
+        var snapshot = sessionStorage.getItem('tp-workbench-rfq-v1');
+        sessionStorage.removeItem('tp-workbench-rfq-v1');
+        source = JSON.parse(snapshot || 'null');
+      } catch (_) { /* Storage unavailable: do not use example values. */ }
+      var number = function(text){ var x = Number(text); return Number.isFinite(x) && x>0; };
+      var rating = typeof source?.rating==='string' && source.rating.length<40 && /^(\S+) (kVA|MVA)$/.exec(source.rating);
+      var volts = typeof source?.voltage==='string' && source.voltage.length<65 && /^(\S+) \/ (\S+) kV$/.exec(source.voltage);
+      if(!rating || !volts || ![rating[1],volts[1],volts[2]].every(number)){
+        summary.textContent = 'No valid workbench draft was found in this tab. Return to the calculator or enter the request manually.';
+        return;
+      }
+      document.getElementById('fld_rating').value = source.rating;
+      document.getElementById('fld_voltage').value = source.voltage;
+      var clean = function(key){ return typeof source[key]==='string' ? source[key].slice(0,100) : 'Not recorded'; };
+      summary.textContent = 'Workbench context (not confirmed RFQ requirements): ' + clean('construction') +
+        '; method setting ' + clean('standard') + '; cooling ' + clean('cooling') + '; vector group ' + clean('vector') + '.';
       return;
     }
     if(p.has('rating')){ document.getElementById('spec_rating').value = p.get('rating'); if(document.getElementById('fld_rating')) document.getElementById('fld_rating').value = p.get('rating'); }

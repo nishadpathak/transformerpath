@@ -254,7 +254,7 @@
           <button class="b2" id="btn_save_json" onclick="exportDesignJSON()" style="font-size:12px;padding:8px 6px">💾 Save (.json)</button>
           <button class="b2" id="btn_load_json" onclick="document.getElementById('file_import_json').click()" style="font-size:12px;padding:8px 6px">📂 Load (.json)</button>
           <input type="file" id="file_import_json" style="display:none" accept=".json" onchange="importDesignJSON(event)">
-          <button class="b1" id="btn_push_rfq" onclick="pushToRFQ()" style="font-size:12px;padding:8px 6px;grid-column:span 2;background:#f5a623;color:#0d1b2e;font-weight:800">⚡ Push to RFQ Schedule →</button>
+          <button class="b1" id="btn_push_rfq" onclick="pushToRFQ()" style="font-size:12px;padding:8px 6px;grid-column:span 2;background:#f5a623;color:#0d1b2e;font-weight:800">Review in private RFQ →</button>
           <button class="b2" id="btn_copy_md" onclick="copyDesignMarkdown()" style="font-size:12px;padding:8px 6px;grid-column:span 2">Copy technical schedule draft</button>
           <label for="tpDesignName" style="grid-column:span 2;margin:8px 0 0">Save to your account</label>
           <input id="tpDesignName" type="text" maxlength="120" placeholder="Design name" style="grid-column:span 2">
@@ -265,7 +265,7 @@
 
       <div class="card" id="engineering-handoff">
         <h2>Design to tender and test <span class="tag">Engineer review required</span></h2>
-        <p class="note">Carry your current design into a technical schedule and a separate, blank routine-test worksheet. Review the <a href="#active-material-cost">core and winding material estimate</a> privately. No costs or calculated performance go into the worksheet as test evidence.</p>
+        <p class="note">Carry your current design into a technical schedule and a separate, blank routine-test worksheet. Review the <a href="#active-material-cost">core and winding material estimate</a> privately. No costs or calculated performance go into the worksheet as test evidence. The RFQ button carries rating and voltages into an editable draft; it does not submit it.</p>
         <p class="note"><b id="engineering-line-current"></b> Design basis: three-phase apparent power divided by √3 and the line-to-line voltage. <a href="https://webstore.iec.ch/en/publication/588">IEC 60076-1 reference</a>.</p>
         <div class="btnrow">
           <button class="b2" type="button" onclick="downloadEngineeringDraft('schedule')">Download technical schedule draft</button>
@@ -2696,18 +2696,27 @@ function importDesignJSON(event) {
 }
 
 function pushToRFQ() {
-  if (!LAST) calc();
-  const kva = $('skva').value;
-  const hv = (parseFloat($('hv').value) / 1000).toFixed(1);
-  const lv = (parseFloat($('lv').value) / 1000).toFixed(3);
-  const vec = $('vec').value;
-  const std = $('std').value.toUpperCase();
-  const cool = $('cool').value;
-  const z = LAST ? LAST.z.toFixed(2) : $('ztgt').value;
-  const fluid = $('fluid').options[$('fluid').selectedIndex].text;
-
-  const url = `rfq.html?rating=${encodeURIComponent(kva + " kVA")}&voltage=${encodeURIComponent(hv + "/" + lv + " kV")}&standard=${encodeURIComponent(std)}&cooling=${encodeURIComponent(cool)}&vector=${encodeURIComponent(vec)}&impedance=${encodeURIComponent(z + "%")}&fluid=${encodeURIComponent(fluid)}`;
-  window.location.href = url;
+  const r = validEngineeringInputs() ? design() : null;
+  const status = $("engineering-handoff-status");
+  if (!r || ![r.Sin,r.hv,r.lv].every(n=>Number.isFinite(n)&&n>0)) {
+    status.textContent = "RFQ draft not opened. Enter a positive rating and both line voltages.";
+    status.scrollIntoView({block:"nearest"});
+    return;
+  }
+  const context = {
+    rating: r.Sin + (r.isMVA ? " MVA" : " kVA"),
+    voltage: (r.hv/1000) + " / " + (r.lv/1000) + " kV",
+    construction: r.dry ? "Cast-resin dry-type" : "Liquid-immersed",
+    standard: r.std.name, cooling: r.cool, vector: r.vec
+  };
+  try {
+    sessionStorage.setItem("tp-workbench-rfq-v1",JSON.stringify(context));
+  } catch (_) {
+    status.textContent = "This browser blocked the private handoff. Download the technical schedule instead.";
+    status.scrollIntoView({block:"nearest"});
+    return;
+  }
+  window.location.href = "rfq.html?workbench=1#workbench-rfq-review";
 }
 
 // This handoff takes a fresh input snapshot. It does not alter paid PDF exports.
@@ -2765,7 +2774,7 @@ function engineeringDraft(r, kind) {
     "No internal prices, measured test results or compliance decision are included."
   ].join("\n") + "\n";
 }
-function currentEngineeringDraft(kind) {
+function validEngineeringInputs() {
   const valid = ["skva","hv","lv","freq","K","bm","dlv","dhv","hr"].every(id=>{
     const input = $(id);
     return Number.isFinite(Number(input.value)) && Number(input.value)>0 && !input.validity.badInput;
@@ -2774,7 +2783,10 @@ function currentEngineeringDraft(kind) {
     const input = $(id);
     return !input.validity.badInput && Number.isFinite(Number(input.value)) && Number(input.value)>=0;
   });
-  return valid && limitsValid ? engineeringDraft(design(), kind) : null;
+  return valid && limitsValid;
+}
+function currentEngineeringDraft(kind) {
+  return validEngineeringInputs() ? engineeringDraft(design(), kind) : null;
 }
 function startEngineeringDraft(kind) {
   $("engineering-handoff-copy").hidden = true;
