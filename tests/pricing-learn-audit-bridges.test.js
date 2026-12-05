@@ -28,7 +28,11 @@ test('Planned Team scope is separate from comparison and available offers markup
   assert.match(pricing, /there is no checkout or shared team access/);
   assert.match(learn, /Not available to purchase\. Shared team seats are not included yet/);
   assert.doesNotMatch(pricing, /After purchase you'll receive one shared link/);
-  assert.doesNotMatch(pricing.match(/<table class="cmp">[\s\S]*?<\/table>/)[0], /Engineering Team/);
+  const comparison = pricing.match(/<table class="cmp">[\s\S]*?<\/table>/)[0];
+  assert.doesNotMatch(comparison, /Engineering Team|Team rollout guide|Up to 10/);
+  for (const [row] of comparison.matchAll(/<tr>[\s\S]*?<\/tr>/g)) {
+    assert.equal([...row.matchAll(/<t[hd](?:\s|>)/g)].length, 3, 'each row matches the three comparison columns');
+  }
   const offers = [...pricing.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
     .map((m) => JSON.parse(m[1])).find((p) => p.name === 'TransformerPath Learning Access').offers;
   assert.deepEqual(offers.offers.map(({name, price}) => ({name, price})), [

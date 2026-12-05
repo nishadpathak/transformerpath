@@ -37,7 +37,7 @@
 .plan .cta.soon { background:var(--border); color:var(--muted); cursor:default; pointer-events:none; }
 .plan .fine { text-align:center; font-size:.74rem; color:var(--muted); margin-top:10px; }
 .roadmap { font-size:.8rem; color:var(--muted); margin:0 0 14px; line-height:1.5; }
-@media (max-width:860px){ .plans { grid-template-columns:1fr; } .plan.feat { order:-1; } }
+@media (max-width:860px){ .plans { grid-template-columns:minmax(0,1fr); } .plans .plan { min-width:0; overflow-wrap:anywhere; } .plans .plan .tp-soon { white-space:normal; } .plan.feat { order:-1; } }
 
 .free-strip { display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--card); border:1px dashed var(--amber); border-radius:16px; padding:22px 26px; margin:0 0 28px; }
 .free-strip .free-badge { display:inline-block; background:rgba(30,158,90,.14); color:#1e9e5a; font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.5px; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
@@ -58,6 +58,11 @@ table.cmp td:first-child { color:var(--text); font-weight:600; }
 table.cmp tr:last-child td { border-bottom:0; }
 table.cmp .y { color:#1e9e5a; font-weight:800; }
 table.cmp .n { color:var(--border); }
+@media (max-width:700px){
+  table.cmp { min-width:0; table-layout:fixed; font-size:.82rem; }
+  table.cmp th, table.cmp td { padding:9px 6px; overflow-wrap:anywhere; }
+  table.cmp th:first-child { width:48%; }
+}
 
 .faq { max-width:760px; margin:0 auto 40px; }
 .faq details { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 18px; margin-bottom:10px; }
@@ -428,8 +433,7 @@ table.cmp .n { color:var(--border); }
           <tr><td>Country Design Adapter (50/60 Hz and design assumptions)</td><td class="n">—</td><td class="y">✓</td></tr>
           <tr><td>Side-by-side design comparison <span class="tp-soon">Coming soon</span></td><td class="n">—</td><td class="y">Not yet</td></tr>
           <tr><td>Early access to new content &amp; tools</td><td class="n">—</td><td class="y">✓</td></tr>
-          <tr><td>Seats included</td><td>1</td><td>1</td><td>Up to 10 <span class="tp-soon">Coming soon</span></td></tr>
-          <tr><td>Team rollout guide <span class="tp-soon">Coming soon</span></td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>Seats included</td><td>1</td><td>1</td></tr>
         </tbody>
       </table>
     </div>
