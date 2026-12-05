@@ -21,6 +21,8 @@ jobs:
         run: node tests/nameplate-short-circuit.test.js
       - name: Published calculator validation examples
         run: node tests/calculator-examples.test.js
+      - name: Engineering draft handoff and evidence separation
+        run: node --test tests/engineering-handoff.test.js
       - name: No personal service lines
         run: node tests/no-personal-services.test.js
       - name: Engineer Track self-study modules
