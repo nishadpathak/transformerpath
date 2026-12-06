@@ -37,7 +37,8 @@ assert.doesNotMatch(html, /恒杰|凯码/);
 assert.equal((html.match(/id="exhibiting-here"/g) || []).length, 1);
 assert.match(html, /id="ep-shanghai-exhibiting-heading"[^>]*>Exhibiting here</);
 assert.match(bakedPast, /id="ep-shanghai-exhibiting-heading"[^>]*>Exhibited at EP Shanghai 2026</);
-assert.match(bakedPast, /id="ep-shanghai-featured-cta"[^>]* hidden>/);
+assert.equal(/<p id="ep-shanghai-featured-cta"/.test(bakedPast), false);
+assert.equal(bakedPast.includes('Get Featured'), false);
 assert.doesNotMatch(bakedPast, /id="ep-shanghai-exhibiting-heading"[^>]*>Exhibiting here</);
 assert.match(html, /published exhibitor list<\/a> \(partial\)/);
 assert.match(html, /href="https:\/\/exhibitors\.emagecompany\.com\/electricity\/epshanghai2026\.html"/);
@@ -78,9 +79,9 @@ function dateScripts(source) {
 function runBlock(source, iso) {
   const headingTag = source.match(/<h2 id="ep-shanghai-exhibiting-heading"[^>]*>/)[0];
   const headingText = source.match(/<h2 id="ep-shanghai-exhibiting-heading"[^>]*>([^<]*)</)[1];
-  const ctaTag = source.match(/<p id="ep-shanghai-featured-cta"[^>]*>/)[0];
+  const ctaMatch = source.match(/<p id="ep-shanghai-featured-cta"[^>]*>/);
   const heading = elFromTag(headingTag, headingText);
-  const cta = elFromTag(ctaTag, '');
+  const cta = ctaMatch ? elFromTag(ctaMatch[0], '') : null;
   const scripts = dateScripts(source);
   assert.equal(scripts.length, 1, 'the page has one Asia/Shanghai date check');
   assert.equal(source.includes('function today'), false);
@@ -103,7 +104,7 @@ assert.equal(on6Dec.cta.hidden, true);
 assert.equal(/^Exhibiting\b/.test(on6Dec.heading.textContent), false);
 const bakedCorrected = runBlock(bakedPast, '2026-12-02T12:00:00+08:00');
 assert.equal(bakedCorrected.heading.textContent, 'Exhibiting here');
-assert.equal(bakedCorrected.cta.hidden, false);
+assert.equal(bakedCorrected.cta, null);
 
 function visibleStand(line) {
   return line.match(/<a href="[^"]+"[^>]*>([^<]+)<\/a>/)[1];

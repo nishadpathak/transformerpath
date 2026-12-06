@@ -155,7 +155,8 @@ check('the morning after, that year joins the history line and the old line hide
 
 const shell = fs.readFileSync(path.join(root, 'accessories/shell-global-shell-diala/index.html'), 'utf8');
 const h1 = shell.slice(shell.indexOf('<h1>'), shell.indexOf('</h1>'));
-check('Shell profile places the badge in the heading', h1.indexOf('class="event-badge"') >= 0 && h1.indexOf('Exhibiting at EP Shanghai \u00b7 3\u20135 Dec 2026') >= 0);
+const events = shell.slice(shell.indexOf('class="profile-events"'), shell.indexOf('class="profile-events"') + 800);
+check('Shell profile places the badge below the heading', h1.indexOf('class="event-badge"') < 0 && events.indexOf('class="event-badge"') >= 0 && events.indexOf('data-event-badge="ep-shanghai-2026"') >= 0);
 const board = fs.readFileSync(path.join(root, 'manufacturers.html'), 'utf8');
 check('the manufacturer directory badges a participant beside the name link', board.indexOf('ABB (China) Co., LTD</a><a class="event-badge"') >= 0);
 check('the directory page loads the badge script', board.indexOf('/event-badges.js') >= 0);

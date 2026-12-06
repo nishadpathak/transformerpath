@@ -404,18 +404,21 @@ function page(app) {
     .filter(function (f) { return f.q && f.a; });
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faqQuestions.map(function (f) { return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) };
+  const pageDescription = app.slug === 'data-centres'
+    ? 'Dry-type, ester-filled and compact transformers for hyperscale and AI campuses, with evidenced suppliers, lead-time notes and a free RFQ path.'
+    : app.intro;
   const schema = '<script type="application/ld+json">' + JSON.stringify(faqSchema) + '</script>' +
-    '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: app.title, url: 'https://transformerpath.com/applications/' + app.slug + '.html', description: app.intro }) + '</script>';
+    '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: app.title, url: 'https://transformerpath.com/applications/' + app.slug + '.html', description: pageDescription }) + '</script>';
   const faqHtml = faqQuestions.map(function (f) { return '<div style="margin:12px 0"><b style="color:var(--ink)">' + esc(f.q) + '</b><p style="color:var(--text);margin:4px 0 0;line-height:1.7">' + esc(f.a) + '</p></div>'; }).join('');
 
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + esc(app.title) + ' | TransformerPath</title>' +
-    '<meta name="description" content="' + esc(app.intro.slice(0, 150)) + '">' +
+    '<meta name="description" content="' + esc(pageDescription) + '">' +
     '<link rel="canonical" href="https://transformerpath.com/applications/' + app.slug + '.html">' +
-    '<meta name="robots" content="index,follow"><link rel="stylesheet" href="../style.css?v=5"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin><link rel="preconnect" href="https://www.google-analytics.com">' +
-    '<link rel="icon" type="image/svg+xml" href="../brand/favicon.svg">' + schema +
+    '<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=5"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin><link rel="preconnect" href="https://www.google-analytics.com">' +
+    '<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">' + schema +
     '<style>.c-wrap{max-width:960px;margin:0 auto;padding:44px 20px 80px}.c-wrap h1{font-size:1.85rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem;max-width:760px}.c-wrap .mk-zone{margin:10px 0;padding:8px 12px;border-bottom:1px solid var(--border)}.c-wrap .tpill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.74rem;color:var(--text);margin:3px 4px 3px 0}</style>' +
-    '<link rel="stylesheet" href="../tp-nav.css?v=14">' +
+    '<link rel="stylesheet" href="/tp-nav.css?v=14">' +
     '</head>\n<body>\n' + HEAD + '\n<main class="c-wrap">' +
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../applications.html" style="color:var(--accent)">Applications</a> › ' + esc(app.title) + '</nav>' +
     '<h1>' + app.icon + ' ' + esc(app.title) + '</h1><p class="lead">' + esc(app.intro) + '</p>' +
@@ -439,7 +442,7 @@ function page(app) {
     '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px"><b style="color:var(--text)">Looking for a supplier for this application?</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a requirement and TransformerPath will match it against manufacturers that serve this sector.</p>' +
     '<a class="btn btn-amber" href="../rfq.html" data-track="rfq_started" data-track-component_category="' + esc(app.title) + '">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../list-company.html" data-track="supplier_claim_started" data-track-component_category="' + esc(app.title) + '">Sell in this sector? Get Verified →</a></div>' +
     '<div style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:8px">Explore: <a href="../markets.html" style="color:var(--accent);font-weight:600">Markets</a> · <a href="../knowledge.html" style="color:var(--accent);font-weight:600">Knowledge</a> · <a href="../components.html" style="color:var(--accent);font-weight:600">Components</a> · <a href="../books.html" style="color:var(--accent);font-weight:600">Books</a> · <a href="../academy.html" style="color:var(--accent);font-weight:600">Academy</a></div>' +
-    '</main>\n' + FOOT + '\n<script src="../analytics.js?v=2" defer></script>\n</body>\n</html>';
+    '</main>\n' + FOOT + '\n<script src="/analytics.js?v=2" defer></script>\n</body>\n</html>';
 }
 
 fs.mkdirSync('applications', { recursive: true });
@@ -452,12 +455,12 @@ APPLICATIONS.forEach(function (app) {
 // Index page
 const idx = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
   '<title>Transformer Applications by Industry | TransformerPath</title>' +
-  '<meta name="description" content="Transformer requirements by industry — data centres, renewables, mining, oil and gas, railways, utilities and industrial. Buyer guides, suppliers, components and events.">' +
+  '<meta name="description" content="Transformer requirements by industry — data centres, renewables, mining, oil and gas, railways, utilities and industrial — with buyer guides and suppliers.">' +
   '<link rel="canonical" href="https://transformerpath.com/applications.html">' +
-  '<link rel="stylesheet" href="style.css?v=5"><link rel="icon" type="image/svg+xml" href="brand/favicon.svg"></head><body>' +
-  HEAD + '\n<section class="hero" style="padding:48px 0 30px"><div class="container" style="max-width:960px"><h1 style="font-size:2rem">Transformer applications by industry</h1><p style="color:var(--muted);max-width:720px">Buyer guides, relevant manufacturers, components and events for the sectors that buy transformers.</p></div></section>' +
+  '<link rel="stylesheet" href="/style.css?v=5"><link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"></head><body>' +
+  HEAD + '\n<section class="hero" style="padding:48px 0 30px"><div class="container" style="max-width:960px"><h1 style="font-size:2rem">Transformer applications by industry</h1><p style="color:var(--muted);max-width:720px">Each guide covers the duty, the transformer types, evidenced suppliers and an RFQ path. The guides cover data centres, renewables, mining, oil and gas, railways, utilities and industrial plants.</p></div></section>' +
   '<main class="container" style="max-width:960px;padding:0 0 60px"><div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">' +
-  links.map(function (l) { return '<a class="card" href="applications/' + l.slug + '.html" style="text-decoration:none;padding:16px;border-radius:12px"><span style="font-size:1.6rem">' + l.icon + '</span><div style="font-weight:700;color:var(--ink);margin:6px 0">' + esc(l.title) + '</div><span style="font-size:.82rem;color:var(--accent)">Explore →</span></a>'; }).join('') +
+  links.map(function (l) { return '<a class="card" href="/applications/' + l.slug + '.html" style="text-decoration:none;padding:16px;border-radius:12px"><div style="font-weight:700;color:var(--ink);margin:6px 0">' + esc(l.title) + '</div><span style="font-size:.82rem;color:var(--accent)">Explore →</span></a>'; }).join('') +
   '</div></main>' + FOOT + '\n<script src="analytics.js?v=2" defer></script>\n</body>\n</html>';
 fs.writeFileSync('applications.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(idx));
 console.log('OK applications.html index |', APPLICATIONS.length, 'application pages');

@@ -264,7 +264,7 @@ function flush() {
 }
 
 async function renderedCounts() {
-  const events = runInline('events.html', 'const EVENTS', "fetch('https://ipapi.co/json/')");
+  const events = runInline('events.html', 'const EVENTS', null);
   const eventsHrefs = collectHrefs(events.elements, ['grid', 'upNext', 'liveNow']);
   const jobs = runInline('jobs.html', 'function escJob', null);
   if (typeof jobs.context.renderLive === 'function') {
