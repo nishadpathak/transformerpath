@@ -999,5 +999,5 @@ const idx = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta char
     '</div>';
   }).join('') +
   '</div></main>' + idxFoot + '\n<script src="analytics.js?v=2" defer></script>\n</body>\n</html>';
-fs.writeFileSync('markets.html', idx);
+fs.writeFileSync('markets.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(idx));
 console.log('OK markets.html index |', links.length, 'market hubs');

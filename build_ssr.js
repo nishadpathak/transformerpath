@@ -370,7 +370,7 @@ function renderEvents(html) {
   }).join('\n');
   html = injectById(html, 'pastGrid', pastHtml);
 
-  return { page: html, records: list.length };
+  return { page: require('./lib/shadow-asset-paths').rootAbsoluteAssets(html), records: list.length };
 }
 
 /* ------------------------------------------------------------------ *

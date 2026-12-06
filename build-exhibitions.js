@@ -77,5 +77,5 @@ const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta cha
   paidListings.featuredExhibitorInquiryHtml({ className: 'btn btn-outline btn-sm' }) +
   cards +
   '</main>\n' + FOOT + '\n<script src="tp-affiliate.js" defer></script>\n</body></html>';
-fs.writeFileSync('exhibitions.html', html);
+fs.writeFileSync('exhibitions.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
 console.log('exhibitions view: ' + rows.length + ' (' + upcoming.length + ' upcoming)');
