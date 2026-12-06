@@ -758,6 +758,13 @@ index.forEach((row) => {
   if (href) row.profile_url = href;
 });
 
+// Additional service roles remain evidence-led and do not create a second company record.
+const { sourcedRepairScope } = require('./lib/directory-repair-scope');
+index.forEach(function (row) {
+  const scope = sourcedRepairScope(row);
+  if (scope) row.repair_scope = scope;
+});
+
 // Deterministic sort: manufacturers first, then suppliers, machinery, labs, services, etc.
 const KIND_ORDER = {
   manufacturer: 1,

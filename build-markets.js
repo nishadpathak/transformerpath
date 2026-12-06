@@ -621,6 +621,8 @@ function awardsFor(m) {
   return AWARDS.filter(function (a) { return recordOnMarket(a, m); }).slice(0, 6);
 }
 
+const { sourcingOnHold } = require('./lib/sourcing-holds');
+const facilitySourcingOnHold = f => sourcingOnHold(String(f && (f.company_id || f.brand_slug) || '').replace(/^cmp:/, ''));
 const FACILITIES = (() => {
   try { return JSON.parse(fs.readFileSync('data/facilities.json', 'utf8')).facilities || []; } catch (e) { return []; }
 })();
@@ -644,7 +646,7 @@ function factoriesFor(m) {
       || (m.name === 'UAE' && /united arab emirates|^uae$/.test(ci(c)));
   };
   const fromCanon = FACILITIES.filter(function (f) {
-    if (!matchCountry(f.country)) return false;
+    if (!matchCountry(f.country) || facilitySourcingOnHold(f)) return false;
     // public_count is the existing sourced-plant flag. A facility fetched from
     // an official or company page is also counted when status is SOURCED.
     if (f.public_count) return true;
@@ -668,7 +670,7 @@ function factoriesFor(m) {
   const facs = [];
   SITES.forEach(function (g) {
     (g.sites || []).forEach(function (s) {
-      if (matchCountry(s.country) && (s.claim_type === 'INDEPENDENTLY_SOURCED' || s.produces || s.source_url)) {
+      if (!facilitySourcingOnHold(s) && !sourcingOnHold(g.slug) && matchCountry(s.country) && (s.claim_type === 'INDEPENDENTLY_SOURCED' || s.produces || s.source_url)) {
         facs.push(s);
       }
     });

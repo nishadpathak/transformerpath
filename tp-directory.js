@@ -119,6 +119,7 @@
         countriesByKey[cc.toLowerCase()] = cc;
         countryFacets[cc] = (countryFacets[cc] || 0) + 1;
         kindFacets[c.kind] = (kindFacets[c.kind] || 0) + 1;
+        if (c.kind !== 'service_repair' && c.sourcing_on_hold !== true && c.repair_scope) kindFacets.service_repair = (kindFacets.service_repair || 0) + 1;
       });
       countryHtml = countryOptions();
       render();
@@ -151,7 +152,7 @@
   }
 
   function availabilityFor(c) {
-    if (c.kind !== 'manufacturer') return null;
+    if (c.kind !== 'manufacturer' || c.sourcing_on_hold === true) return null;
     return AVAIL[String(c.slug || '').trim().toLowerCase()] || null;
   }
 
@@ -232,12 +233,12 @@
     var primaryWords = words.filter(function (w) { return !STOPWORDS[w]; });
     words = primaryWords.length ? primaryWords : words;
     var hits = DATA.filter(function (c) {
-      if (kind && c.kind !== kind) return false;
+      if (kind && c.kind !== kind && !(kind === 'service_repair' && c.sourcing_on_hold !== true && c.repair_scope)) return false;
       if (country && countryKey(c.country) !== country) return false;
       if (evFilter && c.evidence !== evFilter) return false;
-      if (onlyMultiPlant && (!c.factories || c.factories.length <= 1)) return false;
+      if (onlyMultiPlant && (c.sourcing_on_hold === true || recordedLocationCount(c) <= 1)) return false;
       if (shippableOnly && !(c.kind === 'manufacturer' && availabilityFor(c))) return false;
-      if (slotsOnly && !(c.open_production_slot || (c.production_slot && /^\d{4}-\d{2}-\d{2}$/.test(String(c.production_slot.date || ''))))) return false;
+      if (slotsOnly && (c.sourcing_on_hold === true || !(c.open_production_slot || (c.production_slot && /^\d{4}-\d{2}-\d{2}$/.test(String(c.production_slot.date || '')))))) return false;
       var compScore = c.completeness_score != null ? c.completeness_score : (c.research_completeness ? Math.min(100, c.research_completeness * 15) : 40);
       if (minComp > 0 && compScore < minComp) return false;
       if (type) {
@@ -317,8 +318,20 @@
       esc(AVAIL_PRICES) + '</span></span>';
   }
 
+  function recordedLocationCount(c) {
+    var seen = Object.create(null);
+    (Array.isArray(c.factories) ? c.factories : []).forEach(function (f) {
+      if (!f) return;
+      var city = String(f.city || '').trim(), country = String(f.country || '').trim(), missing = /^(?:[-–—]+|unknown|n\/a|not stated)$/i;
+      if (!city || !country || missing.test(city) || missing.test(country)) return;
+      seen[(city + '|' + country).toLowerCase()] = true;
+    });
+    return Object.keys(seen).length;
+  }
+
   function cardHtml(c) {
     var held = c.sourcing_on_hold === true;
+    var locationCount = held ? 0 : recordedLocationCount(c);
     var selected = compare[c.id];
     var compScore = c.completeness_score != null ? c.completeness_score : (c.research_completeness ? Math.min(100, c.research_completeness * 15) : 40);
     var compClass = compScore >= 70 ? 'kg-comp-high' : (compScore >= 45 ? 'kg-comp-mid' : 'kg-comp-low');
@@ -332,8 +345,8 @@
     if (c.mva && c.mva.value) {
       specsHtml.push('<span class="kg-spec-pill">📦 ' + esc(c.mva.value) + '</span>');
     }
-    if (!held && c.factories && c.factories.length) {
-      specsHtml.push('<span class="kg-spec-pill fac">🏭 ' + c.factories.length + ' Plant' + (c.factories.length !== 1 ? 's' : '') + '</span>');
+    if (locationCount) {
+      specsHtml.push('<span class="kg-spec-pill fac">📍 ' + locationCount + ' listed location' + (locationCount !== 1 ? 's' : '') + '</span>');
     }
     var certs = listValues(c.certs);
     if (certs.length) specsHtml.push('<span class="kg-spec-pill">📜 ' + esc(certs.slice(0, 2).join(', ')) + '</span>');
@@ -357,6 +370,8 @@
           evBadge(c.evidence) +
           (held ? '<span class="dir-tag" data-sourcing-hold="1">Sourcing paused · Operating status unverified</span>' : availabilityMark(c)) +
         '</div>' +
+        (!held && c.repair_scope ? '<p class="dir-repair-scope" style="font-size:.82rem;margin:6px 0"><strong>Repair · provider-reported</strong> · ' + esc(c.repair_scope.location) +
+          '. ' + esc(c.repair_scope.scope) + ' <a href="' + esc(c.repair_scope.source) + '" target="_blank" rel="noopener">Provider source ↗</a></p>' : '') +
         (specsHtml.length ? '<div class="kg-card-specs">' + specsHtml.join('') + '</div>' : '') +
         '<div class="dir-tags">' + listValues(c.capability_labels).slice(0, 6).map(function (l) { return '<span class="dir-tag">' + esc(l) + '</span>'; }).join('') + '</div>' +
         '<div class="kg-comp-wrapper">' +
@@ -538,7 +553,7 @@
         '<span class="kg-quick-lbl">Quick Filters:</span>' +
         '<button class="kg-quick-pill ' + (minKv === 400 ? 'on' : '') + '" data-set-minkv="400">⚡ ≥400 kV (EHV)</button>' +
         '<button class="kg-quick-pill ' + (minKv === 765 ? 'on' : '') + '" data-set-minkv="765">⚡ 765 kV (UHV)</button>' +
-        '<button class="kg-quick-pill ' + (onlyMultiPlant ? 'on' : '') + '" data-toggle="multiPlant">🏭 Multi-Plant OEMs</button>' +
+        '<button class="kg-quick-pill ' + (onlyMultiPlant ? 'on' : '') + '" data-toggle="multiPlant" title="Listed locations are not proof of operating plants">📍 Multiple listed locations</button>' +
         '<button class="kg-quick-pill ' + (shippableOnly ? 'on' : '') + '" data-toggle="shippable">Shippable units</button>' +
         '<button class="kg-quick-pill ' + (slotsOnly ? 'on' : '') + '" data-toggle="slots">Open production slots</button>' +
         '<button class="kg-quick-pill ' + (evFilter === 'CONFIRMED' ? 'on' : '') + '" data-set-ev="CONFIRMED">✅ Confirmed Evidence</button>' +
@@ -565,6 +580,16 @@
     if (!wired) { wire(); wired = true; }
   }
 
+  // The separate comparison page only understands its manufacturer/accessory data.
+  // Keep repair and mixed selections in the Directory comparison, where all rows are available.
+  function fullComparisonHref(rows) {
+    if (kind === 'service_repair' || rows.length < 2 || !rows.every(function (c) {
+      return c.kind === 'manufacturer' && c.sourcing_on_hold !== true &&
+        /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug || '');
+    })) return '';
+    return '/compare.html?m=' + rows.map(function (c) { return c.slug; }).join(',');
+  }
+
   function renderCmpDock() {
     var dock = document.getElementById('tpCmpDock');
     if (!dock) return;
@@ -580,8 +605,7 @@
       return '<span class="tp-cmp-dock-chip">' + esc(c.name.slice(0, 22)) + '</span>';
     }).join('');
 
-    var mSlugs = rows.map(function (c) { return c.slug; }).filter(Boolean);
-    var compareLink = mSlugs.length ? '/compare.html?m=' + mSlugs.join(',') : '#dirCompare';
+    var compareLink = '#dirCompare';
 
     dock.innerHTML =
       '<div class="tp-cmp-dock-info">⚖️ <b>' + rows.length + ' of 5</b> selected for comparison</div>' +
@@ -606,12 +630,13 @@
     var ids = Object.keys(compare).filter(function (k) { return compare[k]; }).slice(0, 5);
     if (ids.length < 2) { box.innerHTML = ''; return; }
     var rows = ids.map(function (id) { return DATA.find(function (c) { return c.id === id; }); }).filter(Boolean);
+    var fullHref = fullComparisonHref(rows);
     box.innerHTML =
       '<div class="dir-cmp-banner" style="background:rgba(245,166,35,.08);border:1px solid var(--amber);border-radius:12px;padding:14px 18px;margin-bottom:16px">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
           '<div><b style="color:var(--text);font-size:1.02rem">⚖️ Technical Knowledge Graph Comparison</b> — Comparing ' + rows.length + ' entities across recorded fields and their evidence labels</div>' +
           '<div style="display:flex;gap:6px">' +
-            '<a class="btn btn-amber btn-sm" href="/compare.html?m=' + rows.map(function(c){return c.slug;}).filter(Boolean).join(',') + '">Open Full Page Comparison ↗</a>' +
+            (fullHref ? '<a class="btn btn-amber btn-sm" href="' + esc(fullHref) + '">Open manufacturer comparison ↗</a>' : '') +
             '<button class="btn btn-outline btn-sm" id="btnCloseCmp">Close</button>' +
           '</div>' +
         '</div>' +
@@ -625,14 +650,15 @@
         '<tr><td>Reported Max Voltage</td>' + rows.map(function (c) { return '<td>' + evBadge(c.capability_evidence && c.capability_evidence.voltage) + ' <b>' + esc(c.voltage && c.voltage.value || '—') + '</b></td>'; }).join('') + '</tr>' +
         '<tr><td>Reported Power / Rating</td>' + rows.map(function (c) { return '<td>' + evBadge(c.capability_evidence && c.capability_evidence.mva) + ' <b>' + esc(c.mva && c.mva.value || '—') + '</b></td>'; }).join('') + '</tr>' +
         '<tr><td>Capabilities / Products</td>' + rows.map(function (c) { return '<td>' + esc(listValues(c.capability_labels).slice(0, 5).join(', ')) + '</td>'; }).join('') + '</tr>' +
+        (rows.some(function (c) { return c.repair_scope && c.sourcing_on_hold !== true; }) ? '<tr><td>Repair scope (provider-reported)</td>' + rows.map(function (c) { return '<td>' + (c.repair_scope && c.sourcing_on_hold !== true ? esc(c.repair_scope.scope) + ' <a href="' + esc(c.repair_scope.source) + '" target="_blank" rel="noopener">Source</a>' : '—') + '</td>'; }).join('') + '</tr>' : '') +
         '<tr><td>Documented Standards</td>' + rows.map(function (c) { return '<td>' + esc(listValues(c.certs).join(', ') || '—') + '</td>'; }).join('') + '</tr>' +
-        '<tr><td>Manufacturing Facilities</td>' + rows.map(function (c) { return '<td>🏭 ' + c.factories.length + ' recorded plant(s)</td>'; }).join('') + '</tr>' +
+        '<tr><td>Listed locations (not verified plants)</td>' + rows.map(function (c) { return '<td>' + (c.sourcing_on_hold === true ? 'Sourcing paused' : recordedLocationCount(c)) + '</td>'; }).join('') + '</tr>' +
         '<tr><td>Shippable units</td>' + rows.map(function (c) { return '<td>' + esc(AVAIL_LABELS[(availabilityFor(c) || {}).availability] || '—') + '</td>'; }).join('') + '</tr>' +
         '<tr><td>Profile Completeness</td>' + rows.map(function (c) {
           var score = (c.completeness_score != null ? c.completeness_score : (c.research_completeness ? Math.min(100, c.research_completeness * 15) : 40));
           return '<td><b>' + score + '%</b> (' + esc(c.provenance_type || 'Not stated') + ')</td>';
         }).join('') + '</tr>' +
-        '<tr><td>Direct Action</td>' + rows.map(function (c) { return '<td><a class="btn btn-amber btn-sm" href="/rfq.html?company=' + encodeURIComponent(c.name) + '" aria-label="Start an RFQ with ' + esc(c.name) + ' as a supplier preference">Start RFQ</a></td>'; }).join('') + '</tr>' +
+        '<tr><td>Direct Action</td>' + rows.map(function (c) { return c.sourcing_on_hold === true ? '<td>Sourcing paused</td>' : '<td><a class="btn btn-amber btn-sm" href="/rfq.html?company=' + encodeURIComponent(c.name) + '" aria-label="Start an RFQ with ' + esc(c.name) + ' as a supplier preference">Start RFQ</a></td>'; }).join('') + '</tr>' +
         '</tbody></table>' +
       '</div>';
 
