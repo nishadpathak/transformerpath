@@ -2540,6 +2540,7 @@ function build() {
     '<script src="analytics.js?v=' + ASSETS.js + '" defer></script>\n</body>\n</html>';
   fs.writeFileSync('knowledge.html', idx);
   console.log('OK knowledge.html index |', ARTICLES.length, 'articles');
+  tpAff.stampStaticTrips();
 }
 
 if (require.main === module) build();

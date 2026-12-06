@@ -53,12 +53,17 @@ const ALL = (CANON.canonical_editions || []).map((e) => {
 
 function isPast(ev) { return !!(ev.end && ev.end < TODAY); }
 function travelBlock(ev) {
-  if (!allowsCalendar(ev) || !ev.city) return '';
+  const online = ev.type === 'webinar' || /online/i.test(ev.city || '') || /online/i.test(ev.venue || '');
   return tpAff.eventWidgets({
-    slug: ev.series_slug || ev.id,
+    slug: ev.id,
     city: ev.city,
+    country: ev.country,
     checkIn: ev.start,
     checkOut: ev.end,
+    today: TODAY,
+    confirmed: allowsCalendar(ev),
+    online: online,
+    past: isPast(ev),
     prefix: '../../',
     disclosureHref: '../../affiliate-disclosure.html',
   });

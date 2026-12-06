@@ -2,80 +2,135 @@
 /* tests/travelpayouts-affiliate.test.js — Travelpayouts URL and placement rules. */
 'use strict';
 const assert = require('assert');
+const fs = require('fs');
 const tp = require('../lib/travelpayouts');
 
 assert.strictEqual(tp.MARKER, '736890');
 assert.strictEqual(tp.TRS, '548938');
+assert.strictEqual(tp.KIWI.campaign_id, '111');
+assert.strictEqual(tp.KIWI.promo_id, '3413');
+assert.strictEqual(tp.AVIASALES_WIDGET_EMBED, '');
+assert.strictEqual(tp.HOTEL_URL, '');
+assert.deepStrictEqual(tp.HOTEL_SLOT_ORDER, ['trip.com', 'booking.com', 'expedia', 'hotels.com', 'agoda']);
+assert.deepStrictEqual(tp.PER_EVENT_SHORT, {});
+assert.strictEqual(Object.keys(tp.CITY_LINKS.transfer).length, 0);
 
-const hotelSub = tp.subId(['event', 'wetex', 'hotel']);
-assert.strictEqual(hotelSub, 'event_wetex_hotel');
-assert.ok(!/-/.test(hotelSub));
+const flightSub = tp.subId(['event', 'middle-east-energy-2027', 'flight']);
+assert.strictEqual(flightSub, 'event_middle_east_energy_2027_flight');
+assert.ok(!/-/.test(flightSub));
 
-const hotel = new URL(tp.hotelSearchUrl({
-  city: 'Dubai', checkIn: '2026-10-20', checkOut: '2026-10-22', sub: hotelSub,
-}));
-assert.strictEqual(hotel.hostname, 'search.hotellook.com');
-assert.strictEqual(hotel.searchParams.get('marker'), '736890.event_wetex_hotel');
-assert.strictEqual(hotel.searchParams.get('sub_id'), 'event_wetex_hotel');
-assert.strictEqual(hotel.searchParams.get('destination'), 'Dubai');
-assert.strictEqual(hotel.searchParams.get('checkIn'), '2026-10-20');
-assert.strictEqual(hotel.searchParams.get('checkOut'), '2026-10-22');
-
-const flight = new URL(tp.flightClickUrl('event_wetex_flight'));
-assert.strictEqual(flight.hostname, 'tp.media');
-assert.strictEqual(flight.searchParams.get('campaign_id'), '111');
-assert.strictEqual(flight.searchParams.get('promo_id'), '3413');
-assert.strictEqual(flight.searchParams.get('shmarker'), '736890.event_wetex_flight');
-assert.strictEqual(flight.searchParams.get('trs'), '548938');
-assert.strictEqual(flight.searchParams.get('sub_id'), 'event_wetex_flight');
+const kiwi = tp.flightClickUrl(flightSub);
+assert.strictEqual(kiwi, 'https://tp.media/click?campaign_id=111&promo_id=3413&shmarker=736890.event_middle_east_energy_2027_flight&source_type=link&trs=548938&type=click&sub_id=event_middle_east_energy_2027_flight');
+assert.ok(!kiwi.includes('/deep'));
+assert.ok(!kiwi.includes('3791'));
+assert.ok(!kiwi.includes('3673'));
 
 const avia = new URL(tp.aviasalesFormUrl({
-  origin: 'lhr', destination: 'dxb', depart: '2026-10-20', ret: '2026-10-22', sub: 'event_wetex_flight',
+  origin: 'lhr', destination: 'dxb', depart: '2027-05-11', ret: '2027-05-13', sub: flightSub,
 }));
-assert.strictEqual(avia.searchParams.get('params'), 'LHR2010DXB22101');
-assert.strictEqual(avia.searchParams.get('marker'), '736890.event_wetex_flight');
-assert.strictEqual(tp.aviasalesFormUrl({ origin: '', destination: 'DXB', sub: 'x' }), '');
+assert.strictEqual(avia.searchParams.get('params'), 'LHR1105DXB13051');
+assert.strictEqual(avia.searchParams.get('marker'), '736890.event_middle_east_energy_2027_flight');
+assert.strictEqual(tp.aviasalesFormUrl({ origin: '', destination: 'DXB', depart: '2027-05-11', ret: '2027-05-13', sub: 'x' }), '');
 
-const widgets = tp.eventWidgets({
-  slug: 'wetex', city: 'Dubai', checkIn: '2026-10-20', checkOut: '2026-10-22',
-  prefix: '../../', disclosureHref: '../../affiliate-disclosure.html',
-});
-assert.ok(widgets.indexOf('class="tp-aff"') >= 0);
-assert.ok(widgets.indexOf('min-height:300px') >= 0);
-assert.ok(widgets.indexOf('emrldtp.com') >= 0);
-assert.ok(!/<script[^>]+emrldtp\.com/.test(widgets));
+const business = new URL(tp.aviasalesFormUrl({
+  origin: 'LHR', destination: 'DXB', depart: '2027-05-11', ret: '2027-05-13', sub: flightSub, cabin: 'c',
+}));
+assert.strictEqual(business.searchParams.get('params'), 'LHR1105DXB1305c1');
+
+assert.strictEqual(tp.shiftIso('2027-05-11', -1), '2027-05-10');
+assert.strictEqual(tp.shiftIso('2027-05-13', 1), '2027-05-14');
+assert.strictEqual(tp.shiftIso('2027-01-18', -1), '2027-01-17');
+
+const power = new URL(tp.aviasalesFormUrl({
+  origin: 'LHR', destination: 'SLC', depart: '2027-01-18', ret: '2027-01-21', sub: 'event_powergen_international_2027_flight',
+}));
+assert.strictEqual(power.searchParams.get('params'), 'LHR1801SLC21011');
+
+const mee = {
+  slug: 'middle-east-energy-2027',
+  city: 'Dubai',
+  country: 'United Arab Emirates',
+  checkIn: '2027-05-11',
+  checkOut: '2027-05-13',
+  today: '2026-12-06',
+  confirmed: true,
+  prefix: '../../',
+  disclosureHref: '../../affiliate-disclosure.html',
+};
+const widgets = tp.eventWidgets(mee);
+assert.ok(widgets.indexOf('id="tp-travel"') >= 0);
+assert.ok(widgets.indexOf('Search flights to Dubai (DXB), 10–14 May 2027') >= 0);
+assert.ok(widgets.indexOf('value="2027-05-10"') >= 0);
+assert.ok(widgets.indexOf('value="2027-05-14"') >= 0);
+assert.ok(widgets.indexOf('data-tp-cabin') >= 0);
+assert.ok(widgets.indexOf(kiwi.replace(/&/g, '&amp;')) >= 0);
+assert.ok(widgets.indexOf('search on Kiwi.com') >= 0);
+assert.ok(widgets.indexOf('rel="noopener sponsored nofollow"') >= 0);
+assert.ok(widgets.indexOf('https://yesim.tpk.ro/msYkWmbc') >= 0);
+assert.ok(widgets.indexOf('https://kkday.tpk.ro/Lr3gFEJq') >= 0);
+assert.ok(widgets.indexOf('campaign_id=120') >= 0);
+assert.ok(widgets.indexOf('promo_id=8830') >= 0);
+assert.ok(widgets.indexOf('id="tp-travel-hotel"') >= 0);
+assert.ok(widgets.indexOf('hidden') >= 0);
+assert.ok(!/href="[^"]*tp-travel-hotel/.test(widgets));
+assert.ok(widgets.indexOf('search.hotellook.com') < 0);
+assert.ok(widgets.indexOf('booking.com') < 0);
+assert.ok(widgets.indexOf('visitorscoverage.com') < 0);
+assert.ok(widgets.indexOf('airalo.com') < 0);
+assert.ok(widgets.indexOf('https://airalo.tpk.ro/') < 0);
+assert.ok(widgets.indexOf('klook.tpk.ro') < 0);
+assert.ok(widgets.indexOf('kiwitaxi.tpk.ro') < 0);
+assert.ok(widgets.indexOf('gettransfer.tpk.ro') < 0);
+assert.ok(widgets.indexOf('economybookings.tpk.ro') < 0);
+assert.ok(widgets.indexOf('?sub_id=') < 0 || widgets.indexOf('tp.media') >= 0);
+assert.ok(!/tpk\.ro\/[^"?\s]+[^"\s]*\?sub_id=/.test(widgets));
+assert.ok(widgets.indexOf('data-tp-widget=') < 0);
+assert.ok(!/<script[^>]+src="[^"]*widget/.test(widgets));
 assert.ok(widgets.indexOf('src="../../tp-affiliate.js"') >= 0);
-assert.ok(widgets.indexOf('affiliate-disclosure.html') >= 0);
-assert.ok(widgets.indexOf('value="Dubai"') >= 0);
-assert.ok(widgets.indexOf('data-track="affiliate_click"') >= 0);
-assert.ok(widgets.indexOf('data-track-sub_id="event_wetex_hotel"') >= 0);
-assert.ok(widgets.indexOf('data-track-sub_id="event_wetex_flight"') >= 0);
-assert.ok(!/\$|from \$|per day/.test(widgets));
-
-const direct = tp.offerHref('TP_INSURANCE_URL', tp.DIRECT_INSURANCE, 'trip_uae_insurance');
-assert.strictEqual(direct.tracked, false);
-assert.strictEqual(direct.href, 'https://www.visitorscoverage.com/');
-process.env.TP_INSURANCE_URL = 'https://tp.media/r?marker=736890&trs=548938&p=4552&u=https%3A%2F%2Fwww.visitorscoverage.com';
-const tracked = tp.offerHref('TP_INSURANCE_URL', tp.DIRECT_INSURANCE, 'trip_uae_insurance');
-delete process.env.TP_INSURANCE_URL;
-assert.strictEqual(tracked.tracked, true);
-assert.ok(tracked.href.indexOf('sub_id=trip_uae_insurance') >= 0);
-assert.ok(tracked.href.indexOf('736890.trip_uae_insurance') >= 0);
-
-const trip = tp.tripOffers({
-  slug: 'fat-vs-sat', place: 'a factory acceptance test (FAT)', prefix: '../',
-});
-assert.ok(trip.indexOf('https://www.visitorscoverage.com/') >= 0);
-assert.ok(trip.indexOf('https://www.airalo.com/') >= 0);
-assert.ok(trip.indexOf('rel="noopener"') >= 0);
-assert.ok(trip.indexOf('rel="noopener sponsored"') < 0);
-assert.ok(trip.indexOf('data-track-sub_id="trip_fat_vs_sat_insurance"') >= 0);
-assert.ok(trip.indexOf('data-track-sub_id="trip_fat_vs_sat_esim"') >= 0);
-assert.ok(!/\$[0-9]/.test(trip));
-assert.ok(!/<script/.test(trip));
-assert.ok(trip.indexOf('min-height:160px') >= 0);
-
+assert.ok((widgets.match(/yesim\.tpk\.ro/g) || []).length === 1);
 assert.strictEqual(tp.iataFor('Dubai'), 'DXB');
 assert.strictEqual(tp.iataFor('Greater Noida'), 'DEL');
+assert.strictEqual(tp.iataFor('Salt Lake City'), 'SLC');
+
+const card = tp.calendarLinks(Object.assign({}, mee, { pageHref: 'events/middle-east-energy-2027/', disclosureHref: 'affiliate-disclosure.html' }));
+assert.ok(card.indexOf('Flights to DXB, 10–14 May 2027') >= 0);
+assert.ok(card.indexOf('href="events/middle-east-energy-2027/"') >= 0);
+assert.ok(card.indexOf('Plan travel') >= 0);
+assert.ok(card.indexOf('id="tp-travel"') < 0);
+assert.ok(card.indexOf('yesim.tpk.ro') < 0);
+assert.ok(card.indexOf('search on Kiwi.com') < 0);
+assert.ok(card.indexOf('search.hotellook.com') < 0);
+assert.ok(card.indexOf('data-tp-cabin') < 0);
+
+assert.strictEqual(tp.eventWidgets(Object.assign({}, mee, { today: '2027-06-01' })), '');
+assert.strictEqual(tp.eventWidgets(Object.assign({}, mee, { confirmed: false })), '');
+assert.strictEqual(tp.eventWidgets(Object.assign({}, mee, { online: true })), '');
+assert.strictEqual(tp.eventWidgets(Object.assign({}, mee, { city: 'Online' })), '');
+assert.strictEqual(tp.calendarLinks(Object.assign({}, mee, { past: true })), '');
+
+const trip = tp.tripOffers({ slug: 'fat-vs-sat', place: 'a factory acceptance test', prefix: '../' });
+assert.ok(trip.indexOf('https://yesim.tpk.ro/msYkWmbc') >= 0);
+assert.ok(trip.indexOf('data-track-sub_id="trip_fat_vs_sat_esim"') >= 0);
+assert.ok(trip.indexOf('visitorscoverage.com') < 0);
+assert.ok(trip.indexOf('airalo.tpk.ro') < 0);
+assert.ok(trip.indexOf('rel="noopener sponsored nofollow"') >= 0);
+assert.ok(!/\$[0-9]/.test(trip));
+
+for (const url of Object.values(tp.SHORT)) {
+  const u = new URL(url);
+  assert.strictEqual(u.search, '');
+  assert.ok(/tpk\.ro$/.test(u.hostname) || u.hostname.endsWith('.tpk.ro'));
+}
+
+const src = fs.readFileSync('lib/travelpayouts.js', 'utf8');
+assert.ok(!src.includes('search.hotellook.com'));
+assert.ok(!src.includes('promo_id=3791'));
+assert.ok(!src.includes('p=4552'));
+assert.ok(!src.includes('p=8310'));
+assert.ok(!src.includes('/deep?'));
+
+const aff = fs.readFileSync('tp-affiliate.js', 'utf8');
+assert.ok(!aff.includes('originIATA'));
+assert.ok(aff.includes("cabinEl.value === 'c'"));
 
 console.log('travelpayouts-affiliate.test.js OK');
