@@ -187,12 +187,12 @@
     </section>
 
     <!-- ===== TECHNICAL SPECIFICATION & SCHEDULE BUILDER (TRACK 1) ===== -->
-    <div class="card" style="margin-bottom:32px; border:1px solid rgba(245,166,35,.35); background:linear-gradient(180deg, rgba(13,27,46,.95) 0%, rgba(13,27,46,.8) 100%);">
+    <div id="technical-schedule-builder" class="card" style="margin-bottom:32px; border:1px solid rgba(245,166,35,.35); background:linear-gradient(180deg, rgba(13,27,46,.95) 0%, rgba(13,27,46,.8) 100%);">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
         <div>
           <span style="font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--amber); background:rgba(245,166,35,.15); padding:3px 8px; border-radius:6px; border:1px solid rgba(245,166,35,.3);">⚡ Specifier Tool</span>
           <h2 style="font-size:1.4rem; color:var(--ink); margin:8px 0 4px">Technical Schedule &amp; RFQ Builder</h2>
-          <p style="font-size:.88rem; color:var(--muted); margin:0">Generate an IEC 60076 / IEEE C57 technical schedule, calculate currents &amp; BIL, and insert into your RFQ or export.</p>
+          <p style="font-size:.88rem; color:var(--muted); margin:0">Prepare an engineer-review draft for a three-phase, two-winding transformer. Enter the rated line-to-line voltages. Only nominal line currents are calculated; insulation and fault requirements need a buyer specification.</p>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" id="specPresetDist" class="btn btn-outline btn-sm" style="font-size:.78rem">1000 kVA Dist</button>
@@ -202,25 +202,27 @@
         </div>
       </div>
 
+      <p style="font-size:.82rem;color:var(--muted)">Presets are examples only. They do not set requirements or alter the RFQ form.</p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:18px;">
         <div>
           <label for="spec_rating" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Rating (MVA / kVA)</label>
-          <input type="text" id="spec_rating" value="25 MVA" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="text" id="spec_rating" placeholder="e.g. 2000 kVA" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
         </div>
         <div>
           <label for="spec_hv" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">HV Primary Voltage (kV)</label>
-          <input type="number" id="spec_hv" value="66" step="any" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="number" id="spec_hv" step="any" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
         </div>
         <div>
           <label for="spec_lv" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">LV Secondary Voltage (kV)</label>
-          <input type="number" id="spec_lv" value="11" step="any" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="number" id="spec_lv" step="any" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
         </div>
         <div>
           <label for="spec_std" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Standard</label>
           <select id="spec_std" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
-            <option value="IEC 60076" selected>IEC 60076 (International)</option>
+            <option value="">Not specified</option>
+            <option value="IEC 60076">IEC 60076 (International)</option>
             <option value="IEEE C57">IEEE C57 / ANSI (North America)</option>
-            <option value="Both">IEC &amp; IEEE Dual Compliance</option>
+            <option value="Both">Both requested (not assessed)</option>
           </select>
         </div>
       </div>
@@ -229,7 +231,8 @@
         <div>
           <label for="spec_cool" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Cooling Class</label>
           <select id="spec_cool" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
-            <option value="ONAN / ONAF" selected>ONAN / ONAF (Oil Natural / Forced Air)</option>
+            <option value="">Not specified</option>
+            <option value="ONAN / ONAF">ONAN / ONAF (Oil Natural / Forced Air)</option>
             <option value="ONAN">ONAN (Oil Natural / Air Natural)</option>
             <option value="OFAF / ODAF">ODAF / OFAF (Directed Forced Oil)</option>
             <option value="AN / AF (Cast Resin)">AN / AF (Dry-Type / Cast Resin)</option>
@@ -239,35 +242,48 @@
         <div>
           <label for="spec_vec" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Vector Group</label>
           <select id="spec_vec" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
-            <option value="Dyn11" selected>Dyn11 (Delta HV / Star LV +30°)</option>
+            <option value="">Not specified</option>
+            <option value="Dyn11">Dyn11</option>
             <option value="YNd11">YNd11 (Star HV with neutral / Delta LV)</option>
             <option value="YNyn0+d">YNyn0 + tertiary delta (Grid / Autotransformer)</option>
-            <option value="Dyn5">Dyn5 (Delta HV / Star LV -150°)</option>
+            <option value="Dyn5">Dyn5</option>
             <option value="Yy0">Yy0 (Star-Star 0°)</option>
           </select>
         </div>
         <div>
           <label for="spec_imp" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Target Impedance (Z %)</label>
-          <input type="number" id="spec_imp" value="10.0" step="0.1" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="number" id="spec_imp" step="any" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
         </div>
         <div>
           <label for="spec_eval" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Loss Capitalization (A / B)</label>
-          <input type="text" id="spec_eval" value="A = $6.00/W (P₀), B = $1.50/W (Pk)" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="text" id="spec_eval" maxlength="160" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
         </div>
       </div>
 
+      <details style="margin:0 0 16px">
+        <summary>Optional: record buyer-specified values and their source</summary>
+        <p style="font-size:.82rem;color:var(--muted)">Use the buyer's exact units and test or terminal designation. Values are recorded as entered, not validated or selected by this tool.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+          <div><label for="spec_hw" style="display:block;font-size:.82rem">HV winding dielectric requirement</label><input id="spec_hw" type="text" maxlength="200" style="width:100%"></div>
+          <div><label for="spec_ht" style="display:block;font-size:.82rem">HV bushing / terminal dielectric requirement</label><input id="spec_ht" type="text" maxlength="200" style="width:100%"></div>
+          <div><label for="spec_lw" style="display:block;font-size:.82rem">LV winding dielectric requirement</label><input id="spec_lw" type="text" maxlength="200" style="width:100%"></div>
+          <div><label for="spec_lt" style="display:block;font-size:.82rem">LV bushing / terminal dielectric requirement</label><input id="spec_lt" type="text" maxlength="200" style="width:100%"></div>
+          <div><label for="spec_sc" style="display:block;font-size:.82rem">Short-circuit withstand requirement and evidence</label><input id="spec_sc" type="text" maxlength="200" style="width:100%"></div>
+          <div><label for="spec_source" style="display:block;font-size:.82rem">Buyer document, revision and clause</label><input id="spec_source" type="text" maxlength="200" style="width:100%"></div>
+        </div>
+      </details>
+      <div id="specExampleGate" hidden style="margin-bottom:12px"><label><input id="specExampleConfirm" type="checkbox"> I checked that these example ratings match my actual requirement.</label></div>
       <!-- Real-Time Computed Technical Preview -->
-      <div id="specPreviewBox" style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; font-family:monospace; font-size:.84rem; color:var(--text); overflow-x:auto;">
-        <!-- Filled by JS -->
-      </div>
+      <pre id="specPreviewBox" style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; font-family:monospace; font-size:.84rem; color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere"></pre>
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <span style="font-size:.8rem; color:var(--muted)">IEC 60076-1/2/3 &amp; IEEE C57.12.00 design benchmarks</span>
-        <div style="display:flex; gap:8px;">
-          <button type="button" id="btnCopySpec" class="btn btn-outline btn-sm" style="font-size:.82rem">📋 Copy Schedule (MD)</button>
-          <button type="button" id="btnInsertSpec" class="btn btn-amber btn-sm" style="font-size:.82rem">⬇ Insert into RFQ Below</button>
+        <span style="font-size:.8rem; color:var(--muted)">No compliance or withstand assessment.</span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="btnCopySpec" disabled class="btn btn-outline btn-sm" style="font-size:.82rem">📋 Copy Schedule (MD)</button>
+          <button type="button" id="btnInsertSpec" disabled class="btn btn-amber btn-sm" style="font-size:.82rem">⬇ Insert into RFQ Below</button>
         </div>
       </div>
+      <p id="specStatus" role="status" style="margin:10px 0 0;font-size:.82rem"></p>
     </div>
 
     <div id="liveRfqs"></div>
@@ -373,6 +389,18 @@
         <div class="row" style="grid-template-columns:1fr">
           <div><label for="fld_email">Email *</label><input id="fld_email" type="email" name="email" required placeholder="you@company.com"></div>
         </div>
+        <section id="workbench-rfq-review" hidden aria-labelledby="workbench-rfq-title" style="margin:0 0 16px;padding:14px;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere">
+          <h4 id="workbench-rfq-title" style="margin-top:0">Review your workbench design before submitting</h4>
+          <p id="workbench-rfq-context"></p>
+          <div id="workbench-target-confirm" hidden style="margin:12px 0">
+            <p id="workbench-target-preview"></p>
+            <label for="workbench-target-reference">Approved buyer document / revision / clause (required to add)</label>
+            <input type="text" id="workbench-target-reference" maxlength="120" autocomplete="off" style="width:100%">
+            <button type="button" class="btn btn-outline" id="workbench-target-add" style="margin-top:8px">Confirm and add this impedance target</button>
+            <p id="workbench-target-status" role="status"></p>
+          </div>
+          <p style="margin-bottom:0">When a draft is available, only rating and exact line voltages are filled in below. Confirm the rest against your approved specification. A design target can be added separately only after you identify the controlling requirement. No calculated performance or prices were copied. Use the <a href="calculator.html#engineering-handoff">workbench technical schedule draft</a> instead of the generic example schedule. Nothing has been submitted.</p>
+        </section>
         <fieldset id="request-path" style="border:1px solid var(--border);border-radius:12px;padding:14px 14px 4px;margin:0 0 16px">
           <legend style="font-weight:700;color:var(--ink);padding:0 6px">Request path</legend>
           <label style="display:block;margin:0 0 8px"><input type="radio" name="request_path" value="equipment" checked> New or listed equipment</label>
@@ -493,154 +521,101 @@
 <script>
 /* ====== TECHNICAL SPECIFICATION & SCHEDULE BUILDER (TRACK 1) ====== */
 (function(){
-  function parseMva(s){
-    if(!s) return 25;
-    var str = String(s).toLowerCase();
-    var num = parseFloat(str.replace(/[^\d.]/g, '')) || 25;
-    if(str.indexOf('kva') >= 0) return num / 1000;
-    return num;
+  function el(id){ return document.getElementById(id); }
+  function value(id){ return (el(id)?.value || '').trim(); }
+  function positive(value){
+    return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value) && Number.isFinite(Number(value)) && Number(value)>0 ? Number(value) : null;
   }
-
-  function getBil(kv){
-    var v = parseFloat(kv) || 0;
-    if(v <= 1.1) return { bil: '30 kV / None', pf: '3 kV' };
-    if(v <= 7.2) return { bil: '60 kV', pf: '20 kV' };
-    if(v <= 12) return { bil: '75 / 95 kV', pf: '28 kV' };
-    if(v <= 24) return { bil: '125 / 145 kV', pf: '50 kV' };
-    if(v <= 36) return { bil: '170 / 200 kV', pf: '70 kV' };
-    if(v <= 72.5) return { bil: '325 / 350 kV', pf: '140 kV' };
-    if(v <= 145) return { bil: '550 / 650 kV', pf: '230 / 275 kV' };
-    if(v <= 245) return { bil: '950 / 1050 kV', pf: '395 / 460 kV' };
-    if(v <= 420) return { bil: '1425 kV', pf: '630 kV' };
-    return { bil: '2100 kV', pf: '830 kV' };
+  function rating(value){
+    var m = /^((?:\d+(?:\.\d+)?|\.\d+))\s*(kVA|MVA)$/i.exec(value);
+    if(!m || positive(m[1])===null) return null;
+    var unit = m[2].toLowerCase()==='kva' ? 'kVA' : 'MVA';
+    var kva = Number(m[1]) * (unit==='MVA' ? 1000 : 1);
+    return Number.isFinite(kva) && kva>0 ? {label:m[1]+' '+unit,kva:kva} : null;
   }
-
+  var draftHeading = '### Transformer technical schedule (draft for engineer review)';
+  var examples = false;
+  var review = 'Not specified — confirm with buyer and engineer';
+  function recorded(id){
+    var input = value(id);
+    return input ? input + ' (buyer-entered; not verified)' : review;
+  }
+  function inspect(){
+    var r = rating(value('spec_rating')), hv = positive(value('spec_hv')), lv = positive(value('spec_lv'));
+    var std = value('spec_std'), z = positive(value('spec_imp'));
+    var hvA = r && hv ? r.kva / (Math.sqrt(3) * hv) : null;
+    var lvA = r && lv ? r.kva / (Math.sqrt(3) * lv) : null;
+    var ready = !!(r && hv!==null && lv!==null && hv>=lv && Number.isFinite(hvA) && hvA>0 && Number.isFinite(lvA) && lvA>0);
+    var portable = ready && (!examples || el('specExampleConfirm').checked);
+    var fmtA = function(a){ return a>0 && a<0.05 ? a.toPrecision(3) : a.toFixed(1); };
+    var rows = [
+      draftHeading,
+      '- Rating: ' + (r ? r.label : 'Enter a positive rating with kVA or MVA'),
+      '- Rated line-to-line voltage (HV / LV): ' + (hv!==null && lv!==null && hv>=lv ? value('spec_hv')+' / '+value('spec_lv')+' kV' : 'Enter positive HV ≥ LV in kV'),
+      '- Nominal line currents (3-phase, I = kVA / (√3 × kV line-to-line)): ' + (ready ? 'HV '+fmtA(hvA)+' A / LV '+fmtA(lvA)+' A' : 'Not calculated'),
+      '- Requested standards (scope and editions to confirm; compliance not assessed): ' + (std || review),
+      '- Vector group: ' + (value('spec_vec') || review),
+      '- Cooling: ' + (value('spec_cool') || review),
+      '- Target short-circuit impedance: ' + (z!==null ? value('spec_imp')+'% (buyer-entered; confirm tolerance, reference tap, temperature and rating basis)' : value('spec_imp') ? 'Invalid input — confirm with buyer' : review),
+      '- HV winding dielectric requirement: ' + recorded('spec_hw'),
+      '- HV bushing / terminal dielectric requirement: ' + recorded('spec_ht'),
+      '- LV winding dielectric requirement: ' + recorded('spec_lw'),
+      '- LV bushing / terminal dielectric requirement: ' + recorded('spec_lt'),
+      '- Short-circuit withstand (not calculated or assessed): ' + recorded('spec_sc'),
+      '- Buyer document, revision and clause: ' + (value('spec_source') || 'Not recorded — verify requirements against the controlling specification'),
+      '- Temperature rise and accessories: ' + review,
+      '- Loss capitalization factors: ' + recorded('spec_eval')
+    ];
+    return {r:r,hv:hv,lv:lv,std:std,ready:ready,portable:portable,markdown:rows.join('\n')+'\n'};
+  }
   function renderSchedule(){
-    var ratingStr = document.getElementById('spec_rating').value || '25 MVA';
-    var mva = parseMva(ratingStr);
-    var v1 = parseFloat(document.getElementById('spec_hv').value) || 66;
-    var v2 = parseFloat(document.getElementById('spec_lv').value) || 11;
-    var std = document.getElementById('spec_std').value;
-    var cool = document.getElementById('spec_cool').value;
-    var vec = document.getElementById('spec_vec').value;
-    var imp = parseFloat(document.getElementById('spec_imp').value) || 10;
-    var evalFactors = document.getElementById('spec_eval').value;
-
-    var i1 = (mva * 1000) / (Math.sqrt(3) * v1);
-    var i2 = (mva * 1000) / (Math.sqrt(3) * v2);
-    var iSc = i1 / (imp / 100);
-    var sSc = mva / (imp / 100);
-
-    var bil1 = getBil(v1);
-    var bil2 = getBil(v2);
-
-    var previewHtml = '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">' +
-      '<div>' +
-        '<div style="color:var(--amber); font-weight:700; margin-bottom:6px">⚡ Electrical Ratings</div>' +
-        '<div>Rated Power: <b>' + ratingStr + '</b> (' + mva.toFixed(2) + ' MVA)</div>' +
-        '<div>Voltage Ratio: <b>' + v1 + ' kV / ' + v2 + ' kV</b></div>' +
-        '<div>Primary Full Load Current: <b>' + i1.toFixed(1) + ' A</b></div>' +
-        '<div>Secondary Full Load Current: <b>' + i2.toFixed(1) + ' A</b></div>' +
-        '<div>Vector Group: <b>' + vec + '</b></div>' +
-      '</div>' +
-      '<div>' +
-        '<div style="color:var(--amber); font-weight:700; margin-bottom:6px">🛡 Insulation &amp; Short-Circuit</div>' +
-        '<div>HV Insulation: BIL <b>' + bil1.bil + '</b> (PF ' + bil1.pf + ')</div>' +
-        '<div>LV Insulation: BIL <b>' + bil2.bil + '</b> (PF ' + bil2.pf + ')</div>' +
-        '<div>Impedance (Z%): <b>' + imp.toFixed(1) + '%</b></div>' +
-        '<div>Sym. Fault Current: <b>' + (iSc/1000).toFixed(2) + ' kA</b> (' + sSc.toFixed(0) + ' MVA)</div>' +
-        '<div>Cooling: <b>' + cool + '</b></div>' +
-      '</div>' +
-    '</div>' +
-    '<div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); font-size:.78rem; color:var(--muted)">' +
-      'Standard: <b>' + std + '</b> · Temperature Rise: Top Oil 60 K / Winding Avg 65 K · Capitalisation: ' + evalFactors +
-    '</div>';
-
-    var pBox = document.getElementById('specPreviewBox');
-    if(pBox) pBox.innerHTML = previewHtml;
+    var s=inspect();
+    el('specPreviewBox').textContent = (examples && !s.portable ? 'EXAMPLE ONLY — verify ratings before copying or inserting.\n\n' : '') + s.markdown;
+    el('btnCopySpec').disabled = !s.portable;
+    el('btnInsertSpec').disabled = !s.portable;
   }
-
-  function generateMarkdown(){
-    var ratingStr = document.getElementById('spec_rating').value || '25 MVA';
-    var mva = parseMva(ratingStr);
-    var v1 = parseFloat(document.getElementById('spec_hv').value) || 66;
-    var v2 = parseFloat(document.getElementById('spec_lv').value) || 11;
-    var std = document.getElementById('spec_std').value;
-    var cool = document.getElementById('spec_cool').value;
-    var vec = document.getElementById('spec_vec').value;
-    var imp = parseFloat(document.getElementById('spec_imp').value) || 10;
-    var evalFactors = document.getElementById('spec_eval').value;
-
-    var i1 = (mva * 1000) / (Math.sqrt(3) * v1);
-    var i2 = (mva * 1000) / (Math.sqrt(3) * v2);
-    var iSc = i1 / (imp / 100);
-    var sSc = mva / (imp / 100);
-    var bil1 = getBil(v1);
-    var bil2 = getBil(v2);
-
-    return '### Transformer Technical Schedule (' + ratingStr + ' ' + v1 + '/' + v2 + ' kV)\n' +
-      '- Governing Standard: ' + std + '\n' +
-      '- Rated Capacity: ' + ratingStr + ' (' + mva.toFixed(2) + ' MVA)\n' +
-      '- Voltage Ratio: ' + v1 + ' kV (HV) / ' + v2 + ' kV (LV)\n' +
-      '- Rated Currents: Primary ' + i1.toFixed(1) + ' A | Secondary ' + i2.toFixed(1) + ' A\n' +
-      '- Vector Group & Phase Shift: ' + vec + '\n' +
-      '- Cooling Mode: ' + cool + ' (Top oil rise <= 60 K, Winding rise <= 65 K)\n' +
-      '- Short-Circuit Impedance: ' + imp.toFixed(1) + '% (Withstand duty: ' + sSc.toFixed(0) + ' MVA / ' + (iSc/1000).toFixed(2) + ' kA)\n' +
-      '- Dielectric Withstand (HV): BIL ' + bil1.bil + ' / Power Freq ' + bil1.pf + '\n' +
-      '- Dielectric Withstand (LV): BIL ' + bil2.bil + ' / Power Freq ' + bil2.pf + '\n' +
-      '- Loss Capitalisation: ' + evalFactors + '\n' +
-      '- Accessories Required: Conservator/Breather, Pressure Relief Device, Buchholz Relay, Oil Temp & Winding Temp Indicators, Off-Circuit/On-Load Tap Changer.\n';
-  }
-
-  // Bind preset buttons
-  function setPreset(rating, hv, lv, cool, vec, imp, cat){
-    document.getElementById('spec_rating').value = rating;
-    document.getElementById('spec_hv').value = hv;
-    document.getElementById('spec_lv').value = lv;
-    document.getElementById('spec_cool').value = cool;
-    document.getElementById('spec_vec').value = vec;
-    document.getElementById('spec_imp').value = imp;
-    if(cat && document.getElementById('fld_category')) document.getElementById('fld_category').value = cat;
+  function setPreset(ratingText,hv,lv){
+    examples = true;
+    el('specExampleGate').hidden = false;
+    el('specExampleConfirm').checked = false;
+    el('spec_rating').value = ratingText;
+    el('spec_hv').value = hv;
+    el('spec_lv').value = lv;
+    el('specStatus').textContent = 'Example ratings loaded. Other entries were not changed.';
     renderSchedule();
   }
-
-  document.getElementById('specPresetDist')?.addEventListener('click', function(){ setPreset('1000 kVA', 11, 0.433, 'ONAN', 'Dyn11', 5.0, 'Distribution Transformer'); });
-  document.getElementById('specPresetSub')?.addEventListener('click', function(){ setPreset('25 MVA', 66, 11, 'ONAN / ONAF', 'Dyn11', 10.0, 'Power Transformer'); });
-  document.getElementById('specPresetGrid')?.addEventListener('click', function(){ setPreset('63 MVA', 132, 33, 'ONAN / ONAF', 'YNd11', 12.5, 'Power Transformer'); });
-  document.getElementById('specPresetEHV')?.addEventListener('click', function(){ setPreset('500 MVA', 400, 220, 'OFAF / ODAF', 'YNyn0+d', 16.0, 'Power Transformer'); });
-
-  ['spec_rating','spec_hv','spec_lv','spec_std','spec_cool','spec_vec','spec_imp','spec_eval'].forEach(function(id){
-    var el = document.getElementById(id);
-    if(el){ el.addEventListener('input', renderSchedule); el.addEventListener('change', renderSchedule); }
+  [['specPresetDist','1000 kVA',11,0.433],['specPresetSub','25 MVA',66,11],
+   ['specPresetGrid','63 MVA',132,33],['specPresetEHV','500 MVA',400,220]].forEach(function(p){
+    el(p[0])?.addEventListener('click',function(){setPreset(p[1],p[2],p[3]);});
   });
-
-  // Copy button
-  document.getElementById('btnCopySpec')?.addEventListener('click', function(){
-    var md = generateMarkdown();
-    navigator.clipboard.writeText(md).then(function(){
-      var btn = document.getElementById('btnCopySpec');
-      var old = btn.textContent;
-      btn.textContent = '✅ Copied!';
-      setTimeout(function(){ btn.textContent = old; }, 2000);
-    });
+  ['spec_rating','spec_hv','spec_lv','spec_std','spec_cool','spec_vec','spec_imp','spec_eval',
+   'spec_hw','spec_ht','spec_lw','spec_lt','spec_sc','spec_source','specExampleConfirm'].forEach(function(id){
+    el(id)?.addEventListener('input',renderSchedule);
+    el(id)?.addEventListener('change',renderSchedule);
   });
-
-  // Insert into RFQ
-  document.getElementById('btnInsertSpec')?.addEventListener('click', function(){
-    var md = generateMarkdown();
-    var details = document.getElementById('fld_details');
-    if(details){
-      details.value = md;
-      details.scrollIntoView({ behavior: 'smooth' });
-      details.focus();
+  el('btnCopySpec')?.addEventListener('click',async function(){
+    var s=inspect();
+    if(!s.portable) return;
+    try{
+      await navigator.clipboard.writeText(s.markdown);
+      el('specStatus').textContent='Draft copied. Review it against the buyer specification.';
+    }catch(_){ el('specStatus').textContent='Clipboard unavailable. Select and copy the preview text instead.'; }
+  });
+  el('btnInsertSpec')?.addEventListener('click',function(){
+    var s=inspect(), details=el('fld_details');
+    if(!s.portable || !details) return;
+    var existing=details.value;
+    if(existing.includes(draftHeading) && !existing.includes(s.markdown.trimEnd())){
+      el('specStatus').textContent='An earlier draft is already in Requirement Details. Remove or edit that draft before inserting another.';
+      return;
     }
-    var r = document.getElementById('spec_rating').value;
-    var hv = document.getElementById('spec_hv').value;
-    var lv = document.getElementById('spec_lv').value;
-    var std = document.getElementById('spec_std').value;
-    if(document.getElementById('fld_rating')) document.getElementById('fld_rating').value = r;
-    if(document.getElementById('fld_voltage')) document.getElementById('fld_voltage').value = hv + ' / ' + lv + ' kV';
-    if(document.getElementById('fld_standard')) document.getElementById('fld_standard').value = std.indexOf('IEC')>=0 ? 'IEC 60076' : std.indexOf('IEEE')>=0 ? 'ANSI / IEEE C57' : 'Both';
+    if(!existing.includes(draftHeading)) details.value=(existing.trimEnd()?existing.trimEnd()+'\n\n':'')+s.markdown;
+    if(!el('fld_rating').value.trim()) el('fld_rating').value=s.r.label;
+    if(!el('fld_voltage').value.trim()) el('fld_voltage').value=value('spec_hv')+' / '+value('spec_lv')+' kV';
+    if(!el('fld_standard').value && s.std) el('fld_standard').value=s.std==='IEEE C57' ? 'ANSI / IEEE C57' : s.std;
+    el('specStatus').textContent='Draft inserted. Existing RFQ fields were kept. Check for conflicts before submitting.';
+    details.focus();
+    details.scrollIntoView({behavior:'smooth'});
   });
 
   // Query parameter auto-population
@@ -656,14 +631,62 @@
       renderSchedule();
       return;
     }
+    if(p.get('workbench')==='1'){
+      var review = document.getElementById('workbench-rfq-review');
+      var summary = document.getElementById('workbench-rfq-context');
+      var builder = document.getElementById('technical-schedule-builder');
+      builder.hidden = true;
+      builder.style.display = 'none';
+      review.hidden = false;
+      var source = null;
+      try {
+        var snapshot = sessionStorage.getItem('tp-workbench-rfq-v1');
+        sessionStorage.removeItem('tp-workbench-rfq-v1');
+        source = JSON.parse(snapshot || 'null');
+      } catch (_) { /* Storage unavailable: do not use example values. */ }
+      var number = function(text){ var x = Number(text); return Number.isFinite(x) && x>0; };
+      var rating = typeof source?.rating==='string' && source.rating.length<40 && /^(\S+) (kVA|MVA)$/.exec(source.rating);
+      var volts = typeof source?.voltage==='string' && source.voltage.length<65 && /^(\S+) \/ (\S+) kV$/.exec(source.voltage);
+      if(!rating || !volts || ![rating[1],volts[1],volts[2]].every(number)){
+        summary.textContent = 'No valid workbench draft was found in this tab. Return to the calculator or enter the request manually.';
+        return;
+      }
+      document.getElementById('fld_rating').value = source.rating;
+      document.getElementById('fld_voltage').value = source.voltage;
+      var clean = function(key){ return typeof source[key]==='string' ? source[key].slice(0,100) : 'Not recorded'; };
+      summary.textContent = 'Workbench context (not confirmed RFQ requirements): ' + clean('construction') +
+        '; method setting ' + clean('standard') + '; cooling ' + clean('cooling') + '; vector group ' + clean('vector') + '.';
+      var target = source.targetImpedance;
+      if (typeof target === 'number' && Number.isFinite(target) && target > 0 && target < 100) {
+        document.getElementById('workbench-target-confirm').hidden = false;
+        document.getElementById('workbench-target-preview').textContent =
+          'Workbench target: ' + target + '%. This may be a preset. Add it only if the buyer specification confirms it.';
+        document.getElementById('workbench-target-add').addEventListener('click', function(){
+          var reference = document.getElementById('workbench-target-reference').value.trim();
+          var status = document.getElementById('workbench-target-status');
+          if (!reference) { status.textContent = 'Enter the approved buyer document reference first.'; return; }
+          var details = document.getElementById('fld_details');
+          var note = 'Buyer-confirmed target short-circuit impedance: ' + target + '%; requirement source: ' + reference +
+            '. Confirm tolerance, rating base, tap and reference temperature.';
+          if (details.value.split('\n').indexOf(note) >= 0) { status.textContent = 'This target is already in the RFQ draft.'; return; }
+          if (/^Buyer-confirmed target short-circuit impedance:/m.test(details.value)) {
+            status.textContent = 'An earlier target is in the draft. Edit it there or remove it before adding another.';
+            return;
+          }
+          details.value = details.value.trim() ? details.value + '\n\n' + note : note;
+          status.textContent = 'Added to the editable RFQ draft. Nothing submitted.';
+        });
+      }
+      return;
+    }
     if(p.has('rating')){ document.getElementById('spec_rating').value = p.get('rating'); if(document.getElementById('fld_rating')) document.getElementById('fld_rating').value = p.get('rating'); }
     if(p.has('voltage')){
       var v = p.get('voltage');
       if(document.getElementById('fld_voltage')) document.getElementById('fld_voltage').value = v;
-      var parts = v.split(/[\/\-]/);
-      if(parts.length >= 2){
-        document.getElementById('spec_hv').value = parseFloat(parts[0]) || 66;
-        document.getElementById('spec_lv').value = parseFloat(parts[1]) || 11;
+      var parts = /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*kV\s*$/i.exec(v);
+      if(parts && positive(parts[1])!==null && positive(parts[2])!==null){
+        el('spec_hv').value = parts[1];
+        el('spec_lv').value = parts[2];
       }
     }
     if(p.has('country') && document.getElementById('fld_country')){ document.getElementById('fld_country').value = p.get('country'); }
