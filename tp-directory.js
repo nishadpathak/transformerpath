@@ -48,7 +48,7 @@
   function countryKey(country) {
     var s = String(country || '').replace(/\s+/g, ' ').trim();
     if (!s || /^[-–—]+$/.test(s) || /^(?:unknown|not stated|n\/a)$/i.test(s)) return UNKNOWN_COUNTRY;
-    var map = { 'united states': 'USA', 'united states of america': 'USA', usa: 'USA', turkey: 'Türkiye', turkiye: 'Türkiye', 'türkiye': 'Türkiye', 'united arab emirates': 'UAE', uae: 'UAE', 'czech republic': 'Czechia', czechia: 'Czechia' };
+    var map = { gcc: 'GCC', 'gulf cooperation council': 'GCC', 'united states': 'USA', 'united states of america': 'USA', usa: 'USA', turkey: 'Türkiye', turkiye: 'Türkiye', 'türkiye': 'Türkiye', 'united arab emirates': 'UAE', uae: 'UAE', 'czech republic': 'Czechia', czechia: 'Czechia' };
     return Object.prototype.hasOwnProperty.call(map, s.toLowerCase()) ? map[s.toLowerCase()] : s;
   }
   function countrySortKey(name) {
@@ -351,7 +351,7 @@
           '<a class="kg-card-title" href="' + profileUrl(c) + '" data-track="directory_profile_click" data-track-entity="' + esc(c.name) + '" data-track-kind="' + esc(c.kind) + '" data-track-country="' + esc(c.country) + '">' + esc(c.name) + '</a>' +
           ((typeof TPEventBadges !== 'undefined' && TPEventBadges.htmlFor) ? TPEventBadges.htmlFor({ slug: c.slug, name: c.name }) : '') +
           '</span>' +
-          '<span class="kg-card-loc">' + esc(countryKey(c.country)) + (c.region ? ' · ' + esc(c.region) : '') + '</span>' +
+          '<span class="kg-card-loc">' + esc(countryKey(c.country) === 'GCC' ? 'GCC region' : countryKey(c.country)) + (c.region ? ' · ' + esc(c.region) : '') + '</span>' +
           '<span class="dir-tag" style="background:rgba(245,166,35,.12);border-color:var(--amber);color:var(--text);font-weight:700">' + kindIcon + ' ' + esc(kindText) + '</span>' +
           evBadge(c.evidence) +
           availabilityMark(c) +
@@ -410,12 +410,14 @@
   }
 
   function countryOptions() {
-    var names = Object.keys(countryFacets).filter(function (name) { return name !== UNKNOWN_COUNTRY; }).sort(compareCountries);
-    var out = '<option value="">All Countries (' + names.length + ')</option>' + names.map(function (cc) {
+    var names = Object.keys(countryFacets).filter(function (name) { return name !== UNKNOWN_COUNTRY && name !== 'GCC'; }).sort(compareCountries);
+    var options = '<option value="">All locations</option>';
+    if (names.length) options += '<optgroup label="Countries and territories (' + names.length + ')">' + names.map(function (cc) {
       return '<option value="' + esc(cc) + '">' + esc(cc) + ' (' + countryFacets[cc] + ')</option>';
-    }).join('');
-    if (countryFacets[UNKNOWN_COUNTRY]) out += '<option value="' + UNKNOWN_COUNTRY + '">' + UNKNOWN_COUNTRY + ' (' + countryFacets[UNKNOWN_COUNTRY] + ')</option>';
-    return out;
+    }).join('') + '</optgroup>';
+    if (countryFacets.GCC) options += '<optgroup label="Regions"><option value="GCC">GCC region (' + countryFacets.GCC + ')</option></optgroup>';
+    if (countryFacets[UNKNOWN_COUNTRY]) options += '<option value="' + UNKNOWN_COUNTRY + '">' + UNKNOWN_COUNTRY + ' (' + countryFacets[UNKNOWN_COUNTRY] + ')</option>';
+    return options;
   }
 
   function syncControl(id, value) {
@@ -523,7 +525,7 @@
       // Main search & dropdown filter bar
       '<div class="dir-controls">' +
         '<input id="dirQ" type="search" aria-label="Search the supplier directory" placeholder="Company, product or capability (e.g. pressboard, OLTC, 400 kV)" value="' + esc(q) + '">' +
-        '<select id="dirCountry" aria-label="Filter by country" data-directory-countries-ready="1">' + countryHtml + '</select>' +
+        '<select id="dirCountry" aria-label="Filter by location" data-directory-countries-ready="1">' + countryHtml + '</select>' +
         '<select id="dirType" aria-label="Filter by transformer type">' + typSel + '</select>' +
         '<select id="dirKv" aria-label="Filter by minimum voltage class"><option value="0">Any Voltage Class</option><option value="110"' + (minKv===110?' selected':'') + '>110 kV+ (HV)</option><option value="220"' + (minKv===220?' selected':'') + '>220 kV+ (HV)</option><option value="400"' + (minKv===400?' selected':'') + '>400 kV+ (EHV)</option><option value="765"' + (minKv===765?' selected':'') + '>765 kV+ (UHV)</option></select>' +
         '<select id="dirEv" aria-label="Filter by evidence level"><option value="">Any Evidence Level</option><option value="CONFIRMED"' + (evFilter==='CONFIRMED'?' selected':'') + '>Confirmed</option><option value="COMPANY_REPORTED"' + (evFilter==='COMPANY_REPORTED'?' selected':'') + '>Company Reported</option><option value="INFERRED"' + (evFilter==='INFERRED'?' selected':'') + '>Inferred</option><option value="UNKNOWN"' + (evFilter==='UNKNOWN'?' selected':'') + '>Unknown</option></select>' +
@@ -618,7 +620,7 @@
         '<th style="width:180px;background:var(--navy);color:#fff">Field</th>' + rows.map(function (c) { return '<th style="background:var(--navy);color:#fff">' + esc(c.name.slice(0, 32)) + '</th>'; }).join('') +
         '</tr></thead><tbody>' +
         '<tr><td>Entity Classification</td>' + rows.map(function (c) { return '<td><span class="dir-tag" style="font-weight:700">' + (KIND_ICONS[c.kind]||'') + ' ' + esc(KIND_LABELS[c.kind] || c.kind) + '</span></td>'; }).join('') + '</tr>' +
-        '<tr><td>Country / Location</td>' + rows.map(function (c) { return '<td>' + esc(countryKey(c.country)) + (c.region ? ' (' + esc(c.region) + ')' : '') + '</td>'; }).join('') + '</tr>' +
+        '<tr><td>Location</td>' + rows.map(function (c) { return '<td>' + esc(countryKey(c.country)) + (c.region ? ' (' + esc(c.region) + ')' : '') + '</td>'; }).join('') + '</tr>' +
         '<tr><td>Reported Max Voltage</td>' + rows.map(function (c) { return '<td>' + evBadge(c.capability_evidence && c.capability_evidence.voltage) + ' <b>' + esc(c.voltage && c.voltage.value || '—') + '</b></td>'; }).join('') + '</tr>' +
         '<tr><td>Reported Power / Rating</td>' + rows.map(function (c) { return '<td>' + evBadge(c.capability_evidence && c.capability_evidence.mva) + ' <b>' + esc(c.mva && c.mva.value || '—') + '</b></td>'; }).join('') + '</tr>' +
         '<tr><td>Capabilities / Products</td>' + rows.map(function (c) { return '<td>' + esc(listValues(c.capability_labels).slice(0, 5).join(', ')) + '</td>'; }).join('') + '</tr>' +

@@ -35,9 +35,12 @@ const flexible = ssr.directoryRoot([
   { name: 'Empty country fixture', country: '', kind: 'component_supplier', certs: 'QA test A; QA test B' },
   { name: 'Dash country fixture', country: '—', kind: 'component_supplier' },
   { name: 'First USA fixture', country: 'USA', kind: 'manufacturer' },
-  { name: 'Second USA fixture', country: 'United States', kind: 'manufacturer' }
+  { name: 'Second USA fixture', country: 'United States', kind: 'manufacturer' },
+  { name: 'Region-only fixture', country: 'GCC', kind: 'service_repair' }
 ]);
-assert(flexible.includes('All Countries (1)') && flexible.includes('USA (2)'));
+assert(flexible.includes('All locations') && flexible.includes('Countries and territories (1)') && flexible.includes('USA (2)'));
+assert(flexible.includes('<optgroup label="Regions"><option value="GCC">GCC region (1)</option></optgroup>'));
+assert(!flexible.match(/Countries and territories \(1\)[^]*?value="GCC"[^]*?<\/optgroup><optgroup label="Regions">/), 'GCC is never a country option');
 assert(flexible.includes('<option value="Country not recorded">Country not recorded (2)</option>'));
 assert(!/<option value="">\s*\(\d+\)/.test(flexible), 'missing country never becomes a blank option');
 assert(flexible.includes('QA test A, QA test B'), 'legacy string certifications are readable');
