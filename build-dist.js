@@ -38,7 +38,7 @@ const fs = require('fs');
 const path = require('path');
 const { stampHtml } = require('./adsense-inject');
 const { ensureLegalFooter } = require('./lib/legal-footer');
-const { render: renderEditorialAffiliate } = require('./lib/editorial-affiliates');
+const { hasPage: hasEditorialAffiliate, render: renderEditorialAffiliate } = require('./lib/editorial-affiliates');
 const { ensureSiteX, chromeGaps } = require('./lib/site-x');
 const { ensureSkipTarget } = require('./lib/skip-target');
 const { rootAbsoluteAssets } = require('./lib/shadow-asset-paths');
@@ -166,7 +166,7 @@ function copyFile(src, destRel) {
     fs.writeFileSync(dest, JSON.stringify(stripOutreach(data), null, 2) + '\n');
     return;
   }
-  if (destRel === 'learn.html' || (destRel.startsWith('guides/') && destRel.endsWith('.html'))) {
+  if (hasEditorialAffiliate(destRel)) {
     fs.writeFileSync(dest, renderEditorialAffiliate(destRel, fs.readFileSync(src, 'utf8')));
     return;
   }
