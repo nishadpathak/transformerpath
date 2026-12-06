@@ -80,6 +80,16 @@ function compLinks(s) {
   return '<h2>Related components</h2><div style="margin:4px 0 8px">' + slugs.map((c) => '<a class="tpill" href="' + componentSlugHref('../../', c) + '" data-track="component_crosslink" data-track-supplier="' + esc(s.name) + '">' + esc(LABEL[c] || c) + '</a>').join(' ') + '</div>';
 }
 
+function groupLocations(s) {
+  const rows = Array.isArray(s.group_locations) ? s.group_locations : [];
+  const items = rows.filter(r => r && typeof r.location === 'string' && r.location.trim() &&
+    typeof r.status === 'string' && r.status.trim() && listingRichness.accessoryEvidenceUrl({directory_evidence_url:r.source}))
+    .map(r => '<li><strong>' + esc(r.location) + '</strong> — ' + esc(r.status) + ' <a href="' +
+      esc(listingRichness.accessoryEvidenceUrl({directory_evidence_url:r.source})) +
+      '" rel="noopener" target="_blank">Company source</a></li>');
+  return items.length ? '<section aria-labelledby="group-locations"><h2 id="group-locations">Worldwide group locations</h2><p>These are group sites, not all part of this local legal entity. Confirm the site and the scope for your order.</p><ul>' + items.join('') + '</ul></section>' : '';
+}
+
 function page(s) {
   const slug = accessoryPublicSlug(s);
   const url = 'https://transformerpath.com/accessories/' + slug + '/';
@@ -106,6 +116,7 @@ function page(s) {
     require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: s.name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
     exhibitorTags.block(exhibitorTags.forSlug(slug), { claim: true, officialWebsite: s.website }) +
     ((s.categories && s.categories.length) ? '<h2>Product categories</h2><div style="margin:4px 0 8px">' + catPills(s.categories) + '</div>' : '') +
+    groupLocations(s) +
     compLinks(s) +
     '<h2>Company record</h2><table>' +
     '<tr><th>Company</th><td>' + esc(s.name) + (s.parent_group ? ' <span class="sub-l">(' + esc(s.parent_group) + ')</span>' : '') + '</td></tr>' +

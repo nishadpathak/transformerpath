@@ -13,7 +13,10 @@ function check(label, pass, detail) {
 const root = path.join(__dirname, '..');
 function read(rel) { return fs.readFileSync(path.join(root, rel), 'utf8'); }
 function exists(rel) { return fs.existsSync(path.join(root, rel)); }
-const banned = new RegExp(['do_not_contact', 'never_contact', 'outreach_flags', '\\bDubai\\b', 'United Arab Emirates', '\\bUAE\\b', 'nis' + 'had', 'pat' + 'hak'].join('|'), 'i');
+const internal = ['do_not_contact', 'never_contact', 'outreach_flags', 'nis' + 'had', 'pat' + 'hak'];
+const banned = new RegExp(internal.concat(['\\bDubai\\b', 'United Arab Emirates', '\\bUAE\\b']).join('|'), 'i');
+// NUHAS alone was updated from a held region to a named, company-reported factory.
+const nuhasBanned = new RegExp(internal.concat(['\\bDubai\\b']).join('|'), 'i');
 
 const manifest = JSON.parse(read('data/directory-batch-manifest.json'));
 const added = manifest.added || [];
@@ -36,9 +39,16 @@ added.forEach(function (row) {
   check(row.company + ' profile exists', exists(rel), rel);
   if (!exists(rel)) return;
   const html = read(rel);
-  check(row.company + ' profile is clean', !banned.test(html), rel);
+  const isNuhas = rel === 'accessories/nuhas-emirates-national-copper-factory/index.html';
+  check(row.company + ' profile is clean', !(isNuhas ? nuhasBanned : banned).test(html), rel);
   check(row.company + ' profile is indexable', /content="index,follow"/.test(html));
-  if (row.country === 'GCC') check(row.company + ' location reads GCC', /Location:\s*GCC|>GCC<|>GCC</.test(html) || html.indexOf('GCC') !== -1);
+  if (isNuhas) {
+    check(row.company + ' shows its sourced Abu Dhabi factory without a GCC placeholder',
+      /<th>Location<\/th><td>ICAD 3, Abu Dhabi, UAE<\/td>/.test(html) &&
+      /href="https:\/\/www\.nuhas\.ae\//.test(html), rel);
+  } else if (row.country === 'GCC') {
+    check(row.company + ' location reads GCC', /Location:\s*GCC|>GCC<|>GCC</.test(html) || html.indexOf('GCC') !== -1);
+  }
 });
 
 ['epc.html', 'monitoring.html', 'recycling.html', 'approved-vendors.html', 'manufacturer-listings.html'].forEach(function (hub) {
