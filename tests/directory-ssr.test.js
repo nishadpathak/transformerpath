@@ -31,6 +31,12 @@ assert(makerCard.includes('href="/manufacturers/bemag-transformer/"'), 'manufact
 assert(makerCard.indexOf('href="/claim-listing/bemag-transformer/"') >= 0, 'manufacturer cards link to the claim page');
 const labCard = ssr.directoryCard({ kind: 'testing_laboratory', slug: 'some-lab', name: 'Some Lab', country: 'Canada', evidence: 'UNKNOWN' });
 assert(labCard.indexOf('claim-listing') < 0, 'non-manufacturer cards do not use the manufacturer claim form');
+const { sourcingOnHold } = require('../lib/sourcing-holds');
+const heldSlug = 'transtech-transformers-llc';
+assert(sourcingOnHold(heldSlug) && !sourcingOnHold('transtech-other-llc') && !sourcingOnHold('bemag-transformer'));
+const heldCard = ssr.directoryCard({kind:'manufacturer',slug:heldSlug,name:'Transtech Transformers LLC',country:'UAE',website:'https://example.test',factories:[{}],sourcing_on_hold:true});
+assert(heldCard.includes('data-sourcing-hold') && heldCard.includes('/manufacturers/'+heldSlug+'/'));
+assert(!/Start RFQ|Claim this listing|kg-spec-pill fac|example.test/.test(heldCard));
 const flexible = ssr.directoryRoot([
   { name: 'Empty country fixture', country: '', kind: 'component_supplier', certs: 'QA test A; QA test B' },
   { name: 'Dash country fixture', country: '—', kind: 'component_supplier' },

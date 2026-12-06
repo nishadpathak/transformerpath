@@ -318,6 +318,7 @@
   }
 
   function cardHtml(c) {
+    var held = c.sourcing_on_hold === true;
     var selected = compare[c.id];
     var compScore = c.completeness_score != null ? c.completeness_score : (c.research_completeness ? Math.min(100, c.research_completeness * 15) : 40);
     var compClass = compScore >= 70 ? 'kg-comp-high' : (compScore >= 45 ? 'kg-comp-mid' : 'kg-comp-low');
@@ -331,7 +332,7 @@
     if (c.mva && c.mva.value) {
       specsHtml.push('<span class="kg-spec-pill">📦 ' + esc(c.mva.value) + '</span>');
     }
-    if (c.factories && c.factories.length) {
+    if (!held && c.factories && c.factories.length) {
       specsHtml.push('<span class="kg-spec-pill fac">🏭 ' + c.factories.length + ' Plant' + (c.factories.length !== 1 ? 's' : '') + '</span>');
     }
     var certs = listValues(c.certs);
@@ -340,7 +341,7 @@
     var kindIcon = KIND_ICONS[c.kind] || '🏢';
     var kindText = KIND_LABELS[c.kind] || c.kind;
 
-    var flag = availabilityFor(c);
+    var flag = held ? null : availabilityFor(c);
     return '<div class="kg-card"' + (flag ? ' data-shippable="1" data-availability="' + esc(flag.availability) + '"' : '') + ' data-id="' + esc(c.id) + '">' +
       '<div class="kg-card-check">' +
         '<input type="checkbox" aria-label="Compare ' + esc(c.name) + '" data-cmp="' + esc(c.id) + '"' + (selected ? ' checked' : '') + '>' +
@@ -354,7 +355,7 @@
           '<span class="kg-card-loc">' + esc(countryKey(c.country) === 'GCC' ? 'GCC region' : countryKey(c.country)) + (c.region ? ' · ' + esc(c.region) : '') + '</span>' +
           '<span class="dir-tag" style="background:rgba(245,166,35,.12);border-color:var(--amber);color:var(--text);font-weight:700">' + kindIcon + ' ' + esc(kindText) + '</span>' +
           evBadge(c.evidence) +
-          availabilityMark(c) +
+          (held ? '<span class="dir-tag" data-sourcing-hold="1">Sourcing paused · Operating status unverified</span>' : availabilityMark(c)) +
         '</div>' +
         (specsHtml.length ? '<div class="kg-card-specs">' + specsHtml.join('') + '</div>' : '') +
         '<div class="dir-tags">' + listValues(c.capability_labels).slice(0, 6).map(function (l) { return '<span class="dir-tag">' + esc(l) + '</span>'; }).join('') + '</div>' +
@@ -365,10 +366,10 @@
         '</div>' +
       '</div>' +
       '<div class="kg-card-actions">' +
-        '<a class="btn btn-amber btn-sm" href="/rfq.html?company=' + encodeURIComponent(c.name) + '" data-track="rfq_started_directory" data-track-entity="' + esc(c.name) + '" aria-label="Start an RFQ with ' + esc(c.name) + ' as a supplier preference">Start RFQ</a>' +
+        (!held ? '<a class="btn btn-amber btn-sm" href="/rfq.html?company=' + encodeURIComponent(c.name) + '" data-track="rfq_started_directory" data-track-entity="' + esc(c.name) + '" aria-label="Start an RFQ with ' + esc(c.name) + ' as a supplier preference">Start RFQ</a>' : '') +
         '<a class="btn btn-outline btn-sm" href="' + profileUrl(c) + '" data-track="directory_profile_click" data-track-entity="' + esc(c.name) + '">Profile →</a>' +
-        (c.website ? '<a class="btn btn-outline btn-sm" href="' + esc(c.website) + '" target="_blank" rel="noopener" style="font-size:.72rem" data-track="official_website_click" data-track-entity="' + esc(c.name) + '">Site ↗</a>' : '') +
-        claimListingLink(c) +
+        (!held && c.website ? '<a class="btn btn-outline btn-sm" href="' + esc(c.website) + '" target="_blank" rel="noopener" style="font-size:.72rem" data-track="official_website_click" data-track-entity="' + esc(c.name) + '">Site ↗</a>' : '') +
+        (held ? '' : claimListingLink(c)) +
       '</div>' +
     '</div>';
   }

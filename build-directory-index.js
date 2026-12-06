@@ -26,6 +26,7 @@ function slugify(s) {
 }
 const { resolveCompanyAlias } = require('./lib/company-aliases');
 const { accessoryPublicSlug } = require('./lib/accessory-slug');
+const { sourcingOnHold } = require('./lib/sourcing-holds');
 const TAX = JSON.parse(fs.readFileSync('data/industry-taxonomy.json', 'utf8'));
 const MFG = JSON.parse(fs.readFileSync('data/manufacturer-intel.json', 'utf8')).companies || [];
 const ACC = JSON.parse(fs.readFileSync('data/accessories.json', 'utf8'));
@@ -666,6 +667,7 @@ MFG.forEach((c) => {
   row.slug = alias.slug;
   row.id = 'cmp:' + alias.slug;
   row.canonical_id = row.id;
+  if (sourcingOnHold(alias.slug)) row.sourcing_on_hold = true;
   mfgByCanon.set(key, row);
   mfgRows.push(row);
 });
