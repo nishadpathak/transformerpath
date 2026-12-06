@@ -31,7 +31,10 @@ check('feed contains the Hitachi Energy 13 Oct item', /Hitachi Energy/i.test(hea
 
 const uae = fs.readFileSync('markets/uae/index.html', 'utf8');
 const sourcedStat = (uae.match(/<div class="s"><b>(\d+)<\/b><span>sourced plants<\/span>/) || [])[1];
-check('UAE sourced plants is 8', sourcedStat === '8', sourcedStat);
+const sourcedRows = Array.from(uae.matchAll(/<tr data-sourced-plant="1">([\s\S]*?)<\/tr>/g), function (row) { return row[1]; });
+const moreSourced = Number((uae.match(/\+(\d+) more sourced plant records in this market/) || [])[1] || 0);
+check('UAE sourced count matches the facility table and retains the baseline', Number(sourcedStat) >= 7 && Number(sourcedStat) === sourcedRows.length + moreSourced, sourcedStat);
+check('Transtech stays out of confirmed UAE sourcing', !sourcedRows.some(function (row) { return /Transtech/i.test(row); }));
 check('UAE page links a fetched company source', /beta-transformers\.ae/.test(uae) && /federalpowertransformers\.com/.test(uae));
 check('Al Budoor stays in the research queue', /Al Budoor Transformers/.test(uae) && /data-research-status="TO_RESEARCH"/.test(uae));
 
