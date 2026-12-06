@@ -65,7 +65,32 @@ assert.ok(widgets.indexOf('value="2027-05-10"') >= 0);
 assert.ok(widgets.indexOf('value="2027-05-14"') >= 0);
 assert.ok(widgets.indexOf('data-tp-cabin') >= 0);
 assert.ok(widgets.indexOf(kiwi.replace(/&/g, '&amp;')) >= 0);
-assert.ok(widgets.indexOf('search on Kiwi.com') >= 0);
+assert.ok(widgets.indexOf('Search on Kiwi.com') >= 0);
+assert.ok(widgets.indexOf('Search other flights') >= 0);
+assert.ok(tp.AVIASALES_WIDGET_EMBED.indexOf('destination=') < 0);
+assert.ok(tp.AVIASALES_WIDGET_EMBED.indexOf('depart_date=') < 0);
+assert.strictEqual(tp.iataFor('Augsburg'), 'MUC');
+assert.strictEqual(tp.iataFor('Novi (Detroit area)'), 'DTW');
+const cired = tp.eventWidgets({
+  slug: 'cired-2027', city: 'Stockholm', country: 'Sweden',
+  checkIn: '2027-06-08', checkOut: '2027-06-11', today: '2026-12-06', confirmed: true,
+});
+assert.ok(cired.indexOf('yesim.tpk.ro/msYkWmbc') >= 0);
+assert.ok(cired.indexOf('kkday.tpk.ro/Lr3gFEJq') >= 0);
+assert.ok(cired.indexOf('Search other flights') >= 0);
+assert.ok(cired.indexOf('Search flights to') < 0);
+assert.ok(cired.indexOf('data-track-placement="transfer"') < 0);
+assert.ok(cired.indexOf('data-track-placement="car"') < 0);
+const augsburg = tp.eventWidgets({
+  slug: 'coiltech-2027', city: 'Augsburg', country: 'Germany',
+  checkIn: '2027-03-25', checkOut: '2027-03-26', today: '2026-12-06', confirmed: true,
+});
+assert.ok(augsburg.indexOf('Search flights to Augsburg (MUC)') >= 0);
+assert.ok(augsburg.indexOf('data-track-placement="transfer"') < 0);
+assert.strictEqual(tp.eventWidgets({
+  slug: 'cabex-2027', city: 'Moscow', country: 'Russia',
+  checkIn: '2027-03-01', checkOut: '2027-03-03', today: '2026-12-06', confirmed: true,
+}), '');
 assert.ok(widgets.indexOf('rel="noopener sponsored nofollow"') >= 0);
 const meeOffer = tp.eventOffer('middle-east-energy-2027');
 assert.ok(meeOffer && meeOffer.transfer_url.indexOf('https://tp.media/r?') === 0);

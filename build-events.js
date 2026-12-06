@@ -113,7 +113,9 @@ function directorySection(ev) {
     return '<li>' + link + booth + '</li>';
   }).join('');
   const source = httpHref(block.source_url);
-  return '<h2' + (ev.id === 'ep-shanghai-2026' ? ' id="ep-shanghai-exhibitors"' : '') + '>' + esc(block.section) + '</h2><ul>' + items + '</ul>' +
+  let heading = block.section;
+  if (ev.id === 'ep-shanghai-2026' && isPast(ev) && heading === 'Exhibiting at EP Shanghai 2026') heading = 'Exhibited at EP Shanghai 2026';
+  return '<h2' + (ev.id === 'ep-shanghai-2026' ? ' id="ep-shanghai-exhibitors"' : '') + '>' + esc(heading) + '</h2><ul>' + items + '</ul>' +
     (source ? '<p><a href="' + esc(source) + '" rel="noopener">Source: event organiser</a></p>' : '');
 }
 function exhibitorHtml(ev) {
