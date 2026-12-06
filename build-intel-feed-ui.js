@@ -690,7 +690,39 @@ const latest = posts.filter(function (p) {
   return p.isActive && (p.desk === 'news' || p.desk === 'grid' || p.desk === 'awards');
 }).slice(0, 14);
 
+function featuredManufacturingMilestone() {
+  const items = readJson('data/manufacturing-milestones.json', []);
+  const eligible = items.filter(function (it) {
+    const day = String(it.publication_date || '');
+    const age = (Date.parse(TODAY_STR + 'T00:00:00Z') - Date.parse(day + 'T00:00:00Z')) / 86400000;
+    return it.editorial_priority === 'manufacturing-milestone' &&
+      it.equipment_scope === 'transformer' && /^(CONFIRMED|SUPPORTED)$/.test(it.evidence_grade || '') &&
+      /^\d{4}-\d{2}-\d{2}$/.test(day) && age >= 0 && age <= 21 &&
+      /^https:\/\//.test(it.url || '') && it.feature_summary;
+  }).sort(function (a, b) { return b.publication_date.localeCompare(a.publication_date); });
+  const it = eligible[0];
+  if (!it) return '';
+  const alternate = (it.supportingSources || []).filter(function (source) {
+    return source && /^https:\/\//.test(source.url || '');
+  }).map(function (source) {
+    return ' · <a href="' + esc(source.url) + '">' + esc(source.label) + '</a>';
+  }).join('');
+  const bilingual = it.lang && /^[a-z]{2}(?:-[A-Za-z]{2,8})?$/.test(it.lang) && it.sourceExcerpt && it.englishTranslation
+    ? '<p><strong>Original source excerpt:</strong> <span lang="' + esc(it.lang) + '" dir="auto">' + esc(it.sourceExcerpt) + '</span></p>' +
+      '<p><strong>English:</strong> ' + esc(it.englishTranslation) + '</p>' : '';
+  return '<aside class="card" id="manufacturing-milestone" aria-labelledby="milestone-heading">' +
+    '<p><strong>Manufacturing milestone</strong> · Source published <time datetime="' + esc(it.publication_date) + '">' +
+    esc(it.publication_date) + '</time></p><h2 id="milestone-heading">' + esc(it.title) + '</h2><p>' +
+    esc(it.feature_summary) + '</p>' + bilingual + '<p><a href="' + esc(it.url) + '">Read the original source</a>' +
+    alternate + (it.feature_path && /^\/intel-[a-z0-9-]+\.html$/.test(it.feature_path)
+      ? ' · <a href="' + esc(it.feature_path) + '">Read the full TransformerPath feature</a>' : '') + '</p></aside>';
+}
+
 let page = fs.readFileSync('intel.html', 'utf8');
+if (!page.includes('<!--SSR:intel-milestone-->')) {
+  page = page.replace(/(^[ \t]*<div id="intel-timeline"\b)/m, '<!--SSR:intel-milestone--><!--/SSR:intel-milestone-->\n$1');
+}
+page = injectMarker(page, 'intel-milestone', featuredManufacturingMilestone());
 if (page.indexOf('<!--SSR:intel-feed-->') >= 0 || page.indexOf('<!--SSR:intel-timeline-->') >= 0) {
   const cards = latest.map(ssrCard).join('');
   // Both markers sit inside #intel-timeline. Writing the same cards into each
