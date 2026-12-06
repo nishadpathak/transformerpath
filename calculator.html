@@ -246,6 +246,13 @@
           <div class="row"><span>Short-circuit power (not a current)</span><b id="np-mva-sc"></b></div>
         </div>
         <p class="note" id="nameplate-validation"><b>Validation example.</b> Inputs: 63 MVA, 230 kV, impedance 12.5%. Expected: rated line current 158.1 A, symmetrical short-circuit current 1.265 kA, short-circuit power 504 MVA. References: IEC 60076-1 rated current I = S / (√3 · U); IEC 60076-5 clause 4.1 symmetrical short-circuit current I<sub>sc</sub> = I / z with z = uk% / 100, transformer impedance only (infinite bus). 504 MVA is S / z, a power, not a current. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
+        <p class="note"><a href="/guides/reading-a-transformer-nameplate/">Read the other fields on the plate</a>. Serial formats differ by maker. Verify the number against the original routine-test report or with the manufacturer; this tool does not infer age or authenticity.</p>
+        <form action="/directory.html" method="get" target="_blank" rel="noopener">
+          <input type="hidden" name="kind" value="manufacturer">
+          <label for="np-maker">Public manufacturer name from the plate (not the serial number)</label>
+          <input id="np-maker" name="q" type="search" maxlength="80" minlength="2" required>
+          <button class="b2" type="submit">Find the manufacturer in TP Directory</button>
+        </form>
       </div>
 
       <div class="card" style="background:linear-gradient(180deg,#14253d,#0d1b2e);border:1px solid #234268">
@@ -263,10 +270,45 @@
         </div>
       </div>
 
+      <details class="card" id="quick-installer">
+        <summary><strong>Quick installer sizing (three-phase)</strong></summary>
+        <p class="note">Calculate balanced line currents from known demand. Optionally compare against ratings listed in your project or supplier catalogue. A kVA match does not establish installation suitability.</p>
+        <div class="row3">
+          <div><label for="quick-kva">Demand (kVA)</label><input id="quick-kva" type="number" step="any" inputmode="decimal"></div>
+          <div><label for="quick-hv">Primary line voltage (V)</label><input id="quick-hv" type="number" step="any" inputmode="decimal"></div>
+          <div><label for="quick-lv">Secondary line voltage (V)</label><input id="quick-lv" type="number" step="any" inputmode="decimal"></div>
+        </div>
+        <label for="quick-catalog">Optional: catalogue ratings in kVA, separated by commas (no thousands separators)</label>
+        <input id="quick-catalog" type="text" maxlength="160" placeholder="Example format: 400, 500, 630">
+        <p id="quick-result" class="note" role="status"></p>
+        <p class="note">Basis: I = 1,000 × kVA / (√3 × line-to-line V). <a href="https://www.se.com/us/en/faqs/FA101694/">Schneider Electric formula reference</a>. Catalogue comparison uses only the ratings you enter.</p>
+        <button id="quick-apply" class="b2" type="button" disabled>Use catalogue candidate in workbench</button>
+        <p class="note">This updates rating and line voltages in the currently selected workbench type. It does not select a standard, protection, or conductors.</p>
+      </details>
+
       <div class="card" id="engineering-handoff">
         <h2>Design to tender and test <span class="tag">Engineer review required</span></h2>
         <p class="note">Carry your current design into a technical schedule and a separate, blank routine-test worksheet. Review the <a href="#active-material-cost">core and winding material estimate</a> privately. No costs or calculated performance go into the worksheet as test evidence. The RFQ button carries rating and voltages into an editable draft; it does not submit it.</p>
         <p class="note"><b id="engineering-line-current"></b> Design basis: three-phase apparent power divided by √3 and the line-to-line voltage. <a href="https://webstore.iec.ch/en/publication/588">IEC 60076-1 reference</a>.</p>
+        <p class="note"><b id="engineering-impedance-basis"></b> Workbench model: |Z| = √(R² + X²) on the same per-unit base. Neither the modeled result nor the target input is a test result.</p>
+        <ol class="note">
+          <li><a href="#typesel">Enter your design</a>; rating and exact line voltages carry forward.</li>
+          <li><a href="#active-material-cost">Check your private materials subtotal</a> using the same design and editable BOM prices.</li>
+          <li><a href="/lead-times/" target="_blank" rel="noopener">Check dated market lead times in a new tab</a>; ask the supplier for separate factory release and site delivery commitments.</li>
+          <li>Download the tender schedule below. Then <a href="#btn_push_rfq">review the private RFQ</a>. Confirm impedance against the buyer specification before adding it.</li>
+        </ol>
+        <details style="margin:10px 0">
+          <summary>Optional: record quoted delivery milestones</summary>
+          <p class="note">Use the supplier’s written offer, not the market tracker. A factory release date does not establish the site delivery date.</p>
+          <div class="row2">
+            <div><label for="delivery-release">Factory release date</label><input id="delivery-release" type="date"></div>
+            <div><label for="delivery-site">Site delivery date</label><input id="delivery-site" type="date"></div>
+          </div>
+          <label for="delivery-reference">Written offer reference and revision (no personal details)</label>
+          <input id="delivery-reference" type="text" maxlength="100">
+          <div class="btnrow"><button id="delivery-attach" class="b2" type="button">Link dates to this design</button></div>
+          <p id="delivery-status" class="note" role="status"></p>
+        </details>
         <div class="btnrow">
           <button class="b2" type="button" onclick="downloadEngineeringDraft('schedule')">Download technical schedule draft</button>
           <button class="b2" type="button" onclick="downloadEngineeringDraft('test')">Download routine-test worksheet draft</button>
@@ -1222,6 +1264,13 @@ function calc(){
   $("engineering-line-current").textContent = [r.IhvL,r.IlvL].every(n=>Number.isFinite(n)&&n>0)
     ? "Rated line current, HV / LV: " + fmt(r.IhvL,2) + " / " + fmt(r.IlvL,2) + " A."
     : "Rated line current unavailable.";
+  $("engineering-impedance-basis").textContent = Number.isFinite(r.ez) && r.ez > 0
+    ? "Analytical impedance: " + fmt(r.ez*100,2) + "%."
+    : "Analytical impedance unavailable.";
+  if (recordedDelivery && recordedDelivery.revision !== deliveryRevision(r)) {
+    recordedDelivery.stale = true;
+    $("delivery-status").textContent = "Design has changed. Relink the delivery dates before including them in a new schedule.";
+  }
   drawSketch(r); drawEff(r); drawCore(r); drawVec(r); drawRatingPlate(r); drawImpulse(r);
   drawLeakage(r);
   calcExtendedModules(r);
@@ -2026,7 +2075,7 @@ function renderBOM(r){
 }
 function renderActiveMaterialCost(r) {
   const amount = activeMaterialSubtotal(LASTBOM, r.power);
-  const unit = "Scope: purchased core steel and winding copper only; quantities and USD prices are estimates. Excludes other materials, labor, freight and tax.";
+  const unit = "Basis: sum of BOM quantities (kg) × current USD/kg prices. Scope: purchased core steel and winding copper only; quantities and USD prices are estimates. Excludes other materials, labor, freight and tax.";
   $("active-material-cost").textContent = amount === null
     ? "Core and winding material estimate unavailable. Check quantities and enter positive USD/kg prices for all included lines. " + unit
     : "Indicative core and winding material subtotal: USD " + fmt(amount,2) + ". " + unit;
@@ -2707,6 +2756,7 @@ function pushToRFQ() {
     rating: r.Sin + (r.isMVA ? " MVA" : " kVA"),
     voltage: (r.hv/1000) + " / " + (r.lv/1000) + " kV",
     construction: r.dry ? "Cast-resin dry-type" : "Liquid-immersed",
+    targetImpedance: Number.isFinite(r.ztgt) && r.ztgt > 0 && r.ztgt < 100 ? r.ztgt : null,
     standard: r.std.name, cooling: r.cool, vector: r.vec
   };
   try {
@@ -2729,6 +2779,42 @@ function activeMaterialSubtotal(rows, power) {
   return Number.isFinite(sum) && sum>0 ? sum : null;
 }
 
+let recordedDelivery = null;
+function deliveryRevision(r) {
+  return JSON.stringify([TTYPE,CURSTD,r.S,r.hv,r.lv,r.f,r.vec,r.cool,r.tap,r.ztgt,r.ez,r.NLL,r.LL,r.d,r.gkey,r.refT,
+    $("fluid").value,$("insclass").value,$("harmonic_profile").value]);
+}
+function draftDelivery(r) {
+  const unknown = "- Lead time: supplier to confirm factory release and site delivery separately; no estimate inferred from design.";
+  if (!recordedDelivery) return unknown;
+  if (recordedDelivery.stale || recordedDelivery.revision !== deliveryRevision(r)) {
+    return unknown + "\n- Earlier delivery dates omitted: the workbench design changed after they were linked.";
+  }
+  return "- User-recorded written offer reference: " + recordedDelivery.source + "\n" +
+    "- Factory release: " + (recordedDelivery.release || "Not recorded") + "\n" +
+    "- Site delivery: " + (recordedDelivery.site || "Not recorded") + "\n" +
+    "- Verify milestones and exclusions with the supplier; not checked by TransformerPath.";
+}
+function linkDelivery() {
+  const release = $("delivery-release").value, site = $("delivery-site").value;
+  const source = $("delivery-reference").value.trim().replace(/\s+/g," ").slice(0,100);
+  const status = $("delivery-status");
+  const dateOrBlank = x=>!x || /^\d{4}-\d{2}-\d{2}$/.test(x);
+  recordedDelivery = null;
+  if (!validEngineeringInputs() || (!release&&!site) || !source || !dateOrBlank(release) || !dateOrBlank(site)) {
+    status.textContent = "Enter at least one date and the written offer reference, with a complete design.";
+  } else if (release && site && release>site) {
+    status.textContent = "Site delivery cannot come before factory release. Check the written offer.";
+  } else {
+    const r = design();
+    if (!r || ![r.ez,r.NLL,r.LL,r.d].every(Number.isFinite)) {
+      status.textContent = "Check the design before linking delivery dates.";
+      return;
+    }
+    recordedDelivery = {release,site,source,revision:deliveryRevision(r)};
+    status.textContent = "Linked to this design for the tender schedule only. Nothing submitted.";
+  }
+}
 function engineeringDraft(r, kind) {
   if (!r || ![r.S,r.hv,r.lv,r.f,r.IhvL,r.IlvL].every(n=>Number.isFinite(n)&&n>0) ||
       !r.vec || !r.cool || !r.std?.name) return null;
@@ -2761,6 +2847,10 @@ function engineeringDraft(r, kind) {
     "- Workbench method setting: " + r.std.name + "; confirm actual contract standard and edition.",
     "- Selected tap range input: ±" + fmt(r.tap,2) + "%; verify tap positions and principal tap.",
     "- Analytical impedance estimate: " + fmt(r.ez*100,2) + "%; confirm requirement, tolerance, tap and base.",
+    "- Impedance model: magnitude of per-unit resistance and reactance on the same base.",
+    "- Workbench target impedance input (may be a preset, not a buyer requirement): " +
+      (Number.isFinite(r.ztgt) && r.ztgt > 0 && r.ztgt < 100 ? r.ztgt + "%" : "not set") + ".",
+    draftDelivery(r),
     "- Analytical no-load loss: " + fmt(r.NLL/1000,3) + " kW.",
     "- Analytical load loss at " + fmt(r.refT,0) + " °C reference: " + fmt(r.LL/1000,3) + " kW.",
     "- Estimate source: TransformerPath Design Workbench inputs and analytical model; verify against the approved specification and test evidence.",
@@ -2821,6 +2911,53 @@ async function copyDesignMarkdown() {
   }
   $("engineering-handoff-status").scrollIntoView({block:"nearest"});
 }
+
+function readQuickSizing() {
+  const inputs = ["quick-kva","quick-hv","quick-lv"].map(id=>Number($(id).value));
+  if (!inputs.every(v=>Number.isFinite(v)&&v>0) || inputs[1]<inputs[2]) return null;
+  const [demand,hv,lv] = inputs;
+  const amps = (rating,v)=>1000*rating/(Math.sqrt(3)*v);
+  const load = [amps(demand,hv),amps(demand,lv)];
+  if (!load.every(v=>Number.isFinite(v)&&v>0)) return null;
+  const tokens = $("quick-catalog").value.trim();
+  const parts = tokens ? tokens.split(",").map(s=>s.trim()) : [];
+  const valid = parts.every(s=>/^(?:[1-9]\d*|0)(?:\.\d+)?$/.test(s) && Number.isFinite(+s) && +s>0);
+  const candidate = parts.length && valid ? parts.map(Number).sort((a,b)=>a-b).find(n=>n>=demand) : null;
+  const full = candidate ? [amps(candidate,hv),amps(candidate,lv)] : null;
+  return {hv,lv,load,valid,candidate:full && full.every(a=>Number.isFinite(a)&&a>0) ? candidate : null,full,tokens};
+}
+function renderQuickSizing() {
+  const r = readQuickSizing();
+  const button = $("quick-apply"), out = $("quick-result");
+  button.disabled = !r?.candidate;
+  if (!r) {
+    out.textContent = "Enter positive demand and primary / secondary line voltages, with primary at least as high as secondary.";
+    return;
+  }
+  const values = arr=>arr.map(a=>a.toLocaleString("en-US",{maximumSignificantDigits:5})).join(" / ");
+  const status = !r.valid ? " Catalogue list is invalid." : r.candidate
+    ? " Next entered catalogue rating at or above demand: " + r.candidate + " kVA; full-load primary / secondary: " + values(r.full) + " A."
+    : r.tokens ? " No entered catalogue rating meets the demand." : " No catalogue rating entered.";
+  out.textContent = "At demand, primary / secondary line current: " + values(r.load) + " A." + status;
+}
+["quick-kva","quick-hv","quick-lv","quick-catalog"].forEach(id=>$(id).addEventListener("input",renderQuickSizing));
+$("quick-apply").addEventListener("click",()=>{
+  const r = readQuickSizing();
+  if (!r?.candidate) return;
+  $("skva").value = TTYPE==="power" ? r.candidate/1000 : r.candidate;
+  $("hv").value = r.hv;
+  $("lv").value = r.lv;
+  ["skva","hv","lv"].forEach(k=>{touched[k]=true;});
+  calc();
+  $("skva").focus();
+});
+renderQuickSizing();
+$("delivery-attach").addEventListener("click",linkDelivery);
+["delivery-release","delivery-site","delivery-reference"].forEach(id=>$(id).addEventListener("input",()=>{
+  if (!recordedDelivery) return;
+  recordedDelivery = null;
+  $("delivery-status").textContent = "Delivery inputs changed. Link them again before exporting.";
+}));
 
 calc();
 

@@ -20,7 +20,7 @@ function setup() {
   const links=[];
   const element=id=>els[id]??=( {
     value:values[id]??'',validity:{badInput:false},hidden:true,textContent:'',
-    scrollIntoView(){},select(){this.selected=true;}
+    addEventListener(){},scrollIntoView(){},select(){this.selected=true;}
   });
   let copied;
   const saved=new Map();

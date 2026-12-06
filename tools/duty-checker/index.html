@@ -163,6 +163,7 @@
     <div id="duty-out" class="duty-card" hidden>
       <p class="duty-result" id="duty-result"></p>
       <p id="duty-reason"></p>
+      <p><a id="duty-result-source" href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602133">Check the legal basis: Article 1(3), 1(6), Article 5 and Annex III</a></p>
       <div id="duty-confirm" hidden></div>
     </div>
   </section>
@@ -218,6 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var out = document.getElementById('duty-out');
     var result = document.getElementById('duty-result');
     var reason = document.getElementById('duty-reason');
+    var source = document.getElementById('duty-result-source');
     var confirm = document.getElementById('duty-confirm');
     function showError(message) {
       err.hidden = false;
@@ -238,6 +240,9 @@ document.addEventListener('DOMContentLoaded', function () {
     out.hidden = false;
     confirm.hidden = true;
     confirm.innerHTML = '';
+    source.textContent = row.status === 'estimate'
+      ? 'Rate and weight basis: Article 1(6) of Regulation (EU) 2026/2133'
+      : 'Check coverage and exclusions: Article 1(3), Article 5 and Annex III';
     if (row.status === 'estimate') {
       result.textContent = 'EUR ' + api.formatGrouped(row.amountEur);
       reason.textContent = api.formatGrouped(row.tonnes) + ' tonnes of declared core weight × EUR 1,140 per tonne. ' + row.reason;

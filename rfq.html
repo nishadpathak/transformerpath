@@ -392,7 +392,14 @@
         <section id="workbench-rfq-review" hidden aria-labelledby="workbench-rfq-title" style="margin:0 0 16px;padding:14px;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere">
           <h4 id="workbench-rfq-title" style="margin-top:0">Review your workbench design before submitting</h4>
           <p id="workbench-rfq-context"></p>
-          <p style="margin-bottom:0">When a draft is available, only rating and exact line voltages are filled in below. Confirm the rest against your approved specification, including the required impedance. No design estimates or prices were copied. Use the <a href="calculator.html#engineering-handoff">workbench technical schedule draft</a> instead of the generic example schedule. Nothing has been submitted.</p>
+          <div id="workbench-target-confirm" hidden style="margin:12px 0">
+            <p id="workbench-target-preview"></p>
+            <label for="workbench-target-reference">Approved buyer document / revision / clause (required to add)</label>
+            <input type="text" id="workbench-target-reference" maxlength="120" autocomplete="off" style="width:100%">
+            <button type="button" class="btn btn-outline" id="workbench-target-add" style="margin-top:8px">Confirm and add this impedance target</button>
+            <p id="workbench-target-status" role="status"></p>
+          </div>
+          <p style="margin-bottom:0">When a draft is available, only rating and exact line voltages are filled in below. Confirm the rest against your approved specification. A design target can be added separately only after you identify the controlling requirement. No calculated performance or prices were copied. Use the <a href="calculator.html#engineering-handoff">workbench technical schedule draft</a> instead of the generic example schedule. Nothing has been submitted.</p>
         </section>
         <fieldset id="request-path" style="border:1px solid var(--border);border-radius:12px;padding:14px 14px 4px;margin:0 0 16px">
           <legend style="font-weight:700;color:var(--ink);padding:0 6px">Request path</legend>
@@ -649,6 +656,27 @@
       var clean = function(key){ return typeof source[key]==='string' ? source[key].slice(0,100) : 'Not recorded'; };
       summary.textContent = 'Workbench context (not confirmed RFQ requirements): ' + clean('construction') +
         '; method setting ' + clean('standard') + '; cooling ' + clean('cooling') + '; vector group ' + clean('vector') + '.';
+      var target = source.targetImpedance;
+      if (typeof target === 'number' && Number.isFinite(target) && target > 0 && target < 100) {
+        document.getElementById('workbench-target-confirm').hidden = false;
+        document.getElementById('workbench-target-preview').textContent =
+          'Workbench target: ' + target + '%. This may be a preset. Add it only if the buyer specification confirms it.';
+        document.getElementById('workbench-target-add').addEventListener('click', function(){
+          var reference = document.getElementById('workbench-target-reference').value.trim();
+          var status = document.getElementById('workbench-target-status');
+          if (!reference) { status.textContent = 'Enter the approved buyer document reference first.'; return; }
+          var details = document.getElementById('fld_details');
+          var note = 'Buyer-confirmed target short-circuit impedance: ' + target + '%; requirement source: ' + reference +
+            '. Confirm tolerance, rating base, tap and reference temperature.';
+          if (details.value.split('\n').indexOf(note) >= 0) { status.textContent = 'This target is already in the RFQ draft.'; return; }
+          if (/^Buyer-confirmed target short-circuit impedance:/m.test(details.value)) {
+            status.textContent = 'An earlier target is in the draft. Edit it there or remove it before adding another.';
+            return;
+          }
+          details.value = details.value.trim() ? details.value + '\n\n' + note : note;
+          status.textContent = 'Added to the editable RFQ draft. Nothing submitted.';
+        });
+      }
       return;
     }
     if(p.has('rating')){ document.getElementById('spec_rating').value = p.get('rating'); if(document.getElementById('fld_rating')) document.getElementById('fld_rating').value = p.get('rating'); }
