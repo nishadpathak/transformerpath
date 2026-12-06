@@ -9,11 +9,12 @@ assert.strictEqual(tp.MARKER, '736890');
 assert.strictEqual(tp.TRS, '548938');
 assert.strictEqual(tp.KIWI.campaign_id, '111');
 assert.strictEqual(tp.KIWI.promo_id, '3413');
-assert.strictEqual(tp.AVIASALES_WIDGET_EMBED, '');
+assert.ok(tp.AVIASALES_WIDGET_EMBED.indexOf('promo_id=7879') >= 0);
+assert.ok(tp.AVIASALES_WIDGET_EMBED.indexOf('campaign_id=100') >= 0);
+assert.ok(tp.AVIASALES_WIDGET_EMBED.indexOf('show_hotels=false') >= 0);
 assert.strictEqual(tp.HOTEL_URL, '');
 assert.deepStrictEqual(tp.HOTEL_SLOT_ORDER, ['trip.com', 'booking.com', 'expedia', 'hotels.com', 'agoda']);
 assert.deepStrictEqual(tp.PER_EVENT_SHORT, {});
-assert.strictEqual(Object.keys(tp.CITY_LINKS.transfer).length, 0);
 
 const flightSub = tp.subId(['event', 'middle-east-energy-2027', 'flight']);
 assert.strictEqual(flightSub, 'event_middle_east_energy_2027_flight');
@@ -66,8 +67,18 @@ assert.ok(widgets.indexOf('data-tp-cabin') >= 0);
 assert.ok(widgets.indexOf(kiwi.replace(/&/g, '&amp;')) >= 0);
 assert.ok(widgets.indexOf('search on Kiwi.com') >= 0);
 assert.ok(widgets.indexOf('rel="noopener sponsored nofollow"') >= 0);
-assert.ok(widgets.indexOf('https://yesim.tpk.ro/msYkWmbc') >= 0);
+const meeOffer = tp.eventOffer('middle-east-energy-2027');
+assert.ok(meeOffer && meeOffer.transfer_url.indexOf('https://tp.media/r?') === 0);
+assert.ok(widgets.indexOf(meeOffer.transfer_url.replace(/&/g, '&amp;')) >= 0);
+assert.ok(widgets.indexOf(meeOffer.carhire_url.replace(/&/g, '&amp;')) >= 0);
+assert.ok(widgets.indexOf(meeOffer.yesim_url.replace(/&/g, '&amp;')) >= 0);
+assert.ok(widgets.indexOf('yesim.tpk.ro') < 0);
 assert.ok(widgets.indexOf('https://kkday.tpk.ro/Lr3gFEJq') >= 0);
+assert.ok(widgets.indexOf('promo_id=7879') >= 0);
+assert.ok(widgets.indexOf('data-tp-widget-mount') >= 0);
+assert.ok(widgets.indexOf('min-height:180px') >= 0);
+assert.ok(widgets.indexOf('width:100%') >= 0);
+assert.ok(!/<script[^>]+tpwidg\.com/.test(widgets));
 assert.ok(widgets.indexOf('campaign_id=120') >= 0);
 assert.ok(widgets.indexOf('promo_id=8830') >= 0);
 assert.ok(widgets.indexOf('id="tp-travel-hotel"') >= 0);
@@ -84,10 +95,26 @@ assert.ok(widgets.indexOf('gettransfer.tpk.ro') < 0);
 assert.ok(widgets.indexOf('economybookings.tpk.ro') < 0);
 assert.ok(widgets.indexOf('?sub_id=') < 0 || widgets.indexOf('tp.media') >= 0);
 assert.ok(!/tpk\.ro\/[^"?\s]+[^"\s]*\?sub_id=/.test(widgets));
-assert.ok(widgets.indexOf('data-tp-widget=') < 0);
-assert.ok(!/<script[^>]+src="[^"]*widget/.test(widgets));
+assert.ok(widgets.indexOf('data-tp-widget=') >= 0);
 assert.ok(widgets.indexOf('src="../../tp-affiliate.js"') >= 0);
-assert.ok((widgets.match(/yesim\.tpk\.ro/g) || []).length === 1);
+assert.strictEqual(tp.eventWidgets(Object.assign({}, mee, { slug: 'elektro-2027-236' })), '');
+const kanazawa = tp.eventWidgets({
+  slug: 'ieej-national-convention-2027', city: 'Kanazawa', country: 'Japan',
+  checkIn: '2027-03-08', checkOut: '2027-03-10', today: '2026-12-06', confirmed: true,
+});
+assert.ok(kanazawa.indexOf('car-rental') < 0);
+assert.ok(kanazawa.indexOf('yesim.tech') >= 0);
+const delhi = tp.eventWidgets({
+  slug: 'india-smart-utility-week-2027', city: 'New Delhi', country: 'India',
+  checkIn: '2027-04-05', checkOut: '2027-04-10', today: '2026-12-06', confirmed: true,
+});
+assert.ok(delhi.indexOf('car-rental') < 0);
+const pordenone = tp.eventWidgets({
+  slug: 'coiltech-italia-2027', city: 'Pordenone', country: 'Italy',
+  checkIn: '2027-09-22', checkOut: '2027-09-23', today: '2026-12-06', confirmed: true,
+});
+assert.ok(pordenone.indexOf('pordenone') < 0 || pordenone.indexOf('car-rental') < 0);
+assert.ok(pordenone.indexOf('car-rental') < 0);
 assert.strictEqual(tp.iataFor('Dubai'), 'DXB');
 assert.strictEqual(tp.iataFor('Greater Noida'), 'DEL');
 assert.strictEqual(tp.iataFor('Salt Lake City'), 'SLC');

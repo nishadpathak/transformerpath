@@ -64,15 +64,19 @@
 
   function loadWidget(el) {
     if (!el || el.id !== 'tp-travel' || el.getAttribute('data-tp-widget-armed') === '1') return;
+    var mount = el.querySelector('[data-tp-widget-mount]');
+    if (nearAd(el)) {
+      if (mount) { mount.hidden = true; mount.style.minHeight = '0'; }
+      return;
+    }
     var src = el.getAttribute('data-tp-widget') || '';
-    if (!/^https:\/\//.test(src) || !consentOk() || nearAd(el)) return;
+    if (!/^https:\/\//.test(src) || !consentOk()) return;
     el.setAttribute('data-tp-widget-armed', '1');
     var s = document.createElement('script');
     s.async = true;
     s.src = src;
     s.setAttribute('data-tp-widget', '1');
-    var mount = el.querySelector('[data-tp-widget-mount]') || el;
-    mount.appendChild(s);
+    (mount || el).appendChild(s);
   }
 
   function arm(el) {
