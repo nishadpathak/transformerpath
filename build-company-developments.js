@@ -138,7 +138,7 @@ function buildIndex() {
     parens.forEach(function (p) {
       p.slice(1, -1).split(/[/|,]/).forEach(function (part) {
         const t = part.trim();
-        if (/^[A-Z][A-Z0-9]{2,12}$/.test(t)) addPhrase(phrases, t, c, true);
+        if (/^[A-Z][A-Z0-9]{2,12}$/.test(t) && !/^(INDIA|USA|UAE|UK|CHINA)$/.test(t)) addPhrase(phrases, t, c, true);
       });
     });
   });

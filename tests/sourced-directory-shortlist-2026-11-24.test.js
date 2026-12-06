@@ -48,7 +48,8 @@ for (const [section, file, key, kind, slugs] of groups) {
       assert.equal(entities.length, 1, slug + ' is a unique cross-index entity');
       assert.equal(entities[0].kind, kind);
     } else {
-      assert.equal(categoryIndex.split('href="utilities/' + slug + '/"').length - 1, 1, slug + ' is linked once in the utilities index');
+      const utilityLinks = categoryIndex.split('href="utilities/' + slug + '/"').length - 1 + categoryIndex.split('href="/utilities/' + slug + '/"').length - 1;
+      assert.equal(utilityLinks, 1, slug + ' is linked once in the utilities index');
     }
     if (section === 'laboratories') {
       assert.equal(row.accreditation, undefined, slug + ' does not infer accreditation');

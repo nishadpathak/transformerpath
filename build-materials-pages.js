@@ -68,7 +68,7 @@ function materialsIndex() {
     (function () { try { return fs.readFileSync('_partials/feedback-inline.html', 'utf8'); } catch (e) { return ''; } })() +
     '</main>\n' + FOOT + '\n<script src="analytics.js" defer></script>\n</body>\n</html>';
 }
-fs.writeFileSync('materials.html', materialsIndex());
+fs.writeFileSync('materials.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(materialsIndex()));
 console.log('materials.html wrote (' + MATS.length + ' materials)');
 
 // ── /materials/crgo — CRGO Market Monitor ─────────────────────────────────

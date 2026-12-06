@@ -876,3 +876,11 @@ h1 a.event-badge, h2 a.event-badge, .kg-card-title + a.event-badge { font-size: 
 .claim-page .claim-confirm { display: none; }
 .claim-received .claim-confirm { display: block; }
 
+/* The flight widget script is injected only after consent. The box is
+ * reserved first so the page below it does not move. 180px covers the
+ * desktop form. On a phone the same form stacks and was 0.054 CLS at 180px. */
+[data-tp-widget-mount] { width: 100%; min-height: 180px; }
+@media (max-width: 500px) {
+  [data-tp-widget-mount] { min-height: 340px; }
+}
+

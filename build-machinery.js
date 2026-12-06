@@ -340,14 +340,16 @@ document.getElementById('catPills').addEventListener('click', function(e) {
 </body>
 </html>`;
 
-  fs.writeFileSync('machinery.html', html);
+  fs.writeFileSync('machinery.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('build-machinery.js wrote machinery.html with', MACHINES.length, 'records (SSR + dynamic stats + client esc)');
   const outreach = require('./lib/directory-outreach');
   const eventBadges = require('./event-badges');
   MACHINES.filter(function (m) { return m && m.directory_publish === true && m.slug; }).forEach(function (m) {
     const url = 'https://transformerpath.com/machinery/' + m.slug + '/';
     const loc = m.country === 'GCC' ? 'GCC' : [m.city, m.country].filter(Boolean).join(', ');
-    const badge = eventBadges.htmlFor({ slug: m.slug, name: m.name });
+    const badge = eventBadges.htmlFor({ slug: m.slug, name: m.name }).split(/(?=<a )/).filter(function (part) {
+      return part && !outreach.leaked(part) && !outreach.leakedPlace(part);
+    }).join('');
     const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(m.name) + ' — Machinery | TransformerPath</title>' +
       '<meta name="description" content="' + esc(String(m.transformer_application || m.name).slice(0, 180)) + '">' +
@@ -356,9 +358,11 @@ document.getElementById('catPills').addEventListener('click', function(e) {
       '<link rel="stylesheet" href="../../style.css?v=14"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
       '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
       '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../machinery.html">Machinery</a> › ' + esc(m.name) + '</nav>' +
-      '<h1>' + esc(m.name) + (badge ? ' ' + badge : '') + '</h1>' +
+      '<h1>' + esc(m.name) + '</h1>' +
+      (badge ? '<p class="profile-events" style="margin:8px 0 0">' + badge + '</p>' : '') +
       '<p style="color:var(--muted)">' + esc(m.machine_type || '—') + '</p>' +
       '<p>' + esc(m.transformer_application || '') + '</p>' +
+      (m.event_note && String(m.transformer_application || '').indexOf(m.event_note) === -1 ? '<p data-event-note="1">' + esc(m.event_note) + '</p>' : '') +
       '<p>Location: ' + esc(loc || '—') + (m.website ? ' · <a href="' + esc(m.website) + '">Official website</a>' : '') + '</p>' +
       (m.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(m.source) + '. Checked ' + esc(m.last_verified || '—') + '.</p>' : '') +
       '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +

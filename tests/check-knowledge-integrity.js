@@ -62,7 +62,7 @@ Object.keys(taxonomy.lifecycle || {}).forEach(function (slug) {
 
 const hub = fs.readFileSync(path.join(ROOT, 'knowledge.html'), 'utf8');
 slugs.forEach(function (slug) {
-  if (hub.indexOf('href="knowledge/' + slug + '.html"') < 0) fail('hub missing a link to ' + slug);
+  if (hub.indexOf('href="knowledge/' + slug + '.html"') < 0 && hub.indexOf('href="/knowledge/' + slug + '.html"') < 0) fail('hub missing a link to ' + slug);
 });
 if (hub.indexOf('"@type":"ItemList"') < 0 && hub.indexOf('"@type": "ItemList"') < 0) fail('hub missing ItemList JSON-LD');
 if (hub.indexOf('"@type":"BreadcrumbList"') < 0 && hub.indexOf('"@type": "BreadcrumbList"') < 0) fail('hub missing BreadcrumbList JSON-LD');

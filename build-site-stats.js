@@ -306,7 +306,7 @@ if (fs.existsSync('manufacturers.html')) {
     html = html.replace(new RegExp('(data-stat="' + key + '">)\\s*[\\d,]+(?!\\+)', 'g'), '$1' + String(current[key]));
   });
   if (html !== before) {
-    fs.writeFileSync('manufacturers.html', html);
+    fs.writeFileSync('manufacturers.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
     htmlPatched++;
   }
 }

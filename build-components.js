@@ -379,5 +379,5 @@ const COMPONENTS = {
 </body>
 </html>`;
 
-fs.writeFileSync('components.html', html);
+fs.writeFileSync('components.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
 console.log('components.html built with 21 deep-dive component categories (' + totalSuppliers + ' suppliers)');

@@ -6,6 +6,8 @@
 'use strict';
 const fs = require('fs');
 const outreach = require('./lib/directory-outreach');
+const eventBadges = require('./event-badges');
+const STATED = JSON.parse(fs.readFileSync('data/stated-profiles.json', 'utf8'));
 
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
@@ -40,6 +42,13 @@ function profile(section, row) {
     '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
     '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../' + section.hub + '">' + esc(section.title) + '</a> › ' + esc(row.name) + '</nav>' +
     '<h1>' + esc(row.name) + '</h1>' +
+    (function () {
+      if (section.dir !== 'monitoring') return '';
+      const shown = eventBadges.htmlFor({ slug: row.slug, name: row.name });
+      const note = STATED[row.slug] && STATED[row.slug].event_note;
+      return (shown ? '<p class="profile-events">' + shown + '</p>' : '') +
+        (note ? '<p data-event-note="1">' + esc(note) + '</p>' : '');
+    })() +
     (row.category ? '<p style="color:var(--muted)">' + esc(outreach.scrubPublic(row.category)) + '</p>' : '') +
     '<p>' + esc(outreach.scrubPublic(row.description || '')) + '</p>' +
     (section.dir === 'manufacturers' ? require('./lib/ep-shanghai-floor').standTagHtml(row.slug) : '') +

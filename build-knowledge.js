@@ -2538,8 +2538,9 @@ function build() {
     '</main>' + FOOT + '\n' +
     hubClientScript() +
     '<script src="analytics.js?v=' + ASSETS.js + '" defer></script>\n</body>\n</html>';
-  fs.writeFileSync('knowledge.html', idx);
+  fs.writeFileSync('knowledge.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(idx));
   console.log('OK knowledge.html index |', ARTICLES.length, 'articles');
+  tpAff.stampStaticTrips();
 }
 
 if (require.main === module) build();

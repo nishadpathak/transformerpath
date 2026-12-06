@@ -525,7 +525,8 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
       '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
       '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
       '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../laboratories.html">Laboratories</a> › ' + esc(lab.name) + '</nav>' +
-      '<h1>' + esc(lab.name) + (badge ? ' ' + badge : '') + '</h1>' +
+      '<h1>' + esc(lab.name) + '</h1>' +
+      (badge ? '<p class="profile-events" style="margin:8px 0 0">' + badge + '</p>' : '') +
       (id ? '<p style="font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(id) + '">' + esc(id) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
       profileRecord(lab) +
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: lab.name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html'), omitVerified: providerOnly.has(slug) }) +
