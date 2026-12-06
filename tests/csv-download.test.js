@@ -120,11 +120,25 @@ function session(product, where, status) {
     const siteStats = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8'));
     check('directory scope names the site manufacturer count and the larger file', manifest.directory_scope.indexOf(siteStats.manufacturers.toLocaleString('en-US')) !== -1 && manifest.directory_scope.indexOf(manifest.files.directory.rows.toLocaleString('en-US')) !== -1 && /not manufacturers/.test(manifest.directory_scope));
     const directoryParsed = csv.parseCsv(csv.readStored(dest, 'directory'));
-    check('inferred or unverified directory rows show an em dash for last_verified', directoryParsed.rows.every(function (row, idx) {
+    check('directory CSV hides inferred and unverified dates and otherwise preserves the source value', directoryParsed.rows.every(function (row, idx) {
       const company = directoryDoc.companies[idx];
-      const hidden = csv.publicLastVerified('2020-01-01', [company.evidence, company.claim_type, company.research_status]) === csv.UNVERIFIED_MARK;
-      return hidden ? row.last_verified === csv.UNVERIFIED_MARK : row.last_verified !== csv.UNVERIFIED_MARK;
+      const hidden = [company.evidence, company.claim_type, company.research_status].some(function (value) {
+        return /^(inferred|unverified)$/i.test(String(value || '').trim());
+      });
+      return row.last_verified === (hidden ? csv.UNVERIFIED_MARK : (company.last_verified || ''));
     }));
+    const companyReportedServices = directoryDoc.companies.map(function (company, idx) {
+      return { company: company, csvRow: directoryParsed.rows[idx] };
+    }).filter(function (pair) {
+      return pair.company.kind === 'service_repair' && pair.company.evidence === 'COMPANY_REPORTED' &&
+        pair.company.research_status === 'Unclaimed';
+    });
+    check('unclaimed company-reported service scope does not imply a verification date',
+      companyReportedServices.some(function (pair) { return pair.company.slug === 'core-energy-electromechanical-works'; }) &&
+      companyReportedServices.every(function (pair) {
+        return pair.csvRow.evidence === 'COMPANY_REPORTED' && pair.csvRow.claim_type === 'COMPANY_REPORTED' &&
+          pair.csvRow.last_verified === csv.UNVERIFIED_MARK;
+      }));
     const tenderParsed = csv.parseCsv(csv.readStored(dest, 'tenders'));
     check('inferred tender rows show an em dash for last_verified', tenderParsed.rows.every(function (row, idx) {
       const source = tenderDoc.tenders[idx];
