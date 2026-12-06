@@ -358,9 +358,11 @@ document.getElementById('catPills').addEventListener('click', function(e) {
       '<link rel="stylesheet" href="../../style.css?v=14"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
       '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
       '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../machinery.html">Machinery</a> › ' + esc(m.name) + '</nav>' +
-      '<h1>' + esc(m.name) + (badge ? ' ' + badge : '') + '</h1>' +
+      '<h1>' + esc(m.name) + '</h1>' +
+      (badge ? '<p class="profile-events" style="margin:8px 0 0">' + badge + '</p>' : '') +
       '<p style="color:var(--muted)">' + esc(m.machine_type || '—') + '</p>' +
       '<p>' + esc(m.transformer_application || '') + '</p>' +
+      (m.event_note && String(m.transformer_application || '').indexOf(m.event_note) === -1 ? '<p data-event-note="1">' + esc(m.event_note) + '</p>' : '') +
       '<p>Location: ' + esc(loc || '—') + (m.website ? ' · <a href="' + esc(m.website) + '">Official website</a>' : '') + '</p>' +
       (m.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(m.source) + '. Checked ' + esc(m.last_verified || '—') + '.</p>' : '') +
       '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +

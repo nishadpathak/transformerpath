@@ -459,5 +459,5 @@ const idx = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta char
   '<main class="container" style="max-width:960px;padding:0 0 60px"><div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">' +
   links.map(function (l) { return '<a class="card" href="applications/' + l.slug + '.html" style="text-decoration:none;padding:16px;border-radius:12px"><span style="font-size:1.6rem">' + l.icon + '</span><div style="font-weight:700;color:var(--ink);margin:6px 0">' + esc(l.title) + '</div><span style="font-size:.82rem;color:var(--accent)">Explore →</span></a>'; }).join('') +
   '</div></main>' + FOOT + '\n<script src="analytics.js?v=2" defer></script>\n</body>\n</html>';
-fs.writeFileSync('applications.html', idx);
+fs.writeFileSync('applications.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(idx));
 console.log('OK applications.html index |', APPLICATIONS.length, 'application pages');

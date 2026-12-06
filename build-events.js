@@ -428,7 +428,7 @@ if (!SERIES_FILTER.length) {
 const eventsHub = fs.readFileSync('events.html', 'utf8');
 const eventsSpotlight = enlit.applyEnlitRegistration(
   applyEventVisitorSpotlight(eventsHub, byId['ep-shanghai-2026']), byId['enlit-europe-2027'], TODAY);
-if (eventsSpotlight !== eventsHub) fs.writeFileSync('events.html', eventsSpotlight);
+if (eventsSpotlight !== eventsHub) fs.writeFileSync('events.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(eventsSpotlight));
 /* Calendars: CONFIRMED upcoming only. */
 fs.mkdirSync('events/ics', { recursive: true });
 confirmedUpcoming.forEach((ev) => {

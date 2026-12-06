@@ -611,7 +611,7 @@ window.__TP_RENTALS__ = ${embedded};
 </html>`;
 
   if (html.indexOf('no_email_outreach') !== -1) throw new Error('hub page renders no_email_outreach');
-  fs.writeFileSync('rental-emergency.html', html);
+  fs.writeFileSync('rental-emergency.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   const requestPage = requestUrgentPage();
   if (requestPage.indexOf('no_email_outreach') !== -1) throw new Error('urgent request page renders no_email_outreach');
   if (/\$\s?\d|\bUSD\b|\bAED\b|stripe|buy\.stripe|\bpayment\b|\bcheckout\b/i.test(requestPage)) {

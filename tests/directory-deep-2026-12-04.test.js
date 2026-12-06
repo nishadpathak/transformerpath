@@ -54,7 +54,8 @@ const georg = json('data/machinery.json').machinery.find(function (row) { return
 const tuboly = json('data/machinery.json').machinery.find(function (row) { return row.slug === 'tuboly-astronic-ag'; });
 const lae = json('data/machinery.json').machinery.find(function (row) { return row.slug === 'lae-s-r-l'; });
 const baron = json('data/services.json').services.find(function (row) { return row.id === 'srv:baron-usa'; });
-check('blank city and country stay blank', mammoet.city === '' && mammoet.country === '' && deugro.city === '' && deugro.country === '' && kema.country === '' && georg.city === '' && tuboly.city === '' && tuboly.country === '' && lae.city === '' && lae.country === '' && baron.city === '' && baron.country === '');
+check('Mammoet, deugro and Baron stay without an invented headquarters', mammoet.city === '' && mammoet.country === '' && deugro.city === '' && deugro.country === '' && baron.city === '' && baron.country === '');
+check('the 6 Dec file sourced the headquarters it states', kema.country === 'Netherlands' && georg.city === 'Kreuztal' && tuboly.city === 'Dottikon' && tuboly.country === 'Switzerland' && lae.city === 'Lugo (RA)' && lae.country === 'Italy');
 
 const serviceMammoet = json('data/services.json').services.find(function (row) { return row.id === 'srv:mammoet'; });
 const accessoryLae = json('data/accessories.json').suppliers.find(function (row) { return row.name === 'LAE S.r.l.'; });
@@ -79,16 +80,16 @@ const companyDeugro = company('deugro') || company('deugro-group');
 check('public deugro has no headquarters', indexDeugro.country === '' && indexDeugro.headquarters === '' && companyDeugro.headquarters.country === '' && companyDeugro.headquarters.city === '');
 const indexLae = indexed('lae-s-r-l');
 const companyLae = company('lae-s-r-l');
-check('public LAE has no city or country', indexLae.country === '' && indexLae.headquarters === '' && companyLae.headquarters.country === '' && companyLae.headquarters.city === '');
+check('public LAE uses the sourced Lugo address', indexLae.country === 'Italy' && indexLae.headquarters === 'Lugo (RA), Italy' && companyLae.headquarters.country === 'Italy' && companyLae.headquarters.city === 'Lugo (RA)');
 const indexKema = indexed('kema-labs-arnhem');
 const companyKema = company('kema-labs-cesi-group-arnhem');
-check('public KEMA keeps Arnhem and no country', indexKema.country === '' && companyKema.headquarters.city === 'Arnhem' && companyKema.headquarters.country === '');
+check('public KEMA keeps Arnhem and the sourced country', indexKema.headquarters.indexOf('Arnhem') === 0 && companyKema.headquarters.city === 'Arnhem' && companyKema.headquarters.country === 'Netherlands');
 check('pre-existing Mammoet and LAE pages remain', fs.existsSync(path.join(root, 'services/mammoet/index.html')) && fs.existsSync(path.join(root, 'accessories/lae-s-r-l/index.html')));
 
 const map = json('data/map-points.json');
 const mapText = JSON.stringify(map.items);
-check('map has no leftover Mammoet, LAE, deugro, or Tuboly place', !/Lugagnano|Lugo \(Ravenna\)|Dällikon|Kreuztal|Utrecht/.test(mapText) && !map.items.some(function (pin) { return pin.n === 'MAMMOET' && pin.c === 'UAE'; }) && !map.items.some(function (pin) { return pin.n === 'deugro group' || pin.n === 'deugro'; }));
-check('blank-country rows are unmapped', ['MAMMOET', 'Mammoet', 'deugro', 'LAE S.r.l.', 'Tuboly-Astronic AG'].every(function (name) {
+check('map has no unsourced Mammoet or LAE place', !/Lugagnano|Utrecht/.test(mapText) && !map.items.some(function (pin) { return pin.n === 'MAMMOET' && pin.c === 'UAE'; }) && !map.items.some(function (pin) { return /deugro/i.test(pin.n || '') && pin.c === 'Germany' && pin.city === 'Frankfurt'; }));
+check('blank-country rows are unmapped', ['MAMMOET', 'Mammoet', 'deugro'].every(function (name) {
   return map.unmapped.rows.some(function (row) { return row.n === name && row.reason === 'no-country'; });
 }));
 

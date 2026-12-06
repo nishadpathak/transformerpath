@@ -1,7 +1,7 @@
 {
   "$schema": "https://transformerpath.com/machinery.schema.json",
   "generated": "2026-09-13",
-  "total_machinery_records": 29,
+  "total_machinery_records": 36,
   "categories": [
     {
       "id": "MAC_CORE",
@@ -48,12 +48,12 @@
       "category": "Core Cutting & Processing Lines",
       "manufacturer": "Heinrich Georg GmbH Maschinenfabrik",
       "country": "Germany",
-      "city": "",
+      "city": "Kreuztal",
       "website": "https://www.georg.com/",
       "machine_type": "Transformer core cutting, stacking and coil-processing machinery",
       "capacity_range": "Strip width up to 1,000 mm, strip thickness 0.18 - 0.35 mm",
       "automation_level": "Fully Automated CNC",
-      "transformer_application": "German machine builder for coil processing, including transformer core stacking. Official pages identify Heinrich Georg GmbH Maschinenfabrik (GEORG) and describe automatic core stacking systems that the company says are used to raise efficiency in transformer core stacking, with engineering described as made in Germany.",
+      "transformer_application": "Kreuztal, Germany machine builder founded in 1948 whose transformer-systems division builds cutting and stacking lines for transformer cores made from grain-oriented electrical steel.",
       "specs": {
         "max_strip_width_mm": 1000,
         "cutting_speed_m_per_min": 250,
@@ -78,7 +78,9 @@
       "rfq_eligible": true,
       "slug": "heinrich-georg-gmbh-maschinenfabrik",
       "directory_publish": true,
-      "profile_page": true
+      "profile_page": true,
+      "founded_year": 1948,
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27F31. Meet them at Coiltech North America 2027, stand I28."
     },
     {
       "id": "mach:tuboly-cut-to-length-ecc",
@@ -86,13 +88,13 @@
       "category_id": "MAC_CORE",
       "category": "Core Cutting & Processing Lines",
       "manufacturer": "Tuboly-Astronic AG",
-      "country": "",
-      "city": "",
+      "country": "Switzerland",
+      "city": "Dottikon",
       "website": "https://www.tuboly-astronic.ch/",
-      "machine_type": "Machinery for transformer production",
+      "machine_type": "Machinery for transformer production, including coil winding machines and core cutting and stacking lines",
       "capacity_range": "Strip width 40 - 450 mm (distribution) up to 850 mm (power)",
       "automation_level": "Automated with robotic stacking",
-      "transformer_application": "Manufacturer of machinery for transformer production. The official homepage states that Tuboly-Astronic is engaged in the design and production of machinery for transformer production, including winding machines and core cutting lines and stacking systems.",
+      "transformer_application": "Dottikon, Switzerland maker of machinery for transformer production since 1988, including HV wire and LV foil coil winding machines, core cutting lines and core stacking systems.",
       "specs": {
         "max_strip_width_mm": 850,
         "cutting_accuracy_mm": 0.05,
@@ -112,7 +114,9 @@
       "rfq_eligible": true,
       "slug": "tuboly-astronic-ag",
       "directory_publish": true,
-      "profile_page": true
+      "profile_page": true,
+      "founded_year": 1988,
+      "event_note": "Meet them at Coiltech Deutschland 2027, stand 5-A16. Meet them at Coiltech North America 2027, stand P14. Meet them at Coiltech Italia 2027, stand 7-D27."
     },
     {
       "id": "mach:tuboly-foil-winding-fmt",
@@ -313,13 +317,13 @@
       "category_id": "MAC_FABRICATION",
       "category": "Tank, Fin & Radiator Manufacturing Lines",
       "manufacturer": "LAE S.r.l.",
-      "country": "",
-      "city": "",
+      "country": "Italy",
+      "city": "Lugo (RA)",
       "website": "https://www.lae-srl.com/",
-      "machine_type": "Transformer manufacturing machinery",
+      "machine_type": "Transformer manufacturing machinery: LV foil and HV wire/foil winding machines, robotic core-stacking lines, wire flatteners and corrugated tank-wall lines",
       "capacity_range": "Fin height 50 - 400 mm, sheet width 400 - 1,600 mm, thickness 1.0 - 1.5 mm",
       "automation_level": "CNC Fully Automated Line (Hydraulic or Servo-Electric)",
-      "transformer_application": "Manufacturer of transformer production machinery. The official homepage is titled Leading Edge Technologies For Your Transformers and describes production lines for transformers, including corrugated tank-wall lines (linee pareti corrugate).",
+      "transformer_application": "Lugo (Ravenna), Italy maker of transformer production machinery, including foil and wire winding machines, robotic core-stacking lines and corrugated tank-wall lines.",
       "specs": {
         "max_fin_height_mm": 400,
         "pitch_mm": "40 - 80 mm variable",
@@ -342,7 +346,8 @@
       "rfq_eligible": true,
       "slug": "lae-s-r-l",
       "directory_publish": true,
-      "profile_page": true
+      "profile_page": true,
+      "event_note": "Meet them at Coiltech Deutschland 2027, stand 2-B22. Meet them at CWIEME Berlin 2027, stand 27B20. Meet them at Coiltech North America 2027, stand F34. Meet them at Coiltech Italia 2027, stand 7-A12."
     },
     {
       "id": "mach:lae-vertical-winding-tov",
@@ -527,12 +532,13 @@
       "country": "Germany",
       "city": "Dresden",
       "website": "https://www.highvolt.com/",
-      "machine_type": "High-voltage test and measurement systems",
-      "transformer_application": "Dresden manufacturer of high-voltage test and measurement systems. The official site identifies the company as HIGHVOLT Prüftechnik Dresden GmbH, 01139 Dresden, Germany, and states that its high-voltage test and measurement systems are used so that equipment such as transformers or switchgear can be tested reliably.",
+      "machine_type": "High-voltage test and measurement systems: impulse voltage test systems for transformers, cables, GIS and arresters; DC test systems up to 2,000 kV; AC resonant test systems; high-current test systems; accredited high-voltage calibration",
+      "transformer_application": "Dresden maker of high-voltage test and measurement systems, founded in 1995 and part of the Reinhausen Group, including impulse and AC/DC test systems used to test transformers.",
       "source": "https://www.highvolt.com/",
       "slug": "highvolt-pruftechnik-dresden",
       "directory_publish": true,
-      "profile_page": true
+      "profile_page": true,
+      "founded_year": 1995
     },
     {
       "capacity_range": "As published by the manufacturer — not independently rated here",
@@ -683,7 +689,8 @@
       "last_verified": "2026-11-20",
       "source": "https://www.solving.com/",
       "directory_publish": true,
-      "profile_page": true
+      "profile_page": true,
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27H40."
     },
     {
       "id": "mach:fada-muhendislik-ve-makina-sanayi-ve-tic-a-s",
@@ -706,7 +713,8 @@
       "last_verified": "2026-11-20",
       "source": "https://www.fada.com.tr",
       "directory_publish": true,
-      "profile_page": true
+      "profile_page": true,
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12F45."
     },
     {
       "id": "mach:hubers-verfahrenstechnik-maschinenbau-gmbh",
@@ -752,7 +760,8 @@
       "last_verified": "2026-11-20",
       "source": "https://mtmmachines.com/",
       "directory_publish": true,
-      "profile_page": true
+      "profile_page": true,
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27B40."
     },
     {
       "id": "mach:mouvers-srl",
@@ -775,7 +784,8 @@
       "last_verified": "2026-11-20",
       "source": "https://www.mouvers.it/en/",
       "directory_publish": true,
-      "profile_page": true
+      "profile_page": true,
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27A61."
     },
     {
       "id": "mach:soenen-technology-nv",
@@ -798,7 +808,8 @@
       "last_verified": "2026-11-20",
       "source": "https://www.soenen.com/",
       "directory_publish": true,
-      "profile_page": true
+      "profile_page": true,
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27F70."
     },
     {
       "id": "mach:whitelegg-coil-winding",
@@ -864,6 +875,139 @@
       "source": "https://www.sotofilhos.com.br/produtos/ListadeRebobinadeiras/",
       "profile_page": true,
       "directory_publish": true
+    },
+    {
+      "id": "mach:xiamen-insvac-intelligent-equipment-co-ltd",
+      "name": "Xiamen Insvac Intelligent Equipment Co., Ltd.",
+      "manufacturer": "Xiamen Insvac Intelligent Equipment Co., Ltd.",
+      "category_id": "MAC_WINDING",
+      "category": "Transformer manufacturing machinery",
+      "country": "China",
+      "city": "Xiamen",
+      "website": "https://www.insvac.com/",
+      "machine_type": "Epoxy resin vacuum casting equipment for dry-type transformers and instrument transformers (vDDT static-mixing vacuum casting/impregnation systems), vacuum potting, vacuum mixing and material preparation, automatic pressure gelation (APG) and injection moulding equipment",
+      "transformer_application": "Xiamen manufacturer of insulation casting and moulding equipment. The official site lists epoxy resin vacuum casting systems for dry-type transformers and CT/PT, vacuum potting and mixing equipment, and APG and injection moulding machines, founded in 2010.",
+      "source": "https://www.insvac.com/",
+      "last_verified": "2026-12-06",
+      "slug": "xiamen-insvac-intelligent-equipment-co-ltd",
+      "directory_publish": true,
+      "profile_page": true,
+      "rfq_eligible": true,
+      "founded_year": 2010,
+      "event_note": "Exhibited at EP Shanghai 2026, stand N5T01."
+    },
+    {
+      "id": "mach:xiamen-vactec-equipment-co-ltd",
+      "name": "Xiamen Vactec Equipment Co., Ltd.",
+      "manufacturer": "Xiamen Vactec Equipment Co., Ltd.",
+      "category_id": "MAC_WINDING",
+      "category": "Transformer manufacturing machinery",
+      "country": "China",
+      "city": "Xiamen",
+      "website": "http://www.xmvactec.com/",
+      "machine_type": "Epoxy resin vacuum mixing and casting equipment, including static-mixing vacuum casting systems for 10–110 kV dry-type transformers, reactors and arc-suppression coils; wind-blade resin infusion equipment",
+      "transformer_application": "Xiamen maker of epoxy resin vacuum mixing and casting equipment. The official site offers static-mixing vacuum casting systems for 10–110 kV dry-type transformers, reactors and arc-suppression coils.",
+      "source": "http://www.xmvactec.com/",
+      "last_verified": "2026-12-06",
+      "slug": "xiamen-vactec-equipment-co-ltd",
+      "directory_publish": true,
+      "profile_page": true,
+      "rfq_eligible": true,
+      "event_note": "Exhibited at EP Shanghai 2026, stand W5T23."
+    },
+    {
+      "id": "mach:br-technologies-gmbh-co-kg",
+      "name": "BR Technologies GmbH & Co. KG",
+      "manufacturer": "BR Technologies GmbH & Co. KG",
+      "category_id": "MAC_WINDING",
+      "category": "Transformer manufacturing machinery",
+      "country": "Germany",
+      "city": "Hanover",
+      "website": "https://www.br-tech.de/",
+      "machine_type": "Coil winding machines for distribution, power and locomotive (traction) transformers and instrument transformers; winding accessories, service and software",
+      "transformer_application": "Hanover-based maker of coil winding machines. The official site lists winding machines for distribution transformers, power transformers, locomotive transformers and instrument transformers, plus accessories, service and software. The official contact page gives the headquarters as Wohlenbergstraße 6, 30179 Hanover, Germany.",
+      "source": "https://www.br-tech.de/",
+      "last_verified": "2026-12-06",
+      "slug": "br-technologies-gmbh-co-kg",
+      "directory_publish": true,
+      "profile_page": true,
+      "rfq_eligible": true,
+      "event_note": "Meet them at Coiltech Deutschland 2027, stand 5-A06."
+    },
+    {
+      "id": "mach:nivel-grup-makine",
+      "name": "Nivel Grup Makine Sanayi ve Ticaret A.Ş. (Nivel Smart Machinery)",
+      "manufacturer": "Nivel Grup Makine Sanayi ve Ticaret A.Ş. (Nivel Smart Machinery)",
+      "category_id": "MAC_WINDING",
+      "category": "Transformer manufacturing machinery",
+      "country": "Türkiye",
+      "city": "Ankara",
+      "website": "https://www.nivel.com.tr/",
+      "machine_type": "HV/LV wire and foil winding machines; core cutting lines; core stacking tables with hydraulic upending; core bandaging and heating units; machinery for distribution, medium power, power, dry-type cast resin, traction and instrument transformer production",
+      "transformer_application": "Ankara manufacturer of transformer production machinery. The official site describes HV and LV wire and foil winding machines, core cutting lines, core stacking tables and core bandaging and heating units for distribution, power, dry-type cast resin, traction and instrument transformers, built at a 6,500 m² factory in Ankara.",
+      "source": "https://www.nivel.com.tr/",
+      "last_verified": "2026-12-06",
+      "slug": "nivel-grup-makine",
+      "directory_publish": true,
+      "profile_page": true,
+      "rfq_eligible": true,
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12E01."
+    },
+    {
+      "id": "mach:kirpekar-engineering-pvt-ltd",
+      "name": "Kirpekar Engineering Pvt. Ltd.",
+      "manufacturer": "Kirpekar Engineering Pvt. Ltd.",
+      "category_id": "MAC_WINDING",
+      "category": "Transformer manufacturing machinery",
+      "country": "India",
+      "city": "Chakan, Pune",
+      "website": "https://www.kirpekarengg.com/",
+      "machine_type": "Transformer radiator production machinery: fin rolling and assembly machines, header punching and pipe cutting, seam welding machines; turnkey radiator lines; custom welding machines and automation",
+      "transformer_application": "Pune-area maker of welding machines and transformer radiator production equipment, in business since December 1996. The official site lists fin rolling and assembly machines, header punching and pipe cutting, seam welding and turnkey radiator lines, made at its Chakan MIDC site near Pune.",
+      "source": "https://www.kirpekarengg.com/",
+      "last_verified": "2026-12-06",
+      "slug": "kirpekar-engineering-pvt-ltd",
+      "directory_publish": true,
+      "profile_page": true,
+      "rfq_eligible": true,
+      "founded_year": 1996,
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 25B10."
+    },
+    {
+      "id": "mach:hering-vpt-gmbh",
+      "name": "Hering-VPT GmbH",
+      "manufacturer": "Hering-VPT GmbH",
+      "category_id": "MAC_WINDING",
+      "category": "Transformer manufacturing machinery",
+      "country": "Germany",
+      "city": "Dinkelsbühl",
+      "website": "https://www.hering-vpt.com/",
+      "machine_type": "Vacuum transformer oil purifying and regeneration plants; vapour-phase and vacuum transformer drying ovens; vacuum pressure impregnation plants; bushing dryers; oil storage/filling; vacuum pumping stations; PCB dechlorination",
+      "transformer_application": "Dinkelsbühl maker of vacuum process equipment for the transformer industry. The official site lists transformer oil purification and regeneration plants, vapour-phase and vacuum drying ovens, impregnation plants and bushing dryers, and dates its first HERING oil purification plant to 1909.",
+      "source": "https://www.hering-vpt.com/about/",
+      "last_verified": "2026-12-06",
+      "slug": "hering-vpt-gmbh",
+      "directory_publish": true,
+      "profile_page": true,
+      "rfq_eligible": true
+    },
+    {
+      "id": "mach:chongqing-yuneng-oil-filter-manufacturing-co-ltd",
+      "name": "Chongqing Yuneng Oil-Filter Manufacturing Co., Ltd.",
+      "manufacturer": "Chongqing Yuneng Oil-Filter Manufacturing Co., Ltd.",
+      "category_id": "MAC_WINDING",
+      "category": "Transformer manufacturing machinery",
+      "country": "China",
+      "city": "Chongqing",
+      "website": "https://www.yunengoilpurifier.com/",
+      "machine_type": "Transformer oil purification and regeneration machines, vacuum pump units, dry-air generators for transformers, oil testing and SF6 gas handling equipment",
+      "transformer_application": "Chongqing maker of transformer oil purification and maintenance equipment. The official site lists double-stage oil filtration and regeneration machines, vacuum pump units and dry-air generators for transformer installation and maintenance, plus oil testing and SF6 gas handling equipment.",
+      "source": "https://www.yunengoilpurifier.com/",
+      "last_verified": "2026-12-06",
+      "slug": "chongqing-yuneng-oil-filter-manufacturing-co-ltd",
+      "directory_publish": true,
+      "profile_page": true,
+      "rfq_eligible": true
     }
   ]
 }

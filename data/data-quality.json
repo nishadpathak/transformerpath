@@ -1,29 +1,101 @@
 {
-  "generated": "2026-10-16T07:39:22.451Z",
-  "generated_at": "2026-10-16T07:39:22.451Z",
-  "updated": "2026-10-16",
+  "generated": "2026-12-06T06:19:36.919Z",
+  "generated_at": "2026-12-06T06:19:36.919Z",
+  "updated": "2026-12-06",
   "schema": "https://transformerpath.com/data-quality.schema.json",
   "counts": {
-    "manufacturers": 894,
+    "manufacturers": 1041,
     "projects": 305,
-    "tenders": 159,
-    "awards": 57,
-    "intel_items": 210,
-    "issues": 51,
+    "tenders": 267,
+    "awards": 74,
+    "intel_items": 457,
+    "issues": 66,
     "by_severity": {
-      "CRITICAL": 0,
+      "CRITICAL": 6,
       "HIGH": 0,
-      "MEDIUM": 15,
+      "MEDIUM": 24,
       "LOW": 36
     },
-    "duplicates": 0,
+    "duplicates": 6,
     "capability_without_source": 0,
     "factory_without_source": 0,
     "manufacturers_without_evidence": 0,
-    "tender_without_source": 0,
+    "tender_without_source": 1,
     "award_without_source": 0
   },
   "issues": [
+    {
+      "issue": "duplicate_manufacturer",
+      "entity": "武汉凯源新能电力集团有限公司",
+      "field": "name",
+      "current": "武汉凯源新能电力集团有限公司",
+      "reason": "The same manufacturer name appears under more than one slug (possibly a brand-vs-company split).",
+      "source": "[object Object]",
+      "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "duplicate_manufacturer",
+      "entity": "江苏恒大变压器有限公司",
+      "field": "name",
+      "current": "江苏恒大变压器有限公司",
+      "reason": "The same manufacturer name appears under more than one slug (possibly a brand-vs-company split).",
+      "source": "[object Object]",
+      "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "duplicate_manufacturer",
+      "entity": "河北申科电力股份有限公司",
+      "field": "name",
+      "current": "河北申科电力股份有限公司",
+      "reason": "The same manufacturer name appears under more than one slug (possibly a brand-vs-company split).",
+      "source": "[object Object]",
+      "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "duplicate_manufacturer",
+      "entity": "浙江川变电气有限公司",
+      "field": "name",
+      "current": "浙江川变电气有限公司",
+      "reason": "The same manufacturer name appears under more than one slug (possibly a brand-vs-company split).",
+      "source": "[object Object]",
+      "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "duplicate_manufacturer",
+      "entity": "浙江雷贝斯电力发展有限公司",
+      "field": "name",
+      "current": "浙江雷贝斯电力发展有限公司",
+      "reason": "The same manufacturer name appears under more than one slug (possibly a brand-vs-company split).",
+      "source": "[object Object]",
+      "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "duplicate_manufacturer",
+      "entity": "许昌中天宇光电气技术有限公司",
+      "field": "name",
+      "current": "许昌中天宇光电气技术有限公司",
+      "reason": "The same manufacturer name appears under more than one slug (possibly a brand-vs-company split).",
+      "source": "[object Object]",
+      "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
+      "severity": "CRITICAL",
+      "status": "OPEN",
+      "detected": "2026-12-06"
+    },
     {
       "issue": "invalid_tender_status",
       "entity": "Sonelgaz supply-and-install tender for 30/10 kV power transformers",
@@ -34,7 +106,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -46,7 +118,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -58,7 +130,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -70,7 +142,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -82,7 +154,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -94,7 +166,19 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "invalid_tender_status",
+      "entity": "Helen Electricity Network closes the Sörnäinen 400 MVA transformer and reactor procurement with no winner",
+      "field": "status",
+      "current": "UNDATED",
+      "reason": "Tender status is not a recognized lifecycle value.",
+      "source": "TED · 22 Oct 2026 [en]",
+      "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -106,7 +190,19 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "invalid_tender_status",
+      "entity": "GEKA tenders a 1,600 kVA cast-resin compact transformer station for a thermal-oil heater in Munster",
+      "field": "status",
+      "current": "UNDATED",
+      "reason": "Tender status is not a recognized lifecycle value.",
+      "source": "TED · 30 Oct 2026 [de]",
+      "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -118,7 +214,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -130,7 +226,19 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "invalid_tender_status",
+      "entity": "POWERGRID cancels Transformer Package TR53T procurement in India",
+      "field": "status",
+      "current": "UNDATED",
+      "reason": "Tender status is not a recognized lifecycle value.",
+      "source": "POWERGRID procurement portal · 20 Nov 2026 [en]",
+      "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -142,7 +250,67 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "invalid_tender_status",
+      "entity": "Moldelectrica tenders current and voltage transformers",
+      "field": "status",
+      "current": "UNDATED",
+      "reason": "Tender status is not a recognized lifecycle value.",
+      "source": "TED · 27 Oct 2026 [ro]",
+      "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "invalid_tender_status",
+      "entity": "ENEA Operator closes task II of its compact MV/LV transformer-substation procurement with no winner",
+      "field": "status",
+      "current": "UNDATED",
+      "reason": "Tender status is not a recognized lifecycle value.",
+      "source": "TED · 23 Oct 2026 [pl]",
+      "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "invalid_tender_status",
+      "entity": "ENEA Operator awards compact MV/LV transformer substations and MV joints, tasks III and IV",
+      "field": "status",
+      "current": "UNDATED",
+      "reason": "Tender status is not a recognized lifecycle value.",
+      "source": "TED · 23 Oct 2026 [pl]",
+      "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "invalid_tender_status",
+      "entity": "ENEA Operator closes task I of its compact MV/LV transformer-substation procurement for insufficient funds",
+      "field": "status",
+      "current": "UNDATED",
+      "reason": "Tender status is not a recognized lifecycle value.",
+      "source": "TED · 23 Oct 2026 [pl]",
+      "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "tender_without_source",
+      "entity": "Ras Laffan substation",
+      "field": "official_procurement_url",
+      "current": "",
+      "reason": "A tender record has no verifiable source URL — provenance cannot be audited.",
+      "source": "",
+      "recommended_action": "Attach the official procurement/source URL, or mark the record for review.",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -150,11 +318,11 @@
       "field": "status",
       "current": "UNDATED",
       "reason": "Tender status is not a recognized lifecycle value.",
-      "source": "MEED",
+      "source": "",
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -166,7 +334,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -178,7 +346,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -190,7 +358,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "invalid_tender_status",
@@ -202,7 +370,19 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
+    },
+    {
+      "issue": "invalid_tender_status",
+      "entity": "Ukraine Energy Support Fund opens power transformer tender RFQ-UESF-2026-0120-2-975",
+      "field": "status",
+      "current": "UNDATED",
+      "reason": "Tender status is not a recognized lifecycle value.",
+      "source": "Ukraine Energy Support Fund via dgMarket · 23 Nov 2026 [en]",
+      "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -214,7 +394,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -226,7 +406,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -238,7 +418,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -250,7 +430,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -262,7 +442,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -274,7 +454,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -286,7 +466,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -298,7 +478,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -310,7 +490,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -322,7 +502,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -334,7 +514,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -346,7 +526,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -358,7 +538,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -370,7 +550,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -382,7 +562,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -394,7 +574,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -406,7 +586,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -418,7 +598,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -430,7 +610,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -442,7 +622,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -454,7 +634,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -466,7 +646,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -478,7 +658,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -490,7 +670,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -502,7 +682,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -514,7 +694,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -526,7 +706,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -538,7 +718,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -550,7 +730,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -562,7 +742,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -574,7 +754,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -586,7 +766,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -598,7 +778,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -610,7 +790,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -622,7 +802,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     },
     {
       "issue": "tier_classification_methodology",
@@ -634,7 +814,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-10-16"
+      "detected": "2026-12-06"
     }
   ]
 }

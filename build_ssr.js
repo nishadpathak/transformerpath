@@ -968,7 +968,10 @@ for (const [file, fn, label] of jobs) {
   try { html = fs.readFileSync(file, 'utf8'); } catch (e) { console.error('!! read ' + file + ' failed: ' + e.message); continue; }
   try {
     const out = fn(html);
-    fs.writeFileSync(file, out.page, 'utf8');
+    const page = require('./lib/shadow-asset-paths').isShadowPage(file)
+      ? require('./lib/shadow-asset-paths').rootAbsoluteAssets(out.page)
+      : out.page;
+    fs.writeFileSync(file, page, 'utf8');
     console.log('OK  ' + file.padEnd(18) + ' pre-rendered ' + String(out.records).padStart(6) + ' records');
   } catch (e) {
     console.error('!! ' + file + ' failed: ' + e.message + '\n   ' + (e.stack || '').split('\n').slice(1, 3).join('\n   '));
