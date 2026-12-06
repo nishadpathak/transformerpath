@@ -174,23 +174,6 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
       track('checkout_return', { tier: tier });
     }
 
-    /* ── Checkout start ───────────────────────────────────────────────────
-       Anchors whose href points at a Stripe Payment Link. Captures intent
-       even when the payment is later abandoned, which is the number you need
-       to judge whether ad traffic is converting or just bouncing. */
-    // Existing prices on the claim-listing buttons. Not a new price list.
-    var PAY_PLAN_VALUE = { verified_manufacturer: 499, featured_listing: 299, featured_verified: 699 };
-    document.querySelectorAll('a[href*="buy.stripe.com"], a[href*="/checkout/"], [data-pay-plan]').forEach(function (a) {
-      a.addEventListener('click', function () {
-        var plan = a.getAttribute ? (a.getAttribute('data-pay-plan') || '') : '';
-        var id = plan || (a.id || '').replace(/^cta/, '').toLowerCase();
-        var value = plan ? (PAY_PLAN_VALUE[plan] || 0) : (TIER_VALUE[id] || 0);
-        var props = { tier: id || 'unknown', value: value };
-        if (plan) props.plan = plan;
-        track('checkout_start', props);
-      });
-    });
-
     /* ── Lead ─────────────────────────────────────────────────────────────
        Every Netlify form on the site, identified by its own name so you can
        distinguish attempts without counting them as confirmed leads. */
@@ -299,11 +282,36 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
       });
       return p;
     }
+    // The offer click precedes the email gate and may not create a Stripe
+    // session. Use one event and controlled labels, never URLs or list prices.
+    var CHECKOUT_PLANS = ('learning engineering_pro verified_manufacturer featured_listing featured_verified ' +
+      'featured_event featured_exhibitor hosted_webinar job_standard job_featured job_bundle_5 ' +
+      'rfq_lead rfq_lead_pro supplier_pro component_sponsor').split(' ');
+    function checkoutIntent(target) {
+      var plan = target.getAttribute('data-pay-plan') || '';
+      var href = target.getAttribute('href');
+      if (!plan && !href) return null;
+      var url;
+      try { if (href) url = new URL(href, location.origin); } catch (_) {}
+      var gateway = url && url.origin === location.origin && /^\/checkout\/?$/.test(url.pathname);
+      var stripeLink = url && url.protocol === 'https:' && url.hostname === 'buy.stripe.com';
+      if (!gateway && !stripeLink && CHECKOUT_PLANS.indexOf(plan) < 0) return null;
+      if (gateway) plan = url.searchParams.get('product') || plan;
+      return CHECKOUT_PLANS.indexOf(plan) >= 0 ? { plan: plan } : {};
+    }
     document.addEventListener('click', function (e) {
-      var el = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+      if (!e.target || !e.target.closest) return;
+      var payment = e.target.closest('a[href], [data-pay-plan]');
+      var intent = payment && checkoutIntent(payment);
+      if (intent) {
+        track('checkout_intent', intent);
+        return;
+      }
+      var el = e.target.closest('[data-track]');
       if (!el) return;
       var name = el.getAttribute('data-track');
-      if (name) track(name, paramsFrom(el));
+      // Old generated CTAs and stale markup must not revive the old alias.
+      if (name && name !== 'learning_checkout_started') track(name, paramsFrom(el));
     }, true);
     document.addEventListener('submit', function (e) {
       var f = e.target;

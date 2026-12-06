@@ -38,7 +38,7 @@ check('an empty slug stays on the checkout gate', claim.checkoutUrl('featured_ve
 const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
 check('robots.txt disallows the claim pages', /^Disallow:\s*\/claim-listing\/\s*$/m.test(robots));
 const analytics = fs.readFileSync(path.join(root, 'analytics.js'), 'utf8');
-check('analytics tracks pay buttons and existing stripe anchors', analytics.indexOf('[data-pay-plan]') >= 0 && analytics.indexOf('a[href*="buy.stripe.com"]') >= 0 && analytics.indexOf('checkout_start') >= 0);
+check('analytics labels pay clicks as intent, not Stripe session creation', analytics.includes('[data-pay-plan]') && analytics.includes("url.hostname === 'buy.stripe.com'") && analytics.includes("track('checkout_intent', intent)") && !analytics.includes("track('checkout_start'"));
 check('a bad slug still opens the form', claim.href('..//') === '/claim-listing/');
 
 const index = JSON.parse(fs.readFileSync(path.join(root, 'data/claim-listing-index.json'), 'utf8'));
