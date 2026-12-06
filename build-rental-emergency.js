@@ -18,6 +18,8 @@ const CSSV = (JSON.parse(fs.readFileSync('data/config.json', 'utf8')).assets || 
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
 const { directoryBadge, scrubLegacyLabels } = require('./lib/provenance-badge');
+const eventBadges = require('./event-badges');
+const STATED = JSON.parse(fs.readFileSync('data/stated-profiles.json', 'utf8'));
 const { sourcedCardCount } = require('./lib/sourced-card-count');
 const { resolveCountry } = require('./lib/country-codes');
 const { providerLeadPricingEnabled } = require('./lib/feature-flags');
@@ -186,6 +188,14 @@ function profilePage(row) {
     '<main id="main" tabindex="-1" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="/rental-emergency.html" style="color:var(--accent)">Rental &amp; emergency providers</a> › ' + esc(row.company_name) + '</nav>' +
     '<h1>' + esc(row.company_name) + (badge ? ' ' + badge : '') + '</h1>' +
+    (function () {
+      const shown = eventBadges.htmlFor({ slug: slug, name: row.company_name });
+      return shown ? '<p class="profile-events">' + shown + '</p>' : '';
+    })() +
+    (function () {
+      const note = STATED[slug] && STATED[slug].event_note;
+      return note ? '<p data-event-note="1">' + esc(note) + '</p>' : '';
+    })() +
     '<p style="color:var(--muted);max-width:40rem">Rental and emergency provider, listed by country and type. A field the source list does not give is shown as ' + DASH + '.</p>' +
     '<dl class="rent-facts" style="margin:18px 0">' +
     '<div><dt>Country</dt><dd>' + esc(countryLabel(row)) + '</dd></div>' +
@@ -611,7 +621,7 @@ window.__TP_RENTALS__ = ${embedded};
 </html>`;
 
   if (html.indexOf('no_email_outreach') !== -1) throw new Error('hub page renders no_email_outreach');
-  fs.writeFileSync('rental-emergency.html', html);
+  fs.writeFileSync('rental-emergency.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   const requestPage = requestUrgentPage();
   if (requestPage.indexOf('no_email_outreach') !== -1) throw new Error('urgent request page renders no_email_outreach');
   if (/\$\s?\d|\bUSD\b|\bAED\b|stripe|buy\.stripe|\bpayment\b|\bcheckout\b/i.test(requestPage)) {

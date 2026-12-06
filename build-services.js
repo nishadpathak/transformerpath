@@ -269,7 +269,8 @@ ${eventBadges.mountHtml()}
       '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
       '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
       '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../services.html">Services</a> › ' + esc(row.company_name) + '</nav>' +
-      '<h1>' + esc(row.company_name) + (badge ? ' ' + badge : '') + '</h1>' +
+      '<h1>' + esc(row.company_name) + '</h1>' +
+      (badge ? '<p class="profile-events" style="margin:8px 0 0">' + badge + '</p>' : '') +
       (id ? '<p style="font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(id) + '">' + esc(id) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
       (row.directory_publish === true ? '' : '<p>Unclaimed listing. No service type is claimed.</p>') +
       '<p>' + esc(row.description || '') + '</p>' +

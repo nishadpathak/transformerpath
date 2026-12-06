@@ -20,7 +20,6 @@
  */
 'use strict';
 const fs = require('fs');
-const tpAff = require('./lib/travelpayouts');
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const STATED_PROFILES = (function () {
@@ -685,15 +684,7 @@ function page(r, slug) {
     (comps.length ? '<h2>Related components</h2><div>' + compLinks + '</div>' : '') +
     (apps.length ? '<h2>Relevant applications</h2><div>' + appLinks + '</div>' : '') +
     '<h2>Markets</h2><div>' + countryLink + (cityHtml ? ' ' + cityHtml : '') + (marketLink ? ' ' + marketLink : '') + '</div>' +
-    (function () {
-      const fac = verifiedFactoriesHtml(r);
-      const rec = intelRecord(slug, r.name);
-      const sourced = rec && rec.factories ? rec.factories.filter(confirmedFactory) : [];
-      if (!sourced.length) return fac;
-      const city = sourced.find(function (f) { return f.city && f.city !== '—'; });
-      const place = city && city.city ? ('a factory visit in ' + city.city) : 'a factory visit';
-      return fac + tpAff.tripOffers({ slug: slug, place: place, prefix: '../../', disclosureHref: '../../affiliate-disclosure.html' });
-    })() + brandSitesHtml(r) + timelineHtml(r) + developmentsHtml(r) + provenanceHtml(r) +
+    verifiedFactoriesHtml(r) + brandSitesHtml(r) + timelineHtml(r) + developmentsHtml(r) + provenanceHtml(r) +
     '<h2>Latest intelligence about this company</h2><ul>' + intelHtml + '</ul>' +
     (regionalHtml ? '<h2>Regional intel</h2><p style="color:var(--muted);font-size:.84rem;margin:4px 0 8px">Same country, not evidenced as about this company.</p><ul>' + regionalHtml + '</ul>' : '') +
     '<h2 data-upcoming-as-of="' + UPCOMING_AS_OF + '">Upcoming events</h2><ul>' + evHtml + '</ul>' +

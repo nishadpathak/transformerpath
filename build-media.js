@@ -224,7 +224,7 @@ window.__TP_MEDIA__ = ${medJson};
 </body>
 </html>`;
 
-  fs.writeFileSync('media.html', html);
+  fs.writeFileSync('media.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('media.html built (' + PUBLICATIONS.length + ' publications)');
 }
 

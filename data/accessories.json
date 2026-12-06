@@ -54,7 +54,8 @@
     "Industrial end user (oil extraction and feed mill)",
     "Distribution transformer monitoring (IoT condition monitoring)",
     "Distribution transformers (up to 24 kV, 50 to 1000 kVA)",
-    "Transformer insulation materials (pressboard, laminated board, DDP, crepe paper)"
+    "Transformer insulation materials (pressboard, laminated board, DDP, crepe paper)",
+    "Silicon steel slitting"
   ],
   "suppliers": [
     {
@@ -91,7 +92,8 @@
         "IEEE C57.19.01"
       ],
       "evidence_source": "Hitachi Energy Micafil official product catalog & UHV test documentation",
-      "slug": "hitachi-energy"
+      "slug": "hitachi-energy",
+      "event_note": "Meet them at DISTRIBUTECH 2027, stand 50033."
     },
     {
       "name": "ACC Insulations Pvt Ltd",
@@ -1129,14 +1131,14 @@
     },
     {
       "name": "Dynamic Ratings",
-      "country": "Australia",
-      "state": "Victoria",
-      "city": "Melbourne",
-      "website": "https://www.dynamicratings.com",
+      "country": "USA",
+      "state": "Wisconsin",
+      "city": "Sussex",
+      "website": "https://dynamicratings.com/",
       "categories": [
         "Monitoring / diagnostic devices"
       ],
-      "description": "Engineering solutions provider specializing in transformer condition monitoring, online bushing health monitoring, and dynamic rating systems for transmission and distribution substations.",
+      "description": "Sussex, Wisconsin manufacturer of transformer and electrical-asset condition monitoring. Official product and About pages describe HV power transformer monitoring, DGA, bushing, temperature, insulation-moisture and on-load tap-changer monitoring. The official Contact page lists an office at N53 W25314 Highlands Court, Sussex, WI 53089, USA.",
       "founded_year": 1993,
       "certifications": [
         "ISO 9001",
@@ -1144,8 +1146,8 @@
         "IEEE"
       ],
       "verification_status": "Official Website Checked",
-      "verification_date": "2026-09-10",
-      "source": "In-repo accessories research (scratch/generate_accessories.js, 2026-09-10). Listed; official website recorded.",
+      "verification_date": "2026-12-04",
+      "source": "https://dynamicratings.com/contact/",
       "listing_status": "listed",
       "role": "MANUFACTURER",
       "manufacturer_status": "CONFIRMED MANUFACTURER",
@@ -1161,7 +1163,7 @@
         "IEC 60076-7",
         "IEEE C57.91"
       ],
-      "evidence_source": "Dynamic Ratings E100 technical documentation",
+      "evidence_source": "https://dynamicratings.com/contact/ Checked 2026-12-04.",
       "slug": "dynamic-ratings"
     },
     {
@@ -1354,7 +1356,8 @@
         "IEC 60214-1"
       ],
       "evidence_source": "Elprom Heavy Industries official technical catalogue",
-      "slug": "elprom-heavy-industries-voltap"
+      "slug": "elprom-heavy-industries-voltap",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27F02. Meet them at Coiltech Italia 2027, stand 9-E08."
     },
     {
       "name": "Elprom Heavy Industries JSC",
@@ -1697,7 +1700,8 @@
         "NEMA"
       ],
       "evidence_source": "The H-J Family of Companies transformer components catalog",
-      "slug": "h-j-enterprises-the-h-j-family-of-companies"
+      "slug": "h-j-enterprises-the-h-j-family-of-companies",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27B30. Meet them at Coiltech North America 2027, stand G20. Meet them at Coiltech Italia 2027, stand 6-B33."
     },
     {
       "name": "Haefely AG (Haefely Hipotronics)",
@@ -2344,10 +2348,10 @@
     },
     {
       "name": "LAE S.r.l.",
-      "country": "Italy",
-      "state": "Emilia-Romagna",
-      "city": "Lugagnano Val d'Arda",
-      "website": "https://www.lae-online.com",
+      "country": "",
+      "state": "",
+      "city": "",
+      "website": "https://www.lae-srl.com/",
       "categories": [
         "Test equipment"
       ],
@@ -2612,7 +2616,8 @@
       "voltage_evidence_kv": "1200 kV (MR VACUTAP & MIP condenser bushings)",
       "max_current_a": 3000,
       "evidence_source": "Maschinenfabrik Reinhausen product documentation",
-      "slug": "maschinenfabrik-reinhausen-mr-reinhausen-group"
+      "slug": "maschinenfabrik-reinhausen-mr-reinhausen-group",
+      "event_note": "Exhibited at ELECRAMA 2025, stand H14-E1. Meet them at CIRED 2027. Meet them at Coiltech Italia 2027, stand 6-C41."
     },
     {
       "name": "Megger Group Limited",
@@ -4740,7 +4745,8 @@
       "voltage_evidence_kv": "1200 kV AC / 800 kV DC (HSP / Trench Bamberg)",
       "max_current_a": 40000,
       "evidence_source": "Trench Group & HSP technical datasheets",
-      "slug": "trench-group"
+      "slug": "trench-group",
+      "event_note": "Meet them at DISTRIBUTECH 2027, stand 34062. Exhibited at Power T&D Tech Expo 2026, stand 8025."
     },
     {
       "name": "Umang Boards Ltd",
@@ -5020,7 +5026,8 @@
       "density_g_cm3": "1.15 – 1.30 g/cm³",
       "thermal_class": "105°C (Class A) & 120°C (Thermally upgraded)",
       "evidence_source": "Weidmann Electrical Technology AG official datasheets & product manual",
-      "slug": "weidmann-electrical-technology-weidmann-group"
+      "slug": "weidmann-electrical-technology-weidmann-group",
+      "event_note": "Exhibited at ELECRAMA 2025, stand H4-B8. Meet them at CWIEME Berlin 2027, stand 27D20."
     },
     {
       "name": "Wuxi Toly Electric Works Co., Ltd.",
@@ -5200,7 +5207,8 @@
         "IEC 60137"
       ],
       "evidence_source": "BHEL Bhopal transformer engineering documentation",
-      "slug": "bharat-heavy-electricals-ltd"
+      "slug": "bharat-heavy-electricals-ltd",
+      "event_note": "Exhibited at ELECRAMA 2025, stand H4-A18."
     },
     {
       "name": "Bikaner Ceramics Pvt. Ltd.",
@@ -6810,7 +6818,9 @@
       "verification_status": "Unclaimed",
       "verification_date": "—",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "slug": "anhui-chardon-electric-ltd",
+      "event_note": "Exhibited at EP Shanghai 2026, stand W5F22."
     },
     {
       "name": "BAODING HEWEI POWER TECHNOLOGY CO., LTD.",
@@ -6846,16 +6856,19 @@
       "name": "BUSHING (BEIJING) HV ELECTRIC CO., LTD.",
       "country": "China",
       "state": "",
-      "city": "—",
-      "website": "",
+      "city": "Beijing",
+      "website": "http://www.boshiyin.com/",
       "categories": [],
       "description": "1200kV–24kV dry-type bushings manufacturer",
       "role": "Unclaimed listing",
       "listing_status": "unclaimed",
-      "verification_status": "Unclaimed",
-      "verification_date": "—",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "slug": "bushing-beijing-hv-electric-co-ltd",
+      "source": "http://www.boshiyin.com/",
+      "product_types": "Resin-impregnated fibre (RIF) and resin-impregnated paper (RIP) dry condenser transformer bushings up to 1000 kV, GIS outlet bushings, oil/SF6 and oil/oil bushings, high-current bushings, box-substation bushings and wall bushings"
     },
     {
       "name": "Changzhou Taixu Sealing Technology Co., Ltd.",
@@ -7005,7 +7018,9 @@
       "verification_status": "Unclaimed",
       "verification_date": "—",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "slug": "hunan-hualian-torch-porcelain-insulatorand-electrical-apparatus-co-ltd",
+      "event_note": "Exhibited at EP Shanghai 2026, stand W5J51."
     },
     {
       "name": "HUNAN LILING HONGRI PORCELAIN INSULATORS INDUSTRY CO., LTD.",
@@ -7266,16 +7281,21 @@
       "name": "Shandong Peiport Electric Power Science&Technology CO.,LTD.",
       "country": "China",
       "state": "",
-      "city": "—",
-      "website": "",
+      "city": "Jinan",
+      "website": "https://www.chinapeiport.com/",
       "categories": [],
       "description": "Power system high-voltage, ultra-high voltage composite insulating electrical equipment, transformer bushings, hollow insulators, instrument transformers, cold shrink cable accessories, silicone rubber composite outer insulation supporting products",
       "role": "Unclaimed listing",
       "listing_status": "unclaimed",
-      "verification_status": "Unclaimed",
-      "verification_date": "—",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "slug": "shandong-peiport-electric-power-scienceandtechnology-co-ltd",
+      "founded_year": 1999,
+      "source": "https://www.chinapeiport.com/",
+      "product_types": "Resin-impregnated paper (RIP) dry condenser bushings for power transformers and reactors (24–750 kV AC; DC converter-transformer bushings), GIS bushings, fibre-optic insulators, hollow insulators, post insulators",
+      "plants": "No. 160 Gongye 4th Road, Mingshui Economic Development Zone, Zhangqiu District, Jinan, Shandong, China"
     },
     {
       "name": "Shanghai Johntem Polymer Materials Co,.Ltd.",
@@ -7305,7 +7325,9 @@
       "verification_status": "Unclaimed",
       "verification_date": "—",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "slug": "shanghai-lingtian-electric-co-ltd",
+      "event_note": "Exhibited at EP Shanghai 2026, stand W4G22."
     },
     {
       "name": "Shanghai Xrun Resin Co.,Ltd.",
@@ -7320,14 +7342,16 @@
       "verification_status": "Unclaimed",
       "verification_date": "—",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "slug": "shanghai-xrun-resin-co-ltd",
+      "event_note": "Exhibited at EP Shanghai 2026, stand N3A02."
     },
     {
       "name": "Shanghai Zhouxin Electric Co., Ltd.",
       "country": "China",
       "state": "",
-      "city": "—",
-      "website": "",
+      "city": "Shanghai",
+      "website": "http://www.zhouxindianqi.com/",
       "categories": [],
       "description": "Dry-Type Vacuum On-Load Tap Changer",
       "role": "Unclaimed listing",
@@ -7335,7 +7359,11 @@
       "verification_status": "Unclaimed",
       "verification_date": "—",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "founded_year": 2009,
+      "slug": "shanghai-zhouxin-electric-co-ltd",
+      "product_types": "Single- and three-phase dry-type vacuum on-load tap changers for 10, 20 and 35 kV dry-type transformers; cabinet-type off-circuit tap changers; dry-type vacuum capacity-and-voltage regulating switches",
+      "plants": "Lane 699 No. 11, Zhangwengmiao Road, Fengxian District, Shanghai, China"
     },
     {
       "name": "SHENHONG METAL CO., LTD.",
@@ -7476,16 +7504,22 @@
       "name": "WUKAI ELECTRIC (JIANGSU) CO., LTD.",
       "country": "China",
       "state": "",
-      "city": "—",
-      "website": "",
-      "categories": [],
-      "description": "Load tap changers, current transformers, voltage transformers",
+      "city": "Suzhou",
+      "website": "http://wukaijs.com/",
+      "categories": [
+        "Tap changers (OLTC / DETC)"
+      ],
+      "description": "On-load tap changers (10 kV, 35 kV, 110 kV series and F1 V-type), off-circuit tap changers, composite vacuum on-load tap changers; 0–110 kV oil-immersed gapless metal-oxide surge arresters",
       "role": "Unclaimed listing",
       "listing_status": "unclaimed",
-      "verification_status": "Unclaimed",
-      "verification_date": "—",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "slug": "wukai-electric-jiangsu-co-ltd",
+      "source": "http://wukaijs.com/",
+      "product_types": "On-load tap changers (10 kV, 35 kV, 110 kV series and F1 V-type), off-circuit tap changers, composite vacuum on-load tap changers; 0–110 kV oil-immersed gapless metal-oxide surge arresters",
+      "plants": "No. 118 Xinyou Road, Luxu, Lili Town, Wujiang District, Suzhou, Jiangsu, China"
     },
     {
       "name": "Wuxi Keser New Energy Technology Co., Ltd.",
@@ -7656,7 +7690,9 @@
       "verification_status": "Unclaimed",
       "verification_date": "—",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "slug": "zhejiang-erg-technology-joint-stock-co-ltd",
+      "event_note": "Exhibited at EP Shanghai 2026, stand N4B21."
     },
     {
       "name": "ZHEJIANG HAILIANG CO., LTD.",
@@ -7791,7 +7827,9 @@
       "verification_status": "Unclaimed",
       "verification_date": "—",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "slug": "cheng-du-xi-nan-dian-gong-ji-tuan-you-xian-gong-si",
+      "event_note": "Exhibited at EP Shanghai 2026, stand N4A21C."
     },
     {
       "name": "沈阳智跃电气科技有限公司",
@@ -7821,7 +7859,9 @@
       "verification_status": "Unclaimed",
       "verification_date": "—",
       "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "slug": "xu-jue-dian-gong-gu-fen-you-xian-gong-si",
+      "event_note": "Exhibited at EP Shanghai 2026, stand N4A21B."
     },
     {
       "name": "A. Eberle GmbH & Co. KG",
@@ -8877,7 +8917,6 @@
       "listing_status": "unclaimed",
       "verification_status": "Unclaimed",
       "verification_date": "—",
-      "never_contact": true,
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.lamtuf.com",
       "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.lamtuf.com"
     },
@@ -10858,11 +10897,11 @@
       "categories": [
         "Laminated wood / insulation wood"
       ],
-      "never_contact": true,
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page describes Rancan Srl as a producer of special technical plywood and RANPREX laminated densified wood made from selected red beech veneers. It says RANPREX is used in oil-insulated power and distribution transformers for electrical and thermal insulation.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.rancan.com",
       "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.rancan.com",
-      "canonical_company_name": "Rancan Srl"
+      "canonical_company_name": "Rancan Srl",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27B10."
     },
     {
       "role": "Unclaimed listing",
@@ -10879,11 +10918,11 @@
       "categories": [
         "Transformer winding machinery"
       ],
-      "never_contact": true,
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page said the website is under maintenance and did not describe products.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.bf-e.eu",
       "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.bf-e.eu",
-      "canonical_company_name": "BF S.r.l."
+      "canonical_company_name": "BF S.r.l.",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27J16. Meet them at Coiltech North America 2027, stand J36."
     },
     {
       "role": "Unclaimed listing",
@@ -10900,7 +10939,6 @@
       "categories": [
         "Test equipment"
       ],
-      "never_contact": true,
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page, titled for Chirab Technologies in Thane, lists transformer design software and testing equipment, including a transformer winding-resistance meter and automated test laboratories for current and potential transformers. Prices and contact numbers on the page are not repeated here.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.chirab.com",
       "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.chirab.com",
@@ -10922,7 +10960,6 @@
       "categories": [
         "Transformer sealants / cork composites"
       ],
-      "never_contact": true,
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page presents Corticeira Amorim as a cork company. It does not describe transformer sealants or rubbercork products.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.amorim.com",
       "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.amorim.com",
@@ -10943,7 +10980,6 @@
       "categories": [
         "Pressboard / insulation materials"
       ],
-      "never_contact": true,
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page says Xujue Electrical Co., Ltd., formerly National Xuchang Insulation Materials Factory, was founded in 1958 and is a subsidiary of ZTelec Group. The product list includes electrical insulation sheet, tube and rod, transformer pressboard, diamond-dotted paper, insulation crepe paper and laminated wood parts. The page gives a factory address in Jian'an District, Xuchang.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.ztaero.com",
       "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.ztaero.com",
@@ -10964,7 +11000,6 @@
       "categories": [
         "Pressboard / insulation materials"
       ],
-      "never_contact": true,
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page says Huaihua Chuyuan Paper Products Co., Ltd. was founded in April 2016 at No. 69, Xiongjiawan, Hongjiang District, Huaihua City, Hunan Province, and makes transformer insulation pressboard, insulation structural parts and electrical insulation paper, including diamond-dotted paper.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://chuypp.com",
       "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://chuypp.com",
@@ -11008,7 +11043,8 @@
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page says LTC Group produces magnetic cores and laminations for transformers and reactors. It names Legnano Teknoelectric Company S.p.A. and gives a registered seat at Via Novara 81, 20025 Legnano, Milano, Italy.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.ltc-group.com",
       "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.ltc-group.com",
-      "canonical_company_name": "LTC Group"
+      "canonical_company_name": "LTC Group",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12A04."
     },
     {
       "role": "Unclaimed listing",
@@ -11026,14 +11062,13 @@
         "CRGO (core steel)",
         "Copper / CTC conductors"
       ],
-      "never_contact": true,
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The product menu lists oil-immersed transformers, cast-resin transformers, copper and aluminium conductors (foil, super-enamelled wire, CTC and PICC or PIAC), CRGO, and transformer accessories. The contact block gives the address as Business Center, Sharjah Publishing City Free Zone, Sharjah, United Arab Emirates.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.aksinternational.ae",
       "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.aksinternational.ae",
       "canonical_company_name": "AKS International FZC"
     },
     {
-      "role": "Unclaimed listing",
+      "role": "Transformer supplier and service provider",
       "listing_status": "unclaimed",
       "verification_status": "Unclaimed",
       "verification_date": "—",
@@ -11042,19 +11077,20 @@
       "slug": "urja-mac",
       "canonical_company_name": "Urja Mac",
       "country": "India",
-      "city": "—",
-      "state": "",
+      "city": "Vadodara",
+      "state": "Gujarat",
       "website": "https://urjamac.com",
       "categories": [
         "Power and distribution transformers"
       ],
-      "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The product menu lists distribution transformers, oil-field transformers, power transformers, solar transformers, wind-energy transformers, auxiliary transformers, oil-cooled distribution transformers, dry-type transformers, and transformer coils, plus installation, repair and testing services. The page says Urja Mac was established in 2024.",
-      "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://urjamac.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://urjamac.com",
-      "never_contact": true
+      "description": "Vadodara transformer supplier listing oil-cooled distribution transformers and related installation services in its own public storefront. The storefront is evidence of its offered products, not proof of a fleet-wide rating or a separate manufacturing facility.",
+      "evidence_source": "Urja Mac supplier storefront · checked 2026-11-25: https://www.indiamart.com/urja-mac/",
+      "directory_source_title": "Urja Mac supplier storefront · checked 2026-11-25",
+      "directory_evidence_url": "https://www.indiamart.com/urja-mac/",
+      "updated": "2026-11-25"
     },
     {
-      "role": "Unclaimed listing",
+      "role": "Transformer service provider and used-equipment trader",
       "listing_status": "unclaimed",
       "verification_status": "Unclaimed",
       "verification_date": "—",
@@ -11064,18 +11100,19 @@
       "canonical_company_name": "Hetvi Enterprise",
       "country": "India",
       "city": "Ahmedabad",
-      "state": "",
+      "state": "Gujarat",
       "website": "https://www.hetvitransformers.com",
       "categories": [
         "Transformer manufacturing, job work, used transformer sales and purchase"
       ],
-      "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page, for Hetvi Enterprise in Kathwada GIDC, Ahmedabad, lists used transformers, power transformers, distribution transformers and transformer services.",
-      "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.hetvitransformers.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.hetvitransformers.com",
-      "never_contact": true
+      "description": "Kathwada GIDC, Ahmedabad company providing contract transformer fabrication and assembly, oil filtration, erection, commissioning and maintenance. It separately advertises used transformer buying and selling. Current stock, electrical ratings, and turnaround should be confirmed directly.",
+      "evidence_source": "Hetvi official transformer services and catalogue · checked 2026-11-25: https://www.hetvitransformers.com/",
+      "directory_source_title": "Hetvi official transformer services and catalogue · checked 2026-11-25",
+      "directory_evidence_url": "https://www.hetvitransformers.com/",
+      "updated": "2026-11-25"
     },
     {
-      "role": "Unclaimed listing",
+      "role": "Transformer service provider",
       "listing_status": "unclaimed",
       "verification_status": "Unclaimed",
       "verification_date": "—",
@@ -11084,16 +11121,17 @@
       "slug": "impedance-electrical-power-pvt-ltd",
       "canonical_company_name": "Impedance Electrical Power Pvt. Ltd.",
       "country": "India",
-      "city": "—",
-      "state": "",
+      "city": "Vadodara",
+      "state": "Gujarat",
       "website": "https://impedanceelectricals.com",
       "categories": [
         "Transformer installation, testing, commissioning, repair and oil filtration"
       ],
-      "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The services list includes supply, installation, testing and commissioning, overhauling, and on-line and off-line transformer oil filtration, for power and distribution transformers.",
-      "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://impedanceelectricals.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://impedanceelectricals.com",
-      "never_contact": true
+      "description": "Vadodara company providing transformer repair, maintenance, oil filtration, overhauling, installation, testing and commissioning. Its published scope includes power, distribution, solar and furnace transformers. This is a service listing, not an original-equipment manufacturing or laboratory accreditation claim.",
+      "evidence_source": "Impedance official service scope · checked 2026-11-25: https://impedanceelectricals.com/about-us/",
+      "directory_source_title": "Impedance official service scope · checked 2026-11-25",
+      "directory_evidence_url": "https://impedanceelectricals.com/about-us/",
+      "updated": "2026-11-25"
     },
     {
       "role": "Unclaimed listing",
@@ -11113,8 +11151,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page lists electrical testing, current and potential transformers, electrical installation and commissioning, and power and distribution transformers. It does not state a voltage range.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.aresindia.in",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.aresindia.in",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.aresindia.in"
     },
     {
       "role": "Unclaimed listing",
@@ -11134,11 +11171,10 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page presents Vidyut Impex as a supplier of electrical insulation materials. The product menu includes insulating paper, insulation kits, insulating film, flexible laminates and insulating sleeves.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://vidyutimpex.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://vidyutimpex.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://vidyutimpex.com"
     },
     {
-      "role": "Unclaimed listing",
+      "role": "High-voltage test equipment supplier",
       "listing_status": "unclaimed",
       "verification_status": "Unclaimed",
       "verification_date": "—",
@@ -11149,17 +11185,18 @@
       "country": "India",
       "city": "Nashik",
       "state": "Maharashtra",
-      "website": "https://www.phitechsolutions.in",
+      "website": "https://www.phitech.in/",
       "categories": [
         "High-voltage test equipment and testing transformers"
       ],
-      "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page, for Phitech Solutions in Nashik, lists high-voltage impulse generators, coupling capacitors, high-voltage testing transformers and a partial-discharge detector.",
-      "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.phitechsolutions.in",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.phitechsolutions.in",
-      "never_contact": true
+      "description": "Nashik supplier of high-voltage testing products and services. Its company site lists impulse generators, partial-discharge testing, Faraday cages and SF₆ handling solutions for transformer, switchgear and cable applications. This profile describes equipment and services, not an accredited laboratory.",
+      "evidence_source": "Phitech official equipment and services · checked 2026-11-25: https://www.phitech.in/index.html",
+      "directory_source_title": "Phitech official equipment and services · checked 2026-11-25",
+      "directory_evidence_url": "https://www.phitech.in/index.html",
+      "updated": "2026-11-25"
     },
     {
-      "role": "Unclaimed listing",
+      "role": "Conductor manufacturer",
       "listing_status": "unclaimed",
       "verification_status": "Unclaimed",
       "verification_date": "—",
@@ -11168,19 +11205,20 @@
       "slug": "sruti-copper-pvt-ltd",
       "canonical_company_name": "Sruti Copper Pvt. Ltd.",
       "country": "India",
-      "city": "—",
-      "state": "",
+      "city": "Vadodara",
+      "state": "Gujarat",
       "website": "https://sruticopper.com",
       "categories": [
         "Paper-insulated copper conductor and transformer conductors"
       ],
-      "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The product menu lists paper-insulated copper conductor, polyimide-film covered copper conductors, Nomex-insulated copper conductor, double glass-fibre covered copper conductors, polyester-film covered copper wire and strip, super-enamelled copper strip, copper foil and copper bus bars.",
-      "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://sruticopper.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://sruticopper.com",
-      "never_contact": true
+      "description": "Vadodara manufacturer listing paper-insulated copper conductor for transformer windings. The company publishes rectangular copper strip 4–16 mm wide and 1–5 mm thick, round copper wire 0.75–6 mm, and paper radial covering 0.1–2 mm for this copper product. These specifications do not establish an aluminium conductor offering.",
+      "evidence_source": "Sruti official PICC product sheet · checked 2026-11-25: https://sruticopper.com/paper-insulated-copper-conductor-picc/",
+      "directory_source_title": "Sruti official PICC product sheet · checked 2026-11-25",
+      "directory_evidence_url": "https://sruticopper.com/paper-insulated-copper-conductor-picc/",
+      "updated": "2026-11-25"
     },
     {
-      "role": "Unclaimed listing",
+      "role": "Insulation materials and fittings supplier",
       "listing_status": "unclaimed",
       "verification_status": "Unclaimed",
       "verification_date": "—",
@@ -11195,13 +11233,14 @@
       "categories": [
         "Transformer insulation kits and parts (including pressboard)"
       ],
-      "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The product menu lists pre-compressed pressboard, insulation papers, thermally upgraded Dennison paper, crepe paper and tube, press paper, and transformer fittings including LV and HV bushing metal parts. The page gives a registered office in Delhi.",
-      "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://prabhabidyut.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://prabhabidyut.com",
-      "never_contact": true
+      "description": "Delhi business supplying and trading transformer insulation materials and fittings. Its catalogue lists pre-compressed pressboard, insulating papers, thermally upgraded Dennison paper, crepe paper and tubes, plus LV and HV bushing metal parts. The website describes representing other manufacturers; this entry makes no brand authorization or factory-specific claim.",
+      "evidence_source": "Prabha Bidyut official products and business description · checked 2026-11-25: https://prabhabidyut.com/",
+      "directory_source_title": "Prabha Bidyut official products and business description · checked 2026-11-25",
+      "directory_evidence_url": "https://prabhabidyut.com/",
+      "updated": "2026-11-25"
     },
     {
-      "role": "Unclaimed listing",
+      "role": "Transformer manufacturer and service provider",
       "listing_status": "unclaimed",
       "verification_status": "Unclaimed",
       "verification_date": "—",
@@ -11210,16 +11249,17 @@
       "slug": "duraflux-transformers",
       "canonical_company_name": "DuraFlux Transformers",
       "country": "India",
-      "city": "—",
-      "state": "",
+      "city": "Gooty",
+      "state": "Andhra Pradesh",
       "website": "https://durafluxpower.com",
       "categories": [
         "Power and distribution transformers (16 kVA to 20 MVA)"
       ],
-      "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page says DuraFlux makes distribution and power transformers from 16 kVA to 20 MVA.",
-      "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://durafluxpower.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://durafluxpower.com",
-      "never_contact": true
+      "description": "DuraFlux, a KPS Group brand based in Gooty, Andhra Pradesh, publishes 16–5,000 kVA distribution transformers in the 11 kV and 33 kV classes and 1–20 MVA power transformers up to the 33 kV class. The same source lists refurbishment, oil filtration and site commissioning. No licence scope is asserted.",
+      "evidence_source": "DuraFlux official transformer range · checked 2026-11-25: https://durafluxpower.com/transformers",
+      "directory_source_title": "DuraFlux official transformer range · checked 2026-11-25",
+      "directory_evidence_url": "https://durafluxpower.com/transformers",
+      "updated": "2026-11-25"
     },
     {
       "role": "Unclaimed listing",
@@ -11239,8 +11279,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page presents Grand Polycoats as a maker of industrial coatings and lists Power and Electrical among the sectors it serves. It does not name a transformer oil-resistant coating.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.grandpolycoats.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.grandpolycoats.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.grandpolycoats.com"
     },
     {
       "role": "Unclaimed listing",
@@ -11260,8 +11299,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page, for E.M. Electro Machnicals Pvt. Ltd. in Bhopal, lists Earthonite transformer components and oil storage tanks among fabricated products.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.emtanks.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.emtanks.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.emtanks.com"
     },
     {
       "role": "Unclaimed listing",
@@ -11281,8 +11319,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The product menu lists industrial transformer oil-water coolers and pressed-steel transformer radiators.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://thermogroup.in",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://thermogroup.in",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://thermogroup.in"
     },
     {
       "role": "Unclaimed listing",
@@ -11302,8 +11339,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page says Advance Rub Cork products are used as sealing and insulating material for electrical transformers and other oil-filled equipment.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://advrci.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://advrci.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://advrci.com"
     },
     {
       "role": "Unclaimed listing",
@@ -11323,8 +11359,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The product menu lists power transformers, distribution transformers, inverter-duty transformers, special-purpose transformers and compact substations.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://nucon.co.in",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://nucon.co.in",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://nucon.co.in"
     },
     {
       "role": "Unclaimed listing",
@@ -11344,8 +11379,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page title describes Modern Electric System as making transformers, panels and voltage regulators.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.mesindustry.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.mesindustry.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.mesindustry.com"
     },
     {
       "role": "Unclaimed listing",
@@ -11365,8 +11399,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page says J P Transformers manufactures electrical transformers in Madurai, Tamil Nadu, and has a service section.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://jptransformers.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://jptransformers.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://jptransformers.com"
     },
     {
       "role": "Unclaimed listing",
@@ -11386,8 +11419,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The product menu lists transformer fittings. It does not name bushing metal parts.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.aeepltd.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.aeepltd.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.aeepltd.com"
     },
     {
       "role": "Unclaimed listing",
@@ -11407,8 +11439,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page says Drise Power makes power, distribution, solar, furnace and special-duty transformers, and states power transformers up to 31.5 MVA and 132 kV class. It gives a manufacturing facility in Bhiwadi, Rajasthan.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.drisepower.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.drisepower.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.drisepower.com"
     },
     {
       "role": "Unclaimed listing",
@@ -11428,8 +11459,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page lists industrial valves and actuators, including ball, butterfly, gate, globe, check, plug and knife-gate valves.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.apexvalves.in",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.apexvalves.in",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.apexvalves.in"
     },
     {
       "role": "Unclaimed listing",
@@ -11449,8 +11479,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page says Vaidehi Enterprise provides training to apply and maintain BIS and BEE records, and describes itself as an industrial consultant.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.vaidehienterprise.in",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.vaidehienterprise.in",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.vaidehienterprise.in"
     },
     {
       "role": "Unclaimed listing",
@@ -11470,11 +11499,10 @@
       ],
       "description": "Unclaimed directory listing. The public site did not load on 13 Nov 2026. No product text was taken from it.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://shiratradiators.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://shiratradiators.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://shiratradiators.com"
     },
     {
-      "role": "Unclaimed listing",
+      "role": "Transformer manufacturer",
       "listing_status": "unclaimed",
       "verification_status": "Unclaimed",
       "verification_date": "—",
@@ -11483,16 +11511,17 @@
       "slug": "accord-transformer-and-switchgear-ltd",
       "canonical_company_name": "Accord Transformer and Switchgear Ltd.",
       "country": "India",
-      "city": "—",
-      "state": "",
+      "city": "Manesar",
+      "state": "Haryana",
       "website": "https://atsgroup.in",
       "categories": [
         "Power and distribution transformers"
       ],
-      "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The product menu lists IDT transformers, power transformers, distribution transformers, dry-type transformers and ester-oil transformers.",
-      "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://atsgroup.in",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://atsgroup.in",
-      "never_contact": true
+      "description": "Transformer and switchgear manufacturer with a registered office in IMT Manesar, Haryana, and two disclosed manufacturing units in Bhiwadi, Rajasthan. Its corporate product table lists distribution transformers to 2.5 MVA / 36 kV, power transformers to 20 MVA / 33 kV, and dry-type transformers to 5 MVA / 36 kV, along with ester-oil and inverter-duty transformers. Ratings are company-published product ranges, not independent technical verification.",
+      "evidence_source": "Accord corporate business disclosure · checked 2026-11-25: https://atsgroup.in/details-of-business/",
+      "directory_source_title": "Accord corporate business disclosure · checked 2026-11-25",
+      "directory_evidence_url": "https://atsgroup.in/details-of-business/",
+      "updated": "2026-11-25"
     },
     {
       "role": "Unclaimed listing",
@@ -11512,8 +11541,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The product menu lists a transformer oil filtration machine, a transformer oil regeneration machine and an online dry-out system.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://cbsenergy.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://cbsenergy.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://cbsenergy.com"
     },
     {
       "role": "Unclaimed listing",
@@ -11533,8 +11561,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page lists instrument transformers, fibreglass sheet, tube, rod and angle, and epoxy-cast bushings and insulators.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://fibreandfibre.co.in",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://fibreandfibre.co.in",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://fibreandfibre.co.in"
     },
     {
       "role": "Unclaimed listing",
@@ -11554,8 +11581,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page says Nuvanta Radiators Pvt. Ltd. manufactures transformer cooling radiators.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.nuvantaradiators.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.nuvantaradiators.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.nuvantaradiators.com"
     },
     {
       "role": "Unclaimed listing",
@@ -11575,8 +11601,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page lists inverter-duty transformers, power transformers, distribution transformers and auxiliary transformers, and names manufacturing units in Indore, Bhopal and Siliguri.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.westernelectricals.co.in",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.westernelectricals.co.in",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.westernelectricals.co.in"
     },
     {
       "role": "Unclaimed listing",
@@ -11596,8 +11621,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. Listed as an industrial end user in oil extraction and feed milling.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.rayan.iq",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.rayan.iq",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.rayan.iq"
     },
     {
       "role": "Unclaimed listing",
@@ -11617,8 +11641,7 @@
       ],
       "description": "Unclaimed directory listing. Homepage checked 13 Nov 2026. The page describes TekUncorked as software for predicting faults and restoring supply on distribution grids. It uses the word transformer. It does not describe a distribution-transformer monitoring device.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.tekuncorked.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.tekuncorked.com",
-      "never_contact": true
+      "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: https://www.tekuncorked.com"
     },
     {
       "role": "Unclaimed listing",
@@ -11659,7 +11682,7 @@
       "description": "Unclaimed directory listing. The public site did not load on 13 Nov 2026. No product text was taken from it.",
       "evidence_source": "Unclaimed listing. Official site checked 13 Nov 2026: http://www.huishenggroup.com",
       "directory_source_title": "Unclaimed listing. Official site checked 13 Nov 2026: http://www.huishenggroup.com",
-      "never_contact": true
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 32E21."
     },
     {
       "role": "Unclaimed listing",
@@ -11701,7 +11724,8 @@
       ],
       "description": "Turkish transformer-component manufacturer (AGOMET TRAFO / Ago Metal). Official site describes engineering and production of transformer components, including shielding packages used in transformer designs, since 2016. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.agometal.com/",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.agometal.com/"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.agometal.com/",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12F17."
     },
     {
       "role": "Unclaimed listing",
@@ -11721,7 +11745,8 @@
       ],
       "description": "Spanish electrical-insulation materials supplier (aislantes eléctricos). Official site lists insulation grades used in power and distribution transformers and windings. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://apyasa.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://apyasa.com"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://apyasa.com",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27A03."
     },
     {
       "role": "Unclaimed listing",
@@ -11741,7 +11766,8 @@
       ],
       "description": "Turkish manufacturer of transformer accessories. Official site lists HV bushings, hermetic relays, magnetic oil-level indicators and related transformer fittings. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.ares-trafo.com/",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.ares-trafo.com/"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.ares-trafo.com/",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12B41."
     },
     {
       "role": "Unclaimed listing",
@@ -11761,7 +11787,8 @@
       ],
       "description": "Turkish manufacturer of transformer tanks and related steel parts. Official site describes manufacture of indoor and outdoor transformer tanks, covers, conservators, steel components and accessories. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.basaritrafo.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.basaritrafo.com"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.basaritrafo.com",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12B40."
     },
     {
       "role": "Unclaimed listing",
@@ -11781,7 +11808,8 @@
       ],
       "description": "Turkish supplier of electrical insulation materials and cable accessories. Official site says it serves manufacturers of transformers, motors, generators and electrical equipment. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.boydem.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.boydem.com"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.boydem.com",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12D42."
     },
     {
       "role": "Unclaimed listing",
@@ -11801,7 +11829,8 @@
       ],
       "description": "Indian transformer-accessories supplier. Official site lists on-load tap changers and explosion-prevention and fire-extinguishing systems for transformers and reactors, plus related accessories and services. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.ctrexports.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.ctrexports.com"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.ctrexports.com",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12D23."
     },
     {
       "role": "Unclaimed listing",
@@ -11821,7 +11850,8 @@
       ],
       "description": "Austrian manufacturer of high-voltage measurement and test equipment. Official site lists instrument and high-current transformers, measuring systems for transformers and TRAFO TEST transformer test equipment. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.epro.at/",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.epro.at/"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.epro.at/",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27J09."
     },
     {
       "role": "Unclaimed listing",
@@ -11841,7 +11871,8 @@
       ],
       "description": "Turkish manufacturer of transformer fittings. Official site lists bushings, connection pads, cable clamps, oil-drain valves and dehydrating breathers for distribution transformers. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.erkarmakine.com/",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.erkarmakine.com/"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.erkarmakine.com/",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12E42."
     },
     {
       "role": "Unclaimed listing",
@@ -11861,7 +11892,8 @@
       ],
       "description": "Finnish supplier of insulation and metal components for transformers and electric motors. Official site and published articles describe KP wood, laminated pressboard and aramid boards for transformer insulation. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://finvacon.com/",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://finvacon.com/"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://finvacon.com/",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27F10."
     },
     {
       "role": "Unclaimed listing",
@@ -11881,7 +11913,8 @@
       ],
       "description": "Indian manufacturer of copper and aluminium enamelled winding wires, as described on its official site. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://gkwinding.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://gkwinding.com"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://gkwinding.com",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27E63."
     },
     {
       "role": "Unclaimed listing",
@@ -11901,7 +11934,8 @@
       ],
       "description": "Chinese electrical-insulation supplier. Official site describes insulation solutions for transformers and electric motors, with more than 25 years in the industry. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.hnpowerwell.com/",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.hnpowerwell.com/"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.hnpowerwell.com/",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12D25."
     },
     {
       "role": "Unclaimed listing",
@@ -11921,7 +11955,8 @@
       ],
       "description": "Chinese speciality-cable and magnet-wire manufacturer (Morn Electric). Official site lists enamelled, paper-covered and related magnet-wire products, including continuously transposed conductors (CTC). Voltage range: —. Capacity range: —. Accreditations: —. Parent group: Morn Electric (Shanghai Morn Electric Co., Ltd., Shenzhen-listed 002451).",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.mornelectric.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.mornelectric.com"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.mornelectric.com",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27A51."
     },
     {
       "role": "Unclaimed listing",
@@ -11961,7 +11996,8 @@
       ],
       "description": "European aluminium rolling and recycling company with plants in Germany and Norway. Official site lists transformers among its industrial applications for high-purity aluminium. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.speira.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.speira.com"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.speira.com",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27D41."
     },
     {
       "role": "Unclaimed listing",
@@ -12001,7 +12037,8 @@
       ],
       "description": "Turkish transformer-insulation materials company (TRANS CAN). Official site lists transformerboard and insulation components, including laminated densified wood and related products. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.transcantrafo.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.transcantrafo.com"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.transcantrafo.com",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12A52."
     },
     {
       "role": "Unclaimed listing",
@@ -12021,7 +12058,8 @@
       ],
       "description": "Indian manufacturer of enamelled copper and aluminium winding wires and rectangular strips, as described on its official site. Voltage range: —. Capacity range: —. Accreditations: —. Parent group: —.",
       "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://vidyawire.com",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://vidyawire.com"
+      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://vidyawire.com",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 25C41."
     },
     {
       "role": "Unclaimed listing",
@@ -12233,6 +12271,376 @@
       "evidence_source": "https://tranfovia.com/",
       "slug": "tranfovia-ningbo-equipment-technology-co-ltd",
       "canonical_company_name": "Tranfovia (Ningbo) Equipment Technology Co., Ltd."
+    },
+    {
+      "name": "Jiangsu Xinya High Voltage Testing Equipment Co., Ltd.",
+      "country": "China",
+      "state": "",
+      "city": "Yangzhou",
+      "website": "https://www.yzxinya.cn/",
+      "categories": [
+        "High-voltage test equipment: digital partial discharge detectors, PD-free power-frequency test transformers, coupling capacitors/dividers, series resonant test systems, AC/DC withstand test systems, lightning impulse and temperature-rise test systems, PD shielded rooms",
+        "transformer test solutions"
+      ],
+      "description": "Yangzhou maker of high-voltage test equipment. The official site lists digital partial discharge detectors, PD-free test transformers, coupling capacitors, AC/DC withstand, lightning impulse and temperature-rise test systems, shielded PD test rooms, and a dedicated transformer test solution.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://www.yzxinya.cn",
+      "evidence_source": "https://www.yzxinya.cn/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "jiang-su-xinya-high-voltage-testing-equipment-co-ltd",
+      "event_note": "Exhibited at EP Shanghai 2026, stand N5K15."
+    },
+    {
+      "name": "Baoding Lixing Electronic Equipment Co., Ltd.",
+      "country": "China",
+      "state": "",
+      "city": "Baoding",
+      "website": "https://www.bdlx.com.cn/",
+      "categories": [
+        "Transformer test instruments: multi-function transformer test systems (DC resistance, ratio, dielectric loss), turns-ratio and vector-group testers, DC winding resistance testers, transformer capacity testers, short-circuit impedance testers",
+        "DC high-voltage generators"
+      ],
+      "description": "Baoding maker of power test instruments focused on transformer testing. The official site lists multi-function transformer test systems, turns-ratio and vector-group testers, DC winding resistance testers, transformer capacity testers, short-circuit impedance testers and DC high-voltage generators.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://www.bdlx.com.cn",
+      "evidence_source": "https://www.bdlx.com.cn/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "baoding-lixing-electronic-equipment-co-ltd",
+      "founded_year": 2002,
+      "event_note": "Exhibited at EP Shanghai 2026, stand W5T21."
+    },
+    {
+      "name": "Xi'an Sitech Electric Co., Ltd.",
+      "country": "China",
+      "state": "",
+      "city": "Xi'an",
+      "website": "https://www.si-top.com/",
+      "categories": [
+        "Transformer online monitoring: integrated transformer monitoring system (OLTC, dissolved gas, core/clamp grounding current, partial discharge, winding temperature, dynamic load, bushing monitoring), DGA online monitors, transformer PD online monitoring",
+        "substation auxiliary monitoring"
+      ],
+      "description": "Xi'an supplier of transformer and substation condition monitoring. The official site describes its STQOM-9000 integrated transformer online monitoring system (OLTC, dissolved gas, partial discharge, winding temperature, dynamic load and bushing monitoring) and an ST-9100 DGA monitor for power transformers 110 kV and above.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://www.si-top.com",
+      "evidence_source": "https://www.si-top.com/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "xi-an-sitech-electric-co-ltd",
+      "certifications": [
+        "CMA (China Inspection Body and Laboratory Mandatory Approval), per company news of 3 Sep 2026"
+      ],
+      "event_note": "Exhibited at EP Shanghai 2026, stand W5C38."
+    },
+    {
+      "name": "2M S.r.l.",
+      "country": "Italy",
+      "state": "",
+      "city": "Thiene",
+      "website": "https://www.2mspa.com/en/",
+      "categories": [
+        "Transformer casings/tanks",
+        "iron and stainless-steel metal fabrication"
+      ],
+      "description": "Thiene (Vicenza) metal fabricator working iron and stainless steel. The official site says it has worked in the transformer casing industry since 1990 and operates under a UNI EN ISO 9001:2015 quality system.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://www.2mspa.com/en",
+      "evidence_source": "https://www.2mspa.com/en/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "2m-srl",
+      "certifications": [
+        "UNI EN ISO 9001:2015"
+      ],
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27G44."
+    },
+    {
+      "name": "Zhongneng Xingong Power Technology (Wuhan) Co., Ltd.",
+      "country": "China",
+      "state": "",
+      "city": "Wuhan",
+      "website": "https://znxg-transformer-core.com/",
+      "categories": [
+        "Transformer cores for oil-immersed and dry-type transformers",
+        "CRGO silicon-steel slitting and cross-cutting",
+        "laminations"
+      ],
+      "description": "Wuhan maker of transformer cores and silicon-steel processing. The official site describes custom cores for oil-immersed and dry-type transformers, with slitting and grain-oriented cross-cutting lines, at a plant in the Changjiang New Area, Wuhan, Hubei.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://znxg-transformer-core.com",
+      "evidence_source": "https://znxg-transformer-core.com/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "zhongneng-xingong-power-technology-wuhan-co-ltd",
+      "founded_year": 2021,
+      "certifications": [
+        "ISO 9001 (IQNET)"
+      ],
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 12B12."
+    },
+    {
+      "name": "Perigon Intelligent (Shanghai) Limited",
+      "country": "China",
+      "state": "",
+      "city": "Shanghai",
+      "website": "https://www.perigonsh.com/",
+      "categories": [
+        "Transformer cooling fans (cross-flow fans for dry-type transformers)",
+        "dry-type transformer temperature controllers",
+        "fan thermostats"
+      ],
+      "description": "Shanghai maker of transformer cooling fans and dry-type transformer temperature controllers. The official About page describes a 3,000 m² factory with annual capacity of 70,000 fans and 30,000 temperature controllers, at No. 9 Jianding Road, Jinshan District.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://www.perigonsh.com",
+      "evidence_source": "https://www.perigonsh.com/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "perigon-intelligent-shanghai-limited",
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27F79."
+    },
+    {
+      "name": "Chongqing UBO Electrical Equipment Co., Ltd.",
+      "country": "China",
+      "state": "",
+      "city": "Chongqing",
+      "website": "https://www.uboinsulation.com/",
+      "categories": [
+        "Transformer insulation materials: epoxy fibreglass sheet (G10/EPGC201, FR4/EPGC202, G11, FR5), compressed pressboard, laminated wood, fibreglass laminated rod and tube, threaded rods, bolt insulation, phenolic cotton nuts and insulation accessories"
+      ],
+      "description": "Chongqing supplier of insulation materials for transformers and reactors. The official site lists epoxy fibreglass sheet (G10, FR4, G11, FR5), compressed pressboard, laminated wood, fibreglass laminated rod and tube, and related insulation accessories.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://www.uboinsulation.com",
+      "evidence_source": "https://www.uboinsulation.com/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "chongqing-ubo-electrical-equipment-co-ltd",
+      "founded_year": 2005,
+      "certifications": [
+        "UL, SGS, REACH and RoHS certificates for materials (as stated)"
+      ],
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 25B16."
+    },
+    {
+      "name": "Zhalantun Tongde Wood Industry Co., Ltd.",
+      "country": "China",
+      "state": "",
+      "city": "Zhalantun",
+      "website": "https://zlttdmy.com/",
+      "categories": [
+        "Electrical laminated wood (densified laminated birch/beech) and machined parts for oil-immersed transformers: boards, bolts, nuts, pressure rings and formed parts"
+      ],
+      "description": "Zhalantun (Inner Mongolia) maker of electrical laminated wood. The official site lists laminated wood boards and machined parts for oil-immersed transformers, such as bolts, nuts, pressure rings and formed parts, with ISO 9001 certification since 2004.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://zlttdmy.com",
+      "evidence_source": "https://zlttdmy.com/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "zhalantun-tongde-wood-industry-co-ltd",
+      "certifications": [
+        "ISO 9001 (since 2004)"
+      ],
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27C63."
+    },
+    {
+      "name": "EasyCore Steel",
+      "country": "Türkiye",
+      "state": "",
+      "city": "Kocaeli",
+      "website": "https://easycoresteel.com/",
+      "categories": [
+        "Distribution and power transformer cores",
+        "magnetic shielding (flux collectors) for power transformers",
+        "electrical-steel slitting and cut-to-length"
+      ],
+      "description": "Transformer core maker with a factory in Başiskele, Kocaeli and an office in Istanbul. The official site describes tailor-made distribution and power transformer cores and magnetic shielding for power transformers. The site also lists Easycore GmbH in Langenhagen, Germany, as head office and factory.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://easycoresteel.com",
+      "evidence_source": "https://easycoresteel.com/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "easycore-steel",
+      "certifications": [
+        "ISO 9001:2015",
+        "ISO 14001:2015"
+      ],
+      "event_note": "Meet them at Coiltech Deutschland 2027, stand 5-G13."
+    },
+    {
+      "name": "Crosslink Technology Inc.",
+      "country": "Canada",
+      "state": "",
+      "city": "Mississauga",
+      "website": "https://crosslinktech.com/",
+      "categories": [
+        "Cast epoxy transformer bushings (LV and MV, indoor/outdoor, up to 35 kV class), stand-off insulators, custom cast epoxy/polyurethane electrical components",
+        "epoxy and polyurethane formulations"
+      ],
+      "description": "Mississauga, Ontario maker of cast epoxy transformer bushings and insulators, founded in 1981. Official pages list indoor and outdoor epoxy transformer bushings up to the 35 kV class, stand-off insulators and custom cast components, plus epoxy and polyurethane formulations, under an ISO 9001:2015 system.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://crosslinktech.com",
+      "evidence_source": "https://crosslinktech.com/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "crosslink-technology-inc",
+      "founded_year": 1981,
+      "certifications": [
+        "ISO 9001:2015",
+        "UL Recognized epoxy and urethane products (selected)"
+      ],
+      "event_note": "Meet them at DISTRIBUTECH 2027, stand 18018."
+    },
+    {
+      "name": "Piedmont Bushings & Insulators, LLC",
+      "country": "USA",
+      "state": "",
+      "city": "Woodruff",
+      "website": "https://www.pb-i.com/",
+      "categories": [
+        "Transformer apparatus bushings (capacitance-graded, epoxy-impregnated paper cores), entrance and disconnect bushings 15–69 kV, porcelain and silicone insulators, current transformers, line sensors",
+        "bushing refurbishment"
+      ],
+      "description": "Woodruff, South Carolina maker of bushings and insulators. The official site lists capacitance-graded apparatus bushings for transformers and oil circuit breakers, entrance and disconnect bushings from 15 to 69 kV, insulators, current transformers and line sensors, and bushing refurbishment services.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://www.pb-i.com",
+      "evidence_source": "https://www.pb-i.com/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "piedmont-bushings-and-insulators-llc",
+      "standards": "ANSI/IEEE (outdoor apparatus bushings)",
+      "event_note": "Meet them at DISTRIBUTECH 2027, stand 43115."
+    },
+    {
+      "name": "TRANSELIT INT. Servisní středisko s.r.o.",
+      "country": "Czechia",
+      "state": "",
+      "city": "Znojmo",
+      "website": "https://www.transelit-int.com/",
+      "categories": [
+        "Magnetic cores, cut laminations and tape blocks for low-voltage and traction transformers"
+      ],
+      "description": "Znojmo maker of magnetic cores for low-voltage and traction transformers. The official site describes assembled cores, cut laminations and tape blocks, made at its production site in Znojmo, Czechia.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://www.transelit-int.com",
+      "evidence_source": "https://www.transelit-int.com/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "transelit-int",
+      "founded_year": 2002,
+      "certifications": [
+        "ISO 9001:2015"
+      ],
+      "event_note": "Meet them at Coiltech Deutschland 2027, stand 1-E28."
+    },
+    {
+      "name": "Corefficient",
+      "country": "Mexico",
+      "state": "",
+      "city": "Guadalupe, Nuevo León",
+      "website": "https://corefficientsrl.com/",
+      "categories": [
+        "Energy-efficient wound transformer cores for dry-type and liquid-filled transformers: mitre-cut and distributed-gap cores",
+        "annealing, testing and finishing"
+      ],
+      "description": "Monterrey-area maker of energy-efficient cores for dry-type and liquid-filled transformers, part of Kloeckner Metals. The official site lists mitre-cut and distributed-gap cores built to US DOE efficiency rules, with in-house annealing and testing, from a plant in Guadalupe, Nuevo León.",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-06",
+      "source": "https://corefficientsrl.com",
+      "evidence_source": "https://corefficientsrl.com/ Checked 2026-12-06.",
+      "listing_status": "listed",
+      "slug": "corefficient",
+      "standards": "US DOE efficiency regulations; ASTM; NRCan",
+      "event_note": "Meet them at Coiltech North America 2027, stand A19."
+    },
+    {
+      "role": "Transformer test equipment manufacturer",
+      "listing_status": "unclaimed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "listing_tier": "listed",
+      "name": "Sansion Power Electric Co., Ltd.",
+      "slug": "sansion-power-electric-co-ltd",
+      "canonical_company_name": "Sansion Power Electric Co., Ltd.",
+      "country": "China",
+      "city": "Xiaogan",
+      "state": "Hubei",
+      "categories": [
+        "Test equipment"
+      ],
+      "website": "https://www.sansionpower.com/aboutus.html",
+      "description": "Hubei manufacturer of high-voltage electrical test equipment. Its SXBZ transformer test bench is a configurable platform; product literature lists turns-ratio and winding-resistance measurements, plus no-load and withstand testing on specified configurations. The public sources do not establish accreditation as a test laboratory.",
+      "evidence_source": "Sansion official SXBZ technical listing · checked 2026-11-25: https://www.sansionpower.com/sale-55716083-multi-function-transformer-test-system-and-equipment-for-transformer-factories-and-research-laborato.html",
+      "directory_source_title": "Sansion official SXBZ technical listing · checked 2026-11-25",
+      "directory_evidence_url": "https://www.sansionpower.com/sale-55716083-multi-function-transformer-test-system-and-equipment-for-transformer-factories-and-research-laborato.html",
+      "updated": "2026-11-25"
+    },
+    {
+      "role": "Transformer insulation component manufacturer and supplier",
+      "listing_status": "unclaimed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "listing_tier": "listed",
+      "name": "Hitech Insulation",
+      "slug": "hitech-insulation-chennai",
+      "canonical_company_name": "Hitech Insulation",
+      "country": "India",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "categories": [
+        "Pressboard / insulation materials"
+      ],
+      "website": "https://www.hitechinsulation.in/",
+      "description": "Chennai insulation supplier with company-listed operations in Guindy and Kundrathur. The company describes machined and moulded transformer pressboard components and transformer insulation kits built to customer drawings. Its served materials also include pre-compressed pressboard and epoxy glass laminates. Scope does not establish that all catalogued raw materials are manufactured in-house.",
+      "evidence_source": "Hitech Insulation official portfolio and plant locations · checked 2026-11-25: https://www.hitechinsulation.in/",
+      "directory_source_title": "Hitech Insulation official portfolio and plant locations · checked 2026-11-25",
+      "directory_evidence_url": "https://www.hitechinsulation.in/",
+      "updated": "2026-11-25",
+      "publish_at_slug": true
+    },
+    {
+      "role": "Transformer fabrication listing",
+      "listing_status": "unclaimed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "listing_tier": "listed",
+      "name": "Saffron Transformer Components Pvt. Ltd.",
+      "slug": "saffron-transformer-components-pvt-ltd",
+      "canonical_company_name": "Saffron Transformer Components Pvt. Ltd.",
+      "country": "India",
+      "city": "Gwalior",
+      "state": "Madhya Pradesh",
+      "categories": [
+        "Power transformer tank fabrication"
+      ],
+      "description": "Gwalior fabrication firm. An Invest India industry compendium identifies transformer fabrication, and a company storefront lists fabrication of steel transformer tanks. The public references do not establish current production capacity, tank class or accreditation.",
+      "evidence_source": "Invest India Madhya Pradesh industry compendium · checked 2026-11-25: https://static.investindia.gov.in/s3fs-public/2020-08/Compendium%20of%20Industries%20MP.pdf · Supplier catalogue: https://www.tradeindia.com/saffron-transformer-components-pvt-ltd-6961512/",
+      "directory_source_title": "Invest India Madhya Pradesh industry compendium · checked 2026-11-25",
+      "directory_evidence_url": "https://static.investindia.gov.in/s3fs-public/2020-08/Compendium%20of%20Industries%20MP.pdf",
+      "updated": "2026-11-25",
+      "directory_evidence_type": "government_industry_record"
+    },
+    {
+      "role": "Silicon steel processing",
+      "listing_status": "unclaimed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "listing_tier": "listed",
+      "name": "Antelp Corporation Private Limited",
+      "slug": "antelp-corporation-private-limited",
+      "canonical_company_name": "Antelp Corporation Private Limited",
+      "publish_at_slug": true,
+      "country": "India",
+      "state": "Rajasthan",
+      "city": "Bhiwadi",
+      "categories": [
+        "Silicon steel slitting"
+      ],
+      "description": "SREE, the equipment maker, documents commissioning, operator training and 7 October 2026 handover of a silicon steel slitting line at Antelp’s Bhiwadi plant in Rajasthan. This listing covers the documented slitting operation only. Registered legal location: Ahmedabad, Gujarat.",
+      "evidence_source": "SREE installation and handover report (8 October 2026); company identity corroborated by the public LEI record and Accord Transformer & Switchgear FY2025–26 annual report.",
+      "directory_source_title": "SREE field report: Bhiwadi silicon steel slitting line",
+      "directory_evidence_url": "https://www.springmake.com/india-slitting-line-commissioning-training-handover/",
+      "directory_evidence_type": "equipment_oem_project_report",
+      "updated": "2026-11-25"
     }
   ]
 }

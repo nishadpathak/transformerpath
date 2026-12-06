@@ -1,29 +1,128 @@
 {
   "$schema": "https://transformerpath.com/commerce-intel.schema.json",
-  "generated": "2026-10-20T10:34:17.398Z",
+  "generated": "2026-12-06T06:19:45.246Z",
   "honesty_note": "Revenue and conversion figures are NOT shown because live Stripe/Supabase transaction data is not available in this static build. No revenue, no conversion rate and no pipeline value are fabricated. The figures below are real platform-scale and prospect signals derived from the canonical datasets.",
   "metrics": {
     "platform_scale": {
-      "manufacturers": 970,
+      "manufacturers": 1034,
       "projects": 305,
-      "tenders": 178,
-      "open_tenders": 19,
-      "awards": 65,
-      "events": 309
+      "tenders": 267,
+      "open_tenders": 22,
+      "awards": 74,
+      "events": 357
     },
     "prospect_signals": {
-      "supplier_prospects_with_website": 875,
-      "upcoming_events": 158
+      "supplier_prospects_with_website": 1000,
+      "upcoming_events": 143
     }
   },
   "supplier_prospects": [
     {
-      "name": "Pearl Electric Co., Ltd.",
+      "name": "ABB",
       "country": "—",
       "region": "",
       "city": "—",
       "categories": [],
-      "website": "https://www.pearltransformer.com",
+      "website": "https://www.abb.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "ABB INDIA LIMITED",
+      "country": "—",
+      "region": "",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.abb.com/in",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Eaglerise Electric & Electronic (China) Co., Ltd.",
+      "country": "—",
+      "region": "",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.eaglerise.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Himag Planar Magnetics Ltd",
+      "country": "—",
+      "region": "",
+      "city": "—",
+      "categories": [],
+      "website": "https://himag.co.uk/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Jiangsu LTEC",
+      "country": "—",
+      "region": "",
+      "city": "—",
+      "categories": [],
+      "website": "http://www.ltec.com.cn/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "KOTIA TRANSFORMERS PVT LTD",
+      "country": "—",
+      "region": "",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.kotiatransformers.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "L&R Electric Group",
+      "country": "—",
+      "region": "",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.llselectric.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "POWER ENGINEERING TRANSFORMATORY",
+      "country": "—",
+      "region": "",
+      "city": "—",
+      "categories": [],
+      "website": "https://petransformatory.pl/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Siemens",
+      "country": "—",
+      "region": "",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.siemens.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "SIEMENS LTD.",
+      "country": "—",
+      "region": "",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.siemens.com/in/en/company/investor-relations.html",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Tesla Transformers (Global) Private Limited",
+      "country": "—",
+      "region": "",
+      "city": "—",
+      "categories": [],
+      "website": "https://teslatransformersglobal.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Transfomax Transformator",
+      "country": "—",
+      "region": "",
+      "city": "Eyyübiye (Şanlıurfa)",
+      "categories": [],
+      "website": "https://www.transfomax.com/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -254,6 +353,15 @@
         "DT"
       ],
       "website": "https://www.mftransformadores.com.ar",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Miron",
+      "country": "Argentina",
+      "region": "Latin America",
+      "city": "General Rodríguez",
+      "categories": [],
+      "website": "https://miron.com.ar",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -583,6 +691,29 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Powerade Technology",
+      "country": "Bangladesh",
+      "region": "South Asia",
+      "city": "Dhaka",
+      "categories": [
+        "DT"
+      ],
+      "website": "http://www.powerade.com.bd/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Sylvan Technologies Ltd (STL)",
+      "country": "Bangladesh",
+      "region": "South Asia",
+      "city": "Dhaka",
+      "categories": [
+        "PT",
+        "DT"
+      ],
+      "website": "https://www.sylvantechltd.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Transpower Engineering",
       "country": "Bangladesh",
       "region": "South Asia",
@@ -591,6 +722,15 @@
         "DT"
       ],
       "website": "https://www.transpowerbd.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Vicar Electricals",
+      "country": "Bangladesh",
+      "region": "South Asia",
+      "city": "Ghatail, Tangail",
+      "categories": [],
+      "website": "https://vicar.com.bd",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -814,6 +954,18 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "ITAM – Indústria de Transformadores Amazonas Ltda.",
+      "country": "Brazil",
+      "region": "Latin America",
+      "city": "Manaus",
+      "categories": [
+        "PT",
+        "DT"
+      ],
+      "website": "https://www.itam.com.br/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "ITB Transformadores",
       "country": "Brazil",
       "region": "Latin America",
@@ -897,18 +1049,6 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
-      "name": "Refortrafo",
-      "country": "Brazil",
-      "region": "Latin America",
-      "city": "São Carlos, SP",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "https://www.refortrafo.com.br",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
       "name": "Romagnole",
       "country": "Brazil",
       "region": "Latin America",
@@ -952,6 +1092,17 @@
         "PT"
       ],
       "website": "https://www.trael.com.br/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Trafotaipu",
+      "country": "Brazil",
+      "region": "Latin America",
+      "city": "Cajamar, São Paulo",
+      "categories": [
+        "DT"
+      ],
+      "website": "https://trafotaipu.com.br/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1128,6 +1279,24 @@
         "DT"
       ],
       "website": "http://www.trafo-bg.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Dhinimex",
+      "country": "Cambodia",
+      "region": "Southeast Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://dhinimex.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Atlas Transformer",
+      "country": "Canada",
+      "region": "North America",
+      "city": "—",
+      "categories": [],
+      "website": "https://atlastransformer.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1386,6 +1555,33 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Baoding Tianwei Hengtong Electric",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Baoding",
+      "categories": [],
+      "website": "http://en.bdtwht.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Baoding Yuanchen Transformer",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Baoding",
+      "categories": [],
+      "website": "https://www.yctransformer.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "BEIERBIAN GROUP CO., LTD.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.chbebpower.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Beijing Power Equipment Group (BPEG)",
       "country": "China",
       "region": "East Asia",
@@ -1394,6 +1590,24 @@
         "PT"
       ],
       "website": "http://en.bpeg.cn/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Beite Transformer",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Yueqing",
+      "categories": [],
+      "website": "http://en.btbyq.cn",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Chengdu XD Zhongte Electric",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Chengdu",
+      "categories": [],
+      "website": "http://www.cdxdzt.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1437,6 +1651,15 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Chongqing Wangbian Electric",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Chongqing",
+      "categories": [],
+      "website": "http://www.cqwjbyq.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "CNC Electric Group",
       "country": "China",
       "region": "East Asia",
@@ -1474,6 +1697,24 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "DALIAN FENGHERILI ELECTRIC CO., LTD.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.fhrldq.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Dalian North Instrument Transformer Group",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Dalian",
+      "categories": [],
+      "website": "https://www.dlbf.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Daqo Group (Nanjing / Zhenjiang Daqo)",
       "country": "China",
       "region": "East Asia",
@@ -1487,6 +1728,24 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Derui Electric",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Yueqing",
+      "categories": [],
+      "website": "https://www.deruielectric.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Farady Electric Co.,Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://en.farady.cn/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Gangheng Electric",
       "country": "China",
       "region": "East Asia",
@@ -1496,6 +1755,15 @@
         "DRY"
       ],
       "website": "https://ghswitchcabinet.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "GONGXIN ELECTRIC POWER TECHNOLOGY CO., LTD.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://conso.cn/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1524,6 +1792,24 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Guangxi Liuzhou Special Transformer Co., Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "http://www.lztb.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Guangxi Mingdian Electric Co., Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://gxmdglobal.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Guangzhou Zhiguang Electric",
       "country": "China",
       "region": "East Asia",
@@ -1549,6 +1835,15 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Hairui Electric",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://hairuielectric.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Hangzhou Qiantang River Electric (QRE)",
       "country": "China",
       "region": "East Asia",
@@ -1558,6 +1853,15 @@
         "DT"
       ],
       "website": "https://www.qre.com.cn/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Hebei Ansheng Electric Power Equipment Co., Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.anshpower.com/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1597,6 +1901,18 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Henan Sendian Electric Power Equipment Co., Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Xinxiang",
+      "categories": [
+        "PT",
+        "DT"
+      ],
+      "website": "http://www.hnsddl.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Henan Senyuan Electric",
       "country": "China",
       "region": "East Asia",
@@ -1607,6 +1923,24 @@
         "DRY"
       ],
       "website": "https://www.senyuan.cn/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "HENAN TAI LONG POWER EQUIPMENT CO., LTD.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.tailongtransformer.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Henan Weichi Electrical Equipment",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Luoyang",
+      "categories": [],
+      "website": "http://en.hnwcdq.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1634,6 +1968,53 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Hongguang Electrical Group Co., Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Yueqing",
+      "categories": [
+        "PT"
+      ],
+      "website": "https://www.hogn.com.cn/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Hongtuo Transformer",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Yueqing",
+      "categories": [],
+      "website": "https://en.cnhtbyq.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Hongye Electric Group",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://transformer-hy.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Hubang (SYNO Electric)",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.hubangpower.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "HUNAN HUAXIA TEBIAN CO., LTD.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://hxtzbyq.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Jiangshan Transformer",
       "country": "China",
       "region": "East Asia",
@@ -1657,6 +2038,24 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Jiangsu Hengda Transformer",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.hengdatransformer.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Jiangsu Hengtong General Electric",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Xuzhou",
+      "categories": [],
+      "website": "http://en.hengtongbyq.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Jiangsu Hengyi Transformer",
       "country": "China",
       "region": "East Asia",
@@ -1667,6 +2066,15 @@
         "DRY"
       ],
       "website": "https://www.hytransformers.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Jiangsu Huachen Transformer",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Xuzhou",
+      "categories": [],
+      "website": "https://www.hcbyq.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1683,6 +2091,37 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "JIANGSU KELIDE ELECTRIC CO., LTD.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "http://www.kelidepower.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Jiangsu Shendian Electric Co., Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.cnbcsd.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Jiangsu Tianhua Transformer Co., Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Xuzhou, Jiangsu",
+      "categories": [
+        "PT",
+        "DT",
+        "DRY"
+      ],
+      "website": "https://www.thtransformer.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Jiangsu Tianwei Transformer",
       "country": "China",
       "region": "East Asia",
@@ -1693,6 +2132,33 @@
         "DRY"
       ],
       "website": "https://tianweitransformer.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Jiangsu VKE Transformer",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://www.vketransformer.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "JIANGSU XINHONG ELECTRICAL EQUIPMENT CO., LTD.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://en.xinhongdianqi.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Jiangsu Yangdian Technology",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Jiangyan, Taizhou",
+      "categories": [],
+      "website": "https://www.jsyddq.cn",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1721,6 +2187,42 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Jiangxi Mingzheng",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Chongren",
+      "categories": [],
+      "website": "https://www.mzdqgroup.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "JIANGXI TRANSFORMER SCIENCE & TECHNOLOGY CO., LTD.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://jxtc-transformer.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Jiangxi Yawei Electric Co.Ltd",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "https://cn.cnywdq.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Jiezou Power",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Suzhou",
+      "categories": [],
+      "website": "https://www.sgjztransformer.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Jinguan Electric",
       "country": "China",
       "region": "East Asia",
@@ -1732,1044 +2234,24 @@
       ],
       "website": "https://www.jinguanelectric.com/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jinpan Smart Grid (JST)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Haikou, Hainan",
-      "categories": [
-        "DRY",
-        "DT",
-        "PT"
-      ],
-      "website": "https://www.jst.com.cn/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Ningbo Tianan (Group) Co., Ltd.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Ningbo, Zhejiang",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.tianan.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Qingdao Qingdian Electric Group",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Qingdao, Shandong",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "http://www.qdqb.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Sanbian Science & Technology",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Sanmen, Zhejiang",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "https://www.sanbian.cn/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "SCOTECH (Jiangshan Scotech Electrical)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Jiangshan, Zhejiang",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.scotech.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "SDEE — Shandong Electrical Eng. & Equip. (State Grid)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Jinan, Shandong",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "http://www.sdee.com.cn/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "SGB Transformer (Changzhou)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Changzhou, Jiangsu",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.sgb-smit.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shaanxi Yinhe Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Baoji, Shaanxi",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "https://www.yinhetrans.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shandong Dachi Electric",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Heze",
-      "categories": [
-        "PT"
-      ],
-      "website": "https://www.chinadachi.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shandong Dahua (SD New Energy)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Anqiu, Shandong",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.newenergysd.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shandong Fuda Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Liaocheng, Shandong",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.fdbyq.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shandong Jinshida Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Liaocheng, Shandong",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://es.sdtransformer.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shandong Taikai (Taikai Group)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Tai'an, Shandong",
-      "categories": [
-        "PT",
-        "DT",
-        "SR"
-      ],
-      "website": "https://www.taikaitransformer.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shandong Taishan / Luneng Mount Tai (Taishan Group)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Tai'an, Shandong",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://taishantransformer.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shandong Yimeng Power Equipment",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Linyi, Shandong",
-      "categories": [
-        "DT"
-      ],
-      "website": "https://www.yimengpower.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shandong Zhifeng Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Liaocheng, Shandong",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.zftransformer.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shanghai Electric (T&D Group)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Shanghai",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.shanghai-electric.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shanghai Huaming Power Equipment",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Shanghai",
-      "categories": [
-        "PT",
-        "TX"
-      ],
-      "website": "https://www.huaming.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shanghai Huguang Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Shanghai",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "http://www.huguang.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Shenda Electric Group",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Wenzhou, Zhejiang",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.shenda.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Siemens Transformer (Wuhan)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Wuhan, Hubei",
-      "categories": [
-        "PT"
-      ],
-      "website": "https://www.siemens-energy.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Sieyuan Electric (incl. Changzhou Sieyuan-Toshiba)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Shanghai / Changzhou",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://en.sieyuan.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Siyuan Electric Co., Ltd.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Shanghai / Rugao",
-      "categories": [
-        "PT",
-        "SR",
-        "DT"
-      ],
-      "website": "https://www.siyuan.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Sunten Electric Co., Ltd.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Foshan, Guangdong",
-      "categories": [
-        "DT",
-        "DRY",
-        "PT"
-      ],
-      "website": "https://en.sunten.com.cn/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "TBEA Group (Changji HQ; Shenyang, Hengyang, Tianjin plants)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Changji, Xinjiang",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://en.tbea.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "TBEA Shenyang Transformer Group",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Shenyang, Liaoning",
-      "categories": [
-        "PT",
-        "SR",
-        "TX"
-      ],
-      "website": "https://www.tbea.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "TSTY Electric Co., LTD.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "—",
-      "categories": [],
-      "website": "https://www.tstytransformer.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Wolong Electric Group",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Shaoxing, Zhejiang",
-      "categories": [
-        "PT",
-        "TX",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.wolong.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Wuhan UHV Power Technology",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Wuhan, Hubei",
-      "categories": [
-        "PT"
-      ],
-      "website": "https://www.cnuhv.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Wujiang Transformer Co., Ltd.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Suzhou, Jiangsu",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "https://www.wj-trafo.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Wuxi Power Transformer (Beijing Shuangjie)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Wuxi, Jiangsu",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "http://e.wxbyq.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Yueqing Zhongming Electric",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Wenzhou, Zhejiang",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "http://www.zmelec.com/en/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Zhejiang Huada Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Yueqing, Wenzhou, Zhejiang",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.huadatransformer.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Zhejiang Jiangshan Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Jiangshan, Zhejiang",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "https://www.jsbtransformer.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Zhejiang Xianghu Technology",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Wenzhou, Zhejiang",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "https://www.xianghutech.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Zhejiang Yongbang Electric",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Zhejiang",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.zjyb-electric.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Zhejiang Zhongguang Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Yueqing, Zhejiang",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.cn-zhongguang.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "ZTT — Jiangsu Zhongtian (ZTT Group)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Nantong, Jiangsu",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.zttgroup.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "ANDINA T.C.",
-      "country": "Colombia",
-      "region": "Latin America",
-      "city": "Bogotá",
-      "categories": [
-        "DT"
-      ],
-      "website": "https://www.andinatc.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "EIS Energy",
-      "country": "Colombia",
-      "region": "Latin America",
-      "city": "Colombia",
-      "categories": [
-        "DT"
-      ],
-      "website": "https://www.eisenergy.com.co",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Hitachi Energy Colombia",
-      "country": "Colombia",
-      "region": "Latin America",
-      "city": "Bogotá",
-      "categories": [
-        "PT"
-      ],
-      "website": "https://www.hitachienergy.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Magnetron",
-      "country": "Colombia",
-      "region": "Latin America",
-      "city": "Pereira",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.magnetron.com.co",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "RYMEL Ingeniería Eléctrica",
-      "country": "Colombia",
-      "region": "Latin America",
-      "city": "Medellín, Antioquia",
-      "categories": [
-        "DT",
-        "DRY",
-        "PT"
-      ],
-      "website": "https://rymel.com.co",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Siemens Energy (Tenjo)",
-      "country": "Colombia",
-      "region": "Latin America",
-      "city": "Tenjo",
-      "categories": [
-        "PT"
-      ],
-      "website": "https://www.siemens-energy.com/co/es.html",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Tesla Transformadores",
-      "country": "Colombia",
-      "region": "Latin America",
-      "city": "Colombia",
-      "categories": [
-        "DT"
-      ],
-      "website": "https://tesla.com.co",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Končar - Distribution & Special Transformers (D&ST)",
-      "country": "Croatia",
-      "region": "Europe",
-      "city": "Jankomir, Zagreb",
-      "categories": [
-        "DT",
-        "PT",
-        "DRY",
-        "TX"
-      ],
-      "website": "https://www.koncar-dst.hr/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Končar - Instrument Transformers",
-      "country": "Croatia",
-      "region": "Europe",
-      "city": "Zagreb",
-      "categories": [
-        "IT"
-      ],
-      "website": "https://www.koncar-mjt.hr/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "KONČAR Group (Power + Distribution & Special Transformers)",
-      "country": "Croatia",
-      "region": "Europe",
-      "city": "Jankomir, Zagreb",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.koncar.hr",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Transformatori Zagreb d.o.o.",
-      "country": "Croatia",
-      "region": "Europe",
-      "city": "Zagreb",
-      "categories": [
-        "DT"
-      ],
-      "website": "http://www.transformatori.hr/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Elpro-Energo",
-      "country": "Czechia",
-      "region": "Europe",
-      "city": "Hnojník",
-      "categories": [
-        "DT"
-      ],
-      "website": "https://www.czechtrafo.cz",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "ETD Transformatory",
-      "country": "Czechia",
-      "region": "Europe",
-      "city": "Plzeň",
-      "categories": [
-        "DT",
-        "PT"
-      ],
-      "website": "https://etd-transformers.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "ETD Transformátory a.s.",
-      "country": "Czechia",
-      "region": "Europe",
-      "city": "Plzeň",
-      "categories": [
-        "PT",
-        "TX",
-        "SR"
-      ],
-      "website": "https://www.etd-transformatory.cz/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "SGB-SMIT Czech",
-      "country": "Czechia",
-      "region": "Europe",
-      "city": "Olomouc",
-      "categories": [
-        "DT"
-      ],
-      "website": "https://www.sgbczechtrafo.cz",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Trafocz",
-      "country": "Czechia",
-      "region": "Europe",
-      "city": "",
-      "categories": [
-        "DT"
-      ],
-      "website": "https://www.trafocz.cz/en/sale-and-production-transformers-trafocz.html",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
     }
   ],
   "event_prospects": [
     {
-      "name": "IECON 2026 (IEEE Industrial Electronics)",
-      "city": "Doha",
-      "country": "Qatar",
-      "region": "Middle East",
-      "date": "2026-10-18",
-      "url": "https://www.iecon2026.org/"
+      "name": "Designing a Condition Monitoring Strategy for New vs. Aging Transformer Fleets",
+      "city": "Online",
+      "country": "",
+      "region": "Global",
+      "date": "2026-12-08",
+      "url": "https://www.dynamicratings.com/event/designing-a-condition-monitoring-strategy-for-new-vs-aging-transformer-fleets/?utm_source=transformerpath"
     },
     {
-      "name": "IEEE PES Transformers Committee — Fall 2026",
-      "city": "Fort Lauderdale",
-      "country": "USA",
-      "region": "Americas",
-      "date": "2026-10-18",
-      "url": "https://www.transformerscommittee.org/meetings/2026-fall-fort-lauderdale-florida/"
-    },
-    {
-      "name": "Electricity Transformation Canada 2026",
-      "city": "Toronto",
-      "country": "Canada",
-      "region": "Americas",
-      "date": "2026-10-19",
-      "url": "https://electricity-transformation.ca/"
-    },
-    {
-      "name": "IEEE PES ISGT Europe 2026 (Budapest)",
-      "city": "Budapest",
-      "country": "Hungary",
-      "region": "Europe",
-      "date": "2026-10-19",
-      "url": "https://ieee-isgt-europe.org/"
-    },
-    {
-      "name": "12th Iran Regional CIRED Conference 2026",
-      "city": "Tehran",
-      "country": "Iran",
-      "region": "Middle East",
-      "date": "2026-10-20",
-      "url": "https://www.cired.net/"
-    },
-    {
-      "name": "UzEnergyExpo 2026 (Tashkent)",
-      "city": "Tashkent",
-      "country": "Uzbekistan",
-      "region": "Asia",
-      "date": "2026-10-20",
-      "url": ""
-    },
-    {
-      "name": "WETEX 2026 (28th edition)",
-      "city": "Dubai",
-      "country": "UAE",
-      "region": "Middle East",
-      "date": "2026-10-20",
-      "url": "https://www.wetex.ae/"
-    },
-    {
-      "name": "Energetika 2026 (Belgrade) — 21st International Energy Fair",
-      "city": "Belgrade",
-      "country": "Serbia",
-      "region": "Europe",
-      "date": "2026-10-21",
-      "url": "https://sajam.rs/en/calendar-2026/energy-fair/"
-    },
-    {
-      "name": "Powerexpo Almaty 2026 (Kazakhstan)",
-      "city": "Almaty",
-      "country": "Kazakhstan",
-      "region": "Asia",
-      "date": "2026-10-21",
-      "url": "https://powerexpo.kz/en/"
-    },
-    {
-      "name": "CIGRE USNC Grid of the Future Symposium 2026",
-      "city": "Richmond",
-      "country": "USA",
-      "region": "Americas",
-      "date": "2026-10-26",
-      "url": "https://www.cigre.org/event/symposium/2026/US/richmond/grid-of-the-future"
-    },
-    {
-      "name": "OPEX Week: Business Transformation Summit ANZ 2026",
-      "city": "Sydney",
-      "country": "Australia",
-      "region": "Oceania",
-      "date": "2026-10-26",
-      "url": "https://www.processexcellencenetwork.com/events-opexweek-au"
-    },
-    {
-      "name": "Singapore International Energy Week 2026 (SIEW)",
-      "city": "Singapore",
-      "country": "Singapore",
-      "region": "Asia",
-      "date": "2026-10-26",
-      "url": "https://www.siew.gov.sg/"
-    },
-    {
-      "name": "Belarus Energy Expo 2026 (Minsk)",
-      "city": "Minsk",
-      "country": "Belarus",
-      "region": "Europe",
-      "date": "2026-10-27",
-      "url": "https://energyexpo.by/"
-    },
-    {
-      "name": "Nigeria Energy 2026 (formerly Power Nigeria)",
-      "city": "Lagos",
-      "country": "Nigeria",
-      "region": "Africa",
-      "date": "2026-10-27",
-      "url": "https://www.nigeria-energy.com/en/home.html"
-    },
-    {
-      "name": "All-Energy Australia 2026 (Melbourne)",
-      "city": "Melbourne",
-      "country": "Australia",
-      "region": "Oceania",
-      "date": "2026-10-28",
-      "url": "https://www.all-energy.com.au/"
-    },
-    {
-      "name": "IEEE PES ISGT Asia 2026 (Wuhan)",
-      "city": "Wuhan",
-      "country": "China",
-      "region": "Asia",
-      "date": "2026-10-30",
-      "url": "https://attend.ieee.org/isgt-asia-2026/"
-    },
-    {
-      "name": "CIRED 2026 Seoul Workshop",
-      "city": "Seoul",
-      "country": "South Korea",
-      "region": "Asia",
-      "date": "2026-11-02",
-      "url": "https://www.cired.net/"
-    },
-    {
-      "name": "ADIPEC 2026",
-      "city": "Abu Dhabi",
-      "country": "UAE",
-      "region": "Middle East",
-      "date": "2026-11-02",
-      "url": "https://www.adipec.com/"
-    },
-    {
-      "name": "EuroDoble Colloquium 2026",
-      "city": "Milan",
-      "country": "Italy",
-      "region": "Europe",
-      "date": "2026-11-02",
-      "url": "https://www.doble.com/events/"
-    },
-    {
-      "name": "Future of Utilities: Smart Energy UK 2026",
-      "city": "London",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "date": "2026-11-02",
-      "url": "https://futureofutilities.com/events/smart-energy/"
-    },
-    {
-      "name": "GCC POWER 2026 / CIGRE 22nd Conference (Muscat)",
-      "city": "Muscat",
-      "country": "Oman",
-      "region": "Middle East",
-      "date": "2026-11-02",
-      "url": "https://cigre-gccpower.com/"
-    },
-    {
-      "name": "CMD 2026 — Int'l Conf. on Condition Monitoring & Diagnosis",
-      "city": "Denpasar (Bali)",
-      "country": "Indonesia",
-      "region": "Asia",
-      "date": "2026-11-03",
-      "url": "https://www.cmd2026.org/"
-    },
-    {
-      "name": "Western Energy Institute Annual Meeting 2026",
-      "city": "Phoenix",
-      "country": "USA",
-      "region": "Americas",
-      "date": "2026-11-03",
-      "url": "https://www.westernenergy.org/program/annual-meeting/"
-    },
-    {
-      "name": "Power & Alternative Energy Asia 2026 (Lahore Pakistan)",
-      "city": "Lahore",
-      "country": "Pakistan",
-      "region": "Asia",
-      "date": "2026-11-04",
-      "url": "https://www.powerasia.com.pk/"
-    },
-    {
-      "name": "BIXPO 2026 (Gwangju) — KEPCO Power Technology Expo",
-      "city": "Gwangju",
-      "country": "South Korea",
-      "region": "Asia",
-      "date": "2026-11-04",
-      "url": "https://bixpo.kr/"
-    },
-    {
-      "name": "ENA Energy Innovation Summit 2026 (Glasgow) — successor to LCNI",
-      "city": "Glasgow",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "date": "2026-11-04",
-      "url": "https://www.energynetworks.org/events/energy-innovation-summit"
-    },
-    {
-      "name": "Electric & Power Vietnam 2026 (Vietnam Energy Week)",
-      "city": "Ho Chi Minh City",
-      "country": "Vietnam",
-      "region": "Asia",
-      "date": "2026-11-04",
-      "url": "https://www.vietnamenergyweek.com/en/"
-    },
-    {
-      "name": "Expo Energía Chile 2026",
-      "city": "Santiago",
-      "country": "Chile",
-      "region": "Americas",
-      "date": "2026-11-04",
-      "url": "https://www.expoenergia.cl/"
-    },
-    {
-      "name": "Iran International Electricity Exhibition 2026 (IEE)",
-      "city": "Tehran",
-      "country": "Iran",
-      "region": "Middle East",
-      "date": "2026-11-07",
-      "url": "https://iranelecshow.com/"
-    },
-    {
-      "name": "EECON 2026 (Brisbane)",
-      "city": "Brisbane",
-      "country": "Australia",
-      "region": "Oceania",
-      "date": "2026-11-10",
-      "url": "https://eecon2026.com.au/"
-    },
-    {
-      "name": "Enlit Europe 2026",
-      "city": "Vienna",
-      "country": "Austria",
-      "region": "Europe",
-      "date": "2026-11-10",
-      "url": "https://www.enlit-europe.com/"
-    },
-    {
-      "name": "NEMA Annual Meeting 2026",
-      "city": "St. Petersburg",
-      "country": "USA",
-      "region": "Americas",
-      "date": "2026-11-10",
-      "url": "https://www.makeitelectric.org/meetings-events/"
-    },
-    {
-      "name": "VDE Hochspannungstechnik 2026",
-      "city": "Berlin",
-      "country": "Germany",
-      "region": "Europe",
-      "date": "2026-11-10",
-      "url": "https://www.vde-hochspannungstechnik.de/"
-    },
-    {
-      "name": "Expo Eléctrica y Solar Norte 2026 (Monterrey)",
-      "city": "Monterrey",
-      "country": "Mexico",
-      "region": "Americas",
-      "date": "2026-11-11",
-      "url": "https://expoelectrica.com.mx/Es/Evento/-Norte"
-    },
-    {
-      "name": "Power Bangladesh International Expo 2026",
-      "city": "Dhaka",
-      "country": "Bangladesh",
-      "region": "Asia",
-      "date": "2026-11-12",
-      "url": "https://power-bangladesh.com/"
-    },
-    {
-      "name": "Shenzhen Int'l Power Transmission & Control Technology Exhibition 2026 (16th)",
-      "city": "Shenzhen",
-      "country": "China",
-      "region": "Asia",
-      "date": "2026-11-13",
-      "url": "https://www.globalomp.com/expo/26371"
-    },
-    {
-      "name": "CEATI Transmission & Distribution Conference 2026",
-      "city": "Denver",
-      "country": "USA",
-      "region": "Americas",
-      "date": "2026-11-17",
-      "url": "https://www.ceati.com/event/transmission-distribution-conference-2026"
-    },
-    {
-      "name": "ENERGETICS 2026 (Lublin)",
-      "city": "Lublin",
-      "country": "Poland",
-      "region": "Europe",
-      "date": "2026-11-17",
-      "url": "https://energetics.targi.lublin.pl/"
-    },
-    {
-      "name": "MFES 2026 (Moscow) — International Forum Electric Power Grids",
-      "city": "Moscow",
-      "country": "Russia",
-      "region": "Europe",
-      "date": "2026-11-17",
-      "url": "https://expoelectroseti.ru/"
-    },
-    {
-      "name": "Power Transmission & Distribution Tech Expo 2026",
-      "city": "Cologne",
-      "country": "Germany",
-      "region": "Europe",
-      "date": "2026-11-17",
-      "url": "https://www.powertranstech.com/"
-    },
-    {
-      "name": "SIREXE 2026 (Côte d'Ivoire Mining & Energy)",
-      "city": "Abidjan",
-      "country": "Côte d'Ivoire",
-      "region": "Africa",
-      "date": "2026-11-18",
-      "url": "https://www.sirexe.ci/en"
-    },
-    {
-      "name": "World Smart Energy Week Osaka 2026",
-      "city": "Osaka",
-      "country": "Japan",
-      "region": "Asia",
-      "date": "2026-11-18",
-      "url": "https://www.wsew.jp/osaka/en-gb.html"
-    },
-    {
-      "name": "GENERA 2026 (Madrid) — co-located with MATELEC",
-      "city": "Madrid",
-      "country": "Spain",
-      "region": "Europe",
-      "date": "2026-11-24",
-      "url": "https://www.ifema.es/en/genera"
-    },
-    {
-      "name": "MATELEC 2026 (Madrid)",
-      "city": "Madrid",
-      "country": "Spain",
-      "region": "Europe",
-      "date": "2026-11-24",
-      "url": "https://www.ifema.es/en/matelec"
-    },
-    {
-      "name": "Elec Expo 2026 — Morocco (with EneR & Tronica)",
-      "city": "Casablanca",
-      "country": "Morocco",
-      "region": "Africa",
-      "date": "2026-11-25",
-      "url": "https://elec-expo.com/"
-    },
-    {
-      "name": "Power & Energy Ghana Expo 2026",
-      "city": "Accra",
-      "country": "Ghana",
-      "region": "Africa",
-      "date": "2026-12-01",
-      "url": "https://www.powerenergyghana.com/"
-    },
-    {
-      "name": "EP Shanghai 2026 (33rd edition)",
-      "city": "Shanghai",
-      "country": "China",
-      "region": "Asia",
-      "date": "2026-12-03",
-      "url": "https://www.epchinashow.com/"
-    },
-    {
-      "name": "Saudi Smart Grid Conference 2026 (SASG)",
+      "name": "Saudi Arabia Smart Grid Conference 2026 (SASG 26, 14th edition)",
       "city": "Riyadh",
       "country": "Saudi Arabia",
       "region": "Middle East",
       "date": "2026-12-14",
-      "url": "https://saudi-sg.com/"
+      "url": "https://saudi-sg.com/?utm_source=transformerpath"
     },
     {
       "name": "ENEX 2027 (Tokyo) — Global Environment & Energy Exhibition",
@@ -2777,7 +2259,15 @@
       "country": "Japan",
       "region": "Asia",
       "date": "2026-12-16",
-      "url": "https://en.www.low-cf.jp/east/"
+      "url": "https://en.www.low-cf.jp/east/en/outline.html"
+    },
+    {
+      "name": "Doble Life of a Transformer Seminar 2027",
+      "city": "",
+      "country": "",
+      "region": "",
+      "date": "2027-01-11",
+      "url": "https://www.doble.com/event/2027-life-of-a-transformer-seminar/?utm_source=transformerpath"
     },
     {
       "name": "World Future Energy Summit 2027 (WFES)",
@@ -2801,7 +2291,7 @@
       "country": "USA",
       "region": "Americas",
       "date": "2027-01-18",
-      "url": "https://www.powergen.com/"
+      "url": "https://www.powergen.com/?utm_source=transformerpath"
     },
     {
       "name": "Electricity Eurasia 2027",
@@ -2812,12 +2302,52 @@
       "url": "https://www.expointurkey.org/electricity-eurasia-2027"
     },
     {
+      "name": "ELECS KOREA 2027",
+      "city": "Seoul",
+      "country": "South Korea",
+      "region": "Asia",
+      "date": "2027-02-02",
+      "url": "https://elecskorea.org/fairDash.do?hl=ENG"
+    },
+    {
+      "name": "Korea Smart Grid Expo 2027",
+      "city": "Seoul",
+      "country": "South Korea",
+      "region": "Asia",
+      "date": "2027-02-02",
+      "url": "https://ksgw.or.kr/"
+    },
+    {
+      "name": "Asset Maintenance Strategies: Turning Test Data and Online Monitoring into Condition-Based Maintenance",
+      "city": "Online",
+      "country": "",
+      "region": "Global",
+      "date": "2027-02-09",
+      "url": "https://www.dynamicratings.com/resource-library/webinars/?utm_source=transformerpath"
+    },
+    {
+      "name": "Intersolar & Energy Storage North America 2027",
+      "city": "San Diego",
+      "country": "USA",
+      "region": "Americas",
+      "date": "2027-02-09",
+      "url": "https://www.iesna.com/flagship/"
+    },
+    {
       "name": "NRECA PowerXchange & TechAdvantage 2027",
       "city": "San Diego",
       "country": "USA",
       "region": "Americas",
       "date": "2027-02-14",
       "url": "https://www.cooperative.com/conferences-education/meetings/techadvantage/"
+    },
+    {
+      "name": "OMICRON Energy Forum 2027",
+      "city": "Houston",
+      "country": "USA",
+      "region": "Americas",
+      "date": "2027-02-16",
+      "url": "https://events.omicronenergy.com/website/20283/?utm_source=transformerpath"
     },
     {
       "name": "E-world Energy & Water 2027",
@@ -2849,7 +2379,15 @@
       "country": "India",
       "region": "Asia",
       "date": "2027-02-20",
-      "url": "https://elecrama.com/"
+      "url": "https://elecrama.com/visitors/?utm_source=transformerpath"
+    },
+    {
+      "name": "Power & Energy Africa Ethiopia 2027",
+      "city": "Addis Ababa",
+      "country": "Ethiopia",
+      "region": "Africa",
+      "date": "2027-02-24",
+      "url": "https://powerenergy.expogr.com/"
     },
     {
       "name": "DISTRIBUTECH International 2027",
@@ -2857,7 +2395,7 @@
       "country": "USA",
       "region": "Americas",
       "date": "2027-03-01",
-      "url": "https://www.distributech.com/"
+      "url": "https://www.distributech.com/?utm_source=transformerpath"
     },
     {
       "name": "IET ACDC Global 2027 (Glasgow) — 25th AC & DC Power Transmission",
@@ -2900,6 +2438,14 @@
       "url": "https://www.messe-stuttgart.de/eltefa/en/"
     },
     {
+      "name": "STEP 2027 — Power Transformers Seminar",
+      "city": "Medellín",
+      "country": "Colombia",
+      "region": "Latin America",
+      "date": "2027-03-03",
+      "url": "https://step-latam.com/en/"
+    },
+    {
       "name": "IEEE APEC 2027 (New Orleans)",
       "city": "New Orleans",
       "country": "USA",
@@ -2940,12 +2486,28 @@
       "url": "https://www.bvv.cz/en/amper/"
     },
     {
+      "name": "Solar & Storage Live Africa 2027",
+      "city": "Johannesburg",
+      "country": "South Africa",
+      "region": "Africa",
+      "date": "2027-03-16",
+      "url": "https://www.terrapinn.com/exhibition/solar-storage-live-africa/index.stm"
+    },
+    {
       "name": "Coiltech Deutschland 2027",
-      "city": "Augsburg (Munich area)",
+      "city": "Augsburg",
       "country": "Germany",
       "region": "Europe",
       "date": "2027-03-17",
-      "url": "https://www.coiltech.de/"
+      "url": "https://www.coiltech.de/?utm_source=transformerpath"
+    },
+    {
+      "name": "PhilEnergy 2027",
+      "city": "Manila",
+      "country": "Philippines",
+      "region": "Asia",
+      "date": "2027-03-17",
+      "url": "https://www.philenergyexpo.com/about-philenergy/"
     },
     {
       "name": "2027 International Conference of Doble Clients",
@@ -2954,6 +2516,14 @@
       "region": "Americas",
       "date": "2027-03-21",
       "url": "https://www.doble.com/event/2027-international-conference-of-doble-clients/"
+    },
+    {
+      "name": "Iraq Energy Expo & Conference 2027",
+      "city": "Baghdad",
+      "country": "Iraq",
+      "region": "Middle East",
+      "date": "2027-03-22",
+      "url": "https://elec-fair.com/"
     },
     {
       "name": "World Smart Energy Week Tokyo (Spring) 2027",
@@ -2970,6 +2540,22 @@
       "region": "Africa",
       "date": "2027-03-30",
       "url": "https://www.egypes.com/"
+    },
+    {
+      "name": "IEEE PES Transformers Committee — Spring 2027",
+      "city": "Oklahoma City",
+      "country": "USA",
+      "region": "Americas",
+      "date": "2027-04-04",
+      "url": "https://www.transformerscommittee.org/?utm_source=transformerpath"
+    },
+    {
+      "name": "IEEE PES Switchgear Committee Spring Meeting 2027",
+      "city": "Orlando",
+      "country": "USA",
+      "region": "Americas",
+      "date": "2027-04-04",
+      "url": "https://ewh.ieee.org/soc/pes/switchgear/meetings/meetings.html"
     },
     {
       "name": "TESS 2027 (India Smart Utility Week)",
@@ -2996,6 +2582,22 @@
       "url": "https://www.renwex.ru/"
     },
     {
+      "name": "Wire Eurasia 2027",
+      "city": "Istanbul",
+      "country": "Turkey",
+      "region": "Europe",
+      "date": "2027-04-07",
+      "url": "https://www.wire-eurasia.com/en/Exhibit/Facts_Figures"
+    },
+    {
+      "name": "MEICA Expo 2027",
+      "city": "Kuwait City",
+      "country": "Kuwait",
+      "region": "Middle East",
+      "date": "2027-04-13",
+      "url": "https://meicaexpo.com/?utm_source=transformerpath"
+    },
+    {
       "name": "Smart Energy Indonesia 2027",
       "city": "Jakarta",
       "country": "Indonesia",
@@ -3020,6 +2622,14 @@
       "url": "https://www.etg-kongress.com/"
     },
     {
+      "name": "Oman Sustainability Week 2027",
+      "city": "Muscat",
+      "country": "Oman",
+      "region": "Middle East",
+      "date": "2027-04-26",
+      "url": "https://omansustainabilityweek.com/?utm_source=transformerpath"
+    },
+    {
       "name": "Oman Petroleum & Energy Show (OPES) 2027",
       "city": "Muscat",
       "country": "Oman",
@@ -3028,12 +2638,20 @@
       "url": "https://omanpetroleumandenergyshow.com/home"
     },
     {
+      "name": "World Energy Congress 2027",
+      "city": "Riyadh",
+      "country": "Saudi Arabia",
+      "region": "Middle East",
+      "date": "2027-04-26",
+      "url": "https://worldenergycongress.org/?utm_source=transformerpath"
+    },
+    {
       "name": "CIGRE International Symposium Heidelberg 2027",
       "city": "Heidelberg",
       "country": "Germany",
       "region": "Europe",
       "date": "2027-04-27",
-      "url": "https://www.cigresymposium2027.de/"
+      "url": "https://www.cigresymposium2027.de/?utm_source=transformerpath"
     },
     {
       "name": "CWIEME Berlin 2027",
@@ -3042,14 +2660,6 @@
       "region": "Europe",
       "date": "2027-04-27",
       "url": "https://berlin.cwiemeevents.com/"
-    },
-    {
-      "name": "Wire Eurasia 2027",
-      "city": "Istanbul",
-      "country": "Turkey",
-      "region": "Europe",
-      "date": "2027-04-28",
-      "url": "https://www.wire-eurasia.com/"
     },
     {
       "name": "Enlit Africa 2027",
@@ -3073,7 +2683,7 @@
       "country": "UAE",
       "region": "Middle East",
       "date": "2027-05-11",
-      "url": "https://www.middleeast-energy.com/"
+      "url": "https://www.middleeast-energy.com/en/home.html?utm_source=transformerpath"
     },
     {
       "name": "Intersolar & ees Middle East 2027",
@@ -3108,12 +2718,20 @@
       "url": "https://power-uzbekistan.uz/"
     },
     {
-      "name": "Oman Sustainability Week 2027",
-      "city": "Muscat",
-      "country": "Oman",
-      "region": "Middle East",
-      "date": "2027-04-26",
-      "url": "https://omansustainabilityweek.com/?utm_source=transformerpath"
+      "name": "FEEX 2027",
+      "city": "Hanoi",
+      "country": "Vietnam",
+      "region": "Asia",
+      "date": "2027-05-13",
+      "url": "https://feexpo.com.vn/en/trang-chu-feex-2027/"
+    },
+    {
+      "name": "Solar & Storage Live Philippines 2027",
+      "city": "Manila",
+      "country": "Philippines",
+      "region": "Asia",
+      "date": "2027-05-18",
+      "url": "https://www.terrapinn.com/exhibition/solar-storage-live-philippines/index.stm"
     },
     {
       "name": "Power & Utilities India 2027",
@@ -3140,6 +2758,14 @@
       "url": "https://www.utilityweeklive.co.uk/"
     },
     {
+      "name": "Expo Eléctrica Internacional 2027",
+      "city": "Mexico City",
+      "country": "Mexico",
+      "region": "Americas",
+      "date": "2027-05-25",
+      "url": "https://expoelectrica.com.mx/En/Event/Internacional"
+    },
+    {
       "name": "JECA FAIR 2027 (Osaka) — Kansai edition",
       "city": "Osaka",
       "country": "Japan",
@@ -3156,12 +2782,36 @@
       "url": "https://www.japanenergyevent.com/"
     },
     {
+      "name": "Global Energy Exhibition & Congress Vietnam 2027",
+      "city": "Hanoi",
+      "country": "Vietnam",
+      "region": "Asia",
+      "date": "2027-05-26",
+      "url": "https://www.globalenergyvietnam.com/"
+    },
+    {
       "name": "TENAGA EXPO & FORUM 2027",
       "city": "Kuala Lumpur",
       "country": "Malaysia",
       "region": "Asia",
       "date": "2027-06-02",
       "url": "https://www.tenagaexpo.com/"
+    },
+    {
+      "name": "Caspian Power 2027",
+      "city": "Baku",
+      "country": "Azerbaijan",
+      "region": "Eurasia",
+      "date": "2027-06-02",
+      "url": "https://caspianpower.az/"
+    },
+    {
+      "name": "Malaysia Power & Electricity Expo 2027",
+      "city": "Kuala Lumpur",
+      "country": "Malaysia",
+      "region": "Asia",
+      "date": "2027-06-02",
+      "url": "https://www.power-electricity.com/malaysia"
     },
     {
       "name": "ePower 2027 (27th edition)",
@@ -3180,12 +2830,44 @@
       "url": "https://www.elektro-expo.ru/en/"
     },
     {
+      "name": "Hydrogen and Carbon Capture Technology Expo MENA 2027",
+      "city": "Abu Dhabi",
+      "country": "UAE",
+      "region": "Middle East",
+      "date": "2027-06-08",
+      "url": "https://www.hydrogenccs-menaexpo.com/?utm_source=transformerpath"
+    },
+    {
+      "name": "EM-Power Europe 2027",
+      "city": "Munich",
+      "country": "Germany",
+      "region": "Europe",
+      "date": "2027-06-08",
+      "url": "https://www.thesmartere.de/"
+    },
+    {
+      "name": "Intersolar Europe 2027",
+      "city": "Munich",
+      "country": "Germany",
+      "region": "Europe",
+      "date": "2027-06-08",
+      "url": "https://www.thesmartere.de/"
+    },
+    {
+      "name": "ees Europe 2027",
+      "city": "Munich",
+      "country": "Germany",
+      "region": "Europe",
+      "date": "2027-06-08",
+      "url": "https://www.thesmartere.de/"
+    },
+    {
       "name": "CIRED 2027",
       "city": "Stockholm",
       "country": "Sweden",
       "region": "Europe",
       "date": "2027-06-14",
-      "url": "https://www.cired.net/"
+      "url": "https://2027.cired.net/?utm_source=transformerpath"
     },
     {
       "name": "EEI Annual Meeting 2027",
@@ -3197,11 +2879,19 @@
     },
     {
       "name": "Coiltech North America 2027",
-      "city": "Novi (Detroit)",
+      "city": "Novi (Detroit area)",
       "country": "USA",
       "region": "Americas",
       "date": "2027-06-16",
-      "url": "https://www.coiltech.us/"
+      "url": "https://www.coiltech.us/?utm_source=transformerpath"
+    },
+    {
+      "name": "Power & Energy Kenya 2027",
+      "city": "Nairobi",
+      "country": "Kenya",
+      "region": "Africa",
+      "date": "2027-06-16",
+      "url": "https://expogr.com/kenyaenergy/"
     },
     {
       "name": "Australian Energy Week 2027",
@@ -3210,6 +2900,14 @@
       "region": "Oceania",
       "date": "2027-06-21",
       "url": "https://www.energyweek.com.au/"
+    },
+    {
+      "name": "eltec 2027",
+      "city": "Nuremberg",
+      "country": "Germany",
+      "region": "Europe",
+      "date": "2027-06-22",
+      "url": "http://www.eltec-messe.de/"
     },
     {
       "name": "CWIEME Shanghai 2027",
@@ -3228,6 +2926,14 @@
       "url": "https://entechhanoi.vn/en/home/"
     },
     {
+      "name": "The smarter E Summit Chile 2027",
+      "city": "Antofagasta",
+      "country": "Chile",
+      "region": "Americas",
+      "date": "2027-06-30",
+      "url": "https://www.intersolar.mx/news/the-smarter-e-summit-chile-launched-in-antofagasta-chile"
+    },
+    {
       "name": "ASEAN Sustainable Energy Week (ASEW) 2027",
       "city": "Bangkok",
       "country": "Thailand",
@@ -3242,6 +2948,14 @@
       "region": "Asia",
       "date": "2027-07-14",
       "url": "https://tf.jma.or.jp/en/index.html"
+    },
+    {
+      "name": "Vietnam ETE & Greenergy Expo 2027",
+      "city": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "region": "Asia",
+      "date": "2027-07-21",
+      "url": "https://vietnam-ete.com.vn/en/"
     },
     {
       "name": "IEEE PES General Meeting 2027",
@@ -3300,6 +3014,14 @@
       "url": "https://elecxpo.com"
     },
     {
+      "name": "ENERGETAB 2027 (Bielsko-Biała) — Poland's flagship power fair",
+      "city": "Bielsko-Biała",
+      "country": "Poland",
+      "region": "Europe",
+      "date": "2027-09-14",
+      "url": "https://energetab.pl/"
+    },
+    {
       "name": "FIEE Smart Future 2027 (São Paulo)",
       "city": "São Paulo",
       "country": "Brazil",
@@ -3316,12 +3038,28 @@
       "url": "https://www.cigre-exhibition.com/canada2027/"
     },
     {
-      "name": "Coiltech Italia 2027 (18th edition)",
+      "name": "Coiltech Italia 2027",
       "city": "Pordenone",
       "country": "Italy",
       "region": "Europe",
       "date": "2027-09-22",
-      "url": "https://www.coiltech.it/"
+      "url": "https://www.coiltech.it/?utm_source=transformerpath"
+    },
+    {
+      "name": "Transformer Life Management (TLM) Conference 2027",
+      "city": "Celle",
+      "country": "Germany",
+      "region": "Europe",
+      "date": "2027-09-28",
+      "url": "https://tlm-konferenz.de/"
+    },
+    {
+      "name": "Vietnam ETE Hanoi 2027",
+      "city": "Hanoi",
+      "country": "Vietnam",
+      "region": "Asia",
+      "date": "2027-10-07",
+      "url": "https://vietnam-ete.com.vn/en/"
     },
     {
       "name": "Power Transmission & Distribution Tech Expo 2027",
@@ -3340,12 +3078,12 @@
       "url": "https://www.wetex.ae/"
     },
     {
-      "name": "Enlit Europe 2027",
-      "city": "TBC",
-      "country": "Europe",
-      "region": "Europe",
-      "date": "2027-10-26",
-      "url": "https://www.enlit-europe.com/"
+      "name": "Powerexpo Almaty 2027",
+      "city": "Almaty",
+      "country": "Kazakhstan",
+      "region": "Asia",
+      "date": "2027-10-20",
+      "url": "https://powerexpo.kz/en/exhibition/about-the-exhibition"
     },
     {
       "name": "All-Energy Australia 2027 (Melbourne)",
@@ -3394,6 +3132,14 @@
       "region": "Asia",
       "date": "2027-11-08",
       "url": "https://www.cigre.org/GB/events/cigre-symposia"
+    },
+    {
+      "name": "Enlit Europe 2027",
+      "city": "Paris",
+      "country": "France",
+      "region": "Europe",
+      "date": "2027-11-16",
+      "url": "https://www.enlit.world/enlit-europe/about"
     },
     {
       "name": "Trafotech Global 2027 (IEEMA)",

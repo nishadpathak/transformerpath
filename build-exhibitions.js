@@ -58,7 +58,7 @@ const cards = upcoming.map((ev) => {
     ' · Visitors: ' + esc(ev.stats && ev.stats.visitors && ev.stats.visitors.value != null ? ev.stats.visitors.value : nullText()) + '</p>' +
     '<a class="btn btn-outline btn-sm" href="events/' + esc(ev.series_slug || ev.id) + '/">Series hub</a> ' +
     (ev.official_url ? '<a class="btn btn-amber btn-sm" href="' + esc(ev.official_url) + '">Official site</a>' : '') +
-    (allowsCalendar(ev) && ev.city ? tpAff.calendarLinks({ slug: ev.series_slug || ev.id, city: ev.city, checkIn: ev.start, checkOut: ev.end, disclosureHref: 'affiliate-disclosure.html' }) : '') +
+    tpAff.calendarLinks({ slug: ev.id, city: ev.city, country: ev.country, checkIn: ev.start, checkOut: ev.end, today: TODAY, confirmed: allowsCalendar(ev), online: ev.type === 'webinar' || /online/i.test(ev.city || '') || /online/i.test(ev.venue || ''), pageHref: 'events/' + ev.id + '/', disclosureHref: 'affiliate-disclosure.html' }) +
     '</div>';
 }).join('\n');
 
@@ -76,6 +76,6 @@ const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta cha
   '<p>Featured Exhibitor is planned at $399 per event; checkout is not open.</p>' +
   paidListings.featuredExhibitorInquiryHtml({ className: 'btn btn-outline btn-sm' }) +
   cards +
-  '</main>\n' + FOOT + '\n</body></html>';
-fs.writeFileSync('exhibitions.html', html);
+  '</main>\n' + FOOT + '\n<script src="tp-affiliate.js" defer></script>\n</body></html>';
+fs.writeFileSync('exhibitions.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
 console.log('exhibitions view: ' + rows.length + ' (' + upcoming.length + ' upcoming)');

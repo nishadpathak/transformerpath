@@ -298,10 +298,10 @@ function renderEvents(html) {
       <p style="color:var(--muted); font-size:.92rem; margin-bottom:10px">${esc(ev.d)}</p>
       <div style="display:flex; gap:8px; flex-wrap:wrap">
         ${ev.u ? `<a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">Official site →</a>` : '<span>Official site: Not yet published by organiser</span>'}
-        ${eventHref(ev, { fallbackListing: false }) ? `<a class="btn btn-outline btn-sm" href="${esc(eventHref(ev, { fallbackListing: false }))}">Event page →</a>` : ''}
+        ${eventHref(ev, { fallbackListing: false, preferDated: true }) ? `<a class="btn btn-outline btn-sm" href="${esc(eventHref(ev, { fallbackListing: false, preferDated: true }))}">Event page →</a>` : ''}
         <a class="btn btn-outline btn-sm" href="${esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a>
-        ${trav ? tpAff.calendarLinks({ slug: resolveEventSlug(ev.n) || ev.n, city: ev.c, checkIn: ev.s, checkOut: ev.e, disclosureHref: 'affiliate-disclosure.html' }) : ''}
-        ${icsHref(ev) ? `<a class="btn btn-outline btn-sm" data-aff="calendar" data-ev="${esc(ev.n)}" href="${esc(icsHref(ev))}">📅 Add</a>` : ''}
+        ${tpAff.calendarLinks({ slug: ev.id, city: ev.c, country: ev.co, checkIn: ev.s, checkOut: ev.e, today: TODAY, confirmed: trav, online: listingGroup(ev) === 'webinar' || /online/i.test(ev.c || '') || /online/i.test(ev.v || ''), pageHref: 'events/' + ev.id + '/', disclosureHref: 'affiliate-disclosure.html' })}
+        ${icsHref(ev) ? `<a class="btn btn-outline btn-sm" data-aff="calendar" data-ev="${esc(ev.n)}" href="${esc(icsHref(ev))}" download="${esc(ev.id)}.ics">📅 Add</a>` : ''}
       </div>
     </div>`;
   }
@@ -345,6 +345,23 @@ function renderEvents(html) {
   // Synchronize client-side EVENTS array and event-page slug map
   html = html.replace(/const EVENT_PAGES\s*=\s*\{[\s\S]*?\};/m, 'const EVENT_PAGES = ' + JSON.stringify(eventPageMap()) + ';');
   html = html.replace(/const EVENTS\s*=\s*\[[\s\S]*?\];/m, 'const EVENTS = ' + JSON.stringify(EVENTS) + ';');
+  const travelRows = {};
+  EVENTS.forEach(function (ev) {
+    const row = tpAff.calendarLinks({
+      slug: ev.id,
+      city: ev.c || ev.city,
+      country: ev.co || ev.country,
+      checkIn: ev.s || ev.start,
+      checkOut: ev.e || ev.end,
+      today: TODAY,
+      confirmed: allowsCalendar(ev) && isTravelSafe(resolveStatus(ev, { today: TODAY })),
+      online: ev.type === 'webinar' || /online/i.test(ev.c || ev.city || '') || /online/i.test(ev.v || ev.venue || ''),
+      pageHref: 'events/' + ev.id + '/',
+      disclosureHref: 'affiliate-disclosure.html',
+    });
+    if (row) travelRows[ev.id] = row;
+  });
+  html = html.replace('const TP_TRAVEL_ROWS = {};', 'const TP_TRAVEL_ROWS = ' + JSON.stringify(travelRows) + ';');
 
   const past = EVENTS.filter((ev) => ev.end && ev.end < TODAY && ev.research_status !== 'REJECTED_NO_EVIDENCE').slice(-30).reverse();
   const pastHtml = past.map((ev) => {
@@ -353,7 +370,7 @@ function renderEvents(html) {
   }).join('\n');
   html = injectById(html, 'pastGrid', pastHtml);
 
-  return { page: html, records: list.length };
+  return { page: require('./lib/shadow-asset-paths').rootAbsoluteAssets(html), records: list.length };
 }
 
 /* ------------------------------------------------------------------ *
@@ -968,7 +985,10 @@ for (const [file, fn, label] of jobs) {
   try { html = fs.readFileSync(file, 'utf8'); } catch (e) { console.error('!! read ' + file + ' failed: ' + e.message); continue; }
   try {
     const out = fn(html);
-    fs.writeFileSync(file, out.page, 'utf8');
+    const page = require('./lib/shadow-asset-paths').isShadowPage(file)
+      ? require('./lib/shadow-asset-paths').rootAbsoluteAssets(out.page)
+      : out.page;
+    fs.writeFileSync(file, page, 'utf8');
     console.log('OK  ' + file.padEnd(18) + ' pre-rendered ' + String(out.records).padStart(6) + ' records');
   } catch (e) {
     console.error('!! ' + file + ' failed: ' + e.message + '\n   ' + (e.stack || '').split('\n').slice(1, 3).join('\n   '));

@@ -296,6 +296,6 @@ console.log('extra utility listings:', extraUtilities.length);
     blocks +
     '<p style="font-size:.8rem;color:var(--muted);margin-top:22px">Profiles are informational and compiled from public utility / operator filings and announcements; coverage grows with the grid census. Report a <a href="mailto:hello@transformerpath.com?subject=Utilities%20correction" style="color:var(--accent)">correction</a>.</p>' +
     '</main>\n' + FOOT + '\n<script src="analytics.js" defer></script>\n</body>\n</html>';
-  fs.writeFileSync('utilities.html', html);
+  fs.writeFileSync('utilities.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('utilities.html wrote (worldwide index, ' + utilityCount + ' profiles / ' + Object.keys(grouped).length + ' regions)');
 })();

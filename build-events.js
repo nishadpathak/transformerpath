@@ -53,12 +53,17 @@ const ALL = (CANON.canonical_editions || []).map((e) => {
 
 function isPast(ev) { return !!(ev.end && ev.end < TODAY); }
 function travelBlock(ev) {
-  if (!allowsCalendar(ev) || !ev.city) return '';
+  const online = ev.type === 'webinar' || /online/i.test(ev.city || '') || /online/i.test(ev.venue || '');
   return tpAff.eventWidgets({
-    slug: ev.series_slug || ev.id,
+    slug: ev.id,
     city: ev.city,
+    country: ev.country,
     checkIn: ev.start,
     checkOut: ev.end,
+    today: TODAY,
+    confirmed: allowsCalendar(ev),
+    online: online,
+    past: isPast(ev),
     prefix: '../../',
     disclosureHref: '../../affiliate-disclosure.html',
   });
@@ -108,7 +113,9 @@ function directorySection(ev) {
     return '<li>' + link + booth + '</li>';
   }).join('');
   const source = httpHref(block.source_url);
-  return '<h2' + (ev.id === 'ep-shanghai-2026' ? ' id="ep-shanghai-exhibitors"' : '') + '>' + esc(block.section) + '</h2><ul>' + items + '</ul>' +
+  let heading = block.section;
+  if (ev.id === 'ep-shanghai-2026' && isPast(ev) && heading === 'Exhibiting at EP Shanghai 2026') heading = 'Exhibited at EP Shanghai 2026';
+  return '<h2' + (ev.id === 'ep-shanghai-2026' ? ' id="ep-shanghai-exhibitors"' : '') + '>' + esc(heading) + '</h2><ul>' + items + '</ul>' +
     (source ? '<p><a href="' + esc(source) + '" rel="noopener">Source: event organiser</a></p>' : '');
 }
 function exhibitorHtml(ev) {
@@ -374,7 +381,7 @@ Object.keys(groups).forEach((slug) => {
       '<span><b>Organiser</b> ' + esc(ev.organiser || nullText()) + '</span>' +
       hoursHtml(ev) + attendanceHtml(ev) + '</div>' +
       (ev.official_url ? '<p><a href="' + esc(ev.official_url) + '">Official site</a></p>' : '<p>Official site: ' + esc(nullText()) + '</p>') +
-      (allowsCalendar(ev) && ev.end >= TODAY ? '<p><a href="../../events/ics/' + esc(ev.id) + '.ics">Add to calendar</a></p>' : '') +
+      (allowsCalendar(ev) && ev.end >= TODAY ? '<p><a href="../../events/ics/' + esc(ev.id) + '.ics" download="' + esc(ev.id) + '.ics">Add to calendar</a></p>' : '') +
       travelBlock(ev) + visitorGuideBlock(ev) +
       '<p>' + esc(ev.description || '') + '</p>' +
       notesHtml(ev) +
@@ -428,7 +435,7 @@ if (!SERIES_FILTER.length) {
 const eventsHub = fs.readFileSync('events.html', 'utf8');
 const eventsSpotlight = enlit.applyEnlitRegistration(
   applyEventVisitorSpotlight(eventsHub, byId['ep-shanghai-2026']), byId['enlit-europe-2027'], TODAY);
-if (eventsSpotlight !== eventsHub) fs.writeFileSync('events.html', eventsSpotlight);
+if (eventsSpotlight !== eventsHub) fs.writeFileSync('events.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(eventsSpotlight));
 /* Calendars: CONFIRMED upcoming only. */
 fs.mkdirSync('events/ics', { recursive: true });
 confirmedUpcoming.forEach((ev) => {

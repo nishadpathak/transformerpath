@@ -283,13 +283,10 @@
         "products": [
           "PT"
         ],
-        "status": "OPERATIONAL",
-        "source": "TransformerPath deep-research (independently sourced factory record)",
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:siemens-energy:weiz-styria",
-        "brand_slug": "siemens-energy",
-        "produces": "phase-shifting transformers",
-        "source_url": "https://www.siemens-energy.com",
-        "claim_type": "INDEPENDENTLY_SOURCED"
+        "brand_slug": "siemens-energy"
       },
       {
         "name": "Siemens Energy Kft (Budapest Transformer Factory)",
@@ -509,13 +506,10 @@
           "PT",
           "DT"
         ],
-        "status": "OPERATIONAL",
-        "source": "TransformerPath deep-research (independently sourced factory record)",
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:prolec-ge:apodaca-nuevo-leon",
-        "brand_slug": "prolec-ge",
-        "produces": "power transformers",
-        "source_url": "https://www.prolec.energy",
-        "claim_type": "INDEPENDENTLY_SOURCED"
+        "brand_slug": "prolec-ge"
       },
       {
         "name": "Prolec GE Brasil",
@@ -527,13 +521,10 @@
           "PT",
           "DT"
         ],
-        "status": "OPERATIONAL",
-        "source": "TransformerPath deep-research (independently sourced factory record)",
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:prolec-ge:canoas-rs",
-        "brand_slug": "prolec-ge",
-        "produces": "transformers 60-1000 MVA up to 800 kV + shunt reactors",
-        "source_url": "https://www.prolec.energy",
-        "claim_type": "INDEPENDENTLY_SOURCED"
+        "brand_slug": "prolec-ge"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -831,13 +822,10 @@
         "products": [
           "PT"
         ],
-        "status": "OPERATIONAL",
-        "source": "TransformerPath deep-research (independently sourced factory record)",
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:hd-hyundai-electric:montgomery-al",
-        "brand_slug": "hd-hyundai-electric",
-        "produces": "power transformers (2nd 765 kV-class plant groundbroken 2026)",
-        "source_url": "https://www.hd-hyundaielectric.com/",
-        "claim_type": "COMPANY_REPORTED"
+        "brand_slug": "hd-hyundai-electric"
       },
       {
         "name": "HD Hyundai Electric",
@@ -850,13 +838,10 @@
           "DT",
           "DRY"
         ],
-        "status": "OPERATIONAL",
-        "source": "TransformerPath deep-research (independently sourced factory record)",
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:hd-hyundai-electric:ulsan",
-        "brand_slug": "hd-hyundai-electric",
-        "produces": "power transformers",
-        "source_url": "https://www.hd-hyundaielectric.com/",
-        "claim_type": "COMPANY_REPORTED"
+        "brand_slug": "hd-hyundai-electric"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -937,47 +922,6 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:green-transfo:kocaeli-cay-rova",
         "brand_slug": "green-transfo"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Tesar (R&S Group)",
-    "url": "https://the-rsgroup.com",
-    "slug": "tesar-rands-group",
-    "siteCount": 2,
-    "sites": [
-      {
-        "name": "Rauscher & Stoecklin (R&S Group)",
-        "city": "Sissach, Basel-Landschaft",
-        "country": "Switzerland",
-        "region": "Europe",
-        "url": "https://the-rsgroup.com",
-        "products": [
-          "DT",
-          "DRY",
-          "IT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:tesar-rands-group:sissach-basel-landschaft",
-        "brand_slug": "tesar-rands-group"
-      },
-      {
-        "name": "Tesar (R&S Group)",
-        "city": "Subbiano (Arezzo)",
-        "country": "Italy",
-        "region": "Europe",
-        "url": "https://the-rsgroup.com",
-        "products": [
-          "DT",
-          "DRY"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:tesar-rands-group:subbiano-arezzo",
-        "brand_slug": "tesar-rands-group"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -1728,13 +1672,13 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Niagara Power Transformer",
+    "brand": "Niagara Transformer",
     "url": "https://www.niagaratransformer.com/",
-    "slug": "niagara-power-transformer",
+    "slug": "niagara-transformer",
     "siteCount": 1,
     "sites": [
       {
-        "name": "Niagara Power Transformer",
+        "name": "Niagara Transformer",
         "city": "Buffalo, NY",
         "country": "USA",
         "region": "North America",
@@ -1744,8 +1688,8 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:niagara-power-transformer:buffalo-ny",
-        "brand_slug": "niagara-power-transformer"
+        "facility_id": "fac:niagara-transformer:buffalo-ny",
+        "brand_slug": "niagara-transformer"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -1924,6 +1868,54 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "R.E. Uptegraff Mfg",
+    "url": "https://www.uptegraff.com/",
+    "slug": "r-e-uptegraff-mfg",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "R.E. Uptegraff Mfg",
+        "city": "Scottdale, PA",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://www.uptegraff.com/",
+        "products": [
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:r-e-uptegraff-mfg:scottdale-pa",
+        "brand_slug": "r-e-uptegraff-mfg"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Resolute Grid",
+    "url": "https://resolutegrid.com",
+    "slug": "resolute-grid",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Resolute Grid",
+        "city": "Texas",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://resolutegrid.com",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:resolute-grid:texas",
+        "brand_slug": "resolute-grid"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Schneider Electric / Square D",
     "url": "https://www.se.com/us/",
     "slug": "schneider-electric-square-d",
@@ -2090,10 +2082,13 @@
           "DT",
           "DRY"
         ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
+        "status": "OPERATIONAL",
+        "source": "TransformerPath deep-research (independently sourced factory record)",
         "facility_id": "fac:virginia-transformer-corp:roanoke-va",
-        "brand_slug": "virginia-transformer-corp"
+        "brand_slug": "virginia-transformer-corp",
+        "produces": "—",
+        "source_url": "https://www.vatransformer.com/about-us/",
+        "claim_type": "INDEPENDENTLY_SOURCED"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -2241,6 +2236,116 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:ctm-magnetics:usa",
         "brand_slug": "ctm-magnetics"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Houston Transformer Company",
+    "url": "https://houstontransformer.com",
+    "slug": "houston-transformer-company",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Houston Transformer Company",
+        "city": "Houston",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://houstontransformer.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:houston-transformer-company:houston",
+        "brand_slug": "houston-transformer-company"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Acutran Transformers",
+    "url": "https://acutran.com",
+    "slug": "acutran-transformers",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Acutran Transformers",
+        "city": "—",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://acutran.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:acutran-transformers:",
+        "brand_slug": "acutran-transformers"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "SGB-USA",
+    "url": "https://sgbusa.com",
+    "slug": "sgb-usa",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "SGB-USA",
+        "city": "—",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://sgbusa.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sgb-usa:",
+        "brand_slug": "sgb-usa"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Mag-Tran",
+    "url": "https://www.mag-tran.com",
+    "slug": "mag-tran",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Mag-Tran",
+        "city": "—",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://www.mag-tran.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:mag-tran:",
+        "brand_slug": "mag-tran"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Texas Transformers and Equipment",
+    "url": "https://www.txtransformers.com/",
+    "slug": "texas-transformers-and-equipment",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Texas Transformers and Equipment",
+        "city": "Dallas",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://www.txtransformers.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:texas-transformers-and-equipment:dallas",
+        "brand_slug": "texas-transformers-and-equipment"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -2487,6 +2592,28 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:partner-technologies:regina-sk",
         "brand_slug": "partner-technologies"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Atlas Transformer",
+    "url": "https://atlastransformer.com",
+    "slug": "atlas-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Atlas Transformer",
+        "city": "—",
+        "country": "Canada",
+        "region": "North America",
+        "url": "https://atlastransformer.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:atlas-transformer:",
+        "brand_slug": "atlas-transformer"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -2989,31 +3116,6 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Refortrafo",
-    "url": "https://www.refortrafo.com.br",
-    "slug": "refortrafo",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Refortrafo",
-        "city": "São Carlos, SP",
-        "country": "Brazil",
-        "region": "Latin America",
-        "url": "https://www.refortrafo.com.br",
-        "products": [
-          "PT",
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:refortrafo:sao-carlos-sp",
-        "brand_slug": "refortrafo"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
     "brand": "Romagnole",
     "url": "https://www.romagnole.com.br/en/sobre-nos/",
     "slug": "romagnole",
@@ -3082,6 +3184,30 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:trael-transformadores:cuiaba-mt",
         "brand_slug": "trael-transformadores"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Trafotaipu",
+    "url": "https://trafotaipu.com.br/",
+    "slug": "trafotaipu",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Trafotaipu",
+        "city": "Cajamar, São Paulo",
+        "country": "Brazil",
+        "region": "Latin America",
+        "url": "https://trafotaipu.com.br/",
+        "products": [
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:trafotaipu:cajamar-sao-paulo",
+        "brand_slug": "trafotaipu"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -3231,6 +3357,31 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:wise-transformadores:jaragua-do-sul-sc",
         "brand_slug": "wise-transformadores"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "ITAM – Indústria de Transformadores Amazonas Ltda.",
+    "url": "https://www.itam.com.br/",
+    "slug": "itam-industria-de-transformadores-amazonas-ltda",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "ITAM – Indústria de Transformadores Amazonas Ltda.",
+        "city": "Manaus",
+        "country": "Brazil",
+        "region": "Latin America",
+        "url": "https://www.itam.com.br/",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:itam-industria-de-transformadores-amazonas-ltda:manaus",
+        "brand_slug": "itam-industria-de-transformadores-amazonas-ltda"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -3574,6 +3725,28 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:vasile-and-cia:pilar-buenos-aires",
         "brand_slug": "vasile-and-cia"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Miron",
+    "url": "https://miron.com.ar",
+    "slug": "miron",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Miron",
+        "city": "General Rodríguez",
+        "country": "Argentina",
+        "region": "Latin America",
+        "url": "https://miron.com.ar",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:miron:general-rodriguez",
+        "brand_slug": "miron"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -4066,6 +4239,50 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:electro-industrial-solutions-s-a-c-elinsa:callao-lima",
         "brand_slug": "electro-industrial-solutions-s-a-c-elinsa"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "ITESA",
+    "url": "https://www.itesa.com.pe",
+    "slug": "itesa",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "ITESA",
+        "city": "—",
+        "country": "Peru",
+        "region": "Latin America",
+        "url": "https://www.itesa.com.pe",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:itesa:",
+        "brand_slug": "itesa"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "CEA Compañía Electro Andina",
+    "url": "https://cea.com.pe",
+    "slug": "cea-compania-electro-andina",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "CEA Compañía Electro Andina",
+        "city": "—",
+        "country": "Peru",
+        "region": "Latin America",
+        "url": "https://cea.com.pe",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:cea-compania-electro-andina:",
+        "brand_slug": "cea-compania-electro-andina"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -4652,6 +4869,31 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Transformadores Paraguay S.A. (TRAFOPAR)",
+    "url": "http://www.trafopar.com.py/",
+    "slug": "transformadores-paraguay-s-a-trafopar",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Transformadores Paraguay S.A. (TRAFOPAR)",
+        "city": "Asuncion / Fernando de la Mora",
+        "country": "Paraguay",
+        "region": "Latin America",
+        "url": "http://www.trafopar.com.py/",
+        "products": [
+          "DT",
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:transformadores-paraguay-s-a-trafopar:asuncion-fernando-de-la-mora",
+        "brand_slug": "transformadores-paraguay-s-a-trafopar"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Transformadores Itaipu S.A.",
     "url": "http://www.trafotaipu.com.py/",
     "slug": "transformadores-itaipu-s-a",
@@ -4718,6 +4960,28 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:record-electric-s-a-e-c-a-division-transformadores:asuncion",
         "brand_slug": "record-electric-s-a-e-c-a-division-transformadores"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Trafosur",
+    "url": "https://www.trafosur.com.py",
+    "slug": "trafosur",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Trafosur",
+        "city": "—",
+        "country": "Paraguay",
+        "region": "Latin America",
+        "url": "https://www.trafosur.com.py",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:trafosur:",
+        "brand_slug": "trafosur"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -5656,6 +5920,52 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "HTT Hochspannungstechnik und Transformatorbau",
+    "url": "https://htt-trafo.de",
+    "slug": "htt-hochspannungstechnik-und-transformatorbau",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "HTT Hochspannungstechnik und Transformatorbau",
+        "city": "—",
+        "country": "Germany",
+        "region": "Europe",
+        "url": "https://htt-trafo.de",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:htt-hochspannungstechnik-und-transformatorbau:",
+        "brand_slug": "htt-hochspannungstechnik-und-transformatorbau"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "RITZ Instrument Transformers",
+    "url": "https://ritz-international.com",
+    "slug": "ritz-instrument-transformers",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "RITZ Instrument Transformers",
+        "city": "—",
+        "country": "Germany",
+        "region": "Europe",
+        "url": "https://ritz-international.com",
+        "products": [
+          "IT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:ritz-instrument-transformers:",
+        "brand_slug": "ritz-instrument-transformers"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "IEO Transformatoren",
     "url": "https://www.ieotrafo.com",
     "slug": "ieo-transformatoren",
@@ -5802,6 +6112,30 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "ELEQ",
+    "url": "https://www.eleq.com",
+    "slug": "eleq",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "ELEQ",
+        "city": "—",
+        "country": "Netherlands",
+        "region": "Europe",
+        "url": "https://www.eleq.com",
+        "products": [
+          "IT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:eleq:",
+        "brand_slug": "eleq"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "EREA Energy Engineering",
     "url": "https://erea.be",
     "slug": "erea-energy-engineering",
@@ -5926,6 +6260,32 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Rauscher & Stoecklin (R&S Group)",
+    "url": "https://the-rsgroup.com",
+    "slug": "rauscher-and-stoecklin-rands-group",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Rauscher & Stoecklin (R&S Group)",
+        "city": "Sissach, Basel-Landschaft",
+        "country": "Switzerland",
+        "region": "Europe",
+        "url": "https://the-rsgroup.com",
+        "products": [
+          "DT",
+          "DRY",
+          "IT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:rauscher-and-stoecklin-rands-group:sissach-basel-landschaft",
+        "brand_slug": "rauscher-and-stoecklin-rands-group"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Trasfor (ABB)",
     "url": "https://www.trasfor.ch",
     "slug": "trasfor-abb",
@@ -5944,6 +6304,30 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:trasfor-abb:lugano",
         "brand_slug": "trasfor-abb"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "PFIFFNER Group",
+    "url": "https://www.pfiffner-group.com",
+    "slug": "pfiffner-group",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "PFIFFNER Group",
+        "city": "—",
+        "country": "Switzerland",
+        "region": "Europe",
+        "url": "https://www.pfiffner-group.com",
+        "products": [
+          "IT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:pfiffner-group:",
+        "brand_slug": "pfiffner-group"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -6421,6 +6805,94 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Tesar S.r.l.",
+    "url": "https://the-rsgroup.com/tesar/",
+    "slug": "tesar-s-r-l",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Tesar S.r.l.",
+        "city": "—",
+        "country": "Italy",
+        "region": "Europe",
+        "url": "https://the-rsgroup.com/tesar/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:tesar-s-r-l:",
+        "brand_slug": "tesar-s-r-l"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Trasf Eco",
+    "url": "https://www.trasfeco.it",
+    "slug": "trasf-eco",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Trasf Eco",
+        "city": "—",
+        "country": "Italy",
+        "region": "Europe",
+        "url": "https://www.trasfeco.it",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:trasf-eco:",
+        "brand_slug": "trasf-eco"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "C.E.M. Industrial Transformers",
+    "url": "https://www.cemengineering.it",
+    "slug": "c-e-m-industrial-transformers",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "C.E.M. Industrial Transformers",
+        "city": "Cologno al Serio",
+        "country": "Italy",
+        "region": "Europe",
+        "url": "https://www.cemengineering.it",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:c-e-m-industrial-transformers:cologno-al-serio",
+        "brand_slug": "c-e-m-industrial-transformers"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Ottavi Trasformatori",
+    "url": "https://www.ottavitrasformatori.it",
+    "slug": "ottavi-trasformatori",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Ottavi Trasformatori",
+        "city": "Perugia",
+        "country": "Italy",
+        "region": "Europe",
+        "url": "https://www.ottavitrasformatori.it",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:ottavi-trasformatori:perugia",
+        "brand_slug": "ottavi-trasformatori"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Arteche",
     "url": "https://www.arteche.com/",
     "slug": "arteche",
@@ -6590,6 +7062,50 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:transformadores-ges:zaragoza",
         "brand_slug": "transformadores-ges"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "FARAMAX",
+    "url": "https://www.faramax.com",
+    "slug": "faramax",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "FARAMAX",
+        "city": "—",
+        "country": "Spain",
+        "region": "Europe",
+        "url": "https://www.faramax.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:faramax:",
+        "brand_slug": "faramax"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "EREMU Transformers",
+    "url": "https://www.eremu.es",
+    "slug": "eremu-transformers",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "EREMU Transformers",
+        "city": "Astigarraga",
+        "country": "Spain",
+        "region": "Europe",
+        "url": "https://www.eremu.es",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:eremu-transformers:astigarraga",
+        "brand_slug": "eremu-transformers"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -7132,6 +7648,28 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:zrew-transformatory-rands-group:odz",
         "brand_slug": "zrew-transformatory-rands-group"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "MEFTA GREEN TRANSFO ENERGY POLAND SP. Z O.O.",
+    "url": "https://mefta.pl/en",
+    "slug": "mefta-green-transfo-energy-poland-sp-z-o-o",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "MEFTA GREEN TRANSFO ENERGY POLAND SP. Z O.O.",
+        "city": "Mikołów",
+        "country": "Poland",
+        "region": "Europe",
+        "url": "https://mefta.pl/en",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:mefta-green-transfo-energy-poland-sp-z-o-o:miko-ow",
+        "brand_slug": "mefta-green-transfo-energy-poland-sp-z-o-o"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -8149,6 +8687,28 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Comel Belgrade",
+    "url": "https://comel.rs",
+    "slug": "comel-belgrade",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Comel Belgrade",
+        "city": "Belgrade",
+        "country": "Serbia",
+        "region": "Europe",
+        "url": "https://comel.rs",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:comel-belgrade:belgrade",
+        "brand_slug": "comel-belgrade"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "EMO Ohrid (EMO Transformatori)",
     "url": "https://www.emo.com.mk",
     "slug": "emo-ohrid-emo-transformatori",
@@ -8865,6 +9425,31 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Bey Trafo",
+    "url": "https://www.beytrafo.com.tr",
+    "slug": "bey-trafo",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Bey Trafo",
+        "city": "Şanlıurfa (Eyyübiye)",
+        "country": "Türkiye",
+        "region": "Eurasia",
+        "url": "https://www.beytrafo.com.tr",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:bey-trafo:sanl-urfa-eyyubiye",
+        "brand_slug": "bey-trafo"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Datsan Transformer",
     "url": "https://www.datsan.com.tr",
     "slug": "datsan-transformer",
@@ -9417,6 +10002,53 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:ulusoy-elektrik-eaton:ankara",
         "brand_slug": "ulusoy-elektrik-eaton"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "ALCE Elektrik",
+    "url": "https://www.alce-elektrik.com",
+    "slug": "alce-elektrik",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "ALCE Elektrik",
+        "city": "—",
+        "country": "Türkiye",
+        "region": "Eurasia",
+        "url": "https://www.alce-elektrik.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:alce-elektrik:",
+        "brand_slug": "alce-elektrik"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Energoin Trafo",
+    "url": "https://energointrafo.com/",
+    "slug": "energoin-trafo",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Energoin Trafo",
+        "city": "Başiskele, Kocaeli",
+        "country": "Türkiye",
+        "region": "Eurasia",
+        "url": "https://energointrafo.com/",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:energoin-trafo:basiskele-kocaeli",
+        "brand_slug": "energoin-trafo"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -10147,6 +10779,28 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Federal Transformers Company LLC",
+    "url": "https://federaltransformers.com/",
+    "slug": "federal-transformers-company-llc",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Federal Transformers Company LLC",
+        "city": "—",
+        "country": "UAE",
+        "region": "Middle East",
+        "url": "https://federaltransformers.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:federal-transformers-company-llc:",
+        "brand_slug": "federal-transformers-company-llc"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Al Sraiya Transformers & Electrical Switchgear",
     "url": "https://www.alsraiyagroup.com/",
     "slug": "al-sraiya-transformers-and-electrical-switchgear",
@@ -10629,6 +11283,30 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:kian-transfo:tehran",
         "brand_slug": "kian-transfo"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Niroo Transfo",
+    "url": "https://nirootransfo.com/en",
+    "slug": "niroo-transfo",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Niroo Transfo",
+        "city": "Tehran",
+        "country": "Iran",
+        "region": "Middle East",
+        "url": "https://nirootransfo.com/en",
+        "products": [
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:niroo-transfo:tehran",
+        "brand_slug": "niroo-transfo"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -11265,6 +11943,28 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:drytech-armature-winding-transformers:benoni-gauteng",
         "brand_slug": "drytech-armature-winding-transformers"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Matlakse",
+    "url": "https://www.matlakse.co.za",
+    "slug": "matlakse",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Matlakse",
+        "city": "Bloemfontein",
+        "country": "South Africa",
+        "region": "Africa",
+        "url": "https://www.matlakse.co.za",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:matlakse:bloemfontein",
+        "brand_slug": "matlakse"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -12103,6 +12803,28 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Tunisie Transformateurs",
+    "url": "https://tunisie-transformateurs.com",
+    "slug": "tunisie-transformateurs",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Tunisie Transformateurs",
+        "city": "—",
+        "country": "Tunisia",
+        "region": "Africa",
+        "url": "https://tunisie-transformateurs.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:tunisie-transformateurs:",
+        "brand_slug": "tunisie-transformateurs"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Abay Transformers",
     "url": "https://advertiseethiopianbusiness.com/listing/abay-transformers-plc/",
     "slug": "abay-transformers",
@@ -12242,6 +12964,28 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:maru-metal-industry-and-transformer-manufacturing:addis-ababa",
         "brand_slug": "maru-metal-industry-and-transformer-manufacturing"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Wagwago Electric",
+    "url": "https://wagwagoelectric.com",
+    "slug": "wagwago-electric",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Wagwago Electric",
+        "city": "—",
+        "country": "Ethiopia",
+        "region": "Africa",
+        "url": "https://wagwagoelectric.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:wagwago-electric:",
+        "brand_slug": "wagwago-electric"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -12442,6 +13186,28 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "GEC Zimbabwe",
+    "url": "https://www.gec.co.zw",
+    "slug": "gec-zimbabwe",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "GEC Zimbabwe",
+        "city": "Harare",
+        "country": "Zimbabwe",
+        "region": "Africa",
+        "url": "https://www.gec.co.zw",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:gec-zimbabwe:harare",
+        "brand_slug": "gec-zimbabwe"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "ABC Transformers",
     "url": "https://www.abctransformers.in",
     "slug": "abc-transformers",
@@ -12449,7 +13215,7 @@
     "sites": [
       {
         "name": "ABC Transformers",
-        "city": "Faridabad / UP",
+        "city": "Noida, Uttar Pradesh",
         "country": "India",
         "region": "South Asia",
         "url": "https://www.abctransformers.in",
@@ -12458,7 +13224,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:abc-transformers:faridabad-up",
+        "facility_id": "fac:abc-transformers:noida-uttar-pradesh",
         "brand_slug": "abc-transformers"
       }
     ],
@@ -12727,13 +13493,10 @@
           "DT",
           "DRY"
         ],
-        "status": "OPERATIONAL",
-        "source": "TransformerPath deep-research (independently sourced factory record)",
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:cg-power-and-industrial-solutions:mumbai-bhopal",
-        "brand_slug": "cg-power-and-industrial-solutions",
-        "produces": "power transformers",
-        "source_url": "https://www.cgglobal.com/",
-        "claim_type": "COMPANY_REPORTED"
+        "brand_slug": "cg-power-and-industrial-solutions"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -13893,6 +14656,30 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Sandas & Co",
+    "url": "https://sandasindia.com/",
+    "slug": "sandas-and-co",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Sandas & Co",
+        "city": "Kolkata",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://sandasindia.com/",
+        "products": [
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sandas-and-co:kolkata",
+        "brand_slug": "sandas-and-co"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Savio Transformers",
     "url": "https://www.saviotransformers.com",
     "slug": "savio-transformers",
@@ -13905,7 +14692,8 @@
         "region": "South Asia",
         "url": "https://www.saviotransformers.com",
         "products": [
-          "DT"
+          "DT",
+          "IT"
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
@@ -14113,6 +14901,31 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Star Delta Transformers Ltd",
+    "url": "https://www.stardeltatransformers.com/",
+    "slug": "star-delta-transformers-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Star Delta Transformers Ltd",
+        "city": "Bhopal, Madhya Pradesh",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://www.stardeltatransformers.com/",
+        "products": [
+          "DT",
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:star-delta-transformers-ltd:bhopal-madhya-pradesh",
+        "brand_slug": "star-delta-transformers-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Sudhir Power",
     "url": "https://www.sudhirpower.com",
     "slug": "sudhir-power",
@@ -14274,7 +15087,8 @@
         "url": "https://www.telawne.com",
         "products": [
           "PT",
-          "DT"
+          "DT",
+          "DRY"
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
@@ -15376,6 +16190,30 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "I.P.L Products",
+    "url": "https://iplproducts.com/",
+    "slug": "i-p-l-products",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "I.P.L Products",
+        "city": "Chennai",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://iplproducts.com/",
+        "products": [
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:i-p-l-products:chennai",
+        "brand_slug": "i-p-l-products"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "JDS Transformers Industries Pvt Ltd",
     "url": "https://www.jdstransformers.com",
     "slug": "jds-transformers-industries-pvt-ltd",
@@ -16251,6 +17089,186 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Hyosung T & D India Pvt Ltd",
+    "url": "https://www.hyosungtndindia.in/",
+    "slug": "hyosung-t-and-d-india-pvt-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Hyosung T & D India Pvt Ltd",
+        "city": "—",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://www.hyosungtndindia.in/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hyosung-t-and-d-india-pvt-ltd:",
+        "brand_slug": "hyosung-t-and-d-india-pvt-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "SGB Transformers India Pvt Ltd",
+    "url": "https://www.sgb-smit.com/sgb-smit-group/locations/india-chennai-sgb-transformers-india-pvt-ltd",
+    "slug": "sgb-transformers-india-pvt-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "SGB Transformers India Pvt Ltd",
+        "city": "—",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://www.sgb-smit.com/sgb-smit-group/locations/india-chennai-sgb-transformers-india-pvt-ltd",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sgb-transformers-india-pvt-ltd:",
+        "brand_slug": "sgb-transformers-india-pvt-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "SUNRISE TRANSFORMER MANUFACTURER PRIVATE LIMITED",
+    "url": "https://sunrisetransformer.com",
+    "slug": "sunrise-transformer-manufacturer-private-limited",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "SUNRISE TRANSFORMER MANUFACTURER PRIVATE LIMITED",
+        "city": "—",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://sunrisetransformer.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sunrise-transformer-manufacturer-private-limited:",
+        "brand_slug": "sunrise-transformer-manufacturer-private-limited"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "SB Electrotech",
+    "url": "https://www.sbelectrotech.com",
+    "slug": "sb-electrotech",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "SB Electrotech",
+        "city": "—",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://www.sbelectrotech.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sb-electrotech:",
+        "brand_slug": "sb-electrotech"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Hind Rectifiers (Hirect)",
+    "url": "https://hirect.com",
+    "slug": "hind-rectifiers-hirect",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Hind Rectifiers (Hirect)",
+        "city": "—",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://hirect.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hind-rectifiers-hirect:",
+        "brand_slug": "hind-rectifiers-hirect"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jindal Rectifiers",
+    "url": "https://www.jindalrectifiers.in",
+    "slug": "jindal-rectifiers",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jindal Rectifiers",
+        "city": "Faridabad",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://www.jindalrectifiers.in",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jindal-rectifiers:faridabad",
+        "brand_slug": "jindal-rectifiers"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Quality Power Electrical Equipments Ltd.",
+    "url": "https://qualitypower.com",
+    "slug": "quality-power-electrical-equipments-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Quality Power Electrical Equipments Ltd.",
+        "city": "Sangli, Maharashtra",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://qualitypower.com",
+        "products": [
+          "SR",
+          "TX",
+          "IT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:quality-power-electrical-equipments-ltd:sangli-maharashtra",
+        "brand_slug": "quality-power-electrical-equipments-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "PVJ Power Solutions Pvt. Ltd.",
+    "url": "https://www.pvjpower.in/",
+    "slug": "pvj-power-solutions-pvt-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "PVJ Power Solutions Pvt. Ltd.",
+        "city": "Nalagarh",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://www.pvjpower.in/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:pvj-power-solutions-pvt-ltd:nalagarh",
+        "brand_slug": "pvj-power-solutions-pvt-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Albario Engineering (GRIT)",
     "url": "https://gritlimited.com",
     "slug": "albario-engineering-grit",
@@ -16323,6 +17341,31 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Siemens Pakistan",
+    "url": "https://www.siemens.com/pk/en/home.html",
+    "slug": "siemens-pakistan",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Siemens Pakistan",
+        "city": "Lahore",
+        "country": "Pakistan",
+        "region": "South Asia",
+        "url": "https://www.siemens.com/pk/en/home.html",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:siemens-pakistan:lahore",
+        "brand_slug": "siemens-pakistan"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Trafo Link",
     "url": "https://www.trafolink.pk",
     "slug": "trafo-link",
@@ -16366,6 +17409,52 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:transfopower-industries:lahore",
         "brand_slug": "transfopower-industries"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Hammad Engineering",
+    "url": "https://hammadengineering.com",
+    "slug": "hammad-engineering",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Hammad Engineering",
+        "city": "—",
+        "country": "Pakistan",
+        "region": "South Asia",
+        "url": "https://hammadengineering.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hammad-engineering:",
+        "brand_slug": "hammad-engineering"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Metelx Technologies",
+    "url": "https://www.metelx.com",
+    "slug": "metelx-technologies",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Metelx Technologies",
+        "city": "—",
+        "country": "Pakistan",
+        "region": "South Asia",
+        "url": "https://www.metelx.com",
+        "products": [
+          "IT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:metelx-technologies:",
+        "brand_slug": "metelx-technologies"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -16421,6 +17510,55 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Powerade Technology",
+    "url": "http://www.powerade.com.bd/",
+    "slug": "powerade-technology",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Powerade Technology",
+        "city": "Dhaka",
+        "country": "Bangladesh",
+        "region": "South Asia",
+        "url": "http://www.powerade.com.bd/",
+        "products": [
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:powerade-technology:dhaka",
+        "brand_slug": "powerade-technology"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Sylvan Technologies Ltd (STL)",
+    "url": "https://www.sylvantechltd.com/",
+    "slug": "sylvan-technologies-ltd-stl",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Sylvan Technologies Ltd (STL)",
+        "city": "Dhaka",
+        "country": "Bangladesh",
+        "region": "South Asia",
+        "url": "https://www.sylvantechltd.com/",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sylvan-technologies-ltd-stl:dhaka",
+        "brand_slug": "sylvan-technologies-ltd-stl"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Transpower Engineering",
     "url": "https://www.transpowerbd.com",
     "slug": "transpower-engineering",
@@ -16439,6 +17577,28 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:transpower-engineering:dhaka",
         "brand_slug": "transpower-engineering"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Vicar Electricals",
+    "url": "https://vicar.com.bd",
+    "slug": "vicar-electricals",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Vicar Electricals",
+        "city": "Ghatail, Tangail",
+        "country": "Bangladesh",
+        "region": "South Asia",
+        "url": "https://vicar.com.bd",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:vicar-electricals:ghatail-tangail",
+        "brand_slug": "vicar-electricals"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -17407,7 +18567,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:hainan-jinpan-jinpan-group-guilin-yangzhou:haikou",
+        "facility_id": "fac:jinpan-smart-grid-jst:haikou-hainan",
         "brand_slug": "jinpan-smart-grid-jst"
       }
     ],
@@ -18301,6 +19461,1403 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "NINGBO TIAN'AN SMART GRID TECHNOLOGY CO., LTD.",
+    "url": "http://en.cntaz.com/",
+    "slug": "ningbo-tian-an-smart-grid-technology-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "NINGBO TIAN'AN SMART GRID TECHNOLOGY CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://en.cntaz.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:ningbo-tian-an-smart-grid-technology-co-ltd:",
+        "brand_slug": "ningbo-tian-an-smart-grid-technology-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "ABB (China) Co., LTD",
+    "url": "https://global.abb",
+    "slug": "abb-china-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "ABB (China) Co., LTD",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://global.abb",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:abb-china-co-ltd:",
+        "brand_slug": "abb-china-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "BEIERBIAN GROUP CO., LTD.",
+    "url": "https://www.chbebpower.com/",
+    "slug": "beierbian-group-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "BEIERBIAN GROUP CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.chbebpower.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:beierbian-group-co-ltd:",
+        "brand_slug": "beierbian-group-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "DALIAN FENGHERILI ELECTRIC CO., LTD.",
+    "url": "https://www.fhrldq.com/",
+    "slug": "dalian-fengherili-electric-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "DALIAN FENGHERILI ELECTRIC CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.fhrldq.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:dalian-fengherili-electric-co-ltd:",
+        "brand_slug": "dalian-fengherili-electric-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Farady Electric Co.,Ltd.",
+    "url": "https://en.farady.cn/",
+    "slug": "farady-electric-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Farady Electric Co.,Ltd.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://en.farady.cn/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:farady-electric-co-ltd:",
+        "brand_slug": "farady-electric-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "GONGXIN ELECTRIC POWER TECHNOLOGY CO., LTD.",
+    "url": "https://conso.cn/",
+    "slug": "gongxin-electric-power-technology-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "GONGXIN ELECTRIC POWER TECHNOLOGY CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://conso.cn/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:gongxin-electric-power-technology-co-ltd:",
+        "brand_slug": "gongxin-electric-power-technology-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Guangxi Liuzhou Special Transformer Co., Ltd.",
+    "url": "http://www.lztb.com/",
+    "slug": "guangxi-liuzhou-special-transformer-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Guangxi Liuzhou Special Transformer Co., Ltd.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://www.lztb.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:guangxi-liuzhou-special-transformer-co-ltd:",
+        "brand_slug": "guangxi-liuzhou-special-transformer-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Guangxi Mingdian Electric Co., Ltd.",
+    "url": "https://gxmdglobal.com/",
+    "slug": "guangxi-mingdian-electric-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Guangxi Mingdian Electric Co., Ltd.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://gxmdglobal.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:guangxi-mingdian-electric-co-ltd:",
+        "brand_slug": "guangxi-mingdian-electric-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Hebei Ansheng Electric Power Equipment Co., Ltd.",
+    "url": "https://www.anshpower.com/",
+    "slug": "hebei-ansheng-electric-power-equipment-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Hebei Ansheng Electric Power Equipment Co., Ltd.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.anshpower.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hebei-ansheng-electric-power-equipment-co-ltd:",
+        "brand_slug": "hebei-ansheng-electric-power-equipment-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "HENAN TAI LONG POWER EQUIPMENT CO., LTD.",
+    "url": "https://www.tailongtransformer.com/",
+    "slug": "henan-tai-long-power-equipment-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "HENAN TAI LONG POWER EQUIPMENT CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.tailongtransformer.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:henan-tai-long-power-equipment-co-ltd:",
+        "brand_slug": "henan-tai-long-power-equipment-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Hongguang Electrical Group Co., Ltd.",
+    "url": "https://www.hogn.com.cn/",
+    "slug": "hongguang-electrical-group-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Hongguang Electrical Group Co., Ltd.",
+        "city": "Yueqing",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.hogn.com.cn/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hongguang-electrical-group-co-ltd:yueqing",
+        "brand_slug": "hongguang-electrical-group-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "HUNAN HUAXIA TEBIAN CO., LTD.",
+    "url": "https://hxtzbyq.com/",
+    "slug": "hunan-huaxia-tebian-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "HUNAN HUAXIA TEBIAN CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://hxtzbyq.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hunan-huaxia-tebian-co-ltd:",
+        "brand_slug": "hunan-huaxia-tebian-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "JIANGSU KELIDE ELECTRIC CO., LTD.",
+    "url": "http://www.kelidepower.com/",
+    "slug": "jiangsu-kelide-electric-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "JIANGSU KELIDE ELECTRIC CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://www.kelidepower.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangsu-kelide-electric-co-ltd:",
+        "brand_slug": "jiangsu-kelide-electric-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiangsu Shendian Electric Co., Ltd.",
+    "url": "https://www.cnbcsd.com/",
+    "slug": "jiangsu-shendian-electric-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiangsu Shendian Electric Co., Ltd.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.cnbcsd.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangsu-shendian-electric-co-ltd:",
+        "brand_slug": "jiangsu-shendian-electric-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiangsu Tianhua Transformer Co., Ltd.",
+    "url": "https://www.thtransformer.com",
+    "slug": "jiangsu-tianhua-transformer-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiangsu Tianhua Transformer Co., Ltd.",
+        "city": "Xuzhou, Jiangsu",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.thtransformer.com",
+        "products": [
+          "PT",
+          "DT",
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangsu-tianhua-transformer-co-ltd:xuzhou-jiangsu",
+        "brand_slug": "jiangsu-tianhua-transformer-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "JIANGSU XINHONG ELECTRICAL EQUIPMENT CO., LTD.",
+    "url": "https://en.xinhongdianqi.com/",
+    "slug": "jiangsu-xinhong-electrical-equipment-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "JIANGSU XINHONG ELECTRICAL EQUIPMENT CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://en.xinhongdianqi.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangsu-xinhong-electrical-equipment-co-ltd:",
+        "brand_slug": "jiangsu-xinhong-electrical-equipment-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "JIANGXI TRANSFORMER SCIENCE & TECHNOLOGY CO., LTD.",
+    "url": "https://jxtc-transformer.com/",
+    "slug": "jiangxi-transformer-science-and-technology-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "JIANGXI TRANSFORMER SCIENCE & TECHNOLOGY CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://jxtc-transformer.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangxi-transformer-science-and-technology-co-ltd:",
+        "brand_slug": "jiangxi-transformer-science-and-technology-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiangxi Yawei Electric Co.Ltd",
+    "url": "https://cn.cnywdq.com/",
+    "slug": "jiangxi-yawei-electric-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiangxi Yawei Electric Co.Ltd",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://cn.cnywdq.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangxi-yawei-electric-co-ltd:",
+        "brand_slug": "jiangxi-yawei-electric-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "SHAANXI HANZHONG TRANSFORMER CO., LTD.",
+    "url": "https://sec-hb.com/",
+    "slug": "shaanxi-hanzhong-transformer-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "SHAANXI HANZHONG TRANSFORMER CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://sec-hb.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:shaanxi-hanzhong-transformer-co-ltd:",
+        "brand_slug": "shaanxi-hanzhong-transformer-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "SHAANXI QT POWER GROUP CO., LTD.",
+    "url": "https://en.sxqtdl.com/",
+    "slug": "shaanxi-qt-power-group-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "SHAANXI QT POWER GROUP CO., LTD.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://en.sxqtdl.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:shaanxi-qt-power-group-co-ltd:",
+        "brand_slug": "shaanxi-qt-power-group-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Shandong Anxinde Electric Technology Co., Ltd.",
+    "url": "http://www.ansind.cn/",
+    "slug": "shandong-anxinde-electric-technology-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Shandong Anxinde Electric Technology Co., Ltd.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://www.ansind.cn/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:shandong-anxinde-electric-technology-co-ltd:",
+        "brand_slug": "shandong-anxinde-electric-technology-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Zhejiang Jiangshan Hengli Electric Co., Ltd.",
+    "url": "https://www.henlypower.com/",
+    "slug": "zhejiang-jiangshan-hengli-electric-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Zhejiang Jiangshan Hengli Electric Co., Ltd.",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.henlypower.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:zhejiang-jiangshan-hengli-electric-co-ltd:",
+        "brand_slug": "zhejiang-jiangshan-hengli-electric-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "中变集团上海变压器有限公司",
+    "url": "https://www.zbb.cc/",
+    "slug": "",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "中变集团上海变压器有限公司",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.zbb.cc/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac::",
+        "brand_slug": ""
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "江苏恒大变压器有限公司",
+    "url": "http://hdbyq.com/",
+    "slug": "",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "江苏恒大变压器有限公司",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://hdbyq.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac::",
+        "brand_slug": ""
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "浙江川变电气有限公司",
+    "url": "https://www.zjcbin.com/",
+    "slug": "",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "浙江川变电气有限公司",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.zjcbin.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac::",
+        "brand_slug": ""
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "许昌中天宇光电气技术有限公司",
+    "url": "https://www.ztyg.com.cn/",
+    "slug": "",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "许昌中天宇光电气技术有限公司",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.ztyg.com.cn/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac::",
+        "brand_slug": ""
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "TSTY Electric Co., LTD.",
+    "url": "https://www.tstytransformer.com",
+    "slug": "tsty-electric-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "TSTY Electric Co., LTD.",
+        "city": "Jiaxian, Pingdingshan",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.tstytransformer.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:tsty-electric-co-ltd:jiaxian-pingdingshan",
+        "brand_slug": "tsty-electric-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Shenheng Power Equipment",
+    "url": "https://www.shenhengpower.com",
+    "slug": "shenheng-power-equipment",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Shenheng Power Equipment",
+        "city": "Yueqing",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.shenhengpower.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:shenheng-power-equipment:yueqing",
+        "brand_slug": "shenheng-power-equipment"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Xintebian Special Transformer",
+    "url": "https://www.tstrafo.com",
+    "slug": "xintebian-special-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Xintebian Special Transformer",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.tstrafo.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:xintebian-special-transformer:",
+        "brand_slug": "xintebian-special-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Chengdu XD Zhongte Electric",
+    "url": "http://www.cdxdzt.com",
+    "slug": "chengdu-xd-zhongte-electric",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Chengdu XD Zhongte Electric",
+        "city": "Chengdu",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://www.cdxdzt.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:chengdu-xd-zhongte-electric:chengdu",
+        "brand_slug": "chengdu-xd-zhongte-electric"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Chongqing Wangbian Electric",
+    "url": "http://www.cqwjbyq.com",
+    "slug": "chongqing-wangbian-electric",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Chongqing Wangbian Electric",
+        "city": "Chongqing",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://www.cqwjbyq.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:chongqing-wangbian-electric:chongqing",
+        "brand_slug": "chongqing-wangbian-electric"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Hongye Electric Group",
+    "url": "https://transformer-hy.com",
+    "slug": "hongye-electric-group",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Hongye Electric Group",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://transformer-hy.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hongye-electric-group:",
+        "brand_slug": "hongye-electric-group"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiangsu Yangdian Technology",
+    "url": "https://www.jsyddq.cn",
+    "slug": "jiangsu-yangdian-technology",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiangsu Yangdian Technology",
+        "city": "Jiangyan, Taizhou",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.jsyddq.cn",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangsu-yangdian-technology:jiangyan-taizhou",
+        "brand_slug": "jiangsu-yangdian-technology"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Liaoning-EFACEC Electrical Equipment",
+    "url": "https://www.leeec.com",
+    "slug": "liaoning-efacec-electrical-equipment",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Liaoning-EFACEC Electrical Equipment",
+        "city": "Liaoyang",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.leeec.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:liaoning-efacec-electrical-equipment:liaoyang",
+        "brand_slug": "liaoning-efacec-electrical-equipment"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Nanjing Liye Power Transformer",
+    "url": "https://www.china-liye.com",
+    "slug": "nanjing-liye-power-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Nanjing Liye Power Transformer",
+        "city": "Nanjing",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.china-liye.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:nanjing-liye-power-transformer:nanjing",
+        "brand_slug": "nanjing-liye-power-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Baoding Yuanchen Transformer",
+    "url": "https://www.yctransformer.com",
+    "slug": "baoding-yuanchen-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Baoding Yuanchen Transformer",
+        "city": "Baoding",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.yctransformer.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:baoding-yuanchen-transformer:baoding",
+        "brand_slug": "baoding-yuanchen-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Baoding Tianwei Hengtong Electric",
+    "url": "http://en.bdtwht.com",
+    "slug": "baoding-tianwei-hengtong-electric",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Baoding Tianwei Hengtong Electric",
+        "city": "Baoding",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://en.bdtwht.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:baoding-tianwei-hengtong-electric:baoding",
+        "brand_slug": "baoding-tianwei-hengtong-electric"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Beite Transformer",
+    "url": "http://en.btbyq.cn",
+    "slug": "beite-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Beite Transformer",
+        "city": "Yueqing",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://en.btbyq.cn",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:beite-transformer:yueqing",
+        "brand_slug": "beite-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Dalian North Instrument Transformer Group",
+    "url": "https://www.dlbf.com",
+    "slug": "dalian-north-instrument-transformer-group",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Dalian North Instrument Transformer Group",
+        "city": "Dalian",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.dlbf.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:dalian-north-instrument-transformer-group:dalian",
+        "brand_slug": "dalian-north-instrument-transformer-group"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Derui Electric",
+    "url": "https://www.deruielectric.com",
+    "slug": "derui-electric",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Derui Electric",
+        "city": "Yueqing",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.deruielectric.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:derui-electric:yueqing",
+        "brand_slug": "derui-electric"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Sihui Instrument Transformer Works",
+    "url": "https://www.gdshp.com",
+    "slug": "sihui-instrument-transformer-works",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Sihui Instrument Transformer Works",
+        "city": "Sihui",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.gdshp.com",
+        "products": [
+          "IT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sihui-instrument-transformer-works:sihui",
+        "brand_slug": "sihui-instrument-transformer-works"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Henan Weichi Electrical Equipment",
+    "url": "http://en.hnwcdq.com",
+    "slug": "henan-weichi-electrical-equipment",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Henan Weichi Electrical Equipment",
+        "city": "Luoyang",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://en.hnwcdq.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:henan-weichi-electrical-equipment:luoyang",
+        "brand_slug": "henan-weichi-electrical-equipment"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Hongtuo Transformer",
+    "url": "https://en.cnhtbyq.com",
+    "slug": "hongtuo-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Hongtuo Transformer",
+        "city": "Yueqing",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://en.cnhtbyq.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hongtuo-transformer:yueqing",
+        "brand_slug": "hongtuo-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Hubang (SYNO Electric)",
+    "url": "https://www.hubangpower.com",
+    "slug": "hubang-syno-electric",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Hubang (SYNO Electric)",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.hubangpower.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hubang-syno-electric:",
+        "brand_slug": "hubang-syno-electric"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiangsu Hengda Transformer",
+    "url": "https://www.hengdatransformer.com",
+    "slug": "jiangsu-hengda-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiangsu Hengda Transformer",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.hengdatransformer.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangsu-hengda-transformer:",
+        "brand_slug": "jiangsu-hengda-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiangsu Hengtong General Electric",
+    "url": "http://en.hengtongbyq.com",
+    "slug": "jiangsu-hengtong-general-electric",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiangsu Hengtong General Electric",
+        "city": "Xuzhou",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://en.hengtongbyq.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangsu-hengtong-general-electric:xuzhou",
+        "brand_slug": "jiangsu-hengtong-general-electric"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiangsu Huachen Transformer",
+    "url": "https://www.hcbyq.com",
+    "slug": "jiangsu-huachen-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiangsu Huachen Transformer",
+        "city": "Xuzhou",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.hcbyq.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangsu-huachen-transformer:xuzhou",
+        "brand_slug": "jiangsu-huachen-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Ryan Transformers (Jiangsu Ryan Electric)",
+    "url": "https://www.ryantransformers.com",
+    "slug": "ryan-transformers-jiangsu-ryan-electric",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Ryan Transformers (Jiangsu Ryan Electric)",
+        "city": "Haian",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.ryantransformers.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:ryan-transformers-jiangsu-ryan-electric:haian",
+        "brand_slug": "ryan-transformers-jiangsu-ryan-electric"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiangsu VKE Transformer",
+    "url": "https://www.vketransformer.com",
+    "slug": "jiangsu-vke-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiangsu VKE Transformer",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.vketransformer.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangsu-vke-transformer:",
+        "brand_slug": "jiangsu-vke-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiangxi Mingzheng",
+    "url": "https://www.mzdqgroup.com",
+    "slug": "jiangxi-mingzheng",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiangxi Mingzheng",
+        "city": "Chongren",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.mzdqgroup.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangxi-mingzheng:chongren",
+        "brand_slug": "jiangxi-mingzheng"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Luoyang Aisite Transformers",
+    "url": "https://www.aisite-ast.com",
+    "slug": "luoyang-aisite-transformers",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Luoyang Aisite Transformers",
+        "city": "Luoyang",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.aisite-ast.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:luoyang-aisite-transformers:luoyang",
+        "brand_slug": "luoyang-aisite-transformers"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Luoyang Xinghe Special Transformer",
+    "url": "https://en.xinghetb.com",
+    "slug": "luoyang-xinghe-special-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Luoyang Xinghe Special Transformer",
+        "city": "Luoyang",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://en.xinghetb.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:luoyang-xinghe-special-transformer:luoyang",
+        "brand_slug": "luoyang-xinghe-special-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Nantong Longxiang Electrical Equipment",
+    "url": "https://www.ntlxdq.com.cn",
+    "slug": "nantong-longxiang-electrical-equipment",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Nantong Longxiang Electrical Equipment",
+        "city": "Nantong",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.ntlxdq.com.cn",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:nantong-longxiang-electrical-equipment:nantong",
+        "brand_slug": "nantong-longxiang-electrical-equipment"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Sefon Electrical",
+    "url": "https://www.sefon-electric.com",
+    "slug": "sefon-electrical",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Sefon Electrical",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.sefon-electric.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sefon-electrical:",
+        "brand_slug": "sefon-electrical"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Sinopower Transformer (SPT)",
+    "url": "https://www.db-sinopower.com",
+    "slug": "sinopower-transformer-spt",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Sinopower Transformer (SPT)",
+        "city": "Shanghai",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.db-sinopower.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sinopower-transformer-spt:shanghai",
+        "brand_slug": "sinopower-transformer-spt"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Sunyata Power",
+    "url": "https://sunyatapower.com",
+    "slug": "sunyata-power",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Sunyata Power",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://sunyatapower.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sunyata-power:",
+        "brand_slug": "sunyata-power"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiezou Power",
+    "url": "https://www.sgjztransformer.com",
+    "slug": "jiezou-power",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiezou Power",
+        "city": "Suzhou",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.sgjztransformer.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiezou-power:suzhou",
+        "brand_slug": "jiezou-power"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Rockwill",
+    "url": "https://www.rockwill.com",
+    "slug": "rockwill",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Rockwill",
+        "city": "Wenzhou",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.rockwill.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:rockwill:wenzhou",
+        "brand_slug": "rockwill"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "SUVELL",
+    "url": "https://www.suvell.com",
+    "slug": "suvell",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "SUVELL",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.suvell.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:suvell:",
+        "brand_slug": "suvell"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Hairui Electric",
+    "url": "https://hairuielectric.com",
+    "slug": "hairui-electric",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Hairui Electric",
+        "city": "—",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://hairuielectric.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hairui-electric:",
+        "brand_slug": "hairui-electric"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Pearl Electric Co., Ltd.",
+    "url": "https://www.pearltransformer.com",
+    "slug": "pearl-electric-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Pearl Electric Co., Ltd.",
+        "city": "Guangzhou",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.pearltransformer.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:pearl-electric-co-ltd:guangzhou",
+        "brand_slug": "pearl-electric-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "WishPower",
+    "url": "https://www.wishpower.net",
+    "slug": "wishpower",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "WishPower",
+        "city": "Xi'an",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.wishpower.net",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:wishpower:xi-an",
+        "brand_slug": "wishpower"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Henan Sendian Electric Power Equipment Co., Ltd.",
+    "url": "http://www.hnsddl.com/",
+    "slug": "henan-sendian-electric-power-equipment-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Henan Sendian Electric Power Equipment Co., Ltd.",
+        "city": "Xinxiang",
+        "country": "China",
+        "region": "East Asia",
+        "url": "http://www.hnsddl.com/",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:henan-sendian-electric-power-equipment-co-ltd:xinxiang",
+        "brand_slug": "henan-sendian-electric-power-equipment-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Aichi Electric Co., Ltd.",
     "url": "https://www.aichidenki.jp/",
     "slug": "aichi-electric-co-ltd",
@@ -18959,6 +21516,31 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Samil Transformer",
+    "url": "http://samiltr.co.kr/",
+    "slug": "samil-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Samil Transformer",
+        "city": "Eumseong",
+        "country": "South Korea",
+        "region": "East Asia",
+        "url": "http://samiltr.co.kr/",
+        "products": [
+          "DT",
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:samil-transformer:eumseong",
+        "brand_slug": "samil-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Samwon Electric Co., Ltd.",
     "url": "https://www.samwonelec.co.kr/",
     "slug": "samwon-electric-co-ltd",
@@ -19103,6 +21685,28 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:yuseong-kandn:gyeonggi-do-seoul",
         "brand_slug": "yuseong-kandn"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Kukdong Electric Co., Ltd",
+    "url": "http://kukdongelec.com/en/main",
+    "slug": "kukdong-electric-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Kukdong Electric Co., Ltd",
+        "city": "—",
+        "country": "South Korea",
+        "region": "East Asia",
+        "url": "http://kukdongelec.com/en/main",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:kukdong-electric-co-ltd:",
+        "brand_slug": "kukdong-electric-co-ltd"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -20206,6 +22810,28 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Sanaky (Song Hong Viet)",
+    "url": "https://sanaky-vn.com/en/",
+    "slug": "sanaky-song-hong-viet",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Sanaky (Song Hong Viet)",
+        "city": "Kim Thanh, Ninh Binh",
+        "country": "Vietnam",
+        "region": "Southeast Asia",
+        "url": "https://sanaky-vn.com/en/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:sanaky-song-hong-viet:kim-thanh-ninh-binh",
+        "brand_slug": "sanaky-song-hong-viet"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "A Plus Power Solution",
     "url": "https://www.apluspower.com.ph",
     "slug": "a-plus-power-solution",
@@ -21035,6 +23661,338 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:kabel-uganda-power-transformers-ltd:jinja",
         "brand_slug": "kabel-uganda-power-transformers-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Orion Transformers and Electrics",
+    "url": "https://oriontransformers.com",
+    "slug": "orion-transformers-and-electrics",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Orion Transformers and Electrics",
+        "city": "—",
+        "country": "Uganda",
+        "region": "Africa",
+        "url": "https://oriontransformers.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:orion-transformers-and-electrics:",
+        "brand_slug": "orion-transformers-and-electrics"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "I Current Transformer",
+    "url": "https://www.icurrenttransformer.com",
+    "slug": "i-current-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "I Current Transformer",
+        "city": "—",
+        "country": "Hong Kong",
+        "region": "East Asia",
+        "url": "https://www.icurrenttransformer.com",
+        "products": [
+          "IT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:i-current-transformer:",
+        "brand_slug": "i-current-transformer"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Dhinimex",
+    "url": "https://dhinimex.com",
+    "slug": "dhinimex",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Dhinimex",
+        "city": "—",
+        "country": "Cambodia",
+        "region": "Southeast Asia",
+        "url": "https://dhinimex.com",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:dhinimex:",
+        "brand_slug": "dhinimex"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Siemens",
+    "url": "https://www.siemens.com/",
+    "slug": "siemens",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Siemens",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "https://www.siemens.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:siemens:",
+        "brand_slug": "siemens"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "POWER ENGINEERING TRANSFORMATORY",
+    "url": "https://petransformatory.pl/",
+    "slug": "power-engineering-transformatory",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "POWER ENGINEERING TRANSFORMATORY",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "https://petransformatory.pl/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:power-engineering-transformatory:",
+        "brand_slug": "power-engineering-transformatory"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "ABB INDIA LIMITED",
+    "url": "https://www.abb.com/in",
+    "slug": "abb-india-limited",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "ABB INDIA LIMITED",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "https://www.abb.com/in",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:abb-india-limited:",
+        "brand_slug": "abb-india-limited"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "KOTIA TRANSFORMERS PVT LTD",
+    "url": "https://www.kotiatransformers.com/",
+    "slug": "kotia-transformers-pvt-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "KOTIA TRANSFORMERS PVT LTD",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "https://www.kotiatransformers.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:kotia-transformers-pvt-ltd:",
+        "brand_slug": "kotia-transformers-pvt-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "SIEMENS LTD.",
+    "url": "https://www.siemens.com/in/en/company/investor-relations.html",
+    "slug": "siemens-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "SIEMENS LTD.",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "https://www.siemens.com/in/en/company/investor-relations.html",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:siemens-ltd:",
+        "brand_slug": "siemens-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Tesla Transformers (Global) Private Limited",
+    "url": "https://teslatransformersglobal.com/",
+    "slug": "tesla-transformers-global-private-limited",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Tesla Transformers (Global) Private Limited",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "https://teslatransformersglobal.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:tesla-transformers-global-private-limited:",
+        "brand_slug": "tesla-transformers-global-private-limited"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "ABB",
+    "url": "https://www.abb.com/",
+    "slug": "abb",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "ABB",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "https://www.abb.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:abb:",
+        "brand_slug": "abb"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Himag Planar Magnetics Ltd",
+    "url": "https://himag.co.uk/",
+    "slug": "himag-planar-magnetics-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Himag Planar Magnetics Ltd",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "https://himag.co.uk/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:himag-planar-magnetics-ltd:",
+        "brand_slug": "himag-planar-magnetics-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Eaglerise Electric & Electronic (China) Co., Ltd.",
+    "url": "https://www.eaglerise.com/",
+    "slug": "eaglerise-electric-and-electronic-china-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Eaglerise Electric & Electronic (China) Co., Ltd.",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "https://www.eaglerise.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:eaglerise-electric-and-electronic-china-co-ltd:",
+        "brand_slug": "eaglerise-electric-and-electronic-china-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "L&R Electric Group",
+    "url": "https://www.llselectric.com/",
+    "slug": "landr-electric-group",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "L&R Electric Group",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "https://www.llselectric.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:landr-electric-group:",
+        "brand_slug": "landr-electric-group"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Jiangsu LTEC",
+    "url": "http://www.ltec.com.cn/",
+    "slug": "jiangsu-ltec",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Jiangsu LTEC",
+        "city": "—",
+        "country": "—",
+        "region": "",
+        "url": "http://www.ltec.com.cn/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:jiangsu-ltec:",
+        "brand_slug": "jiangsu-ltec"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Transfomax Transformator",
+    "url": "https://www.transfomax.com/",
+    "slug": "transfomax-transformator",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Transfomax Transformator",
+        "city": "Eyyübiye (Şanlıurfa)",
+        "country": "—",
+        "region": "",
+        "url": "https://www.transfomax.com/",
+        "products": [],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:transfomax-transformator:eyyubiye-sanl-urfa",
+        "brand_slug": "transfomax-transformator"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",

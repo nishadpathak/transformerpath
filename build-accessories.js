@@ -97,13 +97,14 @@ function page(s) {
     '<style>.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 90px}.c-wrap h1{font-size:1.8rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem;max-width:760px}.c-wrap h2{font-size:1.25rem;color:var(--ink);margin-top:26px}.c-wrap .evmeta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:var(--muted);margin:6px 0 16px}.c-wrap .evmeta b{color:var(--text)}.c-wrap .tpill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.74rem;color:var(--text);margin:3px 4px 3px 0}.c-wrap ul{padding-left:20px;line-height:1.7}.c-wrap table{width:100%;border-collapse:collapse;margin:10px 0}.c-wrap table th{text-align:left;color:var(--muted);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--border);width:38%}.c-wrap table td{padding:6px 10px;border-bottom:1px solid var(--border);color:var(--text)}</style>' +
     '</head>\n<body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap">' +
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../accessories.html" style="color:var(--accent)">Accessories</a> › ' + esc(s.name) + '</nav>' +
-    '<h1>' + esc(s.name) + (function () { const badge = eventBadges.htmlFor({ slug: slug, name: s.name }); return badge ? ' ' + badge : ''; })() + '</h1>' +
+    '<h1>' + esc(s.name) + '</h1>' +
+    (function () { const badge = eventBadges.htmlFor({ slug: slug, name: s.name }); return badge ? '<p class="profile-events">' + badge + '</p>' : ''; })() +
     (tpmFor(slug) ? '<p style="margin:6px 0 0;font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(tpmFor(slug)) + '">' + esc(tpmFor(slug)) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
     '<div class="evmeta"><span><b>Country</b> ' + esc(s.country) + '</span>' + (s.state ? '<span><b>State</b> ' + esc(s.state) + '</span>' : '') + (s.city ? '<span><b>City</b> ' + esc(s.city) + '</span>' : '') + (s.website ? '<span><a href="' + esc(s.website) + '" target="_blank" rel="noopener" style="color:var(--accent)">Official website ↗</a></span>' : '') + (s.email ? '<span><b>Email</b> ' + esc(s.email) + '</span>' : '') + '</div>' +
     '<p class="lead">' + esc(s.description) + '</p>' +
     (s.event_note && String(s.description || '').indexOf(s.event_note) === -1 ? '<p data-event-note="1">' + esc(s.event_note) + '</p>' : '') +
     require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: s.name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
-    exhibitorTags.block(exhibitorTags.forSlug(slug), { claim: true }) +
+    exhibitorTags.block(exhibitorTags.forSlug(slug), { claim: true, officialWebsite: s.website }) +
     ((s.categories && s.categories.length) ? '<h2>Product categories</h2><div style="margin:4px 0 8px">' + catPills(s.categories) + '</div>' : '') +
     compLinks(s) +
     '<h2>Company record</h2><table>' +
