@@ -97,6 +97,8 @@ const ROOT_JS = [
 const ROOT_OTHER = [
   'robots.txt', 'llms.txt', 'llms-full.txt', 'ads.txt', 'sitemap.xml', 'feed.xml', 'intel-feed.xml',
   'manifest.webmanifest', 'favicon.ico', 'apple-touch-icon.png',
+  // Domain ownership verification for IndexNow; this file is intentionally public.
+  '8a1acb8ee16d233e2e685b47ff637fbe.txt',
   '_redirects', '_headers',
 ];
 

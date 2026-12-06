@@ -540,7 +540,7 @@
       "slug": "barberi-electro"
     },
     {
-      "name": "Baron USA (Baron Purification)",
+      "name": "Baron USA, LLC",
       "country": "USA",
       "state": "Tennessee",
       "city": "Cookeville",
@@ -548,12 +548,7 @@
       "categories": [
         "Oil treatment devices"
       ],
-      "description": "American manufacturer of high-vacuum dielectric oil purifiers, mobile substation oil treatment trailers, and dry-out systems for transformer maintenance contractors and utilities.",
-      "founded_year": 1985,
-      "certifications": [
-        "ISO 9001",
-        "IEEE"
-      ],
+      "description": "Manufacturer of transformer-fluid purification, reclamation and dry-out equipment. Baron also offers training, repair, retrofit and preventative maintenance for oil-processing equipment.",
       "verification_status": "Official Website Checked",
       "verification_date": "2026-09-10",
       "source": "In-repo accessories research (scratch/generate_accessories.js, 2026-09-10). Listed; official website recorded.",
@@ -561,7 +556,12 @@
       "role": "MANUFACTURER",
       "manufacturer_status": "CONFIRMED MANUFACTURER",
       "source_tier": "TIER A",
-      "slug": "baron-usa-baron-purification"
+      "slug": "baron-usa-baron-purification",
+      "legal_note": "Baron USA, LLC supplies transformer-oil processing equipment and supports that equipment with field and workshop services.",
+      "legal_note_source": "https://www.baronusa.com/services",
+      "evidence_source": "Baron USA official services page",
+      "evidence_url": "https://www.baronusa.com/services",
+      "publish_at_slug": true
     },
     {
       "name": "BASF SE",
@@ -1334,7 +1334,7 @@
       "categories": [
         "Tap changers (OLTC / DETC)"
       ],
-      "description": "Sofia manufacturer whose VOLTAP brand (official voltap.com) publishes vacuum, oil and SF6-insulated on-load tap changers sold to transformer OEMs. Listed here for the tap-changer line; Elprom also builds finished transformers.",
+      "description": "VOLTAP is Elprom Heavy Industries’ registered on-load tap-changer brand. This profile covers the tap-changer product line, not the company’s finished-transformer profile.",
       "source": "Official VOLTAP site voltap.com and Elprom tap-changer pages elpromgroup.com (2026-09-13). Listed; official website recorded.",
       "verification_status": "Listed — official website recorded",
       "verification_date": "2026-09-13",
@@ -1357,48 +1357,9 @@
       ],
       "evidence_source": "Elprom Heavy Industries official technical catalogue",
       "slug": "elprom-heavy-industries-voltap",
-      "event_note": "Meet them at CWIEME Berlin 2027, stand 27F02. Meet them at Coiltech Italia 2027, stand 9-E08."
-    },
-    {
-      "name": "Elprom Heavy Industries JSC",
-      "country": "Bulgaria",
-      "state": "Sofia-City",
-      "city": "Sofia",
-      "website": "http://www.elprom-ehi.com",
-      "categories": [
-        "Tap changers (OLTC / DETC)"
-      ],
-      "description": "European manufacturer of on-load tap changers (resistor-type vacuum and oil-break OLTCs) and motor drive units for power transformers up to 400 kV.",
-      "founded_year": 1949,
-      "certifications": [
-        "ISO 9001",
-        "ISO 14001",
-        "IEC 60214-1"
-      ],
-      "verification_status": "Official Website Checked",
-      "verification_date": "2026-09-13",
-      "source": "Deep-research verified manufacturer registry. Official corporate documentation.",
-      "listing_status": "listed",
-      "role": "MANUFACTURER",
-      "manufacturer_status": "CONFIRMED MANUFACTURER",
-      "source_tier": "TIER A",
-      "technology_subtypes": [
-        "Vacuum-type",
-        "Oil-type",
-        "RS series motor drive"
-      ],
-      "mounting_type": [
-        "In-tank"
-      ],
-      "voltage_max_kv": 245,
-      "voltage_evidence_kv": "245 kV (RS series in-tank on-load tap changers)",
-      "max_current_a": 1200,
-      "standards": [
-        "IEC 60214-1",
-        "ISO 9001"
-      ],
-      "evidence_source": "Elprom Heavy Industries technical documentation",
-      "slug": "elprom-heavy-industries-jsc"
+      "event_note": "Meet them at CWIEME Berlin 2027, stand 27F02. Meet them at Coiltech Italia 2027, stand 9-E08.",
+      "legal_note": "VOLTAP is a registered trademark of Elprom Heavy Industries.",
+      "legal_note_source": "https://voltap.com/"
     },
     {
       "name": "EMB GmbH (EBErhard Möbius Elektrotechnische Bauelemente)",
@@ -1646,20 +1607,27 @@
       "categories": [
         "Oil treatment devices"
       ],
-      "description": "Manufacturer of mobile and stationary transformer oil purification, vacuum degassing, and oil regeneration plants that restore dielectric strength and remove acidity.",
+      "description": "Historical GlobeCore catalogues listed a German address in Oldenburg. Current company material identifies Poltava, Ukraine, as the head office and production location. Current activity and legal relationship of the Oldenburg entry are not verified.",
       "founded_year": 1969,
-      "certifications": [
-        "ISO 9001",
-        "CE"
-      ],
-      "verification_status": "Official Website Checked",
+      "verification_status": "Historical source — current operation unconfirmed",
       "verification_date": "2026-09-10",
       "source": "In-repo accessories research (scratch/generate_accessories.js, 2026-09-10). Listed; official website recorded.",
       "listing_status": "listed",
       "role": "MANUFACTURER",
-      "manufacturer_status": "CONFIRMED MANUFACTURER",
-      "source_tier": "TIER A",
-      "slug": "globe-core-gmbh"
+      "manufacturer_status": "UNCONFIRMED",
+      "source_tier": "HISTORICAL",
+      "slug": "globe-core-gmbh",
+      "legal_note": "The historical Oldenburg listing is not evidence of a currently operating German factory. The current GlobeCore profile is listed separately.",
+      "legal_note_sources": [
+        {
+          "label": "Historical Oldenburg catalogue",
+          "url": "https://globecore.com/wp-content/uploads/sites/10/2014/04/TRANSFORMER-OIL-REGENERATION-PLANT-CMM-R2.pdf"
+        },
+        {
+          "label": "Current GlobeCore head office and production",
+          "url": "https://oilregeneration.globecore.com/"
+        }
+      ]
     },
     {
       "name": "H-J Enterprises (The H-J Family of Companies)",
@@ -2575,7 +2543,7 @@
       "slug": "mandi-materials-ltd-midel"
     },
     {
-      "name": "Maschinenfabrik Reinhausen (MR / Reinhausen Group)",
+      "name": "Reinhausen GmbH",
       "country": "Germany",
       "state": "Bavaria",
       "city": "Regensburg",
@@ -2587,7 +2555,7 @@
         "Breathers (silica gel)",
         "Pressure-relief devices"
       ],
-      "description": "The German market leader in on-load and de-energised tap changers (OLTC/DETC) and transformer control/monitoring. The Reinhausen Group also includes the former CEDASPE Italian works in San Giuliano Milanese; porcelain and composite transformer bushings, Buchholz relays and related accessories from that plant are published on reinhausen.com and are listed here under Reinhausen, not as a separate supplier.",
+      "description": "Regensburg-based supplier of on-load and de-energised tap changers and transformer control and monitoring products. MR remains the brand.",
       "founded_year": 1868,
       "certifications": [
         "IEC",
@@ -2615,9 +2583,13 @@
       "voltage_max_kv": 1200,
       "voltage_evidence_kv": "1200 kV (MR VACUTAP & MIP condenser bushings)",
       "max_current_a": 3000,
-      "evidence_source": "Maschinenfabrik Reinhausen product documentation",
+      "evidence_source": "Reinhausen official company and product information",
       "slug": "maschinenfabrik-reinhausen-mr-reinhausen-group",
-      "event_note": "Exhibited at ELECRAMA 2025, stand H14-E1. Meet them at CIRED 2027. Meet them at Coiltech Italia 2027, stand 6-C41."
+      "event_note": "Exhibited at ELECRAMA 2025, stand H14-E1. Meet them at CIRED 2027. Meet them at Coiltech Italia 2027, stand 6-C41.",
+      "canonical_company_name": "Reinhausen GmbH",
+      "legal_note": "Formerly Maschinenfabrik Reinhausen GmbH. The legal name changed on 30 April 2026; MR remains the brand.",
+      "legal_note_source": "https://www.reinhausen.com/newsroom/news/maschinenfabrik-reinhausen-gmbh-renames-to-reinhausen-gmbh",
+      "publish_at_slug": true
     },
     {
       "name": "Megger Group Limited",
@@ -2721,37 +2693,6 @@
       "thickness_range_mm": "Element width 520 mm & 380 mm",
       "evidence_source": "Menk Apparatebau technical product portfolio",
       "slug": "menk-apparatebau-gmbh"
-    },
-    {
-      "name": "MESSKO (MESSKO GmbH)",
-      "country": "Germany",
-      "state": "Hesse",
-      "city": "Oberursel",
-      "website": "https://messko.com",
-      "categories": [
-        "Monitoring / diagnostic devices",
-        "Oil-level indicators",
-        "Buchholz relays",
-        "Temperature indicators"
-      ],
-      "description": "Manufacturer of transformer monitoring and protection products (oil-level/temperature indicators, Buchholz relays); MESSKO GmbH is now an MR (Maschinenfabrik Reinhausen) brand — messko.com redirects to the reinhausen.com portfolio.",
-      "verification_status": "Official Website Checked",
-      "verification_date": "2026-08-31",
-      "role": "MANUFACTURER",
-      "manufacturer_status": "CONFIRMED MANUFACTURER",
-      "source_tier": "TIER A",
-      "product_family": "MESSKO Pointer Thermometers, Oil Level Indicators & Protective Instruments",
-      "technology_subtypes": [
-        "Oil and winding temperature indicators",
-        "Magnetic oil level gauges",
-        "Pressure relief devices"
-      ],
-      "standards": [
-        "DIN EN 50216 series",
-        "IEC 60076-22"
-      ],
-      "evidence_source": "MESSKO Reinhausen product documentation",
-      "slug": "messko-messko-gmbh"
     },
     {
       "name": "MGC Moser-Glaser AG",
@@ -4989,7 +4930,7 @@
       "slug": "von-roll-superior-essex"
     },
     {
-      "name": "Weidmann Electrical Technology (Weidmann Group)",
+      "name": "Weidmann Electrical Technology AG",
       "country": "Switzerland",
       "state": "",
       "city": "Rapperswil",
@@ -5027,7 +4968,10 @@
       "thermal_class": "105°C (Class A) & 120°C (Thermally upgraded)",
       "evidence_source": "Weidmann Electrical Technology AG official datasheets & product manual",
       "slug": "weidmann-electrical-technology-weidmann-group",
-      "event_note": "Exhibited at ELECRAMA 2025, stand H4-B8. Meet them at CWIEME Berlin 2027, stand 27D20."
+      "event_note": "Exhibited at ELECRAMA 2025, stand H4-B8. Meet them at CWIEME Berlin 2027, stand 27D20.",
+      "publish_at_slug": true,
+      "legal_note": "Weidmann Electrical Technology AG lists its corporate headquarters in Rapperswil, Switzerland.",
+      "legal_note_source": "https://www.weidmann-electrical.com/"
     },
     {
       "name": "Wuxi Toly Electric Works Co., Ltd.",
@@ -6278,23 +6222,6 @@
       "slug": "trafo-power-and-electricals-pvt-ltd"
     },
     {
-      "name": "Transformers & Rectifiers (India) Ltd.",
-      "country": "India",
-      "state": "Gujarat",
-      "city": "Ahmedabad",
-      "website": "https://www.transformerindia.com",
-      "categories": [
-        "Transformer Accessories"
-      ],
-      "description": "Listed IEEMA member supplying transformer components or materials. Product line as published in the IEEMA member directory — not a complete catalogue.",
-      "verification_status": "Listed — official website recorded",
-      "verification_date": "2026-09-13",
-      "role": "MANUFACTURER",
-      "manufacturer_status": "CONFIRMED MANUFACTURER",
-      "source_tier": "TIER A",
-      "slug": "transformers-and-rectifiers-india-ltd"
-    },
-    {
       "name": "Unipower Transformers Pvt. Ltd.",
       "country": "India",
       "state": "Kerala",
@@ -6740,21 +6667,22 @@
       "slug": "prolec-ge-waukesha-tap-changer-division"
     },
     {
-      "name": "MESSKO GmbH (Reinhausen Group)",
+      "name": "Messko GmbH (Reinhausen Group)",
       "canonical_company_name": "MESSKO GmbH",
-      "parent_group": "Maschinenfabrik Reinhausen",
+      "parent_group": "Reinhausen Group",
       "country": "Germany",
       "state": "Hesse",
       "city": "Oberursel",
       "role": "MANUFACTURER",
       "manufacturer_status": "CONFIRMED MANUFACTURER",
-      "website": "https://www.reinhausen.com",
+      "website": "https://www.reinhausen.com/career/about-reinhausen/messko-gmbh",
       "categories": [
         "Pressure-relief devices",
         "Oil-level indicators",
         "Temperature indicators",
         "Breathers (silica gel)",
-        "Monitoring / diagnostic devices"
+        "Monitoring / diagnostic devices",
+        "Buchholz relays"
       ],
       "product_family": "MESSKO Temperature Indicators (OTI/WTI), MPreC Pressure Relief & MSENSE DGA",
       "manufacturer_product_name": "MPreC® PRD, MFlo® Oil Flow Indicator, MVI® Oil Level Gauge, MTraB® Smart Breathers, COMPLOG®",
@@ -6774,10 +6702,15 @@
         "MSENSE online DGA & bushing sensor",
         "MPreC pressure relief valve",
         "Becomp oil & winding thermometer",
-        "MT-STW pointer thermometer"
+        "MT-STW pointer thermometer",
+        "Oil and winding temperature indicators",
+        "Magnetic oil level gauges",
+        "Pressure relief devices"
       ],
       "evidence_source": "MESSKO GmbH official technical manual and type approval certifications",
-      "slug": "messko-gmbh-reinhausen-group"
+      "slug": "messko-gmbh-reinhausen-group",
+      "legal_note": "Messko GmbH is a distinct company within the Reinhausen Group, not another name for Reinhausen GmbH.",
+      "legal_note_source": "https://www.reinhausen.com/career/about-reinhausen/messko-gmbh"
     },
     {
       "name": "Elin Insulation FZ LLC",
