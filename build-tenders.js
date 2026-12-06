@@ -50,7 +50,7 @@ const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|dat
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function slugify(s) { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/&/g, 'and').replace(/['’´]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
+const slugify = tenderSitemap.slugify;
 function isoDay(v) {
   if (!v) return null;
   const day = String(v).slice(0, 10);
@@ -519,7 +519,8 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
     const buyer = t.buyer || t.utility || '';
     const buyerCountry = t.buyer_country || t.country || '';
     const dated = dateLabel(t.deadline);
-    const when = dated ? ('Deadline ' + dated) : (t.status === 'UNDATED' ? 'Deadline not stated' : (deadlineLabel(t.deadline) || ''));
+    const exact = t.close_at ? closeLabel(t) : '';
+    const when = exact ? ('Deadline ' + exact) : (dated ? ('Deadline ' + dated) : (t.status === 'UNDATED' ? 'Deadline not stated' : (deadlineLabel(t.deadline) || '')));
     const official = isOfficialProcurementUrl(t.official_procurement_url) ? t.official_procurement_url : '';
     const bits = [];
     if (buyer) bits.push('Buyer ' + buyer);

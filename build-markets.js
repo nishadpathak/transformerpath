@@ -117,6 +117,7 @@ const COMPONENTS = {
 // Company entity-page slug map -> reciprocal link from market/event pages back
 // to each manufacturer's own profile (the entity-graph reverse edge).
 const { resolveCompanyAlias } = require('./lib/company-aliases');
+const painNotes = require('./lib/pain-point-notes');
 let CSMAP = {};
 try { JSON.parse(fs.readFileSync('data/company-slugs.json', 'utf8')).forEach(function (c) { CSMAP[c.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()] = c.slug; }); } catch (e) {}
 const csl = function (m) {
@@ -727,8 +728,12 @@ function marketPage(m) {
   const { componentSlugHref } = require('./lib/component-href');
   const compHtml = Object.keys(COMPONENTS).map(function (c) { return '<a class="tpill" href="' + componentSlugHref('../../', c) + '">' + esc(COMPONENTS[c]) + '</a>'; }).join(' ');
   const techHtml = m.tech.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-  const faqHtml = m.faq.map(function (f) { return '<div style="margin:12px 0"><b style="color:var(--ink)">' + esc(f[0]) + '</b><p style="color:var(--text);margin:4px 0 0">' + esc(f[1]) + '</p></div>'; }).join('');
-  const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: m.faq.map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) };
+  const faqPairs = m.faq.concat(m.slug === 'china' ? painNotes.chinaFaqPlain() : []);
+  const faqHtml = m.faq.map(function (f) { return '<div style="margin:12px 0"><b style="color:var(--ink)">' + esc(f[0]) + '</b><p style="color:var(--text);margin:4px 0 0">' + esc(f[1]) + '</p></div>'; }).join('') +
+    (m.slug === 'china' ? painNotes.chinaFaqHtml() : '');
+  const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqPairs.map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) };
+  const painBlock = (m.slug === 'usa' ? painNotes.act45xHtml() + painNotes.baajaHtml() : '') +
+    (m.slug === 'china' ? painNotes.chinaQuoteHtml() : '');
   const url = 'https://transformerpath.com/markets/' + m.slug + '/';
   const schema = '<script type="application/ld+json">' + JSON.stringify(faqSchema) + '</script>' +
     '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: pageTitle, url: url, description: pageDescription }) + '</script>';
@@ -837,6 +842,7 @@ function marketPage(m) {
     '<h2>Upcoming events</h2><ul>' + evHtml + '</ul>' +
     (m.slug === 'colombia' && evs.some(function (ev) { return ev.id === stepLocale.ID; }) ? stepLocale.handoffLink('en') : '') +
     '<h2>Technical context</h2><ul>' + techHtml + '</ul>' +
+    painBlock +
     '<h2>Frequently asked</h2>' + faqHtml +
     '<h2>Related reading</h2><div style="margin:4px 0 8px">' + kmapFor(m).map(function (s) { return '<a class="tpill" href="../../knowledge/' + s + '.html">' + esc(knowLabel(s)) + '</a>'; }).join(' ') + '</div>' +
     tpAff.tripOffers({ slug: m.slug, place: 'a site visit in ' + m.name, prefix: '../../', disclosureHref: '../../affiliate-disclosure.html' }) +

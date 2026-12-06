@@ -31,6 +31,17 @@ assert(makerCard.includes('href="/manufacturers/bemag-transformer/"'), 'manufact
 assert(makerCard.indexOf('href="/claim-listing/bemag-transformer/"') >= 0, 'manufacturer cards link to the claim page');
 const labCard = ssr.directoryCard({ kind: 'testing_laboratory', slug: 'some-lab', name: 'Some Lab', country: 'Canada', evidence: 'UNKNOWN' });
 assert(labCard.indexOf('claim-listing') < 0, 'non-manufacturer cards do not use the manufacturer claim form');
+const flexible = ssr.directoryRoot([
+  { name: 'Empty country fixture', country: '', kind: 'component_supplier', certs: 'QA test A; QA test B' },
+  { name: 'Dash country fixture', country: '—', kind: 'component_supplier' },
+  { name: 'First USA fixture', country: 'USA', kind: 'manufacturer' },
+  { name: 'Second USA fixture', country: 'United States', kind: 'manufacturer' }
+]);
+assert(flexible.includes('All Countries (1)') && flexible.includes('USA (2)'));
+assert(flexible.includes('<option value="Country not recorded">Country not recorded (2)</option>'));
+assert(!/<option value="">\s*\(\d+\)/.test(flexible), 'missing country never becomes a blank option');
+assert(flexible.includes('QA test A, QA test B'), 'legacy string certifications are readable');
+assert(flexible.includes('as a supplier preference'), 'RFQ links explain prefill rather than promising a match');
 
 execFileSync(process.execPath, ['build_ssr.js', 'vendors.html'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['build_ssr.js', 'directory.html'], { stdio: 'inherit' });

@@ -12,6 +12,7 @@ const { listMidTier } = require('./lib/mid-tier-list');
 const copy = require('./lib/buyer-page-copy');
 const availability = require('./lib/availability');
 const declaredOrigin = require('./lib/declared-origin');
+const painNotes = require('./lib/pain-point-notes');
 
 copy.assertWindows();
 
@@ -119,6 +120,7 @@ function buyEarlyMain() {
     '<tr><td>Generator step-up, second quarter of 2025</td><td>Average lead time eased to 143 weeks.</td><td class="src">' + a('https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf', 'Power Magazine executive summary, September 2025') + '</td></tr>' +
     '<tr><td>High-capacity units, 2026</td><td>Lead times as long as four years, attributed by the article to PwC analysts.</td><td class="src">' + a('https://pv-magazine-usa.com/2026/05/11/u-s-transformer-market-faces-severe-supply-constraints-as-lead-times-extend-to-four-years/', 'pv magazine USA, 11 May 2026') + '</td></tr>' +
     '</tbody></table></div>' +
+    painNotes.campusHtml() +
     '<h2>When to freeze the specification</h2>' +
     '<p>' + a('https://www.woodmac.com/news/opinion/4-years-into-a-difficult-transformers-market-in-the-us-is-there-a-potential-end-in-sight/', 'Wood Mackenzie, 27 June 2024') +
     ' describes owners who give demand commitments years ahead with high-level characteristics — high-side and low-side voltage, and kVA ratings — and then meet the manufacturer 16 weeks before production start to confirm each unit, the quantity, the price, and the lead time. The ' +
@@ -132,6 +134,7 @@ function buyEarlyMain() {
     a('https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf', 'September 2025 executive summary') +
     ' says long lead times are pushing developers and utilities to secure production slots further ahead, and that this has led to delays and cancellations. The same summary says nearly $1.8 billion of transformer-production investment aimed at North America had been announced since 2023. Those announcements are factory plans. They are not a statement that a named factory has an open slot today.</p>' +
     '<p>To record a supplier\'s written slot confirmation, a spec-freeze date, and what that supplier\'s terms say about price and about delivery or the slot if the design changes after the freeze, use the optional checklist on the <a href="/rfq.html#factory-slot">RFQ form</a>. The effect of a later design change depends on those terms.</p>' +
+    painNotes.chinaQuoteHtml() +
     '<h2>Alternatives when the queue is long</h2>' +
     '<p><b>Mid-tier manufacturers.</b> The <a href="/spare-capacity/">mid-tier list</a> is the tier-2 set already stored in the directory, each row linked to its profile. Use it to find makers outside the largest groups. A capacity cell on that page is filled only when a public, dated source describes a capacity expansion, a new plant, or an announced lead time.</p>' +
     '<p>Profiles with a sourced capacity note:</p><ul>' + sourcedList + '</ul>' +

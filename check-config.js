@@ -123,11 +123,22 @@ for (const [name, plan] of Object.entries(plans)) {
     new RegExp('\\$' + plan.price + '.*?12 months', 'i').test(planText) || /12 months/.test(planText));
 }
 
-// Pricing schema (AggregateOffer) low/high must equal config.
-const offer = PRICING.match(/"lowPrice"\s*:\s*"(\d+)"/);
-const offerHi = PRICING.match(/"highPrice"\s*:\s*"(\d+)"/);
-check('pricing schema lowPrice = config', offer && +offer[1] === Math.min(...Object.values(plans).map((p) => p.price)));
-check('pricing schema highPrice = config', offerHi && +offerHi[1] === Math.max(...Object.values(plans).map((p) => p.price)));
+// The aggregate lists available individual learning offers, not the planned
+// Team tier. Keep its roadmap price checked above but out of purchasable schema.
+const learningPlanConfigKeys = { 'Learning': 'Learning', 'Engineering Pro': 'Professional' };
+const learningProduct = [...PRICING.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)]
+  .map((match) => JSON.parse(match[1]))
+  .find((schema) => schema.name === 'TransformerPath Learning Access');
+const aggregate = learningProduct?.offers;
+const expectedPrices = Object.values(learningPlanConfigKeys).map((key) => plans[key].price);
+const entries = Array.isArray(aggregate?.offers) ? aggregate.offers : [];
+check('pricing schema only includes currently available individual plans',
+  aggregate?.['@type'] === 'AggregateOffer' &&
+  +aggregate.offerCount === expectedPrices.length && entries.length === expectedPrices.length &&
+  Object.entries(learningPlanConfigKeys).every(([name, key]) =>
+    entries.some((item) => item.name === name && +item.price === plans[key].price)));
+check('pricing schema lowPrice = available plan config', +aggregate?.lowPrice === Math.min(...expectedPrices));
+check('pricing schema highPrice = available plan config', +aggregate?.highPrice === Math.max(...expectedPrices));
 
 // ── 2b. Books — prices must equal config and checkout must be direct (or email fallback) ──
 const BOOKS = fs.readFileSync('books.html', 'utf8');

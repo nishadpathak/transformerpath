@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* The homepage poster is the LCP image. WebGL waits, and the ticker waits for load.
+/* The homepage poster is the LCP image. WebGL waits, and market links need no script.
  * Run: node tests/defer-ticker-webgl.js
  */
 'use strict';
@@ -15,8 +15,7 @@ check(html.indexOf('fetchpriority="high"') !== -1 && html.indexOf('power-transfo
 check(html.indexOf('<iframe') === -1, 'homepage HTML does not include a WebGL iframe');
 check(html.indexOf("f.src='hero-3d.html'") !== -1, 'WebGL iframe is injected from script');
 check(html.indexOf("requestIdleCallback(kick,{timeout:2500})") !== -1, 'WebGL waits for idle');
-check(html.indexOf("window.addEventListener('load', deferTicker)") !== -1, 'ticker waits for load');
-check(html.indexOf('requestIdleCallback(paintTicker,{timeout:2000})') !== -1, 'ticker then waits for idle');
-check(!/\(function\(\)\{var tk=document\.getElementById\('ticker'\)/.test(html), 'ticker is not painted by an immediate IIFE');
+check(/<nav id="market-shortcuts"[^>]*>[\s\S]*?<\/nav>/.test(html), 'market links are in the initial HTML');
+check(!/paintTicker|deferTicker|const TICKER/.test(html), 'homepage does not recreate the old ticker');
 if (failed) process.exit(1);
-console.log('ticker and WebGL checks passed');
+console.log('market shortcuts and WebGL checks passed');

@@ -81,6 +81,11 @@ function linesFor(data) {
       : rfqDates && f === 'price_impact_after_freeze' ? 'Price impact after the spec freeze'
       : rfqDates && f === 'delivery_impact_after_freeze' ? 'Delivery or slot impact after the spec freeze'
       : rfqDates && f === 'request_path' ? 'Request path'
+      : rfqDates && f === 'sst_architecture' ? 'SST / 800 V architecture'
+      : rfqDates && f === 'sst_800v_arrangement' ? 'Monopolar 800 V or ±400 V'
+      : rfqDates && f === 'sst_upstream_unit' ? 'Power or GSU unit still required'
+      : rfqDates && f === 'sst_listing_status' ? 'UL 2877 / IEEE P3105 / OCP status, with source'
+      : rfqDates && f === 'sst_utility_standard' ? 'Utility interconnection or type-test standard'
       : null;
     return fmtVal(f, data[f], label);
   }).filter(Boolean).join('\n');
