@@ -3,6 +3,7 @@
   "generated_date": "2026-09-13",
   "note": "TransformerPath listed census of transformer component and material suppliers (bushings, OLTC, insulation, oil, radiators, copper, CRGO, monitoring, test equipment, and related accessories). This is a growing, sourced directory — not a complete worldwide catalogue. China, India, Türkiye and other large markets still have many additional workshops that are not yet listed. Group brands that live on a parent website (for example CEDASPE on reinhausen.com, GIPRO under PREIS) are listed under the parent, not as a separate supplier. Every entry records a country and an official website where known. Verification reflects a website check or an official-site listing on the recorded date; entries do not imply endorsement or a complete product-line audit. Sources: existing accessories.json; unused in-repo research in scratch/generate_accessories.js (2026-09-10); data/components-deep-dive.json (2026-09-11); 2026-09-13 sourced pass adding public Chinese, Indian, Turkish and European accessory firms with official websites. 2026-09-13 sourced pass: IEEMA member-directory component firms with official websites, plus unused deep-dive suppliers.",
   "categories": [
+    "Copper feedstock (rod, wire and strip)",
     "Buchholz relays",
     "Bushings (HV, LV)",
     "Tap changers (OLTC / DETC)",
@@ -11694,17 +11695,19 @@
       "slug": "nuhas-emirates-national-copper-factory",
       "publish_at_slug": true,
       "canonical_company_name": "NUHAS - Emirates National Copper Factory LLC",
-      "country": "GCC",
-      "city": "",
+      "country": "UAE",
+      "city": "ICAD 3, Abu Dhabi",
       "state": "",
       "website": "https://www.nuhas.ae/",
       "categories": [
         "Winding wire",
         "Paper-insulated copper conductor and transformer conductors"
       ],
-      "description": "Abu Dhabi copper conductor maker (also known as Nuhas Copper Factory, formerly Arab Gulf Cables Factory) producing oxygen-free (99.99%, 101% IACS) and ETP copper products for the transformer, switchgear and cable industries. Transformer lines include PICC winding conductors and enamelled magnet wire. Commercial operation since 2015; ISO 9001 and ISO 14001 certified; serves the GCC, MENA, South Asia and export markets. Voltage range: —. Capacity range: —. Accreditations: ISO 9001; ISO 14001. Parent group: Formerly Arab Gulf Cables Factory.",
-      "evidence_source": "Unclaimed listing. Official site checked 2026-11-20: https://www.nuhas.ae/our-products/",
-      "directory_source_title": "Unclaimed listing. Official site checked 2026-11-20: https://www.nuhas.ae/our-products/"
+      "description": "Abu Dhabi copper conductor manufacturer in Industrial City of Abu Dhabi (ICAD 3). Its product catalogue lists enamelled copper wire and paper-insulated copper conductors (PICC) used for transformer windings. Confirm the conductor dimensions, insulation build and grade with the supplier.",
+      "evidence_source": "NUHAS’s official contact identifies the ICAD 3 factory in Abu Dhabi, UAE. Its website lists enamelled copper wire and paper-insulated copper conductors. Checked 6 December 2026 (UTC).",
+      "directory_source_title": "NUHAS official factory contact and product catalogue",
+      "updated": "2026-12-06",
+      "directory_evidence_url": "https://www.nuhas.ae/contact-us/"
     },
     {
       "role": "Unclaimed listing",
@@ -12689,6 +12692,29 @@
       "directory_source_title": "Mahindra Accelo annual reports and Sharjah facility contact",
       "evidence_source": "Mahindra Accelo’s FY2024–25 annual report identifies the Sharjah venture, and its business overview identifies the Sharjah site’s slitting, lamination stacks and built-up transformer cores. Checked 6 December 2026 (UTC).",
       "description": "The UAE electrical-steel processing venture of Mahindra Accelo and Nippon Steel, located in Sharjah Airport International Free Zone. The Sharjah site lists slitting, transformer lamination stacks and built-up transformer cores. Ask the site to confirm the grades and sizes it can quote."
+    },
+    {
+      "name": "Ducab Metals (Ducab Metals LLC)",
+      "canonical_company_name": "Ducab Metals LLC",
+      "slug": "ducab-metals",
+      "publish_at_slug": true,
+      "country": "UAE",
+      "state": "",
+      "city": "Musaffah, Abu Dhabi",
+      "website": "https://dmb.ae/",
+      "role": "Component materials supplier",
+      "categories": [
+        "Copper feedstock (rod, wire and strip)"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-06",
+      "description": "Ducab’s metals business supplies electrical-grade copper feedstock. Ducab locates its copper rod plant in Musaffah, Abu Dhabi; DMB lists copper rods, wire for winding applications and strip for transformer and other electrical uses. Its published Jebel Ali contact address is separate from the Abu Dhabi rod plant. Ask DMB to confirm the plant and available grade for your order.",
+      "directory_source_title": "Ducab official UAE facilities and Ducab Metals product catalogue",
+      "directory_evidence_url": "https://ducab.com/uae-facilities/",
+      "evidence_source": "Ducab identifies its copper rod factory in Musaffah, Abu Dhabi. Ducab Metals’ catalogue lists copper rods, wire for winding uses and copper strip for transformers. Checked 6 December 2026 (UTC)."
     }
   ]
 }
