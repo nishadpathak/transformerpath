@@ -250,7 +250,7 @@ function loadData() {
     document.getElementById('kSourced').textContent = (k.total_sourced_fields || 0).toLocaleString();
     document.getElementById('kCompleteness').textContent = (k.overall_completeness_pct || 0) + '%';
     document.getElementById('kDups').textContent = (k.suspected_duplicates_count || 0).toLocaleString();
-    document.getElementById('kPending').textContent = ((k.pending_claims_count || 0) + (k.pending_corrections_count || 0)).toLocaleString();
+    document.getElementById('kPending').textContent = (k.pending_corrections_count || 0).toLocaleString();
 
     // Completeness Bars
     var b = data.completeness_breakdown || {};
@@ -271,7 +271,7 @@ function loadData() {
 
     // Badges
     document.getElementById('badgeDups').textContent = k.suspected_duplicates_count || 0;
-    document.getElementById('badgeClaims').textContent = (k.pending_claims_count || 0) + (k.pending_corrections_count || 0);
+    document.getElementById('badgeClaims').textContent = (k.pending_corrections_count || 0);
     document.getElementById('badgeSources').textContent = (k.records_missing_sources_count || 0) + (k.broken_websites_count || 0);
     document.getElementById('badgeStale').textContent = k.records_not_reviewed_12m_count || 0;
     document.getElementById('badgeTax').textContent = k.unmapped_taxonomy_count || 0;
@@ -296,20 +296,9 @@ function loadData() {
     }
 
     // Render Claims & Corrections
-    var claims = data.pending_claims || [];
     var corrections = data.pending_corrections || [];
     var claimsBody = document.getElementById('claimsBody');
     var allQueues = [];
-    claims.forEach(function(c) {
-      allQueues.push({
-        type: 'CLAIM',
-        company: c.company,
-        sub: c.contact_name + ' (' + c.email + ')<br><span style="color:var(--muted)">' + c.position + '</span>',
-        detail: c.proof,
-        date: c.received,
-        status: c.status
-      });
-    });
     corrections.forEach(function(co) {
       allQueues.push({
         type: 'CORRECTION',
@@ -321,7 +310,7 @@ function loadData() {
       });
     });
     if (!allQueues.length) {
-      claimsBody.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No pending moderation items.</td></tr>';
+      claimsBody.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No public correction records in this report. Private claim intake is not included.</td></tr>';
     } else {
       claimsBody.innerHTML = allQueues.map(function(q) {
         var tPill = q.type === 'CLAIM' ? '<span class="pill p-ok">CLAIM</span>' : '<span class="pill p-med">CORRECTION</span>';
