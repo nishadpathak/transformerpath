@@ -130,7 +130,10 @@ const api = require('../viz/viz-math');
 check('viz math still exports for node', typeof api.inrush === 'function' && typeof api.vecGroup === 'function');
 
 check('mobile homepage shows the whole hero banner', /class="home-hero-banner"/.test(home) && /object-fit:\s*contain/.test(home) && /aspect-ratio:\s*1774 \/ 887/.test(home));
-check('mobile ticker sits in normal flow under the banner', /@media \(max-width: 768px\) \{[\s\S]*\.ticker \{ display: block; position: static;/.test(home));
+check('market shortcuts wrap in the normal flow below the mobile banner',
+  /\.market-shortcuts\s*\{[^}]*display:\s*flex[^}]*flex-wrap:\s*wrap[^}]*position:\s*static/.test(home) &&
+  home.indexOf('class="home-hero-banner"') < home.indexOf('id="market-shortcuts"') &&
+  home.indexOf('id="market-shortcuts"') < home.indexOf('id="hero-live-pill"'));
 check('mobile hides the old cover-cropped hero stage', /@media \(max-width: 768px\) \{\s*\.hero-stage__viz,\s*\.hero-stage__poster,\s*\.hero-stage__scrim \{ display: none; \}/.test(home));
 check('desktop does not force the mobile banner', /\.home-hero-banner \{ display: none; \}/.test(home));
 const labelLayout = fs.readFileSync('tp-label-layout.js', 'utf8');
