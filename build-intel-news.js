@@ -48,6 +48,8 @@ function itemObj(it) {
     (it.publication_date ? ', publication_date:"' + jstr(it.publication_date) + '"' : '') +
     (it.date_iso ? ', date_iso:"' + jstr(it.date_iso) + '"' : '') +
     (it.event_date ? ', event_date:"' + jstr(it.event_date) + '"' : '') +
+    (it.is_active === false ? ', is_active:false' : '') +
+    (it.closed_reason ? ', closed_reason:"' + jstr(it.closed_reason) + '"' : '') +
     (it.isNew ? ', isNew:true' : '') + ' }';
   return out;
 }
@@ -191,6 +193,10 @@ Object.keys(srcByRegion).forEach((region) => {
     const src = srcByRegion[region].find(function (it) { return it.url && it.url === existing.url; });
     if (src && src.awardee && !existing.awardee) existing.awardee = src.awardee;
     if (src && src.tender_watch === false) existing.tender_watch = false;
+    if (src && src.is_active === false) {
+      existing.is_active = false;
+      if (src.closed_reason) existing.closed_reason = src.closed_reason;
+    }
   });
   const existingUrl = new Set((intel[region].items || []).map((x) => x.url));
   const fresh = srcByRegion[region].filter((it) => !existingUrl.has(it.url));
@@ -208,6 +214,8 @@ Object.keys(srcByRegion).forEach((region) => {
     if (it.evidence_note) o.evidence_note = it.evidence_note;
     if (it.equipment_scope) o.equipment_scope = it.equipment_scope;
     if (it.tender_watch === false) o.tender_watch = false;
+    if (it.is_active === false) o.is_active = false;
+    if (it.closed_reason) o.closed_reason = it.closed_reason;
     return o;
   }));
   mergedCount += fresh.length;
