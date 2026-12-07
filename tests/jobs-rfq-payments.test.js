@@ -69,7 +69,11 @@ const charged = 'Verified-level profile, the RFQ inbox, and four qualified leads
 const supplier = commerce.sections.filter(function (s) { return s.id === 'manufacturers'; })[0].products.filter(function (p) { return p.id === 'supplier_pro'; })[0];
 check('charged Supplier Pro outcome is the delivered set', products.b2b_supplier.supplier_pro.outcome === charged && supplier.outcome === charged);
 check('Supplier Pro price status stays TARGET', products.b2b_supplier.supplier_pro.price_status === 'TARGET');
-check('pricing card no longer sells the full operating suite', fs.readFileSync('pricing.html', 'utf8').indexOf('Complete commercial operating workspace') === -1 && fs.readFileSync('pricing.html', 'utf8').indexOf(charged) !== -1);
+const pricing = fs.readFileSync('pricing.html', 'utf8');
+check('Supplier Pro is a planned offer, not a live inbox or a checkout',
+  pricing.includes('This plan is not available to purchase.') &&
+  pricing.includes('See the public inbox preview') &&
+  !/data-feature="rfq_inbox" data-delivery="built"|product=supplier_pro|Supplier Pro proof/.test(pricing));
 
 ['job_standard', 'job_featured', 'job_bundle_5', 'rfq_lead', 'rfq_lead_pro', 'supplier_pro'].forEach(function (id) {
   const spec = paid.PAYMENT_LINKS[id];

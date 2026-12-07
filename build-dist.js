@@ -178,7 +178,7 @@ function copyDir(dir) {
     const p = path.join(dir, e.name);
     // Never copy internal prospect intelligence / discovery-ops artifacts to the public distribution
     if (p === 'data/commerce-intel.json' || p === 'data/engineer-track-paid.json') continue;
-    if (p === 'data/paid-listings.json') continue;
+    if (p === 'data/paid-listings.json' || p === 'data/supplier-inbox.json') continue;
     if (p === 'data/gcc-weekly-linkedin-pack.json') continue;
     if (p === 'data/gcc-sep-2026-discovery-input.json' || p === 'data/gcc-coverage-report.json') continue;
     // Pre-sprint CRM snapshots (data/backup-pre-sprint/commerce-intel.json and
@@ -277,7 +277,7 @@ const dataRefs = new Set();
 function dataForbidden(rel) {
   return /backup/i.test(rel) || /pre-sprint/i.test(rel) ||
     rel === 'commerce-intel.json' || rel === 'engineer-track-paid.json' ||
-    rel === 'paid-listings.json' ||
+    rel === 'paid-listings.json' || rel.toLowerCase() === 'supplier-inbox.json' ||
     rel.indexOf('csv-exports/') === 0 ||
     /\.csv$/i.test(rel) ||
     rel === 'gcc-sep-2026-discovery-input.json' || rel === 'gcc-coverage-report.json' ||

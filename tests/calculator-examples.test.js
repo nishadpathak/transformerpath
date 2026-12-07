@@ -105,7 +105,7 @@ ok(calc.includes('lossWatts(r.Pk, r.LL)'), 'harmonic load loss uses the design L
 ok(calc.includes('lossWatts(r.P0, r.NLL)'), 'no-load loss uses the design NLL when P0 is absent');
 ok(!/design design/.test(read('index.html') + read('learn.html') + read('pricing.html')), 'course copy does not repeat the word design');
 const inbox = read('supplier-inbox.html');
-ok(inbox.includes("if (!document.getElementById('spec_rating')) return;"), 'supplier inbox skips the RFQ spec builder when those fields are absent');
+ok(!inbox.includes("TECHNICAL SPECIFICATION & SCHEDULE BUILDER"), 'supplier preview does not run the RFQ spec builder');
 
 if (problems.length) {
   console.error('\n' + problems.length + ' failed');
