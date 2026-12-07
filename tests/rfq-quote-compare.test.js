@@ -1,0 +1,36 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {literal, milestone, validDate} = require('../rfq-quote-compare');
+
+assert.equal(literal(' 5.75% ', ''), 'Not stated in quote');
+assert.equal(literal('5.75%', 'Not specified'), 'Not stated in quote');
+assert.equal(literal('5.75%', 'Not applicable'), 'Not stated in quote');
+assert.equal(literal('', '5.75%'), 'Requirement not stated');
+assert.equal(literal(' 5.75% ', '5.75%'), 'Same text · verify scope');
+assert.equal(literal('5.75% at 75 C', '5.75% at 85 C'), 'Different text · review');
+assert.equal(literal('1 MVA', '1000 kVA'), 'Different text · review');
+assert.equal(literal('Dyn11', 'dyn11'), 'Different text · review');
+assert.equal(literal('5.75%', '0'), 'Different text · review');
+assert.equal(literal('', ''), 'Not stated in quote');
+assert.equal(milestone('2027-06-12', '', 'committed'), 'No date stated');
+assert.equal(milestone('2027-06-12', '2027-06-12', 'estimated'), 'Estimate · on/before target');
+assert.equal(milestone('2027-06-12', '2027-06-19', 'committed'), 'Quoted commitment · after target');
+assert.equal(milestone('2027-06-12', '2027-06-11', ''), 'Basis not stated · on/before target');
+assert.equal(milestone('', '2027-06-12', 'unrecognized'), 'Basis not stated · no target date');
+assert.equal(milestone('2027-06-12', '2027-06', 'committed'), 'Check date entry');
+assert.equal(milestone('2027-02-29', '2027-02-28', ''), 'Check date entry');
+assert.equal(validDate('2028-02-29'), true);
+assert.equal(validDate('2027-04-31'), false);
+assert.equal(validDate('0000-04-30'), false);
+
+const page = fs.readFileSync('rfq.html', 'utf8');
+const section = page.match(/<section id="private-quote-compare"[\s\S]*?<\/section>/)[0];
+assert(!/<form\b|type="submit"/i.test(section), 'keep comparison outside RFQ submission');
+assert(section.includes('data-quote-fields') && section.includes('data-quote-fallback'));
+assert(page.indexOf(section) < page.indexOf('<form'), 'private comparison precedes any RFQ form');
+assert(page.includes('<script src="/rfq-quote-compare.js" defer>'));
+assert(fs.readFileSync('build-dist.js','utf8').includes("'rfq-quote-compare.js'"));
+const script = fs.readFileSync('rfq-quote-compare.js', 'utf8');
+assert(!/\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML|indexedDB)\b/.test(script), 'no network, persistence or HTML injection');
+console.log('RFQ private two-quote comparison tests passed');
