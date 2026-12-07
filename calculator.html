@@ -517,8 +517,8 @@
       <div class="card">
         <h2>15 · Short-circuit thermal withstand <span class="tag">adiabatic, copper conductor, IEC 60076-5</span></h2>
         <div class="calcrow" style="margin-bottom:10px">
-          <div><label>Fault duration t (s)</label><input id="scDur" type="number" value="2" step="0.5" min="0.2" max="10" oninput="calc()"></div>
-          <div><label>Winding temp. before fault θᵢ (°C)</label><input id="scTi" type="number" value="105" step="5" oninput="calc()"></div>
+          <div><label for="scDur">Fault duration t (s)</label><input id="scDur" type="number" value="2" step="any" min="0.2" max="10" required oninput="calc()"></div>
+          <div><label for="scTi">Winding temp. before fault θᵢ (°C)</label><input id="scTi" type="number" value="105" step="any" required oninput="calc()"></div>
         </div>
         <div class="note" style="margin-bottom:12px">IEC 60076-5:2006 clause 4.1.3 specifies 2 s unless a different duration is specified. A faster protection clearing time can be explored, but does not replace the specified design withstand duration. θᵢ is the initial average winding temperature: maximum permissible ambient plus rated average winding rise measured by resistance (or the permitted rise if measurements are unavailable), per clause 4.1.4; it is not the hot-spot temperature.</div>
         <div class="table-wrap"><table class="res" id="t_scth"></table></div>
@@ -1069,21 +1069,40 @@ function calc(){
 
   sec("Short-circuit thermal withstand (adiabatic, copper)");
   {
-    const t=Number($("scDur").value), Ti=Number($("scTi").value), LIMIT=250;
-    const JscLV=r.dlv*r.Isc, JscHV=r.dhv*r.Isc;
-    const TfLV=TPShortCircuitThermal.copperFinalTemperature(JscLV,t,Ti);
-    const TfHV=TPShortCircuitThermal.copperFinalTemperature(JscHV,t,Ti);
-    const okLV=Number.isFinite(TfLV)&&TfLV<=LIMIT, okHV=Number.isFinite(TfHV)&&TfHV<=LIMIT;
-    const showT=Tf=>!Number.isFinite(Tf)?"Outside equation domain — revise inputs":Tf>1083?"> 1083 °C — melting; formula no longer physically applicable":fmt(Tf,0)+" °C";
-    Object.assign(r,{scDur:t,scTi:Ti,JscLV,JscHV,TfLV,TfHV,scThLimit:LIMIT});
-    $("t_scth").innerHTML=
-      row("Fault current density — LV / HV",fmt(JscLV,1)+" / "+fmt(JscHV,1)+" A/mm²","hl")+
-      row("Duration used",fmt(t,1)+" s")+
-      row("Initial temperature θᵢ",fmt(Ti,0)+" °C")+
-      row("Final temperature — LV",showT(TfLV),okLV?"hl":"warnrow")+
-      row("Final temperature — HV",showT(TfHV),okHV?"hl":"warnrow")+
-      row("Reference limit (oil-immersed class A, copper)",fmt(LIMIT,0)+" °C")+
-      row("Verdict",(okLV&&okHV)?"✓ within 250 °C reference at "+fmt(t,1)+" s":"⚠ Outside reference limit or equation domain — revise the design and verify the specified duration and applicable insulation-system limit",(okLV&&okHV)?"hl":"warnrow");
+    const duration = $("scDur"), initial = $("scTi"), LIMIT = 250;
+    const t = duration.valueAsNumber, Ti = initial.valueAsNumber;
+    const validDuration = duration.validity.valid && Number.isFinite(t);
+    const validInitial = initial.validity.valid && Number.isFinite(Ti) && Ti > -235;
+    const JscLV = r.dlv * r.Isc, JscHV = r.dhv * r.Isc;
+    const TfLV = validDuration && validInitial ? TPShortCircuitThermal.copperFinalTemperature(JscLV, t, Ti) : NaN;
+    const TfHV = validDuration && validInitial ? TPShortCircuitThermal.copperFinalTemperature(JscHV, t, Ti) : NaN;
+    Object.assign(r, {scDur: validDuration ? t : null, scTi: validInitial ? Ti : null, JscLV, JscHV,
+      TfLV: Number.isFinite(TfLV) ? TfLV : null, TfHV: Number.isFinite(TfHV) ? TfHV : null, scThLimit: r.dry ? null : LIMIT});
+    if (!validDuration || !validInitial) {
+      $("t_scth").innerHTML =
+        (validDuration ? "" : row("Fault duration", "Enter a value from 0.2 to 10 s.", "warnrow")) +
+        (validInitial ? "" : row("Initial temperature", "Enter a valid initial winding temperature within the equation domain.", "warnrow"));
+    } else {
+      const validResult = Tf => Number.isFinite(Tf) && Tf <= 1083;
+      const showT = Tf => !Number.isFinite(Tf) ? "Outside equation domain" : Tf > 1083 ?
+        "Formula no longer physically applicable" : fmt(Tf, 0) + " °C";
+      const reference = r.dry ?
+        row("Dry-type mode", "Temperature estimate only. No dry-type insulation-system limit is selected.") :
+        row("Oil-immersed Class A copper reference", "250 °C. Confirm that the actual insulation system uses this limit.");
+      const comparison = !validResult(TfLV) || !validResult(TfHV) ?
+        row("Result", "No comparison available. Review the inputs and equation domain.", "warnrow") :
+        r.dry ? "" :
+        Math.max(TfLV, TfHV) > LIMIT ?
+          row("Reference comparison", "Above the oil-immersed Class A reference. Verify the applicable limit.", "warnrow") :
+          row("Reference comparison", "At or below the oil-immersed Class A reference. This is not a withstand or compliance verdict.");
+      $("t_scth").innerHTML =
+        row("Fault current density — LV / HV", fmt(JscLV,1) + " / " + fmt(JscHV,1) + " A/mm²") +
+        row("Duration used", fmt(t,2) + " s") +
+        row("Initial temperature θᵢ", fmt(Ti,1) + " °C") +
+        row("Final temperature — LV", showT(TfLV), validResult(TfLV) ? "" : "warnrow") +
+        row("Final temperature — HV", showT(TfHV), validResult(TfHV) ? "" : "warnrow") +
+        reference + comparison;
+    }
   }
 
   sec("Impulse voltage distribution (analytical estimate)");
