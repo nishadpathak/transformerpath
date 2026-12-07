@@ -48,6 +48,8 @@ function itemObj(it) {
     (it.publication_date ? ', publication_date:"' + jstr(it.publication_date) + '"' : '') +
     (it.date_iso ? ', date_iso:"' + jstr(it.date_iso) + '"' : '') +
     (it.event_date ? ', event_date:"' + jstr(it.event_date) + '"' : '') +
+    (it.is_active === false ? ', is_active:false' : '') +
+    (it.closed_reason ? ', closed_reason:"' + jstr(it.closed_reason) + '"' : '') +
     (it.isNew ? ', isNew:true' : '') + ' }';
   return out;
 }
