@@ -2513,7 +2513,7 @@
   },
   {
     "title": "Slovakia: Slovenské elektrárne’s 160 MVA block-transformer call closed with no winner",
-    "snippet": "TED result notice 849811-2026, published 7 December 2026, records winner-selection status closed with no winner for SE Integrátor, supply of block transformer Tbat 160 MVA. The Slovak description is design, manufacture, factory tests, transport, on-site installation and documentation for one oil-filled three-phase transformer rated 160 MVA, to export power from a battery storage system of 160 MW and 480 MWh, with a possible future BESS expansion stated as 150 MW and 600 MWh. The notice states EUR 4,000,000. It does not name a supplier. That figure is not an awarded contract value.",
+    "snippet": "TED result notice 849811-2026, published 7 December 2026, records winner-selection status closed with no winner for SE Integrátor, supply of one block transformer, Tbat 160 MVA. The Slovak description is design, manufacture, factory tests, transport, on-site installation and documentation for one oil-filled three-phase transformer rated 160 MVA, to export power from a battery storage system of 160 MW and 480 MWh, with a possible future BESS expansion stated as 150 MW and 600 MWh. The notice states EUR 4,000,000. It does not name a supplier. That figure is not a signed purchase value. The competition is closed.",
     "value": "1 × 160 MVA oil-filled · EUR 4,000,000 stated · no winner",
     "src": "TED · 7 Dec 2026 [sk]",
     "url": "https://ted.europa.eu/en/notice/-/detail/849811-2026",
@@ -2525,10 +2525,12 @@
     "date_iso": "2026-12-07",
     "cls": "CONFIRMED",
     "evidence_grade": "CONFIRMED",
-    "evidence_note": "Evidence: CONFIRMED. TED search API notice 849811-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language SLK. winner-selection-status clos-nw. total-value 4000000 EUR. The description names one 160 MVA oil-filled three-phase transformer. No winner name was returned.",
+    "evidence_note": "Evidence: CONFIRMED. TED search API notice 849811-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language SLK. winner-selection-status clos-nw. total-value 4000000 EUR. The description names one 160 MVA oil-filled three-phase transformer. No winner name was returned. The notice did not state a bid deadline.",
     "equipment_scope": "transformer",
     "transformer_scope_confirmed": true,
     "tender_watch": false,
+    "is_active": false,
+    "closed_reason": "The 7 December 2026 result notice closed this competition with no winner. Not an open tender.",
     "tender_id": "849811-2026"
   },
   {
