@@ -31,13 +31,22 @@ assert(makerCard.includes('href="/manufacturers/bemag-transformer/"'), 'manufact
 assert(makerCard.indexOf('href="/claim-listing/bemag-transformer/"') >= 0, 'manufacturer cards link to the claim page');
 const labCard = ssr.directoryCard({ kind: 'testing_laboratory', slug: 'some-lab', name: 'Some Lab', country: 'Canada', evidence: 'UNKNOWN' });
 assert(labCard.indexOf('claim-listing') < 0, 'non-manufacturer cards do not use the manufacturer claim form');
+const { sourcingOnHold } = require('../lib/sourcing-holds');
+const heldSlug = 'transtech-transformers-llc';
+assert(sourcingOnHold(heldSlug) && !sourcingOnHold('transtech-other-llc') && !sourcingOnHold('bemag-transformer'));
+const heldCard = ssr.directoryCard({kind:'manufacturer',slug:heldSlug,name:'Transtech Transformers LLC',country:'UAE',website:'https://example.test',factories:[{}],sourcing_on_hold:true});
+assert(heldCard.includes('data-sourcing-hold') && heldCard.includes('/manufacturers/'+heldSlug+'/'));
+assert(!/Start RFQ|Claim this listing|kg-spec-pill fac|example.test/.test(heldCard));
 const flexible = ssr.directoryRoot([
   { name: 'Empty country fixture', country: '', kind: 'component_supplier', certs: 'QA test A; QA test B' },
   { name: 'Dash country fixture', country: '—', kind: 'component_supplier' },
   { name: 'First USA fixture', country: 'USA', kind: 'manufacturer' },
-  { name: 'Second USA fixture', country: 'United States', kind: 'manufacturer' }
+  { name: 'Second USA fixture', country: 'United States', kind: 'manufacturer' },
+  { name: 'Region-only fixture', country: 'GCC', kind: 'service_repair' }
 ]);
-assert(flexible.includes('All Countries (1)') && flexible.includes('USA (2)'));
+assert(flexible.includes('All locations') && flexible.includes('Countries and territories (1)') && flexible.includes('USA (2)'));
+assert(flexible.includes('<optgroup label="Regions"><option value="GCC">GCC region (1)</option></optgroup>'));
+assert(!flexible.match(/Countries and territories \(1\)[^]*?value="GCC"[^]*?<\/optgroup><optgroup label="Regions">/), 'GCC is never a country option');
 assert(flexible.includes('<option value="Country not recorded">Country not recorded (2)</option>'));
 assert(!/<option value="">\s*\(\d+\)/.test(flexible), 'missing country never becomes a blank option');
 assert(flexible.includes('QA test A, QA test B'), 'legacy string certifications are readable');
@@ -79,6 +88,12 @@ const countryFiles = fs.readdirSync('manufacturers').filter(function (name) { re
 assert(countryFiles.length > 80, 'country listing pages are present');
 countryFiles.forEach(function (name) {
   const html = fs.readFileSync(path.join('manufacturers', name), 'utf8');
+  if (name === 'bahrain.html') {
+    assert(html.includes('content="noindex,follow"'), 'Bahrain has a noindex fallback');
+    assert(!html.includes('class="mk-row"'), 'Bahrain has no unverified manufacturer rows');
+    assert(/^\/manufacturers\/bahrain\.html\s+\/markets\/gcc\/\s+302!/m.test(fs.readFileSync('_redirects', 'utf8')), 'Bahrain redirects to GCC market evidence');
+    return;
+  }
   const count = html.match(/(\d+)\s+manufacturers?\s+listed/i);
   assert(count && Number(count[1]) > 0, name + ' has a non-zero manufacturer count');
   assert(html.indexOf('mk-row') >= 0, name + ' has listing rows without JavaScript');

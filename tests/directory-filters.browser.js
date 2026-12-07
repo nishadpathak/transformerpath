@@ -106,7 +106,22 @@ async function run() {
 
         const country = page.locator('#dirCountry');
         const options = await country.locator('option').allTextContents();
-        assert.match(options[0], /^All Countries \(\d+\)$/);
+        assert.equal(options[0], 'All locations');
+        const countryGroup = country.locator('optgroup[label^="Countries and territories ("]');
+        const cc = await countryGroup.locator('option').count();
+        assert.equal(await countryGroup.getAttribute('label'), 'Countries and territories (' + cc + ')');
+        assert.equal(await countryGroup.locator('option[value="GCC"]').count(), 0);
+        const regionRows = index.companies.filter((c) => /^(?:gcc|gulf cooperation council)$/i.test(String(c.country || '').trim()));
+        assert(regionRows.length > 0);
+        assert.equal(await country.locator('optgroup[label="Regions"] option[value="GCC"]').textContent(), 'GCC region (' + regionRows.length + ')');
+        await country.selectOption('GCC');
+        const expected = regionRows.map(c => c.name).sort();
+        assert.deepEqual((await titles.allTextContents()).sort(), expected);
+        assert.equal(new URL(page.url()).searchParams.get('country'), 'GCC');
+        await page.reload({waitUntil:'domcontentloaded'});
+        await page.locator('#dirCountry[data-directory-countries-ready]').waitFor();
+        assert.equal(await country.inputValue(), 'GCC');
+        assert.deepEqual((await titles.allTextContents()).sort(), expected);
         assert.equal(options.filter((name) => name.startsWith('Country not recorded')).length, 1);
         assert(!options.some((name) => /^(?:\s*|— )\(\d+\)$/.test(name)));
         await country.selectOption('Country not recorded');
