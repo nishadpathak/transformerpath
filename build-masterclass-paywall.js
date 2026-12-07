@@ -24,7 +24,7 @@ if (!fs.existsSync(SRC_PATH)) {
   console.log('build-masterclass-paywall: full course source absent (gitignored) — skipping regeneration, keeping committed outputs.');
   process.exit(0);
 }
-const src = fs.readFileSync(SRC_PATH, 'utf8');
+const src = require('./lib/masterclass-technical-corrections')(fs.readFileSync(SRC_PATH, 'utf8'));
 
 const FREE = new Set(['fundamentals', 'classification', 'core']);
 const ALL_IDS = [...src.matchAll(/<section id="([^"]+)"[^>]*>/g)].map((m) => m[1]);

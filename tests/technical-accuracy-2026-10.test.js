@@ -53,7 +53,7 @@ ok(!guide.includes('≤ 300 pC'), 'construction guide: 300 pC limit is gone');
 ok(guide.includes('routine for Um ≥ 72.5 kV (IEC 60076-3:2013)'), 'construction guide: lightning impulse routine above 72.5 kV');
 ok(!guide.includes('routine for ≥ 170 kV'), 'construction guide: lightning impulse is not tied to 170 kV');
 ok(guide.includes('short-circuit withstand (IEC 60076-5)'), 'construction guide: short-circuit is special');
-ok(testing.includes('<td>Sound level</td><td>Special</td>'), 'testing: sound level is a special test');
+ok(testing.includes('<td>Sound level</td><td>Type when a sound guarantee is specified'), 'testing: sound level is a conditional type test');
 ok(testing.includes('Type (routine ≥ 72.5 kV)'), 'testing: lightning impulse routine from 72.5 kV');
 ok(testing.includes('<td>Short-circuit withstand</td><td>Special</td>'), 'testing: short-circuit withstand is special');
 
