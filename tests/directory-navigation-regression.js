@@ -14,4 +14,10 @@ if (!nav.includes('aria-current="page"') || !nav.includes('directory-local-nav')
   throw new Error('directory navigation has no active-state or local-nav hook');
 }
 
+const dist = fs.readFileSync('build-dist.js', 'utf8');
+const rootJs = dist.slice(dist.indexOf('const ROOT_JS'), dist.indexOf('const ROOT_OTHER'));
+if (!rootJs.includes("'directory-nav.js'")) {
+  throw new Error('directory-nav.js is not on the dist allowlist');
+}
+
 console.log('directory navigation regression: ok');

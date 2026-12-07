@@ -131,7 +131,8 @@ fs.readdirSync(path.join(root, 'manufacturers')).forEach(function (dir) {
 check('every full profile links to its claim form', profileMiss === 0 && profileCount >= 890, 'miss ' + profileMiss + ' profiles ' + profileCount);
 
 const canada = fs.readFileSync(path.join(root, 'manufacturers/canada.html'), 'utf8');
-const canadaRows = canada.split('<div class="mk-row">').slice(1).filter(function (row) {
+// Opening tags may include data attributes after the class, so match the class prefix.
+const canadaRows = canada.split('<div class="mk-row"').slice(1).filter(function (row) {
   return row.indexOf('class="note"') < 0;
 });
 check('country listing rows include a claim link', canadaRows.length > 0 && canadaRows.every(function (row) {
