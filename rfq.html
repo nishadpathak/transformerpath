@@ -451,6 +451,12 @@
         <p style="text-align:center; color:var(--muted); font-size:.85rem; margin-top:12px">Your contact fields are never shown publicly. Any later manual sharing is limited to the consent above. You can withdraw it to stop further sends. <a href="supplier-inbox.html" style="color:var(--accent)">Supplier inbox</a> · <a href="privacy.html#rfq-contacts" style="color:var(--accent)">Privacy</a></p>
       </form>
 
+      <div id="rfqStored" hidden tabindex="-1" style="margin-top:18px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px">
+        <p style="margin-top:0">Stored. Your RFQ reference is <strong id="rfqReceiptRef" style="color:var(--accent)"></strong>. Save it for follow-up. Suppliers are not emailed from this form.</p>
+        <p id="rfqReceiptNotice" role="status" style="font-size:.85rem"></p>
+        <p style="font-size:.85rem">If you have an authorized file to share, <a id="rfqReceiptEmail" href="mailto:hello@transformerpath.com">email TransformerPath with this reference</a>. See the <a href="#rfq-files">file instructions</a>.</p>
+        <button id="rfqNewRequest" type="button" class="btn btn-outline">Start a new RFQ</button>
+      </div>
       <div id="rfqResult" style="display:none; margin-top:18px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px"></div>
     </div>
   </div>
@@ -703,21 +709,14 @@
       qualified_by_payment: false
     };
   }
-  function runMatching(decision, note, request, dest, refNo){
+  function runMatching(decision, request, dest, isCurrent){
     function paint(matches){
+      if(!isCurrent()) return;
       var auto = window.TPRfqLeads ? TPRfqLeads.autoMatch(request, matches || [], new Date()) : { qualified: false, reasons: ['The automatic check did not complete.'], offered: [] };
       var qualified = !!(decision && decision.qualified === true && auto.qualified === true);
       var offered = qualified ? auto.offered : [];
       var reasons = (decision && decision.reasons && decision.reasons.length) ? decision.reasons : auto.reasons;
       var html='';
-      if(refNo){
-        html += '<div id="rfqStored" data-rfq-stored="1" style="font-size:.9rem;color:var(--text);margin-bottom:8px">Stored. Your RFQ reference is <b style="color:var(--accent)">'+esc(refNo)+'</b>.';
-        if(note && note.reason==='preview_withheld') html += ' This preview recorded the owner notification and did not send an email.';
-        else if(note && note.sent===true) html += ' The TransformerPath inbox was notified.';
-        else html += ' The inbox notification was not confirmed.';
-        html += ' Suppliers are not emailed from this form.';
-        html += '</div><p style="font-size:.85rem;color:var(--muted);margin:0 0 12px">If you have an authorized file to share, <a href="mailto:hello@transformerpath.com?subject='+encodeURIComponent(refNo)+'">email TransformerPath with this reference</a>. See the <a href="#rfq-files">file instructions</a>.</p>';
-      }
       if(qualified){
         html += '<p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">Passed the automatic checks. '+offered.length+' potential supplier'+(offered.length===1?'':'s')+' may be considered for manual review. No supplier introduction or reply is confirmed.</p>';
       } else {
@@ -737,7 +736,31 @@
     if(!window.TP_RFQ){ paint([]); return; }
     window.TP_RFQ.match({category:request.category,rating:request.rating,voltage:request.voltage,destination:dest}).then(paint).catch(function(){ paint([]); });
   }
-    if(!f || !result) return; // no form on this page
+  var receipt=document.getElementById('rfqStored');
+  var receiptRef=document.getElementById('rfqReceiptRef');
+  var receiptNotice=document.getElementById('rfqReceiptNotice');
+  var receiptEmail=document.getElementById('rfqReceiptEmail');
+  var newRequest=document.getElementById('rfqNewRequest');
+  if(!f || !result || !receipt || !newRequest) return;
+  var state='editing', generation=0;
+  var button=f.querySelector('button[type="submit"]');
+  newRequest.addEventListener('click', function(){
+    if(state!=='stored') return;
+    ++generation;
+    f.reset();
+    r.value='';
+    var stamp=document.getElementById('fld_consent_at');
+    if(stamp) stamp.value='';
+    receipt.hidden=true;
+    result.style.display='none';
+    result.innerHTML='';
+    applyPath();
+    state='editing';
+    f.hidden=false;
+    if(button) button.disabled=false;
+    var name=document.getElementById('fld_name');
+    if(name) name.focus();
+  });
   var pathNote=document.getElementById('partPathNote');
   var categoryEl=document.getElementById('fld_category');
   function requestPath(){ var picked=f.querySelector('input[name="request_path"]:checked'); return picked?picked.value:'equipment'; }
@@ -758,6 +781,7 @@
   applyPath();
   f.addEventListener("submit",function(e){
     e.preventDefault();
+    if(state!=='editing') return;
     var err=document.getElementById('rfqFormError');
     if(!f.checkValidity()){ f.reportValidity(); return; }
     var rating=val('fld_rating'), voltage=val('fld_voltage'), deadline=val('fld_deadline');
@@ -779,7 +803,9 @@
     var request = rfqPayload();
     var dest = val('fld_dest');
     var data=new FormData(f);
-    var button=f.querySelector('button[type="submit"]');
+    state='storing';
+    var submittedGeneration=++generation;
+    function isCurrent(){ return state==='stored' && generation===submittedGeneration; }
     if(button) button.disabled=true;
     var stored=fetch('/', {
       method: 'POST',
@@ -813,6 +839,13 @@
       body: JSON.stringify(request)
     }).then(function(r){ return r.json(); }).catch(function(){ return { qualified: false, reasons: ['The automatic check did not complete.'] }; }); }
     stored.then(function(){
+      state='stored';
+      receiptRef.textContent=reference;
+      receiptEmail.href='mailto:hello@transformerpath.com?subject='+encodeURIComponent(reference);
+      receiptNotice.textContent='Inbox notification is pending.';
+      receipt.hidden=false;
+      f.hidden=true;
+      receipt.focus();
       // Only count successful storage, independent of inbox, review or directory matching.
       try {
         if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', {});
@@ -820,13 +853,21 @@
       if(window.TP && window.TP.saveRfq) {
         try { Promise.resolve(window.TP.saveRfq(accountRecord)).catch(function(){}); } catch(_accountError) {}
       }
-      return Promise.all([notifyInbox(), reviewRequest()]).then(function(parts){
-        runMatching(parts[1] || { qualified: false, reasons: ['The automatic check did not complete.'] }, parts[0] || {}, request, dest, reference);
+      notifyInbox().then(function(note){
+        if(!isCurrent()) return;
+        if(note && note.reason==='preview_withheld') receiptNotice.textContent='This preview recorded the owner notification and did not send an email.';
+        else if(note && note.sent===true) receiptNotice.textContent='The TransformerPath inbox was notified.';
+        else receiptNotice.textContent='The inbox notification was not confirmed.';
+      });
+      reviewRequest().then(function(decision){
+        if(isCurrent()) runMatching(decision || { qualified: false, reasons: ['The automatic check did not complete.'] }, request, dest, isCurrent);
       });
     }, function(){
       if(err){ err.style.display='block'; err.textContent='RFQ storage was not confirmed. No supplier was contacted by this form. If the problem persists, email hello@transformerpath.com.'; }
       result.style.display='none';
-    }).finally(function(){ if(button) button.disabled=false; });
+      state='editing';
+      if(button) button.disabled=false;
+    });
   });
 })();
 </script>
