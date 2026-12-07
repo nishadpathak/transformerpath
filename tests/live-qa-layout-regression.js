@@ -88,7 +88,11 @@ check('14 Aug archive copies the briefing date onto the stamp', /stampEl\.textCo
 const courseCopy = ['index.html', 'learn.html', 'pricing.html'].map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 check('course copy does not repeat the word design', !/design design/.test(courseCopy));
 const inbox = fs.readFileSync('supplier-inbox.html', 'utf8');
-check('supplier inbox does not read a missing spec field on load', inbox.includes("function loadQueryParams(){\n    if (!document.getElementById('spec_rating')) return;"));
+check('supplier preview is public, static and excludes lead data or payment controls',
+  inbox.includes('public preview, not a private inbox') && inbox.includes('id="main"') &&
+  !/supplier-inbox\.json|presentLead|data-jobs-rfq-pay|spec_rating/.test(inbox));
+check('supplier fixture is denied by the static data allowlist',
+  fs.readFileSync('build-dist.js', 'utf8').includes("rel.toLowerCase() === 'supplier-inbox.json'"));
 
 const STATS = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8'));
 const home = fs.readFileSync('index.html', 'utf8');
