@@ -423,7 +423,7 @@ function page(app) {
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../applications.html" style="color:var(--accent)">Applications</a> › ' + esc(app.title) + '</nav>' +
     '<h1>' + app.icon + ' ' + esc(app.title) + '</h1><p class="lead">' + esc(app.intro) + '</p>' +
     '<p style="font-size:.85rem;color:var(--muted)">Relevant transformer types: ' + typeHtml + '</p>' +
-    (app.slug === 'data-centres' ? painNotes.sstHtml() + painNotes.campusHtml() + painNotes.baajaHtml() : '') +
+    (app.slug === 'data-centres' ? painNotes.sstHtml() + painNotes.campusHtml() + painNotes.baajaHtml() + painNotes.swedenConnectionHtml() : '') +
     '<h2 style="font-size:1.25rem;color:var(--ink);margin-top:26px">What ' + esc(app.title.replace('Transformers for ', '') + ' buyers') + ' should look for</h2><ul style="padding-left:20px;line-height:1.7;color:var(--text)">' +
     app.guide.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' +
     specHtml +
