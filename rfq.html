@@ -281,7 +281,6 @@
       function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
       var profiles=[];
       var listings=[];
-      var stageTracked={};
       function withListings(replies){
         var bySlug={};
         listings.forEach(function(row){ if(row&&row.slug) bySlug[row.slug]=row; });
@@ -296,13 +295,6 @@
           return copy;
         });
       }
-      function trackStage(stage, key){
-        if(stage!=='offered' && stage!=='reply in' && stage!=='closed') return;
-        if(stageTracked[key]) return;
-        stageTracked[key]=1;
-        var hit=window.TPRfqBoard && TPRfqBoard.qualifiedMatchTrack(stage);
-        try { if(hit && window.TP_EVENT) window.TP_EVENT(hit.event, hit.props); } catch(_trackError) {}
-      }
       function paint(doc){
         var host=document.getElementById('liveRfqs');
         var cards=(doc&&doc.cards)||[];
@@ -310,8 +302,7 @@
         if(!rows.length){
           host.innerHTML='<p style="text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:22px;margin-bottom:18px">No public RFQ summaries are listed. Submitting the form does not publish your request here.</p>';
         } else {
-          host.innerHTML=rows.map(function(r, index){
-            trackStage(r.stage, r.stage+'|'+index+'|'+r.category+'|'+r.deadline);
+          host.innerHTML=rows.map(function(r){
             return '<div class="card" style="margin-bottom:14px"><b style="color:var(--ink)">'+esc(r.category)+'</b> <span style="font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--border);border-radius:999px;padding:2px 8px">'+esc(r.stage)+'</span><p style="color:var(--muted);font-size:.92rem;margin:6px 0">'+esc(r.detail)+'</p><span style="font-size:.8rem;color:var(--accent);font-weight:700">'+esc(r.country)+' · '+esc(r.rating)+' · '+esc(r.voltage)+' · deadline '+esc(r.deadline)+'</span><p style="margin-top:8px;color:var(--muted);font-size:.85rem">'+esc(r.contact)+'</p></div>';
           }).join('');
         }
@@ -741,9 +732,6 @@
         var kindHtml=kindInfo?'<div class="rfq-kind">'+esc(kindInfo.label)+'. '+esc(kindInfo.note)+'</div>':'';
         return '<div style="padding:9px 12px;border-bottom:1px solid var(--border);font-size:.9rem"><a href="manufacturers/'+esc(m.slug)+'/" style="color:var(--accent);font-weight:700">'+esc(m.name)+'</a> <span style="color:var(--muted);font-size:.8rem">'+esc(m.country||'')+mva+kv+'</span>'+kindHtml+'<div style="font-size:.8rem;color:var(--muted);margin-top:2px">'+(m.reasons||[]).map(esc).join(' · ')+'</div></div>';
       }).join('');
-      try {
-        if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', {});
-      } catch(_telemetryError) {}
       result.innerHTML=html; result.style.display='block';
     }
     if(!window.TP_RFQ){ paint([]); return; }
@@ -825,6 +813,10 @@
       body: JSON.stringify(request)
     }).then(function(r){ return r.json(); }).catch(function(){ return { qualified: false, reasons: ['The automatic check did not complete.'] }; }); }
     stored.then(function(){
+      // Only count successful storage, independent of inbox, review or directory matching.
+      try {
+        if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', {});
+      } catch(_telemetryError) {}
       if(window.TP && window.TP.saveRfq) {
         try { Promise.resolve(window.TP.saveRfq(accountRecord)).catch(function(){}); } catch(_accountError) {}
       }
