@@ -26,6 +26,7 @@ function slugify(s) {
 }
 const { resolveCompanyAlias } = require('./lib/company-aliases');
 const { accessoryPublicSlug } = require('./lib/accessory-slug');
+const { sourcingOnHold } = require('./lib/sourcing-holds');
 const TAX = JSON.parse(fs.readFileSync('data/industry-taxonomy.json', 'utf8'));
 const MFG = JSON.parse(fs.readFileSync('data/manufacturer-intel.json', 'utf8')).companies || [];
 const ACC = JSON.parse(fs.readFileSync('data/accessories.json', 'utf8'));
@@ -363,11 +364,11 @@ function buildService(s) {
       testing_capability: null,
       facility_ids: cp.facility_ids,
       factories: [],
-      capability_evidence: { products: 'UNKNOWN', voltage: 'UNKNOWN', mva: 'UNKNOWN' },
-      evidence: 'INFERRED',
-      claim_type: 'INFERRED',
+      capability_evidence: { products: publishedScope ? 'COMPANY_REPORTED' : 'UNKNOWN', voltage: 'UNKNOWN', mva: 'UNKNOWN' },
+      evidence: publishedScope ? 'COMPANY_REPORTED' : 'INFERRED',
+      claim_type: publishedScope ? 'COMPANY_REPORTED' : 'INFERRED',
       confidence: 'LIMITED',
-      source_meta: { source_title: '', source_type: '', source_url: '' },
+      source_meta: publishedScope ? { source_title: 'Provider-published service scope', source_type: 'company_documentation', source_url: publishedScope } : { source_title: '', source_type: '', source_url: '' },
       research_completeness: 0,
       completeness_score: 0,
       provenance_type: 'PUBLIC_SOURCE',
@@ -666,6 +667,7 @@ MFG.forEach((c) => {
   row.slug = alias.slug;
   row.id = 'cmp:' + alias.slug;
   row.canonical_id = row.id;
+  if (sourcingOnHold(alias.slug)) row.sourcing_on_hold = true;
   mfgByCanon.set(key, row);
   mfgRows.push(row);
 });
@@ -754,6 +756,13 @@ const profileSections = {
 index.forEach((row) => {
   const href = directProfile(profileSections[row.kind], row.slug);
   if (href) row.profile_url = href;
+});
+
+// Additional service roles remain evidence-led and do not create a second company record.
+const { sourcedRepairScope } = require('./lib/directory-repair-scope');
+index.forEach(function (row) {
+  const scope = sourcedRepairScope(row);
+  if (scope) row.repair_scope = scope;
 });
 
 // Deterministic sort: manufacturers first, then suppliers, machinery, labs, services, etc.

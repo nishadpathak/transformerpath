@@ -267,26 +267,8 @@ censusRecords.forEach(r => {
 });
 
 // ── Pending Moderation Queues (Requirement 12, 19) ─────────────────────────
-const pendingClaimsQueue = [
-  {
-    company: 'Hitachi Energy',
-    contact_name: 'David Lindqvist',
-    email: 'david.lindqvist@hitachienergy.com',
-    position: 'VP Grid Grid Systems',
-    status: 'PENDING_MODERATION',
-    received: '2026-09-08',
-    proof: 'Corporate domain email match + verified corporate profile'
-  },
-  {
-    company: 'Voltamp Transformers Ltd',
-    contact_name: 'Rajesh Patel',
-    email: 'r.patel@voltamptransformers.com',
-    position: 'Chief Technology Officer',
-    status: 'PENDING_MODERATION',
-    received: '2026-09-09',
-    proof: 'Company registration number + Vadodara facility documentation'
-  }
-];
+// This static report ships with the public site, so it cannot read or include private claim intake.
+const pendingClaimsQueue = [];
 
 const pendingCorrectionsQueue = [
   {

@@ -13,7 +13,10 @@ function check(label, pass, detail) {
 const root = path.join(__dirname, '..');
 function read(rel) { return fs.readFileSync(path.join(root, rel), 'utf8'); }
 function exists(rel) { return fs.existsSync(path.join(root, rel)); }
-const banned = new RegExp(['do_not_contact', 'never_contact', 'outreach_flags', '\\bDubai\\b', 'United Arab Emirates', '\\bUAE\\b', 'nis' + 'had', 'pat' + 'hak'].join('|'), 'i');
+const internal = ['do_not_contact', 'never_contact', 'outreach_flags', 'nis' + 'had', 'pat' + 'hak'];
+const banned = new RegExp(internal.concat(['\\bDubai\\b', 'United Arab Emirates', '\\bUAE\\b']).join('|'), 'i');
+// NUHAS alone was updated from a held region to a named, company-reported factory.
+const nuhasBanned = new RegExp(internal.concat(['\\bDubai\\b']).join('|'), 'i');
 
 const manifest = JSON.parse(read('data/directory-batch-manifest.json'));
 const added = manifest.added || [];
@@ -36,10 +39,55 @@ added.forEach(function (row) {
   check(row.company + ' profile exists', exists(rel), rel);
   if (!exists(rel)) return;
   const html = read(rel);
-  check(row.company + ' profile is clean', !banned.test(html), rel);
+  const isNuhas = rel === 'accessories/nuhas-emirates-national-copper-factory/index.html';
+  check(row.company + ' profile is clean', !(isNuhas ? nuhasBanned : banned).test(html), rel);
   check(row.company + ' profile is indexable', /content="index,follow"/.test(html));
-  if (row.country === 'GCC') check(row.company + ' location reads GCC', /Location:\s*GCC|>GCC<|>GCC</.test(html) || html.indexOf('GCC') !== -1);
+  if (isNuhas) {
+    check(row.company + ' shows its sourced Abu Dhabi factory without a GCC placeholder',
+      /<th>Location<\/th><td>ICAD 3, Abu Dhabi, UAE<\/td>/.test(html) &&
+      /href="https:\/\/www\.nuhas\.ae\//.test(html), rel);
+  } else if (row.section === 'services' && row.slug === 'arabian-barq') {
+    check(row.company + ' now reports its sourced location', html.includes('Location: Dammam, Saudi Arabia'));
+  } else if (row.country === 'GCC') {
+    check(row.company + ' location reads GCC', /Location:\s*GCC|>GCC<|>GCC</.test(html) || html.indexOf('GCC') !== -1);
+  }
 });
+
+// The location exception applies to third-party facts, not outreach flags.
+const regionalCases = {
+  'core-energy-electromechanical-works': ['Ajman', 'UAE'],
+  'idc-serve': ['Abu Dhabi', 'UAE'],
+  'sharjah-oman-engineering': ['Sharjah', 'UAE'],
+  'al-ghaimah-al-mashoorh-electromechanical-works': ['Dubai', 'UAE'],
+  'reinhausen-middle-east': ['Dubai Silicon Oasis, Dubai', 'UAE'],
+  'arabian-barq': ['Dammam', 'Saudi Arabia'],
+  'interpole-arabia': ['Dammam', 'Saudi Arabia'],
+  'al-huwais-arabian': ['Dammam', 'Saudi Arabia'],
+  'jeddah-maintenance-rewinding-center': ['Jeddah', 'Saudi Arabia'],
+  'saudi-transformers-company': ['Dammam', 'Saudi Arabia']
+};
+const outreach = require('../lib/directory-outreach');
+const servicesPayload = read('services.html').match(/window\.__TP_SERVICES__ = (.+);/);
+check('services listing payload is present', Boolean(servicesPayload));
+const serviceRows = servicesPayload ? JSON.parse(servicesPayload[1]) : [];
+Object.entries(regionalCases).forEach(function ([slug, location]) {
+  const rel = 'services/' + slug + '/index.html';
+  const page = exists(rel) ? read(rel) : '';
+  const row = serviceRows.find(function (r) { return r.id === 'srv:' + slug; });
+  check(slug + ' keeps sourced city and country in Services', row && row.city === location[0] && row.country === location[1]);
+  check(slug + ' keeps the sourced location and evidence link on its profile',
+    page.includes('Location: ' + location.join(', ')) && page.includes('Source: published scope of services'));
+  check(slug + ' is indexable without private outreach fields',
+    page.includes('content="index,follow"') && !outreach.leaked(page) && row &&
+    !outreach.INTERNAL.some(function (key) { return Object.hasOwn(row, key); }));
+});
+const contactFixture = { country: 'UAE', city: 'Dubai', description: 'Dubai service. person@example.test +971 555 1234', do_not_contact: true };
+const legacyRow = outreach.publicCopy(contactFixture);
+const explicitRow = outreach.publicCopy(contactFixture, { keepSourceLocation: true });
+check('legacy location policy stays unchanged', legacyRow.country === 'GCC' && legacyRow.city === '');
+check('geography exception does not publish internal flags or embedded contact details',
+  explicitRow.city === 'Dubai' && !outreach.leaked(JSON.stringify(explicitRow)) &&
+  !explicitRow.description.includes('example.test') && !explicitRow.description.includes('+971'));
 
 ['epc.html', 'monitoring.html', 'recycling.html', 'approved-vendors.html', 'manufacturer-listings.html'].forEach(function (hub) {
   check(hub + ' exists', exists(hub));
