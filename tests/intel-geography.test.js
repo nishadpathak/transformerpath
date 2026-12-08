@@ -16,6 +16,24 @@ assert.deepEqual(intelGeography({ title: 'Transnational interconnection announce
 assert.deepEqual(intelGeography({ title: 'Project location not given' }, 'RoW', { region: 'Africa' }), { country: '', region: 'Africa' });
 assert.deepEqual(intelGeography({ title: 'Australia EV deployment' }, 'RoW', { country: 'Australia', region: 'AsiaPac' }), { country: 'Australia', region: 'Oceania' });
 
+// Explicit island locations and literal prefixes survive the old RoW storage key.
+for (const [region, names] of [
+  ['Africa', ['Mauritius', 'Seychelles', 'Comoros', 'Cabo Verde', 'São Tomé and Príncipe']],
+  ['Oceania', ['Vanuatu', 'Solomon Islands', 'Tonga', 'American Samoa', 'New Caledonia']],
+  ['Latin America & the Caribbean', ['Trinidad and Tobago', 'Dominican Republic', 'Saint Lucia']]
+]) {
+  for (const country of names) {
+    assert.deepEqual(intelGeography({ country }, 'RoW'), { country, region });
+    assert.deepEqual(intelGeography({ title: country + ': transformer procurement' }, 'RoW'), { country, region });
+  }
+}
+assert.deepEqual(
+  intelGeography({ country: 'Trinidad & Tobago' }, 'RoW'),
+  intelGeography({ country: 'Trinidad and Tobago' }, 'RoW')
+);
+assert.deepEqual(intelGeography({ title: 'Power transformers', url: 'https://ceb.mu/example' }, 'RoW'),
+  { country: '', region: 'Region not stated' });
+
 const source = [{ url: 'https://example.com/noticed', region: 'LatAm', country: 'Brazil' }];
 const raw = {
   RoW: { label: 'Rest of World', items: [
