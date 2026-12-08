@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Transformer Market Charts | TransformerPath Intel</title>
-<meta name="description" content="Source-linked charts from TransformerPath Intel on large power transformer procurement lead times, global grid renewal and data centre electricity demand.">
+<meta name="description" content="Source-linked charts from TransformerPath Intel on large power transformer procurement lead times, global grid renewal and data centre electricity demand, organised by world, regions and countries.">
 <link rel="canonical" href="https://transformerpath.com/guides/transformer-market-charts/">
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="stylesheet" href="/style.css?v=15">
@@ -17,13 +17,16 @@
 <header class="chart-intro">
 <p class="chart-kicker">TransformerPath Intel / Source-linked benchmarks</p>
 <h1>Transformer market charts</h1>
-<p>Three public benchmarks for reading the transformer market. Keep the equipment measure distinct from the trends driving it. These charts are not a live quote or forecast of transformer orders.</p>
-<nav class="chart-nav" aria-label="Jump to a chart"><a href="#lead-times">Transformer lead times</a><a href="#grid-lines">Grid renewal</a><a href="#data-centres">Data centre electricity</a></nav>
+<p>Public benchmarks for reading the transformer market, organised by geography. Keep the equipment measure distinct from the trends driving it. These charts are not a live quote or forecast of transformer orders.</p>
+<nav class="chart-nav" aria-label="Browse market charts by geography"><a href="#global">Global</a><a href="#regions">Regions</a><a href="#countries">Countries</a></nav>
 </header>
+<section class="chart-group" id="global" aria-labelledby="global-title">
+<h2 id="global-title">Global</h2>
+<nav class="chart-nav" aria-label="Global charts"><a href="#lead-times">Transformer lead times</a><a href="#grid-lines">Grid renewal</a><a href="#data-centres">Data centre electricity</a></nav>
 <figure class="data-figure" id="lead-times" data-chart="lead" data-max="4" aria-labelledby="lead-title">
 <figcaption>
 <p class="chart-kicker">01 / Historical survey · Global · Years</p>
-<h2 id="lead-title">Average large power transformer lead time</h2>
+<h3 id="lead-title">Average large power transformer lead time</h3>
 <p>IEA survey benchmark for global procurement. The values are rounded and describe 2021 and 2024, not today’s delivery slots.</p>
 </figcaption>
 <dl class="chart-bars">
@@ -37,7 +40,7 @@
 <figure class="data-figure" id="grid-lines" data-chart="grid" data-max="30" aria-labelledby="grid-title">
 <figcaption>
 <p class="chart-kicker">02 / Outlook estimate · Global · Million km</p>
-<h2 id="grid-title">New lines and renewal over the next decade</h2>
+<h3 id="grid-title">New lines and renewal over the next decade</h3>
 <p>The IEA’s 2026 outlook distinguishes new power lines from replacement or upgrades to existing lines. These are lengths over a decade, not annual grid spending or transformer capacity.</p>
 </figcaption>
 <dl class="chart-bars">
@@ -51,7 +54,7 @@
 <figure class="data-figure" id="data-centres" data-chart="data-centres" data-max="1000" aria-labelledby="dc-title">
 <figcaption>
 <p class="chart-kicker">03 / Estimate and projection · Global · TWh per year</p>
-<h2 id="dc-title">Electricity use by data centres</h2>
+<h3 id="dc-title">Electricity use by data centres</h3>
 <p>Total data-centre electricity use, not just AI workloads. The 2030 bar is a projection, not measured consumption.</p>
 </figcaption>
 <dl class="chart-bars">
@@ -62,6 +65,48 @@
 <p class="chart-note"><strong>Buyer takeaway:</strong> Use energy demand as context. Verify the individual development’s grid connection and procurement stage before counting it in a transformer pipeline.</p>
 <p class="chart-source">Source: IEA, <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">Key Questions on Energy and AI (2026), Executive summary</a>.</p>
 </figure>
+</section>
+<section class="chart-group" id="regions" aria-labelledby="regions-title">
+<h2 id="regions-title">Regions</h2>
+<nav class="chart-nav" aria-label="Regions covered"><a href="#europe">Europe</a><a href="#southeast-asia">Southeast Asia</a></nav>
+<figure class="data-figure" id="regional-demand" data-chart="regional-demand" data-max="150" aria-labelledby="regional-demand-title">
+<figcaption>
+<p class="chart-kicker">04 / Base case projection · Selected regions · % change</p>
+<h3 id="regional-demand-title">Projected growth in data centre electricity use, 2024 to 2030</h3>
+<p>Percent change from each region’s own 2024 baseline. The Southeast Asia bar stops at the reported threshold, not an exact forecast.</p>
+</figcaption>
+<dl class="chart-bars">
+<div id="europe"><dt>Europe</dt><dd><span>About +70%</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:46.666667%"></span></span></dd></div>
+<div id="southeast-asia"><dt>Southeast Asia</dt><dd><span>More than +100%</span><span class="bar" aria-hidden="true"><span class="fill outlook lower-bound" style="--fill:66.666667%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>75%</span><span>150%</span></div>
+<p class="chart-note"><strong>How to read it:</strong> A faster growth rate does not mean a larger market. These are selected regions, not a complete regional ranking.</p>
+<p class="chart-source">Source: IEA, <a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai#regional-outlook">Energy and AI (2025), Regional outlook</a>, CC BY 4.0. Chart redrawn by TransformerPath from the values in the report text.</p>
+</figure>
+</section>
+<section class="chart-group" id="countries" aria-labelledby="countries-title">
+<h2 id="countries-title">Countries</h2>
+<nav class="chart-nav" aria-label="Countries covered"><a href="#china">China</a><a href="#japan">Japan</a><a href="#united-states">United States</a></nav>
+<figure class="data-figure" id="country-demand" data-chart="country-demand" data-max="250" aria-labelledby="country-demand-title">
+<figcaption>
+<p class="chart-kicker">05 / Base case projection · Selected countries · TWh per year</p>
+<h3 id="country-demand-title">Projected increase in annual data centre electricity use, 2024 to 2030</h3>
+<p>Rounded additions to annual consumption, grouped by region and then alphabetically by country. They are not the countries’ total use in 2030.</p>
+</figcaption>
+<p class="chart-subgroup">East Asia</p>
+<dl class="chart-bars">
+<div id="china"><dt>China</dt><dd><span>About +175 TWh</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:70%"></span></span></dd></div>
+<div id="japan"><dt>Japan</dt><dd><span>About +15 TWh</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:6%"></span></span></dd></div>
+</dl>
+<p class="chart-subgroup">North America</p>
+<dl class="chart-bars">
+<div id="united-states"><dt>United States</dt><dd><span>About +240 TWh</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:96%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>125</span><span>250 TWh</span></div>
+<p class="chart-note"><strong>How to read it:</strong> These selected countries are not a global ranking. Markets not shown are not zero, and higher electricity use does not establish transformer order volumes.</p>
+<p class="chart-source">Source: IEA, <a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai#regional-outlook">Energy and AI (2025), Regional outlook</a>, CC BY 4.0. Chart redrawn by TransformerPath from the values in the report text.</p>
+</figure>
+</section>
 <section class="chart-reading" aria-labelledby="reading-title">
 <h2 id="reading-title">Read before comparing</h2>
 <p>Different units answer different questions. Years measure waiting time, kilometres measure network work, and TWh measures energy use. None can be added or converted directly into transformer market share or equipment tonnage.</p>

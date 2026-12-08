@@ -6,7 +6,7 @@
 .chart-intro h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 .7rem}
 .chart-intro p:not(.chart-kicker){max-width:68ch;margin:.6rem 0}
 .data-figure,.chart-reading{padding:clamp(.9rem,3vw,1.6rem);margin:1rem 0;border:1px solid var(--border,#405571);border-radius:12px;background:var(--card,#14253d);overflow-wrap:anywhere;scroll-margin-top:1rem}
-.data-figure h2,.chart-reading h2{line-height:1.2;font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 .55rem}
+.data-figure h2,.data-figure h3,.chart-reading h2,.chart-group>h2{line-height:1.2;font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 .55rem}
 .data-figure figcaption p:not(.chart-kicker){max-width:70ch;color:var(--muted,#c6d7e9)}
 .chart-bars{margin:1rem 0 .2rem}
 .chart-bars>div{margin-bottom:1rem}
@@ -26,3 +26,10 @@
  .chart-source,.chart-kicker,.chart-scale,.data-figure figcaption p:not(.chart-kicker){color:#161616}
  .bar,.fill{print-color-adjust:exact}
 }
+
+.chart-group{margin:1.75rem 0 2.2rem;scroll-margin-top:1rem}
+.chart-group>h2{border-bottom:1px solid var(--border,#405571);padding-bottom:.35rem}
+.chart-bars [id]{scroll-margin-top:1rem}
+.chart-bars [id]:target{outline:2px solid var(--accent,#ffb552);outline-offset:3px;border-radius:3px}
+.chart-subgroup{font-size:.9rem;font-weight:750;color:var(--muted,#c6d7e9);margin:1rem 0 -.5rem}
+.fill.lower-bound{border-inline-end:3px dashed #132c31}
