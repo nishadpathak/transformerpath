@@ -2315,12 +2315,55 @@ function articlePage(a) {
     '<div class="quick"><b>Quick answer</b> — ' + esc(a.quick) + '</div>' +
     '<div class="toc"><b>Contents</b>' + toc(a.sections) + '</div>' +
     '<div class="lead" style="margin-top:18px">' + esc(a.question) + '</div>' +
-    body + sourcing + eq + ex + refs + links + compSec +
+    body + sourcing + (a.slug === 'transformer-rfq-specification' ? tankClaimEvidence() : '') + eq + ex + refs + links + compSec +
     '<div class="method">Technical content is prepared from engineering references, standards frameworks, manufacturer documentation and industry sources. Contractual or compliance decisions should refer to current official standards. <b>TransformerPath Technical Editorial.</b></div>' +
     (tpAff.TRIP_KNOWLEDGE[a.slug] ? tpAff.tripOffers({ slug: a.slug, place: tpAff.TRIP_KNOWLEDGE[a.slug], prefix: '../', disclosureHref: '../affiliate-disclosure.html' }) : '') +
     '<div class="box" style="text-align:center;margin-top:22px"><b style="color:var(--text)">Source transformers for this application</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 10px">Submit an RFQ or browse manufacturers and components.</p>' +
     '<a class="btn btn-amber" href="../rfq.html" data-track="rfq_started" data-track-component_category="' + esc(a.title) + '">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../list-company.html" data-track="supplier_claim_started">Get Verified</a></div>' +
     '</main>\n' + FOOT + '\n<script src="../analytics.js?v=' + ASSETS.js + '" defer></script>\n</body>\n</html>';
+}
+
+// Quoting record only: this block deliberately has no form action, network,
+ // persistent storage, uploader, or calculation/approval logic.
+function tankClaimEvidence() {
+  return `<section id="tank-claim-evidence" class="box" aria-labelledby="tank-claim-title">
+<h2 id="tank-claim-title">Record evidence behind an internal-arc tank claim</h2>
+<p>Use this only if the buyer’s specification asks for internal-arc withstand evidence on a liquid-filled transformer. A test, analysis and supplier statement are different kinds of evidence. Ask which tank and accessory configuration is covered, and note any differences from the offered design. <a href="https://www.cigre.org/article/future-proofing-transformer-tanks-why-passive-protection-against-internal-arc-should-be-studied">CIGRE task-force overview</a>.</p>
+<p id="tank-claim-note">This creates a draft on this page. Nothing is stored or sent by TransformerPath. Use non-confidential document references, not reports or drawings. Missing evidence stays unverified; the record is not a pass, approval or certification.</p>
+<fieldset aria-describedby="tank-claim-note" style="min-width:0;border:0;margin:0;padding:0">
+<legend style="font-weight:700">Optional quote evidence record</legend>
+<label for="tank-claim-clause" style="display:block;margin-top:10px">Buyer requirement, clause and revision</label>
+<input id="tank-claim-clause" maxlength="160" autocomplete="off" style="box-sizing:border-box;width:100%">
+<label for="tank-claim-design" style="display:block;margin-top:10px">Offered tank and accessories covered, or differences</label>
+<input id="tank-claim-design" maxlength="240" autocomplete="off" style="box-sizing:border-box;width:100%">
+<label for="tank-claim-type" style="display:block;margin-top:10px">Evidence type</label>
+<select id="tank-claim-type" autocomplete="off" style="box-sizing:border-box;width:100%"><option>Not supplied</option><option>Test report</option><option>Engineering analysis</option><option>Manufacturer statement only</option><option>More than one type (describe in reference)</option></select>
+<label for="tank-claim-ref" style="display:block;margin-top:10px">Evidence reference, revision/date and any exclusions</label>
+<input id="tank-claim-ref" maxlength="240" autocomplete="off" style="box-sizing:border-box;width:100%">
+<button class="btn btn-outline btn-sm" type="button" id="tank-claim-build" hidden style="margin-top:12px">Prepare copyable record</button>
+<label for="tank-claim-output" style="display:block;margin-top:10px">Copyable record · engineer review required</label>
+<textarea id="tank-claim-output" rows="7" readonly style="box-sizing:border-box;width:100%;max-width:100%">Internal-arc tank evidence — Engineer review required
+Buyer requirement, clause and revision: [Not supplied]
+Offered tank and accessories covered, or differences: [Not supplied]
+Evidence type: [Not supplied]
+Evidence reference, revision/date and exclusions: [Not supplied]</textarea>
+<noscript><p>JavaScript is off. Copy the blank record above and fill it in separately.</p></noscript>
+</fieldset>
+<script>(function(){
+  var get=function(id){return document.getElementById(id);};
+  var button=get('tank-claim-build'), output=get('tank-claim-output');
+  if(!button || !output) return;
+  var fields=[['Buyer requirement, clause and revision','tank-claim-clause'],['Offered tank and accessories covered, or differences','tank-claim-design'],['Evidence type','tank-claim-type'],['Evidence reference, revision/date and exclusions','tank-claim-ref']];
+  button.hidden=false;
+  button.addEventListener('click',function(){
+    output.value=['Internal-arc tank evidence — Engineer review required'].concat(fields.map(function(field){
+      var value=get(field[1]).value.trim();
+      return field[0]+': '+(!value || value==='Not supplied' ? '[Not supplied]' : value);
+    })).join(String.fromCharCode(10));
+    output.focus(); output.select();
+  });
+})();</script>
+</section>`;
 }
 
 function membership(taxonomy) {

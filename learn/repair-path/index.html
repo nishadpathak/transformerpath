@@ -11,13 +11,44 @@
 <link rel="stylesheet" href="/learn/factory-path/path.css">
 <link rel="stylesheet" href="/learn/field-practice/field.css">
 <script defer src="/learn/field-practice/field.js"></script>
+<style>
+  #used-transformer-handover {scroll-margin-top:1rem;user-select:text}
+  #used-transformer-handover .handover-items {padding-inline-start:1.4rem}
+  #used-transformer-handover .handover-items li {margin-block:.55rem}
+  @media print {
+    body.repair:has(#used-transformer-handover:target) {background:#fff;color:#000}
+    body.repair:has(#used-transformer-handover:target) > :not(main),
+    body.repair:has(#used-transformer-handover:target) main > :not(#used-transformer-handover),
+    #used-transformer-handover .handover-copy {display:none}
+    body.repair:has(#used-transformer-handover:target) main {width:100%;max-width:none;margin:0;padding:0}
+    #used-transformer-handover:target {background:#fff;box-shadow:none;border:0;margin:0;padding:0}
+    #used-transformer-handover:target * {color:#000}
+    #used-transformer-handover .handover-items li {break-inside:avoid}
+  }
+</style>
 </head><body class="repair">
 <a class="skip-link" href="#main">Skip to the path</a>
 <header class="top"><div class="shell top-inner"><a href="/" class="brand">Transformer<span>Path</span></a><a href="/learn.html">TP Learn</a></div></header>
 <main class="shell" id="main" tabindex="-1" data-path="repair">
-  <section class="field-hero" aria-labelledby="path-title"><div class="intro"><p class="eyebrow">Asset service desk · Free practice</p><h1 id="path-title">Transformer Repair Path</h1><p>An in-service transformer is under review. Build a defensible case from imperfect records, compare what competing offers actually cover, and hand back a traceable dossier.</p><a class="button primary" href="#intake">Start at station 1 <span aria-hidden="true">↓</span></a></div>
+  <section class="field-hero" aria-labelledby="path-title"><div class="intro"><p class="eyebrow">Asset service desk · Free practice</p><h1 id="path-title">Transformer Repair Path</h1><p>An in-service transformer is under review. Build a defensible case from imperfect records, compare what competing offers actually cover, and hand back a traceable dossier.</p><a class="button primary" href="#intake">Start at station 1 <span aria-hidden="true">↓</span></a> <a class="button" href="#used-transformer-handover">Used-transformer handover checklist</a></div>
   <div class="case-tag"><p class="eyebrow">Fictional asset</p><strong>SIM-R-017</strong><span>Service case RE-17</span><span>4 stations + optional handoff exercise</span></div></section>
   <aside class="scope" aria-label="Training scope"><strong>Simulation only.</strong> Review fictional records. This is not a procedure for handling, installing, testing, repairing or energizing equipment, and does not establish site, equipment or operating clearance. Real decisions belong to qualified, authorized teams using unit-specific approved documents.</aside>
+  <section class="dossier" id="used-transformer-handover" aria-labelledby="used-transformer-handover-title">
+    <p class="eyebrow">Free checklist · For your own records</p>
+    <h2 id="used-transformer-handover-title">Used-transformer handover checklist</h2>
+    <p>Taking custody of a second-hand, refurbished or previously assembled transformer? Keep these records together by unit serial number. A signed delivery receipt records what was received; it does not by itself prove fitness for service or authorize energization.</p>
+    <p class="handover-copy">Select and copy the checklist into your own document. To print just the checklist, <a href="#used-transformer-handover">open this section</a> and use your browser’s Print command. No records are entered on or sent to TransformerPath.</p>
+    <ol class="handover-items">
+      <li><strong>Unit identity:</strong> Nameplate serial, buyer asset ID if assigned, purchase order (PO) and line item. Match the serial on each record to the unit, not just to its folder or PO.</li>
+      <li><strong>Prior assembly and custody:</strong> Dates, locations and responsible parties for earlier assembly, disassembly, repairs and storage, where disclosed. Reference signed handoffs between owner, workshop, storage provider and carrier. Record unverified history as unknown.</li>
+      <li><strong>Transport records:</strong> Shipment dates and transport legs, packing or accessory inventory, waybill or delivery reference, and any impact report or pre-shipment condition photos the contract calls for. Note gaps rather than assuming a clean journey.</li>
+      <li><strong>Signed receipt:</strong> Received date and place, receiver and role, serial and receipt reference, plus shortages, visible damage or exceptions recorded at delivery. Keep receipt, contractual acceptance and any later authorization as separate records.</li>
+      <li><strong>Inspection and test records:</strong> List the reports available, inspection or test date, issuing party, report ID and revision, and the unit serial and stage (prior service, workshop or receiving site). Flag mismatches and missing reports for review; a historic report is not a current assessment.</li>
+      <li><strong>Open items and disposition owner:</strong> For each missing or conflicting record, note the gap, required evidence, person or team responsible, due date and controlled decision reference. Keep it open until the authorized asset owner records the disposition.</li>
+    </ol>
+    <p><strong>Records only.</strong> This is not an inspection, test or operating procedure. The buyer’s approved requirements and authorized teams govern technical acceptance and operating decisions.</p>
+    <p>Documentation examples, not universal requirements: <a href="https://pscdocs.utah.gov/electric/20docs/2003505/A-7.08_Procedure_SP-TRF-INST_Transformer_Installation.pdf#page=4">PacifiCorp receiving procedure filed with the Utah Public Service Commission</a> and <a href="https://banningca.gov/DocumentCenter/View/9826/Att-2-City-Of-Banning_3-Rev-Spec#page=5">City of Banning power-transformer procurement specification (§3)</a>.</p>
+  </section>
   <section class="scope" aria-labelledby="repair-library"><h2 id="repair-library">Need a specific component?</h2><p>Compare possible service scope and evidence to request for 26 component families, including windings, bushings, tap changers, cooling and controls.</p><a class="button" href="/learn/repair-path/components/">Open the Component Repair Library →</a></section>
   <section class="route-panel" aria-labelledby="route-title"><h2 id="route-title">Your route</h2>
     <div data-progress hidden><progress value="0" max="4" aria-label="Stations completed"></progress><p data-tally role="status" aria-atomic="true"></p><p data-storage>Practice progress is saved on this device only. No account required.</p><button class="button" type="button" data-reset>Reset this path’s progress</button></div>
