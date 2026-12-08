@@ -44,6 +44,17 @@
 <script src="consent.js" defer></script>
     <link rel="stylesheet" href="tp-nav.css?v=15">
   <link rel="stylesheet" href="tp-feedback.css?v=15">
+  <style>
+    #private-quote-compare summary { cursor:pointer; font-weight:700; }
+    #private-quote-compare .qc-row { min-inline-size:0; margin:0 0 12px; border:1px solid var(--border); border-radius:8px; padding:10px; }
+    #private-quote-compare .qc-row legend { font-weight:700; }
+    #private-quote-compare .qc-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    #private-quote-compare label { display:block; font-size:.82rem; margin:4px 0; }
+    #private-quote-compare input, #private-quote-compare select { box-sizing:border-box; width:100%; min-width:0; padding:8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; }
+    #private-quote-compare .qc-flag { display:block; font-size:.82rem; margin-top:5px; }
+    @media(max-width:620px) { #private-quote-compare .qc-grid { grid-template-columns:1fr; } }
+  </style>
+  <script src="/rfq-quote-compare.js" defer></script>
 </head>
 <body>
 
@@ -184,6 +195,20 @@
       <p style="margin:0 0 10px;color:var(--muted);font-size:.9rem">When supplier replies are available on the board, this layout compares deviations, delivery and commercial terms. Featured and Verified are badges. They do not change position or column width. MVA and kV are marked checked only when a cited profile rating covers the request. Lead time is stated by the supplier and is never marked checked.</p>
       <p id="replyCompareEmpty" style="color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:16px;margin:0">No supplier reply is published on the board. This is not a private reply inbox or a record of who received your request.</p>
       <div id="replyCompareRows"></div>
+    </section>
+
+    <section id="private-quote-compare" aria-labelledby="privateQuoteCompareTitle" class="card" style="margin-bottom:24px">
+      <h2 id="privateQuoteCompareTitle" style="margin:0 0 8px">Compare two supplier quotes</h2>
+      <p>Use the approved requirement and two quotes for the same request. This worksheet runs in this tab and does not send or save your entries. It is separate from the public board and the RFQ submission below.</p>
+      <details>
+        <summary>Open private comparison</summary>
+        <p>Enter values as quoted, with units and test basis where applicable. Differences need review: matching text is not proof of compliance, and differing text can describe equivalent values. Dates and commitments are not verified by TP.</p>
+        <p>For month-only or lead-time quotes, leave the date blank rather than inventing a date. For bid-sheet context, see <a href="https://www.clarkpublicutilities.com/wp-content/uploads/2016/09/2016-Sept-3Ph-Padmount.pdf#page=11">Clark Public Utilities’ example</a>.</p>
+        <p data-quote-fallback>JavaScript is needed for the worksheet. You can still <a href="/knowledge/how-to-compare-transformer-quotes.html">read the comparison guide</a>.</p>
+        <div data-quote-fields hidden></div>
+        <button type="button" class="btn btn-outline btn-sm" data-quote-clear hidden>Clear comparison</button>
+        <span role="status" data-quote-status></span>
+      </details>
     </section>
 
     <!-- ===== TECHNICAL SPECIFICATION & SCHEDULE BUILDER (TRACK 1) ===== -->
