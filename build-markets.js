@@ -739,7 +739,9 @@ function marketPage(m) {
     (m.slug === 'china' ? painNotes.chinaFaqHtml() : '');
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqPairs.map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) };
   const painBlock = (m.slug === 'usa' ? painNotes.act45xHtml() + painNotes.baajaHtml() : '') +
-    (m.slug === 'china' ? painNotes.chinaQuoteHtml() : '');
+    (m.slug === 'china' ? painNotes.chinaQuoteHtml() : '') +
+    (m.slug === 'sweden' ? painNotes.swedenConnectionHtml() : '') +
+    (m.slug === 'norway' ? painNotes.norwayConnectionHtml() : '');
   const url = 'https://transformerpath.com/markets/' + m.slug + '/';
   const schema = '<script type="application/ld+json">' + JSON.stringify(faqSchema) + '</script>' +
     '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: pageTitle, url: url, description: pageDescription }) + '</script>';

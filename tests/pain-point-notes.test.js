@@ -47,6 +47,23 @@ check('BAAJA points a developer underwriting the interconnection transformer at 
   centres.indexOf('href="/rfq.html"') !== -1 &&
   centres.indexOf('does not name a transformer, a bond form, or a marketplace') !== -1);
 
+const nordic = pain.swedenConnectionHtml();
+const norwayContext = pain.norwayConnectionHtml();
+const sweden = fs.readFileSync('markets/sweden/index.html', 'utf8');
+const norway = fs.readFileSync('markets/norway/index.html', 'utf8');
+const europe = fs.readFileSync('markets/europe/index.html', 'utf8');
+check('Sweden checklist is rendered once on Data Centres and Sweden', [centres, sweden].every(page =>
+  page.split('id="sweden-grid-connection"').length === 2 && page.includes(nordic)));
+check('Swedish thresholds, dates and estimates are correctly scoped', ['50 MW or more','2027-06-30','2,750 MW directly affected','6,900 MW potentially affected',
+  'Existing reservations are unaffected','not a freeze on the whole queue','The exception is not automatic','not a rule in this notice'].every(text => nordic.includes(text)));
+check('Swedish buyer steps keep purchase and energisation separate', nordic.includes('Keep two dates.') &&
+  nordic.includes('href="/rfq.html#part-rfq-form"') && nordic.includes('href="/buy-early/"'));
+check('Europe and Norway link to the Swedish checklist instead of duplicating it', [europe, norway].every(page =>
+  page.includes('href="/markets/sweden/#sweden-grid-connection"') && !page.includes('id="sweden-grid-connection"')));
+check('Norwegian context has its separate operator, scope and target date', norway.includes(norwayContext) &&
+  norwayContext.includes('statnett.no') && norwayContext.includes('2027-08-01') && !norwayContext.includes('50 MW'));
+check('existing RFQ target exists', fs.readFileSync('rfq.html', 'utf8').includes('id="part-rfq-form"'));
+
 const buy = fs.readFileSync('buy-early/index.html', 'utf8');
 check('buy-early keeps the factory-slot link and adds the calendar and China checklist',
   buy.indexOf('href="/rfq.html#factory-slot"') !== -1 &&
