@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer Insulation Evidence Lab | TransformerPath Learn</title>
+<meta name="description" content="Three free, fictional transformer factory cases. Review pressboard construction, cleanliness traceability and laboratory moisture evidence before making a simulated disposition.">
+<link rel="canonical" href="https://transformerpath.com/learn/factory-path/insulation-evidence/">
+<meta property="og:title" content="Transformer Insulation Evidence Lab | TransformerPath Learn">
+<meta property="og:description" content="Review a drawing, a cleanliness incident and a lab report in three free worked cases.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../path.css">
+<link rel="stylesheet" href="./evidence.css">
+<script src="./evidence.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the evidence lab</a>
+<header class="top"><div class="shell top-inner"><a class="brand" href="/">Transformer<span>Path</span></a><nav class="path-links" aria-label="Learning navigation"><a href="/learn/factory-path/">Factory Path</a><a href="/learn.html">TP Learn</a></nav></div></header>
+<main class="shell" id="main" tabindex="-1">
+<section class="intro">
+<p class="eyebrow">Factory Path / Optional practice / Free</p>
+<h1>Transformer Insulation Evidence Lab</h1>
+<p>Three fictional files have landed on your desk. A supplier says the board is equivalent, a shop record says a bench was cleaned, and a lab certificate says the moisture result passed. Decide what each document actually proves and what you would ask for next.</p>
+<nav class="case-jump" aria-label="Case navigation"><a class="button" href="#drawing">1. Material substitution</a><a class="button" href="#cleanliness">2. Cleanliness scope</a><a class="button" href="#lab">3. Lab comparability</a></nav>
+</section>
+<aside class="scope"><strong>Learning only.</strong> All drawings, lots, dimensions and test results below are invented. These are not product approvals, cleanliness limits, sampling instructions or practical test methods. Real decisions belong to the authorized engineering and quality teams.</aside>
+
+<article class="case" id="drawing" aria-labelledby="drawing-title">
+<p class="eyebrow">Case 1 / Manufacturing evidence</p>
+<h2 id="drawing-title">The right thickness, the wrong construction</h2>
+<p>A tooling slot is tomorrow. Procurement wants to accept another board because its nominal thickness and certificate wording look familiar.</p>
+<dl class="records">
+<div><dt>Drawing SIM-D14 Rev C</dt><dd>8 mm solid electrical pressboard, fixed machine-direction arrow, at least 600 mm usable width after trim. Material changes require a drawing disposition.</dd></div>
+<div><dt>Offer SIM-L17</dt><dd>8 mm adhesive-laminated construction. Gross width 615 mm; supplier excludes 8 mm on each edge. No usable-width statement, direction arrow or approved deviation.</dd></div>
+<div><dt>Supplier evidence</dt><dd>A dielectric test summary for the offered grade. No evidence that anyone approved the construction change for this drawing.</dd></div>
+</dl>
+<figure class="case-figure">
+<svg viewBox="0 0 420 105" role="img" aria-labelledby="trim-title trim-desc">
+<title id="trim-title">A gross dimension is not a usable dimension</title><desc id="trim-desc">The fictional 615 millimetre sheet has 8 millimetres excluded at each edge, leaving 599 millimetres usable.</desc>
+<rect x="20" y="15" width="380" height="52" rx="4" fill="#dfb377"/><path d="M40 15v52M380 15v52" stroke="#172033" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="210" y="47" text-anchor="middle" fill="#172033" font-size="17">615 − 8 − 8 = 599 mm usable</text>
+<text x="210" y="93" text-anchor="middle" fill="#eaf1fc" font-size="15">Edge bands are exaggerated for clarity</text>
+</svg></figure>
+<fieldset hidden data-choice="drawing"><legend>Which disposition fits this simulation?</legend>
+<label><input type="radio" name="drawing-choice" value="release"> Release: nominal thickness and dielectric evidence agree.</label>
+<label><input type="radio" name="drawing-choice" value="hold"> Hold: construction, usable dimension and drawing approval are unresolved.</label>
+<label><input type="radio" name="drawing-choice" value="trim"> Accept after cutting the trial part to the nominal drawing size.</label>
+<button class="button primary" type="button" data-check>Check decision</button><p data-result role="status"></p>
+</fieldset>
+<details><summary>Reveal the worked answer</summary>
+<p>First, the approved construction and the offer are not the same. An electrical test summary does not show that an adhesive-laminated construction was approved for a solid-board drawing. Second, the offer describes only <strong>599 mm</strong> usable width, <strong>1 mm below the fictional drawing minimum</strong>. It also omits the required direction. Fixing any one of these leaves the others open.</p>
+<p><strong>Evidence request:</strong> Ask the supplier for confirmed construction, usable width after trim, direction marking, lot identity and the test evidence requested by the drawing. Have the design owner issue a written disposition against Rev C before any substitute moves forward. Don’t infer equivalence from thickness, a product name or a single test.</p>
+</details>
+</article>
+
+<article class="case" id="cleanliness" aria-labelledby="clean-title">
+<p class="eyebrow">Case 2 / Cleanliness and quality</p>
+<h2 id="clean-title">A clean bench now doesn’t close yesterday’s exposure</h2>
+<p>After finding loose fibre on a shared work surface, the crew cleaned it and recorded the cleanup. The quality lead asks which parts the cleanup actually clears.</p>
+<dl class="records">
+<div><dt>Last accepted check</dt><dd>08:40, immediately after tray R802. The assigned inspection was recorded as acceptable.</dd></div>
+<div><dt>Evidence gap</dt><dd>Nothing was signed between R802 and the discovery at 10:05. Trays R803–R806 used this surface. The traveller says two pieces from R805 are already in assembly kit K19.</dd></div>
+<div><dt>Cleanup record</dt><dd>At 10:12 the bench was cleaned and rechecked. There is no disposition for the earlier trays or K19.</dd></div>
+</dl>
+<fieldset hidden data-choice="cleanliness"><legend>What should the simulation hold?</legend>
+<label><input type="radio" name="cleanliness-choice" value="last"> Only R806, where the issue was noticed.</label>
+<label><input type="radio" name="cleanliness-choice" value="scope"> R803–R806 and their traced pieces, including the affected kit.</label>
+<label><input type="radio" name="cleanliness-choice" value="wipe"> Nothing, because the surface passed its recheck.</label>
+<button class="button primary" type="button" data-check>Check decision</button><p data-result role="status"></p>
+</fieldset>
+<details><summary>Reveal the worked answer</summary>
+<p>The cleanup shows the condition of the surface at 10:12, not the condition of parts that touched it beforehand. Start with the interval since the last accepted check. Follow R805 into K19 rather than treating the tray inventory as the entire affected population. Review shared contacts or transfers if the records show them, and widen or narrow the scope only when supported.</p>
+<p><strong>Evidence request:</strong> Give Quality the last acceptable record, the discovery time, traveller IDs, affected assemblies, segregation record and any inventory gaps. Keep cause, affected scope and authorized disposition separate. A cleaned surface is not a release for earlier parts.</p>
+</details>
+</article>
+
+<article class="case" id="lab" aria-labelledby="lab-title">
+<p class="eyebrow">Case 3 / Laboratory evidence</p>
+<h2 id="lab-title">A moisture number from the wrong material</h2>
+<p>The folder is marked “moisture complete.” The receiving instruction asks for dry pressboard from lot PB-804, in its specified conditioning state, using the agreed solid-sample method. It gives a fictional limit of 0.60% by mass.</p>
+<dl class="records">
+<div><dt>Report L-22</dt><dd>6 mg/kg water in an oil sample from tank SIM-07. The asset tag and liquid sample are shown; no connection to incoming board lot PB-804.</dd></div>
+<div><dt>Report L-23</dt><dd>0.45% by mass on a solid coupon labelled PB-804. The report does not state sample location, conditioning or method revision.</dd></div>
+<div><dt>Cover email</dt><dd>“Both readings are low, so the board is okay.”</dd></div>
+</dl>
+<fieldset hidden data-choice="lab"><legend>Which result can close the receiving question?</legend>
+<label><input type="radio" name="lab-choice" value="oil"> The oil report, after converting mg/kg to percent.</label>
+<label><input type="radio" name="lab-choice" value="number"> The coupon, because 0.45 is below 0.60.</label>
+<label><input type="radio" name="lab-choice" value="basis"> Neither yet: the oil is a different material and the coupon’s comparison basis is incomplete.</label>
+<button class="button primary" type="button" data-check>Check decision</button><p data-result role="status"></p>
+</fieldset>
+<details><summary>Reveal the worked answer</summary>
+<p>Conversion cannot change what was sampled. The liquid result is not a direct measurement of the incoming dry board. The coupon names the right lot, but its value is not yet a valid comparison with the requirement. Ask the lab to recover the original sampling and method record. If the lab cannot establish the required basis, the authorized quality team decides whether to request a representative repeat.</p>
+<p><strong>Evidence request:</strong> Report the sample and parent lot, sample location, material state, conditioning and sampling time, method and revision, units, any applicable decision rule, and the responsible reviewer. Do not convert an oil moisture result into a solid-insulation acceptance.</p>
+</details>
+</article>
+<section class="case" aria-labelledby="record-title">
+<h2 id="record-title">Take away one evidence record</h2>
+<p>For each case, capture four lines. This is a training note, not a release form.</p>
+<ol class="takeaway">
+<li><strong>Requirement:</strong> drawing or instruction, revision and scope.</li>
+<li><strong>Observation:</strong> item, lot, date and exact source.</li>
+<li><strong>Gap:</strong> mismatch, missing record or non-comparable basis.</li>
+<li><strong>Next decision:</strong> owner, evidence request and closure record.</li>
+</ol>
+<p class="print-blank">Requirement: _________________________________________<br>Observation: _________________________________________<br>Gap: _________________________________________________<br>Next owner and evidence: _______________________________</p>
+<button class="button" type="button" id="print-cases" hidden>Print cases and answer key</button>
+</section>
+<section class="case" aria-labelledby="sources-title">
+<h2 id="sources-title">Technical reading</h2>
+<ul>
+<li><a href="https://webstore.iec.ch/en/publication/2763">IEC 60641-2</a>: methods for pressboard and presspaper.</li>
+<li><a href="https://webstore.iec.ch/en/publication/3415">IEC 60763-1</a>: classification and general requirements for laminated pressboard.</li>
+<li><a href="https://webstore.iec.ch/en/publication/3572">IEC 60814</a>: scope includes insulating liquids and oil-impregnated paper and pressboard. Use the agreed method for the actual sample; the publisher summaries are not instructions.</li>
+<li><a href="https://www.hitachihyoron.com/rev/archive/2023/r2023_04/pdf/04a02.pdf">Hitachi Review: transformer production flow</a> and <a href="https://www.weidmann-electrical.com/expertise/weidmann-academy/">Weidmann Academy: training topics</a> for background. These cases are original and are not supplied or endorsed by either manufacturer.</li>
+</ul>
+<p><a class="button" href="/learn/factory-path/materials/">Back to the Materials Receiving Desk</a> <a class="button" href="/learn/insulation-assembly/">Continue to the Insulation Assembly Lab</a></p>
+</section>
+</main>
+<footer class="shell footer"><a href="/learn/factory-path/">Back to Factory Path</a><a href="/learn.html">More TP Learn</a></footer>
+</body>
+</html>
