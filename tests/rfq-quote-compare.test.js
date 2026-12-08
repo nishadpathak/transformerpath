@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const {literal, milestone, validDate, sequence, evidenceReminder} = require('../quote-review/compare');
+const {literal, milestone, validDate, sequence, evidenceReminder, coverage, configurationReview, availabilityReview} = require('../quote-review/compare');
 
 assert.equal(literal(' 5.75% ', ''), 'Not stated in quote');
 assert.equal(literal('5.75%', 'Not specified'), 'Not stated in quote');
@@ -45,11 +45,30 @@ assert.match(evidenceReminder('reviewed', 'Quoted wording', '', ''), /exact revi
 assert.match(evidenceReminder('na', '', '', ''), /buyer-approved/);
 assert.equal(evidenceReminder('received', 'Manual 5 Dec', 'Rev A', ''), '');
 
+const req = {lines:'5', units:'14'};
+assert.equal(coverage(req, {lines:'3', units:'8'}).state, 'partial');
+assert.equal(coverage(req, {lines:'5', units:'14'}).state, 'full-counts');
+assert.match(coverage(req, {lines:'5', units:'14'}).text, /Counts align only/);
+assert.equal(coverage(req, {lines:'6', units:'14'}).state, 'review');
+assert.equal(coverage(req, {lines:'3', units:'2'}).state, 'invalid');
+assert.equal(coverage(req, {lines:'3.0', units:'8'}).state, 'missing');
+assert.equal(coverage(req, {lines:'0', units:'0'}).state, 'partial');
+assert.match(configurationReview('exact', ''), /document, page and revision/);
+assert.match(configurationReview('family', 'Source p. 2'), /not exact offered configuration/);
+assert.match(availabilityReview('slot', 'Slot A p. 1 Rev 1', '2027-01-10', '2027-01-31', '2027-01-15', 'Procurement'), /not stock or a site-arrival date/);
+assert.match(availabilityReview('stock', 'Unit A p. 1 Rev 1', '2027-01-10', '2027-01-12', '2027-01-15', 'Procurement'), /Past expiry/);
+assert.match(availabilityReview('stock', 'Unit A p. 1 Rev 1', '2027-01-17', '2027-01-31', '2027-01-15', 'Procurement'), /after the review date/);
+
+assert.match(availabilityReview('slot', 'Slot', '2027-01-10', '2027-01-31', '2027-01-15', 'Buyer', 'released'), /ignore it for a slot or estimate/);
+assert.match(availabilityReview('', '', '', '', '', '', 'held'), /does not apply without an identified stock unit/);
+assert.match(availabilityReview('stock', 'Unit', '2027-01-10', '2027-01-31', '2027-01-15', 'Buyer', 'released'), /does not establish current availability/);
+assert.match(availabilityReview('stock', 'Unit', '2027-01-10', '2027-01-31', '2027-01-15', 'Buyer'), /Stock hold or release not stated/);
+
 /* Exercise the actual Print button and capture its visible DOM before cleanup. */
 function printFixture(mount) {
   const ids = new Map();
   const selectors = new Map();
-  const doc = { createElement: (tag) => new Element(tag) };
+  const doc = { createElement: (tag) => new Element(tag), getElementById: (id) => ids.get(id) };
   class Element {
     constructor(tag) { this.tagName = tag.toUpperCase(); this.ownerDocument = doc; this.children = []; this.value = ''; this.textContent = ''; this.events = {}; }
     set id(v) { this._id = v; ids.set(v, this); }
@@ -59,6 +78,10 @@ function printFixture(mount) {
     setAttribute() {}
     addEventListener(event, handler) { this.events[event] = handler; }
     querySelector(s) { return selectors.get(s); }
+    querySelectorAll(s) {
+      const tags = s.toUpperCase().split(',');
+      return this.children.flatMap((el) => [...(tags.includes(el.tagName) ? [el] : []), ...el.querySelectorAll(s)]);
+    }
     get selectedOptions() { return this.children.filter((el) => el.value === this.value); }
     readText() { return [this.textContent, ...this.children.map((e) => e.readText())].filter(Boolean).join('\n'); }
   }
@@ -86,6 +109,24 @@ function printFixture(mount) {
   assert.match(printed, /Arrival at the named site\nRequirement: Requirement not stated\nQuote A: No date stated\nQuote B: No date stated/);
   assert.doesNotMatch(printed, /Impedance and basis/);
   assert.match(printed, /Critical parts allocation \/ Quote A \/ Evidence status: Not supplied/);
+  assert.doesNotMatch(printed, /Exact specification, availability and priced coverage/);
+  const demo = root.querySelector('[data-quote-fields]').querySelectorAll('button').find((el) => el.textContent === 'Try fictional example');
+  demo.events.click();
+  assert.match(root.querySelector('[data-quote-status]').textContent, /did not overwrite/);
+  root.querySelector('[data-quote-fields]').querySelectorAll('input,select,textarea').forEach((el) => { el.value = ''; });
+  demo.events.click();
+  assert.match(root.querySelector('[data-quote-status]').textContent, /No real supplier/);
+  const example = print();
+  assert.match(example, /5 of 5 lines; 14 of 14 units\. Counts align only/);
+  assert.match(example, /3 of 5 lines; 8 of 14 units\. Partial package: totals are not comparable/);
+  assert.match(example, /seller list p\. 1 Rev A/);
+  assert.match(example, /Past expiry or recheck date/);
+  assert.match(example, /Quote A \/ Stock hold or release \(identified stock only\): Seller reports held/);
+  assert.match(example, /Seller reports this unit held/);
+  assert.match(example, /Unreserved production estimate/);
+  assert.match(example, /A production slot or estimate is not stock or a site-arrival date/);
+  assert.match(example, /Catalogue or facility range only, not exact/);
+  assert.match(example, /USD 113,000: 3 lines \/ 8 units/);
 }
 printFixture(require('../quote-review/compare').mount);
 

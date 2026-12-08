@@ -58,6 +58,44 @@
         (!clean(reference) || !clean(revision))) return 'Record the dated source and exact revision (or state that the source has no revision).';
     return '';
   }
+  function coverage(required, offered) {
+    const values = [required.lines, required.units, offered.lines, offered.units].map(clean);
+    if (values.some((value) => !/^(?:0|[1-9]\d{0,5})$/.test(value))) return { state: 'missing', text: 'Coverage unresolved: record whole-number line and unit counts from the same request revision.' };
+    const [rl, ru, ol, ou] = values.map(Number);
+    if (!rl || !ru || rl > ru || ol > ou || ((!ol) !== (!ou))) return { state: 'invalid', text: 'Check counts: each priced line needs at least one unit.' };
+    if (ol > rl || ou > ru) return { state: 'review', text: 'Counts exceed the requirement: reconcile line IDs, units and scope before comparing totals.' };
+    const count = ol + ' of ' + rl + ' lines; ' + ou + ' of ' + ru + ' units.';
+    if (ol < rl || ou < ru) return { state: 'partial', text: count + ' Partial package: totals are not comparable to the full request.' };
+    return { state: 'full-counts', text: count + ' Counts align only. Verify line IDs, quantities per line and inclusions.' };
+  }
+  function configurationReview(level, reference) {
+    if (level === 'exact') return unstated(reference)
+      ? 'A document, page and revision are needed for the exact-configuration claim.'
+      : 'Exact configuration cited by reviewer. Check that the document ties rating, cooling, both voltages and the offered model to the same line.';
+    if (level === 'family') return 'Catalogue or facility range only, not exact offered configuration.';
+    if (level === 'claim') return 'Supplier claim only; exact configuration evidence not recorded.';
+    return 'Exact configuration not documented.';
+  }
+  function availabilityReview(kind, reference, recorded, expiry, asOf, owner, hold) {
+    if (!kind) return hold ? 'Availability not stated. Stock hold or release does not apply without an identified stock unit.' : 'Availability not stated.';
+    const flags = [];
+    if (unstated(reference)) flags.push('Source document/page/revision not recorded.');
+    if (!validDate(recorded)) flags.push('Dated confirmation not recorded.');
+    if (!validDate(asOf)) flags.push('Review date not recorded; freshness unknown.');
+    if (validDate(asOf) && validDate(recorded) && recorded > asOf) flags.push('Confirmation date is after the review date; check dates.');
+    if (!validDate(expiry)) flags.push('Expiry or recheck date not recorded.');
+    if (validDate(expiry) && validDate(recorded) && expiry < recorded) flags.push('Expiry is before confirmation; check dates.');
+    if (validDate(expiry) && validDate(asOf) && expiry < asOf) flags.push('Past expiry or recheck date. Reconfirm before reliance.');
+    if (unstated(owner)) flags.push('Evidence or follow-up owner not recorded.');
+    if (kind === 'slot' || kind === 'estimate') flags.push('A production slot or estimate is not stock or a site-arrival date.');
+    if (kind === 'stock') {
+      if (hold === 'held') flags.push('Seller reports this unit held. Confirm who holds it and recheck the hold or release in writing.');
+      else if (hold === 'released') flags.push('Seller reports release. This does not establish current availability, shipment or arrival.');
+      else flags.push('Stock hold or release not stated.');
+      flags.push('Seller statement only. Verify exact unit, release terms and present availability.');
+    } else if (hold) flags.push('Stock hold or release applies only to an identified stock unit; ignore it for a slot or estimate.');
+    return flags.join(' ');
+  }
   function mount(root) {
     if (!root) return;
     const doc = root.ownerDocument;
@@ -107,9 +145,114 @@
       return el;
     }
     const refs = add(host, 'div', '', 'qc-grid');
+    const intake = add(host, 'details');
+    add(intake, 'summary', 'Exact specification, availability and priced coverage');
+    add(intake, 'p', 'Record what the cited document actually covers. Do not use customer names or upload drawings. Counts alone do not establish equivalent scope.', 'hint');
+    const demo = add(intake, 'button', 'Try fictional example');
+    demo.type = 'button';
+    const numeric = (parent, label, id) => {
+      const el = control(parent, label, id, 'text');
+      el.inputMode = 'numeric';
+      el.maxLength = 6;
+      return el;
+    };
+    const scopeBox = add(intake, 'fieldset', '', 'qc-row');
+    add(scopeBox, 'legend', 'Request to price');
+    const requirement = {
+      lines: numeric(scopeBox, 'Required line count', 'qc-scope-lines'),
+      units: numeric(scopeBox, 'Required unit count', 'qc-scope-units'),
+      reference: control(scopeBox, 'Request document / page / revision', 'qc-scope-ref'),
+      asOf: control(scopeBox, 'Review date', 'qc-scope-date', 'date')
+    };
+    const intakeItems = printable.splice(0);
+    intakeItems.forEach((p) => { p.heading = 'Request / ' + p.heading; });
+    const initialQuotes = add(intake, 'div', '', 'qc-evidence');
+    const offers = [1,2].map((i) => {
+      const col = columns[i];
+      const key = 'qc-pilot-' + i + '-';
+      const box = add(initialQuotes, 'fieldset');
+      add(box, 'legend', col);
+      const fields = {};
+      add(box, 'h3', 'Priced coverage');
+      fields.lines = numeric(box, 'Priced line count', key + 'lines');
+      fields.units = numeric(box, 'Priced unit count', key + 'units');
+      fields.coverageRef = control(box, 'Priced line IDs and quote document / page / revision', key + 'coverage-ref');
+      const countNote = add(box, 'p', '', 'qc-flag');
+      countNote.id = key + 'coverage-note';
+      [fields.lines, fields.units].forEach((el) => el.setAttribute('aria-describedby', countNote.id));
+      add(box, 'h3', 'Exact configuration');
+      fields.config = select(box, 'Evidence basis', key + 'config', [
+        ['', 'Not stated'], ['family', 'Catalogue or facility range'], ['claim', 'Supplier claim without exact record'],
+        ['exact', 'Evidence cited for the exact offered configuration']
+      ]);
+      fields.configRef = control(box, 'Rating / cooling / voltage and document / page / revision', key + 'config-ref');
+      const configNote = add(box, 'p', '', 'qc-flag');
+      configNote.id = key + 'config-note';
+      fields.config.setAttribute('aria-describedby', configNote.id);
+      add(box, 'h3', 'Availability (not a delivery date)');
+      fields.availability = select(box, 'Availability basis', key + 'availability', [
+        ['', 'Not stated'], ['stock', 'Seller reports an identified stock unit'],
+        ['slot', 'Supplier reports a reserved factory slot'],
+        ['estimate', 'Unreserved production estimate']
+      ]);
+      fields.hold = select(box, 'Stock hold or release (identified stock only)', key + 'stock-hold', [
+        ['', 'Unknown or not stated'], ['held', 'Seller reports held'], ['released', 'Seller reports released']
+      ]);
+      fields.availRef = control(box, 'Unit or slot ID and document / page / revision', key + 'availability-ref');
+      fields.confirmed = control(box, 'Date on the source record', key + 'confirmed', 'date');
+      fields.expiry = control(box, 'Expiry or recheck date', key + 'expiry', 'date');
+      fields.owner = control(box, 'Evidence or follow-up owner (role)', key + 'owner');
+      const availNote = add(box, 'p', '', 'qc-flag');
+      availNote.id = key + 'availability-note';
+      fields.availability.setAttribute('aria-describedby', availNote.id);
+      intakeItems.push(...printable.splice(0).map((item) => ({...item, heading: col + ' / ' + item.heading, includeEmpty: item.el === fields.config || item.el === fields.availability})));
+      for (const [heading, note] of [['Coverage review',countNote],['Configuration review',configNote],['Availability review',availNote]]) {
+        intakeItems.push({heading: col + ' / ' + heading, note});
+      }
+      return {fields, countNote, configNote, availNote};
+    });
+    const activeIntake = () => intakeItems.some((item) => clean(item.el?.value));
+    const value = (fields) => Object.fromEntries(Object.entries(fields).map(([key, el]) => [key, el.value]));
+    const reviewIntake = () => {
+      const req = value(requirement);
+      for (const offer of offers) {
+        const q = value(offer.fields);
+        const outcome = coverage(req, q);
+        const refs = unstated(req.reference) || unstated(q.coverageRef) ? ' Request or priced-line reference missing.' : '';
+        offer.countNote.textContent = outcome.text + refs;
+        offer.configNote.textContent = configurationReview(q.config, q.configRef);
+        offer.availNote.textContent = availabilityReview(q.availability, q.availRef, q.confirmed, q.expiry, req.asOf, q.owner, q.hold);
+      }
+    };
+    function loadExample() {
+      if (Array.from(host.querySelectorAll('input,select,textarea')).some((el) => clean(el.value))) {
+        live.textContent = 'The fictional example did not overwrite your entries. Print or clear them first.';
+        return;
+      }
+      const put = (inputs, sample) => { Object.entries(sample).forEach(([key, val]) => { inputs[key].value = val; }); };
+      put(requirement, {lines:'5',units:'14',reference:'Fictional RFQ · p. 2 · Rev B',asOf:'2027-01-15'});
+      put(offers[0].fields, {lines:'5',units:'14',coverageRef:'Lines 1–5 · fictional Quote A · p. 3 · Rev A',config:'exact',
+        configRef:'Line 1, 2,500 kVA ONAN / 60/20 kV; fictional A drawing p. 2 Rev A; check remaining lines',
+        availability:'stock',hold:'held',availRef:'Fictional unit A-21 · seller list p. 1 Rev A',
+        confirmed:'2027-01-05',expiry:'2027-01-12',owner:'Seller stock coordinator'});
+      put(offers[1].fields, {lines:'3',units:'8',coverageRef:'Lines 1, 2 and 4 · fictional Quote B · p. 4 · Rev C',
+        config:'family',configRef:'Fictional B catalogue p. 8 Rev C; no unit drawing',
+        availability:'estimate',availRef:'Fictional Quote B · p. 4 Rev C · no reservation or site arrival',
+        confirmed:'2027-01-10',expiry:'2027-01-31',owner:'Buyer procurement'});
+      const seedTerms = {
+        'rating-0':'Line 1: 2,500 kVA ONAN', 'voltage-0':'Line 1: 60 / 20 kV',
+        'price-0':'All 5 lines / 14 units', 'price-1':'USD 115,000: 5 lines / 14 units',
+        'price-2':'USD 113,000: 3 lines / 8 units'
+      };
+      Object.entries(seedTerms).forEach(([id, val]) => { doc.getElementById('qc-' + id).value = val; });
+      detail.open = true;
+      update();
+      live.textContent = 'Fictional example loaded. No real supplier, inventory or quote is represented.';
+    }
+    demo.addEventListener('click', loadExample);
     add(host, 'h2', 'Before-PO evidence');
     add(host, 'p', 'Use the due milestone agreed for your project. Record any permission to proceed conditionally, who approved it and the next stop point.');
-    const redraw = [];
+    const redraw = [reviewIntake];
     gates.forEach(([id, title, guidance]) => {
       add(host, 'h3', title);
       add(host, 'p', guidance, 'hint');
@@ -207,7 +350,8 @@
       printout.replaceChildren();
       add(printout, 'h1', 'Private transformer quote review');
       add(printout, 'p', 'Worksheet values supplied by the reviewer. Not an approval, verification or supplier ranking.');
-      printable.forEach(({el, heading, note, includeEmpty}) => {
+      if (activeIntake()) add(printout, 'h2', 'Exact specification, availability and priced coverage');
+      [...(activeIntake() ? intakeItems : []), ...printable].forEach(({el, heading, note, includeEmpty}) => {
         const v = note ? note.textContent : el.value;
         if (!v && !includeEmpty) return;
         const row = add(printout, 'div', '', 'printed-record');
@@ -241,6 +385,6 @@
     print.hidden = false;
     update();
   }
-  if (typeof module === 'object' && module.exports) module.exports = {literal, milestone, validDate, sequence, evidenceReminder, mount};
+  if (typeof module === 'object' && module.exports) module.exports = {literal, milestone, validDate, sequence, evidenceReminder, coverage, configurationReview, availabilityReview, mount};
   else if (typeof document !== 'undefined') mount(document.getElementById('private-quote-compare'));
 }());
