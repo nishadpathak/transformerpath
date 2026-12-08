@@ -237,7 +237,7 @@ window.__TP_SERVICES__ = ${servJson};
         '<div class="srv-types">' + typesHtml + '</div>' +
         '<div class="card-foot">' +
           (d.website ? '<a href="' + esc(d.website) + '" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Official Website ↗</a>' : '<span></span>') +
-          '<a href="rfq.html?company=' + encodeURIComponent(d.company_name) + '" class="btn btn-amber btn-sm">RFQ / Inquiry →</a>' +
+          '<a href="/rfq.html?request=repair&amp;company=' + encodeURIComponent(d.company_name) + '#part-rfq-form" class="btn btn-amber btn-sm">Request service review →</a>' +
         '</div>' +
       '</div>';
     }).join('');
