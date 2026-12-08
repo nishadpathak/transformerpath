@@ -45,6 +45,13 @@
 .field-visual summary{cursor:pointer;color:var(--accent)}
 .field-visual [data-status]{margin:6px 0;min-height:1.3em}
 .field-visual [data-status]:empty{margin:0;min-height:0}
+#advanced-diagnostic-review .evidence-review-list{margin:12px 0 20px}
+#advanced-diagnostic-review dt{font-weight:700;color:var(--ink)}
+#advanced-diagnostic-review dd{margin:4px 0 12px}
+#advanced-diagnostic-review details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0}
+#advanced-diagnostic-review summary{font-weight:700;color:var(--ink);cursor:pointer;line-height:1.5}
+#advanced-diagnostic-review summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#advanced-diagnostic-review details p{margin:8px 0 4px}
 .diagnostic-jump a{display:inline-block;margin:3px 6px}
 .guide-wrap section[id]{scroll-margin-top:5rem}
 .guide-wrap .diagnostic-evidence{padding-inline-start:1.65rem}
@@ -153,7 +160,7 @@
 <main id="main" class="guide-wrap" tabindex="-1">
 <p class="guide-note"><strong>Self-study notes.</strong> This is a reading and reporting guide, not a test procedure, technical acceptance decision or permission to energize. Test selection, any limits and the operating decision belong to authorized teams using the unit-specific approved documents and the editions named in the contract.</p>
 <nav class="guide-card diagnostic-jump" aria-label="Module 3 sections">
-  <a href="#field-diagnostics-visuals">Videos and 3D</a> · <a href="#seven-diagnostic-tests">Seven diagnostic tests</a> · <a href="#diagnostic-reporting-checklist">Reporting checklist</a> · <a href="#worked-evidence-reviews">Worked evidence reviews</a>
+  <a href="#field-diagnostics-visuals">Videos and 3D</a> · <a href="#seven-diagnostic-tests">Seven diagnostic tests</a> · <a href="#diagnostic-reporting-checklist">Reporting checklist</a> · <a href="#worked-evidence-reviews">Worked evidence reviews</a> · <a href="#advanced-diagnostic-review">Advanced review and handover</a>
 </nav>
 <p>The factory report in <a href="/engineer-track/module-2.html">Module 2</a> gives you a baseline, not a site release. The aim here is to decide whether two records are comparable and to document what remains open after transport, assembly or service work. IEEE C57.152-2025 is a field diagnostic guide for liquid-filled power transformers, regulators and reactors; it does not make every test below mandatory. IEC 60076-18 specifies frequency-response measurement and equipment, not a universal pass threshold. Apply the approved scope and the original equipment manufacturer (OEM) instructions for the actual unit.</p>
 <h2>Start with the asset and its records</h2>
@@ -351,6 +358,70 @@
     <blockquote><strong>Report:</strong> “Capacitance similar on the reported basis. Raw DF higher by 0.24 percentage points; temperature basis not reconciled. No cause assigned; disposition open.”</blockquote>
   </article>
   <p>When a corrected report arrives, retain both revisions, record what changed, cross-reference the new evidence and date the reviewer’s disposition. Preserve the original readings and observations even when the interpretation changes.</p>
+</section>
+
+<section id="advanced-diagnostic-review" aria-labelledby="advanced-diagnostic-review-title">
+  <h2 id="advanced-diagnostic-review-title">Advanced review: from raw records to an engineering handover</h2>
+  <p>Use this section to review an existing evidence pack for a liquid-filled transformer. It does not specify a test sequence, field settings, acceptance limits or authorization to energize.</p>
+  <h3>1. Label how strong each comparison is</h3>
+  <dl class="evidence-review-list">
+    <dt>Direct: same asset or component, comparable conditions</dt>
+    <dd>A traceable factory or earlier field record, with the same measurement path, configuration and comparison basis. A factory stamp alone does not make a reference comparable: the unit may have been in a different assembly state, or the component may since have been replaced.</dd>
+    <dt>Indirect: documented design comparator</dt>
+    <dd>A corresponding phase, comparable sister unit or model-specific manufacturer reference can help frame a question. Identify which one it is and what differs. Natural phase asymmetry, winding arrangement and production revisions can matter. Do not relabel a sister-unit trace as this serial’s historical result.</dd>
+    <dt>No valid comparison yet</dt>
+    <dd>Keep the raw record and state exactly why it cannot support a trend: no baseline, wrong serial, unmatched setup, or insufficient detail. An approved absolute criterion, if applicable, is a separate judgment. Passing one does not establish stability over time.</dd>
+  </dl>
+  <p><a href="https://standards.ieee.org/ieee/C57.149/7354/">IEEE C57.149-2024</a> and <a href="https://www.omicronenergy.com/uploads/tx_downloader/14502/PotM-2018-11-Reliable-SFRA-Measurements-ENU.pdf">OMICRON’s SFRA comparison paper</a> distinguish same-unit history from design and phase comparisons. The three labels above are a TP reporting aid, not a standards classification or a scoring system.</p>
+  <h3>2. Ask a question that separates competing explanations</h3>
+  <p>Start with the smallest missing record that could change the interpretation. Keep correlated results as separate findings. They answer different questions and should not be averaged into a health score.</p>
+  <div class="evidence-follow-up">
+    <details><summary>IR and PI: did the path change, or just the conditions?</summary>
+      <p>Ask for the underlying timed values, their units and the recorded insulation path. Check whether an instrument range limit was reported and whether the comparison used the same temperature basis and surface condition. A ratio made from a censored reading is not an exact PI. Distinguish an overall shift in both values from a different time pattern; neither establishes which insulation is affected.</p>
+    </details>
+    <details><summary>Winding resistance: is the deviation common to the winding or confined to one path?</summary>
+      <p>Request the complete phase-by-tap matrix with the original values, stability notes, connection basis and temperature correction. An offset across many rows calls for a review of common factors first. One persistent row on an otherwise comparable matrix warrants targeted review of that path; it does not identify the precise joint, conductor or contact. Do not silently substitute top-oil or ambient temperature for the recorded winding-temperature basis.</p>
+    </details>
+    <details><summary>TTR: is the exception in the asset or in the calculation?</summary>
+      <p>Reconcile the nameplate revision, vector group, excitation and output convention, listed tap and calculated expectation before interpreting the measured value. A whole-matrix shift suggests checking the reference basis; one repeatable phase or tap exception deserves its own evidence entry. Keep ratio and phase displacement results distinct where the approved method reports both.</p>
+    </details>
+    <details><summary>Dielectric loss: did the loss, capacitance or measured circuit change?</summary>
+      <p>For each insulation path, carry forward the raw loss quantity and capacitance, frequency, temperature, correction basis and relevant connected equipment. Ask whether the original readings were PF or DF and whether both were presented in percent or decimal. If capacitance and loss move in different ways, do not report a single combined interpretation without reconciling the path and setup.</p>
+    </details>
+    <details><summary>SFRA: can someone reproduce the comparison from the original traces?</summary>
+      <p>Keep the raw exports and overlays with both reference IDs. Verify exactly which terminal pairing, measurement configuration and tap each record represents, plus fill state and the condition or sequence documented for each test. A cropped image or a single similarity number is not a substitute for the traces. Describe where a difference was observed without treating a frequency band as a unique locator of damage.</p>
+    </details>
+    <details><summary>Bushings: was the result assigned to the installed component?</summary>
+      <p>Cross-check the position tag against the physical serial recorded at inspection and the component factory record. Distinguish C1 from C2 and compare the appropriate nameplate or same-serial baseline. If a bushing was moved, the history follows the serial, not the phase label. Record a missing measurement separately from a confirmed not-applicable item and reference the model-specific OEM basis.</p>
+    </details>
+    <details><summary>OLTC: what happened at a fixed tap, during a transition, and in the drive?</summary>
+      <p>Split the packet into settled-position results, transition records and motor-drive or other model-specific evidence. For a trace comparison, require the same transition, direction and documented method; inspect the trace legend and time base rather than assuming two traces mean the same thing. When compartment oil evidence is relevant, identify the compartment and service history; it is not the same evidence as a transition trace. Trace shape has no universal interpretation across designs.</p>
+    </details>
+  </div>
+  <p>See the <a href="https://www.megger.com/en-us/knowledge-hub/OLTC-testing-finding-hidden-transition-faults">manufacturer’s static-versus-transition case</a> for an example of why one record cannot substitute for the other. Device-specific models, methods and contractual criteria still govern.</p>
+  <h3>3. Separate identity, comparison, and disposition</h3>
+  <article class="guide-card evidence-case" aria-labelledby="handover-example-title">
+    <h4 id="handover-example-title">Completed example: a post-repair evidence handover</h4>
+    <p><strong>Fictional asset:</strong> TR-208, service package WO-61. The phase-B bushing was replaced. The reviewer receives a pre-repair pack (revision 0), a post-repair pack (revision 1), and two uncategorized OLTC trace attachments.</p>
+    <ol>
+      <li><strong>Ratio, RPT-61 §3:</strong> Phases A, B and C record 17.31, 17.33 and 17.32 against an expected 17.32 on the stated per-winding basis, all at the documented neutral tap. This shows the comparison basis and observed values, not a sign-off against a criterion.</li>
+      <li><strong>Bushing, RPT-61 §5:</strong> Phase-B C1 is 461 pF after repair versus 439 pF on the removed bushing. The difference between these two components is not a trend. The new serial’s factory record instead records a nominal 460 pF. The owner must still confirm the loss record and its conditions against the correct component documentation. Status: <em>historical trend unavailable; component comparison under review</em>.</li>
+      <li><strong>OLTC, trace files D-14 and D-15:</strong> The summary labels both entries as taps 6 and 7, but the raw exports show one 6→7 and the other 7→6. Record each direction separately and request a direction-matched reference. Status: <em>transition comparison inconclusive</em>, regardless of the ratio findings.</li>
+    </ol>
+    <p><strong>Handover:</strong> Asset records coordinator attaches the replacement factory record and original instrument exports to revision 1; the transformer engineer owns the bushing and transition exceptions. Due before technical review closeout. Signed technical disposition and separate operating release: <em>not issued in this example</em>.</p>
+  </article>
+  <h3>4. Close only what the evidence supports</h3>
+  <ul>
+    <li><strong>Before transport or commissioning:</strong> preserve serial-matched factory fingerprints and document any assembly or configuration differences before interpreting site deltas.</li>
+    <li><strong>After a repair:</strong> identify what changed, keep the old records, and start a separately dated baseline where part identity or configuration has changed. Do not merge histories.</li>
+    <li><strong>When a finding stays open:</strong> assign the missing evidence and a due point, name the responsible reviewer, and keep both the original and superseding report revisions. Document receipt, technical disposition and operating authorization as different events.</li>
+  </ul>
+  <details>
+    <summary>Self-check: does fixing a report close the underlying finding?</summary>
+    <p><strong>Question:</strong> A revised cover sheet now reports “taps 6 and 7” consistently. Neither raw trace lists its direction. Can the revision close the discrepancy?</p>
+    <p><strong>Review answer:</strong> No. The wording changed, but the comparability gap remains. Keep both report versions, identify direction as missing evidence, and leave control of the engineering disposition with the authorized reviewer.</p>
+  </details>
+  <p>Use the existing <a href="#diagnostic-reporting-checklist">diagnostic report checklist and blank worksheet</a> to apply this structure to an authorized evidence pack.</p>
 </section>
 
 <h2>Check your reading</h2>

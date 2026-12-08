@@ -80,4 +80,19 @@ for (const stem of ['diagnostics-evidence-map','oltc-static-transition']) {
 assert.equal([...visuals.matchAll(/<video[^>]+preload="none"/g)].length, 2);
 assert.equal([...visuals.matchAll(/<summary>Read the video transcript<\/summary>/g)].length, 2);
 assert.ok(!html.includes('src="/vendor/three.min.js"'), 'no eager 3D library download');
-console.log('PASS — seven diagnostic evidence reviews, seven worked cases and a private source-linked report checklist');
+const advanced = main.match(/<section id="advanced-diagnostic-review"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert.ok(advanced && main.includes('href="#advanced-diagnostic-review"'));
+assert.equal([...advanced.matchAll(/<details><summary>/g)].length, 7);
+for (const label of [/Direct: same asset/, /Indirect: documented design comparator/, /No valid comparison yet/]) assert.match(advanced,label);
+for (const [label, expected] of [
+  ['IR and PI:', /censored reading/], ['Winding resistance:', /phase-by-tap matrix/], ['TTR:', /output convention/],
+  ['Dielectric loss:', /percent or decimal/], ['SFRA:', /raw exports/], ['Bushings:', /history follows the serial/], ['OLTC:', /same transition, direction/]
+]) {
+  const details = [...advanced.matchAll(/<details><summary>([^<]+)<\/summary>([\s\S]*?)<\/details>/g)].find((row)=>row[1].startsWith(label));
+  assert.ok(details, label);
+  assert.match(details[2], expected);
+}
+assert.match(advanced, /Fictional asset:[\s\S]*461 pF[\s\S]*439 pF[\s\S]*460 pF[\s\S]*6→7[\s\S]*7→6[\s\S]*not issued in this example/);
+assert.match(advanced, /receipt, technical disposition and operating authorization as different events/);
+assert.match(advanced, /href="#diagnostic-reporting-checklist"/);
+console.log('PASS — seven diagnostic evidence reviews, seven worked cases, advanced handover, and a private report checklist');
