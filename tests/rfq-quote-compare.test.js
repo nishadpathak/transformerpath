@@ -44,4 +44,49 @@ assert.equal(sequence({slot:'2027-06-01',fat:'2027-06-02',dispatch:'2027-06-04',
 assert.match(evidenceReminder('reviewed', 'Quoted wording', '', ''), /exact revision/);
 assert.match(evidenceReminder('na', '', '', ''), /buyer-approved/);
 assert.equal(evidenceReminder('received', 'Manual 5 Dec', 'Rev A', ''), '');
+
+/* Exercise the actual Print button and capture its visible DOM before cleanup. */
+function printFixture(mount) {
+  const ids = new Map();
+  const selectors = new Map();
+  const doc = { createElement: (tag) => new Element(tag) };
+  class Element {
+    constructor(tag) { this.tagName = tag.toUpperCase(); this.ownerDocument = doc; this.children = []; this.value = ''; this.textContent = ''; this.events = {}; }
+    set id(v) { this._id = v; ids.set(v, this); }
+    get id() { return this._id; }
+    appendChild(el) { this.children.push(el); }
+    replaceChildren() { this.children = []; }
+    setAttribute() {}
+    addEventListener(event, handler) { this.events[event] = handler; }
+    querySelector(s) { return selectors.get(s); }
+    get selectedOptions() { return this.children.filter((el) => el.value === this.value); }
+    readText() { return [this.textContent, ...this.children.map((e) => e.readText())].filter(Boolean).join('\n'); }
+  }
+  const root = new Element('main');
+  for (const name of ['fields','status','clear','print','printout','fallback']) selectors.set('[data-quote-' + name + ']', new Element('div'));
+  let snapshot = '';
+  const output = root.querySelector('[data-quote-printout]');
+  doc.defaultView = { print: () => { assert.equal(output.hidden, false); snapshot = output.readText(); } };
+  mount(root);
+  const set = (id, value) => { ids.get('qc-' + id).value = value; };
+  const print = () => { root.querySelector('[data-quote-print]').events.click(); assert.equal(output.hidden, true); assert.equal(output.children.length, 0); return snapshot; };
+  assert.doesNotMatch(print(), /Technical terms and delivery dates/);
+  set('price-0', '5 lines, 14 units');
+  set('price-1', 'USD 115,000 for 5 lines, 14 units');
+  set('price-2', 'USD 113,000 for 3 lines, 8 units');
+  set('slot-1', '2027-03-12');
+  set('slot-1-basis', 'estimated');
+  set('delivery-1', 'DAP Example Depot');
+  const printed = print();
+  assert.match(printed, /Package totals are not comparable when they cover different line items or quantities/);
+  assert.match(printed, /Delivery term and named place\nRequirement: Requirement not stated\nQuote A: DAP Example Depot \(Requirement not stated\)\nQuote B: Not stated in quote/);
+  assert.match(printed, /Quote A: USD 115,000 for 5 lines, 14 units \(Different text · review\)/);
+  assert.match(printed, /Quote B: USD 113,000 for 3 lines, 8 units \(Different text · review\)/);
+  assert.match(printed, /Quote A: 2027-03-12 \(Estimate · no target date\)/);
+  assert.match(printed, /Arrival at the named site\nRequirement: Requirement not stated\nQuote A: No date stated\nQuote B: No date stated/);
+  assert.doesNotMatch(printed, /Impedance and basis/);
+  assert.match(printed, /Critical parts allocation \/ Quote A \/ Evidence status: Not supplied/);
+}
+printFixture(require('../quote-review/compare').mount);
+
 console.log('RFQ private quote comparison tests passed');

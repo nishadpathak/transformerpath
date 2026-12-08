@@ -67,6 +67,8 @@
     const print = root.querySelector('[data-quote-print]');
     const printout = root.querySelector('[data-quote-printout]');
     const printable = [];
+    const comparisonRows = [];
+    const scopeReminder = 'Package totals are not comparable when they cover different line items or quantities. Check scope, currency and delivery basis before comparing prices.';
     function add(parent, tag, text, clazz) {
       const el = doc.createElement(tag);
       if (text) el.textContent = text;
@@ -74,7 +76,7 @@
       parent.appendChild(el);
       return el;
     }
-    function control(parent, heading, id, type) {
+    function control(parent, heading, id, type, record = true) {
       const label = add(parent, 'label', heading);
       label.htmlFor = id;
       const el = add(parent, 'input');
@@ -82,16 +84,16 @@
       el.type = type || 'text';
       el.autocomplete = 'off';
       if (el.type === 'text') el.maxLength = 160;
-      printable.push({el, heading});
+      if (record) printable.push({el, heading});
       return el;
     }
-    function select(parent, heading, id, options) {
+    function select(parent, heading, id, options, record = true) {
       const label = add(parent, 'label', heading);
       label.htmlFor = id;
       const el = add(parent, 'select');
       el.id = id;
       options.forEach(([value, name]) => { add(el, 'option', name).value = value; });
-      printable.push({el, heading});
+      if (record) printable.push({el, heading});
       return el;
     }
     function narrative(parent, heading, id) {
@@ -139,6 +141,7 @@
     });
     const detail = add(host, 'details');
     add(detail, 'summary', 'Compare technical terms and delivery dates');
+    add(detail, 'p', scopeReminder, 'hint');
     columns.forEach((col, i) => {
       control(add(refs, 'div'), col + ' document / revision (optional)', 'qc-ref-' + i);
     });
@@ -151,24 +154,23 @@
         const cells = add(row, 'div', '', 'qc-grid');
         const boxes = columns.map((col, i) => {
           const cell = add(cells, 'div');
-          const input = control(cell, col + (group ? ' date' : ''), 'qc-' + id + '-' + i, group ? 'date' : 'text');
+          const input = control(cell, col + (group ? ' date' : ''), 'qc-' + id + '-' + i, group ? 'date' : 'text', false);
           input.setAttribute('aria-label', title + ' — ' + col + (group ? ' date' : ''));
-          printable[printable.length - 1].heading = title + ' / ' + printable[printable.length - 1].heading;
           if (group) dates[i][id] = input;
           if (!i) return {input};
           let basis;
           if (group) {
             basis = select(cell, 'Date basis', input.id + '-basis', [
               ['', 'Not stated'], ['estimated', 'Estimated'], ['committed', 'Committed in quote']
-            ]);
+            ], false);
             basis.setAttribute('aria-label', title + ' — ' + col + ' date basis');
-            printable[printable.length - 1].heading = title + ' / ' + col + ' / Date basis';
           }
           const flag = add(cell, 'span', '', 'qc-flag');
           flag.id = input.id + '-flag';
           input.setAttribute('aria-describedby', flag.id);
           return {input,basis,flag};
         });
+        comparisonRows.push({id, title, boxes});
         redraw.push(() => {
           const [req, ...offers] = boxes;
           offers.forEach(({input, basis, flag}) => {
@@ -211,6 +213,23 @@
         const row = add(printout, 'div', '', 'printed-record');
         add(row, 'p', heading + ': ' + (el?.tagName === 'SELECT' ? el.selectedOptions[0].textContent : v));
       });
+      if (comparisonRows.some(({boxes}) => boxes.some(({input, basis}) => clean(input.value) || basis?.value))) {
+        add(printout, 'h2', 'Technical terms and delivery dates');
+        add(printout, 'p', scopeReminder);
+        const priced = comparisonRows.some(({id, boxes}) => id === 'price' && boxes.some(({input}) => !unstated(input.value)));
+        comparisonRows.forEach(({id, title, boxes}) => {
+          if (!(priced && (id === 'delivery' || id === 'arrival')) &&
+              !boxes.some(({input, basis}) => clean(input.value) || basis?.value)) return;
+          const row = add(printout, 'div', '', 'printed-record');
+          add(row, 'h3', title);
+          boxes.forEach(({input, flag}, i) => {
+            const value = clean(input.value);
+            const status = flag?.textContent;
+            add(row, 'p', columns[i] + ': ' + (value || status || 'Requirement not stated') +
+              (value && status ? ' (' + status + ')' : ''));
+          });
+        });
+      }
       printout.hidden = false;
       doc.defaultView.print();
       printout.replaceChildren();
