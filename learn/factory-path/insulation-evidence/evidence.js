@@ -15,6 +15,11 @@
       answer: 'basis',
       yes: 'Correct in this case: use the right sample and recover the conditioning and method basis before comparing.',
       no: 'A unit conversion does not change the material tested, and a lower number alone cannot fix missing comparison conditions.'
+    },
+    'greener-bid': {
+      answer: 'hold',
+      yes: 'Correct in this case: compare only the stated duty point. Confirm carbon boundaries and insulation approval separately.',
+      no: 'Compare both loss components at the same load. One operating point cannot establish whole-life carbon or insulation suitability.'
     }
   };
   if (typeof module === 'object' && module.exports) module.exports = cases;
