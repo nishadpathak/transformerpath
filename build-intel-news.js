@@ -22,6 +22,7 @@
  */
 'use strict';
 const fs = require('fs');
+const { intelGeography } = require('./lib/intel-geography');
 
 // ── The verified international items (single source of truth). ────────────────
 const ITEMS = JSON.parse(fs.readFileSync('data/intel-news.json', 'utf8'));
@@ -36,9 +37,12 @@ function jstr(s) {
     .replace(/\u2029/g, '\\u2029');
 }
 function itemObj(it) {
+  const geo = intelGeography(it, it.region);
   // Render as a single-quoted object literal matching intel.html's item shape.
   let out = '{ title:"' + jstr(it.title) + '", snippet:"' + jstr(it.snippet) + '"' +
     (it.value ? ', value:"' + jstr(it.value) + '"' : '') +
+    ', editorial_region:"' + jstr(geo.region) + '"' +
+    (geo.country ? ', country:"' + jstr(geo.country) + '"' : '') +
     ', src:"' + jstr(it.src) + '", url:"' + jstr(it.url) + '"' +
     (it.cls ? ', cls:"' + jstr(it.cls) + '"' : '') +
     (it.evidence_grade ? ', evidence_grade:"' + jstr(it.evidence_grade) + '"' : '') +
@@ -119,9 +123,8 @@ for (const region of Object.keys(byRegion)) {
 
 if (insertedCount > 0) {
   fs.writeFileSync(htmlFile, gridHead + injected + gridTail);
-  // Also fold the international items into the Daily News tab's "Rest of World"
-  // (RoW) region so the default Daily News view surfaces them too — marked
-  // idempotently, inside the NEWS const only (which uses GCC/India/Europe/USA/RoW).
+  // Keep the original internal staging bucket and marker stable. The display
+  // uses each item's source-backed editorial_region and country instead.
   const foldIntoNewsRoW = ITEMS.filter((it) => ['China', 'AsiaPac', 'LatAm', 'Africa'].includes(it.region));
   let composed = fs.readFileSync(htmlFile, 'utf8');
   composed = composed.replace(/\/\*INJECT:INTLNEWS\*\/[\s\S]*?\/\*\/INJECT:INTLNEWS\*\//g, '');
@@ -138,7 +141,7 @@ if (insertedCount > 0) {
       ',/*/INJECT:INTLNEWS*/';
     const newNConst = nConst.slice(0, openIdx) + ' ' + block + nConst.slice(openIdx);
     fs.writeFileSync(htmlFile, composed.slice(0, nStart) + newNConst + nRest);
-    console.log('intel.html NEWS.RoW: folded ' + foldIntoNewsRoW.length + ' international items into Daily News (Rest of World)');
+    console.log('intel.html NEWS.RoW: folded ' + foldIntoNewsRoW.length + ' international items with named display geography into Daily News');
   } else if (foldIntoNewsRoW.length) {
     console.warn('!! NEWS RoW block not found; skipping Daily-News fold');
   }

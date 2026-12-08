@@ -16,6 +16,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { intelGeography } = require('./lib/intel-geography');
 const { lookup, parseSourceName } = require('./lib/intel-source-normalizer');
 const { closedReason, itemIsActive } = require('./lib/intel-activity');
 const { classifyEquipmentScope, scopeHeadline, scopeBadgeText } = require('./lib/intel-equipment-scope');
@@ -183,6 +184,7 @@ const registry = registryWrap.sources || registryWrap || [];
 
 const NEWS = extractConst(html, 'NEWS') || {};
 const GRID_NEWS = extractConst(html, 'GRID_NEWS') || {};
+const GEOGRAPHY_BY_URL = new Map(readJson('data/intel-news.json', []).filter(it => it.url).map(it => [it.url, it]));
 const FACTORIES = extractConst(html, 'FACTORIES') || [];
 const PIPELINE = extractConst(html, 'PIPELINE') || [];
 const PRESSBOARD = (extractConst(html, 'PRESSBOARD') || []).filter(Boolean);
@@ -263,10 +265,12 @@ function fromCurated(it, desk, regionKey, regionLabel, defaultCls) {
   const closed = closedReason(it, TODAY_STR);
   const isActive = itemIsActive(it, TODAY_STR);
 
+  const geo = intelGeography(it, regionKey, GEOGRAPHY_BY_URL.get(it.url));
   const post = {
     id: slugId(desk, it.title, it.url),
     desk: desk,
-    region: mapRegion(regionKey, regionLabel),
+    region: geo.region,
+    ...(geo.country ? { country: geo.country } : {}),
     cls: cls,
     ageTier: ageTier,
     isActive: Boolean(isActive),
@@ -665,6 +669,7 @@ function ssrCard(p) {
     relevance +
     '<div class="intel-meta">' + [cls, evidence, scopeBadge, prov].filter(Boolean).join(' ') +
     '<span class="intel-region">' + esc(p.region) + '</span>' +
+    (p.country ? '<span class="intel-country" title="Country or market named in the report">' + esc(p.country) + '</span>' : '') +
     (p.value ? '<span class="val">' + esc(p.value) + '</span>' : '') +
     '<span class="src">' + esc(p.sourceName || p.src) + '</span></div>' +
     '<div class="intel-actions">' +
@@ -701,7 +706,7 @@ if (page.indexOf('<!--SSR:intel-feed-->') >= 0 || page.indexOf('<!--SSR:intel-ti
   } else {
     page = injectMarker(page, 'intel-feed', cards);
   }
-  const newsNote = '<p class="intel-legacy-note">Comprehensive regional market intelligence across GCC, India, Europe, Americas, and Rest of World.</p>';
+  const newsNote = '<p class="intel-legacy-note">Regional news groups stories by their reported geography. The timeline remains the chronological briefing.</p>';
   if (page.indexOf('<!--SSR:panel-news-->') >= 0) {
     page = injectMarker(page, 'panel-news', newsNote);
   }

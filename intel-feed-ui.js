@@ -50,8 +50,12 @@
     if (tab === 'foryou') {
       if (userRegion === 'Global') return p.desk === 'news' || p.desk === 'grid';
       var r = userRegion;
-      if (r === 'USA') r = 'North America';
-      return (p.region === r || p.region === userRegion) && (p.desk === 'news' || p.desk === 'grid' || p.desk === 'tenders' || p.desk === 'awards');
+      var compatible = {
+        USA: ['North America'], India: ['India', 'South Asia'],
+        'South America': ['Latin America', 'Latin America & the Caribbean'],
+        Asia: ['Asia', 'Asia-Pacific', 'China', 'East Asia', 'Southeast Asia', 'Central Asia']
+      };
+      return ([r].concat(compatible[r] || []).indexOf(p.region) !== -1) && (p.desk === 'news' || p.desk === 'grid' || p.desk === 'tenders' || p.desk === 'awards');
     }
     return true;
   }
@@ -98,6 +102,7 @@
       relevance +
       '<div class="intel-meta">' + [cls, evidence, scopeBadge, prov].filter(Boolean).join(' ') +
       '<span class="intel-region">' + esc(p.region) + '</span>' +
+      (p.country ? '<span class="intel-country" title="Country or market named in the report">' + esc(p.country) + '</span>' : '') +
       (p.value ? '<span class="val">' + esc(p.value) + '</span>' : '') +
       '<span class="src">' + esc(p.sourceName || p.src) + '</span></div>' +
       '<div class="intel-actions">' +
@@ -105,7 +110,7 @@
       '<a class="tp-x-post" href="' + esc(xPostHref(p.headline, intelCanonical(p.id))) + '" target="_blank" rel="noopener">Post on X</a>' +
       '<a class="tp-li-share-inline" data-linkedin-share data-url="' + esc(href) + '" href="' + esc('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(href)) + '" rel="noopener">LinkedIn</a>' +
       '<button type="button" class="intel-copy" data-copy="https://transformerpath.com/intel.html#p-' + esc(p.id) + '">Copy link</button>' +
-      '<button type="button" class="follow-btn" data-follow-type="region" data-follow-subject="' + esc(p.region) + '" data-follow-label="' + esc(p.region) + '">Follow ' + esc(p.region) + '</button>' +
+      (p.region && p.region !== 'Region not stated' ? '<button type="button" class="follow-btn" data-follow-type="region" data-follow-subject="' + esc(p.region) + '" data-follow-label="' + esc(p.region) + '">Follow ' + esc(p.region) + '</button>' : '') +
       '</div></div></article>';
   }
 

@@ -11,6 +11,7 @@
 'use strict';
 
 const fs = require('fs');
+const { intelGeography } = require('./lib/intel-geography');
 
 const SRC = 'data/intel.json';
 const SNAPSHOT = 'data/intel-feed-snapshot.json';
@@ -55,7 +56,8 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
-function flatten(doc) {
+function flatten(doc, sourceItems) {
+  const sourceByUrl = new Map((sourceItems || []).filter(item => item.url).map(item => [item.url, item]));
   const out = [];
   Object.keys(doc || {}).forEach(function (key) {
     const block = doc[key];
@@ -67,7 +69,7 @@ function flatten(doc) {
         snippet: String(item.snippet || '').replace(/\s+/g, ' ').trim(),
         url: item.url || '',
         src: item.src || '',
-        region: block.label || item.region || key,
+        region: intelGeography(item, key, sourceByUrl.get(item.url)).region,
         day: dayOf(item)
       });
     });
@@ -75,8 +77,8 @@ function flatten(doc) {
   return out;
 }
 
-function buildSnapshot(doc, today) {
-  const items = datedItems(flatten(doc), today);
+function buildSnapshot(doc, today, sourceItems) {
+  const items = datedItems(flatten(doc, sourceItems), today);
   const latest = items.map(function (it) { return it.day; }).filter(Boolean).sort().pop() || '';
   const regions = {};
   items.slice().sort(function (a, b) {
@@ -111,8 +113,8 @@ function buildSnapshot(doc, today) {
   };
 }
 
-function buildRss(doc, today) {
-  const items = datedItems(flatten(doc), today).filter(function (it) { return it.day; });
+function buildRss(doc, today, sourceItems) {
+  const items = datedItems(flatten(doc, sourceItems), today).filter(function (it) { return it.day; });
   items.sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : 0; });
   const latest = items.length ? items[0].day : '';
   const rows = items.slice(0, 20).map(function (it) {
@@ -150,9 +152,10 @@ function buildRss(doc, today) {
 function main() {
   const doc = readJson(SRC);
   const today = new Date().toISOString().slice(0, 10);
-  const snapshot = buildSnapshot(doc, today);
+  const sourceItems = readJson('data/intel-news.json');
+  const snapshot = buildSnapshot(doc, today, sourceItems);
   fs.writeFileSync(SNAPSHOT, JSON.stringify(snapshot, null, 2) + '\n');
-  fs.writeFileSync(RSS_PATH, buildRss(doc, today));
+  fs.writeFileSync(RSS_PATH, buildRss(doc, today, sourceItems));
   console.log('intel feed snapshot: ' + snapshot.articles.length + ' regions, latest item ' + (snapshot.latest_item_date || 'none'));
 }
 
