@@ -31,6 +31,8 @@
 .guide-sources li{margin:0 0 10px}
 </style>
 <script src="/consent.js" defer></script>
+<link rel="stylesheet" href="/learn/repair-path/evidence-records.css">
+<script defer src="/learn/repair-path/evidence-records.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -124,6 +126,7 @@
 <section class="hero" style="padding:48px 0 28px"><div class="container"><p style="margin:0 0 8px"><a href="/guides/" style="color:var(--accent);font-weight:700">Practical guides</a></p><h1 style="font-size:2.05rem">How to read a dissolved-gas result</h1><p>What the common dissolved gases in transformer oil point to, and why IEC 60599 and IEEE C57.104 do not treat one sample as a diagnosis.</p></div></section>
 <main id="main" class="guide-wrap">
 <p class="guide-note"><strong>Engineering practice, not a certification.</strong> This page states established practice and names the public standards to obtain. It does not certify a product, a factory, or a supplier, and it is not a test report. Use the edition named in the contract. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
+<p><a href="#sample-provenance">Fill the sample provenance record</a> · <a href="#moisture-evidence">Worked moisture evidence example</a> · <a href="/laboratories.html">Laboratory directory</a></p>
 <p>Dissolved-gas analysis measures gases dissolved in the insulating liquid. The gases are produced by electrical or thermal stress on the oil and, in some cases, on the cellulose. IEC 60599 is the IEC guide to the interpretation of dissolved and free gases. IEEE C57.104 is the IEEE guide for the interpretation of gases generated in mineral-oil-immersed transformers. Both documents expect a history. A single report, read against a limit remembered from an older edition, is not the method in either guide.</p>
 <p>The sample has to be identified: serial number, date, where it was taken, whether the unit was on load, and whether it was taken after a known event such as a through-fault or a Buchholz alarm. A sample from the wrong valve, or from a unit that shares an oil line, answers a different question. Free gas from a Buchholz relay is not the same specimen as gas dissolved in the bulk oil. Record which one the laboratory received.</p>
 <p>Hydrogen is associated with partial discharge and with other low-energy electrical activity, and it can also rise for reasons the guides discuss that are not an active fault, including some reactions with galvanized steel or stray gassing of certain oils. Methane, ethane, and ethylene are associated with thermal faults, with ethylene becoming more prominent as the temperature of the fault rises. Acetylene is associated with high-energy arcing and with temperatures high enough to be taken seriously even at a low concentration. Carbon monoxide and carbon dioxide are associated with involvement of cellulose, not only with a fault in the oil. Oxygen and nitrogen say something about leaks and about how the sample was handled. They are not fault gases in the same sense.</p>
@@ -138,6 +141,55 @@
 <p>Keep the reports. A transformer file with three samples a year apart is interpretable. A file with one sample and a highlighted cell is not. The guide you named is the method. The laboratory table is the input.</p>
 <p>Ask for the individual gas concentrations, the detection practice the laboratory uses, the sample date and the analysis date, and a statement of which compartment was sampled. Ask for the previous result on the same serial number to be printed beside the new one when the laboratory holds it. A diagnosis code without the concentrations is not reviewable against IEC 60599 or IEEE C57.104. If the laboratory applies a ratio method, the report should say which method and should leave the ratio blank when the guide says the concentrations are too low.</p>
 <p>State the load, the oil temperature, and any oil handling on the request form. A unit that was degassed, refilled, or fitted with a new tap-changer diverter will show a break in the history. The next sample is the start of a new trend, not a continuation that can be subtracted from the pre-work numbers without a note. Online monitor data, if you have it, goes in the same file so a later reader can see whether the laboratory confirmed the alarm. Treat the laboratory chromatograph as the reference when the two disagree, and then find out why the monitor disagreed, rather than averaging them.</p>
+
+<section class="tp-service-record" id="sample-provenance" aria-labelledby="sample-provenance-title" data-service-record>
+<h2 id="sample-provenance-title">DGA oil sample provenance and comparison</h2>
+<p>Use one record per sampled compartment. Match report and sample identity before comparing them. Main tank, tap changer and free gas are not interchangeable sources.</p>
+<p>Record exactly what the laboratory reported. Different compartments, changed methods or unreviewed oil processing can break a trend. This worksheet does not assign a fault or merge results. See <a href="https://www.doble.com/services/lab-services-details/">Doble laboratory services and sampling guidance</a>.</p>
+<p class="tp-record-privacy">Entries are not submitted or saved by this worksheet. Use internal record references rather than uploading reports. Keep any printed or PDF copy in your approved records system.</p>
+  <div class="tp-record-grid">
+    <label>Asset reference / serial<input type="text" autocomplete="off" data-evidence-field="asset identity"></label>
+    <label>Insulating liquid and compartment<input type="text" autocomplete="off" data-evidence-field="liquid and compartment"></label>
+  </div>
+  <fieldset>
+    <legend>Current sample</legend>
+  <div class="tp-record-grid">
+    <label>Sample ID / report revision<input type="text" autocomplete="off" data-evidence-field="current sample and report"></label>
+    <label>Sample time / zone and laboratory analysis date<input type="text" autocomplete="off" data-evidence-field="sample and analysis timing"></label>
+    <label>Sample point, specimen type, oil temperature and load<textarea rows="2" autocomplete="off" data-evidence-field="sample conditions"></textarea></label>
+    <label>Laboratory method, detection limits and quality notes<textarea rows="2" autocomplete="off" data-evidence-field="laboratory method and quality notes"></textarea></label>
+    <label>Results with units, or exact result-table reference<textarea rows="2" autocomplete="off" data-evidence-field="laboratory result"></textarea></label>
+  </div>
+  </fieldset>
+  <fieldset>
+    <legend>Comparison evidence</legend>
+  <div class="tp-record-grid">
+    <label>Prior report / sample and compartment<input type="text" autocomplete="off" data-evidence-field="prior report"></label>
+    <label>Recent oil work, oil changes or operational events<textarea rows="2" autocomplete="off" data-evidence-field="intervening history"></textarea></label>
+    <label>Comparison basis<select autocomplete="off" data-comparison><option value="">Not reviewed</option><option value="basis-recorded">Comparable basis recorded; reviewer still decides</option><option value="different">Different compartment, method or fluid</option><option value="uncertain">Recent oil work or unresolved quality concern</option><option value="first">First sample; no trend yet</option></select></label>
+    <label>Next reviewer and action / due point<input type="text" autocomplete="off" data-evidence-field="reviewer and next action"></label>
+  </div>
+  </fieldset>
+<output role="status" aria-live="polite" data-record-flag>Review all missing or provisional evidence with the responsible engineer.</output>
+<button type="button" data-print-service-record hidden>Print this record / Save as PDF</button>
+</section>
+
+<section class="tp-service-record" id="moisture-evidence" aria-labelledby="moisture-evidence-title" data-service-record>
+<h2 id="moisture-evidence-title">Moisture evidence: oil is not paper</h2>
+<p><strong>Worked case (fictional):</strong> Mineral oil sampled at 45 °C reads 20 mg/kg by Karl Fischer. Relative saturation is not reported and no validated fluid-specific basis is supplied. No comparable equilibrium history or separate insulation assessment is provided. Record oil moisture as <strong>20 mg/kg measured</strong>, relative saturation as <strong>not provided</strong> and paper moisture as <strong>unknown</strong>. The number is not a pass threshold.</p>
+<p>Relative saturation is not the same quantity as mass concentration. A paper-moisture estimate requires a stated assessment method and its assumptions; avoid inferring it from a single oil reading. See the <a href="https://docs.vaisala.com/r/M211858EN-AC/en-US/GUID-FB76FF0B-60AE-45E5-B206-31A018FDCFBD/GUID-95FCD416-883E-4121-9A70-E332F383C39A">Vaisala relative moisture saturation note</a>.</p>
+<p class="tp-record-privacy">Entries are not submitted or saved by this worksheet. Use internal record references rather than uploading reports. Keep any printed or PDF copy in your approved records system.</p>
+  <div class="tp-record-grid">
+    <label>Asset / sample and lab report reference<input type="text" autocomplete="off"></label>
+    <label>Fluid type and sample / measurement temperature<input type="text" autocomplete="off"></label>
+    <label>Measured oil moisture: value, mass units and method<input type="text" autocomplete="off"></label>
+    <label>Relative saturation: value, basis, temperature or not reported<input type="text" autocomplete="off"></label>
+    <label>Estimated paper moisture: method, assumptions and result, or unknown<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Next question, evidence and reviewer<textarea rows="2" autocomplete="off"></textarea></label>
+  </div>
+<button type="button" data-print-service-record hidden>Print this record / Save as PDF</button>
+</section>
+
 <h2>Other guides</h2>
 <ul>
 <li><a href="/guides/reading-a-transformer-nameplate/">How to read a power transformer nameplate</a></li>

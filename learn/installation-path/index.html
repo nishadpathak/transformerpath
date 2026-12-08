@@ -11,13 +11,14 @@
 <link rel="stylesheet" href="/learn/factory-path/path.css">
 <link rel="stylesheet" href="/learn/field-practice/field.css">
 <script defer src="/learn/field-practice/field.js"></script>
+<link rel="stylesheet" href="/learn/installation-path/evidence.css"><script src="/learn/installation-path/evidence.js" defer></script>
 </head><body class="installation">
 <a class="skip-link" href="#main">Skip to the path</a>
 <header class="top"><div class="shell top-inner"><a href="/" class="brand">Transformer<span>Path</span></a><a href="/learn.html">TP Learn</a></div></header>
 <main class="shell" id="main" tabindex="-1" data-path="installation">
   <section class="field-hero" aria-labelledby="path-title"><div class="intro"><p class="eyebrow">Site engineering desk · Free practice</p><h1 id="path-title">Transformer Installation Path</h1><p>The factory has handed over the equipment records. Can you keep delivery, site acceptance and owner authorization separate as the transformer moves onto site?</p><a class="button primary" href="#receiving">Start at station 1 <span aria-hidden="true">↓</span></a></div>
   <div class="case-tag"><p class="eyebrow">Fictional asset</p><strong>TP-I-2601</strong><span>Commissioning dossier 01</span><span>4 stations + optional handoff exercise</span></div></section>
-  <aside class="scope" aria-label="Training scope"><strong>Simulation only.</strong> Review fictional records. This is not a procedure for handling, installing, testing, repairing or energizing equipment, and does not establish site, equipment or operating clearance. Real decisions belong to qualified, authorized teams using unit-specific approved documents.</aside>
+  <aside class="scope" aria-label="Training scope"><strong>Simulation only.</strong> The four stations use fictional records. Separate worksheets below support <a href="#building-access">building access</a> and <a href="#containment-handover">containment handover</a> documentation. This is not a procedure for handling, installing, testing, repairing or energizing equipment, and does not establish site, equipment or operating clearance. Real decisions belong to qualified, authorized teams using unit-specific approved documents.</aside>
   <section class="route-panel" aria-labelledby="route-title"><h2 id="route-title">Your route</h2>
     <div data-progress hidden><progress value="0" max="4" aria-label="Stations completed"></progress><p data-tally role="status" aria-atomic="true"></p><p data-storage>Practice progress is saved on this device only. No account required.</p><button class="button" type="button" data-reset>Reset this path’s progress</button></div>
     <nav aria-label="Practice stations"><ol class="jump"><li><a href="#receiving"><span aria-hidden="true">01</span><span>Receiving desk</span><span class="stop-mark" data-mark="receiving" hidden>Done</span></a></li><li><a href="#site-readiness"><span aria-hidden="true">02</span><span>Site readiness</span><span class="stop-mark" data-mark="site-readiness" hidden>Done</span></a></li><li><a href="#site-acceptance"><span aria-hidden="true">03</span><span>Site acceptance review</span><span class="stop-mark" data-mark="site-acceptance" hidden>Done</span></a></li><li><a href="#handover"><span aria-hidden="true">04</span><span>Owner handover</span><span class="stop-mark" data-mark="handover" hidden>Done</span></a></li></ol></nav>
@@ -128,6 +129,47 @@
     <p>This path records practice only. It does not issue a certificate or signoff.</p>
     <a class="button" href="/learn/repair-path/">Explore the Repair Path →</a> <a class="button" href="/learn/factory-path/">Explore the Factory Path →</a>
   </section>
+  <section class="tp-evidence-record" id="building-access" data-evidence-record aria-labelledby="building-access-title">
+  <h2 id="building-access-title" data-evidence-title>Building-access fit sheet</h2>
+  <p>Have the installation lead mark up both the move-in and future removal paths against the unit’s OEM drawing. Keep shipping envelope, handling envelope and final operating clearances separate.</p>
+  <p class="tp-evidence-note" data-evidence-caution>This sheet records evidence and open items. It cannot approve a route, floor, lift or installation.</p>
+  <details>
+    <summary>Open building-access fit sheet</summary>
+    <p class="tp-evidence-note">Entries are not submitted or stored by this worksheet. Print or save a PDF in your approved workspace, then clear any sensitive notes before leaving the device.</p>
+    <div class="tp-evidence-grid">
+      <label for="building-access-asset"><span>Asset identification and OEM drawing/revision</span><input id="building-access-asset" type="text" maxlength="240" autocomplete="off" spellcheck="false" data-evidence-value></label>
+      <label for="building-access-path"><span>Move-in and removal path drawing/revision</span><input id="building-access-path" type="text" maxlength="240" autocomplete="off" spellcheck="false" data-evidence-value></label>
+      <label for="building-access-openings" class="tp-evidence-wide"><span>Limiting openings and turns; evidence reference</span><textarea id="building-access-openings" maxlength="800" rows="2" autocomplete="off" spellcheck="false" data-evidence-value></textarea></label>
+      <label for="building-access-envelope" class="tp-evidence-wide"><span>Handling configuration and envelope; drawing reference</span><textarea id="building-access-envelope" maxlength="800" rows="2" autocomplete="off" spellcheck="false" data-evidence-value></textarea></label>
+      <label for="building-access-floors" class="tp-evidence-wide"><span>Floor-load verification reference and structural reviewer</span><textarea id="building-access-floors" maxlength="800" rows="2" autocomplete="off" spellcheck="false" data-evidence-value></textarea></label>
+      <label for="building-access-clearances" class="tp-evidence-wide"><span>Installed clearances and service access; evidence reference</span><textarea id="building-access-clearances" maxlength="800" rows="2" autocomplete="off" spellcheck="false" data-evidence-value></textarea></label>
+      <label for="building-access-action" class="tp-evidence-wide"><span>Open items, named owner and due date</span><textarea id="building-access-action" maxlength="800" rows="2" autocomplete="off" spellcheck="false" data-evidence-value></textarea></label>
+      <label for="building-access-review"><span>Installation lead’s review reference and date</span><input id="building-access-review" type="text" maxlength="240" autocomplete="off" spellcheck="false" data-evidence-value></label>
+    </div>
+    <div class="tp-evidence-actions" data-evidence-actions hidden><button type="button" data-evidence-print>Print / save as PDF</button><button type="button" data-evidence-clear>Clear this sheet</button></div>
+  </details>
+  <ul class="tp-evidence-links"><li><a href="https://www.eaton.com/content/dam/eaton/products/low-voltage-power-distribution-controls-systems/transformer/transformer-dry-type-install-best-practices-white-paper-WP009003EN.pdf">Eaton installation guidance for dry-type units</a></li><li><a href="/logistics.html#delivery-route">Heavy-haul route review</a></li></ul>
+</section>
+  <section class="tp-evidence-record" id="containment-handover" data-evidence-record aria-labelledby="containment-handover-title">
+  <h2 id="containment-handover-title" data-evidence-title>Oil-containment handover record</h2>
+  <p>Have the site environmental lead record usable containment capacity, the approved drainage arrangement and who owns follow-up after storms. Include the signed reference in the owner’s installation handover.</p>
+  <p class="tp-evidence-note" data-evidence-caution>Record the project requirements; this sheet gives no universal capacity, discharge or draining rule.</p>
+  <details>
+    <summary>Open oil-containment handover record</summary>
+    <p class="tp-evidence-note">Entries are not submitted or stored by this worksheet. Print or save a PDF in your approved workspace, then clear any sensitive notes before leaving the device.</p>
+    <div class="tp-evidence-grid">
+      <label for="containment-handover-asset"><span>Asset / containment reference and inspection date</span><input id="containment-handover-asset" type="text" maxlength="240" autocomplete="off" spellcheck="false" data-evidence-value></label>
+      <label for="containment-handover-basis"><span>Governing project and jurisdictional requirements</span><input id="containment-handover-basis" type="text" maxlength="240" autocomplete="off" spellcheck="false" data-evidence-value></label>
+      <label for="containment-handover-capacity" class="tp-evidence-wide"><span>Usable capacity and units; verification reference</span><textarea id="containment-handover-capacity" maxlength="800" rows="2" autocomplete="off" spellcheck="false" data-evidence-value></textarea></label>
+      <label for="containment-handover-drainage" class="tp-evidence-wide"><span>Approved drainage arrangement and document reference</span><textarea id="containment-handover-drainage" maxlength="800" rows="2" autocomplete="off" spellcheck="false" data-evidence-value></textarea></label>
+      <label for="containment-handover-storm" class="tp-evidence-wide"><span>Post-storm inspection owner and trigger from site plan</span><textarea id="containment-handover-storm" maxlength="800" rows="2" autocomplete="off" spellcheck="false" data-evidence-value></textarea></label>
+      <label for="containment-handover-exceptions" class="tp-evidence-wide"><span>Open findings, action owner and due date</span><textarea id="containment-handover-exceptions" maxlength="800" rows="2" autocomplete="off" spellcheck="false" data-evidence-value></textarea></label>
+      <label for="containment-handover-review"><span>Environmental lead’s signed handover reference and date</span><input id="containment-handover-review" type="text" maxlength="240" autocomplete="off" spellcheck="false" data-evidence-value></label>
+    </div>
+    <div class="tp-evidence-actions" data-evidence-actions hidden><button type="button" data-evidence-print>Print / save as PDF</button><button type="button" data-evidence-clear>Clear this sheet</button></div>
+  </details>
+  <ul class="tp-evidence-links"><li><a href="https://www.epa.gov/oil-spills-prevention-and-preparedness-regulations/secondary-containment-oil-filled-operation">US EPA example for oil-filled equipment</a></li></ul>
+</section>
   <section class="dossier" aria-labelledby="reference-title"><h2 id="reference-title">Further reading</h2><p>The references illustrate evidence and service scope. The cases and answer keys are original and fictional; use project-specific requirements for real work.</p><ul class="sources"><li><a href="https://www.hitachienergy.com/products-and-solutions/transformers/transformer-service/install-and-commission">Hitachi Energy: installation and commissioning scope</a></li><li><a href="https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/electrical-equipment-sat-16955.pdf">Eaton: example site acceptance specification, §3.35</a></li><li><a href="https://www.nasa.gov/wp-content/uploads/2023/06/rcbandeguidejul04.pdf">NASA: equipment acceptance and turnover, §2.64.2</a></li></ul></section>
 </main>
 <footer class="shell footer"><a href="/learn.html">Back to TP Learn</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></footer>

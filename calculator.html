@@ -113,6 +113,8 @@
     .inputs-col, header.nav, footer{display:none;} .cols{grid-template-columns:1fr;}
   }
 </style>
+  <link rel="stylesheet" href="/guides/transformer-inquiry/specification-evidence.css?v=1">
+  <script src="/guides/transformer-inquiry/specification-evidence.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -206,6 +208,7 @@
 <div id="main" tabindex="-1" class="calc-header">
   <div class="wrap" style="padding:0">
     <h1>Transformer Design &amp; Calculation Workbench</h1>
+    <a href="#site-duty-evidence" class="tp-spec-workbench-link">Record site duty for the schedule →</a>
     <p id="subt">Distribution (oil) · Power (oil) · Cast Resin (dry) — an analytical transformer-design workspace using IEC-referenced methods (first-cut sizing, not a certified compliance tool)</p>
     <p class="trust-line">🔒 Runs entirely in your browser — zero server calls, zero external AI models, completely client-side and private.</p>
     <div class="note" style="margin:12px 0 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff">
@@ -614,6 +617,24 @@
         <div class="note" style="margin-top:10px"><b>Method:</b> Harmonic currents from solar inverters, wind converters and data center UPS rectifiers increase winding eddy-current losses ($P_{\text{EC}} \propto h^2$). Harmonic Loss Factor $F_{\text{HL}}$ evaluates maximum permissible continuous loading to prevent premature insulation thermal degradation.</div>
       </div>
 
+      <section id="site-duty-evidence" class="tp-spec-evidence" aria-labelledby="spec-bench-title" data-tp-spec-record="Site-duty schedule addendum">
+    <h2 id="spec-bench-title">Site-duty schedule addendum</h2>
+    <p>This separate addendum does not change calculator inputs, saved designs, prices or predicted ratings. Print it with the applicable design schedule. This is a browser-tab working record: entries are not sent, saved by TP, or added to the RFQ. Print a copy before leaving. Keep confidential names, documents and drawings out of the worksheet.</p>
+    <noscript><p>JavaScript is off. You can read this checklist; enable it to print an entered record.</p></noscript>
+    <fieldset id="spec-bench-record" data-spec-group="Design schedule reference"><legend>Design schedule reference</legend><p>Tie the record to the design or quotation revision. Enter site facts from the project design basis.</p><div class="tp-spec-grid"><div class="tp-spec-field"><label for="spec-bench-reference">Design or schedule reference and revision</label><input type="text" autocomplete="off" maxlength="300" id="spec-bench-reference" data-spec-field="Design or schedule reference and revision"></div>
+<div class="tp-spec-field"><label for="spec-bench-source">Site data reference and revision</label><input type="text" autocomplete="off" maxlength="300" id="spec-bench-source" data-spec-field="Site data reference and revision"></div></div></fieldset><fieldset id="spec-site" data-spec-group="Site duty and rating"><legend>Site duty and rating</legend><p>Ask the OEM to confirm the model-specific rating and insulation basis for the declared site duty. A standard-nameplate rating or this workbench estimate is not that confirmation; no generic derating is applied here.</p><div class="tp-spec-grid"><div class="tp-spec-field"><label for="spec-site-elevation">Site elevation</label><input type="text" autocomplete="off" maxlength="300" id="spec-site-elevation" data-spec-field="Site elevation" aria-describedby="spec-site-elevation-hint"><small id="spec-site-elevation-hint">Include the unit and reference datum.</small></div>
+<div class="tp-spec-field"><label for="spec-site-ambient">Design ambient temperature and exposure</label><input type="text" autocomplete="off" maxlength="300" id="spec-site-ambient" data-spec-field="Design ambient temperature and exposure" aria-describedby="spec-site-ambient-hint"><small id="spec-site-ambient-hint">State the required temperature range and any direct sun or other project exposure basis.</small></div>
+<div class="tp-spec-field"><label for="spec-site-enclosure">Enclosure, ventilation and cooling state</label><textarea autocomplete="off" rows="2" maxlength="1200" id="spec-site-enclosure" data-spec-field="Enclosure, ventilation and cooling state"></textarea></div>
+<div class="tp-spec-field"><label for="spec-site-duty">Required site duty and loading profile</label><textarea autocomplete="off" rows="2" maxlength="1200" id="spec-site-duty" data-spec-field="Required site duty and loading profile" aria-describedby="spec-site-duty-hint"></textarea><small id="spec-site-duty-hint">Include case, duration and required MVA or kVA.</small></div>
+<div class="tp-spec-field"><label for="spec-site-oem-rating">OEM site-duty rating and limits</label><textarea autocomplete="off" rows="2" maxlength="1200" id="spec-site-oem-rating" data-spec-field="OEM site-duty rating and limits" aria-describedby="spec-site-oem-rating-hint"></textarea><small id="spec-site-oem-rating-hint">Record the written model-specific answer and what remains open.</small></div>
+<div class="tp-spec-field"><label for="spec-site-insulation">OEM site insulation basis and written confirmation</label><textarea autocomplete="off" rows="2" maxlength="1200" id="spec-site-insulation" data-spec-field="OEM site insulation basis and written confirmation"></textarea></div>
+<div class="tp-spec-field"><label for="spec-evidence-site">Site duty and rating evidence reference / revision</label><input type="text" autocomplete="off" maxlength="300" id="spec-evidence-site" data-spec-field="Site duty and rating evidence reference / revision" aria-describedby="spec-evidence-site-hint"><small id="spec-evidence-site-hint">Reference the document; do not upload it here.</small></div>
+<div class="tp-spec-field"><label for="spec-status-site">Site duty and rating review record</label><select id="spec-status-site" data-spec-field="Site duty and rating review record"><option value="">Not recorded</option><option value="requested">Requested</option><option value="received">Received · review pending</option><option value="reviewed">Reviewer recorded · exact revision</option><option value="unresolved">Unresolved exception</option><option value="not-applicable">Not applicable · reason recorded</option></select></div>
+<div class="tp-spec-field"><label for="spec-action-site">Site duty and rating next owner, action and due point</label><textarea autocomplete="off" rows="2" maxlength="1200" id="spec-action-site" data-spec-field="Site duty and rating next owner, action and due point"></textarea></div></div><p class="tp-spec-ref"><a href="https://webstore.iec.ch/en/publication/29711">IEC 60076-11 (dry-type)</a> · <a href="https://webstore.iec.ch/en/publication/34351">IEC 60076-7 (mineral-oil-immersed loading)</a></p></fieldset><p><a href="/guides/transformer-inquiry/#specification-evidence">Open the full engineering specification evidence record</a> for winding duties, harmonic requirements, direction, frequency and sound.</p>
+    <p data-spec-notice role="status" hidden></p>
+    <div class="tp-spec-actions" hidden data-spec-actions><button type="button" data-spec-print>Print evidence record</button></div>
+    <p class="tp-spec-ref">This record does not approve equipment, design, switching or energisation. Use project-approved criteria and qualified review.</p>
+    </section>
       <footer>
   <div class="container">
     <div class="cols">
