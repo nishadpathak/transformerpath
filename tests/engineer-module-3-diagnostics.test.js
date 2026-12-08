@@ -59,6 +59,25 @@ assert.match(main, /https:\/\/standards\.ieee\.org\/ieee\/C57\.152\/7662\/[^<]*"
 assert.match(main, /https:\/\/webstore\.iec\.ch\/en\/publication\/597[^<]*">IEC 60076-18:2012/);
 assert.match(main, /https:\/\/www\.omicronenergy\.com\/en\/solution\/tap-changer-analysis\//);
 assert.match(main, /https:\/\/www\.hitachienergy\.com\/.+ac-bushings-type-gsb/);
-assert.doesNotMatch(main, /<(form|input|textarea|script)\b|contenteditable|Apply voltage with the secondary open|\b\d+\s*(?:kV|mA|MΩ|MOhm)\b/i);
+assert.doesNotMatch(main.replace(/<div data-controls hidden>[\s\S]*?<\/div>/g, ''), /<(form|input|textarea|script)\b|contenteditable|Apply voltage with the secondary open|\b\d+\s*(?:kV|mA|MΩ|MOhm)\b/i);
 for (const previous of ['/engineer-track/module-2.html', '/engineer-track/module-4.html', '/engineer-track.html']) assert.ok(main.includes(previous));
-console.log('PASS — seven diagnostic evidence reviews, three worked cases and a private source-linked report checklist');
+assert.equal([...examples.matchAll(/<article\b/g)].length, 7);
+for (const id of ['worked-ir-title', 'worked-copper-title', 'worked-ratio-title', 'worked-loss-title']) {
+  assert.ok(examples.includes('id="' + id + '"'));
+}
+const visuals = main.match(/<section id="field-diagnostics-visuals"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert.ok(visuals && main.includes('href="#field-diagnostics-visuals"'));
+for (const type of ['transformer','oltc']) assert.ok(visuals.includes('data-diagnostic-3d="' + type + '"'));
+assert.equal([...visuals.matchAll(/type="range"/g)].length, 2);
+assert.equal([...visuals.matchAll(/<h4>Component key<\/h4>/g)].length, 2);
+assert.doesNotMatch(visuals, /<(?:iframe|form)\b|<video[^>]+autoplay|https?:\/\//i);
+for (const stem of ['diagnostics-evidence-map','oltc-static-transition']) {
+  const src = '/media/learn-' + stem + '.mp4';
+  assert.ok(visuals.includes('src="' + src + '"'));
+  assert.ok(fs.statSync(path.join(root, src)).size < 350_000, 'individual video has a modest payload');
+  assert.ok(fs.statSync(path.join(root, src.replace('.mp4','.jpg'))).size > 0, 'local poster exists');
+}
+assert.equal([...visuals.matchAll(/<video[^>]+preload="none"/g)].length, 2);
+assert.equal([...visuals.matchAll(/<summary>Read the video transcript<\/summary>/g)].length, 2);
+assert.ok(!html.includes('src="/vendor/three.min.js"'), 'no eager 3D library download');
+console.log('PASS — seven diagnostic evidence reviews, seven worked cases and a private source-linked report checklist');

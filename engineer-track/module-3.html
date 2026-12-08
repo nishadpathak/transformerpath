@@ -29,6 +29,22 @@
 .guide-note{background:rgba(245,166,35,.12);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:16px 0}
 .guide-sources{font-size:.92rem}
 .guide-sources li{margin:0 0 10px}
+[hidden]{display:none!important}
+.field-visual-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.field-visual{min-width:0;margin:0 0 12px;overflow-wrap:anywhere}
+.field-visual h3,.field-visual h4{margin:6px 0 8px}
+.field-visual video,.field-visual [data-stage]{display:block;width:100%;aspect-ratio:16/9;background:#102238;border-radius:8px;margin:8px 0}
+.field-visual [data-stage]{touch-action:pan-y;cursor:grab;overflow:hidden}
+.field-visual canvas{width:100%;height:100%;display:block}
+.field-visual button{background:var(--card);color:var(--ink);border:1px solid var(--accent);padding:8px 10px;border-radius:7px;font:inherit;font-size:.9rem;min-height:42px}
+.field-visual button:focus-visible,.field-visual summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.field-visual [data-controls]{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.field-visual [data-controls] label{display:flex;align-items:center;gap:6px}
+.field-visual [data-controls] input{max-width:100%}
+.field-visual details{margin:6px 0 12px}
+.field-visual summary{cursor:pointer;color:var(--accent)}
+.field-visual [data-status]{margin:6px 0;min-height:1.3em}
+.field-visual [data-status]:empty{margin:0;min-height:0}
 .diagnostic-jump a{display:inline-block;margin:3px 6px}
 .guide-wrap section[id]{scroll-margin-top:5rem}
 .guide-wrap .diagnostic-evidence{padding-inline-start:1.65rem}
@@ -133,14 +149,84 @@
   <script src="/tp-pwa.js?v=7" defer></script>
 </header>
 <section class="hero" style="padding:48px 0 28px"><div class="container"><p style="margin:0 0 8px"><a href="/engineer-track.html" style="color:var(--accent);font-weight:700">Engineer Track</a></p><h1 style="font-size:2.05rem">Module 3 — Site checks and energization</h1><p>Seven field diagnostic tests for liquid-filled transformers, how to compare results and build a report, and why the records do not authorize energization.</p></div></section>
+<script src="/engineer-track/field-diagnostics-3d.js" defer></script>
 <main id="main" class="guide-wrap" tabindex="-1">
 <p class="guide-note"><strong>Self-study notes.</strong> This is a reading and reporting guide, not a test procedure, technical acceptance decision or permission to energize. Test selection, any limits and the operating decision belong to authorized teams using the unit-specific approved documents and the editions named in the contract.</p>
 <nav class="guide-card diagnostic-jump" aria-label="Module 3 sections">
-  <a href="#seven-diagnostic-tests">Seven diagnostic tests</a> · <a href="#diagnostic-reporting-checklist">Reporting checklist</a> · <a href="#worked-evidence-reviews">Worked evidence reviews</a>
+  <a href="#field-diagnostics-visuals">Videos and 3D</a> · <a href="#seven-diagnostic-tests">Seven diagnostic tests</a> · <a href="#diagnostic-reporting-checklist">Reporting checklist</a> · <a href="#worked-evidence-reviews">Worked evidence reviews</a>
 </nav>
 <p>The factory report in <a href="/engineer-track/module-2.html">Module 2</a> gives you a baseline, not a site release. The aim here is to decide whether two records are comparable and to document what remains open after transport, assembly or service work. IEEE C57.152-2025 is a field diagnostic guide for liquid-filled power transformers, regulators and reactors; it does not make every test below mandatory. IEC 60076-18 specifies frequency-response measurement and equipment, not a universal pass threshold. Apply the approved scope and the original equipment manufacturer (OEM) instructions for the actual unit.</p>
 <h2>Start with the asset and its records</h2>
 <p>Match the nameplate serial number and site asset ID to the factory report, approved drawings, delivery and assembly records, and any repair or storage history. A transport exception, missing history or changed bushing belongs in the report with a reference and an owner. Keep insulating-liquid, protection and other separate checks linked where the agreed scope requires them; the seven entries below are not a complete commissioning checklist.</p>
+<section id="field-diagnostics-visuals" aria-labelledby="field-diagnostics-visuals-title">
+  <h2 id="field-diagnostics-visuals-title">Watch and explore in 3D</h2>
+  <p>These schematics show where evidence comes from, not how to operate or test equipment. Parts and placement vary by manufacturer. The videos do not autoplay; the 3D library loads only when you open a model.</p>
+  <div class="field-visual-grid">
+    <article class="guide-card field-visual" data-diagnostic-3d="transformer" aria-labelledby="field-transformer-cutaway">
+      <h3 id="field-transformer-cutaway">Transformer cutaway</h3>
+      <video id="field-video-transformer" controls preload="none" playsinline poster="/media/learn-diagnostics-evidence-map.jpg" aria-label="Seven tests, different evidence, 34 seconds">
+        <source src="/media/learn-diagnostics-evidence-map.mp4" type="video/mp4">
+        <a href="/media/learn-diagnostics-evidence-map.mp4">Open the MP4 video</a>
+      </video>
+      <details>
+        <summary>Read the video transcript</summary>
+        <ul>
+          <li><strong>00:00 · Start with the question</strong><br>RATIO: TTR: ratio at the reported tap<br>CONDUCTOR PATH: Winding resistance: the DC path<br>A normal ratio does not clear the winding resistance or the tap changer. One test answers one question.</li>
+          <li><strong>00:08 · Keep insulation records distinct</strong><br>INSULATION: IR / PI: time-dependent insulation response<br>INSULATION: PF / DF and capacitance: loss and capacitance<br>BUSHING: Bushing PF / DF and capacitance: local evidence<br>Keep the winding and bushing findings separate. Match the setup and test conditions before comparing.</li>
+          <li><strong>00:17 · Look at the pattern and the movement</strong><br>ASSEMBLY: SFRA: a comparative frequency signature<br>OLTC: Static and transition evidence answer different questions<br>An SFRA shift is a clue, not a diagnosis. An OLTC record must say whether the tap was settled or moving.</li>
+          <li><strong>00:26 · Give the reviewer a usable record</strong><br>LABEL IT: Asset, phase, tap, date and method<br>LINK IT: Raw record, baseline and differences<br>LEAVE OPEN: Unresolved findings and reviewer<br>Record what you know and what remains open. A diagnostic record is not permission to energize.</li>
+        </ul>
+      </details>
+      <button type="button" data-start hidden>Open transformer cutaway in 3D</button>
+      <p data-status role="status"></p>
+      <div data-stage hidden></div>
+      <div data-controls hidden>
+        <button type="button" data-left>Rotate left</button>
+        <button type="button" data-right>Rotate right</button>
+        <button type="button" data-reset>Reset view</button>
+        <label>Tilt <input data-altitude type="range" min="-20" max="45" value="20"></label>
+      </div>
+      <h4>Component key</h4>
+      <ul>
+        <li><strong>Amber windings and blue core:</strong> compare the electrical path (resistance and ratio) separately from the overall frequency-response signature.</li>
+        <li><strong>Teal bushings:</strong> distinguish a serial-specific bushing result from a transformer insulation result.</li>
+        <li><strong>Purple tap changer:</strong> compare fixed-position and transition evidence separately.</li>
+      </ul>
+    </article>
+    <article class="guide-card field-visual" data-diagnostic-3d="oltc" aria-labelledby="field-tap-changer">
+      <h3 id="field-tap-changer">Tap changer: position vs transition</h3>
+      <video id="field-video-oltc" controls preload="none" playsinline poster="/media/learn-oltc-static-transition.jpg" aria-label="A settled tap is not a transition, 33 seconds">
+        <source src="/media/learn-oltc-static-transition.mp4" type="video/mp4">
+        <a href="/media/learn-oltc-static-transition.mp4">Open the MP4 video</a>
+      </video>
+      <details>
+        <summary>Read the video transcript</summary>
+        <ul>
+          <li><strong>00:00 · Two records, two questions</strong><br>STATIC: What does the settled tap record show?<br>TRANSITION: What happened between positions?<br>A settled position and a change between positions give different evidence about an on-load tap changer.</li>
+          <li><strong>00:08 · Static: at a settled position</strong><br>TTR: Ratio at the reported position<br>WINDING RESISTANCE: Resistance of the selected DC path<br>A normal turns ratio describes that ratio. It does not tell you how the tap changer behaved while moving.</li>
+          <li><strong>00:16 · Transition: between positions</strong><br>COMPARE: Same transition, direction, phase and method<br>RETAIN: Original trace and comparable unit history<br>A transition record needs the positions and direction. When context is missing, keep the comparison open.</li>
+          <li><strong>00:25 · Keep the exception open</strong><br>DO NOT INFER: Normal ratio does not clear the transition<br>HAND OFF: Missing evidence, reviewer and disposition<br>Ask the responsible reviewer to reconcile the records. This illustration is not a test or operating instruction.</li>
+        </ul>
+      </details>
+      <button type="button" data-start hidden>Open tap changer in 3D</button>
+      <p data-status role="status"></p>
+      <div data-stage hidden></div>
+      <div data-controls hidden>
+        <button type="button" data-left>Rotate left</button>
+        <button type="button" data-right>Rotate right</button>
+        <button type="button" data-reset>Reset view</button>
+        <label>Tilt <input data-altitude type="range" min="-20" max="45" value="20"></label>
+      </div>
+      <h4>Component key</h4>
+      <ul>
+        <li><strong>Teal fixed positions and amber selector arm:</strong> ratio and static resistance refer to a settled position.</li>
+        <li><strong>Purple switching assembly:</strong> a transition trace describes the change between positions. Compare the same transition and direction.</li>
+        <li><strong>Purple drive box and blue shaft:</strong> a motor-drive signature describes the drive, not the full electrical contact path. This schematic is not a switching diagram.</li>
+      </ul>
+    </article>
+  </div>
+  <p><a href="#worked-oltc-title">See the case where ratio agreed but OLTC evidence did not</a>.</p>
+</section>
 <section id="seven-diagnostic-tests" aria-labelledby="seven-diagnostic-tests-title">
   <h2 id="seven-diagnostic-tests-title">Seven diagnostic tests: what to compare and report</h2>
   <ol class="diagnostic-evidence">
@@ -216,7 +302,12 @@
 </section>
 <section id="worked-evidence-reviews" aria-labelledby="worked-evidence-title">
   <h2 id="worked-evidence-title">Worked evidence reviews</h2>
-  <p>These fictitious cases show how to document a result without claiming a pass, a failure or permission to operate.</p>
+  <p>Every reading below is fictional. The examples teach how to compare evidence, not which values are acceptable.</p>
+  <ol>
+    <li><strong>Confirm the subject:</strong> match asset/component serial, winding or terminals, tap/transition, date and record revision.</li>
+    <li><strong>Confirm the measurement:</strong> retain raw data and check setup, conditions and whether the two numbers are the same quantity. State when a baseline is missing or mismatched.</li>
+    <li><strong>Separate result from decision:</strong> record what persists after a valid comparison, its limits, what evidence is missing, and who owns the signed disposition.</li>
+  </ol>
   <article class="guide-card evidence-case" aria-labelledby="worked-transport-title">
     <h3 id="worked-transport-title">1. A transport exception and a shifted SFRA trace</h3>
     <p><strong>Evidence:</strong> TR-041’s delivery file contains a transport-event record. The site ratio results agree on the documented nameplate basis. The site SFRA overlay shows a difference, but the factory trace was taken on another tap and the site file does not record fill state.</p>
@@ -234,6 +325,30 @@
     <p><strong>Evidence:</strong> TR-063’s transformer insulation loss is consistent with a comparable prior result. An individual replacement bushing’s C1 loss differs from the value on the old sheet, but the old sheet names the removed bushing. No C2 result appears in the new record.</p>
     <p><strong>Interpretation:</strong> The aggregate result cannot settle an individual bushing question. The old serial’s value is not the new bushing’s baseline; label the comparison as unavailable, not as deterioration or improvement. Ask for the installed serial’s factory or nameplate data and the model-specific OEM scope. Record C2 as not applicable only if the design or approved scope shows that it is not applicable; otherwise record it as not performed or unresolved.</p>
     <blockquote><strong>Report:</strong> “TR-063, installed bushing B-117: C1 readings retained with conditions, but original baseline belongs to removed unit B-091. C2 applicability unconfirmed. Asset records owner to obtain the replacement records and approved scope; disposition open.”</blockquote>
+  </article>
+  <article class="guide-card evidence-case" aria-labelledby="worked-ir-title">
+    <h3 id="worked-ir-title">4. A falling insulation resistance reading with nearly unchanged PI</h3>
+    <p><strong>Evidence:</strong> Fictional records from the same asset show 1-minute and 10-minute readings of 1.50 and 3.15 GΩ in the baseline and 0.74 and 1.53 GΩ on site. PI is 2.10 and about 2.07, respectively. The site record omits the relevant temperature and surface condition.</p>
+    <p><strong>Interpretation:</strong> The similar index does not erase the lower raw values; both time readings moved together. The comparison does not establish deterioration or moisture because conditions were not documented. Keep both time points and request the path, conditions and appropriate corroborating evidence.</p>
+    <blockquote><strong>Report:</strong> “Absolute IR readings lower at both time points; PI similar. Comparability unconfirmed. Test lead to reconcile conditions and scope; disposition open.”</blockquote>
+  </article>
+  <article class="guide-card evidence-case" aria-labelledby="worked-copper-title">
+    <h3 id="worked-copper-title">5. A winding-resistance increase that disappears on the same temperature basis</h3>
+    <p><strong>Evidence:</strong> For the same copper winding path and tap, the fictional baseline is 100.0 mΩ at 25 °C and the measured value is 109.6 mΩ at 50 °C. The example uses a verified copper winding-temperature basis, not an assumed ambient reading.</p>
+    <p><strong>Interpretation:</strong> The raw comparison is +9.6%; the worked copper correction to 25 °C is 109.6 × (234.5 + 25) ÷ (234.5 + 50) ≈ 100.0 mΩ. This explains the reported difference in this example, not a pass criterion. A single path also cannot settle findings elsewhere in the phase/tap matrix. See <a href="https://www.megger.com/en/et-online/march-2019/q-and-a-winding-resistance-testing">Megger’s winding-resistance notes</a> and its <a href="https://www.megger.com/en-gb/products/dlro100-series-digital-low-resistance-micro-ohmmeters">copper temperature relationship</a>.</p>
+    <blockquote><strong>Report:</strong> “Raw +9.6%; no material difference at the displayed precision on the documented 25 °C basis. Preserve both raw values and the approved correction method; other findings, if any, remain separate.”</blockquote>
+  </article>
+  <article class="guide-card evidence-case" aria-labelledby="worked-ratio-title">
+    <h3 id="worked-ratio-title">6. One ratio appears wrong because the report mixes conventions</h3>
+    <p><strong>Evidence:</strong> A fictional Dyn transformer’s nameplate line-to-line voltage ratio is 10.00:1 at the recorded tap. A report lists 17.32:1 on a per-winding basis and compares it to 10.00:1.</p>
+    <p><strong>Interpretation:</strong> On this connection, the delta winding sees line voltage, while the star winding sees line voltage divided by √3. On the same high-side-to-low-side convention, the expected per-winding ratio is therefore 10.00 × √3 ≈ 17.32:1. First confirm which convention the instrument exported; do not apply the factor twice. This explains the apparent mismatch only where the reported configuration and units are verified. See <a href="https://www.megger.com/en-ca/products/ttru3-true-three-phase-transformer-turns-ratio-tester">Megger’s vector-group conversion table</a>.</p>
+    <blockquote><strong>Report:</strong> “Nameplate 10.00:1 line basis and reported 17.32:1 per winding describe different quantities. Corrected the comparison basis; phase/tap records and applicable criteria still require review.”</blockquote>
+  </article>
+  <article class="guide-card evidence-case" aria-labelledby="worked-loss-title">
+    <h3 id="worked-loss-title">7. Similar capacitance, higher loss, different temperature</h3>
+    <p><strong>Evidence:</strong> An illustrative winding-to-winding record shows 4.81 versus 4.82 nF and DF of 0.38% versus 0.62% at the same recorded frequency. The second record is 18 °C warmer; neither sheet shows the applicable temperature-correction basis.</p>
+    <p><strong>Interpretation:</strong> The loss difference is 0.24 percentage points, not 0.24% relative. Nearly unchanged capacitance does not cancel the loss finding, and a warmer reading is not a proven explanation. Ask the reviewer to confirm that the same insulation path and configuration were measured and document a defensible correction or comparable follow-up. Do not apply a generic factor to the invented values.</p>
+    <blockquote><strong>Report:</strong> “Capacitance similar on the reported basis. Raw DF higher by 0.24 percentage points; temperature basis not reconciled. No cause assigned; disposition open.”</blockquote>
   </article>
   <p>When a corrected report arrives, retain both revisions, record what changed, cross-reference the new evidence and date the reviewer’s disposition. Preserve the original readings and observations even when the interpretation changes.</p>
 </section>
