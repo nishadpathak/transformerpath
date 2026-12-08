@@ -13,8 +13,8 @@ assert.match(reviewNotes({ 'criterion-sound': 'power', 'offer-sound': 'pressure'
 assert.match(reviewNotes({ 'criterion-sound': '', 'offer-sound': 'power' })[0], /incomplete/);
 assert.deepEqual(reviewNotes({ 'criterion-sound': 'pressure', 'offer-sound': 'pressure' }), []);
 const read = (path) => fs.readFileSync(path, 'utf8');
-const partial = read('content/engineering-guides/specification-evidence.html');
-const winding = read('content/engineering-guides/simultaneous-winding-duty.html');
+const partial = read('content/engineering-guides/specification-evidence.inc');
+const winding = read('content/engineering-guides/simultaneous-winding-duty.inc');
 const inquiry = read('guides/transformer-inquiry/index.html');
 const vector = read('guides/vector-group-and-paralleling/index.html');
 const calc = read('calculator.html');

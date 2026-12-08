@@ -103,8 +103,8 @@ function page(slug, md, related) {
     .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(info.description) + '">')
     .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + canonical + '">');
   const sections = {
-    'transformer-inquiry': 'specification-evidence.html',
-    'vector-group-and-paralleling': 'simultaneous-winding-duty.html',
+    'transformer-inquiry': 'specification-evidence.inc',
+    'vector-group-and-paralleling': 'simultaneous-winding-duty.inc',
   };
   const section = sections[slug] ? fs.readFileSync(path.join(SRC, sections[slug]), 'utf8') : '';
   const pageHead = slug === 'transformer-inquiry'
