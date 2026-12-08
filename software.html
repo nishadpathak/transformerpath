@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Transformer Simulation &amp; Design Software: A Neutral Directory | TransformerPath</title>
-<meta name="description" content="FEM, transient and network software for transformer engineers — Ansys Maxwell, COMSOL, Simcenter, Opera, JMAG, FEMM, Elmer, PSCAD and more. What each tool is for, and when free options are enough.">
+<meta name="description" content="A vendor-neutral directory of transformer engineering software for factory design, field simulation, cooling, network studies, and test reporting.">
 <link rel="canonical" href="https://transformerpath.com/software.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TransformerPath">
 <meta property="og:title" content="Transformer Simulation &amp; Design Software: A Neutral Directory | TransformerPath">
-<meta property="og:description" content="FEM, transient and network software for transformer engineers — Ansys Maxwell, COMSOL, Simcenter, Opera, JMAG, FEMM, Elmer, PSCAD and more. What each tool is for, and when free options are enough.">
+<meta property="og:description" content="A vendor-neutral directory of transformer engineering software for factory design, field simulation, cooling, network studies, and test reporting.">
 <meta property="og:url" content="https://transformerpath.com/software.html">
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Transformer Simulation &amp; Design Software: A Neutral Directory | TransformerPath">
-<meta name="twitter:description" content="FEM, transient and network software for transformer engineers — Ansys Maxwell, COMSOL, Simcenter, Opera, JMAG, FEMM, Elmer, PSCAD and more. What each tool is for, and when free options are enough.">
+<meta name="twitter:description" content="A vendor-neutral directory of transformer engineering software for factory design, field simulation, cooling, network studies, and test reporting.">
 <meta name="twitter:image" content="https://transformerpath.com/brand/og-image.png">
 <link rel="stylesheet" href="style.css?v=15">
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg"><link rel="icon" href="brand/favicon.ico" sizes="any">
@@ -30,11 +30,18 @@
 .cmp { width:100%; border-collapse:collapse; margin:8px 0 18px; font-size:.9rem; }
 .cmp th,.cmp td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
 .cmp th { background:var(--navy); color:#fff; font-size:.8rem; }
+.software-jump { display:flex; flex-wrap:wrap; gap:6px 14px; margin:16px 0; }
+.software-jump a { display:inline-flex; align-items:center; min-height:44px; }
+.software-table { overflow-x:auto; }
+.software-table .cmp { min-width:640px; }
+.software-table:focus-visible,.software-jump a:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.cmp tbody th[scope="row"] { background:var(--card); color:var(--ink); font-size:inherit; }
+.dir h2[id] { scroll-margin-top:92px; }
 .cmp td:first-child { font-weight:600; color:var(--ink); }
 .callout { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent,#0e5fa8);
   border-radius:8px; padding:14px 16px; margin:18px 0; font-size:.94rem; line-height:1.7; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Transformer Simulation &amp; Design Software: A Neutral Directory | TransformerPath","description":"FEM, transient and network software for transformer engineers — Ansys Maxwell, COMSOL, Simcenter, Opera, JMAG, FEMM, Elmer, PSCAD and more. What each tool is for, and when free options are enough.","image":"https://transformerpath.com/brand/og-image.png","author":{"@type":"Organization","name":"TransformerPath"},"publisher":{"@type":"Organization","name":"TransformerPath","logo":{"@type":"ImageObject","url":"https://transformerpath.com/brand/og-image.png"}},"mainEntityOfPage":"https://transformerpath.com/software.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Transformer Simulation &amp; Design Software: A Neutral Directory | TransformerPath","description":"A vendor-neutral directory of transformer engineering software for factory design, field simulation, cooling, network studies, and test reporting.","image":"https://transformerpath.com/brand/og-image.png","author":{"@type":"Organization","name":"TransformerPath"},"publisher":{"@type":"Organization","name":"TransformerPath","logo":{"@type":"ImageObject","url":"https://transformerpath.com/brand/og-image.png"}},"mainEntityOfPage":"https://transformerpath.com/software.html"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d1b2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -138,13 +145,13 @@
   <div class="container" style="max-width:880px">
     <span style="display:inline-block; background:rgba(245,166,35,.15); color:var(--amber); padding:4px 12px; border-radius:999px; font-size:.78rem; font-weight:700; margin-bottom:14px">Directory · Tools</span>
     <h1 style="font-size:2rem; line-height:1.15">Transformer simulation &amp; design software</h1>
-    <p style="margin-top:12px; font-size:1.05rem; opacity:.9">The finite-element, transient and network tools transformer engineers actually use — what each is for, what it costs you in learning curve, and where the free options are good enough.</p>
+    <p style="margin-top:12px; font-size:1.05rem; opacity:.9">Find software by the work you need to do: prepare a design, resolve fields, study a network, model cooling or document tests.</p>
   </div>
 </section>
 
 <section class="block">
   <div class="container dir">
-    <p class="meta">Reviewed August 2026 · TransformerPath Knowledge · <a href="#disclosure">listing policy</a></p>
+    <p class="meta">Directory expanded December 2026 · TransformerPath Knowledge · <a href="#disclosure">listing policy</a></p>
 
     <p class="lead">Most transformer design still starts with analytical formulas — the ones behind the <a href="calculator.html">design calculator</a>. They size a unit in seconds and give a useful preliminary estimate for typical distribution and power units; accuracy depends materially on transformer type, geometry, design assumptions and the quantity being calculated. Simulation earns its keep at the next step: where the closed-form assumptions break down and the failure modes are local rather than average. <a href="article-fem-vs-analytical.html">TransformerPath explains where analytical methods remain appropriate and where numerical simulation becomes necessary.</a></p>
 
@@ -154,39 +161,41 @@
     </p>
 
     <div class="callout">
-      <b>How to read this page.</b> Software is grouped by <i>what job it does</i>, not by vendor size. Almost every tool below can technically model a transformer; the useful question is which one is the shortest path to the answer you need. Ownership and product names in this market change often — three of the vendors here changed hands between 2023 and 2025 — so treat the corporate lines as "as of August 2026" and confirm before you commit budget.
+      <b>Start with the deliverable.</b> A quotation pack, a field plot, a feeder study and a test record answer different questions. Use the sections below to find the right class of software. Capability notes describe documented features, not results from a TransformerPath benchmark.
     </div>
 
-    <h2>1 · General-purpose low-frequency FEM</h2>
+    <nav class="software-jump" aria-label="Browse software by job"><a href="#low-frequency">Field simulation</a><a href="#free-tools">Free and open tools</a><a href="#specialist-tools">Specialist tools</a><a href="#factory-design">Factory design and costing</a><a href="#network-studies">Network studies</a><a href="#distribution-additions">Distribution tools</a><a href="#circuit-models">Circuit models</a><a href="#cooling">Cooling and CFD</a><a href="#test-records">Test and reports</a><a href="#choose-tool">Choose by job</a><a href="#pilot">Pilot checklist</a></nav>
+
+    <h2 id="low-frequency">General-purpose low-frequency FEM</h2>
     <p>The workhorses. 2D/3D magnetostatic, eddy-current, transient and coupled thermal/structural solvers. You build the geometry, assign materials and boundary conditions, mesh it, and solve. Powerful and completely general — which is also the cost: they know nothing about transformers until you tell them.</p>
 
     <div class="table-wrap"><table class="cmp">
       <tr><th>Tool</th><th>Vendor</th><th>Typical transformer use</th><th>Notes</th></tr>
-      <tr><td>Ansys Maxwell</td><td>Ansys, a Synopsys company</td><td>Leakage field, eddy &amp; stray loss, force mapping, coupled thermal via Ansys Mechanical/Fluent</td><td>The most widely cited in transformer literature. Synopsys completed its acquisition of Ansys in July 2025.</td></tr>
-      <tr><td>COMSOL Multiphysics (AC/DC Module)</td><td>COMSOL</td><td>Coupled EM–thermal–structural, custom PDEs, insulation field studies</td><td>Strongest when you need physics the vendor didn't anticipate. Equation-level access.</td></tr>
+      <tr><td>Ansys Maxwell</td><td>Ansys, a Synopsys company</td><td>Leakage field, eddy &amp; stray loss, force mapping, coupled thermal via Ansys Mechanical/Fluent</td><td>Confirm the required solver, material models and coupling licences.</td></tr>
+      <tr><td>COMSOL Multiphysics (AC/DC Module)</td><td>COMSOL</td><td>Coupled EM–thermal–structural, custom PDEs, insulation field studies</td><td>Supports equation-level modelling. Coupled studies may need additional modules.</td></tr>
       <tr><td>Simcenter MAGNET</td><td>Siemens</td><td>2D/3D low-frequency EM, loss and force</td><td>Originally Infolytica, acquired by Siemens in 2017.</td></tr>
-      <tr><td>Simcenter Flux</td><td>Siemens</td><td>2D/3D EM for machines and transformers, established loss models</td><td>Originally Cedrat, then Altair; Siemens completed the Altair acquisition in 2025.</td></tr>
+      <tr><td><a href="https://www.siemens.com/en-us/products/simcenter/electromagnetics-simulation/flux/">Simcenter Flux</a></td><td>Siemens</td><td>2D/3D EM for machines and transformers, established loss models</td><td>Originally Cedrat, then Altair; Siemens completed the Altair acquisition in 2025.</td></tr>
       <tr><td>Opera (LF) and CST Studio Suite</td><td>Dassault Systèmes SIMULIA</td><td>Opera for low-frequency magnetics; CST where high-frequency/EMC matters</td><td>Opera came from Cobham Technical Services.</td></tr>
-      <tr><td>JMAG</td><td>JSOL</td><td>Loss-accurate EM with strong material modelling</td><td>Heavily used in Japan and in the motor world; equally applicable to transformers.</td></tr>
+      <tr><td>JMAG</td><td>JSOL</td><td>Electromagnetic simulation and material-loss modelling</td><td>Confirm the model and materials available for the transformer study.</td></tr>
       <tr><td>EMWorks (EMS / EMSolution)</td><td>EMWorks</td><td>Core loss, leakage inductance, winding temperature, structural loads</td><td>Embeds inside SolidWorks and Autodesk Inventor — low friction if your geometry already lives there.</td></tr>
     </table></div>
 
-    <h2>2 · Free and open source</h2>
-    <p>Do not skip this section on principle. For 2D axisymmetric transformer problems — which covers most leakage-field, short-circuit-force and electrostatic-stress work — the free tools are genuinely capable, and the gap to commercial FEM is mostly in automation, meshing convenience, support and coupled physics, not in solver accuracy.</p>
+    <h2 id="free-tools">Free and open tools</h2>
+    <p>Do not skip this section on principle. Free tools can be useful for genuinely 2D models and checks. Compare boundary conditions, material assumptions, mesh sensitivity, workflow and validation before relying on a result.</p>
 
     <div class="table-wrap"><table class="cmp">
       <tr><th>Tool</th><th>Licence</th><th>What it is good for</th><th>Where it runs out</th></tr>
-      <tr><td>FEMM (Finite Element Method Magnetics)</td><td>Free (Aladdin Free Public Licence)</td><td>2D planar/axisymmetric magnetostatics, eddy currents and electrostatics. Scriptable from Lua, Python, MATLAB, Octave</td><td>2D only, no coupled thermal/structural, Windows-native. Still the fastest route to a leakage-flux plot.</td></tr>
+      <tr><td>FEMM (Finite Element Method Magnetics)</td><td>Free (Aladdin Free Public Licence)</td><td>2D planar/axisymmetric magnetostatics, eddy currents and electrostatics. Scriptable from Lua, Python, MATLAB, Octave</td><td>2D only, no coupled thermal/structural, Windows-native. Appropriate only where the geometry and boundary assumptions fit.</td></tr>
       <tr><td>Elmer FEM</td><td>Open source (GPL/LGPL)</td><td>Full multiphysics including 3D EM, thermal and elasticity; parallel solving</td><td>Steep setup; you assemble the physics yourself.</td></tr>
       <tr><td>Gmsh + GetDP</td><td>Open source (GPL)</td><td>Mesher plus a general finite-element solver — the standard research combination</td><td>Requires writing the weak formulation. Excellent if you want to understand the maths, slow if you want an answer today.</td></tr>
       <tr><td>Python stack (SciPy, scikit-fem, FEniCSx)</td><td>Open source</td><td>Custom ladder networks, transient circuit models, optimisation loops, batch studies</td><td>You build everything. Best used alongside a real FEM tool, not instead of one.</td></tr>
     </table></div>
 
     <div class="callout" style="border-left-color:var(--amber)">
-      <b>A realistic free workflow.</b> FEMM for the 2D axisymmetric leakage field and electrostatic stress, driven from a Python script that sweeps geometry; a hand-built RLC ladder in Python or SPICE for impulse distribution; and closed-form IEC 60076-5 checks for the mechanical numbers. That combination reproduces most of what a specialist package sells, for the price of your time. Our <a href="calculator.html">design calculator</a> now does the ladder and the mechanical checks in the browser.
+      <b>A realistic free workflow.</b> FEMM for the 2D axisymmetric leakage field and electrostatic stress, driven from a Python script that sweeps geometry; a hand-built RLC ladder in Python or SPICE for impulse distribution; and closed-form IEC 60076-5 checks for the mechanical numbers. These are screening approaches. Do not treat simplified geometry or a circuit approximation as validated evidence for details it omits.
     </div>
 
-    <h2>3 · Transformer-specific and specialist tools</h2>
+    <h2 id="specialist-tools">Transformer-specific and specialist simulation tools</h2>
     <p>Narrower products that encode transformer knowledge directly, so you spend less time telling a general solver what a winding is. The trade-off is flexibility and, usually, a smaller support ecosystem.</p>
 
     <div class="table-wrap"><table class="cmp">
@@ -197,7 +206,17 @@
       <tr><td>OEM in-house design suites</td><td>Major manufacturers</td><td>The largest transformer builders run proprietary design chains refined over decades against their own test-floor data. Not licensable — but it is why a detailed factory design beats a first-cut analytical one.</td></tr>
     </table></div>
 
-    <h2>4 · System and network studies</h2>
+    <h2 id="factory-design">Factory design, drawings and costing</h2>
+    <p>For a buildable design pack rather than a field plot. Confirm how outputs tie back to the design revision, material catalogue and quote.</p>
+    <div class="table-wrap software-table" tabindex="0" role="region" aria-labelledby="factory-design"><table class="cmp">
+      <thead><tr><th scope="col">Tool and official source</th><th scope="col">Developer</th><th scope="col">What it does</th><th scope="col">What to verify</th></tr></thead>
+      <tbody>
+      <tr data-software-entry="tdbro"><th scope="row"><a href="https://chirabtechnologies.com/about_us">TDBro</a></th><td>Chirab Technologies</td><td>Transformer design and documentation, with drawings, bills of materials and raw-material costing.</td><td>Confirm the rating range, available modules, drawing formats and which results your engineering team must review.</td></tr>
+      <tr data-software-entry="transformercad"><th scope="row"><a href="https://transformercad.com/">TransformerCAD</a></th><td>TransformerCAD</td><td>Distribution transformer design, losses and impedance estimates, drawings and quotation outputs.</td><td>Confirm eligible designs, access terms, output formats and the exact checks behind any standards claim.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="network-studies">System and network studies</h2>
     <p>Different job, frequently confused with the above. These model the transformer as a component in a network rather than resolving fields inside it — the right tools for insulation coordination, inrush, ferroresonance, protection coordination and harmonic studies.</p>
 
     <div class="table-wrap"><table class="cmp">
@@ -209,28 +228,75 @@
       <tr><td>ATP / ATPDraw</td><td>ATP user groups</td><td>Free-to-licensed-users EMTP variant, widely used in academia</td></tr>
     </table></div>
 
-    <h2>5 · Which one do you actually need?</h2>
+    <h2 id="distribution-additions">Distribution-network tools</h2>
+    <p>These tools model equipment in its feeder context. They do not solve the fields inside a transformer.</p>
+    <div class="table-wrap software-table" tabindex="0" role="region" aria-labelledby="distribution-additions"><table class="cmp">
+      <thead><tr><th scope="col">Tool and official source</th><th scope="col">Developer</th><th scope="col">What it does</th><th scope="col">What to verify</th></tr></thead>
+      <tbody>
+      <tr data-software-entry="cyme"><th scope="row"><a href="https://www.eaton.com/us/en-us/catalog/software/distribution-system-software-applications.html">CYME</a></th><td>Eaton</td><td>Distribution-network planning, modelling and interconnection studies.</td><td>Confirm which study modules are included and whether your feeder and equipment data can be imported.</td></tr>
+      <tr data-software-entry="opendss"><th scope="row"><a href="https://opendss.epri.com/AboutOpenDSSCapabilities.html">OpenDSS</a></th><td>EPRI</td><td>Distribution feeder simulation, time-series studies and harmonic flow analysis.</td><td>Check phase connections, the supplied harmonic spectra and the transformer equivalent circuit.</td></tr>
+      <tr data-software-entry="pandapower"><th scope="row"><a href="https://pandapower.readthedocs.io/en/latest/elements/trafo.html">pandapower</a></th><td>pandapower project</td><td>Python-based network analysis with documented transformer and tap-changer models.</td><td>Choose the right model and study function. A network equivalent does not resolve winding fields.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="circuit-models">Circuit and component models</h2>
+    <p>Use a circuit model when the electrical behaviour of an equivalent circuit is the deliverable, not the physical winding geometry.</p>
+    <div class="table-wrap software-table" tabindex="0" role="region" aria-labelledby="circuit-models"><table class="cmp">
+      <thead><tr><th scope="col">Tool and official source</th><th scope="col">Developer</th><th scope="col">What it does</th><th scope="col">What to verify</th></tr></thead>
+      <tbody>
+      <tr data-software-entry="ltspice"><th scope="row"><a href="https://www.analog.com/en/resources/technical-articles/2017/09/14/04/06/ltspice-basic-steps-for-simulating-transformers.html">LTspice</a></th><td>Analog Devices</td><td>Circuit-level transformer equivalents using coupled inductors; useful for exploring an RLC model.</td><td>The coupling and parasitics must come from a defensible model, not default values. It does not solve winding geometry.</td></tr>
+      <tr data-software-entry="simscape-electrical"><th scope="row"><a href="https://www.mathworks.com/help/simscape-electrical/transformers.html">Simscape Electrical</a></th><td>MathWorks</td><td>System-level models with nonlinear, tap-changing, two- and three-winding transformer blocks.</td><td>Confirm which block and release support your model, and obtain the parameters for that block.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="cooling">Cooling, flow and heat transfer</h2>
+    <p>Use a thermal model to investigate cooling behaviour; use measurements appropriate to the result you are validating.</p>
+    <div class="table-wrap software-table" tabindex="0" role="region" aria-labelledby="cooling"><table class="cmp">
+      <thead><tr><th scope="col">Tool and official source</th><th scope="col">Developer</th><th scope="col">What it does</th><th scope="col">What to verify</th></tr></thead>
+      <tbody>
+      <tr data-software-entry="fluent"><th scope="row"><a href="https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_hxfer.html">Ansys Fluent</a></th><td>Ansys</td><td>General-purpose CFD with conjugate heat transfer for fluid flow and solid conduction.</td><td>For a transformer model, substantiate heat inputs, coolant properties, boundary conditions and temperature measurements.</td></tr>
+      <tr data-software-entry="openfoam"><th scope="row"><a href="https://www.openfoam.com/documentation/user-guide/a-reference/a.1-standard-solvers">OpenFOAM</a></th><td>OpenFOAM project</td><td>An open-source CFD option with solvers that couple fluid flow and solid heat conduction.</td><td>Check which distribution and version supply the solver you need. This is not a transformer model out of the box.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="test-records">Factory test and field reporting</h2>
+    <p>Test software captures instrument evidence and generates records. It does not establish compliance or authorize release.</p>
+    <div class="table-wrap software-table" tabindex="0" role="region" aria-labelledby="test-records"><table class="cmp">
+      <thead><tr><th scope="col">Tool and official source</th><th scope="col">Developer</th><th scope="col">What it does</th><th scope="col">What to verify</th></tr></thead>
+      <tbody>
+      <tr data-software-entry="powerdb-pro"><th scope="row"><a href="https://www.megger.com/en/products/powerdbtm-pro-asset-and-test-data-management-software">PowerDB Pro</a></th><td>Megger</td><td>Acceptance and maintenance test records, including workflows for compatible ratio and winding resistance instruments.</td><td>Confirm instrument and licence compatibility, raw-data export and how reports retain the original readings.</td></tr>
+      <tr data-software-entry="ptm"><th scope="row"><a href="https://www.omicronenergy.com/en/products/primary-test-manager-ptm/">Primary Test Manager (PTM)</a></th><td>OMICRON</td><td>Asset-linked transformer, bushing and tap-changer diagnostic jobs and test reports.</td><td>Check the exact test set, supported measurements and export options. Software output is not a return-to-service decision.</td></tr>
+      <tr data-software-entry="ttbro"><th scope="row"><a href="https://chirabtechnologies.com/product/transformer-testing-laboratory">TTBro</a></th><td>Chirab Technologies</td><td>Transformer test software in a test-bench and data-acquisition workflow.</td><td>Ask which instruments, test sequences, report templates and raw formats your proposed installation supports.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="choose-tool">Choose by the job you need to do</h2>
     <div class="table-wrap"><table class="cmp">
       <tr><th>The question you are trying to answer</th><th>Shortest sensible route</th></tr>
+      <tr><td>Prepare a repeatable factory quote or design pack</td><td>Use a <a href="#factory-design">factory design suite</a>; trial the same revision from inputs through BOM, drawings and quote.</td></tr>
+      <tr><td>Archive factory or site test evidence</td><td>Use <a href="#test-records">test and reporting software</a>; check instrument support, original readings and export.</td></tr>
       <tr><td>Rough size, weight, losses, %Z for a tender</td><td>Analytical — our <a href="calculator.html">design calculator</a> or a spreadsheet. Simulation is overkill.</td></tr>
-      <tr><td>Leakage flux profile and radial force distribution</td><td>2D axisymmetric FEM. FEMM is free and adequate; Maxwell/Flux/MAGNET if it is production work.</td></tr>
-      <tr><td>Will this winding survive a short circuit?</td><td>Closed-form IEC 60076-5 checks first (§14b of the calculator), then FEM force mapping plus a structural model. A certified test is the only proof.</td></tr>
+      <tr><td>Leakage flux profile and radial force distribution</td><td>Try 2D FEM where symmetry is defensible. Use 3D when asymmetric details materially change the question.</td></tr>
+      <tr><td>Will this winding survive a short circuit?</td><td>Closed-form IEC 60076-5 checks first (§14b of the calculator), then FEM force mapping plus a structural model. Agree the demonstration route with the buyer. <a href="https://webstore.iec.ch/en/publication/603">IEC 60076-5</a> describes both a special test and theoretical evaluation for dynamic effects.</td></tr>
       <tr><td>Impulse voltage distribution and turn-to-turn stress</td><td>RLC ladder for the shape and sensitivity (calculator §13b), FEM-extracted capacitance matrix plus transient solve for a design you will build.</td></tr>
-      <tr><td>Oil-gap and creep stress in the insulation structure</td><td>Weidmann-curve hand calculation first (calculator §7b), then 2D electrostatic FEM for the corners, shields and lead exits where the analytical picture fails.</td></tr>
-      <tr><td>Stray loss and tank/clamp hot spots</td><td>3D FEM. This is one of the few problems with no usable 2D shortcut.</td></tr>
+      <tr><td>Oil-gap and creep stress in the insulation structure</td><td>Start with the applicable design criteria for the material system; use a suitable 2D or 3D field model when geometry matters. Do not use the field plot alone as acceptance evidence.</td></tr>
+      <tr><td>Stray loss and tank/clamp hot spots</td><td>Consider 3D electromagnetic modelling for local hot spots around non-axisymmetric clamps, tank details or leads.</td></tr>
       <tr><td>Hot-spot temperature and cooling behaviour</td><td>Thermal-hydraulic network model or CFD; IEC 60076-7 loading guide for the system-level view.</td></tr>
       <tr><td>Inrush, ferroresonance, switching transients</td><td>PSCAD / EMTP / ATP. Not a field solver's job.</td></tr>
     </table></div>
 
-    <h2>6 · Buying advice</h2>
+    <h2 id="pilot">What to check before paying for a pilot</h2>
     <ul>
-      <li><b>Cost is dominated by people, not licences.</b> A seat you cannot drive is worth nothing. Budget for training and for the months it takes to build trust in your own models.</li>
-      <li><b>Validate against something real before you trust it.</b> Reproduce a unit you have already built and tested. If the model cannot hit your own measured %Z and load loss, it will not predict a force or a hot spot either.</li>
-      <li><b>Check the 2D axisymmetric assumption.</b> A huge share of transformer questions are genuinely axisymmetric, and 2D solves in seconds instead of hours. Only pay for 3D where the physics is actually three-dimensional — tank and clamp stray loss, leads, unbalanced geometry.</li>
+      <li><b>Compare the total cost, not only licence price.</b> A seat you cannot drive is worth nothing. Budget for training, model preparation, compute, support and review.</li>
+      <li><b>Validate against something real before you trust it.</b> Reproduce a unit you have already built and tested. Choose reference measurements for each output. Agreement on impedance does not by itself validate local forces or hot spots.</li>
+      <li><b>Check the 2D axisymmetric assumption.</b> Document why the simplification fits. Ask whether tank, clamp, lead or other asymmetric details are material.</li>
       <li><b>Ask about material data.</b> Solver accuracy is usually limited by the loss curves, B–H data and insulation properties you feed it, not by the solver.</li>
       <li><b>Trial it on your own problem.</b> Vendor demos use vendor geometry. Insist on a pilot with a design of yours where you already know the answer.</li>
     </ul>
 
+    <div class="callout">
+      <b>A useful pilot deliverable.</b> Ask each supplier for the same example output: a dated model or test job, the input files and assumptions, a results table against agreed reference measurements, and one export you can open without the licence. Confirm who owns the data, where it is stored, what modules are charged separately and what happens at renewal.
+    </div>
     <h2 id="disclosure">Listing policy</h2>
     <div class="callout" style="border-left-color:var(--muted)">
       <p style="margin:0 0 10px">TransformerPath lists software neutrally. <b>No vendor pays for placement, ranking or wording on this page</b>, and inclusion is not an endorsement or a recommendation to buy. Entries are grouped by function and ordered without ranking within each group.</p>
