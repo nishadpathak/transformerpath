@@ -427,8 +427,9 @@
       <!-- Sizing output -->
     </div>
     <div style="display:flex; justify-content:flex-end; gap:8px;">
-      <button type="button" id="btnCopyDesignSheet" class="btn btn-outline btn-sm" style="font-size:.78rem">📋 Copy Design Sheet (MD)</button>
+      <button type="button" id="btnCopyDesignSheet" aria-describedby="design-sheet-status" class="btn btn-outline btn-sm" style="font-size:.78rem">📋 Copy Design Sheet (MD)</button>
     </div>
+    <p id="design-sheet-status" role="status" style="margin:0;color:var(--muted);font-size:.82rem"></p>
   </div>
 </div>
 <div class="card" id="sizing-validation" style="margin:0 0 24px;padding:16px 18px;border:1px solid rgba(245,166,35,.35)">
@@ -540,11 +541,25 @@
   if(!out) return;
   const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString("en",{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
   
-  let currentDesign = {};
+  const copyButton=document.getElementById('btnCopyDesignSheet');
+  const status=document.getElementById('design-sheet-status');
+  const positive=n=>Number.isFinite(n)&&n>0;
+  let currentDesign=null;
+  function clearDesign(message){
+    currentDesign=null;
+    if(copyButton) copyButton.disabled=true;
+    if(status) status.textContent=message;
+    out.innerHTML='<h4>First-pass design</h4><p>Results unavailable until the inputs are valid.</p>';
+  }
 
   function calc(){
     const ph=+el.cPh.value, S=+el.cKva.value*1000, HV=+el.cHv.value, LV=+el.cLv.value;
     const f=+el.cF.value, B=+el.cB.value, dens=+el.cD.value, K=+el.cK.value;
+    if(![1,3].includes(ph)||![S,HV,LV,f,B,dens,K].every(positive)
+       ||(ph===3&&(!['D','Y'].includes(el.cHc.value)||!['D','Y'].includes(el.cLc.value)))){
+      clearDesign('Enter positive finite values for rating, both voltages, frequency, flux, current density and K. Check the phase and winding selections.');
+      return;
+    }
     // volts per turn (empirical): Et = K*sqrt(kVA per phase-ish). Use total kVA for K calibration.
     const Et = K*Math.sqrt(+el.cKva.value);
     // core area from Et = 4.44 f B Ac  -> Ac (m2) -> cm2
@@ -562,6 +577,12 @@
     // Winding (phase) current: star = line current, delta = line/√3. Conductor is sized on winding current.
     const Iph_hv = hvD ? Ihv/Math.sqrt(3) : Ihv, Iph_lv = lvD ? Ilv/Math.sqrt(3) : Ilv;
     const aHv = Iph_hv/dens, aLv = Iph_lv/dens; // mm^2
+    if(![Et,AcCm,Nhv,Nlv,Ihv,Ilv,Iph_hv,Iph_lv,aHv,aLv].every(positive)||Nhv<1||Nlv<1){
+      clearDesign('This input combination is outside the first-pass model. Check the values before copying.');
+      return;
+    }
+    if(copyButton) copyButton.disabled=false;
+    if(status) status.textContent='';
     
     currentDesign = {
       ph, kva:+el.cKva.value, HV, LV, f, B, dens, K,
@@ -584,23 +605,28 @@
   ids.forEach(i=>{ el[i]?.addEventListener('input',calc); el[i]?.addEventListener('change',calc); });
   calc();
 
-  document.getElementById('btnCopyDesignSheet')?.addEventListener('click', function(){
-    const d = currentDesign;
-    const md = `### Transformer Sizing Calculation Sheet (${d.kva} kVA, ${d.HV}/${d.LV} kV)
+  copyButton?.addEventListener('click', async function(){
+    // Re-read the controls here too; a stale calculation must not be copied.
+    calc();
+    const d=currentDesign;
+    if(!d) return;
+    const md = `### Preliminary Transformer Sizing Worksheet (${d.kva} kVA, ${d.HV}/${d.LV} kV)
+- **Use:** Educational first-pass estimates only; not a final design, procurement specification or approval.
 - **Configuration:** ${d.ph}-Phase, ${d.f} Hz
 - **Volts Per Turn (Eₜ):** ${d.Et.toFixed(2)} V (K = ${d.K})
 - **Net Core Cross-Section (Ac):** ${d.AcCm.toFixed(0)} cm² at B = ${d.B} T
-- **HV Winding (${d.ph===3?(d.hvD?'delta':'star'):'1-ph'}):** ${d.Nhv.toFixed(0)} turns/phase | Line Current: ${d.Ihv.toFixed(1)} A | Winding Current: ${d.Iph_hv.toFixed(1)} A | Conductor: ${d.aHv.toFixed(1)} mm²
-- **LV Winding (${d.ph===3?(d.lvD?'delta':'star'):'1-ph'}):** ${d.Nlv.toFixed(0)} turns/phase | Line Current: ${d.Ilv.toFixed(0)} A | Winding Current: ${d.Iph_lv.toFixed(0)} A | Conductor: ${d.aLv.toFixed(0)} mm²
+- **HV Winding (${d.ph===3?(d.hvD?'delta':'star'):'1-ph'}):** ${d.Nhv.toFixed(2)} estimated turns/phase | Line Current: ${d.Ihv.toFixed(1)} A | Winding Current: ${d.Iph_hv.toFixed(1)} A | Conductor: ${d.aHv.toFixed(1)} mm²
+- **LV Winding (${d.ph===3?(d.lvD?'delta':'star'):'1-ph'}):** ${d.Nlv.toFixed(2)} estimated turns/phase | Line Current: ${d.Ilv.toFixed(0)} A | Winding Current: ${d.Iph_lv.toFixed(0)} A | Conductor: ${d.aLv.toFixed(0)} mm²
+- **Turns basis:** HV and LV values are independent estimates at the stated volts per turn. Select and reconcile integer turns on both sides against the target ratio before using a winding design.
 - **Current Density:** ${d.dens} A/mm²
 - **Standard Reference:** Rated current per IEC 60076-1; EMF equation E = 4.44·f·N·B·Ac
 `;
-    navigator.clipboard.writeText(md).then(()=>{
-      const btn = document.getElementById('btnCopyDesignSheet');
-      const orig = btn.textContent;
-      btn.textContent = '✅ Copied!';
-      setTimeout(()=>{ btn.textContent = orig; }, 2000);
-    });
+    try {
+      await navigator.clipboard.writeText(md);
+      if(status) status.textContent='Design worksheet copied.';
+    } catch {
+      if(status) status.textContent='Could not access the clipboard. No worksheet was copied.';
+    }
   });
 })();
 </script>
