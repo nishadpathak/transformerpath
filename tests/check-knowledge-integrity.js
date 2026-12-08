@@ -89,6 +89,22 @@ Object.keys(covered).forEach(function (slug) {
   if (!slugSet.has(slug)) fail('depth JSON lists unpublished slug ' + slug);
 });
 
+const powerFactor = fs.readFileSync(path.join(ROOT, 'knowledge', 'power-factor-test.html'), 'utf8');
+[
+  'δ = 90° − φ',
+  'PF) = cos φ = sin δ',
+  'DF) = tan δ',
+  'only at small loss angles',
+  'a winding test voltage does not specify a bushing-tap voltage',
+  'IEEE C57.152-2025',
+  '"dateModified":"2026-12-08"'
+].forEach(function (term) {
+  if (!powerFactor.includes(term)) fail('power factor guide missing ' + term);
+});
+if (powerFactor.includes('often 10 kV') || powerFactor.includes('C57.152-2013')) {
+  fail('power factor guide still contains the superseded field guide or winding-voltage example');
+}
+
 if (failures.length) {
   console.error('check-knowledge-integrity: ' + failures.length + ' failure(s)');
   process.exit(1);

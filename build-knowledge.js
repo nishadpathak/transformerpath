@@ -235,14 +235,14 @@ const ARTICLES = [
     work: 'A 100 MVA, 132/66 kV three-phase autotransformer has co-ratio 0.5, so the equivalent self rating is 50 MVA. LV line current is 874.8 A and the series and common winding currents are each 437.4 A. The sizing page computes this from throughput and the two line voltages.',
   },
   {
-    slug: 'power-factor-test', topic: 'Testing', level: 'Intermediate', minutes: 6,
+    slug: 'power-factor-test', topic: 'Testing', level: 'Intermediate', minutes: 6, updated: '2026-12-08',
     title: 'What Is a Power Factor (tan-delta) Test?',
     question: 'What is a transformer power factor / dissipation factor test?',
-    quick: 'The power factor (cos φ) / dissipation factor (tan δ) test measures the dielectric loss of the insulation by applying an AC voltage and measuring the small phase angle between the applied voltage and the resulting current — the loss angle. A rising tan-delta indicates moisture, contamination or aging in the insulation system.',
+    quick: 'An AC insulation test measures dielectric loss and capacitance. The loss angle δ is 90° minus the voltage-to-current phase angle φ. Power factor is cos φ; dissipation factor is tan δ.',
     sections: [
-      ['What it measures', 'An ideal insulation is almost purely capacitive, with a loss angle near zero. Real insulation has a small dielectric loss; tan-delta is the ratio of the resistive to the capacitive current. Higher values mean more loss.'],
-      ['How it is run', 'A test set applies a known AC voltage (often 10 kV) across the winding-to-ground or winding-to-winding insulation and measures the capacitance and tan-delta. On bushings it is also used with a power-factor tap.'],
-      ['Interpreting results', 'Compare values against baseline and by phase, and use the trend over time. Moisture in the insulation (from a failed seal or aging) increases tan-delta sharply, as does contamination or conductive particles.'],
+      ['What it measures', 'In ideal capacitive insulation, the current leads the applied voltage by 90°. Real insulation has a small in-phase loss current, so the loss angle δ = 90° − φ. Power factor (PF) = cos φ = sin δ; dissipation factor (DF) = tan δ, or the in-phase current divided by the capacitive current. PF and DF are close numerically only at small loss angles. Record which quantity was measured.'],
+      ['Windings and bushings', 'A qualified test team can measure capacitance and PF or DF for winding-to-earth and interwinding insulation as appropriate. Treat bushing measurements separately: C1 assesses the main insulation of a condenser bushing, while C2, where supported, assesses the insulation associated with the tap. Use the identified bushing’s OEM limits and the site-approved test procedure; a winding test voltage does not specify a bushing-tap voltage.'],
+      ['Interpreting results', 'Compare capacitance and the same loss quantity with the unit or bushing baseline under comparable conditions. Record the insulation path, voltage, frequency, temperature and any correction method. Changes can warrant investigating moisture, contamination or deterioration, but a single result does not establish the cause or approve the equipment for service.'],
     ],
     refs: ['IEC 60076-1', 'IEEE C57.12.90'],
     comps: ['protection-monitoring', 'oil-fluids-preservation'], types: ['PT', 'DT'],
@@ -2271,7 +2271,7 @@ function articlePage(a) {
   const { componentSlugHref } = require('./lib/component-href');
   const compLinks = (a.comps || []).map(function (c) { return '<a class="tpill" href="' + componentSlugHref('../', c) + '">' + esc(COMPONENTS[c] || c) + '</a>'; }).join(' ');
   const today = '27 Aug 2026';
-  const updated = '20 Oct 2026'; // knowledge technical audit fixes + per-article references
+  const updated = a.updated ? fmt(a.updated) : '20 Oct 2026'; // default: knowledge technical audit
   const ct = Math.round((a.minutes * 200 + 40) / 55); // rough words ≈ minutes
   const meta = '<div class="ameta"><span>Published ' + today + '</span><span>Updated ' + updated + '</span><span>' + a.minutes + ' min read</span><span class="lvl">' + esc(a.level) + '</span><span class="topic">' + esc(a.topic) + '</span></div>';
   const body = a.sections.map(function (s) {
@@ -2288,6 +2288,7 @@ function articlePage(a) {
   const links = '<h2>Related</h2><div class="rel">' +
     (a.calc ? '<a class="tpill" href="../' + a.calc + '">' + esc(a.calcLabel || 'Calculator') + '</a>' : '') +
     (a.model ? '<a class="tpill" href="../' + a.model + '">3D model</a>' : '') +
+    (a.slug === 'power-factor-test' ? '<a class="tpill" href="/engineer-track/module-3.html">Site checks and reporting</a><a class="tpill" href="https://standards.ieee.org/ieee/C57.152/7662/">IEEE C57.152-2025 field guide</a>' : '') +
     '<a class="tpill" href="../books.html">Book series</a><a class="tpill" href="../academy.html">Academy</a></div>';
   const sourcing = a.slug === 'pad-mounted-transformer'
     ? '<p><a href="/manufacturers/distribution-transformers/usa/">Browse U.S. distribution transformer manufacturers</a> or <a href="/rfq.html">draft a transformer RFQ</a>.</p>'
@@ -2296,7 +2297,7 @@ function articlePage(a) {
   const faq = [
     { q: a.question, a: a.quick }];
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(function (f) { return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) };
-  const techSchema = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: a.title, datePublished: '2026-08-27', dateModified: '2026-10-20', author: { '@type': 'Organization', name: 'TransformerPath', url: 'https://transformerpath.com/' }, publisher: { '@type': 'Organization', name: 'TransformerPath' }, mainEntityOfPage: 'https://transformerpath.com/knowledge/' + a.slug + '.html' };
+  const techSchema = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: a.title, datePublished: '2026-08-27', dateModified: a.updated || '2026-10-20', author: { '@type': 'Organization', name: 'TransformerPath', url: 'https://transformerpath.com/' }, publisher: { '@type': 'Organization', name: 'TransformerPath' }, mainEntityOfPage: 'https://transformerpath.com/knowledge/' + a.slug + '.html' };
   const schema = '<script type="application/ld+json">' + JSON.stringify(faqSchema) + '</script><script type="application/ld+json">' + JSON.stringify(techSchema) + '</script>';
   const liS = (a.quick.length > 155 ? a.quick.slice(0, 150).replace(/\s+\S*$/, '') + '…' : a.quick);
 

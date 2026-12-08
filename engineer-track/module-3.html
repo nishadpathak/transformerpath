@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Module 3 — Site checks and energization | TransformerPath</title>
-<meta name="description" content="The order of checks after transport and before the first voltage: identity, liquid, a frequency-response baseline, bushings, protection, then energization.">
+<meta name="description" content="Seven field diagnostic tests for liquid-filled transformers, how to compare results and build a report, and why the records do not authorize energization.">
 <link rel="canonical" href="https://transformerpath.com/engineer-track/module-3.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TransformerPath">
 <meta property="og:title" content="Module 3 — Site checks and energization">
-<meta property="og:description" content="The order of checks after transport and before the first voltage: identity, liquid, a frequency-response baseline, bushings, protection, then energization.">
+<meta property="og:description" content="Seven field diagnostic tests for liquid-filled transformers, how to compare results and build a report, and why the records do not authorize energization.">
 <meta property="og:url" content="https://transformerpath.com/engineer-track/module-3.html">
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
 <meta name="robots" content="index,follow">
@@ -29,6 +29,12 @@
 .guide-note{background:rgba(245,166,35,.12);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:16px 0}
 .guide-sources{font-size:.92rem}
 .guide-sources li{margin:0 0 10px}
+.diagnostic-jump a{display:inline-block;margin:3px 6px}
+.guide-wrap section[id]{scroll-margin-top:5rem}
+.guide-wrap .diagnostic-evidence{padding-inline-start:1.65rem}
+.diagnostic-evidence li{margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.diagnostic-evidence h3{font-size:1rem;margin:0 0 6px;color:var(--ink)}
+.diagnostic-evidence p{margin:0;overflow-wrap:anywhere}
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -121,37 +127,78 @@
   <script src="/tp-nav.js?v=7" defer></script>
   <script src="/tp-pwa.js?v=7" defer></script>
 </header>
-<section class="hero" style="padding:48px 0 28px"><div class="container"><p style="margin:0 0 8px"><a href="/engineer-track.html" style="color:var(--accent);font-weight:700">Engineer Track</a></p><h1 style="font-size:2.05rem">Module 3 — Site checks and energization</h1><p>The order of checks after transport and before the first voltage: identity, liquid, a frequency-response baseline, bushings, protection, then energization.</p></div></section>
+<section class="hero" style="padding:48px 0 28px"><div class="container"><p style="margin:0 0 8px"><a href="/engineer-track.html" style="color:var(--accent);font-weight:700">Engineer Track</a></p><h1 style="font-size:2.05rem">Module 3 — Site checks and energization</h1><p>Seven field diagnostic tests for liquid-filled transformers, how to compare results and build a report, and why the records do not authorize energization.</p></div></section>
 <main id="main" class="guide-wrap" tabindex="-1">
-<p class="guide-note"><strong>Self-study notes.</strong> This page is static reading. It does not ask you to sign in. It does not certify a product, a factory, or a person. Use the edition of each standard named in the contract. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
-
-<p>A transformer that passed its factory tests can be damaged, wet, or misconnected on the way to site. Module 2 is the factory record. This module is the comparison of this serial number with that record, and the order of work before the first voltage. IEEE C57.152 is the IEEE guide for diagnostic field testing. IEEE C57.93 covers installation and maintenance practice. IEC practice uses the same measurements, with IEC 60076-1 and IEC 60076-18 as the reference for ratio, resistance, and frequency response. Name those documents in the procedure so the acceptance limits are the ones already agreed.</p>
-<p>Do not apply voltage to see whether the unit is fine and then treat a successful energization as a substitute for the tests. A unit can pick up for a short time with a wrong tap, a reversed current transformer, or a wet bushing. The damage shows up as a trip, a circulating current, or a failure on the first through-fault.</p>
-<h2>Identity and the mechanical setup come first</h2>
-<p>Confirm the serial number against the routine-test report and the nameplate from Module 1. Confirm the impact-recorder record and the transport locks. A recorder event above the limit the manufacturer set is a reason to stop and inspect, not a reason to hurry the electrical tests. Confirm the liquid level, the breather, and that the valves between the tank, the conservator, and the coolers are in the position the drawing requires. A closed valve in the pipe through the gas-operated relay leaves that relay blind while the rest of the checks look normal. A valve on another path, such as a cooler, does not remove every other protection. Confirm which valve the drawing requires open.</p>
-<p>Confirm that fans and pumps, where they are fitted, rotate in the marked direction and that their alarms function. Confirm the earthing of the tank and the neutral connection the protection study requires. Where a separate core earth is brought out, use the manufacturer's procedure to test the core insulation with that intentional earth connection isolated. That check is an insulation-resistance test of the core's single intentional earth. Investigate any unintended earth. Do not invent a megohm limit. The factory figure is the comparison. Then restore the specified earth connection and, as a separate check, verify the continuity and final condition of that connection before energisation.</p>
-<h2>Liquid, then the electrical fingerprint</h2>
-<p>Fill and process the liquid to the contract before the dielectric conclusions are drawn. Unused mineral oil is specified in IEC 60296. Natural ester is IEC 62770. Synthetic ester is IEC 61099. After filling, let the unit stand for the time the manufacturer requires so the sample represents the liquid in the tank rather than the bottom of a hose. Breakdown voltage is measured by IEC 60156. IEC 60422 and IEEE C57.106 give acceptance guidance by voltage class. Use the row for this Um. A limit copied from a distribution unit is the wrong row for an extra-high-voltage unit. An ester is not mineral oil. Do not paste a mineral-oil limit onto an ester report.</p>
-<p>Plan the frequency-response measurement and any excitation-current test before the DC winding-resistance test where that order is practicable. If a DC test has already magnetised the core, apply the approved demagnetisation procedure before those magnetic-state-sensitive comparisons, and record the test sequence and the magnetic condition. Then measure voltage ratio on the tap the unit will be energized on, and on the other taps the procedure lists. Compare with the factory values for this serial number. IEC 60076-1 tolerances are the reference unless the site procedure tightens them. Measure winding resistance and compare the pattern, corrected to the same temperature as the factory sheet, or compare phase to phase. A single high phase can be a joint or a tap-changer contact. Confirm the vector group the same way the factory did. Terminal marking errors are still found at this step on units that were correct in the factory, because bushing leads are removed for transport.</p>
-<p>Insulation resistance and polarization index are comparisons with the factory figure and between phases, corrected for temperature as far as the procedure allows. There is no single megohm value that means pass for every rating and every temperature. IEEE C57.152 discusses how to use the measurement. A value that collapses against the factory figure is a reason to investigate moisture, a bushing, or contamination before voltage is applied.</p>
-<h2>Bushings and the frequency-response baseline</h2>
-<p>Bushing capacitance and dissipation factor are compared with the bushing nameplate and with the factory reading. Dissipation factor, tan δ, and power factor are approximately equal only at the small loss angles usual for a sound bushing. They are separate quantities. Use the one the procedure names. IEC 60137 covers bushings. The IEEE field context is IEEE C57.152. A large change in capacitance after transport points at that bushing, often a shorted layer in a condenser bushing. Do not add the bushing result to the winding result and call the sum a winding test. They are separate insulation systems. Investigate a change against the limit in the procedure. Do not substitute a percent remembered from a different apparatus.</p>
-<p>Repeat the frequency-response measurement on the same taps and the same connections as the factory baseline taken under IEC 60076-18. Compare the traces with IEEE C57.149 and with the manufacturer's comparison. Residual magnetism, for example after a DC winding-resistance test, shifts the low-frequency part of the trace. If that test has already magnetised the core, apply the approved demagnetisation procedure before the comparison, and record the test sequence and the magnetic condition. IEC 60076-18 defines the measurement so that someone else can repeat it: connections, taps, frequency range, and the record of the setup. The useful configurations include end-to-end open-circuit, end-to-end short-circuit, and the inter-winding measurements the standard names. A different connection from the baseline makes a difference that looks like damage and is only a setup error.</p>
-<p>There is no single decibel limit that means the winding has moved on every design. The guides associate parts of the trace with the core, the windings, and the connections. Read the band in the guide you named. Oil level, tap position, and whether the unit is filled all change the trace. A comparison between a drained factory trace and an oil-filled site trace, without the allowance in IEC 60076-18, is not valid. A trace with no factory baseline is still worth keeping. It cannot prove that the road did nothing. Ratio can stay inside tolerance when a winding has moved, because ratio depends on turns. A normal ratio does not clear a bad frequency-response comparison, and a normal frequency-response comparison does not clear a wrong ratio. Do the set.</p>
-<h2>Protection before voltage</h2>
-<p>Prove the gas-operated relay, the pressure-relief device, the winding and liquid temperature indicators, and the sudden-pressure device. A device that the drawing says should trip has to trip the breaker it is wired to. A device that should only alarm must not be found to trip. Prove current-transformer ratio and polarity into the relay, not only at the marshalling box. A reversed current transformer on a differential scheme trips on load or, worse, restrains during a fault. Operate the on-load tap changer through its range with the transformer isolated, and confirm the position indication matches the mechanism. These checks use the factory results from Module 2 as the comparison, not as a reason to skip the site check. Leads are disturbed in transport.</p>
-<h2>The first energization</h2>
-<p>Apply voltage with the secondary open unless the system study says otherwise. The usual case is no-load from one side, for long enough to listen, to watch the current, and to confirm the voltage with the system voltages. Magnetizing inrush on the first closure can be several times rated current and can decay over seconds. Differential protection has to be able to ride through that inrush by the method in the protection scheme, usually a harmonic restraint or an equivalent setting. Inrush is not, by itself, a failure. A large unbalance that does not decay, or a loud internal noise, is a reason to switch off.</p>
-<p>No-load current should be in the order of the factory no-load current, allowing for the actual system voltage. Load is applied after the no-load check, the protection check, and the cooler check. Record the tap, the liquid temperature, and the time. That record is the start of the operating history the dissolved-gas samples in Module 4 will be compared with. File the ratio sheet, the resistance sheet, the bushing readings, the frequency-response overlay, the liquid results, and the protection-trip checks with the factory report before the first load.</p>
+<p class="guide-note"><strong>Self-study notes.</strong> This is a reading and reporting guide, not a test procedure, technical acceptance decision or permission to energize. Test selection, any limits and the operating decision belong to authorized teams using the unit-specific approved documents and the editions named in the contract.</p>
+<nav class="guide-card diagnostic-jump" aria-label="Module 3 sections">
+  <a href="#seven-diagnostic-tests">Seven diagnostic tests</a> · <a href="#diagnostic-reporting-checklist">Reporting checklist</a>
+</nav>
+<p>The factory report in <a href="/engineer-track/module-2.html">Module 2</a> gives you a baseline, not a site release. The aim here is to decide whether two records are comparable and to document what remains open after transport, assembly or service work. IEEE C57.152-2025 is a field diagnostic guide for liquid-filled power transformers, regulators and reactors; it does not make every test below mandatory. IEC 60076-18 specifies frequency-response measurement and equipment, not a universal pass threshold. Apply the approved scope and the original equipment manufacturer (OEM) instructions for the actual unit.</p>
+<h2>Start with the asset and its records</h2>
+<p>Match the nameplate serial number and site asset ID to the factory report, approved drawings, delivery and assembly records, and any repair or storage history. A transport exception, missing history or changed bushing belongs in the report with a reference and an owner. Keep insulating-liquid, protection and other separate checks linked where the agreed scope requires them; the seven entries below are not a complete commissioning checklist.</p>
+<section id="seven-diagnostic-tests" aria-labelledby="seven-diagnostic-tests-title">
+  <h2 id="seven-diagnostic-tests-title">Seven diagnostic tests: what to compare and report</h2>
+  <ol class="diagnostic-evidence">
+    <li id="diagnostic-ir-pi">
+      <h3>Insulation resistance and polarization index (IR / PI)</h3>
+      <p>Looks at how the measured insulation resistance behaves over time. Keep the time-stamped readings, test configuration and temperature; compare with suitable baselines under comparable conditions. Include PI only when it is useful for the insulation system and in the agreed scope. There is no universal insulation-resistance or PI cutoff for every transformer.</p>
+    </li>
+    <li id="diagnostic-winding-resistance">
+      <h3>Winding resistance</h3>
+      <p>Helps identify differences in the winding and its series connections, including the tap path where applicable. Keep values by winding, phase and tap, with the measured or estimated winding temperature and its basis. Compare equivalent configurations and tap positions at the same reference temperature using the approved correction; preserve the raw values and the correction method.</p>
+    </li>
+    <li id="diagnostic-ttr">
+      <h3>Transformer turns ratio (TTR)</h3>
+      <p>Checks the measured ratio against the expected ratio derived from the nameplate and the winding connection. Keep expected and measured results by phase and tap, the connection or vector-group reference, and the named comparison criteria. Refer to the same unit’s factory results where available. A normal ratio does not establish insulation or mechanical condition.</p>
+    </li>
+    <li id="diagnostic-insulation-loss">
+      <h3>Transformer insulation power factor or dissipation factor, with capacitance</h3>
+      <p>Records dielectric loss and capacitance for the insulation system measured. Name the method and quantity reported: power factor (PF) and dissipation factor (DF, tan δ) are not identical, even when numerically close at low loss. Keep loss and capacitance together with the configuration, test frequency, temperature and any applied correction. Compare like configurations under the agreed criteria and keep bushing results separate.</p>
+    </li>
+    <li id="diagnostic-sfra">
+      <h3>Sweep frequency response analysis (SFRA)</h3>
+      <p>Compares the unit’s electrical signature with a suitable baseline, preferably its own. Keep the raw traces and a labelled overlay, the connection and tap configuration, liquid fill state, and any relevant magnetic history or change in setup. An overlay is meaningful only when the conditions are comparable. If the baseline is missing or mismatched, record that limitation rather than asserting that no change occurred.</p>
+    </li>
+    <li id="diagnostic-bushings">
+      <h3>Bushing capacitance and PF / DF</h3>
+      <p>Record individual bushing serial numbers and compare the applicable C1 (main insulation) and C2 (tap insulation) results to the same bushing’s nameplate or traceable baseline as available. Record C2 only where the design, tap and OEM procedure support it. Test-tap limits are model-specific; use the approved OEM limits and keep each bushing’s capacitance and loss separate from the winding result.</p>
+    </li>
+    <li id="diagnostic-oltc">
+      <h3>On-load tap-changer (OLTC) assessment</h3>
+      <p>Separate static results at settled taps from evidence about the transition between taps. Static resistance or ratio records can document fixed-position differences. Dynamic resistance, motor-drive signatures and separate-compartment oil records are different evidence, used only where the design, objective and approved scope justify them. Record the OLTC model, test type, tap positions or transitions, and the applicable baseline without treating one result as a substitute for another.</p>
+    </li>
+  </ol>
+</section>
+<section id="diagnostic-reporting-checklist" aria-labelledby="diagnostic-reporting-title">
+  <h2 id="diagnostic-reporting-title">Diagnostic report checklist</h2>
+  <p>Keep the report and raw evidence in the owner’s controlled records; there is nothing to enter or upload on this page.</p>
+  <ul>
+    <li><strong>Asset and purpose:</strong> Unit nameplate serial, site asset ID, work order or contract reference, relevant component identifiers, date, and whether this is a receiving, post-repair or in-service comparison.</li>
+    <li><strong>Agreed scope:</strong> Procedure, revision, standard editions, OEM or contract criteria, and the agreed omissions or deviations with reason and approval reference. Distinguish not applicable, not performed and inconclusive.</li>
+    <li><strong>Test record:</strong> Responsible party, instrument ID and calibration status, configuration, environmental or unit conditions relevant to the measurement, raw readings or traces and units, plus any corrections or processing applied.</li>
+    <li><strong>Comparison and limitations:</strong> Baseline source, serial, date and revision; what is comparable; any missing values or mismatches; and the referenced basis for each conclusion. Keep unverified results and exceptions visible.</li>
+    <li><strong>Disposition:</strong> List each unresolved exception, responsible owner and due date. Record the authorized reviewer’s signed disposition and document reference separately from receipt, and separately from any operating authorization.</li>
+  </ul>
+</section>
+<h2>Worked example: a baseline with the wrong tap</h2>
+<p>A fictional transformer, TR-041, arrives with a same-serial factory record and a site test packet. The site ratio results use the agreed winding connection and nameplate basis. Its sweep-frequency traces came from a different tap than the factory traces. A replaced bushing also has a different serial from the one printed on the original bushing test sheet. These records can all be genuine without answering the same question.</p>
+<p><strong>Keep each conclusion within its evidence.</strong> The ratio comparison may be valid on its own basis. The sweep-frequency traces should be retained, but the apparent differences are not yet attributable to the unit because the compared configurations differ. Identify the replacement bushing’s record separately rather than carrying forward the previous bushing’s values. In neither case is a missing comparison equivalent to a pass.</p>
+<p><strong>Record the exception:</strong> “TR-041, site packet R-18. SFRA comparison inconclusive: tap differs from labelled factory baseline F-06. Validation lead to reconcile comparable evidence and enter the controlled report reference. Replacement bushing serial differs from the original sheet; replacement baseline record requested. Asset owner disposition pending.” The handover preserves what was observed without assigning a fault or treating the receipt, test packet or review signature as an operating decision.</p>
+<p>When a corrected report arrives, keep both revisions and cross-reference the one that resolves the gap. A reviewer should be able to recover the original observation and see who changed the disposition, when and on what evidence.</p>
 <h2>Check your reading</h2>
 <ol>
-<li>Why is a successful first energization not a substitute for the site tests?</li>
-<li>What is the frequency-response baseline compared against?</li>
-<li>Why is a normal ratio not enough to accept the unit after transport?</li>
-<li>What has to be proved about a current transformer before the unit is energized?</li>
-<li>What should you expect the current to do at the moment of first closure?</li>
+  <li>Can you compare two winding resistance readings on different taps without accounting for the different configuration?</li>
+  <li>Does a normal ratio establish that the windings did not move during transport?</li>
+  <li>What belongs in the report if a baseline trace is missing?</li>
 </ol>
-<p><strong>Answers.</strong> A unit can pick up with a wrong tap, a reversed current transformer, or a wet bushing and still run briefly. The frequency-response comparison is this serial number against its own IEC 60076-18 factory trace, taken with the same connections and the same tap, after demagnetisation if a DC test has magnetised the core. Ratio checks turns. Winding movement can change the frequency-response trace while the ratio stays inside tolerance, so both results are required. Current-transformer ratio and polarity have to be proved at the relay, and the trip path of each protective device has to match the drawing. The first closure can draw a magnetizing inrush of several times rated current, decaying over seconds. A current that stays unbalanced is a different event.</p>
+<p><strong>Answers.</strong> Compare equivalent tap and winding configurations under the approved temperature method. A normal ratio does not replace a comparable frequency-response or other agreed check. Keep the new trace, label the missing baseline and its effect on the conclusion, and assign an owner to resolve it. None of these records grants permission to energize.</p>
+<h2>Sources and scope</h2>
+<ul class="guide-sources">
+  <li><a href="https://standards.ieee.org/ieee/C57.152/7662/">IEEE C57.152-2025 — field diagnostic guide for liquid-filled power transformers, regulators and reactors</a>.</li>
+  <li><a href="https://webstore.iec.ch/en/publication/597">IEC 60076-18:2012 — measurement of frequency response</a>.</li>
+  <li><a href="https://www.omicronenergy.com/en/applications/primary-asset-testing-monitoring/power-transformers">OMICRON — diagnostic evidence by power-transformer test</a> and <a href="https://www.omicronenergy.com/en/solution/tap-changer-analysis/">tap-changer assessment</a>, including the <a href="https://www.omicronenergy.com/fileadmin/user_upload/website/pdf/potm/PotM-2017-03-Article_Dynamic-Analysis-and-Testing-of-OLTC-by-DRM_ENU-final.pdf#page=3">distinction between transition and compartment-oil evidence</a>.</li>
+  <li><a href="https://www.hitachienergy.com/products-and-solutions/insulation-and-components/transformer-insulation-components/transformer-bushings/bushings-product-selection/ac-bushings-type-gsb">Hitachi Energy — an example of model-specific bushing test-tap options</a>. Consult the OEM for the actual model.</li>
+</ul>
 
 <h2>Continue</h2>
 <ul>
