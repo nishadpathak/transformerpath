@@ -55,7 +55,13 @@ check('no market page prints zero sourced plants', zeros.length === 0, zeros.joi
 
 const uae = fs.readFileSync('markets/uae/index.html', 'utf8');
 const uaeStat = (uae.match(/<div class="s"><b>(\d+)<\/b><span>sourced plants<\/span>/) || [])[1];
-check('UAE sourced plants stay 8', uaeStat === '8', uaeStat);
+const { sourcingOnHold } = require('../lib/sourcing-holds');
+const uaeEvidence = facilities.filter(row => /^(?:united arab emirates|uae)$/i.test(row.country || '') && isSourced(row));
+const uaeHeld = uaeEvidence.filter(row => sourcingOnHold(String(row.company_id || row.brand_slug || '').replace(/^cmp:/, '')));
+const uaeActive = uaeEvidence.length - uaeHeld.length;
+check('the exact historical Transtech plant is excluded, not the rest of the evidence',
+  uaeHeld.length === 1 && /transtech/i.test(uaeHeld[0].facility_name || '') && uaeActive > 0);
+check('UAE sourced plant count matches sourced non-held facilities', Number(uaeStat) === uaeActive, uaeStat);
 
 if (failed) {
   console.error('SOURCED PLANT DASH FAILED (' + failed + ')');

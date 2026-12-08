@@ -1,9 +1,9 @@
 {
   "$schema": "https://transformerpath.com/directory.schema.json",
   "generated": "2026-12-06T06:19:32.201Z",
-  "count": 1988,
+  "count": 1985,
   "counts": {
-    "manufacturers": 1034,
+    "manufacturers": 1031,
     "component_suppliers": 550,
     "machinery_manufacturers": 36,
     "testing_laboratories": 195,
@@ -2491,93 +2491,6 @@
       "verified": false,
       "sources": {
         "website": "https://www.ahleiasg.com",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
-    },
-    {
-      "id": "cmp:al-hassanain-transformers-and-switchgear-wll",
-      "canonical_id": "cmp:al-hassanain-transformers-and-switchgear-wll",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Al-Hassanain Transformers & Switchgear WLL",
-      "slug": "al-hassanain-transformers-and-switchgear-wll",
-      "country": "Bahrain",
-      "region": "Middle East",
-      "website": "http://www.alhassanain.com/",
-      "headquarters": "",
-      "product_codes": [
-        "DT"
-      ],
-      "capability_labels": [
-        "Distribution transformer"
-      ],
-      "transformer_types": {
-        "power": {},
-        "distribution": {
-          "__present": true
-        },
-        "dry_type": {},
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:al-hassanain-transformers-and-switchgear-wll:salmabad"
-      ],
-      "factories": [
-        {
-          "city": "Salmabad",
-          "country": "Bahrain",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": "http://www.alhassanain.com/"
-      },
-      "completeness_score": 50,
-      "missing_fields": [
-        "Headquarters address",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-28",
-      "research_completeness": 4,
-      "research_status": "ACTIVE_CONFIRMED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": "http://www.alhassanain.com/",
         "capability_source": "",
         "capability_note": ""
       },
@@ -5537,93 +5450,6 @@
       "factory_count": 1
     },
     {
-      "id": "cmp:arabian-transformer-co-bahrain",
-      "canonical_id": "cmp:arabian-transformer-co-bahrain",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Arabian Transformer Co. (Bahrain)",
-      "slug": "arabian-transformer-co-bahrain",
-      "country": "Bahrain",
-      "region": "Middle East",
-      "website": "http://www.arabiantransformer.com/",
-      "headquarters": "",
-      "product_codes": [
-        "DT"
-      ],
-      "capability_labels": [
-        "Distribution transformer"
-      ],
-      "transformer_types": {
-        "power": {},
-        "distribution": {
-          "__present": true
-        },
-        "dry_type": {},
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:arabian-transformer-co-bahrain:manama"
-      ],
-      "factories": [
-        {
-          "city": "Manama",
-          "country": "Bahrain",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": "http://www.arabiantransformer.com/"
-      },
-      "completeness_score": 50,
-      "missing_fields": [
-        "Headquarters address",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-28",
-      "research_completeness": 4,
-      "research_status": "ACTIVE_CONFIRMED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": "http://www.arabiantransformer.com/",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
-    },
-    {
       "id": "cmp:arabian-transformers-co-atc",
       "canonical_id": "cmp:arabian-transformers-co-atc",
       "roles": [
@@ -7243,93 +7069,6 @@
       "verified": false,
       "sources": {
         "website": "https://bahra-electric.com/",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
-    },
-    {
-      "id": "cmp:bahrain-switchgear-and-lighting-panel-wll-bslp-transformers",
-      "canonical_id": "cmp:bahrain-switchgear-and-lighting-panel-wll-bslp-transformers",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Bahrain Switchgear & Lighting Panel WLL (BSLP Transformers)",
-      "slug": "bahrain-switchgear-and-lighting-panel-wll-bslp-transformers",
-      "country": "Bahrain",
-      "region": "Middle East",
-      "website": "http://www.bslpbahrain.com/",
-      "headquarters": "",
-      "product_codes": [
-        "DT"
-      ],
-      "capability_labels": [
-        "Distribution transformer"
-      ],
-      "transformer_types": {
-        "power": {},
-        "distribution": {
-          "__present": true
-        },
-        "dry_type": {},
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:bahrain-switchgear-and-lighting-panel-wll-bslp-transformers:sitra-industrial-area"
-      ],
-      "factories": [
-        {
-          "city": "Sitra Industrial Area",
-          "country": "Bahrain",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": "http://www.bslpbahrain.com/"
-      },
-      "completeness_score": 50,
-      "missing_fields": [
-        "Headquarters address",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-28",
-      "research_completeness": 4,
-      "research_status": "ACTIVE_CONFIRMED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": "http://www.bslpbahrain.com/",
         "capability_source": "",
         "capability_note": ""
       },

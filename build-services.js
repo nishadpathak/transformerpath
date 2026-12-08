@@ -26,6 +26,15 @@ function tpmFor(slug) {
   } catch (e) { return ''; }
 }
 function serviceSlug(row) { return String(row && row.id || '').replace(/^srv:/, ''); }
+function serviceScopeSource(row) {
+  return /^https:\/\//i.test(row.capability_source_url || '') ? row.capability_source_url : '';
+}
+function keepSourceLocation(row) {
+  // Country-specific, sourced, published service records are industry data,
+  // not a claim about TransformerPath's own location or permission to contact.
+  return row.directory_publish === true && Boolean(serviceScopeSource(row) && row.city) &&
+    row.country !== 'GCC' && outreach.publicCountry(row.country) === 'GCC';
+}
 
 const DATA = JSON.parse(fs.readFileSync('data/services.json', 'utf8'));
 const SERVICES = DATA.services || [];
@@ -34,7 +43,7 @@ const provenanceStat = sourcedCardCount(SERVICES);
 
 function render() {
   const servJson = scrubLegacyLabels(JSON.stringify(SERVICES.map(function (row) {
-    const copy = outreach.publicCopy(row);
+    const copy = outreach.publicCopy(row, { keepSourceLocation: keepSourceLocation(row) });
     const id = tpmFor(serviceSlug(row));
     if (id) copy.permanent_id = id;
     return copy;
@@ -260,10 +269,12 @@ ${eventBadges.mountHtml()}
     const url = 'https://transformerpath.com/services/' + slug + '/';
     const id = tpmFor(slug);
     const badge = eventBadges.htmlFor({ slug: slug, name: row.company_name });
-    const capabilitySource = /^https:\/\//i.test(row.capability_source_url || '') ? row.capability_source_url : '';
+    const capabilitySource = serviceScopeSource(row);
+    const keepLocation = keepSourceLocation(row);
+    const publicRow = keepLocation ? outreach.publicCopy(row, { keepSourceLocation: true }) : row;
     const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(row.company_name) + ' — Unclaimed service listing | TransformerPath</title>' +
-      '<meta name="description" content="' + esc((row.description || row.company_name).slice(0, 180)) + '">' +
+      '<meta name="description" content="' + esc((publicRow.description || row.company_name).slice(0, 180)) + '">' +
       '<link rel="canonical" href="' + url + '">' +
       '<meta name="robots" content="' + (row.directory_publish === true ? 'index,follow' : listingRichness.robots(listingRichness.stubProfileIndexable())) + '">' +
       '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
@@ -273,13 +284,13 @@ ${eventBadges.mountHtml()}
       (badge ? '<p class="profile-events" style="margin:8px 0 0">' + badge + '</p>' : '') +
       (id ? '<p style="font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(id) + '">' + esc(id) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
       (row.directory_publish === true ? '' : '<p>Unclaimed listing. No service type is claimed.</p>') +
-      '<p>' + esc(row.description || '') + '</p>' +
+      '<p>' + esc(publicRow.description || '') + '</p>' +
       (row.event_note && String(row.description || '').indexOf(row.event_note) === -1 ? '<p data-event-note="1">' + esc(row.event_note) + '</p>' : '') +
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.company_name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
-      '<p>' + (row.directory_publish === true ? 'Location: ' : '') + esc((outreach.publicCountry(row.country) === 'GCC' ? 'GCC' : [row.city, row.country].filter(Boolean).join(', ')) || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
+      '<p>' + (row.directory_publish === true ? 'Location: ' : '') + esc((keepLocation || outreach.publicCountry(row.country) !== 'GCC' ? [publicRow.city, publicRow.country].filter(Boolean).join(', ') : 'GCC') || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
       (capabilitySource ? '<p><a href="' + esc(capabilitySource) + '" rel="noopener">Source: published scope of services</a></p>' : '') +
       '</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
-    if (row.directory_publish === true && (outreach.leaked(page) || outreach.leakedPlace(page))) {
+    if (row.directory_publish === true && (outreach.leaked(page) || (!keepLocation && outreach.leakedPlace(page)))) {
       throw new Error('outreach or place flag leaked into service profile ' + slug);
     }
     fs.mkdirSync('services/' + slug, { recursive: true });
