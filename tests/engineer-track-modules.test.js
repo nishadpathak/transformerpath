@@ -84,5 +84,9 @@ if (failed) {
   console.error('ENGINEER TRACK MODULES FAIL ' + failed);
   process.exit(1);
 }
+const worksheet = fs.readFileSync(path.join(root, 'engineer-track/field-diagnostics-report-template.txt'), 'utf8');
+check('module 3 links to an offline worksheet', m3.includes('href="/engineer-track/field-diagnostics-report-template.txt" download'));
+check('blank worksheet tracks baselines and prevents false acceptance', worksheet.includes('not applicable') && worksheet.includes('not evidence of a pass') && worksheet.includes('Calibration'.toLowerCase()));
+if (failed) process.exit(1);
 console.log('ENGINEER TRACK MODULES PASS');
 require('./engineer-module-3-diagnostics.test.js');
