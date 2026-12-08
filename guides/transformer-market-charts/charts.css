@@ -1,0 +1,28 @@
+.chart-shell{width:min(960px,calc(100% - 2 * clamp(14px,4vw,34px)));margin:0 auto;padding:20px 0 50px;color:var(--text,#dce8f4)}
+.chart-nav{display:flex;gap:.4rem 1rem;flex-wrap:wrap;align-items:center;margin:.3rem 0 1rem}
+.chart-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent,#ffbb55)}
+.chart-intro{padding:1.15rem 0 .5rem}
+.chart-kicker{font-size:.82rem;letter-spacing:.035em;font-weight:750;color:var(--muted,#bdcde0);margin:0 0 .4rem}
+.chart-intro h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 .7rem}
+.chart-intro p:not(.chart-kicker){max-width:68ch;margin:.6rem 0}
+.data-figure,.chart-reading{padding:clamp(.9rem,3vw,1.6rem);margin:1rem 0;border:1px solid var(--border,#405571);border-radius:12px;background:var(--card,#14253d);overflow-wrap:anywhere;scroll-margin-top:1rem}
+.data-figure h2,.chart-reading h2{line-height:1.2;font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 .55rem}
+.data-figure figcaption p:not(.chart-kicker){max-width:70ch;color:var(--muted,#c6d7e9)}
+.chart-bars{margin:1rem 0 .2rem}
+.chart-bars>div{margin-bottom:1rem}
+.chart-bars dt{font-weight:650;margin:0 0 .25rem}
+.chart-bars dd{margin:0;font-weight:750}
+.bar{display:block;width:100%;height:1.1rem;border-radius:4px;overflow:hidden;margin:.38rem 0 .1rem;background:#c6d2de;border-inline-start:2px solid #263e55}
+.fill{display:block;width:var(--fill);height:100%;background:#085c9a}
+.fill.outlook{background:repeating-linear-gradient(135deg,#1c5f54 0 6px,#2c7d6e 6px 12px)}
+.chart-scale{display:flex;justify-content:space-between;gap:.5rem;color:var(--muted,#c6d7e9);border-top:1px solid var(--border,#58728f);font-size:.84rem;margin:.2rem 0 1rem}
+.chart-note{border-inline-start:3px solid var(--accent,#ffb552);padding-inline-start:.75rem}
+.chart-source{color:var(--muted,#c6d7e9);font-size:.90rem;margin:.65rem 0 0}
+.chart-shell a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media print{
+ body,.chart-shell,.data-figure,.chart-reading{background:#fff;color:#111}
+ .chart-nav,.skip-link{display:none}
+ .data-figure{break-inside:avoid}
+ .chart-source,.chart-kicker,.chart-scale,.data-figure figcaption p:not(.chart-kicker){color:#161616}
+ .bar,.fill{print-color-adjust:exact}
+}
