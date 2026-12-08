@@ -73,6 +73,7 @@ check('module 2 links module 1 and module 3', m2.indexOf('/engineer-track/module
 
 const m3 = fs.readFileSync(path.join(root, 'engineer-track/module-3.html'), 'utf8');
 check('module 3 requires the factory frequency-response baseline', /IEC 60076-18/.test(m3));
+check('Learn links directly to Module 3 field diagnostics', learn.includes('/engineer-track/module-3.html#seven-diagnostic-tests'));
 check('module 3 links module 4', m3.indexOf('/engineer-track/module-4.html') !== -1);
 
 const m4 = fs.readFileSync(path.join(root, 'engineer-track/module-4.html'), 'utf8');
@@ -83,4 +84,9 @@ if (failed) {
   console.error('ENGINEER TRACK MODULES FAIL ' + failed);
   process.exit(1);
 }
+const worksheet = fs.readFileSync(path.join(root, 'engineer-track/field-diagnostics-report-template.txt'), 'utf8');
+check('module 3 links to an offline worksheet', m3.includes('href="/engineer-track/field-diagnostics-report-template.txt" download'));
+check('blank worksheet tracks baselines and prevents false acceptance', worksheet.includes('not applicable') && worksheet.includes('not evidence of a pass') && worksheet.includes('Calibration'.toLowerCase()));
+if (failed) process.exit(1);
 console.log('ENGINEER TRACK MODULES PASS');
+require('./engineer-module-3-diagnostics.test.js');
