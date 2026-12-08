@@ -118,10 +118,10 @@
       status.textContent = 'Loading 3D view…';
       try {
         const T = await loadThree();
-        const model = build(T,item.dataset.diagnostic3d);
+        const model = build(T,item.getAttribute('data-diagnostic-3d'));
         const camera = new T.PerspectiveCamera(42,1,.1,80);
-        camera.position.set(0,.65,item.dataset.diagnostic3d==='transformer'?8.8:6.8);
-        camera.lookAt(0,.2,0);
+        camera.position.set(0,.65,item.getAttribute('data-diagnostic-3d')==='transformer'?9.2:7.3);
+        camera.lookAt(0,-.07,0);
         const initial = { x:.35,y:-.55 };
         model.rotation.set(initial.x,initial.y,0);
         const renderer=renderer2D(T,model,camera);
