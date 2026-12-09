@@ -36,7 +36,7 @@ const phrases = [
   ['pricing.html', 'Browse <span data-stat="manufacturersPublicLabel">' + label + '</span> manufacturers'],
   ['intel.html', 'Explore <span data-stat="manufacturersPublicLabel">' + label + '</span> transformer manufacturers'],
   ['intelligence.html', 'Manufacturer census: ' + label + ' companies'],
-  ['directory.html', 'data-stat="manufacturersPublicLabel">' + label],
+  ['directory.html', 'data-directory-stat="manufacturers">' + label + '</div>'],
   ['manufacturers.html', 'Showing ' + label + ' companies across'],
   ['manufacturers.html', '<b>' + label + '</b><small>Companies</small>'],
   ['manufacturers.html', 'data-stat="manufacturersPublicLabel">' + label + '</b> companies are public'],
@@ -75,7 +75,7 @@ assert.ok(/const countLabel = filtered \? String\(makerCount\) : publicCountLabe
 const vendors = fs.readFileSync('vendors.html', 'utf8');
 assert.ok(vendors.indexOf("pillOem.textContent = 'Transformer OEMs (' + oemLabel + ')'") >= 0, 'the vendor pill does not put the raw OEM count back');
 const directoryJs = fs.readFileSync('tp-directory.js', 'utf8');
-assert.ok(directoryJs.indexOf('data-stat="manufacturersPublicLabel"') >= 0, 'the directory script keeps the public label');
+assert.ok(directoryJs.includes('data-directory-stat="manufacturers">') && /manufacturerHeadline\(\)/.test(directoryJs), 'the directory script binds the labelled manufacturer count');
 assert.ok(directoryJs.indexOf('function publicCountLabel') >= 0, 'the directory script can render the label without the JSON field');
 
 const ssr = fs.readFileSync('build_ssr.js', 'utf8');

@@ -39,8 +39,10 @@ const grid = page.split('<!--SSR:events-grid-->')[1].split('<!--/SSR:events-grid
 if (new Date().toISOString().slice(0, 10) < '2027-06-10') {
   assert.equal((grid.match(/event-colocated/g) || []).length, 1);
   assert.ok(grid.includes('data-event-editions="3"'));
-  assert.match(grid, /Dates follow the organiser’s 2027 visitor registration page/);
   ids.forEach(id => assert.ok(grid.includes('/events/' + id + '/')));
+}
+if (new Date().toISOString().slice(0, 10) <= egypes.e) {
+  assert.match(grid, /Dates follow the organiser’s 2027 visitor registration page/);
 }
 assert.ok(!grid.includes('Not yet published by organiser — Not yet published by organiser'));
 console.log('Event calendar audit regression passed.');
