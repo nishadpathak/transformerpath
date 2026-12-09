@@ -177,7 +177,8 @@ function attendanceHtml(ev) {
 function relatedHtml(ev) {
   const rows = Array.isArray(ev.related) ? ev.related.filter((r) => r && r.id && r.id !== ev.id && r.name) : [];
   if (!rows.length) return '';
-  return '<h2>Related editions</h2><ul>' + rows.map((r) => '<li><a href="../' + esc(r.id) + '/">' + esc(r.name) + '</a></li>').join('') + '</ul>';
+  const heading = rows.every((r) => r.kind === 'co-located') ? 'Co-located event' : 'Related editions';
+  return '<h2>' + heading + '</h2><ul>' + rows.map((r) => '<li><a href="../' + esc(r.id) + '/">' + esc(r.name) + '</a></li>').join('') + '</ul>';
 }
 function sectionHtml(ev, title, body, empty) {
   if (empty && ev.omit_unpublished) return '';
