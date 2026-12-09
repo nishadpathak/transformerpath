@@ -51,6 +51,34 @@ assert(flexible.includes('<option value="Country not recorded">Country not recor
 assert(!/<option value="">\s*\(\d+\)/.test(flexible), 'missing country never becomes a blank option');
 assert(flexible.includes('QA test A, QA test B'), 'legacy string certifications are readable');
 assert(flexible.includes('as a supplier preference'), 'RFQ links explain prefill rather than promising a match');
+const auditedRows = [
+  {name:'OEM', country:'United States', kind:'manufacturer', repair_scope:{location:'USA',scope:'Fixture',source:'https://example.com/repair'}},
+  {name:'On hold', country:'USA', kind:'manufacturer', sourcing_on_hold:true, repair_scope:{location:'USA',scope:'Fixture',source:'https://example.com/repair'}},
+  {name:'Service', country:'Gulf Cooperation Council', kind:'service_repair'},
+  {name:'Lab', country:'India', kind:'testing_laboratory'},
+  {name:'Machine shop', country:'unknown', kind:'machinery_manufacturer'},
+  {name:'Component', country:'Country not recorded', kind:'component_supplier'}
+];
+const audited = ssr.directoryRoot(auditedRows, {manufacturingCountries:500, indexedEntities:600, manufacturers:700});
+const cover = require('../tp-directory').coverage(auditedRows);
+assert.deepStrictEqual({...cover.stats}, {
+  countries:2, manufacturerCountries:1, indexedEntities:6, manufacturers:'2',
+  component_supplier:1, machinery_manufacturer:1, testing_laboratory:1, service_repair:2,
+  transport_logistics:0, industry_association:0
+});
+assert(audited.includes('Countries and territories (2)'));
+assert(audited.includes('data-directory-stat="countries">2<') && audited.includes('data-directory-stat="indexedEntities">6<'));
+assert(audited.includes('data-set-kind="service_repair">🛠️ Service & Repair <span class="badge-cnt">2</span>'));
+assert(audited.includes('Country not recorded (2)'));
+assert.strictEqual(ssr.directoryStatsHtml('<span data-directory-stat="manufacturerCountries">9</span>', auditedRows), '<span data-directory-stat="manufacturerCountries">1</span>');
+const yule=companies.find((c)=>c.slug==='andrew-yule-and-co');
+assert(yule && yule.sources.capability_source==='https://www.andrewyule.com/transformers.php');
+const yuleCard=ssr.directoryCard(yule);
+assert(yuleCard.includes('href="https://www.andrewyule.com/transformers.php" target="_blank" rel="noopener">Capability source</a>'));
+assert(!yuleCard.includes('Provenance: https://'));
+const invalidSource=ssr.directoryCard({name:'Fixture',kind:'manufacturer',sources:{capability_source:'https://bad url'},provenance_type:'PUBLIC_SOURCE'});
+assert(!invalidSource.includes('href="https://bad url"'));
+
 
 execFileSync(process.execPath, ['build_ssr.js', 'vendors.html'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['build_ssr.js', 'directory.html'], { stdio: 'inherit' });

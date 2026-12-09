@@ -20,6 +20,10 @@ const PAGES = [
   'sponsor.html'
 ];
 
+// These coming-soon Team features remain in the catalog for compatibility,
+// but the unpublished plan must not show up on the public pricing cards.
+const UNPUBLISHED_TEAM = new Set(['engineering_team_seats', 'shared_design_library', 'shared_access_link', 'team_rollout']);
+
 const DELIVERIES = { built: true, coming_soon: true };
 
 function fail(msg) {
@@ -112,6 +116,10 @@ function main() {
   });
 
   catalog.forEach(function (f) {
+    if (UNPUBLISHED_TEAM.has(f.id)) {
+      if (f.delivery !== 'coming_soon' || seen[f.id]) errors.push(fail(f.id + ' must remain unpublished while Engineering Team is unavailable'));
+      return;
+    }
     if (!seen[f.id]) errors.push(fail(f.id + ' (' + f.delivery + ') is not marked on ' + PAGES.join(', ')));
   });
 

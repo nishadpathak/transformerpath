@@ -254,14 +254,14 @@
       <div style="margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:14px">
         <span style="font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);font-weight:700">Directory verticals</span>
         <h2 style="font-size:1.35rem;color:var(--ink);margin:4px 0 2px">Browse by industry role</h2>
-        <p style="color:var(--muted);font-size:.88rem;margin:0">Each card opens a dedicated listing. Figures are from <code>site-stats</code> and update with the census.</p>
+        <p style="color:var(--muted);font-size:.88rem;margin:0">Each card opens a dedicated listing. Counts for searchable roles match the filters above; standalone guides can cover more entries.</p>
         <p class="tp-data-as-of" style="color:var(--muted);font-size:.82rem;margin:8px 0 0">data as of <time data-stat="updated" datetime="2026-12-06">2026-12-06</time></p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
         <a href="/manufacturers.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
           <div style="font-weight:700;color:var(--text);font-size:.95rem">⚡ Manufacturers</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-stat="manufacturersPublicLabel">1,000+</div>
-          <div style="font-size:.8rem;color:var(--muted);line-height:1.4">Power, distribution and dry-type OEMs across <span data-stat="manufacturingCountries">89</span> manufacturing countries.</div>
+          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-directory-stat="manufacturers">1,000+</div>
+          <div style="font-size:.8rem;color:var(--muted);line-height:1.4">Power, distribution and dry-type OEMs across <span data-directory-stat="manufacturerCountries">89</span> countries and territories with indexed OEMs.</div>
         </a>
         <a href="/map.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
           <div style="font-weight:700;color:var(--text);font-size:.95rem">🗺️ Industry Map</div>
@@ -269,7 +269,7 @@
         </a>
         <a href="/accessories.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
           <div style="font-weight:700;color:var(--text);font-size:.95rem">🧩 Accessories</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-stat="suppliers">550</div>
+          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-directory-stat="component_supplier">547</div>
           <div style="font-size:.8rem;color:var(--muted);line-height:1.4">Bushings, OLTCs, relays, radiators, insulation and monitoring suppliers.</div>
         </a>
         <a href="/components.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
@@ -278,18 +278,18 @@
         </a>
         <a href="/machinery.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
           <div style="font-weight:700;color:var(--text);font-size:.95rem">⚙️ Machinery</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-stat="machinerySuppliers">36</div>
+          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-directory-stat="machinery_manufacturer">29</div>
           <div style="font-size:.8rem;color:var(--muted);line-height:1.4">Core-cutting, winding, VPD, oil plants and test-bay equipment builders.</div>
         </a>
         <a href="/laboratories.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
           <div style="font-weight:700;color:var(--text);font-size:.95rem">🔬 Testing laboratories</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-stat="laboratories">194</div>
+          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-directory-stat="testing_laboratory">192</div>
           <div style="font-size:.8rem;color:var(--muted);line-height:1.4">Find transformer electrical and oil testing. Check each laboratory’s published test and accreditation scope.</div>
         </a>
         <a href="/services.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
           <div style="font-weight:700;color:var(--text);font-size:.95rem">🛠️ Service &amp; repair</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-stat="services">98</div>
-          <div style="font-size:.8rem;color:var(--muted);line-height:1.4">Rewind, oil processing, field testing and life-extension specialists.</div>
+          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-directory-stat="service_repair">97</div>
+          <div style="font-size:.8rem;color:var(--muted);line-height:1.4">Rewind, oil processing, field testing and life-extension specialists. Includes other indexed companies with documented repair services.</div>
         </a>
         <a href="/rental-emergency.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
           <div style="font-weight:700;color:var(--text);font-size:.95rem">⚡ Rental &amp; emergency providers</div>
@@ -322,7 +322,7 @@
         </a>
         <a href="/logistics.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
           <div style="font-weight:700;color:var(--text);font-size:.95rem">🚢 Transport &amp; logistics</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-stat="logistics">40</div>
+          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-directory-stat="transport_logistics">39</div>
           <div style="font-size:.8rem;color:var(--muted);line-height:1.4">Heavy haulage, Schnabel cars and marine barge specialists.</div>
         </a>
         <a href="/utilities.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
@@ -341,7 +341,7 @@
         </a>
         <a href="/associations.html" class="card" style="text-decoration:none;padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:4px">
           <div style="font-weight:700;color:var(--text);font-size:.95rem">🏛️ Associations</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-stat="associations">8</div>
+          <div style="font-size:1.35rem;font-weight:800;color:var(--accent)" data-directory-stat="industry_association">8</div>
           <div style="font-size:.8rem;color:var(--muted);line-height:1.4">CIGRE, IEEE PES, IEC and national transformer-industry bodies.</div>
         </a>
       </div>
