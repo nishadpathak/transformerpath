@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="tp-nav.css?v=15">
 <link rel="stylesheet" href="tp-theme.css?v=6">
 <link rel="stylesheet" href="tp-feedback.css?v=15">
+<script src="js/tp-short-circuit-thermal.js"></script>
 <script src="fem-leakage.js?v=1" defer></script>
 <script src="viz/nameplate-short-circuit.js" defer></script>
 <script src="analytics.js?v=8" defer></script>
@@ -447,7 +448,7 @@
         <div id="animbox"></div>
       </div>
       <div class="card">
-        <h2>12 · Rating plate &amp; terminal marking <span class="tag">IEC 60076-1 §7 layout</span></h2>
+        <h2>12 · Rating plate &amp; terminal marking <span class="tag">IEC 60076-1:2011 clause 8 layout</span></h2>
         <div id="ratingplate"></div>
         <div class="btnrow" style="max-width:420px">
           <button class="b2" onclick="downloadRatingPlatePDF()">Download Rating Plate (PDF)</button>
@@ -476,7 +477,7 @@
         </div>
         <div id="impulsetdbox"></div>
         <div class="note" style="margin-top:10px"><b>Method — §13:</b> classical uniform-RLC-ladder model. Initial distribution e(x)/V₀ = sinh(α(1−x/L))/sinh(α) (x = 0 at line end); final (steady-state, grounded neutral) distribution is linear. Line-end gradient concentration factor = α·coth(α) versus a uniform winding.<br>
-        <b>Method — §13b:</b> the same ladder solved in the <b>time domain</b> instead of at t = 0⁺ only. The winding is discretised into n sections, each with series inductance L/n (air-core solenoid inductance — core flux cannot follow a fast front), series capacitance C<sub>s</sub>·n, ground capacitance C<sub>g</sub>/n and a series resistance set by the damping factor ζ. Node equations M·v̇ = i<sub>j</sub> − i<sub>j+1</sub> (M tridiagonal, symmetric, positive-definite — solved by the Thomas algorithm) and L·i̇ = v<sub>j−1</sub> − v<sub>j</sub> − R·i are integrated with 4th-order Runge–Kutta under a standard 1.2/50 µs double-exponential wave and the same wave chopped on the tail. The <b>envelope</b> traces are max|v| over the whole simulation at each point of the winding — this is the oscillatory overshoot between the initial and final distributions that the §13 static curves cannot show, and it is what actually sets peak turn-to-turn stress.<br>
+        <b>Method — §13b:</b> the same ladder solved in the <b>time domain</b> instead of at t = 0⁺ only. The winding is discretised into n sections, each with series inductance L/n (air-core solenoid inductance — core flux cannot follow a fast front), series capacitance C<sub>s</sub>·n, ground capacitance C<sub>g</sub>/n and a series resistance set by the damping factor ζ. Node equations M·v̇ = i<sub>j</sub> − i<sub>j+1</sub> (M tridiagonal, symmetric, positive-definite — solved by the Thomas algorithm) and L·i̇ = v<sub>j−1</sub> − v<sub>j</sub> − R·i are integrated with 4th-order Runge–Kutta under a standard 1.2/50 µs double-exponential wave and the same wave chopped on the tail. The <b>envelope</b> traces are max|v| over the whole simulation at each point of the winding — this is the oscillatory overshoot between the initial and final distributions that the §13 static curves cannot show. This envelope describes voltage to earth. Turn-to-turn stress requires simultaneous voltage differences between adjacent turns; differences of these separate node maxima do not give that stress.<br>
         <b>Still an estimate.</b> A uniform ladder with lumped C<sub>g</sub>/C<sub>s</sub> ignores mutual inductance between sections, the real (non-uniform) capacitance of interleaved or shielded discs, static-ring effects, tap-lead capacitance and frequency-dependent losses. It will tell you whether your design is in comfortable or marginal territory and how sensitive it is to α — it is not a substitute for FEM-extracted capacitance matrices plus a full transient solve before finalising insulation and static-ring design. <a href="article-fem-vs-analytical.html" style="color:var(--accent);font-weight:700">Where analytical methods break down →</a></div>
       </div>
 
@@ -485,7 +486,7 @@
         <div class="calcrow" style="margin-bottom:10px">
           <div><label>Asymmetry factor k (peak = k√2 × I<sub>sc</sub>)</label><input id="kAsym" type="number" value="1.8" step="0.05" min="1.2" max="2" oninput="calc()"></div>
         </div>
-        <div class="note" style="margin-bottom:12px">k = 1.8 is the IEC 60076-5 default for power transformers (assumes a high X/R ratio, i.e. worst-case DC offset). Use a higher value only if you have calculated the actual system X/R ratio and it justifies it.</div>
+        <div class="note" style="margin-bottom:12px">Select k from the specified X/R ratio and IEC 60076-5:2006 clause 4.2.3. For X/R &gt; 14, k = 1.8 applies to category II (2,501–100,000 kVA); category III (&gt;100,000 kVA) uses k = 1.9 unless otherwise specified. The starting value 1.8 is an editable assumption, not a universal default. The peak multiplier is k√2, not k.</div>
         <div class="table-wrap"><table class="res" id="t_sc"></table></div>
         <div id="leakbox" style="margin-top:14px"></div>
         <div class="note" style="margin-top:10px"><b>Method:</b> peak asymmetrical current I<sub>peak</sub> = k√2 × I<sub>sc</sub> (I<sub>sc</sub> from this design's %Z). Radial force from the classical leakage-flux model: F<sub>r</sub> = B<sub>avg</sub>·(N·I<sub>peak</sub>)·π·D<sub>m</sub> with B<sub>avg</sub> = μ₀·N·I<sub>peak</sub>/(2·h<sub>w</sub>) — the triangular/trapezoidal ampere-turn profile plotted above, averaged across each winding's radial build. Ampere-turn balance means HV and LV carry equal and opposite totals; the per-winding figures differ only through their own mean diameters. The outer winding goes into <b>tension</b> (bursting), the inner into <b>compression</b> (buckling risk) — both are evaluated in §14b.</div>
@@ -509,19 +510,19 @@
         <div id="scflags"></div>
         <div class="note" style="margin-top:10px"><b>Method.</b> <b>Hoop stress</b> σ = F<sub>r</sub>/(2π·N·a) — ring tension F<sub>r</sub>/2π carried by the winding's total conductor section. Compared against the widely used industry ceiling of 0.9 × Rp0.2 for the outer (tensile) winding; IEC 60076-5 itself sets no numeric stress limit, it requires demonstrated withstand.
         <b>Buckling</b> uses the classical thin-ring result under uniform external pressure with n<sub>s</sub> equally spaced radial supports: σ<sub>cr</sub> = (n<sub>s</sub>²−1)·E·t²/(12·R²), E = 110 GPa for copper, t = inner-winding radial build (divided by the independent-layer count), R = its mean radius. n<sub>s</sub> = 2 degenerates to the free-buckling case σ<sub>cr</sub> = E·t²/(4R²), as it should.
-        <b>Axial force</b> uses the residual ampere-turn method: F<sub>ax</sub> = μ₀·π·D<sub>m</sub>·(ε·N·I<sub>peak</sub>)²/(2·h<sub>w</sub>) — the radial leakage flux created by the unbalanced ampere-turns acting on the axial current. <b>Spacer pressure</b> = F<sub>ax</sub> divided by the true bearing area of the radial spacer columns, checked against ≈35 MPa, a common design ceiling for precompressed transformerboard under short-circuit (ultimate crushing is well above this; the design limit protects clamping stability and prevents permanent set).
-        <b>Limits of this check.</b> Uniform, monolithic rings; no allowance for winding ovality, conductor tilting, joint and lead forces, cumulative axial forces through the clamping structure, or the dynamic amplification when the fault frequency is near a mechanical natural frequency. A genuine withstand demonstration is either a certified short-circuit test or FEM electrodynamic force mapping per IEC 60076-5 — <b>treat everything here as a sizing sanity-check, not a certificate of conformance or product certification</b>. <a href="article-fem-vs-analytical.html" style="color:var(--accent);font-weight:700">When you need FEM →</a> · <a href="software.html" style="color:var(--accent);font-weight:700">Simulation software directory →</a></div>
+        <b>Axial force</b> uses the residual ampere-turn method: F<sub>ax</sub> = μ₀·π·D<sub>m</sub>·(ε·N·I<sub>peak</sub>)²/(2·h<sub>w</sub>) — the radial leakage flux created by the unbalanced ampere-turns acting on the circumferential winding current (J × B gives axial force). <b>Spacer pressure</b> = F<sub>ax</sub> divided by the true bearing area of the radial spacer columns, checked against ≈35 MPa, a common design ceiling for precompressed transformerboard under short-circuit (ultimate crushing is well above this; the design limit protects clamping stability and prevents permanent set).
+        <b>Limits of this check.</b> Uniform, monolithic rings; no allowance for winding ovality, conductor tilting, joint and lead forces, cumulative axial forces through the clamping structure, or the dynamic amplification when the fault frequency is near a mechanical natural frequency. IEC 60076-5 permits demonstration by special short-circuit test, or by calculation together with design and manufacturing considerations. FEM is one possible calculation tool; force mapping alone does not demonstrate mechanical withstand — <b>treat everything here as a sizing sanity-check, not a certificate of conformance or product certification</b>. <a href="article-fem-vs-analytical.html" style="color:var(--accent);font-weight:700">When you need FEM →</a> · <a href="software.html" style="color:var(--accent);font-weight:700">Simulation software directory →</a></div>
       </div>
 
       <div class="card">
         <h2>15 · Short-circuit thermal withstand <span class="tag">adiabatic, copper conductor, IEC 60076-5</span></h2>
         <div class="calcrow" style="margin-bottom:10px">
-          <div><label>Fault duration t (s)</label><input id="scDur" type="number" value="2" step="0.5" min="0.2" max="5" oninput="calc()"></div>
+          <div><label>Fault duration t (s)</label><input id="scDur" type="number" value="2" step="0.5" min="0.2" max="10" oninput="calc()"></div>
           <div><label>Winding temp. before fault θᵢ (°C)</label><input id="scTi" type="number" value="105" step="5" oninput="calc()"></div>
         </div>
-        <div class="note" style="margin-bottom:12px">t = 2 s is the IEC 60076-5 standard design duration; use your protection's actual clearing time if it's faster (this lowers the temperature rise, since heating scales with t). θᵢ defaults to a typical pre-fault hot winding temperature — use the actual value if you have it (this calculator does not compute a hot-spot temperature itself).</div>
+        <div class="note" style="margin-bottom:12px">IEC 60076-5:2006 clause 4.1.3 specifies 2 s unless a different duration is specified. A faster protection clearing time can be explored, but does not replace the specified design withstand duration. θᵢ is the initial average winding temperature: maximum permissible ambient plus rated average winding rise measured by resistance (or the permitted rise if measurements are unavailable), per clause 4.1.4; it is not the hot-spot temperature.</div>
         <div class="table-wrap"><table class="res" id="t_scth"></table></div>
-        <div class="note" style="margin-top:10px"><b>Method:</b> adiabatic (no heat loss during the fault) temperature rise for <b>copper</b> conductors, Δθ ≈ 0.0062·J²·t — i.e. Δθ = J²·ρ·t/(c·γ) (J in A/mm² at fault current, t in seconds; ρ ≈ 0.0211 Ω·mm²/m at the reference temperature, c = 385 J/(kg·K), γ = 8 890 kg/m³) — the standard short-form of the IEC 60076-5 thermal withstand check. Current density at fault J = (rated current density) × (SC current multiple), i.e. this design's own conductor sizing carried through to fault conditions. Compared against 250 °C, the commonly cited maximum for normal Kraft-paper-insulated copper windings (check your actual insulation class — thermally upgraded paper permits higher). <b>Adiabatic means no cooling during the fault</b> — correct for the short IEC-standard duration, but this is still a first-cut check: it doesn't account for uneven current distribution, contact/joint hot-spots, or aluminium conductors.</div>
+        <div class="note" style="margin-top:10px"><b>Method:</b> IEC 60076-5:2006 clause 4.1.5, equation (4), for copper: θ₁ = θᵢ + 2(θᵢ + 235)J²t / (106000 − J²t). J is the symmetrical RMS fault current density in A/mm²; t is in seconds, with t ≤ 10 s. Unlike a constant-resistivity estimate, this accounts for increasing resistance during heating. Values outside the formula domain are rejected. The 250 °C comparison is the Table 3 reference for oil-immersed class-A copper windings; other insulation systems and dry-type classes require their own limits. Thermally upgraded paper alone does not authorize a higher short-circuit limit. Uneven current distribution and joint hot spots require separate checks. <a href="https://cdn.standards.iteh.ai/samples/12942/4a1bf912eee042b0969fd9d9e336b7d2/IEC-60076-5-2006.pdf">IEC reference</a>.</div>
       </div>
 
       <div class="card">
@@ -599,7 +600,7 @@
       <div class="card">
         <h2>18 · Dielectric Fluid &amp; High-Temp Insulation <span class="tag">IEC 60076-14 / IEC 62770</span></h2>
         <div class="table-wrap"><table class="res" id="t_fluid"></table></div>
-        <div class="note" style="margin-top:10px"><b>Standards reference:</b> IEC 60076-14 governs liquid-immersed transformers using high-temperature insulation materials and ester fluids. Natural and synthetic esters provide K-class fire safety (&gt;300 °C fire point per IEC 61099/62770) allowing reduced substation clearances under NFPA 850 / IEC 61936-1.</div>
+        <div class="note" style="margin-top:10px"><b>Standards reference:</b> IEC 60076-14 addresses liquid-immersed transformers using high-temperature insulation systems above conventional temperature limits; ester filling alone does not make it applicable. IEC 62770 covers unused natural esters and IEC 61099 unused synthetic esters. A verified fire point above 300 °C supports K-class fluid classification; fire protection and clearances still depend on the installation standard, fluid quantity, containment and local approval.</div>
       </div>
 
       <div class="card">
@@ -1068,16 +1069,12 @@ function calc(){
 
   sec("Short-circuit thermal withstand (adiabatic, copper)");
   {
-    const t=Math.max(0.2,+$("scDur").value||2), Ti=+$("scTi").value||105, LIMIT=250;
-    const JscLV=r.dlv*r.Isc, JscHV=r.dhv*r.Isc;              // fault current density = rated density x SC multiple (A/mm²)
-    // Correct adiabatic copper rise: Δθ = J²·ρ·t/(c·γ). Convert J (A/mm²) to A/m² (×1e6),
-    // ρ (Ω·m) = ρ(Ω·mm²/m)·1e-6, c=385 J/(kg·K), γ=DCU (8890 kg/m³)  => Δθ ≈ 0.0062·J²·t.
-    const CCU=385, rhoSC=0.0211*(235+r.refT)/310, kSC=(1e6*rhoSC)/(CCU*DCU);
-    const dTLV=kSC*JscLV*JscLV*t, dTHV=kSC*JscHV*JscHV*t;    // deg C (J in A/mm², t in s)
-    const TfLV=Ti+dTLV, TfHV=Ti+dTHV;
-    const CUMELT=1083; // copper melting point, deg C — the adiabatic formula is meaningless past this
-    const okLV=TfLV<=LIMIT, okHV=TfHV<=LIMIT;
-    const showT=Tf=>Tf>CUMELT?"> "+fmt(CUMELT,0)+" °C (melts before this — formula invalid this far past limit)":fmt(Tf,0)+" °C";
+    const t=Number($("scDur").value), Ti=Number($("scTi").value), LIMIT=250;
+    const JscLV=r.dlv*r.Isc, JscHV=r.dhv*r.Isc;
+    const TfLV=TPShortCircuitThermal.copperFinalTemperature(JscLV,t,Ti);
+    const TfHV=TPShortCircuitThermal.copperFinalTemperature(JscHV,t,Ti);
+    const okLV=Number.isFinite(TfLV)&&TfLV<=LIMIT, okHV=Number.isFinite(TfHV)&&TfHV<=LIMIT;
+    const showT=Tf=>!Number.isFinite(Tf)?"Outside equation domain — revise inputs":Tf>1083?"> 1083 °C — melting; formula no longer physically applicable":fmt(Tf,0)+" °C";
     Object.assign(r,{scDur:t,scTi:Ti,JscLV,JscHV,TfLV,TfHV,scThLimit:LIMIT});
     $("t_scth").innerHTML=
       row("Fault current density — LV / HV",fmt(JscLV,1)+" / "+fmt(JscHV,1)+" A/mm²","hl")+
@@ -1085,8 +1082,8 @@ function calc(){
       row("Initial temperature θᵢ",fmt(Ti,0)+" °C")+
       row("Final temperature — LV",showT(TfLV),okLV?"hl":"warnrow")+
       row("Final temperature — HV",showT(TfHV),okHV?"hl":"warnrow")+
-      row("Limit (normal Kraft paper, copper)",fmt(LIMIT,0)+" °C")+
-      row("Verdict",(okLV&&okHV)?"✓ within limit at "+fmt(t,1)+" s":"⚠ EXCEEDS limit — needs faster protection clearing, lower rated current density, or thermally upgraded paper",(okLV&&okHV)?"hl":"warnrow");
+      row("Reference limit (oil-immersed class A, copper)",fmt(LIMIT,0)+" °C")+
+      row("Verdict",(okLV&&okHV)?"✓ within 250 °C reference at "+fmt(t,1)+" s":"⚠ Outside reference limit or equation domain — revise the design and verify the specified duration and applicable insulation-system limit",(okLV&&okHV)?"hl":"warnrow");
   }
 
   sec("Impulse voltage distribution (analytical estimate)");
@@ -1775,7 +1772,7 @@ function drawVec(r){
   g+="</svg>"; $("phasor").innerHTML=g;
 }
 
-/* ---------- Rating plate & terminal marking (IEC 60076-1 §7) ---------- */
+/* ---------- Rating plate & terminal marking (IEC 60076-1:2011 clause 8) ---------- */
 function ratingPlateFields(r){
   const kva=r.isMVA?fmt(r.Sin,0)+" MVA":fmt(r.Sin,0)+" kVA";
   const type=(r.dry?"Cast-resin dry-type":"Oil-immersed")+" "+(r.power?"power":"distribution")+" transformer";

@@ -19,6 +19,8 @@ jobs:
         run: node tests/autotransformer-calculators.test.js
       - name: Nameplate short-circuit current in kA
         run: node tests/nameplate-short-circuit.test.js
+      - name: December technical corrections
+        run: node tests/technical-corrections-2026-12.test.js
       - name: Published calculator validation examples
         run: node tests/calculator-examples.test.js
       - name: No personal service lines
