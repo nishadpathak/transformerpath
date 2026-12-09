@@ -26,6 +26,7 @@ test('Pricing and Learn show individual Engineering Pro scope without claiming a
 
 test('Planned Team scope is separate from comparison and available offers markup', () => {
   assert.match(pricing, /there is no checkout or shared team access/);
+  assert.doesNotMatch(pricing, /<h3>Engineering Team<\/h3>|Planned scope, not available now/);
   assert.match(learn, /Not available to purchase\. Shared team seats are not included yet/);
   assert.doesNotMatch(pricing, /After purchase you'll receive one shared link/);
   const comparison = pricing.match(/<table class="cmp">[\s\S]*?<\/table>/)[0];
@@ -48,4 +49,16 @@ test('Learn links to the existing free graded case, not a checkout or a certific
   assert.match(casePage, /id="fat-check">Check my decision/);
   assert.match(casePage, /your answers are not stored or submitted/);
   assert.match(casePage, /not a test procedure/);
+});
+
+test('Customer-facing listing copy omits checkout internals and keeps prices and review', () => {
+  for (const name of ['pricing.html', 'sponsor.html']) {
+    const page = read(name);
+    assert.doesNotMatch(page, /the (label for the )?value coresteel|Stripe is confirmed on the claim page|this site confirms the Stripe checkout|>plus tax\./i);
+    assert.match(page, /\$199\/mo plus tax/);
+    assert.match(page, /Sponsorship placements are reviewed before they go live/);
+    for (const product of ['component_sponsor', 'featured_listing', 'featured_verified']) {
+      assert.ok(page.includes('href="/checkout/?product=' + product + '"'));
+    }
+  }
 });

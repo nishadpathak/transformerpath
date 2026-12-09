@@ -17,7 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const { lookup, parseSourceName } = require('./lib/intel-source-normalizer');
-const { closedReason, itemIsActive } = require('./lib/intel-activity');
+const { closedReason, itemIsActive, closedTenderSources } = require('./lib/intel-activity');
 const { classifyEquipmentScope, scopeHeadline, scopeBadgeText } = require('./lib/intel-equipment-scope');
 const { isOfficialProcurementUrl } = require('./lib/tender-sources');
 const { slugify: tenderSlug } = require('./lib/tender-sitemap');
@@ -189,6 +189,7 @@ const PRESSBOARD = (extractConst(html, 'PRESSBOARD') || []).filter(Boolean);
 const TECH_WATCH = extractConst(html, 'TECH_WATCH') || {};
 
 const tendersDoc = readJson('data/tenders.json', { tenders: [] });
+const closedTenderUrls = closedTenderSources(tendersDoc.tenders);
 // The news source remains the headline link. Only add a record link when
 // an opted-in intake's exact official notice maps to one generated page.
 const handoffSources = new Set((readJson('data/tender-notices.json', {}).notices || [])
@@ -229,7 +230,7 @@ function pushPost(p, sourceItem) {
   applyEquipmentScope(p, sourceItem);
   const recordHref = tenderRecordBySource.get(p.url);
   if (recordHref) p.tenderRecordHref = recordHref;
-  const key = (p.url || p.headline).toLowerCase();
+  const key = (p.desk === 'materials' && p.id.startsWith('mat-') ? p.id : (p.url || p.headline)).toLowerCase();
   if (seen[key]) return;
   seen[key] = true;
   posts.push(p);
@@ -260,8 +261,8 @@ function fromCurated(it, desk, regionKey, regionLabel, defaultCls) {
   }
   const cls = it.cls || defaultCls || 'INFERRED';
   const ageTier = classifyAgeTier(dated.dateObj);
-  const closed = closedReason(it, TODAY_STR);
-  const isActive = itemIsActive(it, TODAY_STR);
+  const closed = closedReason(it, TODAY_STR) || (closedTenderUrls.has(it.url) ? 'Tender submissions are closed. Not an open tender.' : '');
+  const isActive = !closed && itemIsActive(it, TODAY_STR);
 
   const post = {
     id: slugId(desk, it.title, it.url),
@@ -334,7 +335,7 @@ PIPELINE.forEach(function (p) {
 // 3. Active Tenders
 (tendersDoc.tenders || []).forEach(function (t) {
   if (!t || !t.title) return;
-  if (t.status === 'CLOSED' || t.status === 'AWARDED') return;
+  if (t.status === 'CLOSED' || t.status === 'AWARDED' || closedTenderUrls.has(t.official_procurement_url)) return;
   const dated = parseItemDate(t.source || t.deadline || t.expected_raw);
   const bits = [];
   if (t.buyer) bits.push('Buyer: ' + t.buyer);
@@ -444,6 +445,9 @@ FACTORIES.forEach(function (f) {
   if (!m || !m.name) return;
   const dated = parseItemDate(m.observation_date || '');
   const ageTier = classifyAgeTier(dated.dateObj);
+  const observedValue = dated.precision === 'day' && dated.iso
+    ? ((m.value_display || '') + (m.unit ? ' ' + m.unit : '')).trim()
+    : '';
   pushPost({
     id: 'mat-' + (m.id || slugId('mat', m.name)),
     desk: 'materials',
@@ -452,9 +456,9 @@ FACTORIES.forEach(function (f) {
     ageTier: ageTier,
     isActive: true,
     currentRelevance: 'Raw material and commodity benchmark impacting transformer BOM and pricing formulas.',
-    headline: m.name + ' ' + (m.value_display || '') + (m.unit ? ' ' + m.unit : ''),
+    headline: m.name + (observedValue ? ' ' + observedValue : ''),
     soWhat: soWhat(m.note || (m.market + ' ' + (m.basis || '') + '. Observation ' + (m.observation_date || 'undated') + ' — not a live tick.')),
-    value: (m.value_display || '') + (m.unit ? ' ' + m.unit : ''),
+    value: observedValue,
     src: (m.source || 'LME') + (m.observation_date ? ' · ' + m.observation_date : ''),
     sourceName: m.source || 'LME',
     date: dated.label || m.observation_date || '',
@@ -657,7 +661,7 @@ function ssrCard(p) {
   return '<article class="intel-post" id="p-' + esc(p.id) + '" data-desk="' + esc(p.desk) + '" data-region="' + esc(p.region) + '" data-age="' + esc(p.ageTier) + '" data-scope="' + esc(p.equipment_scope || '') + '" data-transformer-scope="' + (p.transformer_scope_confirmed ? 'confirmed' : 'not-confirmed') + '">' +
     '<div class="intel-avatar" aria-hidden="true">TP</div>' +
     '<div class="intel-body">' +
-    '<div class="intel-byline"><strong>TransformerPath</strong><span class="intel-handle">@intel</span>' +
+    '<div class="intel-byline"><strong>TransformerPath</strong> <span class="intel-handle">@intel</span> · ' +
     '<span class="intel-date" title="Source date, not page-build time">' + date + '</span> ' + age + '</div>' +
     '<h3 class="intel-headline"><a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(p.headline) + '</a></h3>' +
     (p.soWhat ? '<p class="intel-sowhat">' + esc(p.soWhat) + '</p>' : '') +

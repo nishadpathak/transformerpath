@@ -60,7 +60,8 @@ const DIRS = [
 
 // Individual files from directories that are NOT wholly public.
 const FILES_FROM_MIXED_DIRS = [
-  'lib/event-search.js',        // loaded by search.html; the rest of lib/ is build-time
+  'lib/event-search.js',        // event search resolution for search.html
+  'lib/event-calendar-cards.js', // shared Events page grouping and location labels
   'lib/job-board.js',           // jobs page and the review queue; rules, not a data file
   'lib/rfq-leads.js',           // RFQ consent, redaction, and the 5-supplier cap
   'lib/rfq-board.js',           // public reply columns, stage, and record kind

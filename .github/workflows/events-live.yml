@@ -15,4 +15,4 @@ jobs:
           node-version: '20'
       - name: Rebuild artifacts under test from current sources
         run: node build_ssr.js
-      - run: node tests/events-live-upcoming.js && node tests/past-events-regression.js && node tests/events-soon-live.test.js
+      - run: node tests/events-live-upcoming.js && node tests/past-events-regression.js && node tests/events-soon-live.test.js && node tests/event-calendar-audit.test.js

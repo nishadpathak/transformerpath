@@ -26,6 +26,7 @@ const path = require('path');
 const { resolveStatus, isTravelSafe, isDiscoverable, isUpcoming, showSoonBadge } = require('./lib/event-status');
 const { eventHref, eventPageMap, resolveEventSlug } = require('./lib/event-href');
 const { loadEvents } = require('./lib/events-reader');
+const eventCalendarCards = require('./lib/event-calendar-cards');
 const { dateLine, allowsCalendar, badgeText } = require('./lib/event-display');
 const { eventBadge, intelBadge } = require('./lib/provenance-badge');
 const { publicCountLabel, stampListedCount } = require('./lib/public-count-label');
@@ -275,21 +276,23 @@ function renderEvents(html) {
     const st = evState(ev).st;
     return st.key === 'CONFIRMED_UPCOMING' || st.key === 'LIVE';
   });
-  const up = upEligible.sort((a, b) => a.s.localeCompare(b.s)).slice(0, 3);
-  const upNext = up.map((ev) => {
+  const up = eventCalendarCards.rows(upEligible.sort((a, b) => a.s.localeCompare(b.s))).slice(0, 3);
+  const upNext = up.map((row) => {
+    const ev = row.ev;
+    if (row.members.length > 1) return eventCalendarCards.groupCard(row, { compact: true, dates: dateLine(ev) });
     const d = relDays(ev.s);
     const lbl = '';
     // Absolute date is the primary, timezone-stable label; the relative badge is
     // recomputed client-side (data-rel="<start date>", data-rel-end="<end date>") so it can never go stale
     // between builds (a crawl can never see "Today" or "Live now" for a passed event).
-    return `<div class="up-next-card"><span class="up-next-abs">${fmt(ev.s)} → ${fmt(ev.e)}</span><h3>${esc(ev.n)}</h3><span class="up-next-rel" data-rel="${esc(ev.s)}" data-rel-end="${esc(ev.e)}">${lbl}</span><div class="venue">📍 ${esc(ev.v)} — ${esc(ev.c)}, ${esc(ev.co)}</div><a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">View →</a> <a class="btn btn-outline btn-sm" href="${esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a></div>`;
+    return `<div class="up-next-card"><span class="up-next-abs">${fmt(ev.s)} → ${fmt(ev.e)}</span><h3>${esc(ev.n)}</h3><span class="up-next-rel" data-rel="${esc(ev.s)}" data-rel-end="${esc(ev.e)}">${lbl}</span><div class="venue">📍 ${esc(eventCalendarCards.venueLabel(ev))}</div><a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">View →</a> <a class="btn btn-outline btn-sm" href="${esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a></div>`;
   }).join('\n');
 
   function eventCard(ev) {
     const soon = allowsCalendar(ev) && showSoonBadge(ev, TODAY);
     const trav = travelable(ev);
     const dateLbl = dateLine(ev);
-    const venueLbl = `${esc(ev.v) || 'Not yet published by organiser'} — ${esc(ev.c) || 'Not yet published by organiser'}, ${esc(ev.co)}`;
+    const venueLbl = esc(eventCalendarCards.venueLabel(ev));
     const kind = listingGroup(ev);
     return `<div class="intel-item event-card" data-start="${esc(ev.s)}" data-end="${esc(ev.e)}" data-event-kind="${kind}">
       <h3>${esc(ev.n)}${soon ? '<span class="badge-soon">Soon</span>' : ''}${badgeHTML(ev)}</h3>
@@ -310,7 +313,9 @@ function renderEvents(html) {
     const rows = list.filter((ev) => listingGroup(ev) === kind);
     if (!rows.length) return '';
     const head = GROUP_HEAD[kind] ? `<h2 class="event-group">${GROUP_HEAD[kind]}</h2>\n` : '';
-    return head + rows.map(eventCard).join('\n');
+    return head + eventCalendarCards.rows(rows).map(row => row.members.length > 1
+      ? eventCalendarCards.groupCard(row, { dates: dateLine(row.ev), relative: relLabel(row.ev) })
+      : eventCard(row.ev)).join('\n');
   }).filter(Boolean).join('\n');
 
   html = inject(html, '<div id="grid">', 'events-grid', cards);
@@ -722,6 +727,16 @@ function renderManufacturers(html) {
  * ------------------------------------------------------------------ */
 function renderIntel(html) {
   let records = 0;
+  const isCurrent = html.includes('const INTEL_CLOSED_TENDER_URLS = ');
+  let closed = new Set();
+  if (isCurrent) {
+    const { closedTenderSources } = require('./lib/intel-activity');
+    const { tenders } = JSON.parse(fs.readFileSync('data/tenders.json', 'utf8'));
+    closed = closedTenderSources(tenders);
+    const noticeUrls = JSON.stringify([...closed].sort()).replace(/</g, '\\u003c');
+    html = html.replace(/(const INTEL_CLOSED_TENDER_URLS = )new Set\([^\r\n]*\);/,
+      (_, prefix) => prefix + 'new Set(' + noticeUrls + ');');
+  }
   const CLASSIFY = {
     CONFIRMED: { help: 'Event confirmed.' },
     INFERRED:  { help: 'Opportunity reasonably inferred from the source.' },
@@ -738,7 +753,11 @@ function renderIntel(html) {
     const cls = it.cls && CLASSIFY[it.cls] ? `<span class="cls-badge cls-${esc(it.cls)}" title="${esc(CLASSIFY[it.cls].help)}">${esc(it.cls)}</span>` : '';
     const ev = (it.evidence_grade && it.evidence_grade !== 'CONFIRMED' && it.evidence_grade !== it.cls && CLASSIFY[it.evidence_grade])
       ? `<span class="cls-badge cls-${esc(it.evidence_grade)}" title="${esc(CLASSIFY[it.evidence_grade].help)}">${esc(it.evidence_grade)}</span>` : '';
-    const newBadge = it.isNew ? '<span class="new-badge">NEW</span>' : '';
+    // NEW was an unbounded editorial flag. The live timeline has sourced date
+    // badges; only dated archive snapshots should keep their old NEW label.
+    const newBadge = isCurrent
+      ? (closed.has(it.url) ? '<span class="cls-badge cls-CLOSED">SUBMISSIONS CLOSED</span>' : '')
+      : (it.isNew ? '<span class="new-badge">NEW</span>' : '');
     const badges = [langBadge, cls, ev, newBadge].filter(Boolean).join(' ');
     const val = it.value ? `<span class="val">${esc(it.value)}</span> · ` : '';
     const src = it.src ? `<span class="src">${esc(it.src)}</span>` : '';
@@ -766,7 +785,7 @@ function renderIntel(html) {
           const href = p.url || ('intel.html#p-' + p.id);
           return '<article class="intel-post" id="p-' + esc(p.id) + '">' +
             '<div class="intel-avatar" aria-hidden="true">TP</div><div class="intel-body">' +
-            '<div class="intel-byline"><strong>TransformerPath</strong><span class="intel-date">' +
+            '<div class="intel-byline"><strong>TransformerPath</strong> <span class="intel-date">' +
             esc(p.date || 'Date not stated') + '</span></div>' +
             '<h3 class="intel-headline"><a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(p.headline) + '</a></h3>' +
             (p.soWhat ? '<p class="intel-sowhat">' + esc(p.soWhat) + '</p>' : '') +
@@ -896,7 +915,8 @@ function renderIntel(html) {
           techCards += `<div class="region-h">${esc(r.label || k)}</div>` + tag(r.items, 'WATCH').map(card).join('');
         }
         const note = `<div style="font-size:.85rem;opacity:.85;margin:4px 0 10px">Weekly scan of transformer &amp; grid-equipment technology — solid-state transformers, SF₆-free HV, ester/insulation fluids, hybrid &amp; amorphous cores, and digital-twin monitoring. <span class="new-badge">NEW</span> = added this week. Items with an addressable angle are noted in the snippet.</div>`;
-        const techHtml = `<div class="region-h">Technology Watch — worldwide</div>` + note + techCards;
+        const currentNote = isCurrent ? note.replace(' <span class="new-badge">NEW</span> = added this week.', '') : note;
+        const techHtml = `<div class="region-h">Technology Watch — worldwide</div>` + currentNote + techCards;
         html = injectById(html, 'panel-tech', techHtml);
       }
     } catch (e) { /* ignore */ }
@@ -956,6 +976,7 @@ function renderDirectoryPage(html) {
   let siteStats = {};
   try { siteStats = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8')); } catch (e) { siteStats = {}; }
   html = replaceInnerById(html, 'directoryRoot', directorySsr.directoryRoot(index.companies || [], siteStats));
+  html = directorySsr.directoryStatsHtml(html, index.companies || []);
   html = html.replace(/<script type="application\/json" id="tp-event-badges-data">[\s\S]*?<\/script>\s*<script src="\/event-badges\.js"><\/script>\s*/, '');
   html = html.replace('<script src="tp-directory.js"', eventBadges.mountHtml() + '<script src="tp-directory.js"');
   return { page: html, records: (index.companies || []).length };

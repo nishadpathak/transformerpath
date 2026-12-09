@@ -25,7 +25,7 @@ plans.forEach(function (row) {
   check(url.indexOf('https://buy.stripe.com/') === 0, row[1] + ' Payment Link is unchanged');
   if (row[0] === 'engineering_team') {
     check(learn.indexOf(href) === -1 && pricing.indexOf(href) === -1, 'Engineering Team has no checkout button');
-    check(learn.indexOf('Shared team seats are not included yet') !== -1 && pricing.indexOf('Shared team seats are not included yet') !== -1, 'Engineering Team says seats are not included');
+    check(learn.indexOf('Shared team seats are not included yet') !== -1 && pricing.indexOf('<h3>Engineering Team</h3>') === -1 && pricing.indexOf('there is no checkout or shared team access') !== -1, 'Engineering Team is not promoted and shared seats are unavailable');
     return;
   }
   check(learn.indexOf(href) !== -1 && learn.indexOf('href="' + url + '"') === -1, 'learn.html links ' + row[1] + ' to the existing checkout');
