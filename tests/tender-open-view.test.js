@@ -4,7 +4,7 @@
 const fs = require('fs');
 const { isOfficialProcurementUrl, isAggregatorUrl, portalZone } = require('../lib/tender-sources');
 const { validateNotice } = require('../lib/tender-notices');
-const { classifyOpenDeadline } = require('../lib/deadline');
+const { classifyOpenDeadline, isPast, publishedDeadline } = require('../lib/deadline');
 
 let failed = 0;
 function check(label, pass, detail) {
@@ -26,7 +26,8 @@ check('filters are category, country, keyword, and confirmed scope',
   html.indexOf('id="keywordFilter"') !== -1 && html.indexOf('id="scopeFilter"') !== -1);
 check('the index carries an ItemList and no JobPosting', html.indexOf('"@type":"ItemList"') !== -1 && html.indexOf('JobPosting') === -1);
 
-const open = tenders.filter(function (t) { return t.status === 'OPEN' || t.status === 'CLOSING_SOON'; });
+/* Open means the deadline has not passed, not just the stored status. */
+const open = tenders.filter(function (t) { return (t.status === 'OPEN' || t.status === 'CLOSING_SOON') && !isPast(publishedDeadline(t)); });
 check('every open row has an official URL', open.every(function (t) { return isOfficialProcurementUrl(t.official_procurement_url); }));
 open.forEach(function (t) {
   check(t.tender_id + ' is in the open view', html.indexOf('id="openView"') !== -1 && html.slice(html.indexOf('id="openView"'), html.indexOf('id="pipelineView"')).indexOf(t.title) !== -1);

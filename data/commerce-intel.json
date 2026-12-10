@@ -1,19 +1,19 @@
 {
   "$schema": "https://transformerpath.com/commerce-intel.schema.json",
-  "generated": "2026-12-06T06:19:45.246Z",
+  "generated": "2026-12-10T18:06:38.707Z",
   "honesty_note": "Revenue and conversion figures are NOT shown because live Stripe/Supabase transaction data is not available in this static build. No revenue, no conversion rate and no pipeline value are fabricated. The figures below are real platform-scale and prospect signals derived from the canonical datasets.",
   "metrics": {
     "platform_scale": {
-      "manufacturers": 1034,
+      "manufacturers": 1031,
       "projects": 305,
       "tenders": 267,
-      "open_tenders": 22,
+      "open_tenders": 18,
       "awards": 74,
       "events": 357
     },
     "prospect_signals": {
-      "supplier_prospects_with_website": 1000,
-      "upcoming_events": 143
+      "supplier_prospects_with_website": 996,
+      "upcoming_events": 142
     }
   },
   "supplier_prospects": [
@@ -632,39 +632,6 @@
         "DT"
       ],
       "website": "http://www.mingachevir-transfo.az/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Al-Hassanain Transformers & Switchgear WLL",
-      "country": "Bahrain",
-      "region": "Middle East",
-      "city": "Salmabad",
-      "categories": [
-        "DT"
-      ],
-      "website": "http://www.alhassanain.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Arabian Transformer Co. (Bahrain)",
-      "country": "Bahrain",
-      "region": "Middle East",
-      "city": "Manama",
-      "categories": [
-        "DT"
-      ],
-      "website": "http://www.arabiantransformer.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Bahrain Switchgear & Lighting Panel WLL (BSLP Transformers)",
-      "country": "Bahrain",
-      "region": "Middle East",
-      "city": "Sitra Industrial Area",
-      "categories": [
-        "DT"
-      ],
-      "website": "http://www.bslpbahrain.com/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -2234,17 +2201,40 @@
       ],
       "website": "https://www.jinguanelectric.com/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Jinpan Smart Grid (JST)",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Haikou, Hainan",
+      "categories": [
+        "DRY",
+        "DT",
+        "PT"
+      ],
+      "website": "https://www.jst.com.cn/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Liaoning-EFACEC Electrical Equipment",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Liaoyang",
+      "categories": [],
+      "website": "https://www.leeec.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Luoyang Aisite Transformers",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Luoyang",
+      "categories": [],
+      "website": "https://www.aisite-ast.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
     }
   ],
   "event_prospects": [
-    {
-      "name": "Designing a Condition Monitoring Strategy for New vs. Aging Transformer Fleets",
-      "city": "Online",
-      "country": "",
-      "region": "Global",
-      "date": "2026-12-08",
-      "url": "https://www.dynamicratings.com/event/designing-a-condition-monitoring-strategy-for-new-vs-aging-transformer-fleets/?utm_source=transformerpath"
-    },
     {
       "name": "Saudi Arabia Smart Grid Conference 2026 (SASG 26, 14th edition)",
       "city": "Riyadh",
@@ -2607,11 +2597,11 @@
     },
     {
       "name": "PEMD Europe 2027 — Power Electronics, Machines & Drives",
-      "city": "",
+      "city": "Aalborg",
       "country": "Denmark",
       "region": "Europe",
       "date": "2027-04-26",
-      "url": "https://pemd.theiet.org/pemd-europe-2027/"
+      "url": "https://pemd.theiet.org/pemd-europe-2027"
     },
     {
       "name": "VDE ETG Kongress 2027",
@@ -3501,7 +3491,7 @@
           "cadence": "12 months",
           "cta": "Unlock Engineering Team",
           "payment_link": "https://buy.stripe.com/aFacMY6C4aBD2RG2r0fYY02",
-          "outcome": "A team on one plan with organization management, members, individual progress, assigned pathways and a shared workspace.",
+          "outcome": "Everything in Engineering Pro for up to 10 people on one shared access link.",
           "single_payment": true,
           "auto_renew": false,
           "billing": "single payment for 12 months access",
@@ -3509,7 +3499,7 @@
             {
               "id": "engineering_team_seats",
               "label": "Engineering team seats",
-              "delivery": "coming_soon"
+              "delivery": "built"
             },
             {
               "id": "shared_design_library",
@@ -3519,7 +3509,7 @@
             {
               "id": "shared_access_link",
               "label": "Shared team access link",
-              "delivery": "coming_soon"
+              "delivery": "built"
             },
             {
               "id": "team_rollout",

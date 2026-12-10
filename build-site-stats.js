@@ -40,8 +40,13 @@ const censusMakers = MANUF.reduce((s, g) => s + (g.makers || []).filter((m) => !
 const publicCompanies = require('./lib/public-company-count').read(__dirname);
 const makers = publicCompanies.publicCount;
 const manufacturerUrls = require('./lib/manufacturer-sitemap').counts(__dirname);
-const openTenders = TENDERS.filter((t) => t.status === 'OPEN' || t.status === 'CLOSING_SOON').length;
-const preAward = TENDERS.filter((t) => ['EXPECTED', 'OPEN', 'CLOSING_SOON', 'EVALUATION'].indexOf(t.status) >= 0).length;
+/* Open means the deadline has not passed, not just the stored status:
+   tenders.json is only re-derived at build, so a CLOSING_SOON row whose
+   deadline passed since the last build is not accepting bids. */
+const { isPast, publishedDeadline } = require('./lib/deadline');
+const isOpenTender = (t) => (t.status === 'OPEN' || t.status === 'CLOSING_SOON') && !isPast(publishedDeadline(t));
+const openTenders = TENDERS.filter(isOpenTender).length;
+const preAward = TENDERS.filter((t) => ['EXPECTED', 'EVALUATION'].indexOf(t.status) >= 0 || isOpenTender(t)).length;
 const regions = new Set(GRIDS.map((g) => g.region).filter(Boolean)).size;
 
 /* grids.json's `sync` is free text, not a controlled vocabulary: it holds
@@ -291,13 +296,13 @@ if (fs.existsSync('manufacturers.html')) {
   const makerLabel = publicCountLabel(renderedMakers);
   const statsBlock = '<!--SSR:mfg-stats-->\n' +
     '<div class="s"><b>' + makerLabel + '</b><small>Companies</small></div>\n' +
-    '<div class="s"><b>' + current.manufacturingCountries + '</b><small>Countries</small></div>\n' +
+    '<div class="s"><b>' + current.manufacturingCountries + '</b><small>Manufacturing countries</small></div>\n' +
     '<div class="s"><b>' + regionsShown + '</b><small>Regions</small></div>\n' +
     '<div class="s"><b>' + current.dataCompleteness + '%</b><small>Data completeness</small></div>\n' +
     '<!--/SSR:mfg-stats-->';
   html = html.replace(/<!--SSR:mfg-stats-->[\s\S]*?<!--\/SSR:mfg-stats-->/, statsBlock);
-  html = html.replace(/Showing (?:[\d,]+\+|\d[\d,]*) companies across \d+ countries/,
-    'Showing ' + makerLabel + ' companies across ' + current.manufacturingCountries + ' countries');
+  html = html.replace(/Showing (?:[\d,]+\+|\d[\d,]*) companies across \d+ (?:manufacturing )?countries/,
+    'Showing ' + makerLabel + ' companies across ' + current.manufacturingCountries + ' manufacturing countries');
   html = stampListedCount(html, renderedMakers);
   html = html.replace(/("size"\s*:\s*)\d+/, '$1' + renderedMakers);
   html = stampPublicManufacturerLabel(html, current.manufacturersPublicLabel);

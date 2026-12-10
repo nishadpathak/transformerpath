@@ -22,10 +22,18 @@ function countStatus(list, statuses) {
   return list.filter(function (row) { return statuses.indexOf(row.status) >= 0; }).length;
 }
 
+/* Open means the deadline had not passed as of the stats build date, not
+   just the stored status (a CLOSING_SOON row can expire between builds). */
+const { isPast, publishedDeadline } = require('../lib/deadline');
+const asOfInstant = new Date(String(stats.updated).slice(0, 10) + 'T00:00:00Z');
+function isOpen(row) {
+  return (row.status === 'OPEN' || row.status === 'CLOSING_SOON') && !isPast(publishedDeadline(row), asOfInstant);
+}
+
 const expected = {
   tenders: tenders.length,
-  openTenders: countStatus(tenders, ['OPEN', 'CLOSING_SOON']),
-  preAward: countStatus(tenders, ['EXPECTED', 'OPEN', 'CLOSING_SOON', 'EVALUATION']),
+  openTenders: tenders.filter(isOpen).length,
+  preAward: tenders.filter(function (row) { return row.status === 'EXPECTED' || row.status === 'EVALUATION' || isOpen(row); }).length,
   tendersPreAward: countStatus(tenders, ['EVALUATION', 'EXPECTED', 'UNDATED']),
   tendersAwarded: countStatus(tenders, ['AWARDED']),
   tendersCountries: new Set(tenders.map(function (row) { return row.country; }).filter(Boolean)).size,

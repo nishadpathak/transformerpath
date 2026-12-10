@@ -145,7 +145,7 @@ function rows(htmlText) {
   const boardKeys = new Set(makerRows.map(function (row) { return row.name.toLowerCase(); }));
   const extra = [...boardKeys].filter(function (name) { return !censusKeys.has(name); });
   const missing = [...censusKeys].filter(function (name) { return !boardKeys.has(name); });
-  const shown = html.match(/Showing ([^<]*?) companies across (\d+) countries/);
+  const shown = html.match(/Showing ([^<]*?) companies across (\d+) manufacturing countries/);
   const listed = (html.match(/<p\b[^>]*\bid="count"[^>]*>/) || [''])[0].match(/data-listed-count="(\d+)"/);
 
   const aliases = require('../lib/company-aliases');
