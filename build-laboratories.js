@@ -10,6 +10,7 @@
 'use strict';
 const fs = require('fs');
 const listingRichness = require('./lib/listing-richness');
+const metaDesc = require('./lib/meta-description');
 const outreach = require('./lib/directory-outreach');
 const paidListings = require('./lib/paid-listings');
 
@@ -112,13 +113,13 @@ function profileRecord(lab) {
   const extras = require('./lib/stated-profile').extraFacts(lab);
   if (!rec) {
     return '<p>Unclaimed listing. Accreditation is not claimed.</p>' +
-      '<p>' + esc(lab.description || '') + '</p>' +
+      '<p>' + esc(metaDesc.visibleText(lab.description)) + '</p>' +
       (lab.event_note && String(lab.description || '').indexOf(lab.event_note) === -1 ? '<p data-event-note="1">' + esc(lab.event_note) + '</p>' : '') +
       extras +
       '<p>' + loc + web + '</p>';
   }
   let html = '<p>Unclaimed directory listing. The facts below are copied from the company\'s public website. Checked ' + esc(rec.checked || lab.last_verified || '') + '.</p>';
-  html += '<p>' + esc(lab.description || '') + '</p>';
+  html += '<p>' + esc(metaDesc.visibleText(lab.description)) + '</p>';
   if (lab.event_note && String(lab.description || '').indexOf(lab.event_note) === -1) html += '<p data-event-note="1">' + esc(lab.event_note) + '</p>';
   html += extras;
   html += '<p>' + loc + web + '</p>';
@@ -522,7 +523,7 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
     const badge = eventBadges.htmlFor({ slug: slug, name: lab.name });
     const htmlPage = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(lab.name) + ' — Unclaimed laboratory listing | TransformerPath</title>' +
-      '<meta name="description" content="' + esc((lab.description || lab.name).slice(0, 180)) + '">' +
+      '<meta name="description" content="' + esc(metaDesc.metaDescription(lab.description, metaDesc.profileFallback({ name: lab.name, category: 'transformer testing laboratory listing', city: lab.city, country: lab.country }))) + '">' +
       '<link rel="canonical" href="' + url + '">' +
       '<meta name="robots" content="' + ((lab.directory_publish === true || listingRichness.filled(lab.website)) ? 'index,follow' : listingRichness.robots(listingRichness.stubProfileIndexable())) + '">' +
       '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +

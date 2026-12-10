@@ -17,6 +17,7 @@ const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 const { directoryBadge, scrubLegacyLabels } = require('./lib/provenance-badge');
 const listingRichness = require('./lib/listing-richness');
+const metaDesc = require('./lib/meta-description');
 const outreach = require('./lib/directory-outreach');
 const eventBadges = require('./event-badges');
 const paidListings = require('./lib/paid-listings');
@@ -268,7 +269,7 @@ ${eventBadges.mountHtml()}
     const publicRow = keepLocation ? outreach.publicCopy(row, { keepSourceLocation: true }) : row;
     const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(row.company_name) + ' — Unclaimed service listing | TransformerPath</title>' +
-      '<meta name="description" content="' + esc((publicRow.description || row.company_name).slice(0, 180)) + '">' +
+      '<meta name="description" content="' + esc(metaDesc.metaDescription(publicRow.description, metaDesc.profileFallback({ name: row.company_name, category: (row.service_types || []).slice(0, 2).join(', ') || 'transformer service listing', city: publicRow.city, country: publicRow.country }))) + '">' +
       '<link rel="canonical" href="' + url + '">' +
       '<meta name="robots" content="' + (row.directory_publish === true ? 'index,follow' : listingRichness.robots(listingRichness.stubProfileIndexable())) + '">' +
       '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
@@ -278,7 +279,7 @@ ${eventBadges.mountHtml()}
       (badge ? '<p class="profile-events" style="margin:8px 0 0">' + badge + '</p>' : '') +
       (id ? '<p style="font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(id) + '">' + esc(id) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
       (row.directory_publish === true ? '' : '<p>Unclaimed listing. No service type is claimed.</p>') +
-      '<p>' + esc(publicRow.description || '') + '</p>' +
+      '<p>' + esc(metaDesc.visibleText(publicRow.description)) + '</p>' +
       (row.event_note && String(row.description || '').indexOf(row.event_note) === -1 ? '<p data-event-note="1">' + esc(row.event_note) + '</p>' : '') +
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.company_name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
       '<p>' + (row.directory_publish === true ? 'Location: ' : '') + esc((keepLocation || outreach.publicCountry(row.country) !== 'GCC' ? [publicRow.city, publicRow.country].filter(Boolean).join(', ') : 'GCC') || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +

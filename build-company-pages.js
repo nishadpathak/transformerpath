@@ -807,6 +807,7 @@ Object.keys(aliasRedirectSlugs).forEach(function (src) {
     '<meta http-equiv="refresh" content="0;url=' + href + '">' +
     '<link rel="canonical" href="https://transformerpath.com' + href + '">' +
     '<meta name="robots" content="noindex,follow">' +
+    '<meta name="description" content="This company identity redirects to the canonical TransformerPath profile at ' + href + '.">' +
     '<title>Redirecting…</title></head><body>' +
     '<p>This company identity redirects to the canonical profile: ' +
     '<a href="' + href + '">' + href + '</a>.</p></body></html>\n');
