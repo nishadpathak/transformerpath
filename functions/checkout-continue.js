@@ -5,6 +5,13 @@
  * existing Payment Link with prefilled_email and client_reference_id.
  * Promo codes are off. No new price, product, or coupon is created.
  *
+ * Jobs / RFQ / Supplier Pro products stay closed while the
+ * jobs_rfq_payments flag is off, exactly as in create-checkout, and
+ * unknown products fail closed. Featured / Verified / bundle, Featured
+ * Event, and Component Sponsor must name the company slug, event id, or
+ * component they buy; that attribution rides in Stripe metadata and
+ * client_reference_id so fulfilment can attach the payment.
+ *
  * Env: STRIPE_SECRET_KEY. A lead row also needs SUPABASE_URL and
  * SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY. When those are unset the
  * session email is still required before payment opens.
@@ -191,6 +198,9 @@ function failure(event, statusCode, error, extra) {
   if (extra.missing) payload.missing = extra.missing;
   if (extra.stripe_code) payload.stripe_code = extra.stripe_code;
   if (extra.step) payload.step = extra.step;
+  if (extra.enabled === false) payload.enabled = false;
+  if (extra.configured === false) payload.configured = false;
+  if (extra.field) payload.field = extra.field;
   if (!wantsJson(event)) {
     return {
       statusCode: statusCode,
@@ -211,23 +221,56 @@ exports.handler = async function (event) {
   const body = parseBody(event);
   const query = event.queryStringParameters || {};
   const product = String(body.product || query.product || '').trim();
+  /* Fail closed before any lead is saved or Stripe is called: unknown
+   * products, the paused Featured Exhibitor, and jobs / RFQ / Supplier
+   * Pro while jobs_rfq_payments is off never open payment here. */
+  if (!gate.knownProduct(product)) {
+    return failure(event, 400, 'unknown product', {
+      message: 'This link does not name a TransformerPath plan, so payment did not start. Open pricing and choose a plan.'
+    });
+  }
   if (gate.checkoutPaused(product)) {
     return failure(event, 409, 'checkout_unavailable', {
       message: 'Featured Exhibitor checkout is not available. See Sponsorship for details.'
     });
   }
+  if (!gate.jobsRfqCheckoutOpen(product)) {
+    return failure(event, 403, 'payments_disabled', {
+      configured: false,
+      enabled: false,
+      message: 'This checkout is not open yet, so payment did not start. It is coming soon — email hello@transformerpath.com to register interest.'
+    });
+  }
   const email = String(body.email || query.email || '').trim();
   const company = gate.cleanCompany(body.company || query.company);
-  const slug = gate.cleanSlug(body.slug || query.slug);
-  const eventId = gate.cleanSlug(body.event || query.event);
-  const component = gate.cleanSlug(body.component || query.component);
+  const attribution = gate.validateAttribution(product, {
+    slug: body.slug || body.company_slug || query.slug || query.company_slug,
+    event: body.event || body.event_id || query.event || query.event_id,
+    component: body.component || query.component
+  });
+  if (!attribution.ok) {
+    const messages = {
+      company_slug: 'Add your company listing slug — the slug in your TransformerPath profile or claim URL — so this payment is attached to the right listing. Payment did not start.',
+      event_id: 'Add the event ID — the slug in the TransformerPath event page URL — so this payment is attached to the right event. Payment did not start.',
+      component: 'Choose the component section this sponsorship covers, so this payment is attached to the right section. Payment did not start.'
+    };
+    return failure(event, 400, attribution.error, {
+      field: attribution.field,
+      message: messages[attribution.field] || 'Payment did not start.'
+    });
+  }
+  const slug = attribution.field === 'company_slug' ? attribution.value
+    : gate.cleanSlug(body.slug || body.company_slug || query.slug || query.company_slug);
+  const eventId = attribution.field === 'event_id' ? attribution.value
+    : gate.cleanSlug(body.event || body.event_id || query.event || query.event_id);
+  const component = attribution.field === 'component' ? attribution.value
+    : gate.normalizeComponent(body.component || query.component);
   const from = String(body.from || query.from || '').trim();
-  if (!gate.gateQuery({ product: product })) return json(400, { error: 'unknown product' });
   if (!emailGate.validEmail(email)) return json(400, { error: 'email required' });
 
   /* A lead id is the Stripe client_reference_id. Products with no directory
    * slug still get one, so an abandoned Payment Link can be joined to the row. */
-  const leadId = gate.cleanLeadId(body.lead_id || query.lead_id) || (!slug && !eventId ? crypto.randomUUID() : '');
+  const leadId = gate.cleanLeadId(body.lead_id || query.lead_id) || (!slug && !eventId && !component ? crypto.randomUUID() : '');
 
   const row = emailGate.leadRow({
     id: leadId,
@@ -277,6 +320,7 @@ exports.handler = async function (event) {
         email: email,
         slug: slug,
         event: eventId,
+        component: component,
         leadId: leadId,
         company: company
       });

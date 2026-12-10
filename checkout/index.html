@@ -18,7 +18,8 @@
 <style>
 .tp-checkout-fields{display:flex;flex-direction:column;gap:10px;max-width:440px}
 .tp-checkout-fields label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:700;color:var(--text)}
-.tp-checkout-fields input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:16px}
+.tp-checkout-fields input,.tp-checkout-fields select{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:16px}
+.tp-checkout-fields .tp-checkout-help{font-weight:400;color:var(--muted);font-size:.82rem;line-height:1.45}
 .tp-checkout-fields button{width:100%;margin-top:4px}
 #checkout-includes{color:var(--text);font-size:.95rem;line-height:1.55;margin:8px 0 0;max-width:640px}
 </style>
@@ -135,6 +136,24 @@
         <label>Company <span style="font-weight:600;color:var(--muted)">(optional)</span>
           <input type="text" name="company" maxlength="160" autocomplete="organization" placeholder="Company" aria-label="Company, optional" data-checkout-company>
         </label>
+        <label id="checkout-attribution-slug" hidden>Company listing slug
+          <input type="text" name="company_slug" maxlength="160" autocomplete="off" placeholder="e.g. ormazabal" aria-label="Company listing slug" data-checkout-slug>
+          <span class="tp-checkout-help">The slug in your TransformerPath profile or claim URL — for example <b>ormazabal</b> in /manufacturers/ormazabal/. Checkout needs it so this payment is attached to the right listing.</span>
+        </label>
+        <label id="checkout-attribution-event" hidden>Event ID
+          <input type="text" name="event_id" maxlength="160" autocomplete="off" placeholder="e.g. middle-east-energy" aria-label="Event ID" data-checkout-event>
+          <span class="tp-checkout-help">The slug in the TransformerPath event page URL. Checkout needs it so this payment is attached to the right event.</span>
+        </label>
+        <label id="checkout-attribution-component" hidden>Component section
+          <select name="component_choice" aria-label="Component section" data-checkout-component>
+            <option value="">Choose a section…</option>
+            <option value="pressboard">Pressboard</option>
+            <option value="coresteel">Core steel</option>
+            <option value="copper">Copper</option>
+            <option value="bushings">Bushings</option>
+          </select>
+          <span class="tp-checkout-help">The section this sponsorship covers, so this payment is attached to the right section.</span>
+        </label>
         <button class="btn btn-amber" id="checkout-submit" type="submit">Continue to payment</button>
       </div>
       <p id="checkout-status" style="color:var(--muted);font-size:.9rem;margin:8px 0 0">Your email is attached to this Stripe checkout. It is not saved as a TransformerPath lead until this step stores it. Cancel on the card page returns to TransformerPath pricing. A listing checkout returns to the TransformerPath page you opened it from. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
@@ -173,9 +192,25 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var product = q.get('product') || '';
-  var slug = q.get('slug') || q.get('client_reference_id') || '';
-  var eventId = q.get('event') || '';
+  var slug = q.get('slug') || q.get('company_slug') || '';
+  if (!slug && q.get('client_reference_id')) {
+    /* A lead reference may be '<lead-id>:<slug>'; a bare lead id is not a slug. */
+    var refParts = String(q.get('client_reference_id')).split(':');
+    slug = refParts.length > 1 ? refParts.slice(1).join(':') : refParts[0];
+  }
+  var eventId = q.get('event') || q.get('event_id') || '';
   var component = q.get('component') || '';
+  var attributionField = '';
+  var checkoutOpen = false;
+  var SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  function cleanSlugValue(value) {
+    var v = String(value || '').trim().toLowerCase();
+    return SLUG_RE.test(v) && v.length <= 160 ? v : '';
+  }
+  function cleanComponentValue(value) {
+    var v = String(value || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+    return ['pressboard', 'coresteel', 'copper', 'bushings'].indexOf(v) !== -1 ? v : '';
+  }
   var from = q.get('from') || '';
   var prefilled = q.get('prefilled_email') || '';
   if (!from && document.referrer) from = document.referrer;
@@ -199,20 +234,45 @@
   document.getElementById('f-event').value = eventId;
   document.getElementById('f-component').value = component;
   document.getElementById('f-from').value = from;
-  fetch('/data/checkout-plans.json', { credentials: 'same-origin' }).then(function (r) {
-    return r.ok ? r.json() : {};
-  }).then(function (doc) {
-    var plan = doc && doc.plans && doc.plans[product];
-    var title = document.getElementById('checkout-title');
-    var price = document.getElementById('checkout-price');
-    var button = document.getElementById('checkout-submit');
-    if (!plan) {
-      if (title) title.textContent = 'Checkout';
-      if (price) price.textContent = 'This link does not name a plan. Open pricing and choose one.';
-      return;
+  /* The form stays disabled until the plan is known to be open. The
+   * server re-checks every gate; this only stops a priced form from
+   * rendering for a Coming soon or unknown product. */
+  var submitButton = document.getElementById('checkout-submit');
+  if (submitButton) submitButton.disabled = true;
+  function closeCheckout(titleText, priceText) {
+    checkoutOpen = false;
+    document.getElementById('checkout-title').textContent = titleText;
+    document.getElementById('checkout-price').textContent = priceText;
+    var includes = document.getElementById('checkout-includes');
+    if (includes) { includes.hidden = true; includes.textContent = ''; }
+    form.hidden = true;
+    form.querySelectorAll('input, select, button').forEach(function (control) { control.disabled = true; });
+  }
+  function showAttributionField(field) {
+    attributionField = field || '';
+    var have = field === 'company_slug' ? cleanSlugValue(slug)
+      : field === 'event_id' ? cleanSlugValue(eventId)
+      : field === 'component' ? cleanComponentValue(component) : '';
+    if (field === 'company_slug' && have) slug = have;
+    if (field === 'event_id' && have) eventId = have;
+    if (field === 'component' && have) component = have;
+    if (!field || have) return;
+    var wrap = document.getElementById(field === 'company_slug' ? 'checkout-attribution-slug'
+      : field === 'event_id' ? 'checkout-attribution-event' : 'checkout-attribution-component');
+    if (wrap) {
+      wrap.hidden = false;
+      var control = wrap.querySelector('input, select');
+      if (control) {
+        control.required = true;
+        if (field === 'company_slug' && slug) control.value = slug;
+        if (field === 'event_id' && eventId) control.value = eventId;
+      }
     }
-    if (title) title.textContent = plan.label;
-    if (price) price.textContent = plan.priceLabel;
+  }
+  function openCheckout(plan) {
+    checkoutOpen = true;
+    document.getElementById('checkout-title').textContent = plan.label;
+    document.getElementById('checkout-price').textContent = plan.priceLabel;
     var includes = document.getElementById('checkout-includes');
     if (includes) {
       if (plan.includes) {
@@ -223,10 +283,74 @@
         includes.textContent = '';
       }
     }
-    if (button && plan.label) button.textContent = 'Continue — ' + plan.label;
-  }).catch(function () {});
+    showAttributionField(plan.attribution || '');
+    if (submitButton) {
+      submitButton.disabled = false;
+      if (plan.label) submitButton.textContent = 'Continue — ' + plan.label;
+    }
+  }
+  fetch('/data/checkout-plans.json', { credentials: 'same-origin' }).then(function (r) {
+    return r.ok ? r.json() : {};
+  }).then(function (doc) {
+    var plan = doc && doc.plans && doc.plans[product];
+    if (!plan) {
+      closeCheckout('Checkout', 'This link does not name a plan. Open pricing and choose one.');
+      return null;
+    }
+    if (!plan.gated) {
+      openCheckout(plan);
+      return null;
+    }
+    /* Jobs / RFQ / Supplier Pro: ask the flag function, fail closed. */
+    return fetch('/.netlify/functions/commerce-flags', { headers: { accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (flags) {
+        if (flags && flags.jobs_rfq_payments === true) openCheckout(plan);
+        else closeCheckout(plan.label, 'Checkout is not open yet — coming soon. Email hello@transformerpath.com to register interest.');
+      })
+      .catch(function () {
+        closeCheckout(plan.label, 'Checkout is not open yet — coming soon. Email hello@transformerpath.com to register interest.');
+      });
+  }).catch(function () {
+    /* Plan data unreachable: leave the generic form to the server,
+     * which enforces the gate and attribution on every POST. */
+    checkoutOpen = true;
+    if (submitButton) submitButton.disabled = false;
+  });
   form.addEventListener('submit', function (ev) {
     if (ev && ev.preventDefault) ev.preventDefault();
+    if (!checkoutOpen) return;
+    var statusEl = document.getElementById('checkout-status');
+    if (attributionField === 'company_slug' && !cleanSlugValue(slug)) {
+      var slugInput = form.querySelector('[data-checkout-slug]');
+      slug = cleanSlugValue(slugInput ? slugInput.value : '');
+      if (!slug) {
+        if (statusEl) statusEl.textContent = 'Add your company listing slug so this payment is attached to the right listing.';
+        if (slugInput && slugInput.focus) slugInput.focus();
+        return;
+      }
+      document.getElementById('f-slug').value = slug;
+    }
+    if (attributionField === 'event_id' && !cleanSlugValue(eventId)) {
+      var eventInput = form.querySelector('[data-checkout-event]');
+      eventId = cleanSlugValue(eventInput ? eventInput.value : '');
+      if (!eventId) {
+        if (statusEl) statusEl.textContent = 'Add the event ID so this payment is attached to the right event.';
+        if (eventInput && eventInput.focus) eventInput.focus();
+        return;
+      }
+      document.getElementById('f-event').value = eventId;
+    }
+    if (attributionField === 'component' && !cleanComponentValue(component)) {
+      var componentInput = form.querySelector('[data-checkout-component]');
+      component = cleanComponentValue(componentInput ? componentInput.value : '');
+      if (!component) {
+        if (statusEl) statusEl.textContent = 'Choose the component section this sponsorship covers.';
+        if (componentInput && componentInput.focus) componentInput.focus();
+        return;
+      }
+      document.getElementById('f-component').value = component;
+    }
     var input = form.querySelector('[data-checkout-email]');
     var email = input ? String(input.value || '').trim() : '';
     var tools = window.tpCheckoutEmail;
