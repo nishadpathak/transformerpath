@@ -19,6 +19,7 @@ const { directoryBadge, scrubLegacyLabels } = require('./lib/provenance-badge');
 const listingRichness = require('./lib/listing-richness');
 const outreach = require('./lib/directory-outreach');
 const eventBadges = require('./event-badges');
+const paidListings = require('./lib/paid-listings');
 function tpmFor(slug) {
   try {
     const lookup = JSON.parse(fs.readFileSync('data/permanent-id-lookup.json', 'utf8'));
@@ -102,15 +103,7 @@ function render() {
 
 .card-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Transformer Service & Repair Companies Directory",
-  "url": "https://transformerpath.com/services.html",
-  "description": "Directory of transformer repair, rewinding, oil processing, and field-service companies."
-}
-</script>
+${paidListings.directorySchemaHtml({ name: 'Transformer Service & Repair Companies Directory', url: 'https://transformerpath.com/services.html', description: 'Directory of transformer repair, rewinding, oil processing, and field-service companies.', total: SERVICES.length, items: SERVICES.map(function (r) { return { name: r.company_name, url: 'https://transformerpath.com/services/' + serviceSlug(r) + '/' }; }), crumbs: [{ name: 'Home', url: 'https://transformerpath.com/' }, { name: 'Directory', url: 'https://transformerpath.com/directory.html' }, { name: 'Service & Repair' }] })}
 </head>
 <body>
 ${HEAD}
@@ -160,6 +153,7 @@ ${HEAD}
   </div>
 
   <div id="srvGrid" class="srv-grid"></div>
+${paidListings.directoryCtaBlockHtml({ audience: 'service and repair companies' })}
 </main>
 
 ${FOOT}

@@ -11,6 +11,7 @@
 const fs = require('fs');
 const listingRichness = require('./lib/listing-richness');
 const outreach = require('./lib/directory-outreach');
+const paidListings = require('./lib/paid-listings');
 
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const CSSV = (JSON.parse(fs.readFileSync('data/config.json', 'utf8')).assets || {}).css || 14;
@@ -271,6 +272,7 @@ function render() {
 
 .card-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
 </style>
+${paidListings.directorySchemaHtml({ name: 'Transformer Testing Laboratories Directory', url: 'https://transformerpath.com/laboratories.html', description: 'Find transformer test labs by country and capability.', total: LABS.length, items: LABS.map(function (l) { return { name: l.name, url: 'https://transformerpath.com/laboratories/' + labSlug(l) + '/' }; }), crumbs: [{ name: 'Home', url: 'https://transformerpath.com/' }, { name: 'Directory', url: 'https://transformerpath.com/directory.html' }, { name: 'Testing Laboratories' }] })}
 </head>
 <body>
 ${HEAD}
@@ -339,6 +341,7 @@ ${HEAD}
     <p style="color:var(--muted);font-size:.92rem;max-width:640px;margin:0 auto 16px">TransformerPath assists utilities, grid operators and OEMs in coordinating type-testing slots, specialized impulse testing, and short-circuit withstand verification with independent accredited laboratories.</p>
     <a href="rfq.html?type=testing" class="btn btn-amber">Inquire for Laboratory Testing &rarr;</a>
   </div>
+${paidListings.directoryCtaBlockHtml({ audience: 'testing laboratories' })}
 </main>
 
 ${FOOT}
