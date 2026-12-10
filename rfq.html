@@ -667,6 +667,7 @@
       }
     }
     if(p.has('country') && document.getElementById('fld_country')){ document.getElementById('fld_country').value = p.get('country'); }
+    if(p.has('quantity') && document.getElementById('fld_qty')){ var qty = parseInt(p.get('quantity'), 10); if(qty > 0) document.getElementById('fld_qty').value = qty; }
     if(p.has('company')){
       var comp = (p.get('company') || '').replace(/\s+/g, ' ').trim().slice(0, 160);
       var d = document.getElementById('fld_details');

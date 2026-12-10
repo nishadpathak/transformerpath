@@ -153,7 +153,7 @@
 <main id="main" tabindex="-1" class="cmp-wrap">
   <nav style="font-size:.82rem;color:var(--muted);margin-bottom:12px"><a href="directory.html" style="color:var(--accent)">Directory</a> › Capability Comparison</nav>
   <h1>Technical Comparison of <span style="color:var(--accent)">Transformer Manufacturers</span></h1>
-  <p class="lead">Side-by-side technical comparison of transformer manufacturers across verified capability parameters: voltage classes, unit ratings, separated manufacturing facilities, compliance standards, and provenance. <b>Purely fact-based: no subjective scoring or commercial bias.</b></p>
+  <p class="lead">Side-by-side comparison of transformer manufacturers on <b>published</b> capability: voltage and MVA figures with their source, check date and scope (single plant vs group-wide maximum), manufacturing facilities, standards, and provenance. Where a figure is not sourced it is shown as <b>unknown</b> — never estimated. <b>No ranking, no scores, no commercial bias.</b> How figures are labelled: <a href="methodology.html#rating-evidence" style="color:var(--accent)">rating-evidence methodology</a>.</p>
 
   <div class="picker">
     <h2>Select Manufacturers to Compare (up to 5)</h2>
@@ -162,11 +162,23 @@
     <div class="pick-results" id="pickResults" style="display:none"></div>
     <div class="chips" id="chips"></div>
 
+    <fieldset class="buyer-spec" style="border:1px solid var(--border);border-radius:10px;padding:14px;margin:16px 0 4px">
+      <legend style="font-size:.82rem;font-weight:700;color:var(--ink);padding:0 6px">Your requirement (optional) — carried into the RFQ</legend>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <label style="flex:1 1 140px;font-size:.8rem;color:var(--muted)">Rating (MVA)<input class="pick-input" id="specMva" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100" style="margin-top:5px"></label>
+        <label style="flex:1 1 160px;font-size:.8rem;color:var(--muted)">Voltage (kV)<input class="pick-input" id="specKv" type="text" placeholder="e.g. 132 / 33" style="margin-top:5px"></label>
+        <label style="flex:1 1 110px;font-size:.8rem;color:var(--muted)">Quantity<input class="pick-input" id="specQty" type="number" min="1" step="1" placeholder="e.g. 2" style="margin-top:5px"></label>
+        <label style="flex:1 1 180px;font-size:.8rem;color:var(--muted)">Delivery country<input class="pick-input" id="specCountry" type="text" placeholder="e.g. UAE" style="margin-top:5px"></label>
+      </div>
+      <p class="sub" style="margin:10px 0 0">Separate published kV and MVA maxima do not prove the same plant can build your combination (for example 100 MVA at 132 kV). Ask each maker for a reference list or type-test evidence for the exact rating combination at the named plant.</p>
+    </fieldset>
+
     <div class="presets-bar">
       <span style="font-size:.76rem;color:var(--muted);font-weight:700;text-transform:uppercase">Quick Presets:</span>
-      <button class="preset-btn" onclick="applyPreset(['hitachi-energy','siemens-energy','ge-vernova'])">⚡ Tier-1 Global (Hitachi · Siemens · GE)</button>
-      <button class="preset-btn" onclick="applyPreset(['bhel','cg-power','transformers-rectifiers-india-taril'])">🇮🇳 India Power OEMs (BHEL · CG · TARIL)</button>
-      <button class="preset-btn" onclick="applyPreset(['tbea-co-ltd','china-xd-group','hd-hyundai-electric'])">⚡ UHV Specialists (TBEA · XD · Hyundai)</button>
+      <button class="preset-btn" onclick="applyPreset(['siemens-energy','mitsubishi-electric','hd-hyundai-electric'])">Large global OEMs (Siemens Energy · Mitsubishi Electric · HD Hyundai)</button>
+      <button class="preset-btn" onclick="applyPreset(['bhel','cg-power-and-industrial-solutions','transformers-and-rectifiers-india-taril'])">India power OEMs (BHEL · CG Power · TARIL)</button>
+      <button class="preset-btn" onclick="applyPreset(['tbea-group-changji-hq-shenyang-hengyang-tianjin-plants','china-xd-group-xian-xd-transformer','hd-hyundai-electric'])">UHV-range makers (TBEA · China XD · HD Hyundai)</button>
+      <button class="preset-btn" onclick="applyPreset(['federal-power-transformers-llc','saudi-power-transformer-company-sptc'])">UAE / Saudi plant evidence (Federal Power · SPTC)</button>
     </div>
   </div>
 
@@ -175,9 +187,9 @@
   <div class="cta">
     <b style="color:var(--text);font-size:1.05rem">Technical Shortlisting to Qualified Procurement</b>
     <p style="color:var(--muted);font-size:.92rem;margin:6px auto 14px;max-width:640px">Ready to evaluate pricing and lead-times? Submit an RFQ and TransformerPath will route your technical parameters directly to verified suppliers.</p>
-    <a class="btn btn-amber" href="rfq.html" data-track="rfq_started" data-track-utility="compare">Submit an RFQ →</a>
+    <a class="btn btn-amber" id="ctaRfq" href="rfq.html" data-track="rfq_started" data-track-utility="compare">Submit an RFQ →</a>
   </div>
-  <p class="row-note">Capability figures are as reported to or independently verified for the TransformerPath Industry Knowledge Graph. A blank cell indicates the value is not documented in that field. Verify all technical requirements with the manufacturer before commercial award.</p>
+  <p class="row-note">Rating figures are published maxima as recorded, each shown with its source, check date and scope where the record states them. <b>Unknown</b> means no sourced figure is on file — it is not a zero and not a judgement on the maker. A group-wide or annual-capacity maximum is not evidence that one named plant can build your rating combination. Verify the exact combination, test scope and current plant status with the manufacturer before commercial award. See the <a href="methodology.html#rating-evidence" style="color:var(--accent)">rating-evidence methodology</a>.</p>
 </main>
 <footer>
   <div class="container">
@@ -210,8 +222,64 @@ var selected = [];  // array of {slug,name,country,type}
 var PRODUCT_LABEL = { PT:'Power', DT:'Distribution', POWER:'Power', DISTRIBUTION:'Distribution', GSU:'Generator step-up (GSU)', AUTOTRANSFORMER:'Auto-transformer', RENEWABLE:'Renewable', PAD_MOUNTED:'Pad-mounted', POLE_MOUNTED:'Pole-mounted', SPECIAL:'Special', HVDC_CONVERTER:'HVDC converter', DRY:'Dry-type', CAST_RESIN:'Cast resin', TRACTION:'Traction', FURNACE:'Furnace', MOBILE:'Mobile', DRY_TYPE:'Dry-type', RECTIFIER:'Rectifier', EARTHING:'Earthing' };
 
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function fmtVoltage(v){ if(!v) return ''; return String(v)+' kV'; }
-function fmtMva(v){ if(!v) return ''; return String(v)+' MVA'; }
+function fmtVoltage(v){ if(!v) return ''; return /kV/i.test(String(v)) ? String(v) : String(v)+' kV'; }
+function fmtMva(v){ if(!v) return ''; return /MVA/i.test(String(v)) ? String(v) : String(v)+' MVA'; }
+var UNKNOWN = '<span class="sub-l">Unknown — not sourced on file</span>';
+/* Plant-scoped brochure evidence (mirrors lib/rating-evidence.js): the only
+   UAE/Saudi local ratings sourced from the maker's own publication. */
+var LOCAL_PLANT_EVIDENCE = {
+  'federal-power-transformers-llc': { facility:'ICAD-1, Mussafah, Abu Dhabi', kv:'220 kV class', mva:'150 MVA', sourceLabel:'Manufacturer brochure', sourceUrl:'https://federalpowertransformers.com/wp-content/uploads/2023/09/FPT-Brochure.pdf#page=3', checked:'2026-12-10' },
+  'saudi-power-transformer-company-sptc': { facility:'2nd Industrial City, Dammam', kv:'245 kV class', mva:'200 MVA', sourceLabel:'Manufacturer company profile (2022)', sourceUrl:'https://www.sptc.com.sa/uploads/pages/SPTC%20Profile%202022.pdf#page=7', checked:'2026-12-10' }
+};
+function scopeLabel(note){
+  note = String(note||'');
+  if(/\b(annual|global|group|consolidated|network|across|corporate|worldwide|combined)\b/i.test(note))
+    return 'Group / annual-capacity figure as recorded — not a single-unit or single-plant rating';
+  if(note.trim()) return 'Scope as described in the source note — confirm the named plant before relying on it';
+  return 'Scope not stated in source record — do not read as single-plant capability';
+}
+function sourceHtml(label, url){
+  if(url && /^https?:\/\//i.test(url)) return '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||url)+'</a>';
+  return label ? esc(label) : '<span class="sub-l">Source not recorded</span>';
+}
+function checkedHtml(date){
+  return (date && /^\d{4}-\d{2}-\d{2}/.test(String(date)))
+    ? 'Checked <time datetime="'+esc(String(date).slice(0,10))+'">'+esc(String(date).slice(0,10))+'</time>'
+    : 'Check date not recorded';
+}
+function ratingEvidenceHtml(ent){
+  var c = ent.raw, local = LOCAL_PLANT_EVIDENCE[ent.slug];
+  if(local){
+    return '<b style="color:var(--accent);font-size:1rem">up to '+esc(local.kv)+' / '+esc(local.mva)+'</b>'+
+      '<br><span class="sub-l">Plant-scoped: '+esc(local.facility)+' · Source: '+sourceHtml(local.sourceLabel, local.sourceUrl)+' · '+checkedHtml(local.checked)+'</span>';
+  }
+  var kv = c.reported_voltage || (c.voltage_max_kv ? c.voltage_max_kv+' kV' : '');
+  var mva = c.reported_mva || '';
+  if(!kv && !mva && !c.voltage_range && !c.thickness_range) return UNKNOWN;
+  var head = '';
+  if(kv || mva) head = '<b style="color:var(--accent);font-size:1rem">'+(kv?fmtVoltage(kv):'kV unknown')+(mva?' · '+fmtMva(mva):' · MVA unknown')+'</b>';
+  else head = '<b style="color:var(--accent)">'+esc(c.voltage_range||c.thickness_range)+'</b>';
+  var src = c.sources || {};
+  var label = src.capability_source || c.evidence_source || '';
+  var url = /^https?:\/\//i.test(label) ? label : '';
+  var note = src.capability_note || c.voltage_evidence_kv || '';
+  return head+'<br><span class="sub-l">'+esc(scopeLabel(note))+'<br>Source: '+sourceHtml(url?'Capability source':label, url)+' · '+checkedHtml(c.last_verified||c.verification_date)+'</span>'+
+    (note?'<br><span class="sub-l">'+esc(note)+'</span>':'');
+}
+function buyerSpec(){
+  function val(id){ var el=document.getElementById(id); return el ? String(el.value||'').trim() : ''; }
+  return { mva: val('specMva'), kv: val('specKv'), qty: val('specQty'), country: val('specCountry') };
+}
+function rfqUrl(extra){
+  var spec = buyerSpec(), q = new URLSearchParams();
+  Object.keys(extra||{}).forEach(function(k){ if(extra[k]) q.set(k, extra[k]); });
+  if(spec.mva) q.set('rating', spec.mva+' MVA');
+  if(spec.kv) q.set('voltage', /kV/i.test(spec.kv) ? spec.kv : spec.kv+' kV');
+  if(spec.qty) q.set('quantity', spec.qty);
+  if(spec.country) q.set('country', spec.country);
+  var qs = q.toString();
+  return 'rfq.html'+(qs?'?'+qs:'');
+}
 
 function allEntities(){
   var list = [];
@@ -246,8 +314,8 @@ function factoryCountries(c){
 }
 
 function factoryRows(c){
-  var facs = (c.factories||[]).filter(function(f){ return f.city || f.produces; });
-  if (!facs.length) return '<span class="sub-l">1 facility / headquarters</span>';
+  var facs = (c.factories||[]).filter(function(f){ return (f.city && f.city!=='—') || (f.produces && f.produces!=='—'); });
+  if (!facs.length) return UNKNOWN;
   return facs.map(function(f){
     var lo=(f.city?esc(f.city):'')+(f.country?', '+esc(f.country):'');
     return '<div style="margin:2px 0"><b style="color:var(--text)">'+(lo||'—')+'</b>'+(f.produces?' <span class="sub-l">'+esc(f.produces)+'</span>':'')+'</div>';
@@ -271,7 +339,7 @@ function renderTable(){
 
   row('Entity Role', function(ent){
     var c = ent.raw;
-    var r = c.role || c.manufacturer_role || (ent.type === 'oem' ? 'Confirmed OEM Manufacturer' : 'Component Specialist');
+    var r = c.role || c.manufacturer_role || (ent.type === 'oem' ? 'Manufacturer listing — role detail not recorded' : 'Component supplier listing — role detail not recorded');
     return '<span style="font-weight:700;color:var(--amber)">' + esc(r) + '</span>';
   });
 
@@ -280,18 +348,14 @@ function renderTable(){
     return esc(c.country||'—') + (c.headquarters || c.city ? '<br><span class="sub-l">' + esc(c.headquarters || c.city) + '</span>' : '');
   });
 
-  row('Technical Range (Voltage / Rating / Dimensions)', function(ent){
-    var c = ent.raw;
-    if (c.reported_voltage) return '<b style="color:var(--accent);font-size:1rem">' + fmtVoltage(c.reported_voltage) + '</b>' + (c.reported_mva ? (' · ' + fmtMva(c.reported_mva)) : '');
-    if (c.voltage_range) return '<b style="color:var(--accent)">' + esc(c.voltage_range) + '</b>';
-    if (c.thickness_range) return '<b style="color:var(--accent)">' + esc(c.thickness_range) + '</b>';
-    return '<span class="sub-l">' + esc(c.description || 'Documented range in profile') + '</span>';
+  row('Published rating evidence (kV / MVA · source · checked · scope)', function(ent){
+    return ratingEvidenceHtml(ent);
   });
 
   row('Compliance Standards', function(ent){
     var c = ent.raw;
     var certs = (c.reported_certs || c.standards || []).join(' · ');
-    return certs ? '<span class="cmp-yes">✓ ' + esc(certs) + '</span>' : '<span class="sub-l">Standard IEC / IEEE compliance</span>';
+    return certs ? '<span class="cmp-yes">✓ ' + esc(certs) + '</span>' : UNKNOWN;
   });
 
   row('Products & Scope', function(ent){
@@ -304,19 +368,31 @@ function renderTable(){
   row('Manufacturing Facilities', function(ent){
     var c = ent.raw;
     if (c.factories && c.factories.length) return factoryRows(c);
-    return '<span class="sub-l">' + esc(c.city ? (c.city + ', ' + c.country) : (c.country || 'Global')) + '</span>';
+    return c.city ? '<span class="sub-l">' + esc(c.city + (c.country ? ', ' + c.country : '')) + ' (listed location — plant status not sourced)</span>' : UNKNOWN;
   });
 
-  row('Verification Tier & Last Checked', function(ent){
+  row('Plant / operating status as recorded', function(ent){
     var c = ent.raw;
-    var tier = c.source_tier || 'TIER A';
-    var chk = c.last_checked || c.verification_date || '2026-09';
-    return '<div><b style="color:var(--ok)">' + esc(tier) + '</b><br><span class="sub-l">Checked ' + esc(chk) + '</span></div>';
+    var status = c.research_status || c.manufacturer_status || '';
+    var label = {
+      'ACTIVE_CONFIRMED': 'Active — confirmed in research record',
+      'ACTIVE_LIMITED_DATA': 'Active — limited data on file',
+      'RESEARCH_REQUIRED': 'Unknown — research required',
+      'NOT_TRANSFORMER_MANUFACTURER': 'Recorded as not a transformer manufacturer'
+    }[status] || (status ? String(status).replace(/_/g,' ') : '');
+    return label ? esc(label) + '<br><span class="sub-l">Re-verify current operating vs planned status with the maker.</span>' : UNKNOWN;
+  });
+
+  row('Provenance & last checked', function(ent){
+    var c = ent.raw;
+    var prov = c.provenance_type ? String(c.provenance_type).replace(/_/g,' ') : (c.verification_status || '');
+    return (prov ? '<b style="color:var(--ok)">' + esc(prov) + '</b>' : UNKNOWN) +
+      '<br><span class="sub-l">' + checkedHtml(c.last_verified || c.verification_date) + '</span>';
   });
 
   row('Procurement Action', function(ent){
     var c = ent.raw;
-    return '<a class="btn btn-amber btn-sm" href="rfq.html?company=' + encodeURIComponent(c.name) + '">Request RFQ →</a>';
+    return '<a class="btn btn-amber btn-sm" href="' + esc(rfqUrl({company: c.name})) + '">Request RFQ →</a>';
   });
 
   var thead='<tr><th class="rh">Specification</th>'+cols.map(function(ent){ return '<th class="co">'+esc(ent.name)+'</th>'; }).join('')+'</tr>';
@@ -328,11 +404,14 @@ function renderTable(){
   el.innerHTML='<div class="table-toolbar">'+
     '<div class="chart-note" style="margin:0">Comparing <b>'+cols.length+'</b> suppliers side-by-side. Sourced from the TransformerPath Canonical Knowledge Graph.</div>'+
     '<div style="display:flex;gap:8px">'+
-      '<a href="rfq.html?suppliers=' + encodeURIComponent(slugs) + '" class="btn btn-amber btn-sm">Create RFQ for All ' + cols.length + ' →</a>'+
+      '<a href="' + esc(rfqUrl({suppliers: slugs})) + '" class="btn btn-amber btn-sm">Create RFQ for All ' + cols.length + ' →</a>'+
       '<button type="button" class="btn btn-outline btn-sm" onclick="window.print()" style="font-size:.8rem;padding:5px 12px">🖨️ Print / Export PDF</button>'+
     '</div>'+
     '</div>'+
-    '<div class="table-wrap" style="overflow-x:auto"><table class="cmp-table"><thead>'+thead+'</thead><tbody>'+tbody+'</tbody></table></div>';
+    '<div class="table-wrap" style="overflow-x:auto"><table class="cmp-table"><thead>'+thead+'</thead><tbody>'+tbody+'</tbody></table></div>'+
+    '<p class="row-note" data-combination-note="1"><b>Combination evidence:</b> separate kV and MVA maxima do not prove the same plant can build that combination'+
+    (function(){ var sp=buyerSpec(); return (sp.mva||sp.kv) ? ' — including your requirement ('+esc([sp.mva?sp.mva+' MVA':'', sp.kv?sp.kv+' kV':''].filter(Boolean).join(' at '))+')' : ' (for example 100 MVA at 132 kV)'; })()+
+    '. Ask each maker for a reference list or type-test evidence for the exact rating combination at the named plant, and confirm whether the plant is operating or planned.</p>';
 }
 
 function renderChips(){
@@ -341,8 +420,16 @@ function renderChips(){
     return '<span class="chip">'+esc(sel.name)+' <button type="button" class="x" data-remove-selection="'+i+'" aria-label="Remove '+esc(sel.name)+' from comparison">×</button></span>';
   }).join('');
   renderTable();
+  var q=new URLSearchParams();
   var qs=selected.map(function(s){return s.slug;}).join(',');
-  history.replaceState(null,'',qs?('?m='+qs):'compare.html');
+  if(qs) q.set('m',qs);
+  var spec=buyerSpec();
+  if(spec.mva) q.set('rating',spec.mva+' MVA');
+  if(spec.kv) q.set('voltage',spec.kv);
+  if(spec.qty) q.set('quantity',spec.qty);
+  if(spec.country) q.set('country',spec.country);
+  var cta=document.getElementById('ctaRfq'); if(cta) cta.href=rfqUrl({});
+  history.replaceState(null,'',q.toString()?('?'+q.toString()):'compare.html');
 }
 function removeSel(i){ selected.splice(i,1); renderChips(); pi.focus(); }
 document.getElementById('chips').addEventListener('click',function(e){
@@ -408,6 +495,14 @@ Promise.all([
         selected.push({ slug: c.slug, name: c.name, country: c.country, type: c.type });
     });
   }
+  var ratingParam = params.get('rating'), voltageParam = params.get('voltage');
+  if(ratingParam) document.getElementById('specMva').value = ratingParam.replace(/[^0-9.]/g,'');
+  if(voltageParam) document.getElementById('specKv').value = voltageParam.replace(/\s*kV\s*$/i,'');
+  if(params.get('quantity')) document.getElementById('specQty').value = params.get('quantity').replace(/[^0-9]/g,'');
+  if(params.get('country')) document.getElementById('specCountry').value = params.get('country');
+  ['specMva','specKv','specQty','specCountry'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ renderChips(); });
+  });
   renderChips();
 }).catch(function(){
   document.getElementById('cmp').innerHTML='<div class="empty">Supplier data unavailable.</div>';
