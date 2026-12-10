@@ -22,10 +22,6 @@ const root = path.join(__dirname, '..');
 const selfRel = 'scripts/check-company-identity.js';
 
 const nameRe = new RegExp('\\b' + 'nis' + 'had' + '\\b|' + 'pat' + 'hak', 'i');
-const allowRe = new RegExp(
-  'https?://github\\.com/' + 'nis' + 'had' + 'pat' + 'hak' + '\\b[^\\s)\"\'<>]*',
-  'gi'
-);
 
 const HARD = [
   { why: 'freelance', re: /\bfreelance(?:r|rs|d)?\b/i },
@@ -79,9 +75,6 @@ function isChrome(rel) {
   return CHROME.has(pageOf(rel));
 }
 
-function stripAllowed(text) {
-  return text.replace(allowRe, ' ');
-}
 
 function stripHidden(html) {
   return html
@@ -171,7 +164,7 @@ function scanBrandOrg(rel, html) {
 }
 
 function scanFileText(rel, text) {
-  const scrubbed = stripAllowed(text);
+  const scrubbed = text;
   if (isCompanyPage(rel)) {
     scan(rel, 'legal/company page', COMPANY, stripHidden(scrubbed));
     if (/\.html?$/i.test(rel)) scanBrandOrg(rel, text);
@@ -267,7 +260,7 @@ function selfCheck() {
   expect(count('about.html', 'TransformerPath is operated by its owner.') > 0, 'an owner on the about page fails');
 
   const remote = 'See https://github.com/' + 'nis' + 'had' + 'pat' + 'hak' + '/transformerpath for the repo.';
-  expect(count('README.md', remote) === 0, 'the github remote is not public identity copy');
+  expect(count('README.md', remote) > 0, 'an owner-repo URL is not exempt from the name ban');
   expect(count('privacy.html', 'Operated by ' + 'Nis' + 'had ' + 'Pat' + 'hak.') > 0, 'a personal name on a legal page fails');
 
   expect(isCompanyPage('privacy.html'), 'privacy is company copy');
