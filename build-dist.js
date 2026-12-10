@@ -75,6 +75,7 @@ const FILES_FROM_MIXED_DIRS = [
   'lib/eu-core-duty.js',        // duty checker: EU incorporated-core safeguard estimate
   'lib/commissioning-jobs.js',  // HV/MV board filter; payment does not publish a row
   'lib/learning-catalog.js',    // Skills Passport and engineer-track progress catalog
+  'transformer-sizing-quick.js',
   'js/tp-grid-calc.js',         // Grid Lab formulas; js/ is not copied wholesale
   'js/tp-grid-lab.js',          // Grid Lab scene; production 404'd these and the canvas never started
 ];
