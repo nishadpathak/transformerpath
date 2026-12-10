@@ -688,6 +688,35 @@
         context.style.display = count ? 'block' : 'none';
       }
     }
+    // Match review uses this tab's session storage. URLs carry no engineering inputs.
+    var matchKey = /^#match-spec=([0-9a-f-]{36})$/.exec(location.hash);
+    if(matchKey){
+      var saved;
+      try { saved = JSON.parse(sessionStorage.getItem('tp-match:' + matchKey[1])); } catch (_) {}
+      var notice = document.createElement('p');
+      var form = document.querySelector('form[name="rfq"]');
+      notice.setAttribute('role', 'status');
+      notice.textContent = 'The saved matcher specification is unavailable in this tab. Enter and review your requirements below.';
+      if(saved && /^[0-9.]+ MVA$/.test(saved.rating) && Number(saved.hv) > 0){
+        var set = function(id, value){ var e = document.getElementById(id); if(e) e.value = value; };
+        set('fld_rating', saved.rating);
+        var category = {POWER:'Power Transformer', DISTRIBUTION:'Distribution Transformer', DRY:'Dry-Type / Cast Resin'}[saved.family];
+        if(category) set('fld_category', category);
+        set('fld_voltage', Number(saved.lv)>0 ? saved.hv + ' / ' + Number(saved.lv) + ' kV' : saved.hv + ' kV primary');
+        set('fld_country', String(saved.country || '').slice(0,100));
+        set('fld_qty', /^[1-9][0-9]*$/.test(saved.quantity) ? saved.quantity : '');
+        var standard = {'IEC 60076':'IEC 60076', 'IEEE C57':'ANSI / IEEE C57',
+          'IS 2026':'Other / client spec', 'DIN / EN':'Other / client spec'}[saved.standard] || '';
+        set('fld_standard', standard);
+        var details = document.getElementById('fld_details');
+        if(details && /^[A-Za-z /-]{1,45}$/.test(saved.equipment)) {
+          details.value += 'Equipment: ' + saved.equipment + '\n';
+          if(standard === 'Other / client spec') details.value += 'Standard: ' + saved.standard + '\n';
+        }
+        notice.textContent = 'The matcher specification has been copied into this enquiry for review. The separate engineering worksheet still shows examples. No suppliers have been contacted.';
+      }
+      if(form) form.prepend(notice);
+    }
     renderSchedule();
   }
 
