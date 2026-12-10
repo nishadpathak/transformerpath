@@ -85,7 +85,7 @@ function draftOf(rel) {
 }
 const expect = {
   'directory.html': {
-    title: 'Transformer directory: makers, labs, logistics | TransformerPath',
+    title: 'Transformer Directory: 1,000+ Manufacturers, Labs & Suppliers | TransformerPath',
     description: 'The transformer industry directory lists makers, labs, repair firms and logistics, with sourced records and an RFQ path. No scores or rankings are applied.'
   },
   'events.html': { title: 'Transformer industry events calendar | TransformerPath' },

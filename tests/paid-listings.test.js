@@ -1351,10 +1351,10 @@ async function main() {
     check(pair[0] + ' has an empty sponsor section', !!slot && slot[0].indexOf('data-component-sponsor="' + pair[1] + '"') >= 0 && slot[0].indexOf('Your company here') >= 0 && slot[0].indexOf('Sponsor this section, $199/mo') >= 0 && slot[0].indexOf('plus tax') >= 0 && !/Hitachi|Siemens|Weidmann|\bABB\b/.test(slot[0]));
   });
   const componentsPage = fs.readFileSync('components.html', 'utf8');
-  ['bushings', 'pressboard', 'copper', 'coresteel'].forEach(function (key) {
-    check('components.html sponsor ' + key, componentsPage.indexOf('data-component-sponsor=\\"' + key + '\\"') >= 0 || componentsPage.indexOf('data-component-sponsor="' + key + '"') >= 0);
-  });
-  check('components.html labels coresteel as Core steel', componentsPage.indexOf('Core steel') >= 0 && componentsPage.indexOf('Sponsor this section, $199/mo') >= 0);
+  // Empty sponsor placeholders are capped at one per page; reviewed
+  // sponsors still render. The remaining placeholder is bushings.
+  check('components.html caps empty sponsor placeholders at one', (componentsPage.match(/tp-sponsor-placeholder/g) || []).length === 1 && componentsPage.indexOf('data-component-sponsor=\\"bushings\\"') >= 0);
+  check('components.html sponsor slot is available with price', componentsPage.indexOf('sponsor slot is available for $199/mo') >= 0 && componentsPage.indexOf('Sponsor this section, $199/mo') >= 0);
 
   const pricingSource = fs.readFileSync('pricing.html', 'utf8');
   check('pricing keeps the verified manufacturer link', pricingSource.indexOf('href="/checkout/?product=verified_manufacturer"') >= 0 && pricingSource.indexOf(mfrLink) < 0 && mfrLink.indexOf('https://buy.stripe.com/') === 0 && pricingSource.indexOf('Pay $499') >= 0);
