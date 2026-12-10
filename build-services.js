@@ -294,3 +294,4 @@ ${eventBadges.mountHtml()}
 }
 
 render();
+console.log('services static links:', require('./lib/static-directory-links').inject('services.html', 'services', 'All service company profiles'));

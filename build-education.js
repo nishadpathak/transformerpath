@@ -257,3 +257,6 @@ window.__TP_EDUCATION__ = ${eduJson};
 }
 
 render();
+/* Static profile index: cards above render from JSON, so without this the
+ * profile pages have no crawlable inlink from the hub. */
+console.log('education static links:', require('./lib/static-directory-links').inject('education.html', 'education', 'All training provider profiles'));

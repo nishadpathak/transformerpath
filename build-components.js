@@ -385,3 +385,4 @@ const COMPONENTS = {
 
 fs.writeFileSync('components.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
 console.log('components.html built with 21 deep-dive component categories (' + totalSuppliers + ' suppliers)');
+console.log('components static links:', require('./lib/static-directory-links').inject('components.html', 'components', 'All component guides'));

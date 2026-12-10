@@ -263,3 +263,4 @@ window.__TP_LOGISTICS__ = ${logJson};
 }
 
 render();
+console.log('logistics static links:', require('./lib/static-directory-links').inject('logistics.html', 'logistics', 'All logistics company profiles'));
