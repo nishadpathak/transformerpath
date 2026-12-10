@@ -412,7 +412,7 @@ Object.keys(groups).forEach((slug) => {
     }
     writePage('events/' + ev.id + '/index.html', shell(
       eventSeo.eventProfileTitle(ev),
-      ev.description || ev.name,
+      eventSeo.editionMetaDescription(ev),
       edUrl,
       edBody,
       ldScript(edUrl, edCrumbs, eventInput),
@@ -485,6 +485,9 @@ if (fs.existsSync('events')) {
     }
   });
 }
+/* Static index of every indexable series hub and edition: hub cards link
+ * only featured/upcoming editions, leaving the rest orphaned. */
+console.log('events static links:', require('./lib/static-directory-links').inject('events.html', 'events', 'All recorded events and series'));
 }
 
 const noindexSeries = {};
