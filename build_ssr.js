@@ -641,12 +641,37 @@ function renderManufacturers(html) {
     const slug = String(country || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     return slug ? '/manufacturers/' + slug + '.html' : '';
   };
+  // Scannable spec column: published kV/MVA only where a sourced record
+  // states it (directory index, or plant-scoped brochure evidence);
+  // otherwise explicit unknown. Annual/group capacity figures are never
+  // presented here as a unit rating. See methodology.html#rating-evidence.
+  const ratingEvidence = require('./lib/rating-evidence');
+  const specByName = {};
+  try {
+    JSON.parse(fs.readFileSync('data/directory-index.json', 'utf8')).companies.forEach(function (c) {
+      if (!c || c.kind !== 'manufacturer') return;
+      const kv = c.voltage && c.voltage.value ? String(c.voltage.value) : '';
+      const mva = c.mva && c.mva.value ? String(c.mva.value) : '';
+      if (kv || mva) specByName[censusNameKey(c.name)] = [kv, mva].filter(Boolean).join(' · ');
+    });
+  } catch (e) {}
+  Object.keys(ratingEvidence.LOCAL_PLANT_EVIDENCE).forEach(function (slug) {
+    const e = ratingEvidence.LOCAL_PLANT_EVIDENCE[slug];
+    specByName[censusNameKey(e.name)] = 'up to ' + e.kv + ' · ' + e.mva + ' (plant)';
+  });
+  const specSpan = (m) => {
+    const spec = specByName[censusNameKey(m[0])];
+    return spec
+      ? `<span class="mk-spec" data-spec="sourced">${esc(spec)}</span>`
+      : '<span class="mk-spec mk-spec-unknown" data-spec="unknown">kV/MVA unknown</span>';
+  };
   const makerRow = (m) => {
     if (/^Served by/i.test(m[0])) return `<div class="mk-row"><span class="note">${esc(m[0])}</span></div>`;
     const slug = paySlug(m[0]);
     const nameInner = csl(m) ? `<a class="prof" href="/manufacturers/${csl(m)}/" style="color:var(--accent);font-weight:700">${esc(m[0])}</a>` : `<b>${esc(m[0])}</b>`;
     const badges = eventBadges.htmlFor({ slug: slug, name: m[0] });
-    return `<div class="mk-row"><span class="mk-name">${nameInner}${badges}</span>${vbadge(m, slug)}${verifyCtas(m[0], slug)}</div>`;
+    const city = m[1] && m[1] !== '—' ? `<span class="city">${esc(m[1])}${m[5] ? ' · est. ' + esc(m[5]) : ''}</span>` : '<span class="city">Location not recorded</span>';
+    return `<div class="mk-row"><span class="mk-name">${nameInner}${badges}</span>${city}${specSpan(m)}${vbadge(m, slug)}${verifyCtas(m[0], slug)}</div>`;
   };
   const countryCard = (c, label) => {
     const shown = visibleMakers(c.makers);
@@ -711,6 +736,7 @@ function renderManufacturers(html) {
   html = html.replace(/const AVAILABILITY = [^;]*;/, 'const AVAILABILITY = ' + JSON.stringify(availabilityBySlug) + ';');
   html = html.replace(/const EARNED_VERIFIED_SLUGS = [^;]*;/, 'const EARNED_VERIFIED_SLUGS = ' + JSON.stringify(earnedSlugs) + ';');
   html = html.replace(/const MAKER_ALIAS = [^;]*;/, 'const MAKER_ALIAS = ' + JSON.stringify(aliasSlugs) + ';');
+  html = html.replace(/const MAKER_SPEC = [^;]*;/, 'const MAKER_SPEC = ' + JSON.stringify(specByName) + ';');
 
   const featuredSlot = paidListings.featuredListingSlotHtml({ scope: 'directory', doc: paidDoc });
   const featuredRe = /<section class="tp-featured-slot" data-featured-slot="directory"[\s\S]*?<\/section>/;
