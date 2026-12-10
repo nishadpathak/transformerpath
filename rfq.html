@@ -402,6 +402,12 @@
               <option>IEC 60076</option><option>ANSI / IEEE C57</option><option>Both</option><option>Other / client spec</option>
             </select></div>
         </div>
+        <details id="insulation-test-template" style="margin:0 0 16px">
+          <summary>Insulation testing: start from the handoff checklist</summary>
+          <p id="insulation-scope-copy">Material &amp; sample medium; lot and sample reference; sample location, state and conditioning; requested method/revision and units; lab or site and location; report scope and date; accreditation scope if required.</p>
+          <p><button type="button" id="insulation-scope-insert" hidden>Insert blank scope into requirement details</button> <span id="insulation-scope-status" role="status"></span></p>
+          <p>Copy the headings if needed. Opening this template does not send an enquiry. Fill in only the information you are authorised to share.</p>
+        </details>
         <div style="margin-bottom:16px"><label for="fld_details">Requirement Details *</label><textarea id="fld_details" rows="5" name="details" required placeholder="Specs, quantity, standards (IEC/ANSI), delivery location, timeline…"></textarea>
         </div>
         <div class="row">
@@ -768,6 +774,21 @@
   }
   f.addEventListener('change', function(ev){ if(ev.target && ev.target.name==='request_path') applyPath(); });
   applyPath();
+  var scopeButton=document.getElementById('insulation-scope-insert');
+  var scopeTemplate=document.getElementById('insulation-test-template');
+  if(scopeTemplate && location.hash==='#insulation-test-template') scopeTemplate.open=true;
+  if(scopeButton){
+    scopeButton.hidden=false;
+    scopeButton.addEventListener('click',function(){
+      var details=document.getElementById('fld_details');
+      var status=document.getElementById('insulation-scope-status');
+      if(!details || details.value.trim()){ status.textContent='Your existing requirement details were not changed.'; return; }
+      details.value=['Material and sample medium:','Lot and sample reference:','Sample location, state and conditioning:','Requested method/revision and units:','Lab or site and location:','Report scope and required date:','Accreditation scope if required:'].join('\n');
+      if(categoryEl && !categoryEl.value) categoryEl.value='Testing / Site Services';
+      status.textContent='Blank scope inserted. No enquiry was sent.';
+      details.focus();
+    });
+  }
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var err=document.getElementById('rfqFormError');
