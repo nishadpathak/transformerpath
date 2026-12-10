@@ -277,7 +277,8 @@ function runMatch() {
     'These candidates list the selected product family. Figures do not establish a plant match, exact voltage ratio, standard, testing, quantity or delivery.'
     + (handoff ? ' The request can be carried in this tab for review.' : ' Browser storage is unavailable; enter the specification again in the RFQ.');
   document.getElementById('bulkActions').innerHTML =
-    `<a href="rfq.html${handoff}" class="btn btn-amber btn-sm">Review enquiry →</a>`;
+    `<a id="matchReviewRfq" href="rfq.html" class="btn btn-amber btn-sm">Review enquiry →</a>`;
+  if (handoff) document.getElementById('matchReviewRfq').hash = handoff;
   const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[c]);
