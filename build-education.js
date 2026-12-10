@@ -16,6 +16,7 @@ const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 const { directoryBadge, scrubLegacyLabels } = require('./lib/provenance-badge');
 const outreach = require('./lib/directory-outreach');
+const metaDesc = require('./lib/meta-description');
 
 const DATA = JSON.parse(fs.readFileSync('data/education.json', 'utf8'));
 const PROVIDERS = DATA.providers || [];
@@ -235,14 +236,14 @@ window.__TP_EDUCATION__ = ${eduJson};
     const loc = country === 'GCC' ? 'GCC' : [row.city, row.state_province, country].filter(Boolean).join(', ');
     const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(row.provider_name) + ' — Transformer training | TransformerPath</title>' +
-      '<meta name="description" content="' + esc((row.description || row.provider_name).slice(0, 180)) + '">' +
+      '<meta name="description" content="' + esc(metaDesc.metaDescription(row.description, metaDesc.profileFallback({ name: row.provider_name, category: 'transformer training provider listing', city: row.city, country: country }))) + '">' +
       '<link rel="canonical" href="' + url + '">' +
       '<meta name="robots" content="index,follow">' +
       '<link rel="stylesheet" href="../../style.css?v=14"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
       '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
       '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../education.html">Training</a> › ' + esc(row.provider_name) + '</nav>' +
       '<h1>' + esc(row.provider_name) + '</h1>' +
-      '<p>' + esc(row.description || '') + '</p>' +
+      '<p>' + esc(metaDesc.visibleText(row.description)) + '</p>' +
       (row.event_note && String(row.description || '').indexOf(row.event_note) === -1 ? '<p data-event-note="1">' + esc(row.event_note) + '</p>' : '') +
       require('./lib/stated-profile').extraFacts(row) +
       '<p>Location: ' + esc(loc || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +

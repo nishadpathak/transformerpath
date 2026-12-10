@@ -798,11 +798,20 @@ function renderIntel(html) {
     const badges = [langBadge, cls, ev, newBadge].filter(Boolean).join(' ');
     const val = it.value ? `<span class="val">${esc(it.value)}</span> · ` : '';
     const src = it.src ? `<span class="src">${esc(it.src)}</span>` : '';
-    const url = it.url || '#';
+    /* Some archive items were recorded without a source URL. Never emit a
+     * dead href="#": the title renders as plain text and the meta line
+     * says the source link was not recorded. No invented source. */
+    const url = /^https?:\/\//i.test(it.url || '') ? it.url : '';
+    const title = url
+      ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(it.title)}</a>`
+      : esc(it.title);
+    const share = url
+      ? `<a class="tp-li-share-inline" data-linkedin-share data-url="${esc(url)}" href="${esc('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url))}" rel="noopener" title="Share this item on LinkedIn">LinkedIn</a>`
+      : '<span class="src">source link not recorded</span>';
     return `<div class="card">
-      <div class="card-title"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(it.title)}</a> ${badges}</div>
+      <div class="card-title">${title} ${badges}</div>
       <div class="card-snippet">${esc(it.snippet)}</div>
-      <div class="card-meta">${val}${src}<a class="tp-li-share-inline" data-linkedin-share data-url="${esc(url)}" href="${esc('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url))}" rel="noopener" title="Share this item on LinkedIn">LinkedIn</a></div>
+      <div class="card-meta">${val}${src}${share}</div>
     </div>`;
   }
 
@@ -899,7 +908,7 @@ function renderIntel(html) {
         const rows = FACTORIES.map(f => `<tr>
           <td><span class="dot ${esc(f.color || '')}"></span><strong>${esc(f.name)}</strong></td>
           <td>${esc(f.loc || '')}</td><td>${esc(f.backer || '')}</td><td>${esc(f.cap || '')}</td>
-          <td>${esc(f.status || '')}</td><td><a class="plain" href="${esc(f.src || '#')}" target="_blank" rel="noopener">source</a></td></tr>`).join('');
+          <td>${esc(f.status || '')}</td><td>${/^https?:\/\//i.test(f.src || '') ? `<a class="plain" href="${esc(f.src)}" target="_blank" rel="noopener">source</a>` : '<span class="src">not recorded</span>'}</td></tr>`).join('');
         const facHtml = regionHead('New / Expanding Transformer Factories') + `
           <div class="table-wrap"><table class="factory-grid"><thead><tr><th scope="col">Project</th><th scope="col">Location</th><th scope="col">Backer</th><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">Src</th></tr></thead><tbody>${rows}</tbody></table></div>`;
         html = injectById(html, 'panel-factories', facHtml);
@@ -914,7 +923,7 @@ function renderIntel(html) {
         const rows = PIPELINE.map(p => `<tr>
           <td><strong>${esc(p.project)}</strong></td><td>${esc(p.buyer || '')}</td><td>${esc(p.scope || '')}</td>
           <td>${esc(p.expected || '')}</td><td>${esc(p.status || '')}</td>
-          <td><a class="plain" href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.src || 'source')}</a></td></tr>`).join('');
+          <td>${/^https?:\/\//i.test(p.url || '') ? `<a class="plain" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src || 'source')}</a>` : `<span class="src">${esc(p.src || 'not recorded')}</span>`}</td></tr>`).join('');
         const pipHtml = regionHead('Pre-Award Pipeline — tenders & expected awards to chase') + `
           <div class="table-wrap"><table class="factory-grid"><thead><tr><th scope="col">Project</th><th scope="col">Buyer</th><th scope="col">Scope</th><th scope="col">Expected</th><th scope="col">Status</th><th scope="col">Src</th></tr></thead><tbody>${rows}</tbody></table></div>`;
         html = injectById(html, 'panel-pipeline', pipHtml);

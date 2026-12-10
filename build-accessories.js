@@ -22,6 +22,7 @@ const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 const { directoryBadge, scrubLegacyLabels } = require('./lib/provenance-badge');
 const listingRichness = require('./lib/listing-richness');
+const metaDesc = require('./lib/meta-description');
 function slugify(s) {
   const base = String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/&/g, 'and').replace(/['’´]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
   if (base) return base;
@@ -97,7 +98,7 @@ function page(s) {
   const evidenceUrl = listingRichness.accessoryEvidenceUrl(s);
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + esc(s.name) + ' — Transformer Accessories Supplier | TransformerPath</title>' +
-    '<meta name="description" content="' + esc(s.name) + ' — ' + esc((s.categories || []).join(', ')) + ' transformer accessories/supplier (' + esc(loc) + '). ' + esc((s.description || '').slice(0, 140)) + '">' +
+    '<meta name="description" content="' + esc(metaDesc.metaDescription('', metaDesc.profileFallback({ name: s.name, category: ((s.categories || []).slice(0, 2).join(', ') || 'transformer accessories') + ' supplier listing', city: s.city, country: s.country, tail: metaDesc.isPlaceholder(s.description) ? undefined : String(s.description).slice(0, 110) }))) + '">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath">' +
     '<meta property="og:title" content="' + esc(s.name) + ' — Transformer Accessories Supplier"><meta property="og:url" content="' + url + '">' +

@@ -73,8 +73,8 @@ function page(opts) {
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark">\n<head>\n'
     + '<meta charset="UTF-8">\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-    + '<title>' + opts.title + '</title>\n'
-    + '<meta name="description" content="' + opts.description + '">\n'
+    + '<title>' + esc(opts.title) + '</title>\n'
+    + '<meta name="description" content="' + esc(opts.description) + '">\n'
     + '<meta name="robots" content="noindex,follow">\n'
     + '<link rel="canonical" href="' + opts.canonical + '">\n'
     + '<link rel="stylesheet" href="/style.css?v=14">\n'
@@ -195,11 +195,13 @@ const claimIndex = claimLib.buildClaimIndex(root);
 const providerClaims = claimLib.providerOnlyClaimSlugs(root);
 fs.writeFileSync(path.join(root, 'data/claim-listing-index.json'), JSON.stringify(claimIndex, null, 2) + '\n');
 const slugs = Object.keys(claimIndex);
+const seoCatalog = require(path.join(root, 'lib/seo-catalog'));
 slugs.forEach(function (slug) {
   const row = claimIndex[slug];
+  const copy = seoCatalog.claimListingCopy('claim-listing/' + slug + '/index.html');
   const html = page({
-    title: 'Claim this listing — TransformerPath',
-    description: 'Submit a free correction claim for a TransformerPath ' + (providerClaims.has(slug) ? 'service provider' : 'manufacturer') + ' listing. Claims are reviewed manually.',
+    title: copy ? copy.title : 'Claim this listing — TransformerPath',
+    description: copy ? copy.description : 'Submit a free correction claim for a TransformerPath ' + (providerClaims.has(slug) ? 'service provider' : 'manufacturer') + ' listing. Claims are reviewed manually.',
     canonical: 'https://transformerpath.com/claim-listing/' + slug + '/',
     main: formMain({ name: row.name, slug: slug, website: row.website || '', providerOnly: providerClaims.has(slug) }),
     extra: '<script src="/claim-listing.js" defer></script>\n'

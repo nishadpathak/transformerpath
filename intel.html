@@ -1483,7 +1483,7 @@ a.plain:hover { text-decoration:underline; }
           <td>Localization push — watch for assembly investment</td><td><a class="plain" href="https://shafaq.com/en/Iraq/Iraq-signs-major-deal-to-boost-power-grid-with-locally-made-transformers" target="_blank" rel="noopener">source</a></td></tr><tr>
           <td><span class="dot amber"></span><strong>Voltamp Transformers — new Vadodara facility</strong></td>
           <td>🇮🇳 Vadodara, Gujarat, India</td><td>Voltamp Transformers Ltd</td><td>Power transformers — ~6,000 MVA Phase 1</td>
-          <td>Construction → completion July 2026</td><td><a class="plain" href="#" target="_blank" rel="noopener">source</a></td></tr><tr>
+          <td>Construction → completion July 2026</td><td><span class="src">not recorded</span></td></tr><tr>
           <td><span class="dot gold"></span><strong>Hitachi Energy — Large Power Transformer plant (Karjan, Vadodara)</strong></td>
           <td>🇮🇳 Karjan, Vadodara, Gujarat, India</td><td>Hitachi Energy (₹2,000 cr / ~$240m)</td><td>Large power transformers — HV transmission, HVDC, AI data centres</td>
           <td>Announced 12 Jun 2026 — completion FY28</td><td><a class="plain" href="https://swarajyamag.com/infrastructure/hitachi-energy-india-to-invest-rs-2000-crore-in-new-large-power-transformer-factory-in-gujarat" target="_blank" rel="noopener">source</a></td></tr><tr>
@@ -1498,7 +1498,7 @@ a.plain:hover { text-decoration:underline; }
           <td>Announced (May 2026) — billions in new factories</td><td><a class="plain" href="https://www.billionaires.africa/2026/05/26/egyptian-billionaire-ahmed-el-sewedy-meets-prime-minister-to-map-out-billions-in-new-factories-and-car-production/" target="_blank" rel="noopener">source</a></td></tr><tr>
           <td><span class="dot amber"></span><strong>PTTX — transformer-core manufacturing base (Bursa)</strong></td>
           <td>🇹🇷 Bursa, Türkiye</td><td>PTTX</td><td>~24,000 m² plant — transformer cores for power &amp; distribution transformers, all voltage levels</td>
-          <td>Set to commence operations in 2026</td><td><a class="plain" href="#" target="_blank" rel="noopener">source</a></td></tr><tr>
+          <td>Set to commence operations in 2026</td><td><span class="src">not recorded</span></td></tr><tr>
           <td><span class="dot amber"></span><strong>Astor Enerji — second factory (Ankara)</strong></td>
           <td>🇹🇷 Ankara, Türkiye</td><td>Astor Enerji ($250m)</td><td>Power transformer capacity 32,000→100,000 MVA — 240,000 m²</td>
           <td>Construction → operational 2026 (targets global top-5)</td><td><a class="plain" href="https://www.ekonomist.com.tr/makale/ikinci-fabrika-icin-250-milyon-dolar-yatirim-yapiyor-67908" target="_blank" rel="noopener">source</a></td></tr><tr>
@@ -1525,7 +1525,7 @@ a.plain:hover { text-decoration:underline; }
           <td>Construction started Nov 2025 → completion autumn 2026</td><td><a class="plain" href="https://www.hitachienergy.com/news-and-events/features/2025/11/hitachi-energy-celebrates-the-start-of-construction-of-the-transformer-factory-expansion-in-ludvika-sweden" target="_blank" rel="noopener">source</a></td></tr><tr>
           <td><span class="dot amber"></span><strong>Weidmann — new transformerboard facility (China)</strong></td>
           <td>🇨🇳 China</td><td>Weidmann Electrical Technology</td><td>High-density transformerboard (part of &gt;$220m 12-mo capex)</td>
-          <td>Construction → completion H2 2026</td><td><a class="plain" href="#" target="_blank" rel="noopener">source</a></td></tr><tr>
+          <td>Construction → completion H2 2026</td><td><span class="src">not recorded</span></td></tr><tr>
           <td><span class="dot gold"></span><strong>Weidmann — Wuhan insulation-materials base (Yangtze New Area)</strong></td>
           <td>🇨🇳 Wuhan, China</td><td>Weidmann (~$91m)</td><td>&gt;10,000 t/yr transformer insulation materials (~CNY 300m output)</td>
           <td>Construction → operational Jan 2027</td><td><a class="plain" href="https://jxj.wuhan.gov.cn/xwzx_9/whjx/202507/t20250722_2623263.html" target="_blank" rel="noopener">source</a></td></tr><tr>
@@ -2770,10 +2770,10 @@ function card(it){
     ? '<span class="cls-badge cls-CLOSED">SUBMISSIONS CLOSED</span>' : '';
   const badges = [langBadge, cls, ev, tenderBadge].filter(Boolean).join(' ');
   return `<div class="card">
-    <div class="card-title"><a href="${it.url}" target="_blank" rel="noopener">${it.title}</a> ${badges}</div>
+    <div class="card-title">${/^https?:\/\//.test(it.url||"")?`<a href="${it.url}" target="_blank" rel="noopener">${it.title}</a>`:it.title} ${badges}</div>
     <div class="card-snippet">${it.snippet}</div>
     ${evNote}
-    <div class="card-meta">${it.value?`<span class="val">${it.value}</span> · `:""}<span class="src">${it.src}</span><a class="tp-li-share-inline" data-linkedin-share data-url="${it.url}" href="#" rel="noopener" title="Share this item on LinkedIn">LinkedIn</a></div>
+    <div class="card-meta">${it.value?`<span class="val">${it.value}</span> · `:""}<span class="src">${it.src}</span>${/^https?:\/\//.test(it.url||"")?`<a class="tp-li-share-inline" data-linkedin-share data-url="${it.url}" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(it.url)}" rel="noopener" title="Share this item on LinkedIn">LinkedIn</a>`:'<span class="src">source link not recorded</span>'}</div>
   </div>`;
 }
 function renderNews(){
@@ -2811,7 +2811,7 @@ function renderFactories(){
   const rows=sorted.map(f=>`<tr>
     <td><span class="dot ${f.color}"></span><strong>${f.name}</strong></td>
     <td>${f.loc}</td><td>${f.backer}</td><td>${f.cap}</td>
-    <td>${f.status}</td><td><a class="plain" href="${f.src}" target="_blank" rel="noopener">source</a></td></tr>`).join("");
+    <td>${f.status}</td><td>${/^https?:\/\//.test(f.src||"")?`<a class="plain" href="${f.src}" target="_blank" rel="noopener">source</a>`:'<span class="src">not recorded</span>'}</td></tr>`).join("");
   document.getElementById("panel-factories").innerHTML =
     `<div class="region-h">New / Expanding Transformer Factories</div>
      <div class="table-wrap"><table class="factory-grid"><thead><tr><th>Project</th><th>Location</th><th>Backer</th><th>Capability</th><th>Status</th><th>Src</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -2826,7 +2826,7 @@ function renderPipeline(){
   const rows=sorted.map(p=>`<tr>
     <td><strong>${p.project}</strong></td><td>${p.buyer}</td><td>${p.scope}</td>
     <td>${p.expected}</td><td>${p.status}</td>
-    <td><a class="plain" href="${p.url}" target="_blank" rel="noopener">${p.src}</a></td></tr>`).join("");
+    <td>${/^https?:\/\//.test(p.url||"")?`<a class="plain" href="${p.url}" target="_blank" rel="noopener">${p.src}</a>`:`<span class="src">${p.src||"not recorded"}</span>`}</td></tr>`).join("");
   document.getElementById("panel-pipeline").innerHTML =
     `<div class="region-h">Pre-Award Pipeline \u2014 tenders & expected awards to chase</div>
      <div class="table-wrap"><table class="factory-grid"><thead><tr><th>Project</th><th>Buyer</th><th>Scope</th><th>Expected</th><th>Status</th><th>Src</th></tr></thead><tbody>${rows}</tbody></table></div>`;
