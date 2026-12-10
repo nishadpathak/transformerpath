@@ -187,7 +187,7 @@
     </section>
 
     <!-- ===== TECHNICAL SPECIFICATION & SCHEDULE BUILDER (TRACK 1) ===== -->
-    <div class="card" style="margin-bottom:32px; border:1px solid rgba(245,166,35,.35); background:linear-gradient(180deg, rgba(13,27,46,.95) 0%, rgba(13,27,46,.8) 100%);">
+    <div id="equipment-specifier" class="card" style="margin-bottom:32px; border:1px solid rgba(245,166,35,.35); background:linear-gradient(180deg, rgba(13,27,46,.95) 0%, rgba(13,27,46,.8) 100%);">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
         <div>
           <span style="font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--amber); background:rgba(245,166,35,.15); padding:3px 8px; border-radius:6px; border:1px solid rgba(245,166,35,.3);">⚡ Specifier Tool</span>
@@ -377,6 +377,7 @@
           <legend style="font-weight:700;color:var(--ink);padding:0 6px">Request path</legend>
           <label style="display:block;margin:0 0 8px"><input type="radio" name="request_path" value="equipment" checked> New or listed equipment</label>
           <label style="display:block;margin:0 0 8px"><input type="radio" name="request_path" value="part_or_surplus"> Part or surplus unit (not in a public stock list)</label>
+          <label style="display:block;margin:0 0 8px"><input id="request-repair" type="radio" name="request_path" value="repair"> Repair, testing or field service</label>
           <p id="partPathNote" hidden style="font-size:.82rem;color:var(--muted);margin:0 0 12px">This path uses the component categories already on this form. It is for a part or a surplus unit that is not on a public stock list. TransformerPath does not publish that unit as stock, adds no price, and takes no commission.</p>
         </fieldset>
         <div class="row">
@@ -388,6 +389,7 @@
               <option data-request-path="component">Insulation Materials</option><option data-request-path="component">Transformer Oil & Fluids</option>
               <option data-request-path="component">Radiators / Cooling</option><option data-request-path="component">Monitoring & Protection</option>
               <option data-request-path="component">Testing / Site Services</option><option data-request-path="component">Other Components</option>
+              <option data-request-path="repair" disabled hidden>Repair / Field Service</option>
             </select>
           </div>
         </div>
@@ -402,6 +404,20 @@
               <option>IEC 60076</option><option>ANSI / IEEE C57</option><option>Both</option><option>Other / client spec</option>
             </select></div>
         </div>
+        <fieldset id="repair-scope" hidden disabled style="border:1px solid var(--border);border-radius:12px;padding:14px;margin:0 0 16px;min-width:0">
+          <legend style="font-weight:700;color:var(--ink);padding:0 6px">Repair and service scope</legend>
+          <p style="font-size:.84rem;color:var(--muted);margin:0 0 12px">TransformerPath reviews this request privately. It is not posted on the public board or sent to a provider by this form. Record the scope, not operating or emergency instructions.</p>
+          <div class="row">
+            <div><label for="fld_repair_location">Where is the work needed? *</label><select id="fld_repair_location" required><option value="">Select…</option><option>On site</option><option>In a workshop</option><option>Either or not decided</option></select></div>
+            <div><label for="fld_repair_work">Work needed *</label><select id="fld_repair_work" required><option value="">Select…</option><option>Inspection or testing</option><option>Oil service or leak repair</option><option>Tap-changer service</option><option>Overhaul or rewind</option><option>Other or not yet confirmed</option></select></div>
+          </div>
+          <div style="margin:0 0 12px"><label for="fld_repair_outage">Outage or access window (if known)</label><input id="fld_repair_outage" maxlength="160" placeholder="Example: a 2-day outage window in January"></div>
+          <div class="row">
+            <div><label for="fld_repair_transport">Transport, lifting and insurance</label><input id="fld_repair_transport" maxlength="160" placeholder="Buyer / provider / not decided"></div>
+            <div><label for="fld_repair_oil">Oil supply or disposal</label><input id="fld_repair_oil" maxlength="160" placeholder="Buyer / provider / not applicable"></div>
+          </div>
+          <div><label for="fld_repair_testing">Testing and return-to-service report</label><input id="fld_repair_testing" maxlength="160" placeholder="Who supplies testing and records?"></div>
+        </fieldset>
         <div style="margin-bottom:16px"><label for="fld_details">Requirement Details *</label><textarea id="fld_details" rows="5" name="details" required placeholder="Specs, quantity, standards (IEC/ANSI), delivery location, timeline…"></textarea>
         </div>
         <div class="row">
@@ -453,7 +469,7 @@
           <div style="margin-bottom:16px"><label for="fld_sst_listing">Listing or certification status (UL 2877 / IEEE P3105 / OCP), with the public source</label><textarea id="fld_sst_listing" name="sst_listing_status" rows="2" placeholder="The maker’s published status and the page that states it. A marketing label is not a status."></textarea></div>
           <div style="margin-bottom:16px"><label for="fld_sst_utility">Interconnection or type-test standard the serving utility will accept</label><textarea id="fld_sst_utility" name="sst_utility_standard" rows="2" placeholder="Name the standard the serving utility has accepted, and where that is written."></textarea></div>
         </fieldset>
-        <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">Buyers submit free. Enter a rating or a voltage and a quote deadline. Use a non-confidential summary in the form. The check suggests potential suppliers; it does not forward your submission or release your contact details.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">Buyers submit free. Enter a quote deadline and, for equipment or parts, a rating or voltage. For repair, include the rating if known. Use a non-confidential summary in the form. The check suggests potential suppliers; it does not forward your submission or release your contact details.</p>
         <label style="display:block;font-weight:600;font-size:.9rem;margin:0 0 14px"><input id="fld_consent" type="checkbox" name="consent" value="yes" required> I agree that TransformerPath may send my name, work email, company, and the technical fields in this RFQ to at most 5 matched suppliers so they can respond to this request. This disclosure is to those suppliers, not a processor relationship. I can withdraw consent, and further sends will stop.</label>
         <p id="rfqFormError" role="alert" style="display:none;color:#b91c1c;font-size:.88rem;margin:0 0 12px"></p>
         <button class="btn btn-amber" type="submit" style="width:100%">Submit RFQ →</button>
@@ -700,7 +716,7 @@
   var f=document.querySelector('form[name="rfq"]'),r=document.getElementById("fld_ref");
   var result=document.getElementById("rfqResult");
   function ref(){ if(!r.value){ var d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0"),h=String(d.getHours()).padStart(2,"0"),mi=String(d.getMinutes()).padStart(2,"0"),s=String(d.getSeconds()).padStart(2,"0"),rand=Math.floor(1000+Math.random()*9000); r.value="RFQ TP-"+y+m+day+"-"+h+mi+s+"-"+rand; } return r.value; }
-  function val(id){ var e=document.getElementById(id); return e?e.value:''; }
+  function val(id){ var e=document.getElementById(id); return e && !e.disabled && !e.closest('fieldset[disabled]') ? e.value : ''; }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function rfqPayload(){
     return {
@@ -753,29 +769,55 @@
   var pathNote=document.getElementById('partPathNote');
   var categoryEl=document.getElementById('fld_category');
   function requestPath(){ var picked=f.querySelector('input[name="request_path"]:checked'); return picked?picked.value:'equipment'; }
+  var repairScope=document.getElementById('repair-scope');
+  var repairPick=document.getElementById('request-repair');
+  var locationLabel=document.querySelector('label[for="fld_country"]');
+  var locationField=document.getElementById('fld_country');
+  function repairDetails(){
+    var details=val('fld_details');
+    if(requestPath()!=='repair') return details;
+    var lines=[['Work location','fld_repair_location'], ['Work needed','fld_repair_work'], ['Outage or access window','fld_repair_outage'], ['Transport, lifting and insurance','fld_repair_transport'], ['Oil supply or disposal','fld_repair_oil'], ['Testing and return-to-service report','fld_repair_testing']].map(function(field){
+      var value=val(field[1]).replace(/\s+/g,' ').trim();
+      return value ? field[0]+': '+value : '';
+    }).filter(Boolean);
+    return details + '\n\nRepair and service scope\n' + lines.join('\n');
+  }
   function applyPath(){
-    var path=requestPath();
+    var path=requestPath(), isRepair=path==='repair';
     if(pathNote) pathNote.hidden=path!=='part_or_surplus';
+    if(repairScope){ repairScope.hidden=!isRepair; repairScope.disabled=!isRepair; }
+    if(locationLabel) locationLabel.textContent=isRepair ? 'Equipment location country *' : 'Country *';
+    if(locationField) locationField.placeholder=isRepair ? 'Country where the equipment is located' : 'Delivery country';
+    ['equipment-specifier','factory-slot','sst-800v','sst-800v-record'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){ el.hidden=isRepair; if(el.tagName==='FIELDSET') el.disabled=isRepair; }
+    });
     if(!categoryEl) return;
     Array.prototype.forEach.call(categoryEl.options, function(opt){
       var mark=opt.getAttribute('data-request-path');
-      var keep=path!=='part_or_surplus' || mark==='component' || opt.value==='';
+      var keep=opt.value==='' || (isRepair ? mark==='repair' : mark!=='repair' && (path!=='part_or_surplus' || mark==='component'));
       opt.disabled=!keep;
       opt.hidden=!!mark && !keep;
     });
     var selected=categoryEl.options[categoryEl.selectedIndex];
-    if(selected && selected.disabled) categoryEl.value='';
+    if(isRepair) categoryEl.value='Repair / Field Service';
+    else if(selected && selected.disabled) categoryEl.value='';
   }
   f.addEventListener('change', function(ev){ if(ev.target && ev.target.name==='request_path') applyPath(); });
+  if(repairPick && new URLSearchParams(window.location.search).get('request')==='repair') repairPick.checked=true;
   applyPath();
+  var repairStored=false, repairPending=false;
   f.addEventListener("submit",function(e){
     e.preventDefault();
+    if(repairStored || repairPending) return;
+    var isRepair=requestPath()==='repair';
     var err=document.getElementById('rfqFormError');
     if(!f.checkValidity()){ f.reportValidity(); return; }
     var rating=val('fld_rating'), voltage=val('fld_voltage'), deadline=val('fld_deadline');
     var hasNumber=window.TPRfqLeads && (TPRfqLeads.mvaNumber(rating)>0 || TPRfqLeads.kvNumber(voltage)>0);
     var problems=[];
-    if(!hasNumber) problems.push('Enter a rating in MVA or kVA, or a voltage in kV.');
+    if(!isRepair && !hasNumber) problems.push('Enter a rating in MVA or kVA, or a voltage in kV.');
+    if(isRepair && (!val('fld_details').trim() || !val('fld_country').trim())) problems.push('Enter the equipment location and a short repair summary.');
     if(window.TPRfqLeads){
       TPRfqLeads.dateErrors(deadline, val('fld_delivery_by'), new Date()).forEach(function(reason){
         problems.push(reason.charAt(0).toUpperCase() + reason.slice(1) + '.');
@@ -791,6 +833,7 @@
     var request = rfqPayload();
     var dest = val('fld_dest');
     var data=new FormData(f);
+    if(isRepair){ data.set('details',repairDetails()); repairPending=true; }
     var button=f.querySelector('button[type="submit"]');
     if(button) button.disabled=true;
     var stored=fetch('/', {
@@ -803,7 +846,7 @@
         name: val('fld_name'), company: val('fld_company'), email: val('fld_email'),
         country: val('fld_country'), category: val('fld_category'), quantity: val('fld_qty'),
         rating: val('fld_rating'), voltage: val('fld_voltage'), standard: val('fld_standard'),
-        details: val('fld_details'), deadline: val('fld_deadline'), delivery_by: val('fld_delivery_by'), budget: val('fld_budget'),
+        details: repairDetails(), deadline: val('fld_deadline'), delivery_by: val('fld_delivery_by'), budget: val('fld_budget'),
         destination: val('fld_dest'), supplier_shortlist: val('fld_supplier_shortlist'), request_path: requestPath(),
         slot_confirmed: val('fld_slot_confirmed'), slot_confirmed_on: val('fld_slot_confirmed_on'),
         slot_reference: val('fld_slot_reference'), spec_freeze_date: val('fld_spec_freeze'),
@@ -825,6 +868,16 @@
       body: JSON.stringify(request)
     }).then(function(r){ return r.json(); }).catch(function(){ return { qualified: false, reasons: ['The automatic check did not complete.'] }; }); }
     stored.then(function(){
+      if(isRepair){
+        repairStored=true;
+        f.hidden=true;
+        result.innerHTML='<p id="repair-stored" tabindex="-1"><strong>Repair request stored for private review.</strong> Save your RFQ reference: <b>'+esc(reference)+'</b>. No provider was contacted by this form.</p>';
+        result.style.display='block';
+        var repairReceipt=document.getElementById('repair-stored'); if(repairReceipt) repairReceipt.focus();
+        try { if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', {}); } catch(_telemetryError) {}
+        notifyInbox();
+        return;
+      }
       if(window.TP && window.TP.saveRfq) {
         try { Promise.resolve(window.TP.saveRfq(accountRecord)).catch(function(){}); } catch(_accountError) {}
       }
@@ -834,7 +887,7 @@
     }, function(){
       if(err){ err.style.display='block'; err.textContent='RFQ storage was not confirmed. No supplier was contacted by this form. If the problem persists, email hello@transformerpath.com.'; }
       result.style.display='none';
-    }).finally(function(){ if(button) button.disabled=false; });
+    }).finally(function(){ repairPending=false; if(button) button.disabled=repairStored; });
   });
 })();
 </script>

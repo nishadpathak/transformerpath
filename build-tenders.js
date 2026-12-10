@@ -396,7 +396,38 @@ function closeLabel(t) {
 function jsonLdScript(node) {
   return '<script type="application/ld+json">' + JSON.stringify(node).replace(/</g, '\\u003c') + '</script>';
 }
-function webpageNode(t, url) {
+function externalSourceUrl(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return /^https?:$/.test(url.protocol) && !url.username && !url.password ? url.href : '';
+  } catch (e) { return ''; }
+}
+function officialTenderUrl(t) {
+  const url = externalSourceUrl(t.official_procurement_url);
+  return url && url.startsWith('https://') && !new URL(url).port && isOfficialProcurementUrl(url) ? url : '';
+}
+function tenderSubmission(t, officialUrl) {
+  const open = !t.open_withheld && (t.status === 'OPEN' || t.status === 'CLOSING_SOON');
+  const officialLink = (label, style) => '<a class="btn ' + style + '" href="' + esc(officialUrl) +
+    '" target="_blank" rel="noopener" data-track="tender_notice_opened" data-track-placement="detail">' + label + '</a>';
+  const action = !officialUrl ?
+    '<p class="lead">No verified official tender link is available. Do not use TransformerPath to submit a bid.</p>' :
+    (open ? '<p class="lead">Check the buyer’s documents, deadline and submission instructions. TransformerPath does not accept bids.</p>' +
+      officialLink('Open official tender', 'btn-amber') :
+      '<p class="lead">This record is not listed as open. Check the official record for any updates.</p>' +
+      officialLink('View official record', 'btn-outline'));
+  return '<section class="card" id="tender-submission" aria-labelledby="tender-submission-heading" style="padding:16px 18px;margin:0 0 18px">' +
+    '<h2 id="tender-submission-heading" style="font-size:1.1rem;color:var(--ink);margin:0 0 6px">' +
+    (officialUrl && open ? 'How to bid' : 'Official tender record') + '</h2>' + action + '</section>';
+}
+function tenderSourcing(slug) {
+  return '<section id="buyer-sourcing" aria-labelledby="buyer-sourcing-heading" style="margin-top:24px">' +
+    '<h2 id="buyer-sourcing-heading" style="font-size:1rem;color:var(--ink);margin:0 0 6px">Separate buyer sourcing</h2>' +
+    '<p class="lead">For a purchasing requirement of your own, send it privately to TransformerPath for review. This does not submit a bid to the tender buyer.</p>' +
+    '<a class="btn btn-outline btn-sm" href="../../rfq.html" data-track="rfq_started" data-track-tender="' + esc(slug) +
+    '">Request buyer sourcing help</a></section>';
+}
+function webpageNode(t, url, officialUrl) {
   const node = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -406,7 +437,7 @@ function webpageNode(t, url) {
     isPartOf: 'https://transformerpath.com/tenders.html'
   };
   if (t.summary) node.description = t.summary;
-  if (isOfficialProcurementUrl(t.official_procurement_url)) node.significantLink = t.official_procurement_url;
+  if (officialUrl) node.significantLink = officialUrl;
   return node;
 }
 function tenderPage(t) {
@@ -414,10 +445,11 @@ function tenderPage(t) {
   const url = 'https://transformerpath.com/tenders/' + slug + '/';
   const closed = t.status === 'CLOSED';
   const projLink = t.project_slug ? '<a href="../../projects/' + esc(t.project_slug) + '/" style="color:var(--accent)">' + esc(t.full_title || t.title) + '</a>' : esc(t.full_title || t.title);
-  const linkText = esc(t.source || 'Official notice');
-  const srcLinks = (t.source_urls || []).filter(Boolean).map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener"' +
-    (u === t.official_procurement_url && isOfficialProcurementUrl(u) ? ' data-track="tender_notice_opened" data-track-placement="detail"' : '') +
-    ' style="color:var(--accent)">' + linkText + '</a>').join(' · ') || '—';
+  const officialUrl = officialTenderUrl(t);
+  const isOpen = !t.open_withheld && (t.status === 'OPEN' || t.status === 'CLOSING_SOON');
+  const srcLinks = (t.source_urls || []).map(externalSourceUrl).filter((u) => u && u !== officialUrl)
+    .map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="color:var(--accent)">' +
+      esc(t.source || 'Supporting source') + '</a>').join(' · ');
   const scopeBadge = { CONFIRMED: '<span class="cls-badge cls-CONFIRMED">CONFIRMED</span>', INFERRED: '<span class="cls-badge cls-INFERRED">INFERRED</span>', UNKNOWN: '<span class="cls-badge cls-UNKNOWN">UNKNOWN</span>' }[t.transformer_scope] || '';
   const statusNote = (T_STATUS_LEGEND[t.status] || '') + (t.open_withheld ? ' This record is not shown as open because the linked source is not a verified official procurement portal.' : '');
   const rows = [
@@ -439,7 +471,7 @@ function tenderPage(t) {
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="' + esc(t.title) + ' — Transformer Tender"><meta property="og:url" content="' + url + '">' +
     '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="' + (closed ? 'noindex,follow' : 'index,follow') + '"><meta name="theme-color" content="#0d1b2e">' +
-    jsonLdScript(webpageNode(t, url)) +
+    jsonLdScript(webpageNode(t, url, officialUrl)) +
     '<link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg"><link rel="icon" href="../../brand/favicon.ico" sizes="any"><link rel="stylesheet" href="../../style.css?v=13"><style>' +
     '.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 80px}.c-wrap h1{font-size:1.7rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem}.cw-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:var(--muted);margin:8px 0 16px}.cw-meta b{color:var(--text)}table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}.cls-badge{display:inline-block;font-weight:700;font-size:.66rem;letter-spacing:.05em;padding:1px 7px;border-radius:8px;text-transform:uppercase}.cls-CONFIRMED{background:#14351f;color:#4ade80;border:1px solid rgba(74,222,128,.35)}.cls-INFERRED{background:#12283f;color:#60a5fa;border:1px solid rgba(96,165,250,.35)}.cls-UNKNOWN{background:#1d2330;color:#9fb0c4;border:1px solid rgba(159,176,196,.35)}.closed-banner{background:#2a1a13;color:#fb923c;border:1px solid rgba(251,146,60,.45);border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 14px}</style><link rel="stylesheet" href="../../tp-nav.css?v=14">\n</head><body>\n' +
     HEAD + '\n<main class="c-wrap">' +
@@ -448,11 +480,11 @@ function tenderPage(t) {
     '<h1>' + esc(t.title) + ' <button class="follow-btn" data-follow-type="tender" data-follow-subject="' + esc(t.title) + '" data-follow-label="' + esc(t.title) + '" title="Follow this tender in My TransformerPath">Follow</button></h1>' +
     '<p class="lead">' + (t.summary ? esc(t.summary) : ((/^[aeiou]/i.test(t.statusLabel || '') ? 'An ' : 'A ') + esc(String(t.statusLabel || '').toLowerCase()) + ' transformer-relevant procurement opportunity, tracked as an entity (not an article) by TransformerPath. Derived from public, source-backed signals; never fabricated.')) + '</p>' +
     '<div class="cw-meta"><span><b>Status</b> ' + esc(t.statusLabel) + '</span><span><b>Country</b> ' + esc(t.country || '—') + '</span>' + (t.voltage ? '<span><b>Voltage</b> ' + esc(t.voltage) + '</span>' : '') + '<span><b>Scope</b> ' + esc(t.transformer_scope) + '</span></div>' +
+    tenderSubmission(t, officialUrl) +
     '<table>' + rows + '</table>' +
     (t.project_slug ? '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Related project</h2><p>' + projLink + '</p>' : '') +
-    '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Official source</h2><p>' + srcLinks + '</p>' +
-    '<div class="card" style="background:rgba(245,166,35,.06);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px"><b style="color:var(--text)">Supply this requirement</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a transformer requirement and TransformerPath will match it against the relevant manufacturing base.</p>' +
-    '<a class="btn btn-amber" href="../../rfq.html" data-track="rfq_started" data-track-tender="' + esc(slug) + '">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../../list-company.html" data-track="supplier_claim_started" data-track-tender="' + esc(slug) + '">Are you a supplier? Get Verified →</a></div>' +
+    (srcLinks ? '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Supporting sources</h2><p>' + srcLinks + '</p>' : '') +
+    (officialUrl && isOpen ? tenderSourcing(slug) : '') +
     '<p style="font-size:.78rem;color:var(--muted);margin-top:16px">Tender metadata is public and source-tracked; TransformerPath does not republish restricted procurement documentation. Status and details may change — verify against the official procurement source.</p>' +
     '</main>\n' + FOOT + '\n<script src="../../analytics.js" defer></script>\n<script src="../../follow-button.js" defer></script>\n</body>\n</html>';
 }
