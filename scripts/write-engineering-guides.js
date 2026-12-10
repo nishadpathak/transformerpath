@@ -102,17 +102,28 @@ function page(slug, md, related) {
     .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(info.title) + '">')
     .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(info.description) + '">')
     .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + canonical + '">');
+  const sections = {
+    'transformer-inquiry': 'specification-evidence.inc',
+    'vector-group-and-paralleling': 'simultaneous-winding-duty.inc',
+  };
+  const section = sections[slug] ? fs.readFileSync(path.join(SRC, sections[slug]), 'utf8') : '';
+  const pageHead = slug === 'transformer-inquiry'
+    ? head.replace('</head>', '  <link rel="stylesheet" href="/guides/transformer-inquiry/specification-evidence.css?v=1">\n  <script src="/guides/transformer-inquiry/specification-evidence.js?v=1" defer></script>\n</head>')
+    : head;
+  const jump = slug === 'transformer-inquiry'
+    ? '<p><a href="#specification-evidence">Fill or print the engineering specification evidence record →</a></p>\n'
+    : '';
   const relatedHtml = related.map(function (item) {
     return '<li><a href="/guides/' + item.slug + '/">' + esc(item.title) + '</a></li>';
   }).join('\n');
-  return head +
+  return pageHead +
     '<section class="hero" style="padding:48px 0 28px"><div class="container">' +
     '<p style="margin:0 0 8px"><a href="/guides/" style="color:var(--accent);font-weight:700">Practical guides</a></p>' +
     '<h1 style="font-size:2.05rem">' + esc(info.title) + '</h1>' +
     '<p>' + esc(info.description) + '</p></div></section>\n' +
     '<main id="main" class="guide-wrap">\n' +
     '<p class="guide-note"><strong>Engineering practice, not a certification.</strong> This page states established practice and names the public standards to obtain. It does not certify a product, a factory, or a supplier, and it is not a test report. Use the edition named in the contract. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>\n' +
-    renderBody(md) + '\n' +
+    jump + renderBody(md) + '\n' + section + '\n' +
     '<h2>Other guides</h2>\n<ul>\n' + relatedHtml + '\n</ul>\n' +
     '</main>\n' + FOOTER;
 }

@@ -65,6 +65,8 @@
 .evidence-case blockquote{margin:12px 0 0;padding-left:12px;border-left:3px solid var(--border);overflow-wrap:anywhere}
 </style>
 <script src="/consent.js" defer></script>
+<link rel="stylesheet" href="/learn/repair-path/evidence-records.css">
+<script defer src="/learn/repair-path/evidence-records.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -160,7 +162,7 @@
 <main id="main" class="guide-wrap" tabindex="-1">
 <p class="guide-note"><strong>Self-study notes.</strong> This is a reading and reporting guide, not a test procedure, technical acceptance decision or permission to energize. Test selection, any limits and the operating decision belong to authorized teams using the unit-specific approved documents and the editions named in the contract.</p>
 <nav class="guide-card diagnostic-jump" aria-label="Module 3 sections">
-  <a href="#field-diagnostics-visuals">Videos and 3D</a> · <a href="#seven-diagnostic-tests">Seven diagnostic tests</a> · <a href="#diagnostic-reporting-checklist">Reporting checklist</a> · <a href="#worked-evidence-reviews">Worked evidence reviews</a> · <a href="#advanced-diagnostic-review">Advanced review and handover</a>
+  <a href="#field-diagnostics-visuals">Videos and 3D</a> · <a href="#seven-diagnostic-tests">Seven diagnostic tests</a> · <a href="#diagnostic-reporting-checklist">Reporting checklist</a> · <a href="#worked-evidence-reviews">Worked evidence reviews</a> · <a href="#advanced-diagnostic-review">Advanced review and handover</a> · <a href="#energisation-event-review">Trip evidence case</a>
 </nav>
 <p>The factory report in <a href="/engineer-track/module-2.html">Module 2</a> gives you a baseline, not a site release. The aim here is to decide whether two records are comparable and to document what remains open after transport, assembly or service work. IEEE C57.152-2025 is a field diagnostic guide for liquid-filled power transformers, regulators and reactors; it does not make every test below mandatory. IEC 60076-18 specifies frequency-response measurement and equipment, not a universal pass threshold. Apply the approved scope and the original equipment manufacturer (OEM) instructions for the actual unit.</p>
 <h2>Start with the asset and its records</h2>
@@ -424,6 +426,9 @@
   <p>Use the existing <a href="#diagnostic-reporting-checklist">diagnostic report checklist and blank worksheet</a> to apply this structure to an authorized evidence pack.</p>
 </section>
 
+
+
+
 <h2>Check your reading</h2>
 <ol>
   <li>Can you compare two winding resistance readings on different taps without accounting for the different configuration?</li>
@@ -451,6 +456,26 @@
 <li><a href="/engineer-track.html">Engineer Track</a></li>
 </ul>
 </main>
+<aside class="container" aria-label="Optional event evidence worksheet">
+<section class="tp-service-record" id="energisation-event-review" aria-labelledby="energisation-event-review-title" data-service-record>
+<h2 id="energisation-event-review-title">Energisation trip: event evidence handover</h2>
+<p><strong>Fictional training event:</strong> The operator log records a close command at 08:41:13 local time. A relay summary records a differential element assertion at 08:41:14 on an unverified clock. The complete waveform and breaker position feedback are absent. A separate note labels it “inrush” but cites no evidence.</p>
+<p>Capture what exists, identify what is missing, and preserve original records securely. Ask the protection engineer to establish time alignment and review the complete event; this record provides no settings, fault decision or permission to reclose. Background: <a href="https://www.gevernova.com/grid-solutions/multilin/journals/issues/pcj_2007-08.pdf#page=72">GE Vernova discussion of energisation-event evidence</a>.</p>
+<details data-no-record-print><summary>Review the worked answer</summary><p>The two logs alone do not establish alignment, breaker movement or the cause of the trip. Retain both originals. Request the archived relay event and waveform, sequence-of-events record with clock basis, switch position feedback and applicable configuration revision. Keep the cause unresolved and refer the authorized disposition to the protection engineer.</p></details>
+<p class="tp-record-privacy">Entries are not submitted or saved by this worksheet. Use internal record references rather than uploading reports. Keep any printed or PDF copy in your approved records system.</p>
+  <div class="tp-record-grid">
+    <label>Asset, breaker and relay identifiers<input type="text" autocomplete="off"></label>
+    <label>Event reference, timestamp, time zone and clock basis<input type="text" autocomplete="off"></label>
+    <label>Relay report, asserted flags and waveform reference or missing<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Command vs position feedback and switching sequence<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Configuration revision and known recent changes<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Observed facts versus unresolved cause<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Evidence request, next owner and due point<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Protection engineer handover / receipt reference<textarea rows="2" autocomplete="off"></textarea></label>
+  </div>
+<button type="button" data-print-service-record hidden>Print this record / Save as PDF</button>
+</section>
+</aside>
 <footer>
   <div class="container">
     <div class="cols">

@@ -5,6 +5,7 @@
  */
 'use strict';
 const fs = require('fs');
+const buyerEvidence = require('./lib/buyer-evidence-records');
 const outreach = require('./lib/directory-outreach');
 const eventBadges = require('./event-badges');
 const STATED = JSON.parse(fs.readFileSync('data/stated-profiles.json', 'utf8'));
@@ -88,10 +89,12 @@ function hub(section, rows) {
     '<link rel="canonical" href="https://transformerpath.com/' + section.hub + '">' +
     '<meta name="robots" content="index,follow">' +
     '<link rel="stylesheet" href="style.css?v=14"><link rel="stylesheet" href="tp-nav.css?v=15">' +
+    (section.hub === 'recycling.html' ? buyerEvidence.assets : '') +
     '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" style="max-width:980px;margin:0 auto;padding:40px 20px 80px">' +
     '<nav style="font-size:.82rem;color:var(--muted)"><a href="directory.html">Directory</a> › ' + esc(section.title) + '</nav>' +
     '<h1>' + esc(section.title) + '</h1>' +
     '<p class="lead" style="color:var(--muted)">' + esc(section.blurb) + '</p>' +
+    (section.hub === 'recycling.html' ? buyerEvidence.evidenceRecord('disposal-evidence') : '') +
     '<p style="font-weight:800;color:var(--accent)">' + rows.length + ' listings</p>' +
     cards +
     '</main>\n' + FOOT + '\n<script>window.__TP_SECTION__=' + embedded + ';</script>\n</body></html>\n';

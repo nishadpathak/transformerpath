@@ -1,0 +1,77 @@
+/* Shared controls for the repair evidence records. No layout changes outside a record. */
+.tp-service-record {
+  margin: 1.75rem 0;
+  padding: clamp(.9rem, 3vw, 1.4rem);
+  border: 1px solid var(--border, #657181);
+  border-radius: .7rem;
+  background: var(--card, transparent);
+  color: var(--ink, inherit);
+  overflow-wrap: anywhere;
+  scroll-margin-top: 6rem;
+}
+.tp-service-record h2:first-child { margin-top: 0; }
+.tp-service-record h3 { margin-top: .8rem; }
+.tp-service-record .tp-record-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem 1rem;
+}
+.tp-service-record fieldset { border: 1px solid var(--border, #657181); border-radius: .45rem; padding: .75rem; margin: .7rem 0; min-width: 0; }
+.tp-service-record legend { padding-inline: .25rem; font-weight: 700; }
+.tp-service-record label { display: grid; align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; min-width: 0; }
+.tp-service-record input,
+.tp-service-record textarea,
+.tp-service-record select {
+  box-sizing: border-box;
+  color: var(--ink, inherit);
+  background: var(--bg, transparent);
+  border: 1px solid var(--border, #657181);
+  border-radius: .35rem;
+  padding: .45rem .6rem;
+  font: inherit;
+  font-weight: 400;
+  min-width: 0;
+  width: 100%;
+}
+.tp-service-record textarea { resize: vertical; }
+.tp-service-record button {
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  color: #14120a;
+  background: #f5a623;
+  border: 1px solid transparent;
+  border-radius: .4rem;
+  padding: .45rem .7rem;
+  cursor: pointer;
+}
+.tp-service-record :is(button, input, select, textarea, summary, a):focus-visible { outline: 2px solid var(--accent, #f5a623); outline-offset: 2px; }
+.tp-service-record output { display: block; border-left: .2rem solid var(--accent, #d5890e); margin-block: .7rem; padding-left: .65rem; }
+.tp-service-record .tp-record-privacy { font-size: .85rem; }
+.tp-service-record .tp-record-mirror { display: none; }
+@media (max-width: 620px) {
+  .tp-service-record .tp-record-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  body.tp-service-print *:not([data-tp-print-selected], [data-tp-print-selected] *, :has([data-tp-print-selected])) { display: none !important; }
+  body.tp-service-print, body.tp-service-print :has([data-tp-print-selected]):not([data-tp-print-selected] *) {
+    background: #fff !important;
+    color: #151515 !important;
+    position: static !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .tp-service-record[data-tp-print-selected] { color: #151515 !important; background: #fff !important; margin: 0; border: 0; padding: 0; font: 10pt/1.25 system-ui, sans-serif; }
+  .tp-service-record[data-tp-print-selected] :is(h2, p, li, a, output, legend, summary) { color: inherit !important; }
+  .tp-service-record[data-tp-print-selected] h2 { font-size: 15pt; }
+  .tp-service-record[data-tp-print-selected] p { margin: .25rem 0 .4rem; line-height: 1.25; }
+  .tp-service-record[data-tp-print-selected] .tp-record-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .7rem; }
+  .tp-service-record[data-tp-print-selected] fieldset { padding: .35rem; margin: .4rem 0; break-inside: avoid; }
+  .tp-service-record[data-tp-print-selected] label { break-inside: avoid; font-size: 9pt; }
+  .tp-service-record[data-tp-print-selected] :is(button, input, textarea, select, [data-no-record-print]) { display: none !important; }
+  .tp-service-record[data-tp-print-selected] .tp-record-mirror { display: block; min-height: 1.1em; border-bottom: 1px solid #777; white-space: pre-wrap; font-weight: 400; }
+}

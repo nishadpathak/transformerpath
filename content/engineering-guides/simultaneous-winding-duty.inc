@@ -1,0 +1,6 @@
+<section id="simultaneous-winding-duty" aria-labelledby="simultaneous-winding-duty-heading">
+<h2 id="simultaneous-winding-duty-heading">Three-winding loading: compare complete cases</h2>
+<p><strong>Fictional example, not operating approval.</strong> A buyer needs 24 MVA on the main secondary and 6 MVA on an externally accessible tertiary at the same time. The quote gives individual winding ratings of 30 / 25 / 10 MVA but no simultaneous-duty matrix. Those individual ratings do not establish that this combination is available, even if each stated demand is below its individual number.</p>
+<p>Ask for the supplier’s matrix row for that simultaneous case, with all winding duties identified, cooling state, duration and any operating limits. Then ask for a separate row for the contingency. If the drawing identifies the tertiary as buried, do not treat it as an external source. Leave the combination unresolved until the OEM evidence and responsible engineer’s review agree.</p>
+<p><a href="/guides/transformer-inquiry/#specification-evidence">Record the operating cases in the printable engineering specification worksheet</a> · <a href="https://webstore.iec.ch/en/publication/606">IEC 60076-8 application guide</a></p>
+</section>

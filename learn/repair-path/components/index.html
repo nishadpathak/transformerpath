@@ -9,12 +9,15 @@
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="stylesheet" href="/learn/factory-path/path.css"><link rel="stylesheet" href="/learn/field-practice/field.css">
+<link rel="stylesheet" href="/learn/repair-path/evidence-records.css">
+<script defer src="/learn/repair-path/evidence-records.js"></script>
 </head><body class="repair">
 <a class="skip-link" href="#main">Skip to the component library</a>
 <header class="top"><div class="shell top-inner"><a href="/" class="brand">Transformer<span>Path</span></a><nav class="path-links" aria-label="Learning navigation"><a href="/learn/repair-path/">← Repair Path</a><a href="/learn.html">TP Learn</a></nav></div></header>
 <main class="shell" id="main" tabindex="-1">
 <section class="field-hero" aria-labelledby="path-title"><div class="intro"><p class="eyebrow">TP Learn · Repair Path reference</p><h1 id="path-title">Transformer Component Repair Library</h1><p>Use this library to scope a service conversation, compare offers and ask for the right evidence when the work is handed back.</p><a class="button primary" href="#browse">Browse the components ↓</a></div><div class="case-tag"><p class="eyebrow">Coverage</p><strong>26 families</strong><span>5 groups · Oil-filled and dry-type</span></div></section>
 <aside class="scope" aria-label="Training scope"><strong>Scoping reference, not field instructions.</strong> A symptom does not establish a diagnosis. This guide cannot authorize work, define acceptance limits, or clear return to service. Use approved unit-specific documents and qualified teams. Not every transformer has every component.</aside>
+<p><a href="#pressure-oil-level-evidence">Pressure and oil-level handover</a> · <a href="#cooling-availability-record">Cooling-stage evidence record</a></p>
 <section class="route-panel" id="browse" aria-labelledby="browse-title"><h2 id="browse-title">Find a component family</h2><nav aria-label="Component groups"><ul class="jump"><li><a href="#active-part">Core, windings and insulation <span class="stop-mark">5</span></a></li><li><a href="#connections-taps">Bushings, terminal gear and tap changing <span class="stop-mark">5</span></a></li><li><a href="#tank-oil">Tank, seals and oil-preservation system <span class="stop-mark">5</span></a></li><li><a href="#cooling-protection">Cooling, protection and monitoring <span class="stop-mark">7</span></a></li><li><a href="#special-designs">Dry-type and design-specific accessories <span class="stop-mark">4</span></a></li></ul></nav></section>
 <section class="dossier" id="active-part" aria-labelledby="active-part-title"><h2 id="active-part-title">Core, windings and insulation</h2><details class="record-sheet" data-component><summary>Magnetic core, clamps and core earthing</summary>
   <dl class="record-lines"><div><dt>What brings it in</dt><dd>Core or clamp disturbance, noise change, or an abnormal core-earthing report.</dd></div><div><dt>Service or replacement scope</dt><dd>Workshop assessment: establish which part of the core/support system is involved. Core restoration, a new active part or unit replacement are different scopes.</dd></div><div><dt>Evidence to request</dt><dd>Unit-linked findings; condition and design disposition; agreed core and whole-unit acceptance evidence.</dd></div></dl>
@@ -69,6 +72,54 @@
   <p class="record-cue">Background sources: <a href="#source-W" aria-label="Source W: Hitachi Energy: medium and large transformer workshop scope">W</a> · <a href="#source-E" aria-label="Source E: Eaton: example site acceptance and interface evidence">E</a></p></details><details class="record-sheet" data-component><summary>Specialty, sealed and nonstandard designs</summary>
   <dl class="record-lines"><div><dt>What brings it in</dt><dd>A rectifier, furnace, traction, sealed-tank or other custom unit does not match standard parts lists.</dd></div><div><dt>Service or replacement scope</dt><dd>Use this directory only to locate the affected family, then obtain model-specific scope. Some families are absent, integrated or non-serviceable.</dd></div><div><dt>Evidence to request</dt><dd>Original design and revision, written repairability determination, parts traceability, acceptance and exclusions.</dd></div></dl>
   <p class="record-cue">Background sources: <a href="#source-W" aria-label="Source W: Hitachi Energy: medium and large transformer workshop scope">W</a> · <a href="#source-O" aria-label="Source O: Omterra: repair, refurbishment and retrofit scope">O</a></p></details><a class="button" href="#browse">Back to the component groups ↑</a></section>
+
+<section class="tp-service-record" id="pressure-oil-level-evidence" aria-labelledby="pressure-oil-level-evidence-title" data-service-record>
+<h2 id="pressure-oil-level-evidence-title">Pressure and oil-level evidence handover</h2>
+<p>Describe the observed signal separately from any suspected explanation. A low indication or a pressure event does not identify a failed gauge, conservator part or pressure device.</p>
+<p>Use existing event, drawing and inspection records. Leave confirmed findings empty until a qualified review provides a reference. This worksheet does not diagnose or tell anyone how to inspect the unit.</p>
+<p class="tp-record-privacy">Entries are not submitted or saved by this worksheet. Use internal record references rather than uploading reports. Keep any printed or PDF copy in your approved records system.</p>
+  <div class="tp-record-grid">
+    <label>Asset and device serial / tag<input type="text" autocomplete="off"></label>
+    <label>OEM drawing and revision<input type="text" autocomplete="off"></label>
+    <label>Observed signal, source and timestamp / time zone<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Recent work and relevant operating history<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Suspected explanations, clearly marked unconfirmed<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Confirmed qualified finding and document revision, or not confirmed<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Inspection report reference and reviewer<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Open request, next owner and due point<textarea rows="2" autocomplete="off"></textarea></label>
+  </div>
+<button type="button" data-print-service-record hidden>Print this record / Save as PDF</button>
+</section>
+
+<section class="tp-service-record" id="cooling-availability-record" aria-labelledby="cooling-availability-record-title" data-service-record>
+<h2 id="cooling-availability-record-title">Cooling stage availability and evidence record</h2>
+<p>Record the OEM rating by stage, and separately what the site has last verified for its fans and pumps. Do not infer an allowed load from the presence of fans or copy a nameplate maximum into an operating instruction.</p>
+<p>Record any operating limit only from the asset engineer’s separate signed record. See the <a href="https://www.reinhausen.com/fileadmin/downloadcenter/products/monitoring_systeme/discontinued_products/trafoguard_ism_and_etos_im/ba/5163667_en.pdf#page=365">Reinhausen cooling-monitoring example</a>.</p>
+<p class="tp-record-privacy">Entries are not submitted or saved by this worksheet. Use internal record references rather than uploading reports. Keep any printed or PDF copy in your approved records system.</p>
+  <div class="tp-record-grid">
+    <label>Asset / serial<input type="text" autocomplete="off" data-evidence-field="asset identity"></label>
+    <label>OEM cooling schedule reference / revision<input type="text" autocomplete="off" data-evidence-field="OEM cooling schedule"></label>
+  </div>
+  <fieldset>
+    <legend>Stage under review (use one record per stage)</legend>
+  <div class="tp-record-grid">
+    <label>Stage / cooling code<input type="text" autocomplete="off" data-evidence-field="stage"></label>
+    <label>OEM rating and reference duty<input type="text" autocomplete="off" data-evidence-field="OEM stage rating"></label>
+    <label>Last verified availability<select autocomplete="off" data-evidence-field="availability" data-stage-availability><option value="">Not recorded</option><option value="available">Verified available</option><option value="partial">Partially available</option><option value="unavailable">Unavailable</option><option value="inconclusive">Verification inconclusive</option></select></label>
+    <label>Last verification timestamp and evidence reference<input type="text" autocomplete="off" data-evidence-field="availability evidence"></label>
+    <label>Fans / pumps or affected groups and exceptions<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>System owner and next review due<input type="text" autocomplete="off" data-evidence-field="review owner / due point"></label>
+  </div>
+  </fieldset>
+  <div class="tp-record-grid">
+    <label>Operating limit only as stated in signed engineer record<textarea rows="2" autocomplete="off"></textarea></label>
+    <label>Signed operating limit status<select autocomplete="off" data-evidence-field="signed limit status" data-signed-limit><option value="">Not recorded</option><option value="documented">Documented separately</option><option value="missing">Signed record not available</option></select></label>
+    <label>Authorized engineer record / revision<input type="text" autocomplete="off" data-evidence-field="signed limit reference"></label>
+  </div>
+<output role="status" aria-live="polite" data-record-flag>Review all missing or provisional evidence with the responsible engineer.</output>
+<button type="button" data-print-service-record hidden>Print this record / Save as PDF</button>
+</section>
+
 <section class="dossier" aria-labelledby="closeout"><h2 id="closeout">Keep the closeout traceable</h2><p>Match each repaired or replaced part to the unit serial, the approved scope, the work record and the agreed validation. Track exceptions and who will resolve them. Technical validation is separate from the asset operator’s decision to return a unit to service.</p><a class="button primary" href="/learn/repair-path/#return-records">Practice with a post-repair dossier →</a></section>
 <section class="scope" aria-labelledby="learn-next" data-learning-bridge>
   <p class="eyebrow">Optional next step · Paid Learning</p>

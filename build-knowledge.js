@@ -816,11 +816,12 @@ const ARTICLES = [
     slug: 'transformer-storage', topic: 'Field Service', level: 'Beginner', minutes: 5,
     title: 'How Should a Transformer Be Stored?',
     question: 'How should a spare transformer be stored?',
-    quick: 'A stored transformer must be kept dry, clean and protected: stored on jacks or skids in a dry, ventilated, weather-protected place, with the oil level maintained, the breather kept dry/connected, the bushings covered, and desiccant replaced as needed. Periodic inspection and dielectric/DGA checks keep the spare ready, since moisture and contamination damage the insulation over time.',
+    updated: '2026-12-08',
+    quick: 'Use the manufacturer’s storage instructions for the exact unit and shipped configuration. Record its receipt condition, the designated custodian, the inspections due, and the written warranty trigger. Do not infer readiness for service from storage status.',
     sections: [
-      ['Placement', 'Store on a hard, level base (jacks/skids), under cover and away from heat and vibration; keep the tank protected and the bushings and fittings covered.'],
-      ['Oil and breather', 'Maintain the correct oil level, keep the conservator and breather functional, and replace the desiccant when it changes colour so moisture does not enter.'],
-      ['Periodic checks', 'Inspect for leaks and rust, and periodically check the oil level, moisture and dissolved gas so the spare is ready to energise at short notice.'],
+      ['Receipt and preservation', 'Record the received configuration, identification, packaging and preservation condition. Use the manufacturer’s specified environment and preservation checks for that model; an oil-filled, dry-type or gas-blanketed unit may need different arrangements.'],
+      ['Custody and warranty', 'Identify the person receiving custody, the applicable OEM instruction revision and the written contract clause that determines warranty commencement. A storage inspection does not extend a warranty.'],
+      ['Review dates and exceptions', 'Set the next review from approved OEM and contract requirements for this unit. Document departures, who must decide them and the date for follow-up. Before deployment, have the responsible team review separate acceptance and readiness evidence.'],
     ],
     refs: ['IEC 60076-1', 'IEEE C57.12.00'],
     comps: ['oil-fluids-preservation', 'tank-and-mechanical'], types: ['PT', 'DT'],
@@ -1071,6 +1072,8 @@ const ARTICLES = [
       ['Moisture in the paper', 'The paper holds most of the moisture; equilibrium curves (oil water content versus temperature) are used to estimate the paper moisture. The balance shifts with temperature, so the interpretation depends on the temperature.'],
       ['Why it matters', 'Moisture lowers the breakdown voltage, causes partial discharge and accelerates paper aging (and can release water at high temperature). Keeping the unit dry extends the insulation life.'],
     ],
+    updated: '2026-12-08',
+    evidenceRecord: ['guides/dissolved-gas-analysis/#moisture-evidence', 'Moisture worked case and evidence record'],
     refs: ['IEC 60599', 'IEEE C57.104'],
     comps: ['oil-fluids-preservation', 'protection-monitoring'], types: ['PT', 'DT'],
   },
@@ -1097,6 +1100,8 @@ const ARTICLES = [
       ['Oil and insulation tests', 'Sample the oil for DGA, breakdown voltage, moisture and acidity; test the insulation (IR, power factor, PD) and compare against the baseline.'],
       ['Electrical and protection', 'Check the tap-changer and its oil, verify the temperature and monitoring, test the protection and trips, and confirm the earthing and the settings.'],
     ],
+    updated: '2026-12-08',
+    evidenceRecord: ['learn/repair-path/components/#cooling-availability-record', 'Cooling stage availability record'],
     refs: ['IEC 60076-1', 'IEEE C57.12.90'],
     comps: ['protection-monitoring', 'oil-fluids-preservation', 'on-load-tap-changers'], types: ['PT', 'DT'],
   },
@@ -2286,10 +2291,12 @@ function articlePage(a) {
   const refs = '<h2>References</h2><p style="font-size:.85rem;color:var(--muted)">Standards are cited by edition; clause or table numbers are given only where verified. Check the current edition before contractual use.</p><ul class="krefs">' + srcList.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>';
   const ex = a.work ? '<div class="box"><b style="color:var(--accent)">Worked example</b><p style="margin-top:6px">' + esc(a.work) + '</p></div>' : '';
   const links = '<h2>Related</h2><div class="rel">' +
+    (a.evidenceRecord ? '<a class="tpill" href="/' + esc(a.evidenceRecord[0]) + '">' + esc(a.evidenceRecord[1]) + '</a>' : '') +
     (a.calc ? '<a class="tpill" href="../' + a.calc + '">' + esc(a.calcLabel || 'Calculator') + '</a>' : '') +
     (a.model ? '<a class="tpill" href="../' + a.model + '">3D model</a>' : '') +
     (a.slug === 'power-factor-test' ? '<a class="tpill" href="/engineer-track/module-3.html">Site checks and reporting</a><a class="tpill" href="https://standards.ieee.org/ieee/C57.152/7662/">IEEE C57.152-2025 field guide</a>' : '') +
     '<a class="tpill" href="../books.html">Book series</a><a class="tpill" href="../academy.html">Academy</a></div>';
+  const storageEvidence = a.slug === 'transformer-storage' ? require('./lib/buyer-evidence-records') : null;
   const sourcing = a.slug === 'pad-mounted-transformer'
     ? '<p><a href="/manufacturers/distribution-transformers/usa/">Browse U.S. distribution transformer manufacturers</a> or <a href="/rfq.html">draft a transformer RFQ</a>.</p>'
     : '';
@@ -2310,13 +2317,13 @@ function articlePage(a) {
     '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="index,follow">' +
     '<link rel="stylesheet" href="../style.css?v=' + ASSETS.css + '"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin><link rel="preconnect" href="https://www.google-analytics.com"><link rel="icon" type="image/svg+xml" href="../brand/favicon.svg">' +
     '<style>.k-wrap{max-width:800px;margin:0 auto;padding:44px 20px 90px}.k-wrap h1{font-size:1.85rem;color:var(--ink);line-height:1.2}.k-wrap .lead{color:var(--muted);font-size:1.02rem;line-height:1.6}.k-wrap h2{font-size:1.3rem;color:var(--ink);margin:30px 0 8px}.k-wrap p{color:var(--text);line-height:1.7}.ameta{display:flex;flex-wrap:wrap;gap:10px;font-size:.8rem;color:var(--muted);margin:10px 0 4px}.ameta span{padding:2px 8px;border:1px solid var(--border);border-radius:999px}.lvl,.topic{color:var(--accent);font-weight:600}.quick{background:rgba(245,166,35,.08);border:1px solid var(--accent);border-radius:10px;padding:12px 16px;margin:16px 0}.quick b{color:var(--accent)}.eq{background:var(--bg);border:1px dashed var(--accent);border-radius:8px;padding:10px 14px;margin:14px 0;font-family:monospace;font-size:.92rem}.box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:14px 0}.rel{margin:6px 0}.tpill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.74rem;color:var(--text);margin:3px 4px 3px 0}.k-wrap .toc{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 18px 10px 10px;font-size:.9rem}.k-wrap .toc ul{padding-left:18px;margin:4px 0}.k-wrap .toc a{color:var(--accent)}.method{font-size:.8rem;color:var(--muted);border-top:1px solid var(--border);margin-top:34px;padding-top:14px}</style>' + schema +
-    '<link rel="stylesheet" href="../tp-nav.css?v=' + ASSETS.css + '">\n</head>\n<body>\n' + HEAD + '\n<main class="k-wrap">' +
+    '<link rel="stylesheet" href="../tp-nav.css?v=' + ASSETS.css + '">' + (storageEvidence ? storageEvidence.assets : '') + '\n</head>\n<body>\n' + HEAD + '\n<main class="k-wrap">' +
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../knowledge.html" style="color:var(--accent)">Knowledge</a> › ' + esc(a.topic) + '</nav>' +
     '<h1>' + esc(a.title) + '</h1>' + meta +
     '<div class="quick"><b>Quick answer</b> — ' + esc(a.quick) + '</div>' +
     '<div class="toc"><b>Contents</b>' + toc(a.sections) + '</div>' +
     '<div class="lead" style="margin-top:18px">' + esc(a.question) + '</div>' +
-    body + sourcing + eq + ex + refs + links + compSec +
+    body + (storageEvidence ? storageEvidence.evidenceRecord('storage-custodian') : '') + sourcing + eq + ex + refs + links + compSec +
     '<div class="method">Technical content is prepared from engineering references, standards frameworks, manufacturer documentation and industry sources. Contractual or compliance decisions should refer to current official standards. <b>TransformerPath Technical Editorial.</b></div>' +
     (tpAff.TRIP_KNOWLEDGE[a.slug] ? tpAff.tripOffers({ slug: a.slug, place: tpAff.TRIP_KNOWLEDGE[a.slug], prefix: '../', disclosureHref: '../affiliate-disclosure.html' }) : '') +
     '<div class="box" style="text-align:center;margin-top:22px"><b style="color:var(--text)">Source transformers for this application</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 10px">Submit an RFQ or browse manufacturers and components.</p>' +

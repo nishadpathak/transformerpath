@@ -11,6 +11,7 @@
  */
 'use strict';
 const fs = require('fs');
+const buyerEvidence = require('./lib/buyer-evidence-records');
 const path = require('path');
 
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
@@ -302,12 +303,13 @@ function requestUrgentPage() {
     '.urgent-form .lead { color: var(--muted); margin: 0 0 22px; line-height: 1.5; }' +
     '.urgent-form form input[type="checkbox"], .urgent-form form input[type="radio"] { width: auto; min-width: 0; padding: 0; margin: 3px 0 0; }' +
     '.urgent-form .consent { display: flex; gap: 9px; align-items: flex-start; font-weight: 500; }' +
-    '</style>' +
+    '</style>' + buyerEvidence.assets +
     '</head><body>\n' + HEAD + '\n' +
     '<main class="urgent-form" id="main" tabindex="-1" data-lead-offer="' + leadState + '">' +
     '<nav style="font-size:.82rem;color:var(--muted);margin-bottom:12px"><a href="/rental-emergency.html" style="color:var(--accent)">Rental &amp; emergency providers</a> › Urgent replacement</nav>' +
     '<h1>Need a transformer <span style="color:var(--accent)">fast?</span></h1>' +
     '<p class="lead">Send the rating, voltages, type, and the city where it is needed. TransformerPath routes the request to matching providers.</p>' +
+    buyerEvidence.evidenceRecord('spare-deployment') +
     offer +
     '<div id="urgent-lead-offer" hidden></div>' +
     '<form name="urgent-replacement" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" id="urgentForm" class="card">' +

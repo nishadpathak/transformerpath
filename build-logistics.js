@@ -9,6 +9,7 @@
  */
 'use strict';
 const fs = require('fs');
+const buyerEvidence = require('./lib/buyer-evidence-records');
 
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
@@ -46,6 +47,7 @@ function render() {
 <link rel="stylesheet" href="style.css?v=12">
 <link rel="stylesheet" href="tp-nav.css?v=15">
 <link rel="stylesheet" href="tp-feedback.css?v=12">
+${buyerEvidence.assets}
 <style>
 .log-wrap { max-width: 1140px; margin: 0 auto; padding: 40px 20px 90px; }
 .log-head { margin-bottom: 24px; }
@@ -116,6 +118,8 @@ ${HEAD}
       <div class="lbl">Cards with a source URL and check date</div>
     </div>
   </div>
+
+  ${buyerEvidence.evidenceRecord('delivery-route')}
 
   <div class="filter-bar">
     <div class="filter-row">

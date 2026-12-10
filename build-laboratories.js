@@ -332,6 +332,8 @@ ${HEAD}
     </div>
   </div>
 
+  <p><a href="/guides/dissolved-gas-analysis/#sample-provenance">Prepare the DGA oil sample and report reference record</a> before comparing laboratory results.</p>
+
   <div class="lab-grid" id="labGrid">${initialCardsHtml}</div>
 
   <div style="background:linear-gradient(135deg, rgba(245,166,35,.10) 0%, rgba(20,37,61,.30) 100%);border:1px solid var(--accent);border-radius:14px;padding:26px;text-align:center;margin-top:40px">
