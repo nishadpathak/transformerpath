@@ -18,29 +18,29 @@ test('Pricing and Learn show individual Engineering Pro scope without claiming a
   for (const page of [pricing, learn]) {
     assert.match(page, /href="\/checkout\/\?product=learning"/);
     assert.match(page, /href="\/checkout\/\?product=engineering_pro"/);
-    assert.doesNotMatch(page, /href="\/checkout\/\?product=engineering_team"/);
+    assert.match(page, /href="\/checkout\/\?product=engineering_team"/);
     assert.match(page, /href="\/test-report-sample\.pdf"/);
   }
   assert.equal(fs.readFileSync(path.join(__dirname, '../test-report-sample.pdf')).subarray(0, 5).toString(), '%PDF-');
 });
 
-test('Planned Team scope is separate from comparison and available offers markup', () => {
-  assert.match(pricing, /there is no checkout or shared team access/);
-  assert.doesNotMatch(pricing, /<h3>Engineering Team<\/h3>|Planned scope, not available now/);
-  assert.match(learn, /Not available to purchase\. Shared team seats are not included yet/);
-  assert.doesNotMatch(pricing, /After purchase you'll receive one shared link/);
+test('Engineering Team is an available offer in comparison and schema markup', () => {
+  assert.doesNotMatch(pricing, /there is no checkout or shared team access/);
+  assert.match(pricing, /<h3>Engineering Team<\/h3>/);
+  assert.doesNotMatch(learn, /Not available to purchase\. Shared team seats are not included yet/);
+  assert.match(pricing, /up to 10 people on one shared access link/);
   const comparison = pricing.match(/<table class="cmp">[\s\S]*?<\/table>/)[0];
-  assert.doesNotMatch(comparison, /Engineering Team|Team rollout guide|Up to 10/);
+  assert.match(comparison, /Engineering Team/); assert.match(comparison, /Up to 10/); assert.doesNotMatch(comparison, /Team rollout guide/);
   for (const [row] of comparison.matchAll(/<tr>[\s\S]*?<\/tr>/g)) {
-    assert.equal([...row.matchAll(/<t[hd](?:\s|>)/g)].length, 3, 'each row matches the three comparison columns');
+    assert.equal([...row.matchAll(/<t[hd](?:\s|>)/g)].length, 4, 'each row matches the four comparison columns');
   }
   const offers = [...pricing.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
     .map((m) => JSON.parse(m[1])).find((p) => p.name === 'TransformerPath Learning Access').offers;
   assert.deepEqual(offers.offers.map(({name, price}) => ({name, price})), [
-    {name:'Learning',price:'199'}, {name:'Engineering Pro',price:'599'}
+    {name:'Learning',price:'199'}, {name:'Engineering Pro',price:'599'}, {name:'Engineering Team',price:'1999'}
   ]);
-  assert.equal(offers.highPrice, '599');
-  assert.equal(offers.offerCount, '2');
+  assert.equal(offers.highPrice, '1999');
+  assert.equal(offers.offerCount, '3');
 });
 
 test('Learn links to the existing free graded case, not a checkout or a certificate', () => {

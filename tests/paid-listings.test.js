@@ -769,7 +769,7 @@ async function main() {
   const pricingPage = fs.readFileSync('pricing.html', 'utf8');
   check('pricing learning button is the one-time link', pricingPage.indexOf('href="/checkout/?product=learning"') >= 0 && pricingPage.indexOf('href="' + paid.PAYMENT_LINKS.learning.url + '"') < 0 && paid.PAYMENT_LINKS.learning.url.indexOf('https://buy.stripe.com/') === 0 && pricingPage.indexOf('4gMbIU2lO5hj1NC5DcfYY03') < 0 && pricingPage.indexOf('Unavailable — email us to unlock') < 0);
   check('pricing engineering pro button is the existing link', pricingPage.indexOf('href="/checkout/?product=engineering_pro"') >= 0 && pricingPage.indexOf('href="' + paid.PAYMENT_LINKS.engineering_pro.url + '"') < 0);
-  check('pricing does not sell Engineering Team while seats are missing', pricingPage.indexOf('href="/checkout/?product=engineering_team"') < 0 && pricingPage.indexOf('<h3>Engineering Team</h3>') < 0 && pricingPage.indexOf('there is no checkout or shared team access') >= 0 && pricingPage.indexOf('href="' + paid.PAYMENT_LINKS.engineering_team.url + '"') < 0);
+  check('pricing sells Engineering Team through the checkout gate', pricingPage.indexOf('href="/checkout/?product=engineering_team"') >= 0 && pricingPage.indexOf('<h3>Engineering Team</h3>') >= 0 && pricingPage.indexOf('there is no checkout or shared team access') < 0 && pricingPage.indexOf('href="' + paid.PAYMENT_LINKS.engineering_team.url + '"') < 0);
   check('pricing keeps the single-payment learning line', pricingPage.indexOf('Single payment · 12 months access · no auto-renewal') >= 0);
   ['pricing.html', 'intel-pro.html', 'verified.html', 'list-company.html'].forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
