@@ -1,26 +1,34 @@
 TransformerPath DATA HEALTH REPORT
-Generated: 2026-12-06T06:19:58.399Z
-Result: PASS
-Errors: 0 | Warnings: 30
-Child gates skipped: yes
+Generated: 2026-12-10T19:53:00.821Z
+Result: FAIL
+Errors: 16 | Warnings: 30
+Child gates skipped: no
 
 ## Child gates
-  Skipped (--skip-children / TP_DATA_HEALTH_SKIP_CHILDREN=1)
+  FAIL  census-stale — exit 1 ::   data/directory-health.json:0 [1031] KPI 1031 != canonical manufacturers 1043 |   data/map-points.json:0 [1031] KPI 1031 != canonical manufacturers 1043
+  PASS  voltage-evidence — capability vs evidence :: VOLTAGE EVIDENCE OK — 2 manufacturers where provenance MAX exceeds tier.kv (incl. CG Power 765 kV; HTML summary 765 kV); 36 profile summarie
+  PASS  entity-canonical — alias redirects / competing OEM profiles :: ENTITY CANONICAL OK — alias redirects clean; no competing canonical collisions across 1063 company-slugs; 10773 manufacturer hrefs checked (
+  PASS  directories — directory duplicates, required fields, country codes, slug canonicalisation :: DIRECTORY CHECK OK {"manufacturers":1051,"buyers":8,"utilities":166,"services":117,"logistics":49,"laboratories":197,"machinery":39,"rental_
+  PASS  intel-date-order — intel date anomalies :: INTEL DATE ORDER OK — flagged review rows=0 explicitly allowed=2
+  FAIL  links — exit 1 :: manufacturers.html  ->  /claim-listing/siemens-energy-jinan/ | manufacturers.html  ->  /claim-listing/elsewedy-electric-indonesia/
+  PASS  event-integrity — duplicate events / status contradictions ::   ○ CANONICAL_EDITION_WITHOUT_SOURCE CWIEME Berlin 2026 | EVENT INTEGRITY OK — no LIVE/DATE_TBC, COMPLETED+Register, CANCELLED+countdown, du
+  PASS  archives — future/immutable archive dates ::  | ARCHIVE IMMUTABILITY OK.
 
 ## Stale manufacturer counts
-  Canonical manufacturers = 1034
-  OK — no stale 709/911/1002 manufacturer-count copy in key surfaces
+  Canonical manufacturers = 1043
+  ERROR data/directory-health.json KPI 1031 != canonical 1043
+  ERROR data/map-points.json KPI 1031 != canonical 1043
 
 ## Duplicate canonical company IDs
-  data/companies.json: 1946 records, duplicates=0
-  data/directory-index.json: 1989 records, duplicates=0
-  data/manufacturer-intel.json: 1041 records, duplicates=0
+  data/companies.json: 2001 records, duplicates=0
+  data/directory-index.json: 2044 records, duplicates=0
+  data/manufacturer-intel.json: 1051 records, duplicates=0
   OK — no duplicate canonical company IDs
 
 ## Orphan facilities / manufacturing evidence
-  Facilities=1106 public_count≈35
+  Facilities=1116 public_count≈35
   Orphan company_id=0 | missing location=0 | broken facility_ids refs=0
-  Without manufacturing evidence=1071 (warning — not auto-deleted)
+  Without manufacturing evidence=1081 (warning — not auto-deleted)
 
 ## Capability summary vs evidence
   CG Power evidence max = 765 kV
@@ -36,7 +44,7 @@ Child gates skipped: yes
   daily_intel status=DATA CURRENT
 
 ## Date anomalies
-  Future-date hard findings: 0 (today=2026-12-06)
+  Future-date hard findings: 0 (today=2026-12-10)
   OK — no future publication/observation/archive dates
 
 ## Duplicate canonical events
@@ -51,7 +59,7 @@ Child gates skipped: yes
   Materials rows checked: 7
 
 ## Broken internal links (sample)
-  Sampled root pages broken links: 0
+  Sampled root pages broken links: 12 (full scan via child gate check-links.js)
 
 ## Missing canonical tags
   Root public HTML missing canonical: 0 / 115
@@ -70,15 +78,15 @@ Child gates skipped: yes
   OK — no iCloud conflict copies or stray project dumps at scan roots
 
 ## Census + search smoke
-  Public company count matches site-stats (1034; census rows 1041)
+  Public company count matches site-stats (1043; census rows 1051)
   Search "765 kV" → 3 hits
   Search "Transformerboard" → 1 hits
   Search "OLTC" → 26 hits
-  Search "Saudi Arabia" → 13 hits
-  Search "India" → 349 hits
+  Search "Saudi Arabia" → 18 hits
+  Search "India" → 352 hits
 
 ## Warnings (review — non-blocking)
-  ⚠ [facilities] 1071/1106 facilities lack manufacturing evidence (census-only / review). Samples: fac:a-plus-power-solution:metro-manila, fac:abay-transformers:addis-ababa, fac:abb:, fac:abb-china-co-ltd:china, fac:abb-india-limited:
+  ⚠ [facilities] 1081/1116 facilities lack manufacturing evidence (census-only / review). Samples: fac:a-plus-power-solution:metro-manila, fac:abay-transformers:addis-ababa, fac:abb:, fac:abb-china-co-ltd:china, fac:abb-india-limited:
   ⚠ [dates] intel:tech-www-powerelectronicsnews-com-real-world-solid-st dateIso=2026-12-31 (precision=year) is after today — review sentinel
   ⚠ [dates] intel:news-presidencia-gob-do-noticias-edeeste-pone-en-oper dateIso=2026-12-31 (precision=year) is after today — review sentinel
   ⚠ [dates] intel:news-www-celec-gob-ec-hidronacion-uncategorized-gobie dateIso=2026-12-31 (precision=year) is after today — review sentinel
@@ -109,8 +117,23 @@ Child gates skipped: yes
   ⚠ [dates] intel:grid-www-terna-it-it-media-comunicati-stampa-dettagli dateIso=2026-12-31 (precision=year) is after today — review sentinel
   ⚠ [dates] intel:tech-www-patsnap-com-resources-blog-rd-blog-solid-sta dateIso=2026-12-31 (precision=year) is after today — review sentinel
 
-## Errors
-  (none)
+## Errors (blocking)
+  ✗ [child-gates] census-stale failed (exit 1) — stale manufacturer counts
+  ✗ [child-gates] links failed (exit 1) — broken internal links
+  ✗ [census] data/directory-health.json KPI 1031 != canonical 1043
+  ✗ [census] data/map-points.json KPI 1031 != canonical 1043
+  ✗ [links] manufacturers.html → /claim-listing/siemens-energy-guanajuato/
+  ✗ [links] manufacturers.html → /claim-listing/hyosung-hico-ltd/
+  ✗ [links] manufacturers.html → /claim-listing/prolec-ge-goldsboro/
+  ✗ [links] manufacturers.html → /claim-listing/siemens-energy-charlotte/
+  ✗ [links] manufacturers.html → /claim-listing/ge-vernova-monchengladbach/
+  ✗ [links] manufacturers.html → /claim-listing/hitachi-energy-bad-honnef/
+  ✗ [links] manufacturers.html → /claim-listing/armcoil-afrika/
+  ✗ [links] manufacturers.html → /claim-listing/nile-transformers/
+  ✗ [links] manufacturers.html → /claim-listing/elsewedy-electric-pakistan/
+  ✗ [links] manufacturers.html → /claim-listing/siemens-energy-guangzhou/
+  ✗ [links] manufacturers.html → /claim-listing/siemens-energy-jinan/
+  ✗ [links] manufacturers.html → /claim-listing/elsewedy-electric-indonesia/
 
 Pre-existing review notes:
   - Many facilities are census-listed without independent manufacturing evidence; counted as warnings, not deleted.

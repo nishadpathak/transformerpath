@@ -6552,24 +6552,43 @@
   "distinct_host_prefixes": [
     {
       "directory": "machinery",
-      "names": ["Tuboly-Astronic AG", "Tuboly-Astronic FMT Foil Winding Machine"],
+      "names": [
+        "Tuboly-Astronic AG",
+        "Tuboly-Astronic FMT Foil Winding Machine"
+      ],
       "checked": "2026-12-04",
       "reason": "Two product lines of Tuboly-Astronic AG on the same official site. The 4 Dec 2026 homepage check did not state a headquarters, so both rows are blank rather than sharing an unsourced place.",
       "source": "https://www.tuboly-astronic.ch/"
     },
     {
       "directory": "manufacturers",
-      "names": ["Getra", "GETRA Power"],
+      "names": [
+        "Getra",
+        "GETRA Power"
+      ],
       "checked": "2026-11-28",
       "reason": "GETRA Power was merged into Getra on 29 Nov 2026. The old URL 301s to the Getra profile.",
       "source": "https://www.getra.it/"
     },
     {
       "directory": "manufacturers",
-      "names": ["ABB", "ABB INDIA LIMITED"],
+      "names": [
+        "ABB",
+        "ABB INDIA LIMITED"
+      ],
       "checked": "2026-11-28",
       "reason": "The generic ABB listing and ABB India stay separate profiles. Both official sites are on abb.com.",
       "source": "https://www.abb.com/"
+    },
+    {
+      "directory": "manufacturers",
+      "names": [
+        "Siemens Energy",
+        "Siemens Energy (Nuremberg)"
+      ],
+      "checked": "2026-12-10",
+      "reason": "The Nuremberg transformer plant is a census plant row on the same official Siemens Energy site as the Munich headquarters row. It alias-collapses into the Siemens Energy profile (manufacturers/siemens-energy-nuremberg/ 301s to manufacturers/siemens-energy/) and is not a separate company.",
+      "source": "https://assets.siemens-energy.com/dam/6813d44e-8a11-47a5-bef3-b13a00f783df/Power-Transformers-Brochure_SE-Final-pdf_Original%20file.pdf"
     }
   ],
   "distinct_names": [
