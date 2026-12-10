@@ -38,7 +38,7 @@
 'use strict';
 const fs = require('fs');
 const { isoDateInText, countryFromText, usableSource } = require('./lib/tender-country');
-const { parseDeadline, parseCloseInstant, deadlineLabel, classifyOpenDeadline } = require('./lib/deadline');
+const { parseDeadline, parseCloseInstant, deadlineLabel, classifyOpenDeadline, isPast, publishedDeadline } = require('./lib/deadline');
 const { nonAwardKind, awardeeFromTitle } = require('./lib/award-classification');
 const { isOfficialProcurementUrl } = require('./lib/tender-sources');
 const { dualZoneLabel } = require('./lib/tender-time');
@@ -493,7 +493,9 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
     }
     return Number.MAX_SAFE_INTEGER;
   }
-  const openRows = tenders.filter(function (t) { return t.status === 'OPEN' || t.status === 'CLOSING_SOON'; })
+  /* Open means the deadline has not passed, not just the stored status. */
+  const isExpiredOpen = function (t) { return (t.status === 'OPEN' || t.status === 'CLOSING_SOON') && isPast(publishedDeadline(t)); };
+  const openRows = tenders.filter(function (t) { return (t.status === 'OPEN' || t.status === 'CLOSING_SOON') && !isExpiredOpen(t); })
     .sort(function (a, b) { return closeMs(a) - closeMs(b) || String(a.title).localeCompare(b.title); });
   const pipelineRows = tenders.filter(function (t) { return PIPELINE[t.status]; });
   const regions = {};
@@ -543,7 +545,7 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
       (official ? '<a class="t-notice" href="' + esc(official) + '" target="_blank" rel="noopener" data-track="tender_notice_opened" data-track-placement="board">Official notice</a>' : '') +
       '</div>';
   }
-  const expiredRows = tenders.filter(function (t) { return t.status === 'CLOSED'; })
+  const expiredRows = tenders.filter(function (t) { return t.status === 'CLOSED' || isExpiredOpen(t); })
     .sort(function (a, b) { return String(b.deadline || '').localeCompare(String(a.deadline || '')) || String(a.title).localeCompare(b.title); });
   const productSeen = {};
   const regionSeen = {};

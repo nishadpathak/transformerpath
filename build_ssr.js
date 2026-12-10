@@ -697,7 +697,7 @@ function renderManufacturers(html) {
   const regionCount = new Set(DATA.map((c) => c.region).filter(Boolean)).size;
   const makerLabel = publicCountLabel(makers);
   const stats = `<div class="s"><b>${makerLabel}</b><small>Companies</small></div>
-     <div class="s"><b>${countryCount}</b><small>Countries</small></div>
+     <div class="s"><b>${countryCount}</b><small>Manufacturing countries</small></div>
      <div class="s"><b>${regionCount}</b><small>Regions</small></div>
      <div class="s"><b>${completeness}%</b><small>Data completeness</small></div>`;
 
@@ -705,7 +705,7 @@ function renderManufacturers(html) {
   html = html.replace(/<script type="application\/json" id="tp-event-badges-data">[\s\S]*?<\/script>\s*<script src="\/event-badges\.js"><\/script>\s*/, '');
   html = html.replace('<script>\nconst DATA_URL', eventBadges.mountHtml() + '<script>\nconst DATA_URL');
   html = inject(html, '<p style="color:var(--muted); font-size:.85rem; margin-bottom:14px" id="count">', 'mfg-count',
-    `Showing ${makerLabel} companies across ${countryCount} countries`);
+    `Showing ${makerLabel} companies across ${countryCount} manufacturing countries`);
   html = stampListedCount(html, makers);
   html = inject(html, '<div class="stat-row" id="statRow">', 'mfg-stats', stats);
 
