@@ -1979,15 +1979,17 @@ const ARTICLES = [
     slug: 'transformer-sizing-calculation', topic: 'Design', level: 'Intermediate', minutes: 6,
     title: 'How Do You Size a Transformer?',
     question: 'How do you calculate the rating of a transformer?',
-    quick: 'Size a transformer by summing the connected load, adding the diversity and any future growth, and allowing for the power factor and the step voltage. The kVA/MVA rating = (connected load kW) / power factor, adjusted for diversity and a margin, so the unit can serve the peak and allow a small overload reserve. The voltage, impedance and vector group are set by the network and the system. A design tool (or calculator) does the per-unit check.',
+    updated: '2026-12-10',
+    quick: 'Divide coincident demand in kW by power factor, after adding the expected growth once. This estimates load in kVA. Select a candidate transformer rating and confirm duty, environment and network constraints separately.',
     sections: [
-      ['Estimate the load', 'Sum the connected load, apply the diversity so the co-incident demand is used, add the expected growth, and account for the motor inrush and any special load.'],
-      ['Convert to kVA', 'Divide the real load (kW) by the power factor to get the kVA, and add a margin for the load and the voltage (and a small overload reserve).'],
-      ['Set the rest', 'Choose the voltage ratio, impedance, vector group and cooling to match the network and the application, then check the regulation and the fault level.'],
+      ['Estimate the load', 'Use the maximum coincident demand in kW from measurements or a documented load study. Do not apply diversity again to a figure that already represents coincident demand.'],
+      ['Convert to kVA and current', 'Multiply coincident kW by one plus growth percentage divided by 100, then divide by power factor. For balanced three-phase load, divide kVA by the square root of three times the line-to-line voltage in kV to obtain amperes.'],
+      ['Choose a candidate rating', 'Load demand and nameplate rating are not the same. Check motor starting, harmonics, load cycle, temperature, altitude, impedance, cooling, and applicable utility and transformer requirements before selection.'],
     ],
+    work: 'A site with 630 kW coincident demand, 0.85 power factor and 15% growth needs an estimated 852.35 kVA (44.74 A at 11 kV and 1,230.27 A at 0.4 kV). A hypothetical 1,000 kVA unit has nameplate currents of 52.49 A and 1,443.38 A at those voltages. That is an example, not a recommended rating.',
     refs: ['IEC 60076-1', 'IEEE C57.12.00'],
     comps: ['tank-and-mechanical', 'transformer-cooling'], types: ['PT', 'DT'],
-    calc: 'calculator.html',
+    calc: 'calculator.html', calcLabel: 'Open the transformer design workbench',
   },
   {
     slug: 'transformer-insulation-paper-grades', topic: 'Insulation', level: 'Intermediate', minutes: 5,
@@ -2274,6 +2276,23 @@ function articlePage(a) {
   const updated = a.updated ? fmt(a.updated) : '20 Oct 2026'; // default: knowledge technical audit
   const ct = Math.round((a.minutes * 200 + 40) / 55); // rough words ≈ minutes
   const meta = '<div class="ameta"><span>Published ' + today + '</span><span>Updated ' + updated + '</span><span>' + a.minutes + ' min read</span><span class="lvl">' + esc(a.level) + '</span><span class="topic">' + esc(a.topic) + '</span></div>';
+  const sizingTool = a.slug === 'transformer-sizing-calculation' ? `<section class="box" aria-labelledby="quick-sizing-title">
+    <h2 id="quick-sizing-title">Free three-phase transformer sizing calculator</h2>
+    <p>Estimates balanced three-phase load demand and line current. It does not select a transformer or verify compliance.</p>
+    <form id="quick-sizing-form" novalidate>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px">
+        <label>Coincident demand (kW)<input style="display:block;width:100%" name="kw" type="number" inputmode="decimal" value="630" step="any" required></label>
+        <label>Power factor (0–1)<input style="display:block;width:100%" name="pf" type="number" inputmode="decimal" value="0.85" step="any" required></label>
+        <label>Growth (%)<input style="display:block;width:100%" name="growth" type="number" inputmode="decimal" value="15" step="any" required></label>
+        <label>Primary line voltage (kV)<input style="display:block;width:100%" name="hv" type="number" inputmode="decimal" value="11" step="any" required></label>
+        <label>Secondary line voltage (kV)<input style="display:block;width:100%" name="lv" type="number" inputmode="decimal" value="0.4" step="any" required></label>
+      </div>
+      <button type="submit" class="btn btn-amber" style="margin-top:12px">Calculate demand and current</button>
+      <p id="quick-sizing-output" role="status" aria-live="polite"></p>
+    </form>
+    <noscript><p>JavaScript is needed for the calculator. The formula and worked example below are readable without it.</p></noscript>
+    <script src="/transformer-sizing-quick.js" defer></script>
+  </section>` : '';
   const body = a.sections.map(function (s) {
     if (!Array.isArray(s) || typeof s[0] !== 'string' || typeof s[1] !== 'string' || s[0].length < 2 || s[1].length < 2) {
       throw new Error('knowledge section must be [title, body] in ' + a.slug);
@@ -2316,7 +2335,7 @@ function articlePage(a) {
     '<div class="quick"><b>Quick answer</b> — ' + esc(a.quick) + '</div>' +
     '<div class="toc"><b>Contents</b>' + toc(a.sections) + '</div>' +
     '<div class="lead" style="margin-top:18px">' + esc(a.question) + '</div>' +
-    body + sourcing + eq + ex + refs + links + compSec +
+    sizingTool + body + sourcing + eq + ex + refs + links + compSec +
     '<div class="method">Technical content is prepared from engineering references, standards frameworks, manufacturer documentation and industry sources. Contractual or compliance decisions should refer to current official standards. <b>TransformerPath Technical Editorial.</b></div>' +
     (tpAff.TRIP_KNOWLEDGE[a.slug] ? tpAff.tripOffers({ slug: a.slug, place: tpAff.TRIP_KNOWLEDGE[a.slug], prefix: '../', disclosureHref: '../affiliate-disclosure.html' }) : '') +
     '<div class="box" style="text-align:center;margin-top:22px"><b style="color:var(--text)">Source transformers for this application</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 10px">Submit an RFQ or browse manufacturers and components.</p>' +
