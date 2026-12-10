@@ -180,6 +180,54 @@
     <p style="color:var(--muted);font-size:.9rem;margin:0">There is no checkout for Intel Pro.</p>
   </div>
 
+  <section class="ip-free" aria-labelledby="intel-pro-waitlist-h">
+    <h2 id="intel-pro-waitlist-h">Join the Intel Pro waitlist</h2>
+    <p class="sub">Leave an email address and TransformerPath will write to it when Intel Pro opens. Joining is free, takes no payment, and does not reserve a price. No confirmation email is sent for joining — the thank-you message on this page after you submit is the receipt. See <a href="privacy.html" style="color:var(--accent)">privacy</a>.</p>
+    <form name="intel-pro-waitlist" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="intel_pro_waitlist" id="intelProWaitlistForm">
+      <input type="hidden" name="form-name" value="intel-pro-waitlist">
+      <p hidden><label>Leave empty: <input name="bot-field"></label></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1;min-width:14rem">
+          <label for="intel-pro-waitlist-email" style="font-size:.82rem;font-weight:700">Email</label>
+          <input id="intel-pro-waitlist-email" type="email" name="email" required placeholder="you@company.com" autocomplete="email" style="display:block;width:100%;margin-top:6px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+        </div>
+        <div style="flex:1;min-width:14rem">
+          <label for="intel-pro-waitlist-interest" style="font-size:.82rem;font-weight:700">Most wanted (optional)</label>
+          <select id="intel-pro-waitlist-interest" name="interest" style="display:block;width:100%;margin-top:6px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+            <option value="">Select an area...</option>
+            <option value="advanced_filters">Advanced project &amp; tender filters</option>
+            <option value="watchlists_saved_searches">Watchlists and saved searches</option>
+            <option value="alerts">Tender and award alerts</option>
+            <option value="exports">CSV / JSON exports</option>
+            <option value="company_timelines">Company timelines</option>
+            <option value="monthly_brief">Monthly market brief</option>
+          </select>
+        </div>
+        <button type="submit" style="padding:10px 16px;border:0;border-radius:8px;background:#f5a623;color:#0d1b2e;font-weight:800;cursor:pointer">Join waitlist</button>
+      </div>
+      <p id="intelProWaitlistError" style="display:none;margin:10px 0 0;color:#b91c1c;font-size:.85rem">That did not send. Try again, or email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
+      <p id="intelProWaitlistThanks" style="display:none;margin:10px 0 0;color:var(--accent);font-size:.9rem;font-weight:700">Thanks — you are on the Intel Pro waitlist. No confirmation email follows; TransformerPath will write when Intel Pro opens.</p>
+      <noscript><p style="margin:10px 0 0;font-size:.85rem;color:var(--muted)">This form submits without JavaScript.</p></noscript>
+    </form>
+    <script>
+    (function(){
+      var f=document.getElementById('intelProWaitlistForm'); if(!f) return;
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        if(window.TP_NOTIFY) window.TP_NOTIFY(f);
+        if(!f.checkValidity()){ f.reportValidity(); return; }
+        var btn=f.querySelector('button[type="submit"]');
+        var err=document.getElementById('intelProWaitlistError');
+        if(btn) btn.disabled=true;
+        if(err) err.style.display='none';
+        fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+          .then(function(r){ if(!r.ok) throw new Error('Failed'); if(btn) btn.style.display='none'; document.getElementById('intelProWaitlistThanks').style.display='block'; })
+          .catch(function(){ if(btn) btn.disabled=false; if(err) err.style.display='block'; });
+      });
+    })();
+    </script>
+  </section>
+
   <div class="ip-note"><b style="color:var(--text)">Honest scope:</b> Intel Pro uses the same source-backed TransformerPath data. Factual intel, projects, tenders, awards, and country grids stay public. Filters, watchlists, alerts, exports, and the monthly brief are not live products. A paid plan does not change what a source says, and it never upgrades a source's confidence or makes TransformerPath recommend, rank, or certify any company.</div>
   <div class="ip-note">See <a href="intel.html" style="color:var(--accent)">Daily Intel</a> free, or compare all plans on <a href="pricing.html" style="color:var(--accent)">pricing</a>. Neutrality: payment never influences research confidence, technical capability, project/award relationships, organic technical matching or editorial treatment.</div>
 </main>
@@ -206,6 +254,7 @@
     <div class="copyright">© 2026 TransformerPath. All rights reserved.</div>
   </div>
 </footer>
+<script src="/form-notify.js" defer></script>
 <script src="analytics.js" defer></script>
 <script src="site-stats.js?v=8" defer></script>
 <script src="tp-freshness.js?v=8" defer></script>

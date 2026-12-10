@@ -747,6 +747,17 @@ function renderIntel(html) {
   function tag(items, base) {
     return (items || []).map(function(it) { return (it && !it.cls) ? Object.assign({}, it, { cls: base }) : it; });
   }
+  /* Region desks are real headings with stable anchors (region-gcc,
+   * region-europe, ...), not divs whose ids only exist after JS runs. */
+  const regionIds = {};
+  function regionHead(label) {
+    const base = String(label || 'region').split('(')[0].trim().toLowerCase()
+      .replace(/&amp;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+      .split('-').slice(0, 4).join('-') || 'region';
+    let id = 'region-' + base;
+    if (regionIds[id]) id = id + '-' + (++regionIds[id]); else regionIds[id] = 1;
+    return '<h2 class="region-h" id="' + id + '">' + esc(label) + '</h2>';
+  }
   function card(it) {
     const langCode = (it.lang && it.lang !== 'en') ? String(it.lang).toUpperCase() : '';
     const langBadge = langCode ? `<span class="lang-badge" title="Source language: ${esc(langCode)}.">${esc(langCode)}</span>` : '';
@@ -820,7 +831,7 @@ function renderIntel(html) {
           const r = NEWS[k];
           if (!r || !r.items || !r.items.length) continue;
           records += r.items.length;
-          newsHtml += `<div class="region-h">${esc(r.label || k)}</div>` + tag(r.items, 'INFERRED').map(card).join('');
+          newsHtml += regionHead(r.label || k) + tag(r.items, 'INFERRED').map(card).join('');
         }
         html = injectById(html, 'panel-news', newsHtml);
       }
@@ -838,7 +849,7 @@ function renderIntel(html) {
           const r = GRID_NEWS[k];
           if (!r || !r.items || !r.items.length) continue;
           records += r.items.length;
-          gridHtml += `<div class="region-h">${esc(r.label || k)}</div>` + tag(r.items, 'CONFIRMED').map(card).join('');
+          gridHtml += regionHead(r.label || k) + tag(r.items, 'CONFIRMED').map(card).join('');
         }
         html = injectById(html, 'panel-grid', gridHtml);
       }
@@ -849,7 +860,7 @@ function renderIntel(html) {
       const REPAIR_NEWS = extractConst(html, 'REPAIR_NEWS');
       if (Array.isArray(REPAIR_NEWS)) {
         records += REPAIR_NEWS.length;
-        const repHtml = `<div class="region-h">Transformer Service &amp; Repair Demand</div>` + tag(REPAIR_NEWS, 'WATCH').map(card).join('');
+        const repHtml = regionHead('Transformer Service & Repair Demand') + tag(REPAIR_NEWS, 'WATCH').map(card).join('');
         html = injectById(html, 'panel-repair', repHtml);
       }
     } catch (e) { /* ignore */ }
@@ -863,7 +874,7 @@ function renderIntel(html) {
           <td><span class="dot ${esc(f.color || '')}"></span><strong>${esc(f.name)}</strong></td>
           <td>${esc(f.loc || '')}</td><td>${esc(f.backer || '')}</td><td>${esc(f.cap || '')}</td>
           <td>${esc(f.status || '')}</td><td><a class="plain" href="${esc(f.src || '#')}" target="_blank" rel="noopener">source</a></td></tr>`).join('');
-        const facHtml = `<div class="region-h">New / Expanding Transformer Factories</div>
+        const facHtml = regionHead('New / Expanding Transformer Factories') + `
           <div class="table-wrap"><table class="factory-grid"><thead><tr><th scope="col">Project</th><th scope="col">Location</th><th scope="col">Backer</th><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">Src</th></tr></thead><tbody>${rows}</tbody></table></div>`;
         html = injectById(html, 'panel-factories', facHtml);
       }
@@ -878,7 +889,7 @@ function renderIntel(html) {
           <td><strong>${esc(p.project)}</strong></td><td>${esc(p.buyer || '')}</td><td>${esc(p.scope || '')}</td>
           <td>${esc(p.expected || '')}</td><td>${esc(p.status || '')}</td>
           <td><a class="plain" href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.src || 'source')}</a></td></tr>`).join('');
-        const pipHtml = `<div class="region-h">Pre-Award Pipeline — tenders &amp; expected awards to chase</div>
+        const pipHtml = regionHead('Pre-Award Pipeline — tenders & expected awards to chase') + `
           <div class="table-wrap"><table class="factory-grid"><thead><tr><th scope="col">Project</th><th scope="col">Buyer</th><th scope="col">Scope</th><th scope="col">Expected</th><th scope="col">Status</th><th scope="col">Src</th></tr></thead><tbody>${rows}</tbody></table></div>`;
         html = injectById(html, 'panel-pipeline', pipHtml);
       }
@@ -896,7 +907,7 @@ function renderIntel(html) {
             <td><strong>${esc(p[0])}</strong>${near ? ' <span class="new-badge" title="GCC / India — addressable">●</span>' : ''}</td>
             <td>${esc(p[1])}</td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td>${esc(p[4])}</td><td>${esc(p[5])}</td></tr>`;
         }).join('');
-        const h2Html = `<div class="region-h">Green Hydrogen Projects — electrolyser &amp; grid-connection transformer demand</div>
+        const h2Html = regionHead('Green Hydrogen Projects — electrolyser & grid-connection transformer demand') + `
           <div style="font-size:.85rem;opacity:.85;margin:4px 0 10px">Every ~100 MW electrolyser block needs rectifier-transformer sets plus a dedicated grid-connection substation. Rectifier duty (high harmonics, thermal cycling) favours upgraded insulation systems — aramid / hybrid kits over standard kraft. Highlighted rows = GCC / Egypt / India, addressable. Seeded from the Grids census; statuses maintained by the daily job.</div>
           <div class="table-wrap"><table class="factory-grid"><thead><tr><th scope="col">Project</th><th scope="col">Location</th><th scope="col">Electrolyser</th><th scope="col">Output</th><th scope="col">Status</th><th scope="col">Note</th></tr></thead><tbody>${rows}</tbody></table></div>`;
         html = injectById(html, 'panel-h2', h2Html);
@@ -912,11 +923,11 @@ function renderIntel(html) {
           const r = TECH_WATCH[k];
           if (!r || !r.items || !r.items.length) continue;
           records += r.items.length;
-          techCards += `<div class="region-h">${esc(r.label || k)}</div>` + tag(r.items, 'WATCH').map(card).join('');
+          techCards += regionHead(r.label || k) + tag(r.items, 'WATCH').map(card).join('');
         }
         const note = `<div style="font-size:.85rem;opacity:.85;margin:4px 0 10px">Weekly scan of transformer &amp; grid-equipment technology — solid-state transformers, SF₆-free HV, ester/insulation fluids, hybrid &amp; amorphous cores, and digital-twin monitoring. <span class="new-badge">NEW</span> = added this week. Items with an addressable angle are noted in the snippet.</div>`;
         const currentNote = isCurrent ? note.replace(' <span class="new-badge">NEW</span> = added this week.', '') : note;
-        const techHtml = `<div class="region-h">Technology Watch — worldwide</div>` + currentNote + techCards;
+        const techHtml = regionHead('Technology Watch — worldwide') + currentNote + techCards;
         html = injectById(html, 'panel-tech', techHtml);
       }
     } catch (e) { /* ignore */ }
