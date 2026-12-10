@@ -1,7 +1,7 @@
 {
   "directory_type": "transformer-accessories",
   "generated_date": "2026-09-13",
-  "note": "TransformerPath listed census of transformer component and material suppliers (bushings, OLTC, insulation, oil, radiators, copper, CRGO, monitoring, test equipment, and related accessories). This is a growing, sourced directory — not a complete worldwide catalogue. China, India, Türkiye and other large markets still have many additional workshops that are not yet listed. Group brands that live on a parent website (for example CEDASPE on reinhausen.com, GIPRO under PREIS) are listed under the parent, not as a separate supplier. Every entry records a country and an official website where known. Verification reflects a website check or an official-site listing on the recorded date; entries do not imply endorsement or a complete product-line audit. Sources: existing accessories.json; unused in-repo research in scratch/generate_accessories.js (2026-09-10); data/components-deep-dive.json (2026-09-11); 2026-09-13 sourced pass adding public Chinese, Indian, Turkish and European accessory firms with official websites. 2026-09-13 sourced pass: IEEMA member-directory component firms with official websites, plus unused deep-dive suppliers.",
+  "note": "TransformerPath listed census of transformer component and material suppliers (bushings, OLTC, insulation, oil, radiators, copper, CRGO, monitoring, test equipment, and related accessories). This is a growing, sourced directory — not a complete worldwide catalogue. China, India, Türkiye and other large markets still have many additional workshops that are not yet listed. Group brands that live on a parent website are generally listed under the parent (for example GIPRO under PREIS); CEDASPE is listed separately from 10 December 2026 as a Reinhausen Group works/brand with a parent link, because its San Giuliano Milanese plant and product range are published distinctly on reinhausen.com. Every entry records a country and an official website where known. Verification reflects a website check or an official-site listing on the recorded date; entries do not imply endorsement or a complete product-line audit. Sources: existing accessories.json; unused in-repo research in scratch/generate_accessories.js (2026-09-10); data/components-deep-dive.json (2026-09-11); 2026-09-13 sourced pass adding public Chinese, Indian, Turkish and European accessory firms with official websites. 2026-09-13 sourced pass: IEEMA member-directory component firms with official websites, plus unused deep-dive suppliers.",
   "categories": [
     "Copper feedstock (rod, wire and strip)",
     "Buchholz relays",
@@ -56,7 +56,11 @@
     "Distribution transformer monitoring (IoT condition monitoring)",
     "Distribution transformers (up to 24 kV, 50 to 1000 kVA)",
     "Transformer insulation materials (pressboard, laminated board, DDP, crepe paper)",
-    "Silicon steel slitting"
+    "Silicon steel slitting",
+    "Electrical steel (non-grain-oriented)",
+    "Amorphous core steel",
+    "Power cable and conductors",
+    "Transformer explosion and fire prevention"
   ],
   "suppliers": [
     {
@@ -2588,7 +2592,7 @@
         "Breathers (silica gel)",
         "Pressure-relief devices"
       ],
-      "description": "The German market leader in on-load and de-energised tap changers (OLTC/DETC) and transformer control/monitoring. The Reinhausen Group also includes the former CEDASPE Italian works in San Giuliano Milanese; porcelain and composite transformer bushings, Buchholz relays and related accessories from that plant are published on reinhausen.com and are listed here under Reinhausen, not as a separate supplier.",
+      "description": "The German market leader in on-load and de-energised tap changers (OLTC/DETC) and transformer control/monitoring. The Reinhausen Group also includes the former CEDASPE Italian works in San Giuliano Milanese; porcelain and composite transformer bushings, Buchholz relays and related accessories from that plant are published on reinhausen.com; CEDASPE has its own linked listing from 10 December 2026.",
       "founded_year": 1868,
       "certifications": [
         "IEC",
@@ -12796,6 +12800,410 @@
       "directory_source_title": "Ducab official UAE facilities and Ducab Metals product catalogue",
       "directory_evidence_url": "https://ducab.com/uae-facilities/",
       "evidence_source": "Ducab identifies its copper rod factory in Musaffah, Abu Dhabi. Ducab Metals’ catalogue lists copper rods, wire for winding uses and copper strip for transformers. Checked 6 December 2026 (UTC)."
+    },
+    {
+      "name": "NGK Corporation (formerly NGK Insulators)",
+      "slug": "ngk-corporation-formerly-ngk-insulators",
+      "publish_at_slug": true,
+      "country": "Japan",
+      "state": "",
+      "city": "Nagoya",
+      "website": "https://www.ngk-global.com/",
+      "role": "Component manufacturer",
+      "categories": [
+        "Bushings (HV, LV)",
+        "High voltage insulators / porcelain / composite shells"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Japanese insulator manufacturer headquartered in Nagoya, renamed NGK Corporation from NGK Insulators, Ltd. in April 2026 according to the company. Insulators and bushing shells, including for ultra-high-voltage applications, are published on the official site; a transformer-specific rating range is unknown.",
+      "directory_source_title": "NGK official site and renaming notice",
+      "directory_evidence_url": "https://www.ngk-global.com/news/2019/20190913_10590.html",
+      "evidence_source": "Official NGK domain checked 10 December 2026; renaming and Nagoya head office from company statements found in search."
+    },
+    {
+      "name": "MacLean Power Systems",
+      "slug": "maclean-power-systems",
+      "publish_at_slug": true,
+      "country": "USA",
+      "state": "South Carolina",
+      "city": "Fort Mill",
+      "website": "https://www.macleanpower.com/",
+      "role": "Component manufacturer",
+      "categories": [
+        "High voltage insulators / porcelain / composite shells"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "United States power-industry component supplier headquartered in Fort Mill, South Carolina, publishing insulators, arresters, anchors, hardware and switchgear. A transformer bushing range is unknown and is not claimed here.",
+      "directory_source_title": "MacLean Power Systems company profile",
+      "directory_evidence_url": "https://www.linkedin.com/company/maclean-power-systems/",
+      "evidence_source": "Official domain confirmed via company profile listings checked 10 December 2026; evidence grade is lower than an official product page, so the product description is kept general."
+    },
+    {
+      "name": "Aditya Birla Insulators",
+      "slug": "aditya-birla-insulators",
+      "publish_at_slug": true,
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Halol",
+      "website": "https://adityabirlainsulators.com/",
+      "role": "Component manufacturer",
+      "categories": [
+        "High voltage insulators / porcelain / composite shells"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Indian insulator business of Grasim Industries / Aditya Birla Group, with manufacturing reported at Halol and Rishra and porcelain and polymer insulators including hollow-core types. Head-office location is reported inconsistently (Halol versus Vadodara) and is unknown; Halol is shown as the manufacturing location.",
+      "directory_source_title": "Aditya Birla Insulators official site",
+      "directory_evidence_url": "https://adityabirlainsulators.com/",
+      "evidence_source": "Official domain found in search 10 December 2026; plant and product detail from secondary sources, kept general.",
+      "parent_group": "Grasim Industries (Aditya Birla Group)"
+    },
+    {
+      "name": "Dalian Insulator Group Co., Ltd.",
+      "slug": "dalian-insulator-group-co-ltd",
+      "publish_at_slug": true,
+      "country": "China",
+      "state": "Liaoning",
+      "city": "Dalian",
+      "website": "https://www.insulators.cn/en/",
+      "role": "Component manufacturer",
+      "categories": [
+        "High voltage insulators / porcelain / composite shells"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Chinese insulator manufacturer founded in 1915 according to the company, publishing porcelain and composite insulators. The official site places management headquarters in Hangzhou and the business/industrial base in Dalian; Dalian is shown here.",
+      "directory_source_title": "Dalian Insulator Group official site",
+      "directory_evidence_url": "https://www.insulators.cn/en/about.html",
+      "evidence_source": "Official site checked via search 10 December 2026."
+    },
+    {
+      "name": "CEDASPE (Reinhausen Group)",
+      "slug": "cedaspe-reinhausen-group",
+      "publish_at_slug": true,
+      "country": "Italy",
+      "state": "Lombardy",
+      "city": "San Giuliano Milanese",
+      "website": "https://www.reinhausen.com/",
+      "role": "Component manufacturer",
+      "categories": [
+        "Bushings (HV, LV)",
+        "Breathers (silica gel)",
+        "Pressure-relief devices"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Reinhausen Group works at San Giuliano Milanese, Italy, publishing porcelain and composite transformer bushings, breathers, pressure-relief devices and valves on reinhausen.com. Listed separately from Maschinenfabrik Reinhausen with a parent link; the current status of the former cedaspe.com site is unknown.",
+      "directory_source_title": "CEDASPE product flyer on reinhausen.com",
+      "directory_evidence_url": "https://www.reinhausen.com/fileadmin/downloadcenter/products/bushing/porcelain/cedaspe_1kv_series_2021/flyer_cedaspe_1kv_en.pdf",
+      "evidence_source": "Official Reinhausen product documentation checked 10 December 2026.",
+      "parent_group": "Maschinenfabrik Reinhausen"
+    },
+    {
+      "name": "Alfa Laval",
+      "slug": "alfa-laval",
+      "publish_at_slug": true,
+      "country": "Sweden",
+      "state": "",
+      "city": "Lund",
+      "website": "https://www.alfalaval.com/",
+      "role": "Component manufacturer",
+      "categories": [
+        "Radiators / cooling systems"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Swedish heat-transfer, separation and fluid-handling manufacturer headquartered in Lund. Heat exchangers relevant to oil cooling are published generally; a transformer-specific oil-cooler range is unknown and is not claimed here.",
+      "directory_source_title": "Alfa Laval official site",
+      "directory_evidence_url": "https://www.alfalaval.com/contact-us/?countryId=0",
+      "evidence_source": "Official site checked via search 10 December 2026."
+    },
+    {
+      "name": "Morgan Schaffer",
+      "slug": "morgan-schaffer",
+      "publish_at_slug": true,
+      "country": "Canada",
+      "state": "Quebec",
+      "city": "LaSalle",
+      "website": "https://www.morganschaffer.com/",
+      "role": "Component manufacturer",
+      "categories": [
+        "Monitoring / diagnostic devices"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Canadian dissolved-gas analysis and transformer oil testing/monitoring company in the Montreal area (LaSalle, Quebec), a Doble Engineering subsidiary since 2017. Product range detail beyond DGA and oil condition monitoring is unknown here.",
+      "directory_source_title": "Doble / Morgan Schaffer condition monitoring page",
+      "directory_evidence_url": "https://www.doble.com/doble-morgan-schaffer-comprehensive-condition-monitoring/",
+      "evidence_source": "Parent-company page checked 10 December 2026.",
+      "parent_group": "Doble Engineering"
+    },
+    {
+      "name": "ArcelorMittal Electrical Steels",
+      "slug": "arcelormittal-electrical-steels",
+      "publish_at_slug": true,
+      "country": "Luxembourg",
+      "state": "",
+      "city": "Luxembourg City",
+      "website": "https://europe.arcelormittal.com/marketsegmentseurope/electrical-steels",
+      "role": "Material supplier",
+      "categories": [
+        "Electrical steel (non-grain-oriented)"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Electrical steels business of ArcelorMittal, whose registered office is in Luxembourg City; the electrical-steels business headquarters is unknown. European mills listed by the company include Saint-Chély d’Apcher, Fos-sur-Mer, Dunkirk, Eisenhüttenstadt and Florange. The published range is non-grain-oriented electrical steel; a grain-oriented (CRGO) range is not claimed.",
+      "directory_source_title": "ArcelorMittal Europe electrical steels page",
+      "directory_evidence_url": "https://europe.arcelormittal.com/marketsegmentseurope/electrical-steels",
+      "evidence_source": "Official page checked 10 December 2026."
+    },
+    {
+      "name": "voestalpine",
+      "slug": "voestalpine",
+      "publish_at_slug": true,
+      "country": "Austria",
+      "state": "",
+      "city": "Linz",
+      "website": "https://www.voestalpine.com/isovac/",
+      "role": "Material supplier",
+      "categories": [
+        "Electrical steel (non-grain-oriented)"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Austrian steel group headquartered in Linz. Its isovac electrical steel is non-grain-oriented, fully processed strip produced in Linz according to company documents. A grain-oriented (CRGO) range is not claimed.",
+      "directory_source_title": "voestalpine isovac electrical steel documents",
+      "directory_evidence_url": "https://www.voestalpine.com/isovac/en/content/download/65003/file/2023_EPD_isovac_Electrical_steel_strip_fully_processed_voestalpine_EN.pdf?inLanguage=eng-GB",
+      "evidence_source": "Official company document checked 10 December 2026."
+    },
+    {
+      "name": "Proterial, Ltd.",
+      "slug": "proterial-ltd",
+      "publish_at_slug": true,
+      "country": "Japan",
+      "state": "",
+      "city": "Tokyo",
+      "website": "https://www.proterial.com/",
+      "role": "Material supplier",
+      "categories": [
+        "Amorphous core steel",
+        "Magnetic cores"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Japanese materials company headquartered in Tokyo, formerly Hitachi Metals, publishing amorphous metal (Metglas), specialty steel, magnetic materials and wire and cable. Amorphous ribbon is a core material distinct from grain-oriented CRGO steel.",
+      "directory_source_title": "Proterial official site",
+      "directory_evidence_url": "https://www.proterial.com/e/corp/bases/main_bases.html",
+      "evidence_source": "Official site checked 10 December 2026."
+    },
+    {
+      "name": "Metglas, Inc.",
+      "slug": "metglas-inc",
+      "publish_at_slug": true,
+      "country": "USA",
+      "state": "South Carolina",
+      "city": "Conway",
+      "website": "https://metglas.com/",
+      "role": "Material supplier",
+      "categories": [
+        "Amorphous core steel"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "United States amorphous metal ribbon manufacturer in Conway, South Carolina, part of the Proterial Group. Its HB1M ribbon is published for distribution transformer cores. Amorphous ribbon is distinct from grain-oriented CRGO steel.",
+      "directory_source_title": "Metglas official site",
+      "directory_evidence_url": "https://metglas.com/category/press-release/",
+      "evidence_source": "Official site checked 10 December 2026; Proterial Group membership from company press archive.",
+      "parent_group": "Proterial"
+    },
+    {
+      "name": "Elektrisola",
+      "slug": "elektrisola",
+      "publish_at_slug": true,
+      "country": "Germany",
+      "state": "North Rhine-Westphalia",
+      "city": "Reichshof",
+      "website": "https://www.elektrisola.com/",
+      "role": "Component manufacturer",
+      "categories": [
+        "Winding wire"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "German fine and ultra-fine enamelled wire manufacturer at Reichshof-Eckenhagen. The company states wire diameters of 0.008–0.50 mm for motors, transformers and magnets; this is fine winding wire, not large power-transformer winding conductor.",
+      "directory_source_title": "Elektrisola enamelled wire page",
+      "directory_evidence_url": "https://www.elektrisola.com/en/Enamelled-Wire/Info",
+      "evidence_source": "Official page checked 10 December 2026."
+    },
+    {
+      "name": "Prysmian S.p.A.",
+      "slug": "prysmian-s-p-a",
+      "publish_at_slug": true,
+      "country": "Italy",
+      "state": "Lombardy",
+      "city": "Milan",
+      "website": "https://www.prysmian.com/",
+      "role": "Material supplier",
+      "categories": [
+        "Power cable and conductors"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Italian cable and conductor manufacturer with registered office in Milan. Power cable and conductors are published generally; a transformer winding-conductor or CTC range is unknown and is not claimed here.",
+      "directory_source_title": "Prysmian official site",
+      "directory_evidence_url": "https://www.prysmian.com/sites/www.prysmian.com/files/2026-09/Prysmian_SpA_By-laws_15_September_2026.pdf",
+      "evidence_source": "Official site and by-laws checked 10 December 2026."
+    },
+    {
+      "name": "Southwire Company, LLC",
+      "slug": "southwire-company-llc",
+      "publish_at_slug": true,
+      "country": "USA",
+      "state": "Georgia",
+      "city": "Carrollton",
+      "website": "https://www.southwire.com/",
+      "role": "Material supplier",
+      "categories": [
+        "Power cable and conductors"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "United States wire and cable manufacturer headquartered in Carrollton, Georgia. Power cable and conductors are published generally; a transformer winding-conductor or CTC range is unknown and is not claimed here.",
+      "directory_source_title": "Southwire official site",
+      "directory_evidence_url": "https://www.southwire.com/",
+      "evidence_source": "Official site checked 10 December 2026."
+    },
+    {
+      "name": "ExxonMobil (Univolt transformer oil)",
+      "slug": "exxonmobil-univolt-transformer-oil",
+      "publish_at_slug": true,
+      "country": "USA",
+      "state": "Texas",
+      "city": "Spring",
+      "website": "https://www.exxonmobilchemical.com/",
+      "role": "Material supplier",
+      "categories": [
+        "Transformer oil / ester fluids"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Univolt transformer insulating oil published by ExxonMobil Chemical; ExxonMobil headquarters is in Spring, Texas. Grades and regional availability change over time and should be confirmed with the supplier.",
+      "directory_source_title": "ExxonMobil Chemical Univolt announcement",
+      "directory_evidence_url": "https://www.exxonmobilchemical.com/-/media/project/wep/shared/aprimo/2026/07/20/08/17/09746/univolt-european-announcement-en-260715-1.pdf",
+      "evidence_source": "Official company document checked 10 December 2026."
+    },
+    {
+      "name": "Calumet, Inc.",
+      "slug": "calumet-inc",
+      "publish_at_slug": true,
+      "country": "USA",
+      "state": "Indiana",
+      "city": "Indianapolis",
+      "website": "https://calumet.com/",
+      "role": "Material supplier",
+      "categories": [
+        "Transformer oil / ester fluids"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "United States specialty products company headquartered in Indianapolis, Indiana. Its CALTRAN transformer oils are published with IEC 60296 grades in company literature; current grade availability should be confirmed with the supplier.",
+      "directory_source_title": "Calumet CALTRAN brochure",
+      "directory_evidence_url": "https://calumet.com/wp-content/uploads/Calumet-Caltran-IEC-Brochure.pdf",
+      "evidence_source": "Official company brochure checked 10 December 2026."
+    },
+    {
+      "name": "Teijin Limited",
+      "slug": "teijin-limited",
+      "publish_at_slug": true,
+      "country": "Japan",
+      "state": "",
+      "city": "Tokyo",
+      "website": "https://www.teijin.com/",
+      "role": "Component manufacturer",
+      "categories": [
+        "Electrical insulation materials"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "Japanese materials company headquartered in Tokyo, publishing aramid and carbon fibres. Transformer insulation paper using aramid is associated with the DuPont Teijin Advanced Paper joint venture (Nomex); a direct Teijin transformer insulation paper range is unknown and is not claimed here.",
+      "directory_source_title": "Teijin official site",
+      "directory_evidence_url": "https://www.teijin.com/",
+      "evidence_source": "Official domain confirmed in search 10 December 2026; joint-venture distinction kept explicit."
+    },
+    {
+      "name": "Transformer Protector Corp",
+      "slug": "transformer-protector-corp",
+      "publish_at_slug": true,
+      "country": "USA",
+      "state": "Texas",
+      "city": "Houston",
+      "website": "https://www.transproco.com/",
+      "role": "Component manufacturer",
+      "categories": [
+        "Transformer explosion and fire prevention"
+      ],
+      "listing_status": "unclaimed",
+      "listing_tier": "listed",
+      "verification_status": "Unclaimed",
+      "verification_date": "—",
+      "updated": "2026-12-10",
+      "description": "United States manufacturer of transformer explosion and fire prevention systems, with a Houston, Texas head office on its contact page. This is an equipment listing, not a transformer repair service; installation/service scope is unknown.",
+      "directory_source_title": "Transformer Protector official site",
+      "directory_evidence_url": "https://www.transproco.com/systems/transformer-protector/",
+      "evidence_source": "Official site checked 10 December 2026."
     }
   ]
 }
