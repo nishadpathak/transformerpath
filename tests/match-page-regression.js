@@ -20,7 +20,9 @@ check('submit button does not say Verified', !/Match Verified/.test(html) && /Ma
 const load = html.slice(html.indexOf("fetch('data/manufacturer-intel.json')"), html.indexOf('function loadSample'));
 check('loading the directory does not run a match', load.indexOf('runMatch(') === -1);
 check('the page starts with no result cards', /id="matchPrompt"/.test(html) && /Nothing is listed until you submit/.test(html));
-check('voltage line uses withUnit', /Max Voltage: \$\{withUnit\(c\.reported_voltage, 'kV'\)\}/.test(html));
+check('separate maxima use escaped voltage and rating units', /Separate directory maxima: \$\{esc\(withUnit\(c\.reported_voltage, 'kV'\)\)\} · \$\{esc\(withUnit\(c\.reported_mva, 'MVA'\)\)\}/.test(html));
+check('a directory status does not assert a matched plant or active type test', /Requires supplier confirmation/.test(html) && !/Confirmed Tier-1|active type-test records|RFQ Confirmed/.test(html));
+check('RFQ review uses a crawlable link and adds same-tab context at runtime', /id="matchReviewRfq" href="rfq\.html"/.test(html) && html.includes("getElementById('matchReviewRfq').hash = handoff"));
 
 const fn = html.match(/function withUnit\(value, unit\) \{[\s\S]*?\n\}/);
 if (!fn) {

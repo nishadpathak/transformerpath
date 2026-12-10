@@ -174,8 +174,8 @@
 
   <div class="cta">
     <b style="color:var(--text);font-size:1.05rem">Technical Shortlisting to Qualified Procurement</b>
-    <p style="color:var(--muted);font-size:.92rem;margin:6px auto 14px;max-width:640px">Ready to evaluate pricing and lead-times? Submit an RFQ and TransformerPath will route your technical parameters directly to verified suppliers.</p>
-    <a class="btn btn-amber" href="rfq.html" data-track="rfq_started" data-track-utility="compare">Submit an RFQ →</a>
+    <p style="color:var(--muted);font-size:.92rem;margin:6px auto 14px;max-width:640px">Ready to evaluate pricing and lead-times? Review your specification and shortlist before submitting it to TransformerPath. Comparing manufacturers does not contact them or confirm a match.</p>
+    <a id="compareRfqReview" class="btn btn-amber" href="rfq.html" data-track="rfq_started" data-track-utility="compare">Submit an RFQ →</a>
   </div>
   <p class="row-note">Capability figures are as reported to or independently verified for the TransformerPath Industry Knowledge Graph. A blank cell indicates the value is not documented in that field. Verify all technical requirements with the manufacturer before commercial award.</p>
 </main>
@@ -247,13 +247,14 @@ function factoryCountries(c){
 
 function factoryRows(c){
   var facs = (c.factories||[]).filter(function(f){ return f.city || f.produces; });
-  if (!facs.length) return '<span class="sub-l">1 facility / headquarters</span>';
+  if (!facs.length) return '<span class="sub-l">Facilities not recorded</span>';
   return facs.map(function(f){
     var lo=(f.city?esc(f.city):'')+(f.country?', '+esc(f.country):'');
     return '<div style="margin:2px 0"><b style="color:var(--text)">'+(lo||'—')+'</b>'+(f.produces?' <span class="sub-l">'+esc(f.produces)+'</span>':'')+'</div>';
   }).join('');
 }
 
+const matchHandoff = /^#match-spec=[0-9a-f-]{36}$/.test(location.hash) ? location.hash : '';
 function renderTable(){
   var el=document.getElementById('cmp');
   if(!selected.length){ el.innerHTML='<div class="empty">Select 2–5 suppliers to compare side-by-side across verified technical specifications.</div>'; return; }
@@ -271,7 +272,7 @@ function renderTable(){
 
   row('Entity Role', function(ent){
     var c = ent.raw;
-    var r = c.role || c.manufacturer_role || (ent.type === 'oem' ? 'Confirmed OEM Manufacturer' : 'Component Specialist');
+    var r = c.role || c.manufacturer_role || (ent.type === 'oem' ? 'Manufacturer directory entry' : 'Component Specialist');
     return '<span style="font-weight:700;color:var(--amber)">' + esc(r) + '</span>';
   });
 
@@ -280,18 +281,18 @@ function renderTable(){
     return esc(c.country||'—') + (c.headquarters || c.city ? '<br><span class="sub-l">' + esc(c.headquarters || c.city) + '</span>' : '');
   });
 
-  row('Technical Range (Voltage / Rating / Dimensions)', function(ent){
+  row('Published figures (separate maxima unless stated)', function(ent){
     var c = ent.raw;
-    if (c.reported_voltage) return '<b style="color:var(--accent);font-size:1rem">' + fmtVoltage(c.reported_voltage) + '</b>' + (c.reported_mva ? (' · ' + fmtMva(c.reported_mva)) : '');
+    if (c.reported_voltage) return '<b style="color:var(--accent);font-size:1rem">' + esc(fmtVoltage(c.reported_voltage)) + '</b>' + (c.reported_mva ? (' · ' + esc(fmtMva(c.reported_mva))) : '');
     if (c.voltage_range) return '<b style="color:var(--accent)">' + esc(c.voltage_range) + '</b>';
     if (c.thickness_range) return '<b style="color:var(--accent)">' + esc(c.thickness_range) + '</b>';
     return '<span class="sub-l">' + esc(c.description || 'Documented range in profile') + '</span>';
   });
 
-  row('Compliance Standards', function(ent){
+  row('Reported standards and certifications', function(ent){
     var c = ent.raw;
     var certs = (c.reported_certs || c.standards || []).join(' · ');
-    return certs ? '<span class="cmp-yes">✓ ' + esc(certs) + '</span>' : '<span class="sub-l">Standard IEC / IEEE compliance</span>';
+    return certs ? '<span>' + esc(certs) + '</span>' : '<span class="sub-l">Not recorded</span>';
   });
 
   row('Products & Scope', function(ent){
@@ -309,14 +310,14 @@ function renderTable(){
 
   row('Verification Tier & Last Checked', function(ent){
     var c = ent.raw;
-    var tier = c.source_tier || 'TIER A';
-    var chk = c.last_checked || c.verification_date || '2026-09';
-    return '<div><b style="color:var(--ok)">' + esc(tier) + '</b><br><span class="sub-l">Checked ' + esc(chk) + '</span></div>';
+    var tier = c.source_tier || 'Not recorded';
+    var chk = c.last_checked || c.verification_date || c.last_verified || '';
+    return '<div><b style="color:var(--ok)">' + esc(tier) + '</b><br><span class="sub-l">' + (chk ? 'Checked '+esc(chk) : 'Check date not recorded') + '</span></div>';
   });
 
   row('Procurement Action', function(ent){
     var c = ent.raw;
-    return '<a class="btn btn-amber btn-sm" href="rfq.html?company=' + encodeURIComponent(c.name) + '">Request RFQ →</a>';
+    return '<a class="btn btn-amber btn-sm" href="rfq.html?company=' + encodeURIComponent(c.name) + matchHandoff + '">Review RFQ →</a>';
   });
 
   var thead='<tr><th class="rh">Specification</th>'+cols.map(function(ent){ return '<th class="co">'+esc(ent.name)+'</th>'; }).join('')+'</tr>';
@@ -328,7 +329,7 @@ function renderTable(){
   el.innerHTML='<div class="table-toolbar">'+
     '<div class="chart-note" style="margin:0">Comparing <b>'+cols.length+'</b> suppliers side-by-side. Sourced from the TransformerPath Canonical Knowledge Graph.</div>'+
     '<div style="display:flex;gap:8px">'+
-      '<a href="rfq.html?suppliers=' + encodeURIComponent(slugs) + '" class="btn btn-amber btn-sm">Create RFQ for All ' + cols.length + ' →</a>'+
+      '<a href="rfq.html?suppliers=' + encodeURIComponent(slugs) + matchHandoff + '" class="btn btn-amber btn-sm">Review RFQ with ' + cols.length + ' →</a>'+
       '<button type="button" class="btn btn-outline btn-sm" onclick="window.print()" style="font-size:.8rem;padding:5px 12px">🖨️ Print / Export PDF</button>'+
     '</div>'+
     '</div>'+
@@ -342,7 +343,8 @@ function renderChips(){
   }).join('');
   renderTable();
   var qs=selected.map(function(s){return s.slug;}).join(',');
-  history.replaceState(null,'',qs?('?m='+qs):'compare.html');
+  document.getElementById('compareRfqReview').href = 'rfq.html' + (qs ? '?suppliers=' + encodeURIComponent(qs) : '') + matchHandoff;
+  history.replaceState(null,'',(qs ? '?m='+encodeURIComponent(qs) : 'compare.html') + matchHandoff);
 }
 function removeSel(i){ selected.splice(i,1); renderChips(); pi.focus(); }
 document.getElementById('chips').addEventListener('click',function(e){

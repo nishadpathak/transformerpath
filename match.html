@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Match Suppliers to My Requirement — Evidence-Based Sourcing Engine | TransformerPath</title>
-<meta name="description" content="Match your technical transformer or component requirements against 900+ manufacturers and 200+ specialist suppliers with transparent evidence classification: CONFIRMED, SUPPORTED, UNKNOWN.">
+<meta name="description" content="Research transformer manufacturers by product family and published specifications. Confirm plant capability directly before procurement.">
 <link rel="canonical" href="https://transformerpath.com/match.html">
 <link rel="stylesheet" href="style.css?v=15">
 <link rel="stylesheet" href="tp-nav.css?v=15">
@@ -127,14 +127,14 @@
   <div class="match-hero">
     <div style="font-size:.78rem; font-weight:800; text-transform:uppercase; color:var(--amber); letter-spacing:.08em; margin-bottom:4px">TransformerPath Sourcing Intelligence</div>
     <h1>Evidence-Backed <span style="color:var(--amber)">Supplier Matcher</span></h1>
-    <p>Specify your required transformer rating, voltage, standard, and installation market. TransformerPath identifies qualified manufacturers backed by verified type-test and production evidence. Every result shows <b>why</b> it matched — evidence tier, capability envelope, standards/certs signals, and destination fit — never a paid boost. See <a href="methodology.html#how-we-source">how we source</a>.</p>
+    <p>Find manufacturers to research by product family. Published voltage and MVA maxima are separate figures, not proof that one plant can meet both. Confirm the exact configuration, applicable tests, delivery and quantity with the supplier. <a href="methodology.html#how-we-source">How we source</a>.</p>
   </div>
 
   <div class="form-box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:8px">
       <h2 style="font-size:1.15rem; color:var(--ink); margin:0">1. Technical Specification Schedule</h2>
       <div style="display:flex; gap:6px; flex-wrap:wrap">
-        <span style="font-size:.76rem; color:var(--muted); align-self:center">Sample Requirements:</span>
+        <span style="font-size:.76rem; color:var(--muted); align-self:center">Examples (review the prefilled values before searching):</span>
         <button type="button" class="preset-pill" onclick="loadSample(100, 132, 33, 'IEC 60076', 'Oman', 4, 'POWER')">🇴🇲 100 MVA 132/33 kV Oman</button>
         <button type="button" class="preset-pill" onclick="loadSample(500, 765, 400, 'IEC 60076', 'India', 2, 'POWER')">🇮🇳 500 MVA 765 kV PGCIL</button>
         <button type="button" class="preset-pill" onclick="loadSample(750, 500, 230, 'IEEE C57', 'USA', 3, 'POWER')">🇺🇸 750 MVA 500 kV USA</button>
@@ -241,122 +241,85 @@ function withUnit(value, unit) {
 
 function runMatch() {
   if (!COMPANIES.length) return;
-  const mvaReq = parseFloat(document.getElementById('reqMva').value) || 0;
-  const kvReq = parseFloat(document.getElementById('primKv').value) || 0;
-  const stdReq = document.getElementById('stdNorm').value;
-  const ctryReq = document.getElementById('destCountry').value.trim().toLowerCase();
-  const eqType = document.getElementById('eqType').value;
+  if (!document.getElementById('matchForm').reportValidity()) return;
+  const field = id => document.getElementById(id).value.trim();
+  const mvaReq = Number(field('reqMva'));
+  const kvReq = Number(field('primKv'));
+  const eqType = field('eqType');
+  const families = {
+    POWER: ['POWER', 'PT'], DISTRIBUTION: ['DISTRIBUTION', 'DT', 'PAD_MOUNTED', 'POLE_MOUNTED'],
+    GSU: ['GSU'], AUTO: ['AUTOTRANSFORMER'], HVDC: ['HVDC_CONVERTER'],
+    DRY: ['DRY', 'DRY_TYPE', 'CAST_RESIN']
+  };
+  const equipment = document.getElementById('eqType').selectedOptions[0].textContent.split(' (')[0];
+  let handoff = '';
+  try {
+    const key = crypto.randomUUID();
+    sessionStorage.setItem('tp-match:' + key, JSON.stringify({
+      rating: mvaReq + ' MVA', hv: kvReq, lv: field('secKv'), standard: field('stdNorm'),
+      country: field('destCountry').slice(0, 100), quantity: field('qtyUnits'), equipment, family: eqType
+    }));
+    handoff = '#match-spec=' + key;
+  } catch (_) {
+    // Research results still work when browser storage is unavailable.
+  }
 
-  const matches = [];
-
-  COMPANIES.forEach(c => {
-    const maxKv = c.reported_voltage || 0;
-    const maxMva = c.reported_mva || 0;
-    const certs = (c.reported_certs || []).join(' ').toLowerCase();
-    const prods = (c.products || []).join(' ').toLowerCase();
-    const ctry = (c.country || '').toLowerCase();
-    const facs = (c.factories || []).map(f => (f.country || '') + ' ' + (f.city || '') + ' ' + (f.produces || '')).join(' ').toLowerCase();
-
-    // Check classification
-    let tier = 'UNKNOWN';
-    let rationale = '';
-
-    const canHandleKv = maxKv >= kvReq;
-    const canHandleMva = maxMva >= mvaReq;
-    const hasStd = certs.includes(stdReq.toLowerCase().split(' ')[0]) || certs.includes('iso') || c.research_status === 'ACTIVE_CONFIRMED';
-    const hasType = prods.includes(eqType.toLowerCase()) || prods.includes('power') || prods.includes('pt');
-
-    if (canHandleKv && canHandleMva && hasType) {
-      if (c.research_status === 'ACTIVE_CONFIRMED' && (maxKv >= kvReq * 1.2 || maxMva >= mvaReq * 1.2)) {
-        tier = 'CONFIRMED';
-        rationale = `Confirmed manufacturing capability up to ${withUnit(maxKv, 'kV')} / ${withUnit(maxMva, 'MVA')} with active type-test records.`;
-      } else {
-        tier = 'SUPPORTED';
-        rationale = `Reported capability envelope covers ${withUnit(maxKv, 'kV')} / ${withUnit(maxMva, 'MVA')} under ${stdReq}.`;
-      }
-    } else if (canHandleKv || prods.includes('power')) {
-      tier = 'UNKNOWN';
-      rationale = `Registered transformer manufacturer, but specific public evidence for ${kvReq} kV / ${mvaReq} MVA requires factory audit.`;
-    } else {
-      return; // Skip non-matching
-    }
-
-    const reasons = [];
-    if (canHandleKv) reasons.push(`Primary voltage: reported ${withUnit(maxKv, 'kV')} ≥ ${kvReq} kV`);
-    else reasons.push(`Primary voltage: reported ${withUnit(maxKv, 'kV')} (below ${kvReq} kV)`);
-    if (canHandleMva) reasons.push(`Rating: reported ${withUnit(maxMva, 'MVA')} ≥ ${mvaReq} MVA`);
-    else reasons.push(`Rating: reported ${withUnit(maxMva, 'MVA')} (below ${mvaReq} MVA)`);
-    if (hasType) reasons.push(`Product class signal matches ${eqType}`);
-    if (hasStd) reasons.push(`Standards/certs signal includes ${stdReq.split(' ')[0]} / ISO / ACTIVE_CONFIRMED`);
-    else reasons.push(`Standards/certs for ${stdReq} not publicly confirmed`);
-    const destFit = !!(ctryReq && (ctry === ctryReq || facs.includes(ctryReq)));
-    if (destFit) reasons.push(`Destination fit: HQ or factory text matches “${ctryReq}”`);
-    else if (ctryReq) reasons.push(`Destination “${ctryReq}”: no HQ/factory text match (still eligible on capability)`);
-    reasons.push(`Research status: ${c.research_status || 'UNSTATED'}`);
-
-    const destBonus = destFit ? 15 : 0;
-    matches.push({
-      company: c,
-      tier: tier,
-      rationale: rationale,
-      reasons: reasons,
-      maxKv: maxKv,
-      maxMva: maxMva,
-      score: (tier === 'CONFIRMED' ? 100 : (tier === 'SUPPORTED' ? 60 : 20)) + destBonus
-    });
-  });
-
-  matches.sort((a, b) => b.score - a.score);
-
-  const confirmed = matches.filter(m => m.tier === 'CONFIRMED');
-  const supported = matches.filter(m => m.tier === 'SUPPORTED');
-  const unknown = matches.filter(m => m.tier === 'UNKNOWN');
+  const matches = COMPANIES.filter(c =>
+    (c.products || []).some(p => (families[eqType] || []).includes(String(p).toUpperCase()))
+  ).map(c => {
+    const bothMaxima = Number(c.reported_voltage) >= kvReq && Number(c.reported_mva) >= mvaReq;
+    return {company: c, bothMaxima};
+  }).sort((a,b) => Number(b.bothMaxima) - Number(a.bothMaxima) || a.company.name.localeCompare(b.company.name));
 
   document.getElementById('resultsSummary').style.display = 'flex';
-  document.getElementById('summaryTitle').textContent = `${matches.length} Matching Manufacturers Identified`;
-  document.getElementById('summarySubtitle').textContent = `${confirmed.length} Confirmed Tier-1 Evidence · ${supported.length} Supported · ${unknown.length} Research Required — scores are capability evidence, not paid placement`;
-
-  const slugs = confirmed.map(m => m.company.slug).slice(0, 5).join(',');
-  document.getElementById('bulkActions').innerHTML = `
-    <a href="compare.html?m=${encodeURIComponent(slugs)}" class="btn btn-outline btn-sm">Compare Top 5 →</a>
-    <a href="rfq.html?suppliers=${encodeURIComponent(slugs)}&mva=${mvaReq}&kv=${kvReq}" class="btn btn-amber btn-sm">RFQ Confirmed (${confirmed.length}) →</a>
-  `;
+  document.getElementById('summaryTitle').textContent = `${matches.length} manufacturers to research`;
+  document.getElementById('summarySubtitle').textContent =
+    'These candidates list the selected product family. Figures do not establish a plant match, exact voltage ratio, standard, testing, quantity or delivery.'
+    + (handoff ? ' The request can be carried in this tab for review.' : ' Browser storage is unavailable; enter the specification again in the RFQ.');
+  document.getElementById('bulkActions').innerHTML =
+    `<a id="matchReviewRfq" href="rfq.html" class="btn btn-amber btn-sm">Review enquiry →</a>`;
+  if (handoff) document.getElementById('matchReviewRfq').hash = handoff;
+  const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[c]);
 
   const container = document.getElementById('matchesContainer');
   container.innerHTML = `
     <div class="match-grid">
       ${matches.slice(0, 36).map(m => {
         const c = m.company;
-        const tierCls = m.tier === 'CONFIRMED' ? 'tier-confirmed' : (m.tier === 'SUPPORTED' ? 'tier-supported' : 'tier-unknown');
-        const badgeCls = m.tier === 'CONFIRMED' ? 'badge-confirmed' : (m.tier === 'SUPPORTED' ? 'badge-supported' : 'badge-unknown');
-        const reasonHtml = (m.reasons || []).map(r => `<li>${r}</li>`).join('');
         return `
-          <div class="match-card ${tierCls}">
+          <div class="match-card tier-unknown">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px">
-                <span class="status-badge ${badgeCls}">● ${m.tier}</span>
-                <span style="font-size:12px; color:var(--muted)">${c.country || 'Global'} · score ${m.score}</span>
+                <span class="status-badge badge-unknown">Requires supplier confirmation</span>
+                <span style="font-size:12px; color:var(--muted)">${esc(c.country || 'Location not recorded')}</span>
               </div>
-              <h3 style="font-size:1.15rem; color:var(--ink); margin:0 0 4px"><a href="manufacturers/${c.slug}/" style="color:inherit; text-decoration:none">${c.name}</a></h3>
+              <h3 style="font-size:1.15rem; color:var(--ink); margin:0 0 4px"><a href="manufacturers/${encodeURIComponent(c.slug)}/" style="color:inherit; text-decoration:none">${esc(c.name)}</a></h3>
               <div style="font-size:12px; color:var(--amber); font-weight:700; margin-bottom:8px">
-                Max Voltage: ${withUnit(c.reported_voltage, 'kV')} · Max MVA: ${withUnit(c.reported_mva, 'MVA')}
+                Separate directory maxima: ${esc(withUnit(c.reported_voltage, 'kV'))} · ${esc(withUnit(c.reported_mva, 'MVA'))}
               </div>
               <div class="evidence-box">
-                <b style="color:var(--text)">Evidence match:</b> ${m.rationale}
-                <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.8rem;line-height:1.45">${reasonHtml}</ul>
-                <div style="margin-top:8px;font-size:.72rem;color:var(--muted)">Paid listing never changes this tier. <a href="methodology.html#how-we-source" style="color:var(--accent)">Methodology →</a></div>
+                ${m.bothMaxima ? 'Each published maximum clears its own threshold, but the pairing is not established.' : 'One or both published maxima are missing or below the requested threshold.'}
+                <div style="margin-top:8px;font-size:.72rem;color:var(--muted)">Paid listings never change the order. <a href="methodology.html#how-we-source" style="color:var(--accent)">Methodology →</a></div>
               </div>
             </div>
             <div style="display:flex; gap:8px; margin-top:12px; border-top:1px dashed var(--border); padding-top:10px">
-              <button type="button" class="btn btn-outline btn-sm" data-shortlist-slug="${c.slug}" onclick="window.TP_SHORTLIST.toggle({slug:'${c.slug}', name:'${c.name.replace(/'/g,"\\'")}', country:'${c.country||''}', role:'Manufacturer'})" style="font-size:11px; flex:1">+ Shortlist</button>
-              <a href="compare.html?m=${c.slug}" class="btn btn-outline btn-sm" style="font-size:11px; flex:1; text-align:center">Compare</a>
-              <a href="rfq.html?company=${encodeURIComponent(c.name)}&mva=${mvaReq}&kv=${kvReq}" class="btn btn-amber btn-sm" style="font-size:11px; flex:1; text-align:center">RFQ →</a>
+              <button type="button" class="btn btn-outline btn-sm" data-shortlist-slug="${esc(c.slug)}" style="font-size:11px; flex:1">+ Shortlist</button>
+              <a href="compare.html?m=${encodeURIComponent(c.slug)}${handoff}" class="btn btn-outline btn-sm" style="font-size:11px; flex:1; text-align:center">Compare</a>
+              <a href="rfq.html?suppliers=${encodeURIComponent(c.slug)}${handoff}" class="btn btn-amber btn-sm" style="font-size:11px; flex:1; text-align:center">Review RFQ →</a>
             </div>
           </div>
         `;
       }).join('')}
     </div>
   `;
+  container.onclick = event => {
+    const button = event.target.closest('[data-shortlist-slug]');
+    if (!button || !window.TP_SHORTLIST) return;
+    const c = COMPANIES.find(c => c.slug === button.dataset.shortlistSlug);
+    if (c) window.TP_SHORTLIST.toggle({slug:c.slug, name:c.name, country:c.country || '', role:'Manufacturer'});
+  };
 }
 </script>
 <footer><div class="container"><nav class="tp-legal" aria-label="Policies"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate disclosure</a> <a href="/contact.html">Contact</a></nav><p style="margin:8px 0 0;color:var(--muted);font-size:.85rem">&#169; 2026 TransformerPath. All rights reserved.</p></div></footer>
