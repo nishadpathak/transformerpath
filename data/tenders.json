@@ -1,20 +1,20 @@
 {
   "schema": "https://transformerpath.com/tenders.schema.json",
   "$comment": "First-class tenders. Derived from source-backed project/intel data; never fabricated. Public metadata + official links only.",
-  "updated": "2026-12-06",
+  "updated": "2026-12-10",
   "stats": {
-    "generated_at": "2026-12-06T06:19:40.032Z",
+    "generated_at": "2026-12-10T19:13:02.043Z",
     "total": 267,
     "by_status": {
-      "OPEN": 15,
-      "CLOSING_SOON": 7,
+      "OPEN": 12,
+      "CLOSING_SOON": 6,
+      "CLOSED": 75,
       "UNDATED": 23,
       "EXPECTED": 67,
       "EVALUATION": 4,
       "PROCUREMENT_PLAN": 1,
       "FRAMEWORK": 5,
-      "AWARDED": 74,
-      "CLOSED": 71
+      "AWARDED": 74
     },
     "by_region": {
       "Asia": 43,
@@ -183,8 +183,8 @@
       "project_country": "Germany",
       "supplier_country": null,
       "source_country": null,
-      "status": "OPEN",
-      "statusLabel": "Open",
+      "status": "CLOSING_SOON",
+      "statusLabel": "Closing soon",
       "statusGroup": "Open",
       "deadline": "2026-12-21"
     },
@@ -235,8 +235,8 @@
       "project_country": "India",
       "supplier_country": null,
       "source_country": null,
-      "status": "OPEN",
-      "statusLabel": "Open",
+      "status": "CLOSING_SOON",
+      "statusLabel": "Closing soon",
       "statusGroup": "Open",
       "deadline": "2026-12-23"
     },
@@ -287,8 +287,8 @@
       "project_country": "India",
       "supplier_country": null,
       "source_country": null,
-      "status": "OPEN",
-      "statusLabel": "Open",
+      "status": "CLOSING_SOON",
+      "statusLabel": "Closing soon",
       "statusGroup": "Open",
       "deadline": "2026-12-23"
     },
@@ -821,9 +821,9 @@
       "buyer_country": null,
       "supplier_country": null,
       "source_country": null,
-      "status": "CLOSING_SOON",
-      "statusLabel": "Closing soon",
-      "statusGroup": "Open",
+      "status": "CLOSED",
+      "statusLabel": "Closed",
+      "statusGroup": "Closed",
       "deadline": "2026-12-07",
       "last_verified": "2026-11-13",
       "publication_date": "2026-10-28"
@@ -864,9 +864,9 @@
       "buyer_country": null,
       "supplier_country": null,
       "source_country": null,
-      "status": "CLOSING_SOON",
-      "statusLabel": "Closing soon",
-      "statusGroup": "Open",
+      "status": "CLOSED",
+      "statusLabel": "Closed",
+      "statusGroup": "Closed",
       "deadline": "2026-12-07",
       "last_verified": "2026-11-13",
       "publication_date": "2026-10-28"
@@ -907,9 +907,9 @@
       "buyer_country": null,
       "supplier_country": null,
       "source_country": null,
-      "status": "CLOSING_SOON",
-      "statusLabel": "Closing soon",
-      "statusGroup": "Open",
+      "status": "CLOSED",
+      "statusLabel": "Closed",
+      "statusGroup": "Closed",
       "deadline": "2026-12-08",
       "last_verified": "2026-11-13",
       "publication_date": "2026-10-27"
@@ -1013,9 +1013,9 @@
       "project_country": "Slovenia",
       "supplier_country": null,
       "source_country": null,
-      "status": "CLOSING_SOON",
-      "statusLabel": "Closing soon",
-      "statusGroup": "Open",
+      "status": "CLOSED",
+      "statusLabel": "Closed",
+      "statusGroup": "Closed",
       "deadline": "2026-12-09"
     },
     {
