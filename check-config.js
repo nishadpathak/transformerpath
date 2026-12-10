@@ -123,16 +123,16 @@ for (const [name, plan] of Object.entries(plans)) {
     new RegExp('\\$' + plan.price + '.*?12 months', 'i').test(planText) || /12 months/.test(planText));
 }
 
-// The aggregate lists available individual learning offers, not the planned
-// Team tier. Keep its roadmap price checked above but out of purchasable schema.
-const learningPlanConfigKeys = { 'Learning': 'Learning', 'Engineering Pro': 'Professional' };
+// The aggregate lists every available learning offer, including the
+// Engineering Team tier now that shared team access is open.
+const learningPlanConfigKeys = { 'Learning': 'Learning', 'Engineering Pro': 'Professional', 'Engineering Team': 'Team' };
 const learningProduct = [...PRICING.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)]
   .map((match) => JSON.parse(match[1]))
   .find((schema) => schema.name === 'TransformerPath Learning Access');
 const aggregate = learningProduct?.offers;
 const expectedPrices = Object.values(learningPlanConfigKeys).map((key) => plans[key].price);
 const entries = Array.isArray(aggregate?.offers) ? aggregate.offers : [];
-check('pricing schema only includes currently available individual plans',
+check('pricing schema only includes currently available learning plans',
   aggregate?.['@type'] === 'AggregateOffer' &&
   +aggregate.offerCount === expectedPrices.length && entries.length === expectedPrices.length &&
   Object.entries(learningPlanConfigKeys).every(([name, key]) =>

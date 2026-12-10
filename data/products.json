@@ -46,8 +46,8 @@
       "id": "team", "name": "Engineering Team", "customer": "Companies / departments",
       "purpose": "Team learning plus tools", "price": 1999, "cadence": "year", "seats": 10,
       "price_status": "APPROVED",
-      "outcome": "A team on one plan with organization management, members, individual progress, assigned pathways and a shared workspace.",
-      "includes": ["up to 10 seats", "organization admin", "member management", "individual learning progress", "assigned pathways"],
+      "outcome": "Everything in Engineering Pro for up to 10 people on one shared access link.",
+      "includes": ["everything in Engineering Pro", "up to 10 people", "one shared access link"],
       "positioning": "For engineering departments, manufacturers, utilities, EPCs, consultants and service organizations."
     }
   },
@@ -144,9 +144,9 @@
     { "id": "saved_designs", "label": "Saved designs and design history", "delivery": "coming_soon", "products": ["professional"] },
     { "id": "project_workspace", "label": "Project workspace and client files", "delivery": "coming_soon", "products": ["professional"] },
     { "id": "design_comparison", "label": "Side-by-side design comparison", "delivery": "coming_soon", "products": ["professional"] },
-    { "id": "engineering_team_seats", "label": "Engineering team seats", "delivery": "coming_soon", "products": ["team"] },
+    { "id": "engineering_team_seats", "label": "Engineering team seats", "delivery": "built", "products": ["team"] },
     { "id": "shared_design_library", "label": "Shared team project workspace and design library", "delivery": "coming_soon", "products": ["team"] },
-    { "id": "shared_access_link", "label": "Shared team access link", "delivery": "coming_soon", "products": ["team"] },
+    { "id": "shared_access_link", "label": "Shared team access link", "delivery": "built", "products": ["team"] },
     { "id": "team_rollout", "label": "Team rollout guide", "delivery": "coming_soon", "products": ["team"] },
     { "id": "directory_listing", "label": "Public directory listing", "delivery": "built", "products": ["listed"] },
     { "id": "verified_badge", "label": "Verified manufacturer badge after review", "delivery": "built", "products": ["verified"] },

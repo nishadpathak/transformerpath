@@ -164,43 +164,23 @@
 
 <section class="block alt" id="plans">
   <div class="container">
-    <div class="section-head"><h2>Team plans</h2><p>Choose a plan and enrol your team — secure checkout, access activated on payment. 12 months of access, with volume pricing built in.</p></div>
-    <div class="tiers">
-      <div class="tier">
-        <h3>Team</h3>
-        <div class="seats">Small groups &amp; new-hire cohorts</div>
-        <div class="price" style="font-size:1.05rem;color:var(--muted);font-weight:700">12 months access</div>
+    <div class="section-head"><h2>Team plan</h2><p>One self-serve plan — secure checkout, access activated on payment. 12 months of access for up to 10 people.</p></div>
+    <div class="tiers" style="grid-template-columns:minmax(0,560px);justify-content:center">
+      <div class="tier featured">
+        <span class="tag">Engineering Team</span>
+        <h3>Engineering Team</h3>
+        <div class="seats">Engineering &amp; design departments — up to 10 people</div>
+        <div class="price">$1,999 <span style="font-size:.85rem;color:var(--muted);font-weight:700">/ 12 months</span></div>
         <ul>
-          <li>Bulk seats to the full design course</li>
+          <li>Everything in Engineering Pro — full design course, calculator and engineering tools</li>
+          <li>Up to 10 people on one shared access link</li>
           <li>Published model answers for every capstone</li>
           <li>Curriculum &amp; tool updates included</li>
         </ul>
-        <a href="/pricing.html" data-checkout="team" class="btn btn-outline">Enrol your team →</a>
-      </div>
-      <div class="tier featured">
-        <span class="tag">Most popular</span>
-        <h3>Department</h3>
-        <div class="seats">Engineering &amp; design departments</div>
-        <div class="price" style="font-size:1.05rem;color:var(--muted);font-weight:700">12 months access</div>
-        <ul>
-          <li>Everything in Team</li>
-          <li>Early access to new content</li>
-        </ul>
-        <a href="/pricing.html" data-checkout="department" class="btn btn-amber">Enrol your team →</a>
-      </div>
-      <div class="tier">
-        <h3>Enterprise</h3>
-        <div class="seats">Org-wide &amp; multi-site rollouts</div>
-        <div class="price">No custom plan</div>
-        <div style="color:var(--muted);font-size:.8rem;margin:-10px 0 14px">Same self-serve checkout</div>
-        <ul>
-          <li>Everything in Department</li>
-          <li>There is no custom content, co-branding, or sales call</li>
-        </ul>
-        <a href="pricing.html" class="btn btn-outline">Engineering Team on pricing</a>
+        <a href="/checkout/?product=engineering_team" class="btn btn-amber">Unlock Engineering Team — $1,999 →</a>
       </div>
     </div>
-    <p style="text-align:center;color:var(--muted);font-size:.86rem;margin-top:18px">Each plan is a single payment for 12 months of access; access does not automatically renew.</p>
+    <p style="text-align:center;color:var(--muted);font-size:.86rem;margin-top:18px">A single payment for 12 months of access; access does not automatically renew. No per-seat setup and no individual logins to manage.</p>
     <p style="text-align:center;color:var(--muted);font-size:.86rem;margin-top:6px">Level 1 is free to start; full Levels 1–4 and a course completion record require 12 months access.</p>
   </div>
 </section>
@@ -209,9 +189,9 @@
   <div class="container">
     <div class="section-head"><h2>How it works</h2></div>
     <div class="steps">
-      <div class="step"><h3>Choose your plan</h3><p>Pick the plan that fits your team size.</p></div>
+      <div class="step"><h3>Choose Engineering Team</h3><p>One plan covers up to 10 people — no tiers to compare.</p></div>
       <div class="step"><h3>Pay &amp; get instant access</h3><p>Secure checkout — seats are activated the moment payment clears.</p></div>
-      <div class="step"><h3>Share access</h3><p>Send your team one access link — seats are activated the moment payment clears.</p></div>
+      <div class="step"><h3>Share access</h3><p>Send your team the one shared access link — access is activated the moment payment clears.</p></div>
       <div class="step"><h3>Check the model answer</h3><p>Engineers complete the capstones and compare their work with the published model answers. Courses and capstones are not personally or manually reviewed.</p></div>
     </div>
   </div>
@@ -247,26 +227,6 @@
   </div>
 </footer>
 
-<script>
-/* Team and Department do not have their own Payment Links.
- * Both buttons go to pricing. Engineering Team on that page is the
- * existing $1,999 checkout. Do not reuse the $199 Learning link here. */
-var CHECKOUT = {
-  team:       '/pricing.html',
-  department: '/pricing.html'
-};
-(function(){
-  document.querySelectorAll('[data-checkout]').forEach(function(a){
-    a.addEventListener('click',function(e){
-      e.preventDefault();
-      var url = CHECKOUT[a.getAttribute('data-checkout')] || '';
-      if (url && url.indexOf('REPLACE_WITH') !== 0) { window.location.href = url; }
-      else { window.location.href = 'pricing.html'; }
-    });
-  });
-})();
-
-</script>
 <script src="analytics.js?v=8" defer></script>
 <script src="tp-freshness.js?v=8" defer></script>
 <script src="tp-feedback.js?v=8" defer></script>
