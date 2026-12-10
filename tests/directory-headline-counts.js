@@ -45,7 +45,8 @@ check('builder rewrites the directory SSR block from the census', /SSR:mfg-stats
 
 ['index.html', 'directory.html', 'pricing.html', 'intel.html'].forEach((file) => {
   const page = fs.readFileSync(file, 'utf8');
-  check(file + ' manufacturer headline is the public label', page.indexOf('data-stat="manufacturersPublicLabel">' + makerLabel) >= 0, makerLabel);
+  const attr = file === 'directory.html' ? 'data-directory-stat="manufacturers"' : 'data-stat="manufacturersPublicLabel"';
+  check(file + ' manufacturer headline is the public label', page.includes(attr + '>' + makerLabel + '</'), makerLabel);
   check(file + ' does not publish the raw manufacturer count', !new RegExp('data-stat="manufacturers">\\s*' + rendered + '\\b').test(page));
 });
 

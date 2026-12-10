@@ -56,7 +56,7 @@ function pageStat(html, key) {
 
 const pages = {
   'index.html': ['tenders', 'openTenders', 'awards', 'awardsConfirmed'],
-  'directory.html': ['factories', 'capabilities', 'manufacturingCountries', 'indexedEntities'],
+  'directory.html': ['factories', 'capabilities'],
   'tenders.html': ['tenders', 'openTenders', 'tendersPreAward', 'tendersAwarded', 'tendersCountries'],
   'awards.html': ['awards', 'awardsCountries', 'awardsRegions', 'awardsConfirmed']
 };
@@ -71,10 +71,22 @@ Object.keys(pages).forEach(function (file) {
   });
 });
 
+// The full directory and the OEM-only card deliberately have different geography scopes.
+const directoryPage = fs.readFileSync('directory.html', 'utf8');
+const directorySsr = require('../lib/directory-ssr');
+const companies = directory.companies || [];
+const renderedDirectory = directorySsr.directoryRoot(companies, stats);
+const renderedCards = directorySsr.directoryStatsHtml(directoryPage, companies);
+const { countryKey, isCountry } = require('../tp-directory');
+const locations = rows => new Set(rows.map(row => countryKey(row.country)).filter(isCountry)).size;
+check('directory OEM geography matches indexed manufacturer rows', renderedCards.includes('data-directory-stat="manufacturerCountries">' + locations(companies.filter(row => row.kind === 'manufacturer')) + '</span>'));
+check('directory ecosystem geography matches all indexed rows', renderedDirectory.includes('data-directory-stat="countries">' + locations(companies) + '</div>'));
+check('directory indexed entity fallback matches site-stats', renderedDirectory.includes('data-directory-stat="indexedEntities">' + stats.indexedEntities + '</div>'));
+
 const home = fs.readFileSync('index.html', 'utf8');
 const makerLabel = publicCountLabel(stats.manufacturers);
 check('homepage manufacturer copy is the public label', home.indexOf('data-stat="manufacturersPublicLabel">' + makerLabel) >= 0 && home.indexOf('directory of <span data-stat="manufacturersPublicLabel">' + makerLabel + '</span> transformer makers') >= 0, makerLabel);
-check('directory manufacturer headline is the public label', fs.readFileSync('directory.html', 'utf8').indexOf('data-stat="manufacturersPublicLabel">' + makerLabel) >= 0, makerLabel);
+check('directory manufacturer headline is the public label', directoryPage.includes('data-directory-stat="manufacturers">' + makerLabel + '</div>') && renderedDirectory.includes('data-directory-stat="manufacturers">' + makerLabel + '</div>'), makerLabel);
 if (stats.manufacturers !== 906) {
   check('homepage manufacturer fallback is not the stale 906', !/data-stat="manufacturers(?:PublicLabel)?">\s*906\b/.test(home));
 }
