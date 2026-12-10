@@ -151,9 +151,9 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
       // Affiliate sub-IDs are public placement slugs, never visitor IDs.
       // Keep the existing report breakdown for this event only.
       if (name === 'affiliate_click' && props) {
-        if (/^(?:event|trip)_[a-z][a-z0-9_]{1,80}_(?:hotel|flight|insurance|esim)$/.test(props.sub_id || '') &&
+        if (/^(?:(?:event|trip)_[a-z][a-z0-9_]{1,80}_(?:hotel|flight|insurance|esim)|(?:learn|academy|jobs)_pdh_pro)$/.test(props.sub_id || '') &&
             !/\d{5}/.test(props.sub_id)) p.sub_id = props.sub_id;
-        if (/^(?:hotel|flight|insurance|esim)$/.test(props.placement || '')) p.placement = props.placement;
+        if (/^(?:hotel|flight|insurance|esim|learn|academy|jobs)$/.test(props.placement || '')) p.placement = props.placement;
       }
       if (provider === 'plausible') {
         window.plausible(name, { props: p, u: baseLocation() });

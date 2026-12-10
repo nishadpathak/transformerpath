@@ -95,7 +95,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TransformerPath">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Transformer Design & Construction — Complete Engineering Course", "description": "The TransformerPath course: a 26-chapter design course plus a book-matched path through operations, diagnostics, manufacturing, components, protection, specials, site work, loading, repair, standards, asset management, the engineer handbook and HVDC.", "provider": {"@type": "Organization", "name": "TransformerPath", "url": "https://transformerpath.com/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}, "offers": [{"@type": "Offer", "name": "Learning", "price": "199", "priceCurrency": "USD", "url": "/checkout/?product=learning", "availability": "https://schema.org/InStock", "description": "$199 one-time payment · 12 months access. No auto-renewal. Self-serve only."}, {"@type": "Offer", "name": "Engineering Pro", "price": "599", "priceCurrency": "USD", "url": "/checkout/?product=engineering_pro", "availability": "https://schema.org/InStock", "description": "$599 one-time payment · 12 months access. No auto-renewal. Self-serve only."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Transformer Design & Construction — Complete Engineering Course", "description": "The TransformerPath course: a 26-chapter design course plus a book-matched path through operations, diagnostics, manufacturing, components, protection, specials, site work, loading, repair, standards, asset management, the engineer handbook and HVDC.", "provider": {"@type": "Organization", "name": "TransformerPath", "url": "https://transformerpath.com/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}, "offers": [{"@type": "Offer", "name": "Learning", "price": "199", "priceCurrency": "USD", "url": "/checkout/?product=learning", "availability": "https://schema.org/InStock", "description": "$199 one-time payment · 12 months access. No auto-renewal. Self-serve only."}, {"@type": "Offer", "name": "Engineering Pro", "price": "599", "priceCurrency": "USD", "url": "/checkout/?product=engineering_pro", "availability": "https://schema.org/InStock", "description": "$599 one-time payment · 12 months access. No auto-renewal. Self-serve only."}, {"@type": "Offer", "name": "Engineering Team", "price": "1999", "priceCurrency": "USD", "url": "/checkout/?product=engineering_team", "availability": "https://schema.org/InStock", "description": "$1,999 one-time payment · 12 months access for up to 10 people on one shared access link. No auto-renewal. Self-serve only."}]}</script>
 <script src="/consent.js" defer></script>
     <link rel="stylesheet" href="/tp-nav.css?v=15">
   <link rel="stylesheet" href="/tp-feedback.css?v=15">
@@ -275,15 +275,6 @@
     <!-- Curriculum spotlight (auto-rotates by ISO week). JS fills it only when available. -->
     <div class="featured" id="featured" hidden></div>
 
-    <!-- Series path (volumes in order) -->
-    <div class="section-head" id="series-path" style="margin-bottom:14px"><h2>The book-matched path</h2><p>Volumes 0–22 in series order. Every volume is coming soon — none is on sale yet. Each card is original course copy that points to the matching volume — not a reprint of the book.</p></div>
-    <div id="seriespath" style="margin-bottom:36px">
-      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V0–V2</span> Design</h3><p>Fundamentals, practical distribution design and power transformer design (all coming soon) — beside the 26-chapter design core.</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-0/">📘 Volume 0</a><a href="/books/volume-1/">📘 Volume 1</a><a href="/books/volume-2/">📘 Volume 2</a></div></div>
-      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V3–V5</span> Test, diagnostics, failures</h3><p>Factory testing, diagnostics and forensic investigation of a failed unit (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-3/">📘 Volume 3</a><a href="/books/volume-4/">📘 Volume 4</a><a href="/books/volume-5/">📘 Volume 5</a></div></div>
-      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V6–V10</span> Works, materials, losses, withstand</h3><p>Manufacturing, insulation, components, loss economics and short-circuit strength (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-6/">📘 Volume 6</a></div></div>
-      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V11–V16</span> Network, specials, site, loading, repair, standards</h3><p>Protection, special transformers, site work, loading, repair and quality assurance (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-11/">📘 Volume 11</a></div></div>
-      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V17–V22</span> Fleet, handbook, HVDC, procurement, safety, mobile units</h3><p>Utility asset management, the question-indexed handbook, converters and HVDC, procurement and supply chain, safety and environment, and mobile transformers (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-19/">📘 Volume 19</a><a href="/books/volume-20/">📘 Volume 20</a><a href="/books/volume-21/">📘 Volume 21</a><a href="/books/volume-22/">📘 Volume 22</a></div></div>
-    </div>
     <!-- free-module-index:start -->
 <nav aria-label="Free modules" id="free-modules" style="margin:0 0 28px">
 <h2>Free module 1 of each course</h2>
@@ -316,6 +307,45 @@
 </ul>
 </nav>
 <!-- free-module-index:end -->
+
+    <!-- Email capture: existing Netlify "subscribe" form, segmented by interest.
+         No confirmation email is promised: none is sent for this form. -->
+    <section class="card" id="learn-updates" aria-labelledby="learn-updates-title" style="margin:0 0 28px;padding:22px 24px;border:1px solid var(--border)">
+      <h2 id="learn-updates-title" style="margin:0 0 8px">Get TransformerPath learning updates by email</h2>
+      <p style="color:var(--muted);margin:0 0 14px">Leave your email to hear when new free modules, tools and course material are published. This uses the existing TransformerPath subscribe form, tagged for learning updates. No confirmation email is sent for this form.</p>
+      <form name="subscribe" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="newsletter_signup" id="learnBriefForm">
+        <input type="hidden" name="form-name" value="subscribe">
+        <p hidden><label>Leave empty: <input name="bot-field"></label></p>
+        <input type="hidden" name="name" value="">
+        <input type="hidden" name="company" value="">
+        <input type="hidden" name="interest" value="Learn">
+        <label for="learn-brief-email" style="font-size:.82rem;font-weight:700">Email</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <input id="learn-brief-email" type="email" name="email" required placeholder="you@company.com" autocomplete="email" style="flex:1;min-width:12rem;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+          <button type="submit" class="btn btn-amber" style="cursor:pointer">Sign up for learning updates</button>
+        </div>
+        <p id="learnBriefError" style="display:none;margin:8px 0 0;color:#fecaca;font-size:.82rem">That did not send. Try again, or email <a href="mailto:hello@transformerpath.com" style="color:var(--accent)">hello@transformerpath.com</a>.</p>
+        <p id="learnBriefThanks" style="display:none;margin:8px 0 0;color:#bbf7d0;font-size:.82rem">Thanks &mdash; your email has been recorded for learning updates.</p>
+        <p style="margin:8px 0 0;font-size:.82rem;color:var(--muted)"><a href="/privacy.html" style="color:var(--accent)">Privacy</a></p>
+      </form>
+      <script>
+      (function(){
+        var f=document.getElementById('learnBriefForm'); if(!f) return;
+        f.addEventListener('submit',function(e){
+          e.preventDefault();
+          if(!f.checkValidity()){ f.reportValidity(); return; }
+          if(window.TP_NOTIFY) window.TP_NOTIFY(f);
+          var btn=f.querySelector('button[type="submit"]');
+          var err=document.getElementById('learnBriefError');
+          if(btn) btn.disabled=true;
+          if(err) err.style.display='none';
+          fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+            .then(function(r){ if(!r.ok) throw new Error('Failed'); if(btn) btn.style.display='none'; document.getElementById('learnBriefThanks').style.display='block'; })
+            .catch(function(){ if(btn) btn.disabled=false; if(err) err.style.display='block'; });
+        });
+      })();
+      </script>
+    </section>
 
     <!-- Curriculum -->
     <div class="section-head learn-anchor" id="design-curriculum" style="margin-bottom:18px">
@@ -382,6 +412,24 @@
       </div>
     </section>
 
+    <!-- PDH Pro affiliate (disclosure before link) -->
+    <section class="card" id="pdh-pro" aria-labelledby="pdh-pro-title-learn" style="margin:0 0 24px;padding:26px 28px;border:1px solid var(--border)">
+      <h2 id="pdh-pro-title-learn" style="margin:0 0 8px">Need PDH hours for PE licence renewal?</h2>
+      <p style="color:var(--muted);margin:0 0 12px">TransformerPath Learn builds transformer engineering knowledge; it is not a continuing-education credit provider. If you also need PDH hours for licence renewal, PDH Pro is one external option for online continuing-education courses.</p>
+      <p style="color:var(--muted);font-size:.88rem;margin:0"><strong>Affiliate disclosure:</strong> the link below is an affiliate link. TransformerPath may earn a commission if you buy through it, at no extra cost to you. See the <a href="/affiliate-disclosure.html">affiliate disclosure</a>.</p>
+      <p style="margin:14px 0"><a href="https://pdh-pro.com?fpr=transformerpath-197f5d" target="_blank" rel="sponsored nofollow noopener" data-track="affiliate_click" data-track-partner="PDH Pro" data-track-context="learn" data-track-sub_id="learn_pdh_pro" data-track-placement="learn" style="display:inline-block;background:var(--amber);color:var(--navy);font-weight:800;padding:12px 22px;border-radius:10px;text-decoration:none">Visit PDH Pro for continuing-education courses &rarr;</a></p>
+      <p style="color:var(--muted);font-size:.88rem;margin:0">TransformerPath does not accredit courses and does not award PDH or PE credit. Whether a course counts toward your licence renewal depends on your licensing board &mdash; acceptance varies by board, so check your board&rsquo;s rules before you buy.</p>
+    </section>
+
+    <!-- Series path (volumes in order) -->
+    <div class="section-head" id="series-path" style="margin-bottom:14px"><h2>The book-matched path</h2><p>Volumes 0–22 in series order. Every volume is coming soon — none is on sale yet. Each card is original course copy that points to the matching volume — not a reprint of the book.</p></div>
+    <div id="seriespath" style="margin-bottom:36px">
+      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V0–V2</span> Design</h3><p>Fundamentals, practical distribution design and power transformer design (all coming soon) — beside the 26-chapter design core.</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-0/">📘 Volume 0</a><a href="/books/volume-1/">📘 Volume 1</a><a href="/books/volume-2/">📘 Volume 2</a></div></div>
+      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V3–V5</span> Test, diagnostics, failures</h3><p>Factory testing, diagnostics and forensic investigation of a failed unit (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-3/">📘 Volume 3</a><a href="/books/volume-4/">📘 Volume 4</a><a href="/books/volume-5/">📘 Volume 5</a></div></div>
+      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V6–V10</span> Works, materials, losses, withstand</h3><p>Manufacturing, insulation, components, loss economics and short-circuit strength (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-6/">📘 Volume 6</a></div></div>
+      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V11–V16</span> Network, specials, site, loading, repair, standards</h3><p>Protection, special transformers, site work, loading, repair and quality assurance (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-11/">📘 Volume 11</a></div></div>
+      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V17–V22</span> Fleet, handbook, HVDC, procurement, safety, mobile units</h3><p>Utility asset management, the question-indexed handbook, converters and HVDC, procurement and supply chain, safety and environment, and mobile transformers (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-19/">📘 Volume 19</a><a href="/books/volume-20/">📘 Volume 20</a><a href="/books/volume-21/">📘 Volume 21</a><a href="/books/volume-22/">📘 Volume 22</a></div></div>
+    </div>
     <div id="paid-tools" class="card learn-anchor" style="margin:44px 0 18px;padding:28px 26px;text-align:center;border:1px solid var(--border)">
       <h2 style="margin:0 0 8px">Self-test and first-pass sizing</h2>
       <p style="color:var(--muted);margin:0 0 16px">The knowledge check and sizing tool below run in the browser. For a second exercise, try reviewing a fictional factory acceptance test report.</p>
@@ -758,7 +806,7 @@ if (seriesEl) {
 }
 </script>
 
-<script src="/analytics.js?v=8" defer></script>
+<script src="/analytics.js?v=9" defer></script>
 <script src="/tp-freshness.js?v=8" defer></script>
 <script src="/tp-feedback.js?v=8" defer></script>
 </body>
