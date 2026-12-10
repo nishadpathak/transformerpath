@@ -132,7 +132,9 @@ check('KAHRAMAA tender source is not a placeholder', kahT && usableSource(kahT.o
 check('KAHRAMAA tender is not open', kahT && kahT.status !== 'OPEN' && kahT.status !== 'CLOSING_SOON', kahT && kahT.status);
 check('no published tender uses example.com', rows.every(function (t) { return !(t.source_urls || []).some(function (u) { return /example\.com/i.test(u); }); }));
 
-const openNow = rows.filter(function (t) { return t.status === 'OPEN' || t.status === 'CLOSING_SOON'; }).length;
+/* Open means the deadline has not passed, not just the stored status. */
+const { isPast, publishedDeadline } = require('../lib/deadline');
+const openNow = rows.filter(function (t) { return (t.status === 'OPEN' || t.status === 'CLOSING_SOON') && !isPast(publishedDeadline(t)); }).length;
 const tendersHtml = fs.readFileSync('tenders.html', 'utf8');
 const openStat = tendersHtml.match(/<b\b[^>]*>(\d+)<\/b><small>Open now<\/small>/);
 check('Tender Watch open count includes closing soon', openStat && Number(openStat[1]) === openNow, (openStat && openStat[1]) + ' vs ' + openNow);
