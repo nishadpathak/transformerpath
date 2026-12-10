@@ -44,7 +44,7 @@ const paid = require('../lib/paid-listings');
 offers.forEach(function (row) {
   check(pricing.indexOf('href="' + row[1] + '"') !== -1 && pricing.indexOf('href="' + row[3] + '"') === -1, 'pricing page gates the ' + row[2] + ' checkout');
 });
-check(pricing.indexOf('href="/checkout/?product=engineering_team"') === -1, 'pricing does not open Engineering Team checkout');
+check(pricing.indexOf('href="/checkout/?product=engineering_team"') !== -1, 'pricing opens Engineering Team checkout');
 check(paid.PAYMENT_LINKS.learning.url === offers[0][3], 'Learning Payment Link is unchanged');
 check(paid.PAYMENT_LINKS.engineering_pro.url === offers[1][3], 'Engineering Pro Payment Link is unchanged');
 check(paid.PAYMENT_LINKS.engineering_team.url === 'https://buy.stripe.com/aFacMY6C4aBD2RG2r0fYY02', 'Engineering Team Payment Link is unchanged');

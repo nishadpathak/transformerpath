@@ -111,19 +111,36 @@ function buildSnapshot(doc, today) {
   };
 }
 
-function buildRss(doc, today) {
+/* Map a source URL to the intel-post anchor that shows it on intel.html,
+ * so RSS items land on the TransformerPath record (with its context and
+ * provenance badges) instead of sending readers straight off-site. The
+ * source URL stays in the item description for attribution. */
+function anchorMapFromHtml(html) {
+  const map = {};
+  const re = /<article class="intel-post"[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g;
+  let m;
+  while ((m = re.exec(String(html || '')))) {
+    const href = (m[2].match(/<a[^>]*href="([^"]+)"/i) || [])[1] || '';
+    if (/^https?:\/\//i.test(href) && !map[href]) map[href] = m[1];
+  }
+  return map;
+}
+
+function buildRss(doc, today, anchorMap) {
   const items = datedItems(flatten(doc), today).filter(function (it) { return it.day; });
   items.sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : 0; });
   const latest = items.length ? items[0].day : '';
   const rows = items.slice(0, 20).map(function (it) {
-    const link = /^https?:\/\//i.test(it.url) ? it.url : 'https://transformerpath.com/intel.html';
+    const anchor = anchorMap && it.url ? anchorMap[it.url] : '';
+    const link = 'https://transformerpath.com/intel.html' + (anchor ? '#' + anchor : '');
+    const source = /^https?:\/\//i.test(it.url) ? ' Source: ' + it.url : '';
     return [
       '  <item>',
       '    <title>' + esc(it.title) + '</title>',
       '    <link>' + esc(link) + '</link>',
       '    <guid isPermaLink="false">' + esc(it.day + ' ' + it.title).slice(0, 180) + '</guid>',
       '    <pubDate>' + rfc822(it.day) + '</pubDate>',
-      '    <description>' + esc(it.snippet.slice(0, 280)) + '</description>',
+      '    <description>' + esc((it.snippet.slice(0, 280) + source).trim()) + '</description>',
       '    <category>' + esc(it.region) + '</category>',
       '  </item>'
     ].join('\n');
@@ -152,10 +169,12 @@ function main() {
   const today = new Date().toISOString().slice(0, 10);
   const snapshot = buildSnapshot(doc, today);
   fs.writeFileSync(SNAPSHOT, JSON.stringify(snapshot, null, 2) + '\n');
-  fs.writeFileSync(RSS_PATH, buildRss(doc, today));
+  let anchorMap = {};
+  try { anchorMap = anchorMapFromHtml(fs.readFileSync('intel.html', 'utf8')); } catch (e) { /* items link to intel.html without an anchor */ }
+  fs.writeFileSync(RSS_PATH, buildRss(doc, today, anchorMap));
   console.log('intel feed snapshot: ' + snapshot.articles.length + ' regions, latest item ' + (snapshot.latest_item_date || 'none'));
 }
 
 if (require.main === module) main();
 
-module.exports = { buildSnapshot, buildRss, dayOf, rfc822, flatten, datedItems };
+module.exports = { buildSnapshot, buildRss, dayOf, rfc822, flatten, datedItems, anchorMapFromHtml };

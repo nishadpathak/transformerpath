@@ -41,19 +41,22 @@
       var eventId = root.getAttribute('data-event-id') || '';
       var typedSlug = fieldValue(root, '.paid-checkout-slug', null);
       var typedEvent = fieldValue(root, '.paid-checkout-event', null);
+      var component = root.getAttribute('data-component') || fieldValue(root, '.paid-checkout-component', null);
       if (!companySlug && typedSlug) companySlug = typedSlug;
       if (!eventId && typedEvent) eventId = typedEvent;
       if (!companySlug && root.getAttribute('data-slug-from')) {
         var nameEl = document.getElementById(root.getAttribute('data-slug-from'));
         companySlug = slugify(nameEl && nameEl.value);
       }
-      if (!email || (product === 'verified_manufacturer' && !companySlug) || (product === 'featured_event' && !eventId)) {
-        goFallback(root, 'Add the company or event and a work email, or use the form below. Checkout needs both.');
+      var needsSlug = product === 'verified_manufacturer' || product === 'featured_listing' || product === 'featured_verified';
+      if (!email || (needsSlug && !companySlug) || (product === 'featured_event' && !eventId) || (product === 'component_sponsor' && !component)) {
+        goFallback(root, 'Add the company, event, or component section and a work email, or use the form below. Checkout needs both so the payment is attached to the right listing.');
         return;
       }
       var payload = { product: product, email: email };
       if (companySlug) payload.company_slug = companySlug;
       if (eventId) payload.event_id = eventId;
+      if (component) payload.component = component;
       btn.disabled = true;
       fetch('/.netlify/functions/create-checkout', {
         method: 'POST',
@@ -69,6 +72,10 @@
           return;
         }
         btn.disabled = false;
+        if (res.data && res.data.error === 'payments_disabled') {
+          goFallback(root, 'This checkout is not open yet — coming soon. Use the form or email path to register interest.');
+          return;
+        }
         if (res.status === 503 || (res.data && res.data.configured === false)) {
           goFallback(root, 'Checkout is not configured yet. Use the form or email path.');
           return;

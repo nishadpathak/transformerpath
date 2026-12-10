@@ -1,10 +1,11 @@
 /* ============================================================================
    TransformerPath — navigation behaviour
    ----------------------------------------------------------------------------
-   Three small jobs, no framework:
+   Small jobs, no framework:
      1. the hamburger panel below 1024px
      2. the single "More" menu, with Escape and outside-click to close
      3. marking the current page so you can see where you are
+     4. announcing filter result counts to assistive technology
 
    Everything degrades: if this file fails to load, every primary destination is
    still a plain <a href> and remains clickable. Only More and the hamburger
@@ -197,6 +198,21 @@
         }
       }
     }
+
+    /* ── Filter result counts announce themselves ────────────────────────
+       Directory/filter hubs update a count line in place; without a live
+       region screen-reader users hear nothing when results change. Mark the
+       known count elements (and any [data-result-count]) as polite status
+       regions. Done here, once, instead of in every generated hub page. */
+    var countEls = document.querySelectorAll(
+      '#count, #vndVisibleCount, #accCounts, #kh-count, #parts-result-count,' +
+      ' [data-result-count], .result-count, .results-count'
+    );
+    countEls.forEach(function (el) {
+      if (!el.hasAttribute('aria-live')) el.setAttribute('aria-live', 'polite');
+      if (!el.hasAttribute('role')) el.setAttribute('role', 'status');
+      if (!el.hasAttribute('aria-atomic')) el.setAttribute('aria-atomic', 'true');
+    });
 
     /* Company profiles mount structured claims without a full page rebuild. */
     if (document.querySelector('.claim-listing-row') && !document.querySelector('[data-profile-claims]')) {

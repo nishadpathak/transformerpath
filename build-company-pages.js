@@ -503,6 +503,27 @@ function metaFromLead(text) {
   const dot = cut.lastIndexOf('. ');
   return dot > 80 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, '') + '.';
 }
+/* Short/empty leads (sparse records) get a claim/verify tail so the meta
+ * description still says who, where, and what to do next. Verified is
+ * identity/contact checking, not product certification. */
+function metaDescription(r, leadText) {
+  let text = String(leadText || '').trim();
+  if (!text) {
+    const where = [statedPlace(r.city), statedPlace(r.country)].filter(Boolean).join(', ');
+    const products = phraseList((r.types || []).map(function (t) { return TYPE_PHRASE[t] || t; }));
+    text = r.name + ' is listed as a transformer manufacturer' + (where ? ' in ' + where : '') + (products ? ' (' + products + ')' : '') + ' on TransformerPath.';
+  }
+  if (text.length < 140) {
+    text += ' Claim this free profile, add Featured placement, or get Verified (identity and contact checked — not a product certification).';
+  }
+  return metaFromLead(text);
+}
+/* Place-qualified title: same-name companies in different cities/countries
+ * no longer share an identical <title>. */
+function profileTitle(r) {
+  const where = [statedPlace(r.city), statedPlace(r.country)].filter(Boolean).join(', ');
+  return r.name + (where ? ' (' + where + ')' : '') + ' — Transformer Manufacturer Profile | TransformerPath';
+}
 // Upcoming is decided from the event END date against the platform day (Asia/Dubai).
 // A show that opened on 11 Oct and closed on 13 Oct is not upcoming on 15 Oct,
 // even though the row still displays the start date.
@@ -611,7 +632,10 @@ function page(r, slug) {
     orgSchema.parentOrganization = { '@type': 'Organization', name: parentLink.parent_name, url: 'https://transformerpath.com/manufacturers/' + parentLink.parent_slug + '/' };
   }
   const pageSchema = { '@context': 'https://schema.org', '@type': 'WebPage', name: r.name + ' — Company Profile', url: url, about: { '@type': 'Organization', name: r.name } };
-  const b = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Manufacturers', item: 'https://transformerpath.com/manufacturers.html' }, { '@type': 'ListItem', position: 2, name: r.name }] };
+  const crumbItems = [{ '@type': 'ListItem', position: 1, name: 'Manufacturers', item: 'https://transformerpath.com/manufacturers.html' }];
+  if (shownCountry && countryPageExists) crumbItems.push({ '@type': 'ListItem', position: 2, name: shownCountry, item: 'https://transformerpath.com/manufacturers/' + countrySlug + '.html' });
+  crumbItems.push({ '@type': 'ListItem', position: crumbItems.length + 1, name: r.name });
+  const b = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbItems };
   const schema = '<script type="application/ld+json">' + JSON.stringify(orgSchema) + '</script><script type="application/ld+json">' + JSON.stringify(pageSchema) + '</script><script type="application/ld+json">' + JSON.stringify(b) + '</script>';
   // tier enrichment table — highest voltage = MAX(tier.kv, accepted provenance voltage facts)
   let tierTable = '';
@@ -645,8 +669,9 @@ function page(r, slug) {
   }
 
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
-    '<title>' + esc(r.name) + ' — Company Profile, Products &amp; Industry Information | TransformerPath</title>' +
-    '<meta name="description" content="' + esc(metaFromLead(leadText)) + '">' +
+    '<title>' + esc(profileTitle(r)) + '</title>' +
+    '<meta name="description" content="' + esc(metaDescription(r, leadText)) + '">' +
+    '<meta property="og:description" content="' + esc(metaDescription(r, leadText)) + '">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath">' +
     '<meta property="og:title" content="' + esc(r.name) + ' — Company Profile"><meta property="og:url" content="' + url + '">' +

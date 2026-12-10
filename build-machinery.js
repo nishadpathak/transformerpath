@@ -9,6 +9,7 @@
  */
 'use strict';
 const fs = require('fs');
+const paidListings = require('./lib/paid-listings');
 
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
@@ -143,6 +144,7 @@ function render() {
 .rfq-banner h3 { color: var(--ink); margin: 0 0 8px; }
 .rfq-banner p { color: var(--muted); font-size: .92rem; max-width: 600px; margin: 0 auto 16px; }
 </style>
+${paidListings.directorySchemaHtml({ name: 'Transformer Manufacturing Machinery Directory', url: 'https://transformerpath.com/machinery.html', description: 'Global directory of transformer manufacturing machinery and test bay systems.', total: MACHINES.length, items: MACHINES.filter(function (m) { return machineProfileHref(m); }).map(function (m) { return { name: m.name, url: 'https://transformerpath.com' + machineProfileHref(m) }; }), crumbs: [{ name: 'Home', url: 'https://transformerpath.com/' }, { name: 'Directory', url: 'https://transformerpath.com/directory.html' }, { name: 'Manufacturing Machinery' }] })}
 </head>
 <body>
 ${HEAD}
@@ -238,6 +240,7 @@ ${HEAD}
     <p>Browse equipment categories and connect with transformer machinery manufacturers for factory equipment procurement.</p>
     <a href="rfq.html?type=machinery" class="btn btn-amber">Request Machinery RFQ &rarr;</a>
   </div>
+${paidListings.directoryCtaBlockHtml({ audience: 'machinery makers' })}
 </main>
 
 ${FOOT}

@@ -769,7 +769,7 @@ async function main() {
   const pricingPage = fs.readFileSync('pricing.html', 'utf8');
   check('pricing learning button is the one-time link', pricingPage.indexOf('href="/checkout/?product=learning"') >= 0 && pricingPage.indexOf('href="' + paid.PAYMENT_LINKS.learning.url + '"') < 0 && paid.PAYMENT_LINKS.learning.url.indexOf('https://buy.stripe.com/') === 0 && pricingPage.indexOf('4gMbIU2lO5hj1NC5DcfYY03') < 0 && pricingPage.indexOf('Unavailable — email us to unlock') < 0);
   check('pricing engineering pro button is the existing link', pricingPage.indexOf('href="/checkout/?product=engineering_pro"') >= 0 && pricingPage.indexOf('href="' + paid.PAYMENT_LINKS.engineering_pro.url + '"') < 0);
-  check('pricing does not sell Engineering Team while seats are missing', pricingPage.indexOf('href="/checkout/?product=engineering_team"') < 0 && pricingPage.indexOf('<h3>Engineering Team</h3>') < 0 && pricingPage.indexOf('there is no checkout or shared team access') >= 0 && pricingPage.indexOf('href="' + paid.PAYMENT_LINKS.engineering_team.url + '"') < 0);
+  check('pricing sells Engineering Team through the checkout gate', pricingPage.indexOf('href="/checkout/?product=engineering_team"') >= 0 && pricingPage.indexOf('<h3>Engineering Team</h3>') >= 0 && pricingPage.indexOf('there is no checkout or shared team access') < 0 && pricingPage.indexOf('href="' + paid.PAYMENT_LINKS.engineering_team.url + '"') < 0);
   check('pricing keeps the single-payment learning line', pricingPage.indexOf('Single payment · 12 months access · no auto-renewal') >= 0);
   ['pricing.html', 'intel-pro.html', 'verified.html', 'list-company.html'].forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
@@ -1300,6 +1300,11 @@ async function main() {
   const emptySlot = paid.featuredListingSlotHtml({ scope: 'directory', doc: { listings: [] } });
   check('empty featured slot says Your company here', emptySlot.indexOf('Your company here') >= 0 && emptySlot.indexOf('>Featured<') >= 0);
   check('empty featured slot links the live prices', emptySlot.indexOf('href="/checkout/?product=featured_listing"') >= 0 && emptySlot.indexOf('href="/checkout/?product=featured_verified"') >= 0 && emptySlot.indexOf(paid.PAYMENT_LINKS.featured_listing.url) < 0 && emptySlot.indexOf('/pricing.html#featured-listings') >= 0 && emptySlot.indexOf('$299/yr plus tax') >= 0 && emptySlot.indexOf('$699/yr plus tax') >= 0 && paid.PAYMENT_LINKS.featured_listing.amountCents === 29900 && paid.PAYMENT_LINKS.featured_verified.amountCents === 69900);
+  check('empty featured slot is framed as available with standalone Verified', emptySlot.indexOf('This featured slot is available for $299/yr') >= 0 && emptySlot.indexOf('No company has bought') < 0 && emptySlot.indexOf('href="/checkout/?product=verified_manufacturer"') >= 0 && emptySlot.indexOf('Verified — $499 one-time') >= 0 && emptySlot.indexOf('save $99') >= 0);
+  const cta = paid.directoryCtaBlockHtml({ audience: 'testing laboratories' });
+  check('directory CTA has claim, Featured, Verified and bundle', cta.indexOf('href="/claim-profile.html"') >= 0 && cta.indexOf('Claim free profile') >= 0 && cta.indexOf('product=featured_listing') >= 0 && cta.indexOf('$299/yr') >= 0 && cta.indexOf('product=verified_manufacturer') >= 0 && cta.indexOf('$499 one-time') >= 0 && cta.indexOf('product=featured_verified') >= 0 && cta.indexOf('$699/yr') >= 0 && cta.indexOf('save $99') >= 0 && cta.indexOf('not a product certification') >= 0 && cta.indexOf('not a buyer') >= 0);
+  const schema = paid.directorySchemaHtml({ name: 'Labs', url: 'https://transformerpath.com/laboratories.html', total: 194, items: [{ name: 'A Lab', url: 'https://transformerpath.com/laboratories/a-lab/' }], crumbs: [{ name: 'Home', url: 'https://transformerpath.com/' }, { name: 'Labs' }] });
+  check('directory schema has CollectionPage, ItemList and BreadcrumbList', schema.indexOf('"CollectionPage"') >= 0 && schema.indexOf('"ItemList"') >= 0 && schema.indexOf('"numberOfItems":194') >= 0 && schema.indexOf('"BreadcrumbList"') >= 0);
   check('empty featured slot does not invent a sponsor', !/Hitachi|Siemens|Weidmann|\bABB\b|Northwind/.test(emptySlot));
   const directorySlot = paid.featuredListingSlotHtml({ scope: 'directory', doc: reviewedFeature });
   const indiaSlot = paid.featuredListingSlotHtml({ scope: 'country', country: 'India', doc: reviewedFeature });
@@ -1346,10 +1351,10 @@ async function main() {
     check(pair[0] + ' has an empty sponsor section', !!slot && slot[0].indexOf('data-component-sponsor="' + pair[1] + '"') >= 0 && slot[0].indexOf('Your company here') >= 0 && slot[0].indexOf('Sponsor this section, $199/mo') >= 0 && slot[0].indexOf('plus tax') >= 0 && !/Hitachi|Siemens|Weidmann|\bABB\b/.test(slot[0]));
   });
   const componentsPage = fs.readFileSync('components.html', 'utf8');
-  ['bushings', 'pressboard', 'copper', 'coresteel'].forEach(function (key) {
-    check('components.html sponsor ' + key, componentsPage.indexOf('data-component-sponsor=\\"' + key + '\\"') >= 0 || componentsPage.indexOf('data-component-sponsor="' + key + '"') >= 0);
-  });
-  check('components.html labels coresteel as Core steel', componentsPage.indexOf('Core steel') >= 0 && componentsPage.indexOf('Sponsor this section, $199/mo') >= 0);
+  // Empty sponsor placeholders are capped at one per page; reviewed
+  // sponsors still render. The remaining placeholder is bushings.
+  check('components.html caps empty sponsor placeholders at one', (componentsPage.match(/tp-sponsor-placeholder/g) || []).length === 1 && componentsPage.indexOf('data-component-sponsor=\\"bushings\\"') >= 0);
+  check('components.html sponsor slot is available with price', componentsPage.indexOf('sponsor slot is available for $199/mo') >= 0 && componentsPage.indexOf('Sponsor this section, $199/mo') >= 0);
 
   const pricingSource = fs.readFileSync('pricing.html', 'utf8');
   check('pricing keeps the verified manufacturer link', pricingSource.indexOf('href="/checkout/?product=verified_manufacturer"') >= 0 && pricingSource.indexOf(mfrLink) < 0 && mfrLink.indexOf('https://buy.stripe.com/') === 0 && pricingSource.indexOf('Pay $499') >= 0);

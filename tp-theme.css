@@ -229,6 +229,9 @@ body { overflow-wrap: break-word; }
   line-height: 1;
   cursor: pointer;
   padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
   display: inline-flex;
   align-items: center;
   border-radius: 8px;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* build-components.js — Transformer Component Manufacturers Directory (Deep Dive).
+/* build-components.js — Transformer Component Manufacturers Directory.
  *
- * Generates components.html — comprehensive deep-dive directory organized across
+ * Generates components.html — directory organized across
  * all 21 component categories (Category -> Country -> State/Province) with verified
  * supplier records, technical specifications, and RFQ board actions.
  *
@@ -29,12 +29,23 @@ const paidListings = require('./lib/paid-listings');
 const DATA = JSON.parse(fs.readFileSync('data/components-deep-dive.json', 'utf8'));
 const CATEGORIES = DATA.categories || [];
 const deepDiveJson = scrubLegacyLabels(JSON.stringify(CATEGORIES));
-const SPONSOR_BY_CAT = {
-  bushings: paidListings.componentSponsorSectionHtml({ component: 'bushings' }),
-  pressboard: paidListings.componentSponsorSectionHtml({ component: 'pressboard' }),
-  'crgo-steel': paidListings.componentSponsorSectionHtml({ component: 'coresteel' }),
-  'copper-ctc': paidListings.componentSponsorSectionHtml({ component: 'copper' })
-};
+const SPONSOR_BY_CAT = (function () {
+  const all = {
+    bushings: paidListings.componentSponsorSectionHtml({ component: 'bushings' }),
+    pressboard: paidListings.componentSponsorSectionHtml({ component: 'pressboard' }),
+    'crgo-steel': paidListings.componentSponsorSectionHtml({ component: 'coresteel' }),
+    'copper-ctc': paidListings.componentSponsorSectionHtml({ component: 'copper' })
+  };
+  // Cap empty placeholders at one per page; reviewed sponsors always show.
+  let placeholderShown = false;
+  Object.keys(all).forEach(function (k) {
+    if (all[k].indexOf('tp-sponsor-placeholder') >= 0) {
+      if (placeholderShown) all[k] = '';
+      placeholderShown = true;
+    }
+  });
+  return all;
+})();
 
 let totalSuppliers = 0;
 CATEGORIES.forEach(c => { totalSuppliers += (c.suppliers || []).length; });
@@ -44,12 +55,12 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transformer Component Manufacturers Directory (Deep Dive) | TransformerPath</title>
+<title>Transformer Component Manufacturers Directory | TransformerPath</title>
 <meta name="description" content="Global directory of verified transformer component, insulator, and accessory manufacturers across 22 specialized categories: bushings, high-voltage insulators, tap changers, Buchholz relays, radiators, breathers, pressboard, CTC, CRGO, and test equipment.">
 <link rel="canonical" href="https://transformerpath.com/components.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TransformerPath">
-<meta property="og:title" content="Transformer Component Manufacturers Directory (Deep Dive) | TransformerPath">
+<meta property="og:title" content="Transformer Component Manufacturers Directory | TransformerPath">
 <meta property="og:description" content="Specialized directory of component and insulator manufacturers across 22 categories: Bushings, HV Insulators, OLTCs, Relays, Radiators, Pressboard, CRGO, CTC, and Testing Equipment.">
 <meta property="og:url" content="https://transformerpath.com/components.html">
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
@@ -95,15 +106,7 @@ const html = `<!DOCTYPE html>
 
 .supp-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Transformer Component Manufacturers Directory (Deep Dive)",
-  "url": "https://transformerpath.com/components.html",
-  "description": "Global deep-dive directory of transformer component and accessory manufacturers across 21 specialized categories."
-}
-</script>
+${paidListings.directorySchemaHtml({ name: 'Transformer Component Manufacturers Directory', url: 'https://transformerpath.com/components.html', description: 'Global directory of transformer component and accessory manufacturers across specialized categories.', total: totalSuppliers, items: CATEGORIES.map(function (c) { return { name: c.name, url: 'https://transformerpath.com/components.html' }; }), crumbs: [{ name: 'Home', url: 'https://transformerpath.com/' }, { name: 'Directory', url: 'https://transformerpath.com/directory.html' }, { name: 'Component Manufacturers' }] })}
 </head>
 <body>
 ${HEAD}
@@ -171,6 +174,7 @@ ${HEAD}
   </div>
 
   <div id="compSectionsContainer"></div>
+${paidListings.directoryCtaBlockHtml({ audience: 'component manufacturers' })}
 </main>
 
 ${FOOT}
