@@ -135,7 +135,29 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   // source parameters, personal identifiers, or checkout reference IDs.
   var DIMENSIONS = ('form tier plan country manufacturer category context book partner source kind region preset presets accessory laboratory logistics epc ' +
     'network paid used score reason pages cooldown_days outcome engaged checked currency value mode ' +
+    'page section module tool method control event tender ' +
     'loadPercent faultType avr tap t1InService stageId stageName').split(' ');
+
+  // Public page section (first path segment), never a slug that could carry
+  // a visitor-supplied value: cleanPath already rejected anything unusual.
+  function pageSection() {
+    var seg = cleanPath(location.pathname).split('/')[1] || 'home';
+    return /^[a-z][a-z0-9_-]{0,40}$/i.test(seg) ? seg.replace(/\.html$/, '') : 'other';
+  }
+  var TOOL_PATHS = [
+    [/^\/calculator(?:\.html)?$/, 'design_calculator'],
+    [/^\/tools\/dga(?:\/|$)/, 'dga_interpreter'],
+    [/^\/tools\/duty-checker(?:\/|$)/, 'duty_checker'],
+    [/^\/autotransformer-sizing(?:\.html)?$/, 'autotransformer_sizing'],
+    [/^\/grid-lab(?:\.html)?$/, 'grid_lab']
+  ];
+  function pageTool() {
+    var path = cleanPath(location.pathname);
+    for (var i = 0; i < TOOL_PATHS.length; i++) {
+      if (TOOL_PATHS[i][0].test(path)) return TOOL_PATHS[i][1];
+    }
+    return '';
+  }
   function track(name, props) {
     if (!PROD_HOST || !consentOk() || !/^[a-z][a-z0-9_]{0,39}$/.test(name || '')) return;
     // Client-side URL parameters, links and DOM events never prove a sale.
@@ -148,6 +170,9 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
         if (typeof value === 'string' && /^[\p{L}\p{N} _.,()+&–-]{1,95}$/u.test(value) &&
             !/\d[ .-]?(?:\d[ .-]?){6}/.test(value) && !/www\.|\.(?:com|org|net|io)\b/i.test(value)) p[key] = value;
       });
+      // Calculator events fired by a tool page with no params still say
+      // which tool they came from.
+      if (/^calculator_/.test(name) && !p.tool && pageTool()) p.tool = pageTool();
       // Affiliate sub-IDs are public placement slugs, never visitor IDs.
       // Keep the existing report breakdown for this event only.
       if (name === 'affiliate_click' && props) {
@@ -309,8 +334,12 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
       var f = e.target;
       if (!f || !f.getAttribute || !f.getAttribute('data-track-form')) return;
       var eventName = f.getAttribute('data-track-form');
-      if (eventName === 'rfq_submitted') eventName = 'rfq_submit_attempt';
+      // A submit is an attempt, never a confirmed lead: claim, correction,
+      // contribution and RFQ forms all report *_submit_attempt here. The
+      // confirmed event (e.g. rfq_submitted) fires only from the code that
+      // saw the server accept it, via TP_EVENT.
       if (eventName === 'newsletter_signup') eventName = 'newsletter_submit_attempt';
+      else eventName = eventName.replace(/_submitted$/, '_submit_attempt');
       if (!/(?:^|_)submitted$/.test(eventName)) track(eventName, paramsFrom(f));
     }, true);
   })();
@@ -332,6 +361,19 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
     if (logistics) track('logistics_view', { logistics: logistics[1] });
     var epc = /^\/epc\/([a-z0-9_-]+)\/?$/.exec(path);
     if (epc) track('epc_view', { epc: epc[1] });
+    // Directory sections that had no profile-view event (and, until the
+    // dist stamp, often no tag at all): one event, section as dimension.
+    var profileSection = /^\/(services|machinery|education|rental-emergency|monitoring|utilities|approved-vendors)\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (profileSection) track('directory_profile_view', { section: profileSection[1], source: profileSection[2] });
+    var eventPage = /^\/events\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (eventPage) track('event_view', { event: eventPage[1] });
+    var tenderPage = /^\/tenders\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (tenderPage) track('tender_view', { tender: tenderPage[1] });
+    // Learn engagement starts with the view; learn_engaged (75% scroll)
+    // is wired below. Module slug is the public course path, not user data.
+    var learn = /^\/(learn|guides|engineer-track)(?:\/([a-z0-9_/-]+?))?\/?$/.exec(path);
+    if (learn) track('learn_view', { section: learn[1], module: (learn[2] || 'hub').replace(/\//g, '_') });
+    if (/^\/knowledge(?:\/|$)/.test(path)) track('learn_view', { section: 'knowledge', module: 'article' });
   }
 
   document.addEventListener('click', function (e) {
@@ -341,12 +383,120 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
     if (link.getAttribute('data-track')) return;
     var href = link.getAttribute('href') || '';
     if (!/^https?:\/\//i.test(href)) return;
-    if (/transformerpath\.com|googletagmanager|google-analytics|stripe\.com|linkedin\.com/i.test(href)) return;
+    // Own host, tag/checkout/social plumbing and affiliate placements have
+    // their own events (checkout_start, social_*, affiliate_click).
+    if (/transformerpath\.com|googletagmanager|google-analytics|stripe\.com|linkedin\.com|travelpayouts|emrldtp\.com/i.test(href)) return;
     var where = cleanPath(location.pathname);
     var section = where.match(/^\/(laboratories|accessories|logistics|epc)\/([a-z0-9_-]+)\/?$/);
-    if (!section) return;
-    track('company_website_click', { kind: section[1], source: section[2] });
+    if (section) {
+      track('company_website_click', { kind: section[1], source: section[2] });
+      return;
+    }
+    // Every other outbound click, by page section only. The destination
+    // URL/host is deliberately not sent: section (events, tenders,
+    // manufacturers, knowledge…) is the reporting dimension, and a raw
+    // href can carry tokens or visitor-specific paths.
+    track('outbound_click', { section: pageSection(), kind: 'external' });
   }, true);
+
+  /* ── Search/filter use, calculator first use, signup start, learn depth ──
+     Delegated so generated directory/tool/learn pages need no per-page
+     script. Each control reports at most once per page view, and no typed
+     query, filter value or form field ever leaves the browser — only that
+     the control was used, and on which section/tool. All of it goes
+     through track(), so the production-host and consent gates apply. */
+  (function () {
+    var usedControls = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
+    function once(el) {
+      if (!usedControls || !el) return true;
+      if (usedControls.has(el)) return false;
+      usedControls.add(el);
+      return true;
+    }
+    function controlKind(el) {
+      var id = (el.id || '') + ' ' + (el.getAttribute && el.getAttribute('name') || '');
+      if (/search|keyword|query/i.test(id) || el.type === 'search') return 'search';
+      if (/filter|region|country|category|scope|product|voltage|status|theme|availability|parts/i.test(id)) return 'filter';
+      return '';
+    }
+    var searchTimers = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+    var calculatorStarted = false;
+    function calculatorFirstUse() {
+      // Calculator first use: first field interaction on a tool page, once
+      // per page view. calculator.html fires its own, so skip it there.
+      var tool = pageTool();
+      if (!tool || tool === 'design_calculator' || calculatorStarted) return false;
+      calculatorStarted = true;
+      track('calculator_started', { tool: tool });
+      return true;
+    }
+    document.addEventListener('input', function (e) {
+      var el = e.target;
+      if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName || '')) return;
+      if (calculatorFirstUse()) return;
+      if (controlKind(el) !== 'search') return;
+      // Settle first: one event for a typed query, not one per keystroke,
+      // and the query text itself is never sent.
+      if (searchTimers && typeof setTimeout !== 'undefined') {
+        clearTimeout(searchTimers.get(el));
+        searchTimers.set(el, setTimeout(function () {
+          if (once(el)) track('directory_search', { section: pageSection(), kind: 'search' });
+        }, 800));
+      } else if (once(el)) {
+        track('directory_search', { section: pageSection(), kind: 'search' });
+      }
+    }, true);
+    document.addEventListener('change', function (e) {
+      var el = e.target;
+      if (!el || !/^(INPUT|SELECT)$/.test(el.tagName || '')) return;
+      if (calculatorFirstUse()) return;
+      if (controlKind(el) !== 'filter') return;
+      if (once(el)) track('filter_use', { section: pageSection(), kind: 'filter', control: (el.tagName || '').toLowerCase() });
+    }, true);
+
+    // Signup start: requesting a sign-in link / Google sign-in on the
+    // workspace page, or a create-account CTA elsewhere. This is intent,
+    // not a created account — confirmation needs the auth callback, which
+    // does not report to analytics today.
+    document.addEventListener('submit', function (e) {
+      if (e.target && e.target.id === 'magicForm') {
+        track('signup_started', { method: 'magic_link', section: pageSection() });
+      }
+    }, true);
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('#googleBtn, a[href]') : null;
+      if (!el) return;
+      if (el.id === 'googleBtn') {
+        track('signup_started', { method: 'google', section: pageSection() });
+        return;
+      }
+      if (el.getAttribute('data-track')) return; // data-track handler owns it
+      var href = el.getAttribute('href') || '';
+      var text = (el.textContent || '').trim();
+      if (/workspace(?:\.html)?(?:[?#]|$)/.test(href) && /create|sign up|join/i.test(text)) {
+        track('signup_started', { method: 'cta', section: pageSection() });
+      }
+    }, true);
+
+    // Learn depth: one learn_engaged when a learn/guide/knowledge reader
+    // reaches 75% of the page. Consent granted after scrolling still
+    // counts, because syncConsent re-checks.
+    var learnEngagedSent = false;
+    function checkLearnDepth() {
+      if (learnEngagedSent) return;
+      if (!/^\/(learn|guides|engineer-track|knowledge)(?:\/|$)/.test(cleanPath(location.pathname))) return;
+      var doc = document.documentElement || {};
+      var height = Math.max(doc.scrollHeight || 0, document.body && document.body.scrollHeight || 0);
+      var seen = (window.scrollY || window.pageYOffset || 0) + (window.innerHeight || 0);
+      if (height > 0 && seen >= height * 0.75) {
+        if (!consentOk() || !PROD_HOST) return; // retry after consent
+        learnEngagedSent = true;
+        track('learn_engaged', { section: pageSection(), kind: 'scroll_75' });
+      }
+    }
+    if (window.addEventListener) window.addEventListener('scroll', checkLearnDepth, { passive: true });
+    window.addEventListener('tp-consent-changed', checkLearnDepth);
+  })();
 
   window.addEventListener('tp-consent-changed', syncConsent);
   window.addEventListener('storage', function (event) {
