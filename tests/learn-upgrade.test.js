@@ -104,6 +104,7 @@ modules.forEach(([rel, title, phrases]) => {
   check(n >= 980 && n <= 1400 && minutes >= 5 && minutes <= 7, rel + ' explainer is 5–7 minutes (' + n + ' words, ' + minutes + ' min)');
   check(html.includes('data-self-check') && html.includes('/learn/on-demand/check.js'), rel + ' has a browser self-check');
   check(html.includes('href="summary.html"') && html.includes('id="summary-md"') && html.includes('id="download-md"'), rel + ' links a summary');
+  check(html.includes('document.body.appendChild(a)') && html.includes('setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500)'), rel + ' keeps the download link attached');
   check(html.includes('Learning $199') && html.includes('Engineering Pro $599') && html.includes('Engineering Team $1,999'), rel + ' uses the existing plan names and prices');
   check(!/href="https:\/\/buy\.stripe\.com\//.test(html), rel + ' does not add a raw Payment Link');
   check(!banned.test(html) && !ownerName.test(html), rel + ' has no banned wording');
@@ -113,6 +114,7 @@ modules.forEach(([rel, title, phrases]) => {
   const embedded = (html.match(/<script type="text\/markdown" id="summary-md">([\s\S]*?)<\/script>/) || [])[1] || '';
   check(embedded.length > 400 && !/<h2>|<ul>|<li>|<script/.test(embedded), dir + ' embeds a plain Markdown summary');
   check(sheet.includes('id="print-summary"') && sheet.includes('id="summary"') && sheet.includes('id="summary-md"'), dir + ' summary is printable');
+  check(sheet.includes('document.body.appendChild(a)'), dir + ' summary download stays attached');
   const sheetDesc = (sheet.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
   check(sheetDesc.length >= 140 && sheetDesc.length <= 160, dir + ' summary description ' + sheetDesc.length);
 });
@@ -152,6 +154,28 @@ modules.forEach(([rel]) => {
   found.forEach((d) => { if (d !== '$199' && d !== '$599' && d !== '$1,999') dollars.push(rel + ' ' + d); });
 });
 check(dollars.length === 0, 'new pages introduce no other prices' + (dollars.length ? ' (' + dollars.join(', ') + ')' : ''));
+
+const moisture = read('learn/on-demand/moisture-in-insulation/summary.html') + read('learn/on-demand/moisture-in-insulation/index.html');
+check(!/Below that point/.test(moisture), 'moisture summary does not put free water below saturation');
+check(moisture.includes('more water than that cold limit'), 'moisture summary says free water is past the cold saturation limit');
+
+const css = read('learn/on-demand/module.css');
+check(/@media print[\s\S]*\.intro > p:not\(\.eyebrow\)[\s\S]*color: #111/.test(css), 'print rules darken intro paragraphs');
+
+const dates = JSON.parse(read('data/sitemap-content-dates.json')).pages;
+[
+  'learn/core-path/index.html',
+  'learn/factory-path/how-factories-build/index.html',
+  'learn/factory-path/how-factories-build/summary.html',
+  'learn/on-demand/moisture-in-insulation/index.html',
+  'learn/on-demand/moisture-in-insulation/summary.html',
+  'learn/on-demand/cleanliness-contamination/index.html',
+  'learn/on-demand/cleanliness-contamination/summary.html',
+  'learn/on-demand/thermal-class/index.html',
+  'learn/on-demand/thermal-class/summary.html',
+  'learn/on-demand/hidden-problems/index.html',
+  'learn/on-demand/hidden-problems/summary.html'
+].forEach((rel) => check(dates[rel] === '2026-12-11', rel + ' has a committed sitemap content date'));
 
 if (failed) {
   console.error('\n' + failed + ' failed');
