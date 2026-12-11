@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Factories Build a Transformer | TransformerPath</title>
+<meta name="description" content="Drying ends at a process endpoint, windings follow the drawing, and routine tests are the standard list plus the contract, not a heat run on every unit.">
+<link rel="canonical" href="https://transformerpath.com/learn/factory-path/how-factories-build/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TransformerPath">
+<meta property="og:title" content="How Factories Build a Transformer | TransformerPath">
+<meta property="og:description" content="Drying ends at a process endpoint, windings follow the drawing, and routine tests are the standard list plus the contract, not a heat run on every unit.">
+<meta property="og:url" content="https://transformerpath.com/learn/factory-path/how-factories-build/">
+<meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="stylesheet" href="/learn/on-demand/module.css">
+<script src="/learn/on-demand/check.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top"><div class="shell top-inner">
+<a class="brand" href="/">Transformer<span>Path</span></a>
+<nav class="path-links" aria-label="Learning navigation"><a href="/learn/factory-path/">← Factory Path</a><a href="/learn.html">TP Learn</a></nav>
+</div></header>
+<main class="shell" id="main" tabindex="-1">
+<article id="explainer" class="intro" data-read-minutes="7">
+<p class="eyebrow">Factory Path / How factories build it / About 7 minutes</p>
+<h1>How factories build it</h1>
+<p class="lede">A structured reading on drying, winding, and the routine factory tests. The six practice stations on the Factory Path stay as they are.</p>
+<p class="actions no-print"><a class="button primary" href="summary.html">Open the printable summary</a>
+<button type="button" class="button" id="download-md">Download the summary (Markdown)</button></p>
+<p>A factory turns a specification into a winding, dries it, puts it in a tank, fills it, and tests it. The six stations on the Transformer Factory Path let you practice pieces of that route on a fictional unit. This reading is the process those stations sit inside: how drying is judged finished, what a winding has to match, and which tests are routine. It does not replace the stations, and it is not a work instruction for a real shop. Sequences and acceptance criteria vary by design, contract, and factory.</p>
+<h2>Drying</h2>
+<p>Cellulose arrives with water from the paper mill and from the shop air. Oil filled over a wet winding traps that water in the place the moisture reading on this path describes: mostly in the paper, only partly in the oil. Drying before fill is how the solid insulation is given a low starting moisture. The aim on a large unit is commonly well under one percent water by dry mass. The number that governs a particular job is the endpoint in that factory’s process specification, not a percent remembered from a different design.</p>
+<p>Heat and vacuum are the usual tools. The active part is heated with circulating hot air, or with a current at a frequency and level the process allows, so the water can leave. Vacuum then lets that water boil off at a temperature the insulation can tolerate. Thick insulation gives up water from the inner layers last. A duration that was enough for a small distribution winding can leave the inner paper of a thick high-voltage disc still wet. Time is not the endpoint. Endpoints used in real processes include the mass of water collected, a dew-point or vapor-pressure measurement in the vacuum line, or a stable insulation-resistance or polarization trend. The process specification names which one, and the record shows that it was met.</p>
+<p>Vapour-phase drying heats with a condensable medium that gives up its latent heat through the bulk, then leaves under vacuum with the water. The point is even heating of thick insulation. A residual film of the heating medium is contamination, so the vacuum finish is part of the cycle. This page names the job: heat the insulation through, remove the water, and remove the heating medium.</p>
+<p>When the dryer opens, the outer paper starts taking water back from the shop air. The interval between opening and oil filling under vacuum is part of drying. A long wait in humid air spends the dryness the cycle just bought. Distribution tanks and large power units do not share one clock, and a cycle copied from the smaller neighbor is a common way to under-dry a thicker winding. After fill, a moisture sample of the oil is still not the paper moisture. It is a check that the fill itself was not an obvious wet-oil event, read with the temperature, as the moisture module explains.</p>
+<h2>Winding</h2>
+<p>The drawing fixes the turns, the conductor cross-section, the transposition, the duct size, and the axial and radial build. Low-voltage windings that carry high current are often helical or layered. High-voltage windings on power units are often discs. Distribution high-voltage windings may be layer windings or crossover windings. The type is the drawing’s, not a shop preference for the reel that is already on the machine.</p>
+<p>Tension is a window, not a maximum. Too high, and the paper is crushed at crossovers and the strand is work-hardened. Too low, and the winding is slack and can telescope when a through-fault produces axial force. Conductor size comes from the current density the design used and from the eddy-loss limit in that stray field, not from the nearest reel that “will fit the window.” A larger strand that was not in the eddy-loss calculation can run hot in a leakage field even though the d.c. resistance looks better.</p>
+<p>Continuously transposed conductor is used so that each strand takes a fair share of the current and circulating currents between strands stay small. A missed or reversed transposition does not change the turn count. The ratio test passes. One strand then carries a circulating current and runs hotter than the loss test, which sees the winding as a whole, will clearly attribute. Spacer columns have to line up from disc to disc so the oil duct stays open along the winding. A rotated disc that blocks a duct is a thermal defect. It may not show in a short factory heat run, and it will show in service at the hot spot the duct was meant to cool.</p>
+<p>Paper at crossovers, at the transposition, and at the line-end turns is where an impulse failure often starts, because the conductor edge is locally short of the thickness the design used. A visual check against the drawing at those points is not decoration. It is the check the later impulse test is expensive to use as a first inspection. Leads leaving the winding keep the clearance and the support the drawing names. A lead pulled tight against a corner to “make it fit” is a new stress point the test sheet will not describe.</p>
+<h2>Routine tests in the factory laboratory</h2>
+<p>IEC 60076-1 names the routine tests that every unit of a design is expected to see. In ordinary terms they are: winding resistance, measured with the winding temperature because copper resistance moves with temperature and the report is corrected to a reference; voltage ratio and a check of phase displacement, which is the vector group; short-circuit impedance and load loss; no-load loss and no-load current; the routine dielectric tests, which are the separate-source applied-voltage test and the induced-voltage test, with partial-discharge measurement when the standard or the contract requires it for that voltage; and an operation check of an on-load tap changer when one is fitted. Liquid-filled units also have a leak or tightness check on the routine list in the liquid-immersed requirements. Insulation resistance is often added by the contract. It is not a substitute for the dielectric tests.</p>
+<p>A temperature-rise test is a type test on a design, unless the contract says every unit gets one. Sound level, and a full impulse series, follow the same split: type, unless the dielectric standard makes impulse routine for that highest voltage, or the contract buys it as routine. A routine sheet that has no impulse record is not automatically incomplete, and a high-voltage nameplate does not mean an impulse was done. Read the voltage class against the rule, and read the contract. A passed routine set does not repeat the type tests that were done, once, on a representative unit.</p>
+<p>Loss measurements are where an energy-efficiency level, where the order names one, is actually checked. A dielectric pass does not prove the loss cap. Ratio does not prove the drying endpoint. No-load loss will move if the core is assembled poorly, and it will not tell you that a duct is blocked. The sheet is a set of answers to named questions. Using it as a single “pass” erases the questions.</p>
+<p>The fictional factory-acceptance exercise on this path is a place to practice that reading on made-up records. The core and windings bench practices the drawing and the conductor lot. This page is the explanation those exercises assume. Real acceptance still follows the approved factory documents and the contract, not this reading.</p>
+<h2>Where this sits on TP Learn</h2>
+<ul class="links">
+<li><a href="/learn/factory-path/">Factory Path</a> — six practice stations, unchanged.</li>
+<li><a href="/learn/factory-path/winding/">Core and windings bench</a> and <a href="/learn/factory-path/fat/">the fictional test-report exercise</a>.</li>
+<li><a href="/learn/volume-3/module-1/">Volume 3, module 1 — factory test promises</a>.</li>
+<li><a href="/learn/volume-6/module-1/">Volume 6, module 1 — decisions in the works</a>.</li>
+<li><a href="/learn/on-demand/moisture-in-insulation/">Moisture in transformer insulation</a>.</li>
+<li><a href="/books/volume-3/">Volume 3 overview</a> and <a href="/books/volume-6/">Volume 6 overview</a>.</li>
+<li><a href="/learn/core-path/#step-3">Core path, step 3</a> and <a href="/learn/core-path/#step-4">step 4</a>.</li>
+</ul>
+</article>
+<section class="check" id="self-check" data-self-check aria-labelledby="self-check-title">
+<h3 id="self-check-title">Self-check</h3>
+<p>Choose one answer for each question. The check runs in this browser. Nothing is sent, and the result is not a certificate.</p>
+<script type="application/json">{"questions":[{"q":"A drying cycle for a winding is finished when which of these is true?","options":["The hours used on a smaller unit have elapsed.","The endpoint named in the process specification has been met.","The voltage-ratio test has passed."],"answer":1,"why":"Inner layers of thick insulation give up water on a different clock from a small winding. Ratio does not measure moisture."},{"q":"A missed transposition in a continuously transposed conductor is which kind of defect?","options":["One the voltage-ratio test is designed to catch.","A circulating-current and heating defect that a correct turn count will not show.","A vector-group error."],"answer":1,"why":"The number of turns can be right while one strand carries a circulating current and runs hot."},{"q":"Which set matches the routine tests IEC 60076-1 names, before any extra contract tests?","options":["Winding resistance, ratio and phase displacement, impedance and load loss, no-load loss and current, and the routine dielectric tests.","A temperature-rise heat run on every unit, and no other measurement.","A loading trial after the unit is energized on site."],"answer":0,"why":"Temperature rise is a type test unless the contract makes it routine. Impulse is routine only for the voltage classes the dielectric standard names. The contract can add tests; it does not erase the routine list."}]}</script>
+</section>
+<aside class="plans" aria-label="Existing access plans">
+<p><strong>These readings are free and self-serve.</strong> Paid access to the design course uses the existing plans only: Learning $199, Engineering Pro $599, and Engineering Team $1,999. Each is a one-time payment for 12 months, with no auto-renewal.</p>
+<p><a href="/learn.html#learning-plans">Access plans on TP Learn</a> · <a href="/pricing.html#engineers">Plan details</a></p>
+</aside>
+<script type="text/markdown" id="summary-md">Drying, winding, and routine tests are three different questions. A single “pass” erases them. The six Factory Path stations stay as they are; this sheet is the process those stations sit inside.
+
+## Drying
+
+- Cellulose is dried before oil fill so the solid insulation starts low. Large units are commonly taken well under one percent water by dry mass. The process specification sets the endpoint.
+- Heat plus vacuum removes water. Thick insulation dries from the outside in. A duration copied from a smaller unit can leave the inner paper wet.
+- Endpoints include water collected, a dew-point or vapor-pressure reading, or a stable insulation-resistance trend. The record has to show the one the specification named.
+- Vapour-phase heating uses a condensable medium for even heat. The medium has to be removed with the water. A residual film is contamination.
+- Humid air rewets the outer paper after the dryer opens. The wait before vacuum fill is part of the cycle.
+
+## Winding
+
+- The drawing fixes turns, conductor, transposition, ducts, and build. Tension too high crushes paper. Tension too low lets the coil move in a fault.
+- A missed transposition in a continuously transposed conductor does not fail the ratio test. It circulates current and heats a strand.
+- Spacer columns have to line up so ducts stay open. Paper at crossovers and line-end turns is where impulse damage starts if the thickness is short.
+
+## Routine laboratory tests
+
+- IEC 60076-1 routine tests: winding resistance with temperature, ratio and phase displacement, impedance and load loss, no-load loss and current, routine dielectric tests (applied and induced), on-load tap-changer operation when one is fitted, and a leak check on liquid-filled units.
+- Temperature rise is a type test unless the contract makes it routine. Impulse is routine only where the dielectric standard or the contract says so.
+- Losses are where an efficiency level is checked. Ratio does not prove dryness. No-load loss does not prove a duct is open.
+
+Practice the reading on the fictional stations. Real acceptance follows the factory documents and the contract.
+</script>
+
+<script>(function(){var b=document.getElementById("download-md");if(!b)return;b.addEventListener("click",function(){var text=document.getElementById("summary-md").textContent;var blob=new Blob([text],{type:"text/markdown;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="summary.md";a.click();URL.revokeObjectURL(a.href);});})();</script>
+
+</main>
+<footer class="shell footer"><a href="/learn.html">TP Learn</a><nav class="tp-legal" aria-label="Policies"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a></nav></footer>
+</body>
+</html>
