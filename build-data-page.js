@@ -130,13 +130,25 @@ function render(model) {
     '.csv-wrap th,.csv-wrap td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%}\n' +
     '.csv-wrap th{background:var(--navy);color:#fff}\n' +
     '@media (max-width:800px){.csv-grid{grid-template-columns:minmax(0,1fr)}}\n' +
+    '.yearend-2026{background:var(--card);color:var(--ink);border-bottom:1px solid var(--border);border-top:3px solid var(--amber)}\n' +
+    'html.yearend-2026-off .yearend-2026{display:none}\n' +
+    '.yearend-2026 p{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:.92rem;line-height:1.4}\n' +
+    '.yearend-2026 a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--amber);color:var(--navy);font-weight:800;text-decoration:none}\n' +
+    '.yearend-2026 a:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}\n' +
+    '#csv-checkouts{scroll-margin-top:96px}\n' +
     '</style>\n</head>\n<body>\n' +
     header + '\n' +
+    '<script>\n' +
+    "if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.classList.add('yearend-2026-off');\n" +
+    '</script>\n' +
+    '<div class="yearend-2026" role="region" aria-label="Planning notice">\n' +
+    '<p>Plan 2027 with real numbers: transformer data downloads from $49. <a href="?utm_campaign=yearend2026#csv-checkouts">See downloads</a></p>\n' +
+    '</div>\n' +
     '<main id="main" class="csv-page">\n' +
     '<h1>Directory, tender, and award CSV downloads</h1>\n' +
     '<p>Three CSV exports of the registers on this site, plus a bundle of the same three files. Counts and samples below are taken from the directory index, the tender register, and the award register. The sample is the first 10 rows of each export.</p>\n' +
     '<noscript><p>The pay buttons run only after a click. With JavaScript off, email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p></noscript>\n' +
-    '<div class="csv-grid">\n' +
+    '<div class="csv-grid" id="csv-checkouts">\n' +
     card('csv_directory', 'Directory CSV', '$149', directoryBody, 'csv_directory') + '\n' +
     card('csv_tenders', 'Tenders CSV', '$99', tenderBody, 'csv_tenders') + '\n' +
     card('csv_awards', 'Awards CSV', '$49', awardBody, 'csv_awards') + '\n' +
