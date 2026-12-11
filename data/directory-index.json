@@ -1,13 +1,13 @@
 {
   "$schema": "https://transformerpath.com/directory.schema.json",
-  "generated": "2026-12-10T19:51:10.209Z",
-  "count": 2044,
+  "generated": "2026-12-11T12:41:41.038Z",
+  "count": 2064,
   "counts": {
-    "manufacturers": 1043,
-    "component_suppliers": 571,
-    "machinery_manufacturers": 39,
+    "manufacturers": 1048,
+    "component_suppliers": 580,
+    "machinery_manufacturers": 40,
     "testing_laboratories": 197,
-    "services": 117,
+    "services": 124,
     "logistics": 49,
     "associations": 8,
     "education": 28,
@@ -5882,9 +5882,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -9036,7 +9036,7 @@
       "country": "Türkiye",
       "region": "Eurasia",
       "website": "https://www.beytrafo.com.tr",
-      "headquarters": "",
+      "headquarters": "Şanlıurfa (Eyyübiye)",
       "product_codes": [
         "PT",
         "DT"
@@ -9112,8 +9112,8 @@
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
+      "listing_tier": "verified",
+      "verified": true,
       "sources": {
         "website": "https://www.beytrafo.com.tr",
         "capability_source": "https://www.beytrafo.com.tr/",
@@ -11956,18 +11956,17 @@
         "source_type": "",
         "source_url": "http://www.cdxdzt.com"
       },
-      "completeness_score": 35,
+      "completeness_score": 45,
       "missing_fields": [
         "Headquarters address",
         "Classified transformer product types",
         "Maximum voltage rating",
         "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
+        "Standards compliance (IEC/IEEE) & ISO certifications"
       ],
       "provenance_type": "PUBLIC_SOURCE",
       "last_verified": "2026-08-15",
-      "research_completeness": 2,
+      "research_completeness": 3,
       "research_status": "ACTIVE_LIMITED_DATA",
       "commercial_status": "LISTED",
       "featured": false,
@@ -12437,6 +12436,101 @@
       "verified": false,
       "sources": {
         "website": "http://www.cqwjbyq.com",
+        "capability_source": "",
+        "capability_note": ""
+      },
+      "factory_count": 1
+    },
+    {
+      "id": "cmp:chongqing-yuhe-electric-power-equipment-co-ltd",
+      "canonical_id": "cmp:chongqing-yuhe-electric-power-equipment-co-ltd",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "kind": "manufacturer",
+      "name": "Chongqing Yuhe Electric Power Equipment Co., Ltd.",
+      "slug": "chongqing-yuhe-electric-power-equipment-co-ltd",
+      "country": "China",
+      "region": "East Asia",
+      "website": "https://www.yoheep.com/en/about-us.html",
+      "headquarters": "",
+      "product_codes": [
+        "PT",
+        "DT",
+        "DRY"
+      ],
+      "capability_labels": [
+        "Power transformer",
+        "Distribution transformer",
+        "Dry-type"
+      ],
+      "transformer_types": {
+        "power": {
+          "__present": true
+        },
+        "distribution": {
+          "__present": true
+        },
+        "dry_type": {
+          "__present": true
+        },
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [
+        "fac:chongqing-yuhe-electric-power-equipment-co-ltd:fuling-district"
+      ],
+      "factories": [
+        {
+          "city": "Fuling District, Chongqing",
+          "country": "China",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        }
+      ],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INFERRED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "",
+        "source_type": "",
+        "source_url": "https://www.yoheep.com/en/about-us.html"
+      },
+      "completeness_score": 50,
+      "missing_fields": [
+        "Headquarters address",
+        "Maximum voltage rating",
+        "Maximum unit MVA / rating",
+        "Standards compliance (IEC/IEEE) & ISO certifications",
+        "Test bay specifications & utility references"
+      ],
+      "provenance_type": "PUBLIC_SOURCE",
+      "last_verified": "2026-08-28",
+      "research_completeness": 4,
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "LISTED",
+      "featured": false,
+      "listing_tier": "listed",
+      "verified": false,
+      "sources": {
+        "website": "https://www.yoheep.com/en/about-us.html",
         "capability_source": "",
         "capability_note": ""
       },
@@ -21015,17 +21109,16 @@
         "source_type": "",
         "source_url": "https://www.elpromgroup.com"
       },
-      "completeness_score": 50,
+      "completeness_score": 60,
       "missing_fields": [
         "Headquarters address",
         "Maximum voltage rating",
         "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
+        "Standards compliance (IEC/IEEE) & ISO certifications"
       ],
       "provenance_type": "PUBLIC_SOURCE",
       "last_verified": "2026-08-28",
-      "research_completeness": 4,
+      "research_completeness": 5,
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
@@ -22014,8 +22107,10 @@
       "facility_ids": [
         "fac:elsewedy-electric-algeria:ain-defla",
         "fac:elsewedy-electric-algeria:cairo",
+        "fac:elsewedy-electric-algeria:cileungsi",
         "fac:elsewedy-electric-algeria:dammam",
-        "fac:elsewedy-electric-algeria:dukem"
+        "fac:elsewedy-electric-algeria:dukem",
+        "fac:elsewedy-electric-algeria:karachi"
       ],
       "factories": [
         {
@@ -22060,7 +22155,7 @@
         "capability_source": "",
         "capability_note": "The Elsewedy Electric source (Elsewedy Electric Annual Report & Investor Factsheet) describes a group envelope. Those figures are not a sourced rating for this site, so they are not shown here."
       },
-      "factory_count": 4
+      "factory_count": 6
     },
     {
       "id": "cmp:elsewedy-electric-ethiopia",
@@ -22313,9 +22408,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -22444,9 +22539,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -22730,6 +22825,95 @@
         "website": "https://www.emcpower.com",
         "capability_source": "",
         "capability_note": ""
+      },
+      "factory_count": 1
+    },
+    {
+      "id": "cmp:emerald-transformer",
+      "canonical_id": "cmp:emerald-transformer",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "kind": "manufacturer",
+      "name": "Emerald Transformer",
+      "slug": "emerald-transformer",
+      "country": "USA",
+      "region": "North America",
+      "website": "https://www.emeraldtransformer.com",
+      "headquarters": "",
+      "product_codes": [
+        "PT",
+        "DT"
+      ],
+      "capability_labels": [
+        "Power transformer",
+        "Distribution transformer"
+      ],
+      "transformer_types": {
+        "power": {
+          "__present": true
+        },
+        "distribution": {
+          "__present": true
+        },
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "230 kV",
+        "num": 230,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "5,000 MVA",
+        "num": 5000,
+        "unit": "MVA"
+      },
+      "certs": [
+        "IEEE"
+      ],
+      "testing_capability": null,
+      "facility_ids": [
+        "fac:emerald-transformer:mckinney"
+      ],
+      "factories": [
+        {
+          "city": "McKinney, TX",
+          "country": "USA",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        }
+      ],
+      "capability_evidence": {
+        "products": "CONFIRMED",
+        "voltage": "CONFIRMED",
+        "mva": "CONFIRMED"
+      },
+      "evidence": "CONFIRMED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "Emerald Transformer Corporate Disclosures & EPA Prequalification",
+        "source_type": "industry_publication",
+        "source_url": "https://www.emeraldtransformer.com"
+      },
+      "completeness_score": 95,
+      "missing_fields": [
+        "Headquarters address"
+      ],
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-08-28",
+      "research_completeness": 7,
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "LISTED",
+      "featured": false,
+      "listing_tier": "listed",
+      "verified": false,
+      "sources": {
+        "website": "https://www.emeraldtransformer.com",
+        "capability_source": "Emerald Transformer Corporate Disclosures & EPA Prequalification",
+        "capability_note": "Multi-facility transformer remanufacturing and new unit capacity documented in utility service agreements."
       },
       "factory_count": 1
     },
@@ -25467,17 +25651,16 @@
         "source_type": "",
         "source_url": "https://www.ftz.pl"
       },
-      "completeness_score": 50,
+      "completeness_score": 60,
       "missing_fields": [
         "Headquarters address",
         "Maximum voltage rating",
         "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
+        "Standards compliance (IEC/IEEE) & ISO certifications"
       ],
       "provenance_type": "PUBLIC_SOURCE",
       "last_verified": "2026-08-28",
-      "research_completeness": 4,
+      "research_completeness": 5,
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
@@ -26118,7 +26301,7 @@
       "kind": "manufacturer",
       "name": "Federal Power Transformers LLC",
       "slug": "federal-power-transformers-llc",
-      "country": "UAE",
+      "country": "GCC",
       "region": "Middle East",
       "website": "https://federalpowertransformers.com",
       "headquarters": "",
@@ -26162,7 +26345,7 @@
       "factories": [
         {
           "city": "ICAD-1, Mussafah, Abu Dhabi",
-          "country": "UAE",
+          "country": "GCC",
           "produces": "",
           "claim_type": "",
           "source_url": ""
@@ -27653,6 +27836,101 @@
       "factory_count": 1
     },
     {
+      "id": "cmp:ganelec",
+      "canonical_id": "cmp:ganelec",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "kind": "manufacturer",
+      "name": "GANELEC",
+      "slug": "ganelec",
+      "country": "South Africa",
+      "region": "Africa",
+      "website": "https://ganelec.co.za",
+      "headquarters": "",
+      "product_codes": [
+        "PT",
+        "DT",
+        "DRY"
+      ],
+      "capability_labels": [
+        "Power transformer",
+        "Distribution transformer",
+        "Dry-type"
+      ],
+      "transformer_types": {
+        "power": {
+          "__present": true
+        },
+        "distribution": {
+          "__present": true
+        },
+        "dry_type": {
+          "__present": true
+        },
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [
+        "fac:ganelec:johannesburg"
+      ],
+      "factories": [
+        {
+          "city": "Johannesburg",
+          "country": "South Africa",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        }
+      ],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INFERRED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "",
+        "source_type": "",
+        "source_url": "https://ganelec.co.za"
+      },
+      "completeness_score": 50,
+      "missing_fields": [
+        "Headquarters address",
+        "Maximum voltage rating",
+        "Maximum unit MVA / rating",
+        "Standards compliance (IEC/IEEE) & ISO certifications",
+        "Test bay specifications & utility references"
+      ],
+      "provenance_type": "PUBLIC_SOURCE",
+      "last_verified": "2026-08-28",
+      "research_completeness": 4,
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "LISTED",
+      "featured": false,
+      "listing_tier": "listed",
+      "verified": false,
+      "sources": {
+        "website": "https://ganelec.co.za",
+        "capability_source": "",
+        "capability_note": ""
+      },
+      "factory_count": 1
+    },
+    {
       "id": "cmp:gangheng-electric",
       "canonical_id": "cmp:gangheng-electric",
       "roles": [
@@ -28303,18 +28581,17 @@
         "source_type": "",
         "source_url": "https://www.gevernova.com/"
       },
-      "completeness_score": 50,
+      "completeness_score": 60,
       "missing_fields": [
         "Headquarters address",
         "Maximum voltage rating",
         "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
+        "Standards compliance (IEC/IEEE) & ISO certifications"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
-      "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "last_verified": "2026-08-28",
+      "research_completeness": 5,
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -28381,6 +28658,7 @@
       "testing_capability": null,
       "facility_ids": [
         "fac:ge-vernova-tandd-india:kocaeli-gebze",
+        "fac:ge-vernova-tandd-india:monchengladbach",
         "fac:ge-vernova-tandd-india:stafford",
         "fac:ge-vernova-tandd-india:vadodara-noida"
       ],
@@ -28426,7 +28704,7 @@
         "capability_source": "",
         "capability_note": "The GE Vernova source (GE Vernova SEC 10-K & Investor Disclosures) describes a group envelope. Those figures are not a sourced rating for this site, so they are not shown here."
       },
-      "factory_count": 3
+      "factory_count": 4
     },
     {
       "id": "cmp:gec-zimbabwe",
@@ -32912,9 +33190,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -33412,17 +33690,16 @@
         "source_type": "",
         "source_url": "https://www.hitachienergy.com"
       },
-      "completeness_score": 50,
+      "completeness_score": 60,
       "missing_fields": [
         "Headquarters address",
         "Maximum voltage rating",
         "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
+        "Standards compliance (IEC/IEEE) & ISO certifications"
       ],
       "provenance_type": "PUBLIC_SOURCE",
       "last_verified": "2026-08-28",
-      "research_completeness": 4,
+      "research_completeness": 5,
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
@@ -34506,6 +34783,7 @@
       "certs": [],
       "testing_capability": null,
       "facility_ids": [
+        "fac:hitachi-energy-usa:bad-honnef",
         "fac:hitachi-energy-usa:bogota",
         "fac:hitachi-energy-usa:chongqing-shanghai",
         "fac:hitachi-energy-usa:cordoba",
@@ -34566,7 +34844,7 @@
         "capability_source": "",
         "capability_note": "The Hitachi Energy source (Hitachi Energy Annual Report & Corporate Disclosures) describes a group envelope. Those figures are not a sourced rating for this site, so they are not shown here."
       },
-      "factory_count": 16
+      "factory_count": 17
     },
     {
       "id": "cmp:hitachi-energy-vietnam",
@@ -35663,9 +35941,9 @@
       ],
       "testing_capability": null,
       "facility_ids": [
-        "fac:hyosung-heavy-industries:",
         "fac:hyosung-heavy-industries:memphis",
-        "fac:hyosung-heavy-industries:seoul"
+        "fac:hyosung-heavy-industries:seoul",
+        "fac:hyosung-heavy-industries:south-korea"
       ],
       "factories": [
         {
@@ -35684,7 +35962,7 @@
         },
         {
           "city": "—",
-          "country": "—",
+          "country": "South Korea",
           "produces": "—",
           "claim_type": "UNKNOWN",
           "source_url": "https://www.hyosungheavyindustries.com"
@@ -35796,9 +36074,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -51409,6 +51687,101 @@
       "factory_count": 1
     },
     {
+      "id": "cmp:modern-transformers-pvt-ltd",
+      "canonical_id": "cmp:modern-transformers-pvt-ltd",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "kind": "manufacturer",
+      "name": "Modern Transformers Pvt. Ltd.",
+      "slug": "modern-transformers-pvt-ltd",
+      "country": "India",
+      "region": "South Asia",
+      "website": "https://www.moderntransformers.com",
+      "headquarters": "",
+      "product_codes": [
+        "PT",
+        "DT",
+        "DRY"
+      ],
+      "capability_labels": [
+        "Power transformer",
+        "Distribution transformer",
+        "Dry-type"
+      ],
+      "transformer_types": {
+        "power": {
+          "__present": true
+        },
+        "distribution": {
+          "__present": true
+        },
+        "dry_type": {
+          "__present": true
+        },
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [
+        "fac:modern-transformers-pvt-ltd:ghaziabad"
+      ],
+      "factories": [
+        {
+          "city": "Ghaziabad",
+          "country": "India",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        }
+      ],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INFERRED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "",
+        "source_type": "",
+        "source_url": "https://www.moderntransformers.com"
+      },
+      "completeness_score": 50,
+      "missing_fields": [
+        "Headquarters address",
+        "Maximum voltage rating",
+        "Maximum unit MVA / rating",
+        "Standards compliance (IEC/IEEE) & ISO certifications",
+        "Test bay specifications & utility references"
+      ],
+      "provenance_type": "PUBLIC_SOURCE",
+      "last_verified": "2026-08-28",
+      "research_completeness": 4,
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "LISTED",
+      "featured": false,
+      "listing_tier": "listed",
+      "verified": false,
+      "sources": {
+        "website": "https://www.moderntransformers.com",
+        "capability_source": "",
+        "capability_note": ""
+      },
+      "factory_count": 1
+    },
+    {
       "id": "cmp:moloney-electric-canada",
       "canonical_id": "cmp:moloney-electric-canada",
       "roles": [
@@ -53547,9 +53920,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -58652,9 +59025,10 @@
       "certs": [],
       "testing_capability": null,
       "facility_ids": [
-        "fac:prolec-ge:",
         "fac:prolec-ge:apodaca",
         "fac:prolec-ge:canoas",
+        "fac:prolec-ge:goldsboro",
+        "fac:prolec-ge:mexico",
         "fac:prolec-ge:shreveport",
         "fac:prolec-ge:waukesha"
       ],
@@ -58662,7 +59036,7 @@
         {
           "city": "Shreveport, LA",
           "country": "USA",
-          "produces": "—",
+          "produces": "",
           "claim_type": "",
           "source_url": ""
         },
@@ -58675,16 +59049,23 @@
         },
         {
           "city": "Waukesha, Wisconsin",
-          "country": "United States",
+          "country": "Mexico",
           "produces": "—",
           "claim_type": "INDEPENDENTLY_SOURCED",
           "source_url": "https://www.prolec.energy"
         },
         {
           "city": "—",
-          "country": "—",
+          "country": "Mexico",
           "produces": "—",
           "claim_type": "UNKNOWN",
+          "source_url": "https://www.prolec.energy"
+        },
+        {
+          "city": "Shreveport, Louisiana",
+          "country": "Mexico",
+          "produces": "—",
+          "claim_type": "INDEPENDENTLY_SOURCED",
           "source_url": "https://www.prolec.energy"
         },
         {
@@ -58729,7 +59110,7 @@
         "capability_source": "",
         "capability_note": "The Prolec GE source (Prolec GE Corporate Disclosures & Utility Qualifications) describes a group envelope. Those figures are not a sourced rating for this site, so they are not shown here."
       },
-      "factory_count": 5
+      "factory_count": 6
     },
     {
       "id": "cmp:prolec-ge-goldsboro",
@@ -58829,9 +59210,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -63383,9 +63764,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-28",
+      "last_verified": "2026-08-15",
       "research_completeness": 2,
-      "research_status": "ACTIVE_CONFIRMED",
+      "research_status": "RESEARCH_REQUIRED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -69887,9 +70268,13 @@
       "certs": [],
       "testing_capability": null,
       "facility_ids": [
-        "fac:siemens-energy:",
         "fac:siemens-energy:budapest",
+        "fac:siemens-energy:charlotte",
         "fac:siemens-energy:doha",
+        "fac:siemens-energy:germany",
+        "fac:siemens-energy:guanajuato",
+        "fac:siemens-energy:guangzhou",
+        "fac:siemens-energy:jinan",
         "fac:siemens-energy:jundiai",
         "fac:siemens-energy:munich",
         "fac:siemens-energy:nuremberg",
@@ -69914,7 +70299,7 @@
         },
         {
           "city": "—",
-          "country": "—",
+          "country": "Germany",
           "produces": "—",
           "claim_type": "UNKNOWN",
           "source_url": "https://www.siemens-energy.com"
@@ -70047,9 +70432,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -70147,9 +70532,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -70245,9 +70630,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -70343,9 +70728,9 @@
         "Test bay specifications & utility references"
       ],
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
+      "last_verified": "2026-08-28",
       "research_completeness": 4,
-      "research_status": "ACTIVE_LIMITED_DATA",
+      "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
       "listing_tier": "listed",
@@ -83919,6 +84304,96 @@
       "factory_count": 1
     },
     {
+      "id": "cmp:transformer-manufacturers-pty-ltd",
+      "canonical_id": "cmp:transformer-manufacturers-pty-ltd",
+      "roles": [
+        "Transformer Manufacturer",
+        "Transformer Service Provider"
+      ],
+      "kind": "manufacturer",
+      "name": "Transformer Manufacturers (Pty) Ltd",
+      "slug": "transformer-manufacturers-pty-ltd",
+      "country": "South Africa",
+      "region": "Africa",
+      "website": "https://transformerman.com",
+      "headquarters": "",
+      "product_codes": [
+        "DT"
+      ],
+      "capability_labels": [
+        "Distribution transformer",
+        "Rewinding",
+        "Refurbishment"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {
+          "__present": true
+        },
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [
+        "fac:transformer-manufacturers-pty-ltd:germiston"
+      ],
+      "factories": [
+        {
+          "city": "Germiston",
+          "country": "South Africa",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        }
+      ],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INFERRED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "",
+        "source_type": "",
+        "source_url": "https://transformerman.com"
+      },
+      "completeness_score": 50,
+      "missing_fields": [
+        "Headquarters address",
+        "Maximum voltage rating",
+        "Maximum unit MVA / rating",
+        "Standards compliance (IEC/IEEE) & ISO certifications",
+        "Test bay specifications & utility references"
+      ],
+      "provenance_type": "PUBLIC_SOURCE",
+      "last_verified": "2026-08-28",
+      "research_completeness": 4,
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "LISTED",
+      "featured": false,
+      "listing_tier": "listed",
+      "verified": false,
+      "sources": {
+        "website": "https://transformerman.com",
+        "capability_source": "",
+        "capability_note": ""
+      },
+      "factory_count": 1
+    },
+    {
       "id": "cmp:transformers-and-rectifiers-india-taril",
       "canonical_id": "cmp:transformers-and-rectifiers-india-taril",
       "roles": [
@@ -93222,17 +93697,16 @@
         "source_type": "",
         "source_url": "http://zrew-transformatory.pl"
       },
-      "completeness_score": 50,
+      "completeness_score": 60,
       "missing_fields": [
         "Headquarters address",
         "Maximum voltage rating",
         "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
+        "Standards compliance (IEC/IEEE) & ISO certifications"
       ],
       "provenance_type": "PUBLIC_SOURCE",
       "last_verified": "2026-08-28",
-      "research_completeness": 4,
+      "research_completeness": 5,
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
@@ -96385,6 +96859,70 @@
       "commercial_status": "",
       "sources": {
         "website": "https://apyasa.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:aqua-tech-polymers",
+      "canonical_id": "cmp:aqua-tech-polymers",
+      "roles": [
+        "Material Supplier"
+      ],
+      "kind": "component_supplier",
+      "name": "Aqua Tech Polymers",
+      "slug": "aqua-tech-polymers",
+      "country": "India",
+      "region": "Madhya Pradesh",
+      "website": "https://aquatechpolymers.com",
+      "headquarters": "Indore, India",
+      "product_codes": [],
+      "capability_labels": [
+        "Pressboard and kraft bonding adhesives"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "Aqua Tech Polymers official site",
+        "source_type": "company_documentation",
+        "source_url": "https://aquatechpolymers.com/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 50,
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-12-11",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://aquatechpolymers.com"
       },
       "factory_count": 0,
       "featured": false,
@@ -99935,6 +100473,138 @@
       "commercial_status": "",
       "sources": {
         "website": "https://www.clevelandcliffs.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:cm-tap-changer",
+      "canonical_id": "cmp:cm-tap-changer",
+      "roles": [
+        "Component Manufacturer",
+        "Transformer Service Provider"
+      ],
+      "kind": "component_supplier",
+      "name": "CM Tap Changer",
+      "slug": "cm-tap-changer",
+      "country": "Brazil",
+      "region": "Paraná",
+      "website": "https://cmtapchangerlatam.com",
+      "headquarters": "Curitiba, Brazil",
+      "product_codes": [],
+      "capability_labels": [
+        "Tap changers (OLTC / DETC)",
+        "Tap-changer service"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "CM Tap Changer official site",
+        "source_type": "company_documentation",
+        "source_url": "https://cmtapchangerlatam.com/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 50,
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-12-11",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://cmtapchangerlatam.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:cmsa",
+      "canonical_id": "cmp:cmsa",
+      "roles": [
+        "Material Supplier"
+      ],
+      "kind": "component_supplier",
+      "name": "CMSA",
+      "slug": "cmsa",
+      "country": "Colombia",
+      "region": "Antioquia",
+      "website": "https://cmsa.com.co",
+      "headquarters": "Medellín, Colombia",
+      "product_codes": [],
+      "capability_labels": [
+        "Winding wire",
+        "CRGO (core steel)",
+        "Electrical insulation materials"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "CMSA official site",
+        "source_type": "company_documentation",
+        "source_url": "https://cmsa.com.co/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 50,
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-12-11",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://cmsa.com.co"
       },
       "factory_count": 0,
       "featured": false,
@@ -105544,6 +106214,71 @@
       "commercial_status": "",
       "sources": {
         "website": "https://www.guanyudq.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:gurukrupa-enterprise",
+      "canonical_id": "cmp:gurukrupa-enterprise",
+      "roles": [
+        "Material Supplier"
+      ],
+      "kind": "component_supplier",
+      "name": "Gurukrupa Enterprise",
+      "slug": "gurukrupa-enterprise",
+      "country": "India",
+      "region": "Gujarat",
+      "website": "https://gurukrupaent.com",
+      "headquarters": "Vadodara, India",
+      "product_codes": [],
+      "capability_labels": [
+        "Pressboard / insulation materials",
+        "Electrical insulation materials"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "Gurukrupa Enterprise official site",
+        "source_type": "company_documentation",
+        "source_url": "https://gurukrupaent.com/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 50,
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-12-11",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://gurukrupaent.com"
       },
       "factory_count": 0,
       "featured": false,
@@ -114508,6 +115243,71 @@
       "listing_tier": "listed"
     },
     {
+      "id": "cmp:nantong-baiwei-electric-co-ltd",
+      "canonical_id": "cmp:nantong-baiwei-electric-co-ltd",
+      "roles": [
+        "Material Supplier"
+      ],
+      "kind": "component_supplier",
+      "name": "Nantong Baiwei Electric Co., Ltd.",
+      "slug": "nantong-baiwei-electric-co-ltd",
+      "country": "China",
+      "region": "Jiangsu",
+      "website": "https://www.ntbwelectric.com",
+      "headquarters": "Nantong, China",
+      "product_codes": [],
+      "capability_labels": [
+        "Winding wire",
+        "Copper / CTC conductors"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "Nantong Baiwei Electric official site",
+        "source_type": "company_documentation",
+        "source_url": "https://www.ntbwelectric.com/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 50,
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-12-11",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://www.ntbwelectric.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
       "id": "cmp:nantong-rizhi-electric-power-material-co-ltd",
       "canonical_id": "cmp:nantong-rizhi-electric-power-material-co-ltd",
       "roles": [
@@ -114625,6 +115425,71 @@
       "commercial_status": "",
       "sources": {
         "website": ""
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:navkar-transcore-pvt-ltd",
+      "canonical_id": "cmp:navkar-transcore-pvt-ltd",
+      "roles": [
+        "Material Supplier"
+      ],
+      "kind": "component_supplier",
+      "name": "Navkar Transcore Pvt. Ltd.",
+      "slug": "navkar-transcore-pvt-ltd",
+      "country": "India",
+      "region": "Gujarat",
+      "website": "https://www.ntplindia.co.in",
+      "headquarters": "Ahmedabad, India",
+      "product_codes": [],
+      "capability_labels": [
+        "CRGO (core steel)",
+        "Magnetic cores"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "Navkar Transcore official site",
+        "source_type": "company_documentation",
+        "source_url": "https://www.ntplindia.co.in/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 50,
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-12-11",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://www.ntplindia.co.in"
       },
       "factory_count": 0,
       "featured": false,
@@ -117567,6 +118432,70 @@
       "listing_tier": "listed"
     },
     {
+      "id": "cmp:precise-electricals",
+      "canonical_id": "cmp:precise-electricals",
+      "roles": [
+        "Component Manufacturer"
+      ],
+      "kind": "component_supplier",
+      "name": "Precise Electricals",
+      "slug": "precise-electricals",
+      "country": "India",
+      "region": "Maharashtra",
+      "website": "https://preciseelectricals.com",
+      "headquarters": "Thane, India",
+      "product_codes": [],
+      "capability_labels": [
+        "Low-voltage current transformers and voltage transformers"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "Precise Electricals official site",
+        "source_type": "company_documentation",
+        "source_url": "https://preciseelectricals.com/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 50,
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-12-11",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://preciseelectricals.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
       "id": "cmp:precision-wires-india-ltd-pwil",
       "canonical_id": "cmp:precision-wires-india-ltd-pwil",
       "roles": [
@@ -119137,6 +120066,70 @@
       "commercial_status": "",
       "sources": {
         "website": "https://www.reawire.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:rhm-international",
+      "canonical_id": "cmp:rhm-international",
+      "roles": [
+        "Component Manufacturer"
+      ],
+      "kind": "component_supplier",
+      "name": "RHM International",
+      "slug": "rhm-international",
+      "country": "USA",
+      "region": "Massachusetts",
+      "website": "https://rhmintl.com",
+      "headquarters": "Brookline, USA",
+      "product_codes": [],
+      "capability_labels": [
+        "Bushings (HV, LV)"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "RHM International official site",
+        "source_type": "company_documentation",
+        "source_url": "https://rhmintl.com/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 50,
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-12-11",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://rhmintl.com"
       },
       "factory_count": 0,
       "featured": false,
@@ -121113,6 +122106,70 @@
       "commercial_status": "",
       "sources": {
         "website": "http://www.zhouxindianqi.com/"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:shankar-brazing-works",
+      "canonical_id": "cmp:shankar-brazing-works",
+      "roles": [
+        "Component Manufacturer"
+      ],
+      "kind": "component_supplier",
+      "name": "Shankar Brazing Works",
+      "slug": "shankar-brazing-works",
+      "country": "India",
+      "region": "Maharashtra",
+      "website": "https://shankarbrazingworks.com",
+      "headquarters": "Mumbai, India",
+      "product_codes": [],
+      "capability_labels": [
+        "Bushing metal parts, LV windings, busbars, flexible jumpers, and epoxy bushings"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "Shankar Brazing Works official site",
+        "source_type": "company_documentation",
+        "source_url": "https://shankarbrazingworks.com/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 50,
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-12-11",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://shankarbrazingworks.com"
       },
       "factory_count": 0,
       "featured": false,
@@ -130675,6 +131732,73 @@
       "commercial_status": "",
       "sources": {
         "website": "https://www.solving.com/"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:acore-filtration",
+      "canonical_id": "cmp:acore-filtration",
+      "roles": [
+        "Machinery Manufacturer"
+      ],
+      "kind": "machinery_manufacturer",
+      "name": "Acore Filtration — Acore Filtration",
+      "slug": "acore-filtration",
+      "country": "China",
+      "region": "Chongqing",
+      "website": "https://www.acoreoilpurifier.com",
+      "headquarters": "Chongqing, China",
+      "product_codes": [
+        "MAC_OIL_FILTRATION"
+      ],
+      "capability_labels": [
+        "Oil Purification & Filtration Plants",
+        "Vacuum transformer oil purifiers, mobile purification plants, dry-air generators, and oil testing equipment"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "CONFIRMED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "CONFIRMED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "HIGH",
+      "source_meta": {
+        "source_title": "https://www.acoreoilpurifier.com/",
+        "source_type": "company_documentation",
+        "source_url": "https://www.acoreoilpurifier.com"
+      },
+      "research_completeness": 8,
+      "completeness_score": 85,
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-11",
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://www.acoreoilpurifier.com"
       },
       "factory_count": 0,
       "featured": false,
@@ -148244,6 +149368,71 @@
       "listing_tier": "listed"
     },
     {
+      "id": "cmp:henque-1579-pty-ltd",
+      "canonical_id": "cmp:henque-1579-pty-ltd",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "kind": "service_repair",
+      "name": "Henque 1579 (Pty) Ltd",
+      "slug": "henque-1579-pty-ltd",
+      "country": "South Africa",
+      "region": "Mpumalanga",
+      "website": "https://www.switchgearoil.co.za",
+      "headquarters": "Secunda, South Africa",
+      "product_codes": [],
+      "capability_labels": [
+        "Transformer oil purification",
+        "Transformer and switchgear repair"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "COMPANY_REPORTED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "COMPANY_REPORTED",
+      "claim_type": "COMPANY_REPORTED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "Provider-published service scope",
+        "source_type": "company_documentation",
+        "source_url": "https://www.switchgearoil.co.za/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 0,
+      "provenance_type": "PUBLIC_SOURCE",
+      "last_verified": "—",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://www.switchgearoil.co.za"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
       "id": "cmp:hewad-engineering-services",
       "canonical_id": "cmp:hewad-engineering-services",
       "roles": [
@@ -150659,6 +151848,72 @@
       "listing_tier": "listed"
     },
     {
+      "id": "cmp:sd-crt",
+      "canonical_id": "cmp:sd-crt",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "kind": "service_repair",
+      "name": "SD-CRT",
+      "slug": "sd-crt",
+      "country": "Türkiye",
+      "region": "İstanbul",
+      "website": "https://sd-crt.com",
+      "headquarters": "İstanbul, Türkiye",
+      "product_codes": [],
+      "capability_labels": [
+        "Cast-resin transformer engineering",
+        "Factory acceptance testing",
+        "Coil replacement"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "COMPANY_REPORTED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "COMPANY_REPORTED",
+      "claim_type": "COMPANY_REPORTED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "Provider-published service scope",
+        "source_type": "company_documentation",
+        "source_url": "https://sd-crt.com/en"
+      },
+      "research_completeness": 0,
+      "completeness_score": 0,
+      "provenance_type": "PUBLIC_SOURCE",
+      "last_verified": "—",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://sd-crt.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
       "id": "cmp:sea-marconi",
       "canonical_id": "cmp:sea-marconi",
       "roles": [
@@ -151693,6 +152948,203 @@
       "commercial_status": "",
       "sources": {
         "website": "https://transformatorypolska.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:transformer-lifecycle-services-llc",
+      "canonical_id": "cmp:transformer-lifecycle-services-llc",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "kind": "service_repair",
+      "name": "Transformer Lifecycle Services, LLC",
+      "slug": "transformer-lifecycle-services-llc",
+      "country": "USA",
+      "region": "Florida",
+      "website": "https://asplundhpower.com/tls/",
+      "headquarters": "Altamonte Springs, USA",
+      "product_codes": [],
+      "capability_labels": [
+        "Transformer and substation services",
+        "Maintenance"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "COMPANY_REPORTED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "COMPANY_REPORTED",
+      "claim_type": "COMPANY_REPORTED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "Provider-published service scope",
+        "source_type": "company_documentation",
+        "source_url": "https://asplundhpower.com/tls/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 0,
+      "provenance_type": "PUBLIC_SOURCE",
+      "last_verified": "—",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://asplundhpower.com/tls/"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:transformer-service-inc",
+      "canonical_id": "cmp:transformer-service-inc",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "kind": "service_repair",
+      "name": "Transformer Service Inc",
+      "slug": "transformer-service-inc",
+      "country": "USA",
+      "region": "New Hampshire",
+      "website": "https://transformer-svc.com",
+      "headquarters": "Concord, USA",
+      "product_codes": [],
+      "capability_labels": [
+        "Transformer oil testing",
+        "Oil re-refining",
+        "Leak repair",
+        "LTC service"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "COMPANY_REPORTED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "COMPANY_REPORTED",
+      "claim_type": "COMPANY_REPORTED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "Provider-published service scope",
+        "source_type": "company_documentation",
+        "source_url": "https://transformer-svc.com/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 0,
+      "provenance_type": "PUBLIC_SOURCE",
+      "last_verified": "—",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://transformer-svc.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:transformer-technologies-llc",
+      "canonical_id": "cmp:transformer-technologies-llc",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "kind": "service_repair",
+      "name": "Transformer Technologies LLC",
+      "slug": "transformer-technologies-llc",
+      "country": "USA",
+      "region": "Oregon",
+      "website": "https://www.transformertechnologies.com",
+      "headquarters": "Salem, USA",
+      "product_codes": [],
+      "capability_labels": [
+        "Transformer recycling and dismantling",
+        "PCB handling"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "COMPANY_REPORTED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "COMPANY_REPORTED",
+      "claim_type": "COMPANY_REPORTED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "Provider-published service scope",
+        "source_type": "company_documentation",
+        "source_url": "https://www.transformertechnologies.com/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 0,
+      "provenance_type": "PUBLIC_SOURCE",
+      "last_verified": "—",
+      "research_status": "Unclaimed",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://www.transformertechnologies.com"
       },
       "factory_count": 0,
       "featured": false,

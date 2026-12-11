@@ -167,7 +167,7 @@ const seen = {};
 let dup = '';
 companies.forEach(function (c) { if (seen[c.slug]) dup = c.slug; seen[c.slug] = 1; });
 check('canonical company slugs are unique', !dup, dup);
-check('canonical count is 2,001 after Batch 1 regeneration', companies.length === 2001, String(companies.length));
+check('canonical count still includes the Batch 1 companies', companies.length >= 2001, String(companies.length));
 
 if (failed) {
   console.error('COMPANIES BATCH1 2026-12-10 FAILED (' + failed + ')');

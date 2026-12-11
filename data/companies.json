@@ -1,7 +1,7 @@
 {
   "$schema": "https://transformerpath.com/companies.schema.json",
-  "generated_at": "2026-12-10T19:15:52.551Z",
-  "count": 2001,
+  "generated_at": "2026-12-11T12:41:40.828Z",
+  "count": 2021,
   "companies": [
     {
       "id": "cmp:shizuki-electric",
@@ -797,6 +797,36 @@
       },
       "sources": {
         "website": "https://www.hubbell.com/acmeelectric/",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:acore-filtration",
+      "name": "Acore Filtration",
+      "slug": "acore-filtration",
+      "roles": [
+        "Machinery Manufacturer"
+      ],
+      "headquarters": {
+        "country": "China",
+        "city": "Chongqing",
+        "address": ""
+      },
+      "website": "https://www.acoreoilpurifier.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "MAC_OIL_FILTRATION"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://www.acoreoilpurifier.com",
         "capability_source": "",
         "capability_note": ""
       }
@@ -3599,6 +3629,36 @@
       }
     },
     {
+      "id": "cmp:aqua-tech-polymers",
+      "name": "Aqua Tech Polymers",
+      "slug": "aqua-tech-polymers",
+      "roles": [
+        "Material Supplier"
+      ],
+      "headquarters": {
+        "country": "India",
+        "city": "Indore",
+        "address": ""
+      },
+      "website": "https://aquatechpolymers.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "Pressboard and kraft bonding adhesives"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://aquatechpolymers.com",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
       "id": "cmp:arab-electrical-industries-aei-jordan",
       "name": "Arab Electrical Industries (AEI Jordan)",
       "slug": "arab-electrical-industries-aei-jordan",
@@ -3973,7 +4033,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://armcoilafrika.co.za/",
@@ -8919,6 +8979,40 @@
       }
     },
     {
+      "id": "cmp:chongqing-yuhe-electric-power-equipment-co-ltd",
+      "name": "Chongqing Yuhe Electric Power Equipment Co., Ltd.",
+      "slug": "chongqing-yuhe-electric-power-equipment-co-ltd",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "headquarters": {
+        "country": "China",
+        "city": "",
+        "address": ""
+      },
+      "website": "https://www.yoheep.com/en/about-us.html",
+      "facility_ids": [
+        "fac:chongqing-yuhe-electric-power-equipment-co-ltd:fuling-district"
+      ],
+      "factory_count": 1,
+      "capabilities": [
+        "TR_DISTRIBUTION",
+        "TR_DRY_CAST",
+        "TR_POWER"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://www.yoheep.com/en/about-us.html",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
       "id": "cmp:chongqing-yuneng-oil-filter-manufacturing-co-ltd",
       "name": "Chongqing Yuneng Oil-Filter Manufacturing Co., Ltd.",
       "slug": "chongqing-yuneng-oil-filter-manufacturing-co-ltd",
@@ -9223,6 +9317,70 @@
       },
       "sources": {
         "website": "https://www.clevelandcliffs.com",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:cm-tap-changer",
+      "name": "CM Tap Changer",
+      "slug": "cm-tap-changer",
+      "roles": [
+        "Component Manufacturer",
+        "Transformer Service Provider"
+      ],
+      "headquarters": {
+        "country": "Brazil",
+        "city": "Curitiba",
+        "address": ""
+      },
+      "website": "https://cmtapchangerlatam.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "Tap changers (OLTC / DETC)",
+        "Tap-changer service"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://cmtapchangerlatam.com",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:cmsa",
+      "name": "CMSA",
+      "slug": "cmsa",
+      "roles": [
+        "Material Supplier"
+      ],
+      "headquarters": {
+        "country": "Colombia",
+        "city": "Medellín",
+        "address": ""
+      },
+      "website": "https://cmsa.com.co",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "CRGO (core steel)",
+        "Electrical insulation materials",
+        "Winding wire"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://cmsa.com.co",
         "capability_source": "",
         "capability_note": ""
       }
@@ -14929,7 +15087,7 @@
         "TR_POWER"
       ],
       "commercial_status": "LISTED",
-      "completeness_score": 50,
+      "completeness_score": 60,
       "provenance": {
         "type": "PUBLIC_SOURCE",
         "last_verified": "2026-08-28"
@@ -15330,10 +15488,12 @@
       "facility_ids": [
         "fac:elsewedy-electric-algeria:ain-defla",
         "fac:elsewedy-electric-algeria:cairo",
+        "fac:elsewedy-electric-algeria:cileungsi",
         "fac:elsewedy-electric-algeria:dammam",
-        "fac:elsewedy-electric-algeria:dukem"
+        "fac:elsewedy-electric-algeria:dukem",
+        "fac:elsewedy-electric-algeria:karachi"
       ],
-      "factory_count": 4,
+      "factory_count": 6,
       "capabilities": [
         "PAD_MOUNTED",
         "POLE_MOUNTED",
@@ -15443,7 +15603,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.elsewedyelectric.com/",
@@ -15487,7 +15647,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.elsewedyelectric.com/",
@@ -15719,6 +15879,39 @@
         "website": "https://www.emcoelectronics.org",
         "capability_source": "",
         "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:emerald-transformer",
+      "name": "Emerald Transformer",
+      "slug": "emerald-transformer",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "headquarters": {
+        "country": "USA",
+        "city": "",
+        "address": ""
+      },
+      "website": "https://www.emeraldtransformer.com",
+      "facility_ids": [
+        "fac:emerald-transformer:mckinney"
+      ],
+      "factory_count": 1,
+      "capabilities": [
+        "TR_DISTRIBUTION",
+        "TR_POWER"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 95,
+      "provenance": {
+        "type": "TRANSFORMERPATH_RESEARCHED",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://www.emeraldtransformer.com",
+        "capability_source": "Emerald Transformer Corporate Disclosures & EPA Prequalification",
+        "capability_note": "Multi-facility transformer remanufacturing and new unit capacity documented in utility service agreements."
       }
     },
     {
@@ -17416,7 +17609,7 @@
         "TR_DISTRIBUTION"
       ],
       "commercial_status": "LISTED",
-      "completeness_score": 50,
+      "completeness_score": 60,
       "provenance": {
         "type": "PUBLIC_SOURCE",
         "last_verified": "2026-08-28"
@@ -17746,7 +17939,7 @@
         "Transformer Manufacturer"
       ],
       "headquarters": {
-        "country": "UAE",
+        "country": "GCC",
         "city": "",
         "address": ""
       },
@@ -18704,6 +18897,40 @@
       }
     },
     {
+      "id": "cmp:ganelec",
+      "name": "GANELEC",
+      "slug": "ganelec",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "headquarters": {
+        "country": "South Africa",
+        "city": "",
+        "address": ""
+      },
+      "website": "https://ganelec.co.za",
+      "facility_ids": [
+        "fac:ganelec:johannesburg"
+      ],
+      "factory_count": 1,
+      "capabilities": [
+        "TR_DISTRIBUTION",
+        "TR_DRY_CAST",
+        "TR_POWER"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://ganelec.co.za",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
       "id": "cmp:gangheng-electric",
       "name": "Gangheng Electric",
       "slug": "gangheng-electric",
@@ -19019,10 +19246,10 @@
         "TR_POWER_HVDC"
       ],
       "commercial_status": "LISTED",
-      "completeness_score": 50,
+      "completeness_score": 60,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.gevernova.com/",
@@ -19045,10 +19272,11 @@
       "website": "https://www.gevernova.com",
       "facility_ids": [
         "fac:ge-vernova-tandd-india:kocaeli-gebze",
+        "fac:ge-vernova-tandd-india:monchengladbach",
         "fac:ge-vernova-tandd-india:stafford",
         "fac:ge-vernova-tandd-india:vadodara-noida"
       ],
-      "factory_count": 3,
+      "factory_count": 4,
       "capabilities": [
         "TR_AUTO",
         "TR_DISTRIBUTION",
@@ -20308,6 +20536,37 @@
       },
       "sources": {
         "website": "https://www.sac.com.cn/",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:gurukrupa-enterprise",
+      "name": "Gurukrupa Enterprise",
+      "slug": "gurukrupa-enterprise",
+      "roles": [
+        "Material Supplier"
+      ],
+      "headquarters": {
+        "country": "India",
+        "city": "Vadodara",
+        "address": ""
+      },
+      "website": "https://gurukrupaent.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "Electrical insulation materials",
+        "Pressboard / insulation materials"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://gurukrupaent.com",
         "capability_source": "",
         "capability_note": ""
       }
@@ -21738,6 +21997,37 @@
       }
     },
     {
+      "id": "cmp:henque-1579-pty-ltd",
+      "name": "Henque 1579 (Pty) Ltd",
+      "slug": "henque-1579-pty-ltd",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "headquarters": {
+        "country": "South Africa",
+        "city": "Secunda",
+        "address": ""
+      },
+      "website": "https://www.switchgearoil.co.za",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "Transformer and switchgear repair",
+        "Transformer oil purification"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://www.switchgearoil.co.za",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
       "id": "cmp:hering-vpt-gmbh",
       "name": "Hering-VPT GmbH",
       "slug": "hering-vpt-gmbh",
@@ -22421,7 +22711,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.hitachienergy.com/",
@@ -22626,7 +22916,7 @@
         "TR_POWER_HVDC"
       ],
       "commercial_status": "LISTED",
-      "completeness_score": 50,
+      "completeness_score": 60,
       "provenance": {
         "type": "PUBLIC_SOURCE",
         "last_verified": "2026-08-28"
@@ -23070,6 +23360,7 @@
       },
       "website": "https://www.hitachienergy.com/",
       "facility_ids": [
+        "fac:hitachi-energy-usa:bad-honnef",
         "fac:hitachi-energy-usa:bogota",
         "fac:hitachi-energy-usa:chongqing-shanghai",
         "fac:hitachi-energy-usa:cordoba",
@@ -23087,7 +23378,7 @@
         "fac:hitachi-energy-usa:varennes",
         "fac:hitachi-energy-usa:zurich"
       ],
-      "factory_count": 16,
+      "factory_count": 17,
       "capabilities": [
         "TR_DISTRIBUTION",
         "TR_GSU",
@@ -24111,9 +24402,9 @@
       },
       "website": "https://www.hyosungheavyindustries.com/en",
       "facility_ids": [
-        "fac:hyosung-heavy-industries:",
         "fac:hyosung-heavy-industries:memphis",
-        "fac:hyosung-heavy-industries:seoul"
+        "fac:hyosung-heavy-industries:seoul",
+        "fac:hyosung-heavy-industries:south-korea"
       ],
       "factory_count": 3,
       "capabilities": [
@@ -24165,7 +24456,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.hyosunghico.com/",
@@ -34391,6 +34682,40 @@
       }
     },
     {
+      "id": "cmp:modern-transformers-pvt-ltd",
+      "name": "Modern Transformers Pvt. Ltd.",
+      "slug": "modern-transformers-pvt-ltd",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "headquarters": {
+        "country": "India",
+        "city": "",
+        "address": ""
+      },
+      "website": "https://www.moderntransformers.com",
+      "facility_ids": [
+        "fac:modern-transformers-pvt-ltd:ghaziabad"
+      ],
+      "factory_count": 1,
+      "capabilities": [
+        "TR_DISTRIBUTION",
+        "TR_DRY_CAST",
+        "TR_POWER"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://www.moderntransformers.com",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
       "id": "cmp:moll-transporte",
       "name": "Moll Transporte",
       "slug": "moll-transporte",
@@ -35286,6 +35611,37 @@
       }
     },
     {
+      "id": "cmp:nantong-baiwei-electric-co-ltd",
+      "name": "Nantong Baiwei Electric Co., Ltd.",
+      "slug": "nantong-baiwei-electric-co-ltd",
+      "roles": [
+        "Material Supplier"
+      ],
+      "headquarters": {
+        "country": "China",
+        "city": "Nantong",
+        "address": ""
+      },
+      "website": "https://www.ntbwelectric.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "Copper / CTC conductors",
+        "Winding wire"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://www.ntbwelectric.com",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
       "id": "cmp:nantong-longxiang-electrical-equipment",
       "name": "Nantong Longxiang Electrical Equipment",
       "slug": "nantong-longxiang-electrical-equipment",
@@ -35495,6 +35851,37 @@
       },
       "sources": {
         "website": null,
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:navkar-transcore-pvt-ltd",
+      "name": "Navkar Transcore Pvt. Ltd.",
+      "slug": "navkar-transcore-pvt-ltd",
+      "roles": [
+        "Material Supplier"
+      ],
+      "headquarters": {
+        "country": "India",
+        "city": "Ahmedabad",
+        "address": ""
+      },
+      "website": "https://www.ntplindia.co.in",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "CRGO (core steel)",
+        "Magnetic cores"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://www.ntplindia.co.in",
         "capability_source": "",
         "capability_note": ""
       }
@@ -36025,7 +36412,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://niletransformers.com/",
@@ -39909,6 +40296,36 @@
       }
     },
     {
+      "id": "cmp:precise-electricals",
+      "name": "Precise Electricals",
+      "slug": "precise-electricals",
+      "roles": [
+        "Component Manufacturer"
+      ],
+      "headquarters": {
+        "country": "India",
+        "city": "Thane",
+        "address": ""
+      },
+      "website": "https://preciseelectricals.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "Low-voltage current transformers and voltage transformers"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://preciseelectricals.com",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
       "id": "cmp:precision-testing-group",
       "name": "Precision Testing Group",
       "slug": "precision-testing-group",
@@ -40234,13 +40651,14 @@
       },
       "website": "https://www.prolec.energy/",
       "facility_ids": [
-        "fac:prolec-ge:",
         "fac:prolec-ge:apodaca",
         "fac:prolec-ge:canoas",
+        "fac:prolec-ge:goldsboro",
+        "fac:prolec-ge:mexico",
         "fac:prolec-ge:shreveport",
         "fac:prolec-ge:waukesha"
       ],
-      "factory_count": 5,
+      "factory_count": 6,
       "capabilities": [
         "Bushings (HV, LV)",
         "Monitoring / diagnostic devices",
@@ -40300,7 +40718,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.prolec.energy/",
@@ -41982,6 +42400,36 @@
       }
     },
     {
+      "id": "cmp:rhm-international",
+      "name": "RHM International",
+      "slug": "rhm-international",
+      "roles": [
+        "Component Manufacturer"
+      ],
+      "headquarters": {
+        "country": "USA",
+        "city": "Brookline",
+        "address": ""
+      },
+      "website": "https://rhmintl.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "Bushings (HV, LV)"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://rhmintl.com",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
       "id": "cmp:rhona",
       "name": "RHONA",
       "slug": "rhona",
@@ -43358,7 +43806,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-28"
+        "last_verified": "2026-08-15"
       },
       "sources": {
         "website": null,
@@ -44501,6 +44949,38 @@
       },
       "sources": {
         "website": "https://www.sdmyers.com/",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:sd-crt",
+      "name": "SD-CRT",
+      "slug": "sd-crt",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "headquarters": {
+        "country": "Türkiye",
+        "city": "İstanbul",
+        "address": ""
+      },
+      "website": "https://sd-crt.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "Cast-resin transformer engineering",
+        "Coil replacement",
+        "Factory acceptance testing"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://sd-crt.com",
         "capability_source": "",
         "capability_note": ""
       }
@@ -46457,6 +46937,36 @@
       }
     },
     {
+      "id": "cmp:shankar-brazing-works",
+      "name": "Shankar Brazing Works",
+      "slug": "shankar-brazing-works",
+      "roles": [
+        "Component Manufacturer"
+      ],
+      "headquarters": {
+        "country": "India",
+        "city": "Mumbai",
+        "address": ""
+      },
+      "website": "https://shankarbrazingworks.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "Bushing metal parts, LV windings, busbars, flexible jumpers, and epoxy bushings"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://shankarbrazingworks.com",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
       "id": "cmp:sharjah-and-oman-engineering-llc",
       "name": "Sharjah & Oman Engineering LLC",
       "slug": "sharjah-and-oman-engineering-llc",
@@ -47338,9 +47848,13 @@
       },
       "website": "https://www.siemens-energy.com/",
       "facility_ids": [
-        "fac:siemens-energy:",
         "fac:siemens-energy:budapest",
+        "fac:siemens-energy:charlotte",
         "fac:siemens-energy:doha",
+        "fac:siemens-energy:germany",
+        "fac:siemens-energy:guanajuato",
+        "fac:siemens-energy:guangzhou",
+        "fac:siemens-energy:jinan",
         "fac:siemens-energy:jundiai",
         "fac:siemens-energy:munich",
         "fac:siemens-energy:nuremberg",
@@ -47348,7 +47862,7 @@
         "fac:siemens-energy:weiz",
         "fac:siemens-energy:wuhan"
       ],
-      "factory_count": 9,
+      "factory_count": 13,
       "capabilities": [
         "TR_DISTRIBUTION",
         "TR_POWER",
@@ -47358,7 +47872,7 @@
       "completeness_score": 100,
       "provenance": {
         "type": "TRANSFORMERPATH_RESEARCHED",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.siemens-energy.com/co/es.html",
@@ -47394,7 +47908,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.siemens-energy.com/",
@@ -47428,7 +47942,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.siemens-energy.com/",
@@ -47462,7 +47976,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.siemens-energy.com/",
@@ -47496,7 +48010,7 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-08-28"
       },
       "sources": {
         "website": "https://www.siemens-energy.com/",
@@ -55366,6 +55880,72 @@
       }
     },
     {
+      "id": "cmp:transformer-lifecycle-services-llc",
+      "name": "Transformer Lifecycle Services, LLC",
+      "slug": "transformer-lifecycle-services-llc",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "headquarters": {
+        "country": "USA",
+        "city": "Altamonte Springs",
+        "address": ""
+      },
+      "website": "https://asplundhpower.com/tls/",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "Maintenance",
+        "Transformer and substation services"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://asplundhpower.com/tls/",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:transformer-manufacturers-pty-ltd",
+      "name": "Transformer Manufacturers (Pty) Ltd",
+      "slug": "transformer-manufacturers-pty-ltd",
+      "roles": [
+        "Transformer Manufacturer",
+        "Transformer Service Provider"
+      ],
+      "headquarters": {
+        "country": "South Africa",
+        "city": "Germiston",
+        "address": ""
+      },
+      "website": "https://transformerman.com",
+      "facility_ids": [
+        "fac:transformer-manufacturers-pty-ltd:germiston"
+      ],
+      "factory_count": 1,
+      "capabilities": [
+        "Refurbishment",
+        "Rewinding",
+        "TR_DISTRIBUTION"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://transformerman.com",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
       "id": "cmp:transformer-protector-corp",
       "name": "Transformer Protector Corp",
       "slug": "transformer-protector-corp",
@@ -55391,6 +55971,70 @@
       },
       "sources": {
         "website": "https://www.transproco.com/",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:transformer-service-inc",
+      "name": "Transformer Service Inc",
+      "slug": "transformer-service-inc",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "headquarters": {
+        "country": "USA",
+        "city": "Concord",
+        "address": ""
+      },
+      "website": "https://transformer-svc.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "LTC service",
+        "Leak repair",
+        "Oil re-refining",
+        "Transformer oil testing"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://transformer-svc.com",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:transformer-technologies-llc",
+      "name": "Transformer Technologies LLC",
+      "slug": "transformer-technologies-llc",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "headquarters": {
+        "country": "USA",
+        "city": "Salem",
+        "address": ""
+      },
+      "website": "https://www.transformertechnologies.com",
+      "facility_ids": [],
+      "factory_count": 0,
+      "capabilities": [
+        "PCB handling",
+        "Transformer recycling and dismantling"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "2026-08-28"
+      },
+      "sources": {
+        "website": "https://www.transformertechnologies.com",
         "capability_source": "",
         "capability_note": ""
       }
@@ -61880,7 +62524,7 @@
         "TR_POWER"
       ],
       "commercial_status": "LISTED",
-      "completeness_score": 50,
+      "completeness_score": 60,
       "provenance": {
         "type": "PUBLIC_SOURCE",
         "last_verified": "2026-08-28"

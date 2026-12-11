@@ -34,6 +34,8 @@ let PROV = []; try { PROV = JSON.parse(fs.readFileSync('data/manufacturer-proven
 let DEV = []; try { DEV = JSON.parse(fs.readFileSync('data/company-developments.json', 'utf8')); } catch (e) {}
 let STATED_PROFILES = {}; try { STATED_PROFILES = JSON.parse(fs.readFileSync('data/stated-profiles.json', 'utf8')); } catch (e) {}
 const { canonicalCountry } = require('./lib/market-country');
+const headOffice = require('./lib/head-office');
+const HEAD_OFFICES = headOffice.load(__dirname);
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9\u3400-\u9fff]+/g, ' ').trim().replace(/\s+/g, ' ');
 function sameCountry(a, b) {
   const left = canonicalCountry(a);
@@ -399,6 +401,14 @@ Object.keys(censusByName).forEach((name) => {
     else if (hit.tier === 'verified') { rec.commercial_status = 'VERIFIED'; rec.featured = true; rec.listing_tier = 'verified'; rec.verified = true; }
   } catch (e) { /* overlay optional */ }
   if (STATED_PROFILES[rec.slug]) rec.stated_profile = STATED_PROFILES[rec.slug];
+  const office = headOffice.officeFor(rec, HEAD_OFFICES);
+  if (office && office.country) {
+    rec.country = office.country;
+    if (office.city) rec.headquarters = office.city;
+    (rec.factories || []).forEach(function (factory) {
+      if (factory) factory.country = office.country;
+    });
+  }
   out.push(rec);
 });
 
