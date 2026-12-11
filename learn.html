@@ -88,6 +88,11 @@
 .price-side .learn-buy { display:flex; width:100%; margin-top:8px; white-space:normal; text-align:center; }
 .learn-team-buy { flex:1 1 16rem; min-width:0; white-space:normal; text-align:center; }
 @media (max-width:720px){ .price-side { flex-basis:100%; } }
+.yearend-2026{background:var(--card);color:var(--ink);border-bottom:1px solid var(--border);border-top:3px solid var(--amber)}
+html.yearend-2026-off .yearend-2026{display:none}
+.yearend-2026 p{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:.92rem;line-height:1.4}
+.yearend-2026 a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--amber);color:var(--navy);font-weight:800;text-decoration:none}
+.yearend-2026 a:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0d1b2e">
@@ -190,6 +195,31 @@
   <script src="/tp-nav.js?v=8" defer></script>
   <script src="/tp-pwa.js?v=8" defer></script>
 </header>
+<script>
+if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.classList.add('yearend-2026-off');
+</script>
+<div class="yearend-2026" role="region" aria-label="Planning notice">
+  <p>Start 2027 ahead: 12 months of TransformerPath Learning from $199. One payment, no auto-renew. <a href="?utm_campaign=yearend2026#learning-plans">See plans</a></p>
+</div>
+<script>
+(function () {
+  var link = document.querySelector('.yearend-2026 a');
+  if (!link) return;
+  link.addEventListener('click', function (event) {
+    var id = (link.getAttribute('href') || '').split('#')[1];
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    var url = new URL(window.location.href);
+    url.searchParams.set('utm_campaign', 'yearend2026');
+    url.hash = id;
+    history.pushState(null, '', url.pathname + url.search + url.hash);
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
+  });
+})();
+</script>
 <main id="main" tabindex="-1">
 <section class="hero learn-hero">
   <div class="container">
@@ -384,7 +414,7 @@
     </div>
 
     <!-- Premium: what the paid tiers unlock (Stripe) -->
-    <section class="card learn-anchor" id="learning-plans" aria-labelledby="learn-plans-title" style="margin-bottom:24px;padding:26px 28px;border:2px solid var(--amber)">
+    <section class="card learn-anchor" id="learning-plans" tabindex="-1" aria-labelledby="learn-plans-title" style="margin-bottom:24px;padding:26px 28px;border:2px solid var(--amber)">
       <div style="display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">
         <div style="max-width:60ch">
           <span style="display:inline-block;background:var(--amber);color:var(--navy);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 10px;border-radius:999px;margin-bottom:10px">Premium</span>
