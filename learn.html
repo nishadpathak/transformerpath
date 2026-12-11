@@ -214,6 +214,8 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
     url.searchParams.set('utm_campaign', 'yearend2026');
     url.hash = id;
     history.pushState(null, '', url.pathname + url.search + url.hash);
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
     target.scrollIntoView();
   });
 })();
@@ -412,7 +414,7 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
     </div>
 
     <!-- Premium: what the paid tiers unlock (Stripe) -->
-    <section class="card learn-anchor" id="learning-plans" aria-labelledby="learn-plans-title" style="margin-bottom:24px;padding:26px 28px;border:2px solid var(--amber)">
+    <section class="card learn-anchor" id="learning-plans" tabindex="-1" aria-labelledby="learn-plans-title" style="margin-bottom:24px;padding:26px 28px;border:2px solid var(--amber)">
       <div style="display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">
         <div style="max-width:60ch">
           <span style="display:inline-block;background:var(--amber);color:var(--navy);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 10px;border-radius:999px;margin-bottom:10px">Premium</span>

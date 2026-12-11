@@ -157,6 +157,8 @@ function render(model) {
     "    url.searchParams.set('utm_campaign', 'yearend2026');\n" +
     '    url.hash = id;\n' +
     "    history.pushState(null, '', url.pathname + url.search + url.hash);\n" +
+    "    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');\n" +
+    '    target.focus({ preventScroll: true });\n' +
     '    target.scrollIntoView();\n' +
     '  });\n' +
     '})();\n' +
@@ -165,7 +167,7 @@ function render(model) {
     '<h1>Directory, tender, and award CSV downloads</h1>\n' +
     '<p>Three CSV exports of the registers on this site, plus a bundle of the same three files. Counts and samples below are taken from the directory index, the tender register, and the award register. The sample is the first 10 rows of each export.</p>\n' +
     '<noscript><p>The pay buttons run only after a click. With JavaScript off, email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p></noscript>\n' +
-    '<div class="csv-grid" id="csv-checkouts">\n' +
+    '<div class="csv-grid" id="csv-checkouts" tabindex="-1">\n' +
     card('csv_directory', 'Directory CSV', '$149', directoryBody, 'csv_directory') + '\n' +
     card('csv_tenders', 'Tenders CSV', '$99', tenderBody, 'csv_tenders') + '\n' +
     card('csv_awards', 'Awards CSV', '$49', awardBody, 'csv_awards') + '\n' +
