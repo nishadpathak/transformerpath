@@ -10,6 +10,7 @@
 'use strict';
 const fs = require('fs');
 const reviewLib = require('./lib/gcc-intel-review');
+const { ensureLegalFooter } = require('./lib/legal-footer');
 
 function readJson(p, fb) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return fb; }
@@ -114,5 +115,5 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
 `;
 
 fs.mkdirSync('admin', { recursive: true });
-fs.writeFileSync('admin/discovery-desk.html', html);
+fs.writeFileSync('admin/discovery-desk.html', ensureLegalFooter(html));
 console.log('discovery-desk: ' + queue.length + ' held, ' + published.length + ' publishable, ' + rejected.length + ' rejected');
