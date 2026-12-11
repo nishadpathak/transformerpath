@@ -86,7 +86,11 @@ article p { margin: 0 0 .9rem; }
   .top, .footer, .no-print, .skip-link { display: none !important; }
   body, .sheet th { background: #fff; color: #111; }
   a, .brand span, .eyebrow { color: #111; }
-  .note, .plans, .check, .sheet th, .sheet td { border-color: #bbb; background: #fff; color: #111; }
+  .lede, .intro > p:not(.eyebrow), .intro li, article p,
+  .note, .plans, .check, .check-q, .check-why, .check-status {
+    color: #111;
+  }
+  .note, .plans, .check, .check-q, .sheet th, .sheet td { border-color: #bbb; background: #fff; color: #111; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

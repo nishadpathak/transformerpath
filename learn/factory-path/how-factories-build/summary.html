@@ -75,7 +75,7 @@
 
 Practice the reading on the fictional stations. Real acceptance follows the factory documents and the contract.
 </script>
-<script>(function(){function save(){var text=document.getElementById("summary-md").textContent;var blob=new Blob([text],{type:"text/markdown;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="summary.md";a.click();URL.revokeObjectURL(a.href);}var b=document.getElementById("download-md");if(b)b.addEventListener("click",save);var p=document.getElementById("print-summary");if(p)p.addEventListener("click",function(){window.print();});})();</script>
+<script>(function(){function save(){var text=document.getElementById("summary-md").textContent;var blob=new Blob([text],{type:"text/markdown;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="summary.md";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}var b=document.getElementById("download-md");if(b)b.addEventListener("click",save);var p=document.getElementById("print-summary");if(p)p.addEventListener("click",function(){window.print();});})();</script>
 
 </main>
 <footer class="shell footer"><a href="/learn.html">TP Learn</a><nav class="tp-legal" aria-label="Policies"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a></nav></footer>
