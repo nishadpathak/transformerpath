@@ -144,6 +144,23 @@ function render(model) {
     '<div class="yearend-2026" role="region" aria-label="Planning notice">\n' +
     '<p>Plan 2027 with real numbers: transformer data downloads from $49. <a href="?utm_campaign=yearend2026#csv-checkouts">See downloads</a></p>\n' +
     '</div>\n' +
+    '<script>\n' +
+    '(function () {\n' +
+    "  var link = document.querySelector('.yearend-2026 a');\n" +
+    '  if (!link) return;\n' +
+    "  link.addEventListener('click', function (event) {\n" +
+    "    var id = (link.getAttribute('href') || '').split('#')[1];\n" +
+    '    var target = id && document.getElementById(id);\n' +
+    '    if (!target) return;\n' +
+    '    event.preventDefault();\n' +
+    '    var url = new URL(window.location.href);\n' +
+    "    url.searchParams.set('utm_campaign', 'yearend2026');\n" +
+    '    url.hash = id;\n' +
+    "    history.pushState(null, '', url.pathname + url.search + url.hash);\n" +
+    '    target.scrollIntoView();\n' +
+    '  });\n' +
+    '})();\n' +
+    '</script>\n' +
     '<main id="main" class="csv-page">\n' +
     '<h1>Directory, tender, and award CSV downloads</h1>\n' +
     '<p>Three CSV exports of the registers on this site, plus a bundle of the same three files. Counts and samples below are taken from the directory index, the tender register, and the award register. The sample is the first 10 rows of each export.</p>\n' +

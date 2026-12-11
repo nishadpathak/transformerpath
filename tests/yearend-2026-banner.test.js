@@ -65,6 +65,46 @@ test('both banners hide themselves after 2026-12-31T23:59:59Z', () => {
   assert.equal(pageHides(data, Date.parse('2027-01-01T00:00:00.000Z')), true);
 });
 
+test('banner click keeps the page, keeps existing parameters, and adds the campaign', () => {
+  const learnClick = activateBanner(learn, 'https://transformerpath.com/learn.html?utm_source=newsletter&utm_medium=email');
+  assert.equal(learnClick.prevented, true);
+  assert.equal(learnClick.pushed, '/learn.html?utm_source=newsletter&utm_medium=email&utm_campaign=yearend2026#learning-plans');
+  assert.deepEqual(learnClick.scrolled, ['learning-plans']);
+  const dataClick = activateBanner(data, 'https://transformerpath.com/data.html');
+  assert.equal(dataClick.prevented, true);
+  assert.equal(dataClick.pushed, '/data.html?utm_campaign=yearend2026#csv-checkouts');
+  assert.deepEqual(dataClick.scrolled, ['csv-checkouts']);
+  assert.match(builder, /event\.preventDefault\(\)/);
+  assert.match(builder, /searchParams\.set\('utm_campaign', 'yearend2026'\)/);
+});
+
+function activateBanner(html, pageHref) {
+  const script = html.match(/<script>\s*\(function \(\) \{\s*var link = document\.querySelector\('\.yearend-2026 a'\);[\s\S]*?<\/script>/);
+  assert.ok(script, 'banner click stays on the page');
+  const href = banner(html).match(/href="([^"]+)"/)[1];
+  const id = href.split('#')[1];
+  let prevented = false;
+  let pushed = null;
+  const scrolled = [];
+  const link = {
+    getAttribute: function () { return href; },
+    addEventListener: function (_type, fn) { link.fn = fn; }
+  };
+  vm.runInNewContext(script[0].replace(/<\/?script>/g, ''), {
+    document: {
+      querySelector: function () { return link; },
+      getElementById: function (asked) {
+        return asked === id ? { scrollIntoView: function () { scrolled.push(asked); } } : null;
+      }
+    },
+    window: { location: { href: pageHref } },
+    history: { pushState: function (_state, _title, next) { pushed = next; } },
+    URL: URL
+  });
+  link.fn({ preventDefault: function () { prevented = true; } });
+  return { prevented: prevented, pushed: pushed, scrolled: scrolled };
+}
+
 function pageHides(html, now) {
   const script = html.match(/<script>\s*if \(Date\.now\(\) > Date\.parse\('2026-12-31T23:59:59Z'\)\)[\s\S]*?<\/script>/);
   assert.ok(script, 'hide script is present');

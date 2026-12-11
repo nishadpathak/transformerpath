@@ -138,6 +138,23 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
 <div class="yearend-2026" role="region" aria-label="Planning notice">
 <p>Plan 2027 with real numbers: transformer data downloads from $49. <a href="?utm_campaign=yearend2026#csv-checkouts">See downloads</a></p>
 </div>
+<script>
+(function () {
+  var link = document.querySelector('.yearend-2026 a');
+  if (!link) return;
+  link.addEventListener('click', function (event) {
+    var id = (link.getAttribute('href') || '').split('#')[1];
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    var url = new URL(window.location.href);
+    url.searchParams.set('utm_campaign', 'yearend2026');
+    url.hash = id;
+    history.pushState(null, '', url.pathname + url.search + url.hash);
+    target.scrollIntoView();
+  });
+})();
+</script>
 <main id="main" class="csv-page">
 <h1>Directory, tender, and award CSV downloads</h1>
 <p>Three CSV exports of the registers on this site, plus a bundle of the same three files. Counts and samples below are taken from the directory index, the tender register, and the award register. The sample is the first 10 rows of each export.</p>

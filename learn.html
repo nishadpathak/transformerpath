@@ -201,6 +201,23 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
 <div class="yearend-2026" role="region" aria-label="Planning notice">
   <p>Start 2027 ahead: 12 months of TransformerPath Learning from $199. One payment, no auto-renew. <a href="?utm_campaign=yearend2026#learning-plans">See plans</a></p>
 </div>
+<script>
+(function () {
+  var link = document.querySelector('.yearend-2026 a');
+  if (!link) return;
+  link.addEventListener('click', function (event) {
+    var id = (link.getAttribute('href') || '').split('#')[1];
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    var url = new URL(window.location.href);
+    url.searchParams.set('utm_campaign', 'yearend2026');
+    url.hash = id;
+    history.pushState(null, '', url.pathname + url.search + url.hash);
+    target.scrollIntoView();
+  });
+})();
+</script>
 <main id="main" tabindex="-1">
 <section class="hero learn-hero">
   <div class="container">
