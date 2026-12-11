@@ -8,7 +8,7 @@
 const CACHE = 'transformerpath-v18';
 const CORE = [
   'offline.html',
-  'style.css?v=15',
+  'style.css?v=16',
   'brand/favicon-32.png',
   'brand/icon-192.png',
   'manifest.webmanifest'

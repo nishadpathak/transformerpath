@@ -1,18 +1,18 @@
 {
   "$schema": "https://transformerpath.com/commerce-intel.schema.json",
-  "generated": "2026-12-10T18:06:38.707Z",
+  "generated": "2026-12-11T12:41:57.457Z",
   "honesty_note": "Revenue and conversion figures are NOT shown because live Stripe/Supabase transaction data is not available in this static build. No revenue, no conversion rate and no pipeline value are fabricated. The figures below are real platform-scale and prospect signals derived from the canonical datasets.",
   "metrics": {
     "platform_scale": {
-      "manufacturers": 1031,
+      "manufacturers": 1048,
       "projects": 305,
       "tenders": 267,
-      "open_tenders": 18,
+      "open_tenders": 17,
       "awards": 74,
       "events": 357
     },
     "prospect_signals": {
-      "supplier_prospects_with_website": 996,
+      "supplier_prospects_with_website": 1014,
       "upcoming_events": 142
     }
   },
@@ -1627,6 +1627,19 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Chongqing Yuhe Electric Power Equipment Co., Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Fuling District, Chongqing",
+      "categories": [
+        "PT",
+        "DT",
+        "DRY"
+      ],
+      "website": "https://www.yoheep.com/en/about-us.html",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "CNC Electric Group",
       "country": "China",
       "region": "East Asia",
@@ -2222,15 +2235,6 @@
       "city": "Liaoyang",
       "categories": [],
       "website": "https://www.leeec.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Luoyang Aisite Transformers",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Luoyang",
-      "categories": [],
-      "website": "https://www.aisite-ast.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     }
   ],

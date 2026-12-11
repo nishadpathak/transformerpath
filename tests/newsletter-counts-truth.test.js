@@ -81,15 +81,15 @@ const vendors = read('vendors.html');
 check(vendors.includes('Countries &amp; territories listed'), 'vendors labels its country scope');
 check(/id="cntCountries">\s*<!--SSR:cntCountries-->\s*\d+/.test(vendors), 'vendors country count is rendered');
 check(index.includes('Manufacturing Countries') && index.includes('National Grids Mapped'),
-  'homepage labels 89 manufacturing countries vs 151 national grids');
+  'homepage labels 90 manufacturing countries vs 151 national grids');
 const manufacturers = read('manufacturers.html');
 check(manufacturers.includes('<small>Manufacturing countries</small>'), 'manufacturers KPI labels manufacturing countries');
 check(/manufacturerProfiles">\d+<\/b> published profiles/.test(manufacturers),
   'published profiles are labelled by scope, not as the company total');
 check(stats.manufacturers > stats.manufacturerProfiles && stats.indexedEntities > stats.manufacturers,
   'site-stats keeps company scopes distinct (makers / profiles / indexed)');
-check(stats.manufacturingCountries === 89 && stats.countries === 151,
-  'site-stats keeps country scopes distinct (89 manufacturing / 151 grid markets)');
+check(stats.manufacturingCountries === 90 && stats.countries === 151,
+  'site-stats keeps country scopes distinct (90 manufacturing / 151 grid markets)');
 
 /* --- Events: schema scope is labelled, visible count matches site-stats --- */
 const events = read('events.html');

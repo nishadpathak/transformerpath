@@ -1,7 +1,7 @@
 {
   "$schema": "https://transformerpath.com/facilities.schema.json",
-  "generated_at": "2026-12-10T19:15:52.551Z",
-  "count": 1116,
+  "generated_at": "2026-12-11T12:41:40.828Z",
+  "count": 1130,
   "public_count": 35,
   "note": "count = every explicit plant record (census city or sourced). public_count = plants with sourced evidence, counted once per city and country inside a company group. A sister-company copy of the same plant is not counted again. HQ-clone facilities are not created.",
   "facilities": [
@@ -2048,7 +2048,7 @@
       "id": "fac:armcoil-afrika:roodepoort",
       "company_id": "cmp:armcoil-afrika",
       "company_name": "ArmCoil Afrika",
-      "facility_name": "ArmCoil Afrika — Roodepoort",
+      "facility_name": "ArmCoil Afrika",
       "city": "Roodepoort",
       "country": "South Africa",
       "region": "Africa",
@@ -2069,10 +2069,10 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Company intelligence store (listed plant city)",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://armcoilafrika.co.za/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -4486,6 +4486,38 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "http://www.cqwjbyq.com",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:chongqing-yuhe-electric-power-equipment-co-ltd:fuling-district",
+      "company_id": "cmp:chongqing-yuhe-electric-power-equipment-co-ltd",
+      "company_name": "Chongqing Yuhe Electric Power Equipment Co., Ltd.",
+      "facility_name": "Chongqing Yuhe Electric Power Equipment Co., Ltd.",
+      "city": "Fuling District, Chongqing",
+      "country": "China",
+      "region": "East Asia",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.yoheep.com/en/about-us.html",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -7996,6 +8028,66 @@
       "confidence": "LIMITED"
     },
     {
+      "id": "fac:elsewedy-electric-algeria:cileungsi",
+      "company_id": "cmp:elsewedy-electric-algeria",
+      "company_name": "Elsewedy Electric Algeria",
+      "facility_name": "Elsewedy Electric Indonesia",
+      "city": "Cileungsi, Bogor",
+      "country": "Indonesia",
+      "region": "Southeast Asia",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.elsewedyelectric.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:elsewedy-electric-algeria:karachi",
+      "company_id": "cmp:elsewedy-electric-algeria",
+      "company_name": "Elsewedy Electric Algeria",
+      "facility_name": "Elsewedy Electric Pakistan",
+      "city": "Karachi",
+      "country": "Pakistan",
+      "region": "South Asia",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.elsewedyelectric.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
       "id": "fac:elsewedy-electric-ethiopia:dukem",
       "company_id": "cmp:elsewedy-electric-ethiopia",
       "company_name": "Elsewedy Electric Ethiopia",
@@ -8081,7 +8173,7 @@
       "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://www.elsewedyelectric.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -8125,7 +8217,7 @@
       "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://www.elsewedyelectric.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -8219,6 +8311,37 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.emcpower.com",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:emerald-transformer:mckinney",
+      "company_id": "cmp:emerald-transformer",
+      "company_name": "Emerald Transformer",
+      "facility_name": "Emerald Transformer",
+      "city": "McKinney, TX",
+      "country": "USA",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.emeraldtransformer.com",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -9945,6 +10068,38 @@
       "confidence": "LIMITED"
     },
     {
+      "id": "fac:ganelec:johannesburg",
+      "company_id": "cmp:ganelec",
+      "company_name": "GANELEC",
+      "facility_name": "GANELEC",
+      "city": "Johannesburg",
+      "country": "South Africa",
+      "region": "Africa",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://ganelec.co.za",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
       "id": "fac:gangheng-electric:jiangshan",
       "company_id": "cmp:gangheng-electric",
       "company_name": "Gangheng Electric",
@@ -10169,7 +10324,7 @@
       "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://www.gevernova.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -10229,6 +10384,36 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.gevernova.com",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:ge-vernova-tandd-india:monchengladbach",
+      "company_id": "cmp:ge-vernova-tandd-india",
+      "company_name": "GE Vernova T&D India",
+      "facility_name": "GE Vernova (Mönchengladbach)",
+      "city": "Mönchengladbach",
+      "country": "Germany",
+      "region": "Europe",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.gevernova.com/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -12011,7 +12196,7 @@
       "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://www.hitachienergy.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -12514,6 +12699,36 @@
       "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://www.hitachienergy.com",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:hitachi-energy-usa:bad-honnef",
+      "company_id": "cmp:hitachi-energy-usa",
+      "company_name": "Hitachi Energy USA",
+      "facility_name": "Hitachi Energy (Bad Honnef)",
+      "city": "Bad Honnef",
+      "country": "Germany",
+      "region": "Europe",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.hitachienergy.com/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -13425,12 +13640,12 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:hyosung-heavy-industries:",
+      "id": "fac:hyosung-heavy-industries:south-korea",
       "company_id": "cmp:hyosung-heavy-industries",
       "company_name": "Hyosung Heavy Industries",
       "facility_name": "Hyosung Heavy Industries — —",
       "city": "—",
-      "country": "—",
+      "country": "South Korea",
       "region": "East Asia",
       "status": "OPERATIONAL",
       "claim_type": "UNKNOWN",
@@ -13473,7 +13688,7 @@
       "id": "fac:hyosung-hico-ltd:memphis",
       "company_id": "cmp:hyosung-hico-ltd",
       "company_name": "Hyosung HICO, Ltd.",
-      "facility_name": "Hyosung HICO, Ltd. — Memphis, TN",
+      "facility_name": "Hyosung HICO, Ltd.",
       "city": "Memphis, TN",
       "country": "USA",
       "region": "North America",
@@ -13493,10 +13708,10 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Company intelligence store (listed plant city)",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.hyosunghico.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -18951,6 +19166,38 @@
       "confidence": "LIMITED"
     },
     {
+      "id": "fac:modern-transformers-pvt-ltd:ghaziabad",
+      "company_id": "cmp:modern-transformers-pvt-ltd",
+      "company_name": "Modern Transformers Pvt. Ltd.",
+      "facility_name": "Modern Transformers Pvt. Ltd.",
+      "city": "Ghaziabad",
+      "country": "India",
+      "region": "South Asia",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.moderntransformers.com",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
       "id": "fac:moloney-electric-canada:toronto",
       "company_id": "cmp:moloney-electric-canada",
       "company_name": "Moloney Electric Canada",
@@ -19656,7 +19903,7 @@
       "id": "fac:nile-transformers:jinja",
       "company_id": "cmp:nile-transformers",
       "company_name": "Nile Transformers",
-      "facility_name": "Nile Transformers — Jinja",
+      "facility_name": "Nile Transformers",
       "city": "Jinja",
       "country": "Uganda",
       "region": "Africa",
@@ -19678,10 +19925,10 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Company intelligence store (listed plant city)",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://niletransformers.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -21496,12 +21743,12 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:prolec-ge:",
+      "id": "fac:prolec-ge:mexico",
       "company_id": "cmp:prolec-ge",
       "company_name": "Prolec GE",
       "facility_name": "Prolec GE — —",
       "city": "—",
-      "country": "—",
+      "country": "Mexico",
       "region": "North America",
       "status": "OPERATIONAL",
       "claim_type": "UNKNOWN",
@@ -21543,7 +21790,7 @@
       "company_name": "Prolec GE",
       "facility_name": "Prolec GE — Waukesha, Wisconsin",
       "city": "Waukesha, Wisconsin",
-      "country": "United States",
+      "country": "Mexico",
       "region": "North America",
       "status": "OPERATIONAL",
       "claim_type": "INDEPENDENTLY_SOURCED",
@@ -21603,6 +21850,36 @@
         "certifications": [],
         "test_capabilities": [],
         "produces": "—"
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.prolec.energy/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:prolec-ge:goldsboro",
+      "company_id": "cmp:prolec-ge",
+      "company_name": "Prolec GE",
+      "facility_name": "Prolec GE (Goldsboro)",
+      "city": "Goldsboro, NC",
+      "country": "USA",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
       },
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
@@ -21676,7 +21953,7 @@
       "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://www.prolec.energy/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -23209,7 +23486,7 @@
       "id": "fac:sandas-and-co:kolkata",
       "company_id": "cmp:sandas-and-co",
       "company_name": "Sandas & Co",
-      "facility_name": "Sandas & Co",
+      "facility_name": "Sandas & Co — Kolkata",
       "city": "Kolkata",
       "country": "India",
       "region": "South Asia",
@@ -23229,10 +23506,10 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "TransformerPath census (site list; status unclassified)",
+      "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
-      "source_url": "https://sandasindia.com/",
-      "last_checked": "2026-08-28",
+      "source_url": "",
+      "last_checked": "2026-08-15",
       "confidence": "LIMITED"
     },
     {
@@ -25548,12 +25825,12 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:siemens-energy:",
+      "id": "fac:siemens-energy:germany",
       "company_id": "cmp:siemens-energy",
       "company_name": "Siemens Energy",
       "facility_name": "Siemens Energy — —",
       "city": "—",
-      "country": "—",
+      "country": "Germany",
       "region": "Europe",
       "status": "OPERATIONAL",
       "claim_type": "UNKNOWN",
@@ -25585,10 +25862,131 @@
       "confidence": "HIGH"
     },
     {
+      "id": "fac:siemens-energy:charlotte",
+      "company_id": "cmp:siemens-energy",
+      "company_name": "Siemens Energy",
+      "facility_name": "Siemens Energy (Charlotte)",
+      "city": "Charlotte, NC",
+      "country": "USA",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.siemens-energy.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:siemens-energy:guanajuato",
+      "company_id": "cmp:siemens-energy",
+      "company_name": "Siemens Energy",
+      "facility_name": "Siemens Energy (Guanajuato)",
+      "city": "Guanajuato",
+      "country": "Mexico",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.siemens-energy.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:siemens-energy:guangzhou",
+      "company_id": "cmp:siemens-energy",
+      "company_name": "Siemens Energy",
+      "facility_name": "Siemens Energy (Guangzhou)",
+      "city": "Guangzhou",
+      "country": "China",
+      "region": "East Asia",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.siemens-energy.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:siemens-energy:jinan",
+      "company_id": "cmp:siemens-energy",
+      "company_name": "Siemens Energy",
+      "facility_name": "Siemens Energy (Jinan)",
+      "city": "Jinan",
+      "country": "China",
+      "region": "East Asia",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.siemens-energy.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
       "id": "fac:siemens-energy:nuremberg",
       "company_id": "cmp:siemens-energy",
       "company_name": "Siemens Energy",
-      "facility_name": "Siemens Energy — Nuremberg",
+      "facility_name": "Siemens Energy (Nuremberg)",
       "city": "Nuremberg",
       "country": "Germany",
       "region": "Europe",
@@ -25598,27 +25996,20 @@
       "public_count": false,
       "capabilities": {
         "transformer_types": [
-          "TR_POWER",
-          "TR_POWER",
-          "TR_POWER_HVDC",
-          "TR_DISTRIBUTION"
+          "TR_POWER"
         ],
         "max_voltage_kv": null,
         "max_mva": null,
         "annual_mva_capacity": null,
         "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [
-          "IEC",
-          "IEEE",
-          "CE"
-        ],
+        "certifications": [],
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Company intelligence store (listed plant city)",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.siemens-energy.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -25832,7 +26223,7 @@
       "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://www.siemens-energy.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -25866,7 +26257,7 @@
       "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://www.siemens-energy.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -25899,7 +26290,7 @@
       "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://www.siemens-energy.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -25932,7 +26323,7 @@
       "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://www.siemens-energy.com/",
-      "last_checked": "2026-08-15",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {
@@ -30682,6 +31073,36 @@
       "source_tier": "Tier C",
       "source_url": "",
       "last_checked": "2026-08-15",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:transformer-manufacturers-pty-ltd:germiston",
+      "company_id": "cmp:transformer-manufacturers-pty-ltd",
+      "company_name": "Transformer Manufacturers (Pty) Ltd",
+      "facility_name": "Transformer Manufacturers (Pty) Ltd",
+      "city": "Germiston",
+      "country": "South Africa",
+      "region": "Africa",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://transformerman.com",
+      "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
     {

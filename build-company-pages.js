@@ -220,6 +220,8 @@ Object.keys(records).forEach(function (key) {
   if (group) {
     r.region = group.region;
     r.flag = group.flag;
+  } else {
+    r.flag = '';
   }
   if (office.website) r.url = office.website;
   r.headOffice = office;

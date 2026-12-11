@@ -10,6 +10,7 @@
 'use strict';
 const fs = require('fs');
 const paidListings = require('./lib/paid-listings');
+const metaDesc = require('./lib/meta-description');
 
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
@@ -355,7 +356,7 @@ document.getElementById('catPills').addEventListener('click', function(e) {
     }).join('');
     const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(m.name) + ' — Machinery | TransformerPath</title>' +
-      '<meta name="description" content="' + esc(String(m.transformer_application || m.name).slice(0, 180)) + '">' +
+      '<meta name="description" content="' + esc(metaDesc.metaDescription(m.transformer_application, m.name)) + '">' +
       '<link rel="canonical" href="' + url + '">' +
       '<meta name="robots" content="index,follow">' +
       '<link rel="stylesheet" href="../../style.css?v=14"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +

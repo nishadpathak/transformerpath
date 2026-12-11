@@ -98,7 +98,7 @@ function page(s) {
   const evidenceUrl = listingRichness.accessoryEvidenceUrl(s);
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + esc(s.name) + ' — Transformer Accessories Supplier | TransformerPath</title>' +
-    '<meta name="description" content="' + esc(metaDesc.metaDescription('', metaDesc.profileFallback({ name: s.name, category: ((s.categories || []).slice(0, 2).join(', ') || 'transformer accessories') + ' supplier listing', city: s.city, country: s.country, tail: metaDesc.isPlaceholder(s.description) ? undefined : String(s.description).slice(0, 110) }))) + '">' +
+    '<meta name="description" content="' + esc(metaDesc.metaDescription(s.description, metaDesc.profileFallback({ name: s.name, category: ((s.categories || []).slice(0, 2).join(', ') || 'transformer accessories') + ' supplier listing', city: s.city, country: s.country }))) + '">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath">' +
     '<meta property="og:title" content="' + esc(s.name) + ' — Transformer Accessories Supplier"><meta property="og:url" content="' + url + '">' +
