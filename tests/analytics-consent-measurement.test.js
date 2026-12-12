@@ -82,6 +82,17 @@ const affiliate = site.entries().filter(row => row[0] === 'event').slice(-3);
 assert.deepEqual(JSON.parse(JSON.stringify(affiliate.map(row => row[2]))), [
   { sub_id: 'event_wetex_hotel', placement: 'hotel' }, {}, {}
 ]);
+site.context.TP_EVENT('affiliate_click', {
+  sub_id: 'for_manufacturers_postiz',
+  placement: 'for_manufacturers',
+  partner: 'Postiz',
+  context: 'for_manufacturers'
+});
+const postizClick = site.entries().filter(row => row[0] === 'event').slice(-1)[0][2];
+assert.equal(postizClick.sub_id, 'for_manufacturers_postiz');
+assert.equal(postizClick.placement, 'for_manufacturers');
+assert.equal(postizClick.partner, 'Postiz');
+assert.equal(postizClick.context, 'for_manufacturers');
 const full = page('https://transformerpath.com/pricing.html?unlocked=professional', 'accepted');
 assert.equal(full.entries().some(row => row[1] === 'checkout_return'), true);
 assert.equal(full.entries().some(row => row[1] === 'purchase'), false);
