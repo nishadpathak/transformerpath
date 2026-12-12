@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Bay 01: Review a Transformer FAT Report | TransformerPath</title>
+<meta name="description" content="Review an original simulated factory test report, check three findings, and print a buyer's evidence review sheet.">
+<link rel="canonical" href="https://transformerpath.com/learn/factory-path/test-bay/">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./test-bay.css">
+<script src="./test-bay.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to exercise</a>
+<header class="top"><div class="shell"><a class="brand" href="/">Transformer<span>Path</span></a><nav aria-label="Learning navigation"><a href="/learn/factory-path/">Factory Path</a><a href="/learn.html">TP Learn</a></nav></div></header>
+<main id="main" class="shell" tabindex="-1">
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">Test Bay 01 · Factory acceptance test (FAT)</p>
+    <h1 id="title">Would you accept this test report?</h1>
+    <p>The report cover is marked “Pass.” You’re the buyer reviewing the evidence for a 33/11&nbsp;kV transformer. Decide what the report actually supports before recommending a disposition.</p>
+    <ul class="tags" aria-label="Exercise details"><li>Free practice</li><li>About 8 minutes</li><li>Fictional records</li></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="packet">
+    <p class="eyebrow">01 / Read the packet</p>
+    <h2 id="packet">Purchase requirement vs. report</h2>
+    <div class="docs">
+      <article>
+        <p class="eyebrow">A · Buyer requirements</p>
+        <h3>PO SIM-TB-101 / 010 · Rev 2</h3>
+        <dl>
+          <dt>Unit and verified nameplate serial</dt><dd>TX-A · <strong>TB-2108</strong></dd>
+          <dt>Rating and connection</dt><dd>10 MVA · 33/11 kV · Dyn11</dd>
+          <dt>Required records</dt><dd>Each required sheet must trace to TB-2108. The separate phase-displacement sheet is required.</dd>
+          <dt>Ratio comparison</dt><dd>For this exercise only, check absolute percentage deviation from the specified terminal line-voltage ratio on the stated tap. Its exercise limit is <strong>±0.50%</strong>.</dd>
+          <dt>Winding resistance record</dt><dd>Must state the measurement temperature and document the agreed comparison basis and any correction applied.</dd>
+        </dl>
+      </article>
+      <article>
+        <p class="eyebrow">B · Selected supplier records</p>
+        <h3>Report SIM-FAT-101 · Rev 0</h3>
+        <dl>
+          <dt>Cover · TB-2108</dt><dd>Factory-reported pass. These extracts do not constitute a full test package.</dd>
+          <dt>R-01 · Terminal ratio · TB-2108</dt><dd>Principal tap; HV/LV <strong>line-to-line</strong> ratio. Expected <strong>3.000</strong>; measured <strong>3.006</strong>. The report identifies these values as terminal ratios, not winding turns ratios.</dd>
+          <dt>R-02 · Phase displacement</dt><dd>Lists Dyn11 and a pass, but the sheet is marked <strong>TB-2180</strong>.</dd>
+          <dt>R-03 · Winding resistance · TB-2108</dt><dd>Representative reading <strong>0.284 Ω</strong>; factory-reported pass. Temperature and comparison/correction basis are not shown in the supplied extract.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="case-checks" aria-labelledby="decisions">
+    <p class="eyebrow">02 / Make three decisions</p>
+    <h2 id="decisions">What does each record support?</h2>
+    <p>Choose an answer, check the reasoning, and retry if you like. No sign-in, submission or saved answers.</p>
+    <noscript><p>Choose your answers on paper, then open each explanation below.</p></noscript>
+    <article class="panel question">
+      <h3>1. Can you verify phase displacement for TB-2108?</h3>
+      <div data-check="0" hidden>
+        <label for="answer-1">Your decision</label>
+        <select id="answer-1"><option value="">Choose a decision</option><option value="cover">Yes, the report cover says pass</option><option value="hold">No, first reconcile the serial on sheet R-02</option><option value="failed">No, the transformer has electrically failed</option></select>
+        <button type="button">Check answer</button><p class="feedback" role="status"></p>
+      </div>
+      <details><summary>Read the reasoning</summary><p>R-02 names TB-2180, not TB-2108. Ask the manufacturer’s quality team for a controlled correction backed by original records, or verified unit-linked evidence. A mismatch is a traceability problem, not proof of electrical failure.</p></details>
+    </article>
+    <article class="panel question">
+      <h3>2. Is the principal-tap ratio row within the exercise limit?</h3>
+      <div data-check="1" hidden>
+        <label for="answer-2">Your decision</label>
+        <select id="answer-2"><option value="">Choose a decision</option><option value="sqrt">No, first multiply the reported ratio by √3</option><option value="all">Yes, and that proves all taps and phase displacement meet requirements</option><option value="row">Yes, for this row only</option></select>
+        <button type="button">Check answer</button><p class="feedback" role="status"></p>
+      </div>
+      <details><summary>Read the reasoning</summary><p>(3.006 − 3.000) ÷ 3.000 × 100 = <strong>+0.20%</strong>. That is within the case limit. Both values are already on the same HV/LV terminal line-to-line basis at the same tap; no √3 conversion is needed. A per-phase winding turns ratio is a different quantity for this delta–star connection. This result supports one row, not every tap or the separate phase-displacement finding.</p></details>
+    </article>
+    <article class="panel question">
+      <h3>3. Can you verify the recorded winding-resistance pass?</h3>
+      <div data-check="2" hidden>
+        <label for="answer-3">Your decision</label>
+        <select id="answer-3"><option value="">Choose a decision</option><option value="missing">Not from this extract; request the comparison basis</option><option value="cover">Yes, the reading and serial are present</option><option value="failed">No, 0.284 Ω proves the unit failed</option></select>
+        <button type="button">Check answer</button><p class="feedback" role="status"></p>
+      </div>
+      <details><summary>Read the reasoning</summary><p>The serial matches, but the extract does not give the temperature or state the comparison/correction basis required by the exercise purchase order. Request those records and verify them against the agreed requirements. The number by itself does not prove a pass or a failure.</p></details>
+    </article>
+  </section>
+
+  <section class="panel summary" aria-labelledby="recommend">
+    <p class="eyebrow">03 / Write a disposition</p>
+    <h2 id="recommend">What would you write to the supplier?</h2>
+    <p>Draft one sentence on paper: give the serial, the evidence gaps and what you’re asking them to provide.</p>
+    <details><summary>See a model review note</summary><blockquote>Hold the FAT acceptance recommendation for TB-2108, PO SIM-TB-101 item 010. R-01’s principal-tap terminal-ratio row is within the exercise limit. Please reconcile R-02’s serial against the original unit records and provide the complete R-03 temperature and comparison/correction record for review.</blockquote></details>
+    <a class="cta" href="./review-sheet.html">Open the printable FAT review sheet <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="panel" aria-labelledby="more-cases"><p class="eyebrow">Continue practicing</p><h2 id="more-cases">Three more decisions from factory to site</h2><ul class="case-menu"><li><a href="./shipment-hold.html">Case 02: FAT Shipment Hold</a></li><li><a href="./witness-plan.html">Case 03: FAT Witness Plan</a></li><li><a href="./sfra-baseline.html">Case 04: SFRA Factory-to-Site Comparison</a></li></ul></section>
+
+  <section class="sources" aria-labelledby="reading">
+    <h2 id="reading">Use the project’s own requirements</h2>
+    <p>Practice in reviewing documents. The figures and limits here are fictional exercise inputs, not universal test limits, instructions for performing tests, or permission to ship, accept or energize equipment. Use the applicable contract, inspection plan and identified standard edition.</p>
+    <ul>
+      <li><a href="https://cms.tacoma.gov/purchasing/formalbids/PT26-0030F.pdf#page=29">Tacoma Power PT26-0030F</a> illustrates buyer-specific, per-unit report requirements for single-phase distribution transformers, not the test limits in this case.</li>
+      <li><a href="https://www.doble.com/wp-content/uploads/Transformer-Factory-Testing-Training.pdf">Doble’s factory testing course outline</a> identifies report review as a distinct training objective.</li>
+    </ul>
+    <p><a href="/learn/factory-path/fat/">Back to the FAT Witness Case</a> · <a href="/learn/factory-path/handover/">Continue to Handover Evidence Desk</a></p>
+  </section>
+</main>
+<footer class="shell"><nav aria-label="Policies"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a></nav></footer>
+</body>
+</html>

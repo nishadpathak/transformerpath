@@ -1,0 +1,30 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..', 'learn', 'factory-path', 'test-bay');
+const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+const ids = ['shipment-hold', 'witness-plan', 'sfra-baseline'];
+const index = read('index.html');
+const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
+for (const id of ids) {
+  const html = read(id + '.html');
+  const url = 'https://transformerpath.com/learn/factory-path/test-bay/' + id + '.html';
+  assert.ok(index.includes('href="./' + id + '.html"'));
+  assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+  if (process.argv.includes('--sitemap')) assert.ok(sitemap.includes('<loc>' + url + '</loc>'));
+  assert.ok(html.includes('data-check="' + id + '"'));
+  assert.ok(html.includes('<noscript>') && html.includes('See a model decision'));
+  const download = html.match(/href="data:text\/csv;charset=utf-8,([^"]+)" download="([^"]+)"/);
+  assert.ok(download);
+  assert.equal(download[2], id + '-template.csv');
+  assert.ok(!/<form\b|<iframe\b|VideoObject/i.test(html));
+  const rows = decodeURIComponent(download[1]).trimEnd().split('\n');
+  assert.equal(rows.length, 6);
+  const fields = rows[0].split(',').length;
+  for (const row of rows.slice(1)) assert.equal(row, ','.repeat(fields - 1));
+}
+assert.match(read('sfra-baseline.html'), /Schematic traces, not measured data/);
+assert.match(read('witness-plan.html'), /It does not release the hold point/);
+assert.match(read('shipment-hold.html'), /Neither establishes an electrical failure/);
+console.log('Three Test Bay cases: canonical links, fallback and editable templates passed.');
