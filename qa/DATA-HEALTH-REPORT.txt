@@ -1,5 +1,5 @@
 TransformerPath DATA HEALTH REPORT
-Generated: 2026-12-11T12:42:15.482Z
+Generated: 2026-12-12T08:17:15.701Z
 Result: PASS
 Errors: 0 | Warnings: 30
 Child gates skipped: yes
@@ -8,19 +8,19 @@ Child gates skipped: yes
   Skipped (--skip-children / TP_DATA_HEALTH_SKIP_CHILDREN=1)
 
 ## Stale manufacturer counts
-  Canonical manufacturers = 1048
+  Canonical manufacturers = 1037
   OK — no stale 709/911/1002 manufacturer-count copy in key surfaces
 
 ## Duplicate canonical company IDs
-  data/companies.json: 2021 records, duplicates=0
-  data/directory-index.json: 2064 records, duplicates=0
-  data/manufacturer-intel.json: 1056 records, duplicates=0
+  data/companies.json: 2010 records, duplicates=0
+  data/directory-index.json: 2053 records, duplicates=0
+  data/manufacturer-intel.json: 1044 records, duplicates=0
   OK — no duplicate canonical company IDs
 
 ## Orphan facilities / manufacturing evidence
-  Facilities=1130 public_count≈35
+  Facilities=1119 public_count≈35
   Orphan company_id=0 | missing location=0 | broken facility_ids refs=0
-  Without manufacturing evidence=1095 (warning — not auto-deleted)
+  Without manufacturing evidence=1084 (warning — not auto-deleted)
 
 ## Capability summary vs evidence
   CG Power evidence max = 765 kV
@@ -31,12 +31,12 @@ Child gates skipped: yes
   OK — no annual MVA misfiled as unit rating
 
 ## Intel source / status
-  Intel feed posts=832 missing source=0
+  Intel feed posts=842 missing source=0
   GCC candidates=15 bad grade=0 published-without-source=0
-  daily_intel status=UPDATED 10 Dec 2026
+  daily_intel status=UPDATED 11 Dec 2026
 
 ## Date anomalies
-  Future-date hard findings: 0 (today=2026-12-11)
+  Future-date hard findings: 0 (today=2026-12-12)
   OK — no future publication/observation/archive dates
 
 ## Duplicate canonical events
@@ -54,7 +54,7 @@ Child gates skipped: yes
   Sampled root pages broken links: 0
 
 ## Missing canonical tags
-  Root public HTML missing canonical: 0 / 115
+  Root public HTML missing canonical: 0 / 116
 
 ## Public admin artifacts
   OK — admin not in sitemap.xml
@@ -70,7 +70,7 @@ Child gates skipped: yes
   OK — no iCloud conflict copies or stray project dumps at scan roots
 
 ## Census + search smoke
-  Public company count matches site-stats (1048; census rows 1056)
+  Public company count matches site-stats (1037; census rows 1044)
   Search "765 kV" → 3 hits
   Search "Transformerboard" → 1 hits
   Search "OLTC" → 27 hits
@@ -78,7 +78,7 @@ Child gates skipped: yes
   Search "India" → 358 hits
 
 ## Warnings (review — non-blocking)
-  ⚠ [facilities] 1095/1130 facilities lack manufacturing evidence (census-only / review). Samples: fac:a-plus-power-solution:metro-manila, fac:abay-transformers:addis-ababa, fac:abb:, fac:abb-china-co-ltd:china, fac:abb-india-limited:
+  ⚠ [facilities] 1084/1119 facilities lack manufacturing evidence (census-only / review). Samples: fac:a-plus-power-solution:metro-manila, fac:abay-transformers:addis-ababa, fac:abb:, fac:abb-china-co-ltd:china, fac:abb-india-limited:
   ⚠ [dates] intel:tech-www-powerelectronicsnews-com-real-world-solid-st dateIso=2026-12-31 (precision=year) is after today — review sentinel
   ⚠ [dates] intel:news-presidencia-gob-do-noticias-edeeste-pone-en-oper dateIso=2026-12-31 (precision=year) is after today — review sentinel
   ⚠ [dates] intel:news-www-celec-gob-ec-hidronacion-uncategorized-gobie dateIso=2026-12-31 (precision=year) is after today — review sentinel
