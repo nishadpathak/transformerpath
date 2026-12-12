@@ -33,6 +33,18 @@ for(const slug of Object.keys(R.CONFIG)) {
   assert.doesNotMatch(bySection('open-tenders'),/data-listing="award"/);
   assert.match(bySection('recent-awards'),/data-listing="award"/);
   if (slug==='europe') {
+    const factory=bySection('factory-evidence');
+    assert.ok(html.includes('href="#factory-evidence"') && html.indexOf('id="factory-evidence"') < html.indexOf('id="open-tenders"'));
+    assert.match(factory,/not factory limits/);
+    assert.match(factory,/HVDC project class is not an AC winding voltage/);
+    for (const row of source.factoryExamples.rows) {
+      assert.match(factory,new RegExp('data-factory-example="' + row.id + '"'));
+      assert.ok(factory.includes('href="' + row.source + '"') && factory.includes(row.rating) && factory.includes(row.voltage));
+      assert.ok(fs.existsSync(row.path.slice(1) + 'index.html'));
+    }
+    const nonEuropean=structuredClone(source);
+    nonEuropean.factoryExamples.rows[0].country='United Arab Emirates';
+    assert.throws(()=>R.assertSeed(slug,nonEuropean),/Invalid Europe factory evidence/);
     const pilots=bySection('voltage-regulation-pilots');
     assert.ok(html.includes('href="#voltage-regulation-pilots"'));
     assert.equal((pilots.match(/data-evidence="field"/g)||[]).length,2);
@@ -52,7 +64,7 @@ for(const slug of Object.keys(R.CONFIG)) {
     mislabeled.voltageRegulationPilots.cases[2].evidence='field';
     assert.throws(()=>R.assertSeed(slug,mislabeled),/distinct laboratory/);
   } else {
-    assert.doesNotMatch(html,/voltage-regulation-pilots|data-vrdt-case/);
+    assert.doesNotMatch(html,/voltage-regulation-pilots|data-vrdt-case|data-factory-example/);
   }
 
   assert.ok(html.includes('Date.parse(c.dataset.regionDeadline)>Date.now()'));
