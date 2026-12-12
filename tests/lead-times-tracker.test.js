@@ -4,7 +4,7 @@
  */
 'use strict';
 const fs = require('fs');
-const { selectRows, pageDay } = require('../lib/lead-time-rows');
+const { selectRows, pageDay, isCapacityText } = require('../lib/lead-time-rows');
 
 let failed = 0;
 function check(label, pass, detail) {
@@ -34,6 +34,20 @@ rows.forEach(function (row) {
 check('year-only 120–150 week headline is not a row', html.indexOf('120–150') < 0 && html.indexOf('120-150') < 0);
 check('undated four-year pv magazine figure is not a row', html.indexOf('128-week') < 0 && html.indexOf('128 week') < 0);
 check('Virginia capacity is the company figure', html.indexOf('67000 MVA/year') >= 0 && html.indexOf('Company-reported') >= 0);
+check('a transformer rating is not annual factory output',
+  !isCapacityText('The award is for two 25 MVA transformers and does not name a transformer factory.') &&
+  !isCapacityText('A new transformer plant will make units up to 250 MVA.') &&
+  !isCapacityText('The transformer factory makes 100 MVA units. A tender was awarded for $20m.') &&
+  isCapacityText('The transformer plant targets 78,000 MVA of annual manufacturing capacity.') &&
+  isCapacityText('The new transformer plant will add 6,000 MVA/yr.') &&
+  isCapacityText('The company will invest USD 150m to expand transformer manufacturing capacity.'));
+check('the Lithuanian award stays in Intel but is not a factory-capacity row',
+  fs.readFileSync('data/intel.json', 'utf8').includes('859763-2026') &&
+  !rows.some((row) => /859763-2026/.test(row)));
+check('Halol planned yearly output is retained without its unit rating',
+  selected.rows.some((row) => /Halol/.test(row.subject) &&
+    row.figures.some((figure) => /78,000 MVA.*annual/.test(figure)) &&
+    !row.figures.some((figure) => /500 MVA/.test(figure))));
 check('Virginia check day is 15 Oct 2026', html.indexOf('15 Oct 2026') >= 0);
 check('month rows say the day is not stated', /day not stated on the source label/.test(html));
 const newestDay = selected.rows.map(function (row) { return row.lastChecked; })
