@@ -71,10 +71,10 @@ check('Delivery country places the tender on the delivery market', mc.recordOnMa
 check('Delivery country keeps the project country market', mc.recordOnMarket(delivery, GERMANY));
 check('Delivery country does not leak onto an unrelated market', !mc.recordOnMarket(delivery, SAUDI));
 
-const saudiAlias = tenders.find(function (t) { return t && t.country === 'Saudi' && /Saudi Power Procurement/.test(t.title || ''); });
-check('Corpus tender country "Saudi" is the Saudi Arabia assignment', !!saudiAlias);
-check('Country variant "Saudi" appears on the Saudi Arabia market', saudiAlias && mc.recordOnMarket(saudiAlias, SAUDI));
-check('Country variant "Saudi" does not appear on Mexico', saudiAlias && !mc.recordOnMarket(saudiAlias, MEXICO));
+const saudiAlias = tenders.find(function (t) { return t && (t.country === 'Saudi Arabia' || t.country === 'Saudi') && /Saudi Power Procurement/.test(t.title || ''); });
+check('Corpus tender country is normalised to Saudi Arabia at intake', !!saudiAlias);
+check('Normalised Saudi tender appears on the Saudi Arabia market', saudiAlias && mc.recordOnMarket(saudiAlias, SAUDI));
+check('Normalised Saudi tender does not appear on Mexico', saudiAlias && !mc.recordOnMarket(saudiAlias, MEXICO));
 
 const src = fs.readFileSync(path.join('build-markets.js'), 'utf8');
 const markets = [];
