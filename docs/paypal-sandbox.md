@@ -4,17 +4,17 @@ Stripe remains the only live payment and fulfilment path. The sandbox pilot is i
 
 ## Enable one Deploy Preview for a test
 
-1. Use an existing PayPal Developer **Sandbox** business app, or set up a dedicated test app and a separate sandbox personal buyer. Do not use real PayPal accounts or Live keys.
-2. In Netlify, set the following in **Functions** scope for Deploy Previews only. Keep all credentials out of source, static HTML, chat and logs:
+1. Use a dedicated PayPal Developer **Sandbox** business app and a separate sandbox personal buyer. Never use live credentials or a live buyer.
+2. In Netlify, add site-level variables with a [**Branch** contextual value](https://docs.netlify.com/build/environment-variables/overview/#value-per-deploy-context) for the exact branch `draft/paypal-sandbox-pilot`, with **Functions** scope. Do not use All deploy contexts, Deploy Previews, Branch deploys, a wildcard, or shared team variables. If branch or Functions isolation is unavailable, use a separate isolated test project rather than widening access. Mark the credentials and signing secret as secret. Keep all values out of source, static HTML, chat and logs:
    - `TP_PAYPAL_SANDBOX=1`
-   - `TP_PAYPAL_SANDBOX_ORIGIN=https://deploy-preview-<PR>--transformerpath.netlify.app` (exact origin, no trailing slash)
+   - `TP_PAYPAL_SANDBOX_ORIGIN=https://deploy-preview-635--transformerpath.netlify.app` (exact origin, no trailing slash)
    - `PAYPAL_SANDBOX_CLIENT_ID`, `PAYPAL_SANDBOX_CLIENT_SECRET`, and the same sandbox business account's `PAYPAL_SANDBOX_MERCHANT_ID`
    - `PAYPAL_SANDBOX_STATE_SECRET` (independent random secret of at least 32 characters).
-3. Rebuild the preview, then open `/.netlify/functions/paypal-sandbox` on that exact host. It fails closed on production, other previews and when configuration is missing. Test approval, cancellation, retry, refusal and capture using sandbox funds. Check the merchant, USD amount and capture status in the sandbox dashboard.
-4. Disable the preview flag and redeploy when done.
+3. Verify the branch and scope labels without revealing values. Rebuild only PR #635's preview, then open `/.netlify/functions/paypal-sandbox` on the exact host above. The URL check limits where the route responds, not where Netlify supplies variables. Test approval, cancellation, retry and capture using sandbox funds. Check the merchant, USD 19 and capture status in PayPal's sandbox dashboard. Record a funding refusal separately if tested with PayPal's controlled sandbox tooling. A capture verifies payment connectivity only; it does not deliver the PDF.
+4. After the test, disable the flag, remove the pilot-only values, redeploy the preview alias, and confirm the route returns 404. [Netlify freezes runtime variables per deploy](https://docs.netlify.com/build/functions/environment-variables/#overrides-and-limitations), so revoke or rotate the dedicated PayPal sandbox secret as well; redeploying does not erase old snapshots.
 
 Run the local mocked integration check with `node tests/paypal-sandbox.test.js`. It covers the production-host lockout, no-request disabled mode, same-origin/state binding, verified SKU and amount, merchant mismatch, no capture on return GET, capture confirmation, repeat callback, and cancellation. The provider's real sandbox behavior still requires credentials and a sandbox buyer.
 
 ## Before any live change
 
-Confirm the legal merchant, charging currency, tax/receipt handling and one-time pilot SKU. Design a durable provider-neutral order/fulfilment record with unique PayPal order/capture IDs. Verify live signed webhooks before accepting them, reconcile capture/pending/refund/reversal, grant only the purchased download after server verification, and test replay/refund and Stripe parity. This pilot intentionally has no webhook, production configuration or automatic fulfilment. Do not switch its API host to live.
+Confirm the legal merchant, charging currency, tax/receipt handling and one-time pilot SKU. Design a durable provider-neutral order/fulfilment record with unique PayPal order/capture IDs. Verify live signed webhooks before accepting them, reconcile capture/pending/refund/reversal, reuse the existing signed PDF helper only after verifying a paid PayPal order, and test replay/refund and Stripe parity. Do not pass a PayPal order ID to the existing Stripe-session verifier. This pilot intentionally has no webhook, production configuration or automatic fulfilment. Do not switch its API host to live.
