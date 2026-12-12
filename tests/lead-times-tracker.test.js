@@ -41,6 +41,16 @@ const newestDay = selected.rows.map(function (row) { return row.lastChecked; })
 check('page day is the newest day-precision check', !!newestDay && pageDay(selected.rows) === newestDay, pageDay(selected.rows) + ' vs ' + newestDay);
 check('directory lead-time notes are named as left off', /Directory lead-time notes/.test(html));
 
+const planned = (html.match(/<section id="planned-component-capacity"[\s\S]*?<\/section>/) || [])[0] || '';
+check('delfort is a dated, planned component project outside the figure tables',
+  /tervakoski-oy-delfort/.test(planned) && /Planned, not operating/.test(planned) &&
+  /operations planned for 2027/.test(planned) && /Annual output and a start month were not disclosed/.test(planned) &&
+  /Isotek/.test(planned) && /22 May 2026/.test(planned) && /10 July 2026/.test(planned) &&
+  !rows.some((row) => /delfort|tervakoski/i.test(row)));
+check('planned project links the existing supplier and both official sources',
+  fs.existsSync('accessories/tervakoski-oy-delfort/index.html') &&
+  (planned.match(/href="https:\/\/delfortgroup\.com\/press\//g) || []).length === 2);
+
 if (failed) {
   console.error('LEAD TIMES TRACKER FAILED (' + failed + ')');
   process.exit(1);
