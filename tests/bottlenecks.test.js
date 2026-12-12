@@ -43,7 +43,7 @@ function externalUrls(html) {
   return Object.keys(found);
 }
 
-const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText('.');
 const header = fs.readFileSync('_partials/header.html', 'utf8');
 const footer = fs.readFileSync('_partials/footer.html', 'utf8');
 const index = fs.readFileSync('index.html', 'utf8');
