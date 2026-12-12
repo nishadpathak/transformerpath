@@ -19,6 +19,7 @@ const { seriesFeature } = require('./lib/event-hub-copy');
 const { eventBadge } = require('./lib/provenance-badge');
 const { eventIcs, calendarIcs } = require('./lib/event-ics');
 const tpAff = require('./lib/travelpayouts');
+const { eventHotel } = require('./lib/editorial-affiliates');
 const paidListings = require('./lib/paid-listings');
 const schema = require('./lib/seo-schema');
 const eventSeo = require('./lib/event-seo');
@@ -66,6 +67,7 @@ function travelBlock(ev) {
     past: isPast(ev),
     prefix: '../../',
     disclosureHref: '../../affiliate-disclosure.html',
+    hotelAlternativeHtml: eventHotel(ev, TODAY),
   });
 }
 
