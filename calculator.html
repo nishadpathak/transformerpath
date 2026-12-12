@@ -2791,7 +2791,7 @@ function saySave(text) {
 var savingDesign = false;
 $('btn_save_account').addEventListener('click', function () {
   if (savingDesign) return;
-  if (!window.TP || !TP.whenReady) { saySave('Accounts are being set up.'); return; }
+  if (!window.TP || !TP.whenReady) { saySave('Accounts are coming soon.'); return; }
   savingDesign = true;
   var btn = $('btn_save_account');
   if (btn) btn.disabled = true;
@@ -2801,7 +2801,7 @@ $('btn_save_account').addEventListener('click', function () {
   }
   TP.whenReady().then(function (state) {
     if (!state || !state.configured || !TP.user || !TP.user.email) {
-      saySave(state && state.configured ? 'Sign in to save this design.' : 'Accounts are being set up.');
+      saySave(state && state.configured ? 'Sign in to save this design.' : 'Accounts are coming soon.');
       return;
     }
     if (!LAST) calc();
@@ -2823,10 +2823,10 @@ function loadSavedDesignFromQuery() {
   var designId = params.get('design');
   var revisionId = params.get('revision');
   if (!designId && !revisionId) return;
-  if (!window.TP || !TP.whenReady) { saySave('Accounts are being set up. This design cannot be opened yet.'); return; }
+  if (!window.TP || !TP.whenReady) { saySave('Accounts are coming soon. This design cannot be opened yet.'); return; }
   TP.whenReady().then(function (state) {
     if (!state || !state.configured) {
-      saySave('Accounts are being set up. This design cannot be opened yet.');
+      saySave('Accounts are coming soon. This design cannot be opened yet.');
       return;
     }
     if (!TP.user || !TP.user.email) {

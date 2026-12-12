@@ -39,6 +39,7 @@ if (abb) {
   check(!genericSourcedSentence(desc), 'ABB description keeps the census sentence and drops the shorter copy: ' + desc);
   check((desc.match(/Only sourced census fields are shown/g) || []).length === 1, 'ABB description states the census limit once: ' + desc);
   check(desc.length >= 140 && desc.length <= 160, 'ABB description stays in the meta window (' + desc.length + '): ' + desc);
+  check(desc.indexOf('…') === -1 && /\.$/.test(desc), 'ABB description is complete sentences, not cut with an ellipsis: ' + desc);
 }
 
 let repeated = 0;

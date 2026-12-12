@@ -18,11 +18,19 @@ const xml = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
 const shape = split.wellFormedErrors(xml);
 check(shape.length === 0, 'committed sitemap.xml is well-formed XML' + (shape[0] ? ' (' + shape[0] + ')' : ''));
 check(xml.indexOf('encoding="UTF-8"') !== -1, 'committed sitemap declares UTF-8');
-check(/<urlset[\s>]/.test(xml), 'committed sitemap is a urlset');
-check(!/<sitemapindex[\s>]/.test(xml), 'committed sitemap is not an index yet');
-check(Buffer.byteLength(xml, 'utf8') < split.BYTE_LIMIT, 'committed sitemap is under the byte cap');
-check((xml.match(/<loc>/g) || []).length < split.URL_LIMIT, 'committed sitemap is under the URL cap');
-check((xml.match(/<loc>/g) || []).length > 1000, 'committed sitemap still lists the public site');
+/* Section sitemaps (2026-12-12 SEO audit): sitemap.xml is an index of
+   per-section urlsets; total page URLs across sections list the site. */
+check(/<sitemapindex[\s>]/.test(xml), 'committed sitemap is a section index');
+const sectionNames = (xml.match(/sitemap-[a-z0-9-]+\.xml/g) || []);
+check(sectionNames.length >= 5, 'index lists section sitemaps');
+let totalLocs = 0;
+sectionNames.forEach(function (name) {
+  const child = require('fs').readFileSync(require('path').join(__dirname, '..', name), 'utf8');
+  check(/<urlset[\s>]/.test(child), name + ' is a urlset');
+  check(Buffer.byteLength(child, 'utf8') < split.BYTE_LIMIT, name + ' under byte cap');
+  totalLocs += (child.match(/<loc>/g) || []).length;
+});
+check(totalLocs > 1000 && totalLocs < split.URL_LIMIT, 'sections list the public site (' + totalLocs + ')');
 
 const small = split.plan([
   { loc: 'https://transformerpath.com/', lastmod: '2026-10-14' },

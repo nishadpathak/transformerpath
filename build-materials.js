@@ -138,7 +138,7 @@ const out = {
     const aged = r.presentation === 'Historical market reference';
     return {
       id: r.material.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''),
-      name: r.material, unit: r.unit, value: r.price, value_display: (r.price == null ? '—' : '≈ ' + r.price.toLocaleString('en-US')),
+      name: r.material, unit: r.unit, value: r.price, value_display: (r.price == null ? '—' : '≈ ' + r.price.toLocaleString('en-US') + ' ' + (r.unit || 'USD / t')),
       currency: r.currency, market: r.market, source: r.source, observation_date: r.observation_date || null,
       last_verified: r.retrieved_at,
       status: aged ? 'historical' : String(fsStatus || '').toLowerCase(),
@@ -157,7 +157,7 @@ const latest = {
   updated: TODAY,
   currency: 'USD',
   note: out.honesty_note,
-  rows: out.latest_rows.filter((r) => r.id === 'copper' || r.id === 'aluminium').map((r) => (Object.assign({}, r, { value_display: '≈ ' + r.value.toLocaleString('en-US') }))),
+  rows: out.latest_rows.filter((r) => r.id === 'copper' || r.id === 'aluminium').map((r) => (Object.assign({}, r, { value_display: '≈ ' + r.value.toLocaleString('en-US') + ' ' + (r.unit || 'USD / t') }))),
 };
 fs.writeFileSync('data/materials-latest.json', JSON.stringify(latest, null, 2));
 console.log('materials.json wrote ' + rows.length + ' materials (' + rows.filter((r) => r.price != null).length + ' sourced reference, ' + rows.filter((r) => r.price == null).length + ' unavailable/GRADE NOT SPECIFIED)');

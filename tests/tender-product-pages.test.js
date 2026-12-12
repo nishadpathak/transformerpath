@@ -19,7 +19,7 @@ const tenders = JSON.parse(fs.readFileSync('data/tenders.json', 'utf8')).tenders
 const groups = groupOfficial(tenders);
 const slugs = CATALOG.map(function (product) { return product.slug; }).filter(function (slug) { return groups[slug]; });
 const index = fs.readFileSync('tenders/products.html', 'utf8');
-const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText('.');
 
 check('product index exists', index.indexOf('data-product-index="1"') >= 0);
 check('product index has the alert CTA', index.indexOf('data-tender-cta="1"') >= 0 && index.indexOf('Get full global transformer tender alerts') >= 0);

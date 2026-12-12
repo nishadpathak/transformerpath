@@ -227,7 +227,7 @@
       try {
         var cfg = window.TP_SUPABASE;
         if (!cfg || !cfg.url || !cfg.anon) {
-          acct.textContent = 'Account';           /* accounts not configured */
+          acct.style.display = 'none';           /* accounts not configured: no dead menu entry */
         }
       } catch (e) { /* never let this break the header */ }
     }

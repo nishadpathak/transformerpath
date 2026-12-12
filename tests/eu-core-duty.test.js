@@ -59,13 +59,13 @@ check('developing list keeps the annex tail and a diacritic name', duty.DEVELOPI
 
 const page = fs.readFileSync('tools/duty-checker/index.html', 'utf8');
 const tools = fs.readFileSync('tools.html', 'utf8');
-const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText('.');
 check('page states the estimate disclaimer', page.indexOf('This is an estimate only, not customs advice.') !== -1);
 check('page links the OJ text and names the provisional end date', page.indexOf('https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602133') !== -1 && page.indexOf('TXT/PDF') === -1 && page.indexOf('26 February 2027 is the provisional end date of the measure. It is not a confirmed decision date.') !== -1);
 check('origin is a country dropdown', page.indexOf('<select id="duty-origin"') !== -1);
 check('page says the rate is the declared core, not the whole unit', page.indexOf('does not use the weight of the whole unit') !== -1 && page.indexOf('standalone laminations or cores') !== -1);
 check('tools hub links the duty checker', tools.indexOf('href="/tools/duty-checker/"') !== -1);
-check('sitemap lists the duty checker on the regulation date', sitemap.indexOf('https://transformerpath.com/tools/duty-checker/') !== -1 && sitemap.indexOf('<loc>https://transformerpath.com/tools/duty-checker/</loc><lastmod>2026-09-18</lastmod>') !== -1);
+check('section sitemap lists the duty checker with its content date', sitemap.indexOf('https://transformerpath.com/tools/duty-checker/') !== -1 && sitemap.indexOf('<loc>https://transformerpath.com/tools/duty-checker/</loc><lastmod>2026-12-11</lastmod>') !== -1);
 check('published script is copied', fs.readFileSync('build-dist.js', 'utf8').indexOf("'lib/eu-core-duty.js'") !== -1);
 check('page does not call the end date a decision', page.indexOf('confirmed decision date') !== -1 && page.indexOf('decision date of') === -1);
 

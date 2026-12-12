@@ -49,7 +49,7 @@ check('index keeps the listing website', index['bemag-transformer'] && index['be
 const form = fs.readFileSync(path.join(root, 'claim-listing/index.html'), 'utf8');
 const received = fs.readFileSync(path.join(root, 'claim-listing/received/index.html'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'claim-listing.js'), 'utf8');
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText(root);
 const CONFIRM = 'We review claims manually; corrected data appears once verified.';
 
 function visible(html) {

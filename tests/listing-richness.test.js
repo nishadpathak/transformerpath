@@ -65,7 +65,7 @@ check('laboratory stub page still exists', exists('laboratories/zera-india-priva
 check('a laboratory with no website stays noindex', /noindex/.test(robots('laboratories/tuv-rheinland-shanghai-co-ltd/index.html')));
 check('the laboratory builder indexes a profile that has a public website', fs.readFileSync(path.join(root, 'build-laboratories.js'), 'utf8').indexOf('listingRichness.filled(lab.website)') !== -1);
 check('a laboratory with a public website is index,follow', /content="index,follow"/.test(robots('laboratories/zera-india-private-limited/index.html')));
-check('a laboratory with a public website is in the sitemap', fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').indexOf('https://transformerpath.com/laboratories/zera-india-private-limited/') !== -1);
+check('a laboratory with a public website is in the sitemap', require('../lib/sitemap-read').readSitemapText(root).indexOf('https://transformerpath.com/laboratories/zera-india-private-limited/') !== -1);
 check('service hub stays indexable', /content="index,follow"/.test(robots('services.html')));
 check('laboratory hub stays indexable', /content="index,follow"/.test(robots('laboratories.html')));
 
@@ -121,7 +121,7 @@ fs.readdirSync(path.join(root, 'laboratories')).forEach(function (name) {
 });
 check('laboratory profiles with a website are indexable and the rest stay noindex', labIndexErrors.length === 0, labIndexErrors.slice(0, 8).join(', '));
 
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText(root);
 check('a manufacturer with no public website stays out of the sitemap', sitemap.indexOf('/manufacturers/alfa-trafo/') === -1);
 check('a public-website profile stays in the sitemap', sitemap.indexOf('/manufacturers/acme-electric-hubbell/') !== -1);
 check('rich manufacturer stays in the sitemap', sitemap.indexOf('/manufacturers/siemens-energy/') !== -1);

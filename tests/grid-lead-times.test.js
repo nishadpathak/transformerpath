@@ -66,7 +66,7 @@ const nav = fs.readFileSync('index.html', 'utf8');
 const bar = nav.slice(nav.indexOf('<nav class="tpnav"'), nav.indexOf('class="tpnav-more"'));
 check('directory menu links the page', bar.indexOf('href="lead-times/"') !== -1 && bar.indexOf('>Lead times<') !== -1);
 
-const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText('.');
 check('sitemap lists the directory', sitemap.indexOf('https://transformerpath.com/lead-times/') !== -1);
 check('sitemap does not keep the shadowed html URL', sitemap.indexOf('https://transformerpath.com/lead-times.html') < 0);
 check('publish copies the directory', (function () {

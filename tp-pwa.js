@@ -146,6 +146,7 @@
     document.documentElement.classList.add('tp-pwa-standalone');
   }
 
+  function hideFeedback() { var b = document.getElementById('tpFbBtn'); if (b) b.style.display = 'none'; }
   function chromeInstall() {
     if (installShown || standalone() || document.getElementById('tpInstall')) return;
     if (!deferredPrompt) return;
@@ -155,7 +156,7 @@
     installShown = true;
     var wrap = document.createElement('div');
     wrap.id = 'tpInstall';
-    wrap.className = 'tp-pwa-banner';
+    wrap.className = 'tp-pwa-banner'; hideFeedback();
     wrap.setAttribute('role', 'status');
     wrap.innerHTML =
       '<span><b>Add TransformerPath to your home screen</b> — offline intel access and faster launch.</span>' +
@@ -207,7 +208,7 @@
     iosShown = true;
     var bar = document.createElement('div');
     bar.id = 'tpIosHint';
-    bar.className = 'tp-pwa-banner';
+    bar.className = 'tp-pwa-banner'; hideFeedback();
     bar.setAttribute('role', 'status');
     bar.innerHTML =
       '<span><b>Add to Home Screen</b> for offline intel — tap Share, then Add to Home Screen.</span>' +

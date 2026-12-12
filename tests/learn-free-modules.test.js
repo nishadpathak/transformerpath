@@ -36,7 +36,7 @@ check(learn.indexOf('$199 one-time payment · 12 months access') !== -1, 'Learni
 check(learn.indexOf('$599 one-time payment · 12 months access') !== -1, 'Engineering Pro price label is unchanged');
 check(learn.indexOf('$1,999 one-time payment · 12 months access') !== -1, 'Engineering Team price label is unchanged');
 
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText(root);
 const dist = fs.readFileSync(path.join(root, 'build-dist.js'), 'utf8');
 check(/const DIRS = \[[\s\S]*?'learn'/.test(dist), 'dist publish copies the learn directory');
 

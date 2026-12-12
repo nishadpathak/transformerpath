@@ -87,7 +87,7 @@ function checkIndex(xml, root, readFile) {
   const days = {};
   locVals.forEach(function (loc) {
     const name = childSitemapName(loc);
-    if (!/^sitemap-\d+\.xml$/.test(name)) {
+    if (!/^sitemap-[a-z0-9-]+\.xml$/.test(name)) {
       errors.push('sitemap index loc is not a partial sitemap: ' + loc);
       return;
     }
@@ -99,15 +99,16 @@ function checkIndex(xml, root, readFile) {
       errors.push('sitemap index child missing: ' + name);
       return;
     }
-    const child = checkSitemap(fs.readFileSync(file, 'utf8'), root, readFile);
+    const child = checkSitemap(fs.readFileSync(file, 'utf8'), root, readFile, { section: true });
     child.errors.forEach(function (e) { errors.push(name + ': ' + e); });
     pageLocs.push.apply(pageLocs, child.locVals);
     (child.distinct || []).forEach(function (d) { days[d] = 1; });
   });
+  if (Object.keys(days).length < 2) errors.push('lastmod is identical across every section');
   return { errors: errors, locVals: pageLocs, distinct: Object.keys(days) };
 }
 
-function checkSitemap(xml, root, readFile) {
+function checkSitemap(xml, root, readFile, opts) {
   if (/<sitemapindex[\s>]/.test(xml)) return checkIndex(xml, root, readFile);
   const formed = wellFormedErrors(xml);
   const locs = xml.match(/<loc>([^<]+)<\/loc>/g) || [];
@@ -135,7 +136,7 @@ function checkSitemap(xml, root, readFile) {
   const days = {};
   modVals.forEach(function (d) { days[d] = (days[d] || 0) + 1; });
   const distinct = Object.keys(days);
-  if (modVals.length && distinct.length < 2) {
+  if (modVals.length && distinct.length < 2 && !(opts && opts.section)) {
     errors.push('lastmod is identical on every URL (' + (distinct[0] || 'none') + ')');
   }
   modVals.forEach(function (d) {

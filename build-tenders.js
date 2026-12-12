@@ -37,7 +37,7 @@
  */
 'use strict';
 const fs = require('fs');
-const { isoDateInText, countryFromText, usableSource } = require('./lib/tender-country');
+const { isoDateInText, countryFromText, usableSource, normalizeCountry } = require('./lib/tender-country');
 const { parseDeadline, parseCloseInstant, deadlineLabel, classifyOpenDeadline, isPast, publishedDeadline } = require('./lib/deadline');
 const { nonAwardKind, awardeeFromTitle } = require('./lib/award-classification');
 const { isOfficialProcurementUrl } = require('./lib/tender-sources');
@@ -123,6 +123,7 @@ function trScope(x) {
 const tenders = [];
 const seen = {};
 function addTender(o) {
+  o = Object.assign({}, o, { country: normalizeCountry(o.country) });
   const key = ci(o.title + '|' + o.buyer + '|' + o.country);
   if (seen[key]) return null;
   seen[key] = 1;

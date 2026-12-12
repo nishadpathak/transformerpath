@@ -60,7 +60,7 @@ function rebuildManufacturersBoard() {
     countries.forEach(c => {
       const cData = byRegion[r][c];
       const list = cData.makers;
-      boardHtml += `<div class="ctry-card"><div class="ctry-head"><span class="flag">${cData.flag}</span><h3>${c}</h3><span class="cnt">${list.length} makers</span></div>`;
+      boardHtml += `<div class="ctry-card"><div class="ctry-head"><span class="flag">${cData.flag}</span><h2 style="font-size:1.05rem;margin:0">${c}</h2><span class="cnt">${list.length} makers</span></div>`;
       list.forEach(m => {
         const types = m.types.map(t => {
           let cls = 't-TX';
