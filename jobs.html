@@ -156,6 +156,19 @@
 <section class="block">
   <div class="container" style="max-width:900px">
 
+    <div id="tarilWalkInNotice"></div>
+    <template id="tarilWalkInCampaign" data-hiring-mount="tarilWalkInNotice" data-start="2026-12-08T00:00:00+05:30" data-end="2026-12-12T16:00:00+05:30">
+      <section class="card" style="margin-bottom:24px;border-left:4px solid var(--amber)" aria-labelledby="taril-walk-in-title">
+        <p><strong>Walk-in hiring event · India</strong></p>
+        <h2 id="taril-walk-in-title" style="margin:.55rem 0">TARIL: Electrical and Mechanical Diploma Engineers</h2>
+        <p>Transformers and Rectifiers (India) Limited is advertising an in-person walk-in at its Moraiya plant for electrical or mechanical diploma engineers with 0–3 years of experience.</p>
+        <p><strong>When:</strong> Saturday, <time datetime="2026-12-12">12 December 2026</time>, <time datetime="2026-12-12T09:00:00+05:30">9:00 am</time> to <time datetime="2026-12-12T16:00:00+05:30">4:00 pm</time> India time.<br>
+        <strong>Where:</strong> Moraiya plant, Sarkhej–Bavla Highway, Moraiya, Sanand, Ahmedabad district, Gujarat 382213.<br>
+        <strong>Bring:</strong> An updated CV, as requested in the hiring notice.</p>
+        <p>Event details are from the employer-branded hiring notice; the <a href="https://www.transformerindia.com/contact-us" rel="noopener">employer website</a> confirms the location and lists its HR contact. Confirm the schedule with TARIL before travelling. This event is not counted as an individual live vacancy.</p>
+        <a class="btn btn-outline btn-sm" href="https://www.transformerindia.com/career" rel="noopener">Visit TARIL Careers</a>
+      </section>
+    </template>
     <div id="featuredHiringNotice"></div>
     <!-- PDH Pro affiliate (disclosure before link) -->
     <section class="card" id="pdh-pro" aria-labelledby="pdh-pro-title-jobs" style="margin-bottom:24px;padding:22px 24px;border:1px solid var(--border)">
@@ -166,7 +179,7 @@
       <p style="color:var(--muted);font-size:.88rem;margin:0">TransformerPath does not accredit courses and does not award PDH or PE credit. Whether a course counts toward your licence renewal depends on your licensing board &mdash; acceptance varies by board, so check your board&rsquo;s rules before you buy.</p>
     </section>
 
-    <template id="featuredHiringCampaign" data-start="2026-11-25T00:00:00+05:30" data-end="2026-12-05T00:00:00+05:30">
+    <template id="featuredHiringCampaign" data-hiring-mount="featuredHiringNotice" data-start="2026-11-25T00:00:00+05:30" data-end="2026-12-05T00:00:00+05:30">
       <section class="card" style="margin-bottom:24px;border-left:4px solid var(--amber)" aria-labelledby="featured-hiring-title">
         <span class="job-featured">FEATURED HIRING NOTICE</span>
         <h2 id="featured-hiring-title" style="margin:.55rem 0">TMC Transformers (India) Limited</h2>
@@ -185,9 +198,8 @@
       </section>
     </template>
     <script data-featured-hiring-clock>
-    (function () {
-      var mount = document.getElementById('featuredHiringNotice');
-      var template = document.getElementById('featuredHiringCampaign');
+    document.querySelectorAll('template[data-hiring-mount]').forEach(function (template) {
+      var mount = document.getElementById(template.dataset.hiringMount);
       if (!mount || !template || !template.content) return;
       var start = Date.parse(template.dataset.start);
       var end = Date.parse(template.dataset.end);
@@ -206,7 +218,7 @@
       refreshNotice();
       window.addEventListener('pageshow', refreshNotice);
       document.addEventListener('visibilitychange', refreshNotice);
-    })();
+    });
     </script>
 
     <div class="stat-row" id="statRow">
