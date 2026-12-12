@@ -107,6 +107,45 @@ ok(!/design design/.test(read('index.html') + read('learn.html') + read('pricing
 const inbox = read('supplier-inbox.html');
 ok(inbox.includes("if (!document.getElementById('spec_rating')) return;"), 'supplier inbox skips the RFQ spec builder when those fields are absent');
 
+// Exercise the two actual page exporters, using fictional records and a clipboard stand-in.
+const vm = require('node:vm');
+const exportStart = calc.indexOf('function buildWorkbenchSpecMarkdown(');
+const exportEnd = calc.indexOf('\nfunction copyDesignMarkdown()', exportStart);
+const harness = vm.createContext({fmt:(v,dp)=>Number(v).toFixed(dp)});
+vm.runInContext(calc.slice(exportStart,exportEnd),harness);
+const fixture={
+  Sin:1000,hv:11000,lv:433,f:50,ez:.05,Isc:20,IscLV:26667.45,IscHV:1049.73,Et:13.888,d:.25,Dcc:.54,Bm:1.65,
+  Tlv:18,Thv:792,alv:476,ahv:11,dlv:2.8,dhv:2.8,scDur:1.3,NLL:1250,LL:6000,refT:75,Fr:20000,sHV:14000000,
+  Wfe:1400,Wcu:500,Wtot:3810,Woil:550,eff:()=>99.28,reg:()=>3.24,std:{name:'IEC'},vec:'Dyn11',cool:'ONAN',TfLV:148,TfHV:151
+};
+const labels={fluid:'Mineral oil',insulation:'Kraft'};
+const workbench=harness.buildWorkbenchSpecMarkdown(fixture,labels);
+ok(workbench.includes('26.67 / 1.05 kA')&&workbench.includes('20.0 ×'),'Workbench export distinguishes both kA values and the dimensionless multiple');
+ok(workbench.includes('1.3 s')&&workbench.includes('148 °C / 151 °C')&&workbench.includes('5.00 %'),'Workbench uses displayed impedance, thermal duration and estimated temperatures');
+ok(!/NaN|Infinity|undefined|Guarantees/.test(workbench),'Workbench export contains no missing values or guarantee heading in the valid case');
+ok(harness.buildWorkbenchSpecMarkdown({...fixture,IscLV:Infinity},labels)===null,'Workbench rejects a non-finite current without copying');
+ok(harness.buildWorkbenchSpecMarkdown({...fixture,dry:true,Woil:undefined},labels).includes('Not applicable (dry type)'),'Dry-type export does not invent a liquid weight');
+
+const inputs={cPh:3,cKva:1000,cHv:11,cLv:.433,cF:50,cB:1.65,cD:2.8,cK:.45,cHc:'D',cLc:'Y'};
+const elements={};
+for (const [id,value] of Object.entries({...inputs,calcOut:'',btnCopyDesignSheet:'','design-sheet-status':''})){
+  elements[id]={value:String(value),innerHTML:'',textContent:'',disabled:false,events:{},addEventListener(type,fn){this.events[type]=fn;}};
+}
+const copies=[];
+const lesson=read('learn.html');
+const learnStart=lesson.indexOf('// ── Quick sizing calculator ──');
+const learnEnd=lesson.indexOf('</script>',learnStart);
+vm.runInNewContext(lesson.slice(learnStart,learnEnd),{document:{getElementById:id=>elements[id]},navigator:{clipboard:{writeText:text=>{copies.push(text);return Promise.resolve();}}}});
+const copyBtn=elements.btnCopyDesignSheet;
+for(const [id,bad] of [['cLv',''],['cD','0'],['cB','-1.65'],['cHv','1e308'],['cK','0']]){
+  elements[id].value=bad;elements[id].events.input();
+  copyBtn.events.click();
+  ok(copyBtn.disabled&&copies.length===0&&elements.calcOut.innerHTML.includes('unavailable'),'Learn blocks '+id+' at invalid value '+JSON.stringify(bad));
+  elements[id].value=String(inputs[id]);elements[id].events.input();
+}
+copyBtn.events.click();
+ok(!copyBtn.disabled&&copies.length===1&&!/Infinity|NaN/.test(copies[0])&&copies[0].includes('independent estimates')&&copies[0].includes('Educational first-pass'),'Learn copies valid first-pass estimates with scope and integer-turn reconciliation note');
+
 if (problems.length) {
   console.error('\n' + problems.length + ' failed');
   process.exit(1);
