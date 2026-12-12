@@ -206,7 +206,9 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:18px;">
         <div>
           <label for="spec_rating" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">Rating (MVA / kVA)</label>
-          <input type="text" id="spec_rating" value="25 MVA" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <input type="text" id="spec_rating" value="25 MVA" aria-describedby="specRatingHelp specRatingError" aria-invalid="false" style="width:100%; padding:8px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:.9rem">
+          <p id="specRatingHelp" style="font-size:.78rem;color:var(--muted);margin:6px 0 0">One rating, e.g. 25.5 MVA or 1000 kVA. Put multiple cooling-stage ratings in <a href="#fld_details">Requirement Details</a>.</p>
+          <p id="specRatingError" role="status" style="font-size:.78rem;margin:6px 0 0"></p>
         </div>
         <div>
           <label for="spec_hv" style="font-size:.82rem; font-weight:700; color:var(--text); display:block; margin-bottom:4px">HV Primary Voltage (kV)</label>
@@ -265,8 +267,8 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <span style="font-size:.8rem; color:var(--muted)">IEC 60076-1/2/3 &amp; IEEE C57.12.00 design benchmarks</span>
         <div style="display:flex; gap:8px;">
-          <button type="button" id="btnCopySpec" class="btn btn-outline btn-sm" style="font-size:.82rem">📋 Copy Schedule (MD)</button>
-          <button type="button" id="btnInsertSpec" class="btn btn-amber btn-sm" style="font-size:.82rem">⬇ Insert into RFQ Below</button>
+          <button type="button" id="btnCopySpec" disabled class="btn btn-outline btn-sm" style="font-size:.82rem">📋 Copy Schedule (MD)</button>
+          <button type="button" id="btnInsertSpec" disabled class="btn btn-amber btn-sm" style="font-size:.82rem">⬇ Insert into RFQ Below</button>
         </div>
       </div>
     </div>
@@ -495,11 +497,15 @@
 /* ====== TECHNICAL SPECIFICATION & SCHEDULE BUILDER (TRACK 1) ====== */
 (function(){
   function parseMva(s){
-    if(!s) return 25;
-    var str = String(s).toLowerCase();
-    var num = parseFloat(str.replace(/[^\d.]/g, '')) || 25;
-    if(str.indexOf('kva') >= 0) return num / 1000;
-    return num;
+    var match = /^(\d+(?:\.\d+)?)\s*(kva|mva)$/i.exec(String(s).trim());
+    if(!match) return null;
+    var num = Number(match[1]);
+    var mva = match[2].toLowerCase() === 'kva' ? num / 1000 : num;
+    return Number.isFinite(mva * 1000) && mva > 0 ? mva : null;
+  }
+
+  function escapePreviewText(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
   function getBil(kv){
@@ -517,8 +523,21 @@
   }
 
   function renderSchedule(){
-    var ratingStr = document.getElementById('spec_rating').value || '25 MVA';
+    var ratingInput = document.getElementById('spec_rating');
+    var ratingStr = ratingInput.value.trim();
     var mva = parseMva(ratingStr);
+    var hasRating = mva !== null;
+    var pBox = document.getElementById('specPreviewBox');
+    var error = document.getElementById('specRatingError');
+    var msg = hasRating ? '' : 'Enter one positive rating with kVA or MVA. Use a decimal point and no digit separators.';
+    ratingInput.setAttribute('aria-invalid', String(!hasRating));
+    if(error.textContent !== msg) error.textContent = msg;
+    document.getElementById('btnCopySpec').disabled = !hasRating;
+    document.getElementById('btnInsertSpec').disabled = !hasRating;
+    if(!hasRating){
+      pBox.textContent = 'No schedule preview until the rating is valid.';
+      return;
+    }
     var v1 = parseFloat(document.getElementById('spec_hv').value) || 66;
     var v2 = parseFloat(document.getElementById('spec_lv').value) || 11;
     var std = document.getElementById('spec_std').value;
@@ -549,21 +568,21 @@
         '<div>HV Insulation: BIL <b>' + bil1.bil + '</b> (PF ' + bil1.pf + ')</div>' +
         '<div>LV Insulation: BIL <b>' + bil2.bil + '</b> (PF ' + bil2.pf + ')</div>' +
         '<div>Impedance (Z%): <b>' + imp.toFixed(1) + '%</b></div>' +
-        '<div>Sym. Fault Current: <b>' + (iSc/1000).toFixed(2) + ' kA</b> (' + sSc.toFixed(0) + ' MVA)</div>' +
+        '<div>Indicative primary-side fault current: <b>' + (iSc/1000).toFixed(2) + ' kA</b> (' + sSc.toFixed(0) + ' MVA)</div>' +
         '<div>Cooling: <b>' + cool + '</b></div>' +
       '</div>' +
     '</div>' +
     '<div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); font-size:.78rem; color:var(--muted)">' +
-      'Standard: <b>' + std + '</b> · Temperature Rise: Top Oil 60 K / Winding Avg 65 K · Capitalisation: ' + evalFactors +
+      'Standard: <b>' + std + '</b> · Temperature-rise limits: confirm for the project · Capitalisation: ' + escapePreviewText(evalFactors) +
     '</div>';
 
-    var pBox = document.getElementById('specPreviewBox');
-    if(pBox) pBox.innerHTML = previewHtml;
+    pBox.innerHTML = previewHtml;
   }
 
   function generateMarkdown(){
-    var ratingStr = document.getElementById('spec_rating').value || '25 MVA';
+    var ratingStr = document.getElementById('spec_rating').value.trim();
     var mva = parseMva(ratingStr);
+    if(mva === null) return null;
     var v1 = parseFloat(document.getElementById('spec_hv').value) || 66;
     var v2 = parseFloat(document.getElementById('spec_lv').value) || 11;
     var std = document.getElementById('spec_std').value;
@@ -579,18 +598,19 @@
     var bil1 = getBil(v1);
     var bil2 = getBil(v2);
 
-    return '### Transformer Technical Schedule (' + ratingStr + ' ' + v1 + '/' + v2 + ' kV)\n' +
+    return '### Draft Transformer Technical Schedule (' + ratingStr + ' ' + v1 + '/' + v2 + ' kV)\n' +
       '- Governing Standard: ' + std + '\n' +
       '- Rated Capacity: ' + ratingStr + ' (' + mva.toFixed(2) + ' MVA)\n' +
       '- Voltage Ratio: ' + v1 + ' kV (HV) / ' + v2 + ' kV (LV)\n' +
       '- Rated Currents: Primary ' + i1.toFixed(1) + ' A | Secondary ' + i2.toFixed(1) + ' A\n' +
       '- Vector Group & Phase Shift: ' + vec + '\n' +
-      '- Cooling Mode: ' + cool + ' (Top oil rise <= 60 K, Winding rise <= 65 K)\n' +
-      '- Short-Circuit Impedance: ' + imp.toFixed(1) + '% (Withstand duty: ' + sSc.toFixed(0) + ' MVA / ' + (iSc/1000).toFixed(2) + ' kA)\n' +
+      '- Cooling Mode: ' + cool + '\n' +
+      '- Temperature-rise limits: to be confirmed for the selected design, standard and site conditions.\n' +
+      '- Short-Circuit Impedance: ' + imp.toFixed(1) + '% (indicative, infinite upstream source; primary-side estimate: ' + sSc.toFixed(0) + ' MVA / ' + (iSc/1000).toFixed(2) + ' kA)\n' +
       '- Dielectric Withstand (HV): BIL ' + bil1.bil + ' / Power Freq ' + bil1.pf + '\n' +
       '- Dielectric Withstand (LV): BIL ' + bil2.bil + ' / Power Freq ' + bil2.pf + '\n' +
       '- Loss Capitalisation: ' + evalFactors + '\n' +
-      '- Accessories Required: Conservator/Breather, Pressure Relief Device, Buchholz Relay, Oil Temp & Winding Temp Indicators, Off-Circuit/On-Load Tap Changer.\n';
+      '- Accessories: specify and confirm with the supplier for the selected construction.\n';
   }
 
   // Bind preset buttons
@@ -618,6 +638,7 @@
   // Copy button
   document.getElementById('btnCopySpec')?.addEventListener('click', function(){
     var md = generateMarkdown();
+    if(md === null){ renderSchedule(); return; }
     navigator.clipboard.writeText(md).then(function(){
       var btn = document.getElementById('btnCopySpec');
       var old = btn.textContent;
@@ -626,12 +647,23 @@
     });
   });
 
-  // Insert into RFQ
+  // Insert into RFQ without erasing notes, including a prefilled supplier preference.
+  var lastInserted = '';
   document.getElementById('btnInsertSpec')?.addEventListener('click', function(){
     var md = generateMarkdown();
+    if(md === null){ renderSchedule(); return; }
     var details = document.getElementById('fld_details');
     if(details){
-      details.value = md;
+      var current = details.value;
+      var at = lastInserted ? current.lastIndexOf(lastInserted) : -1;
+      // Replace only our previous unchanged block when still clearly separated.
+      if(at >= 0 && (at === 0 || current.slice(at - 2, at) === '\n\n') &&
+          (at + lastInserted.length === current.length || current[at + lastInserted.length] === '\n')){
+        details.value = current.slice(0, at) + md + current.slice(at + lastInserted.length);
+      } else {
+        details.value = current + (current ? '\n\n' : '') + md;
+      }
+      lastInserted = md;
       details.scrollIntoView({ behavior: 'smooth' });
       details.focus();
     }
