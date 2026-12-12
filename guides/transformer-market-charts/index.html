@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer Market Charts | TransformerPath Intel</title>
+<meta name="description" content="Source-linked charts from TransformerPath Intel on large power transformer procurement lead times, global grid renewal and data centre electricity demand, organised by world, regions and countries. Includes demand drivers, procurement benchmarks and grid-connection signals.">
+<link rel="canonical" href="https://transformerpath.com/guides/transformer-market-charts/">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="stylesheet" href="/style.css?v=15">
+<link rel="stylesheet" href="./charts.css">
+<script defer src="./explore.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to market charts</a>
+<main id="main" class="chart-shell" tabindex="-1">
+<nav class="chart-nav" aria-label="TransformerPath intelligence navigation"><a href="/">TransformerPath</a> <a href="/intel.html">Daily Intel</a> <a href="/intelligence.html">Intelligence hub</a></nav>
+<header class="chart-intro">
+<p class="chart-kicker">TransformerPath Intel / Source-linked benchmarks</p>
+<h1>Transformer market charts</h1>
+<p>Public benchmarks for reading the transformer market, organised by geography. Keep the equipment measure distinct from the trends driving it. These charts are not a live quote or forecast of transformer orders.</p>
+<nav class="chart-nav" aria-label="Browse market charts by geography"><a href="#global">Global</a><a href="#regions">Regions</a><a href="#countries">Countries</a></nav>
+<fieldset class="chart-filters" id="chart-filters" hidden>
+<legend>Find a benchmark</legend>
+<div class="chart-filter-controls">
+<label><span id="chart-market-label">Market</span><select id="chart-market" aria-labelledby="chart-market-label">
+<option value="">All markets</option><option value="global">Global</option><option value="regional">Regional comparisons</option><option value="country">Country charts</option><option value="china">China</option><option value="europe">Europe</option><option value="japan">Japan</option><option value="southeast-asia">Southeast Asia</option><option value="sweden">Sweden</option><option value="united-states">United States</option>
+</select></label>
+<label><span id="chart-topic-label">Topic</span><select id="chart-topic" aria-labelledby="chart-topic-label">
+<option value="">All topics</option><option value="procurement">Transformer lead times</option><option value="grid">Grids and connections</option><option value="demand">Electricity demand and generation</option>
+</select></label>
+<button type="button" id="chart-reset">Clear filters</button>
+</div>
+<p id="chart-results" role="status"></p>
+</fieldset>
+</header>
+<p id="chart-empty" class="chart-note" hidden>No verified chart for this combination yet. Clear the filters or try a broader market.</p>
+<section class="chart-group" id="global" aria-labelledby="global-title">
+<h2 id="global-title">World demand and supply pressure</h2>
+<p>Read electricity use, generation additions and grid work as <strong>demand drivers</strong>. Lead times measure <strong>procurement pressure</strong>. This page does not have a verified worldwide count of transformer orders, unit demand or GVA. The measures below cannot fill that gap.</p>
+<nav class="chart-nav" aria-label="Global charts"><a href="#renewables">Renewable additions</a><a href="#data-centres">Data centre electricity</a><a href="#grid-lines">Grid renewal</a><a href="#lead-times">Transformer lead times</a></nav>
+<figure class="data-figure" id="renewables" data-chart="renewables" data-max="1200" data-market="global" data-topic="demand" aria-labelledby="renewables-title">
+<figcaption><p class="chart-kicker">Demand driver · Global · GW per year</p><h3 id="renewables-title">World renewable power capacity additions</h3><p>Actual net additions in 2025 versus the average annual pace needed to reach the 2030 tripling goal. The second bar is a benchmark for the goal, not a forecast.</p></figcaption>
+<dl class="chart-bars">
+<div><dt>2025 · Recorded net additions</dt><dd><span>693 GW</span><span class="bar" aria-hidden="true"><span class="fill" style="--fill:57.75%"></span></span></dd></div>
+<div><dt>2026–2030 · Required average pace</dt><dd><span>Around 1,200 GW per year</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:100%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>600</span><span>1,200 GW</span></div>
+<p class="chart-note"><strong>Buyer takeaway:</strong> Generation capacity is not transformer GVA. Verify the substation package, equipment scope and procurement stage before counting a project.</p>
+<p class="chart-source">Source: <a href="https://www.irena.org/Publications/2026/Sep/UAE-Consensus-2030-tripling-renewables-doubling-efficiency">IRENA, COP31 Presidency and GRA, Delivering on the UAE Consensus (September 2026)</a> · <a href="https://testing.irena.org/News/pressreleases/2026/Sep/Renewables-Gain-Ground-but-Must-Accelerate-Towards-the-2030-Goal">IRENA release with both figures</a>.</p>
+</figure>
+<figure class="data-figure" id="data-centres" data-chart="data-centres" data-max="1000" data-market="global" data-topic="demand" aria-labelledby="dc-title">
+<figcaption>
+<p class="chart-kicker">Estimate and projection · Global · TWh per year</p>
+<h3 id="dc-title">Electricity use by data centres</h3>
+<p>Total data-centre electricity use, not just AI workloads. The 2030 bar is a projection, not measured consumption.</p>
+</figcaption>
+<dl class="chart-bars">
+<div><dt>2025 · Estimate</dt><dd><span>485 TWh</span><span class="bar" aria-hidden="true"><span class="fill" style="--fill:48.5%"></span></span></dd></div>
+<div><dt>2030 · Base case projection</dt><dd><span>About 950 TWh</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:95%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>500</span><span>1,000 TWh</span></div>
+<p class="chart-note"><strong>Buyer takeaway:</strong> Use energy demand as context. Verify the individual development’s grid connection and procurement stage before counting it in a transformer pipeline.</p>
+<p class="chart-source">Source: IEA, <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">Key Questions on Energy and AI (2026), Executive summary</a>.</p>
+</figure>
+<figure class="data-figure" id="grid-lines" data-chart="grid" data-max="30" data-market="global" data-topic="grid" aria-labelledby="grid-title">
+<figcaption>
+<p class="chart-kicker">Outlook estimate · Global · Million km</p>
+<h3 id="grid-title">New lines and renewal over the next decade</h3>
+<p>The IEA’s 2026 outlook distinguishes new power lines from replacement or upgrades to existing lines. These are lengths over a decade, not annual grid spending or transformer capacity.</p>
+</figcaption>
+<dl class="chart-bars">
+<div><dt>New power lines needed</dt><dd><span>At least 25 million km</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:83.333333%"></span></span></dd></div>
+<div><dt>Existing lines needing replacement or upgrades</dt><dd><span>About 15 million km</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:50%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>15</span><span>30 million km</span></div>
+<p class="chart-note"><strong>Buyer takeaway:</strong> A line renewal is not a transformer order. Count a transformer only when the issuer names equipment scope or an award.</p>
+<p class="chart-source">Source: IEA, <a href="https://www.iea.org/reports/world-energy-outlook-2026/executive-summary">World Energy Outlook 2026, Executive summary</a>.</p>
+</figure>
+<figure class="data-figure" id="lead-times" data-chart="lead" data-max="4" data-market="global" data-topic="procurement" aria-labelledby="lead-title">
+<figcaption>
+<p class="chart-kicker">Historical survey · Global · Years</p>
+<h3 id="lead-title">Average large power transformer lead time</h3>
+<p>IEA survey benchmark for global procurement. The values are rounded and describe 2021 and 2024, not today’s delivery slots.</p>
+</figcaption>
+<dl class="chart-bars">
+<div><dt>2021 · Survey benchmark</dt><dd><span>About 1.5 years</span><span class="bar" aria-hidden="true"><span class="fill" style="--fill:37.5%"></span></span></dd></div>
+<div><dt>2024 · Survey benchmark</dt><dd><span>About 3 years</span><span class="bar" aria-hidden="true"><span class="fill" style="--fill:75%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>2</span><span>4 years</span></div>
+<p class="chart-note"><strong>Buyer takeaway:</strong> Record the OEM’s production slot, factory test, dispatch and named-site delivery separately. A global survey average cannot replace a dated project quote.</p>
+<p class="chart-source">Source: IEA, <a href="https://www.iea.org/files/ae91a87e-275b-48b8-81b9-2eacadc8d28b/FinancingtheASEANPowerGrid.pdf#page=68">Financing the ASEAN Power Grid, p. 68</a> (global estimate in the text); <a href="https://www.iea.org/reports/building-the-future-transmission-grid/executive-summary">underlying transmission survey</a>.</p>
+</figure>
+</section>
+<section class="chart-group" id="regions" aria-labelledby="regions-title">
+<h2 id="regions-title">Regions</h2>
+<nav class="chart-nav" aria-label="Regions covered"><a href="#europe">Europe</a><a href="#southeast-asia">Southeast Asia</a></nav>
+<figure class="data-figure" id="regional-demand" data-chart="regional-demand" data-max="150" data-market="regional europe southeast-asia" data-topic="demand" aria-labelledby="regional-demand-title">
+<figcaption>
+<p class="chart-kicker">Base case projection · Selected regions · % change</p>
+<h3 id="regional-demand-title">Projected growth in data centre electricity use, 2024 to 2030</h3>
+<p>Percent change from each region’s own 2024 baseline. The Southeast Asia bar stops at the reported threshold, not an exact forecast.</p>
+</figcaption>
+<dl class="chart-bars">
+<div id="europe"><dt>Europe</dt><dd><span>About +70%</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:46.666667%"></span></span></dd></div>
+<div id="southeast-asia"><dt>Southeast Asia</dt><dd><span>More than +100%</span><span class="bar" aria-hidden="true"><span class="fill outlook lower-bound" style="--fill:66.666667%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>75%</span><span>150%</span></div>
+<p class="chart-note"><strong>How to read it:</strong> A faster growth rate does not mean a larger market. These are selected regions, not a complete regional ranking.</p>
+<p class="chart-source">Source: IEA, <a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai#regional-outlook">Energy and AI (2025), Regional outlook</a>, CC BY 4.0. Chart redrawn by TransformerPath from the values in the report text.</p>
+</figure>
+</section>
+<section class="chart-group" id="countries" aria-labelledby="countries-title">
+<h2 id="countries-title">Countries</h2>
+<nav class="chart-nav" aria-label="Countries covered"><a href="#china">China</a><a href="#japan">Japan</a><a href="#sweden">Sweden</a><a href="#united-states">United States</a><a href="#us-distribution">US lead times</a></nav>
+<figure class="data-figure" id="country-demand" data-chart="country-demand" data-max="250" data-market="country china japan united-states" data-topic="demand" aria-labelledby="country-demand-title">
+<figcaption>
+<p class="chart-kicker">Base case projection · Selected countries · TWh per year</p>
+<h3 id="country-demand-title">Projected increase in annual data centre electricity use, 2024 to 2030</h3>
+<p>Rounded additions to annual consumption, grouped by region and then alphabetically by country. They are not the countries’ total use in 2030.</p>
+</figcaption>
+<p class="chart-subgroup">East Asia</p>
+<dl class="chart-bars">
+<div id="china"><dt>China</dt><dd><span>About +175 TWh</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:70%"></span></span></dd></div>
+<div id="japan"><dt>Japan</dt><dd><span>About +15 TWh</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:6%"></span></span></dd></div>
+</dl>
+<p class="chart-subgroup">North America</p>
+<dl class="chart-bars">
+<div id="united-states"><dt>United States</dt><dd><span>About +240 TWh</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:96%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>125</span><span>250 TWh</span></div>
+<p class="chart-note"><strong>How to read it:</strong> These selected countries are not a global ranking. Markets not shown are not zero, and higher electricity use does not establish transformer order volumes.</p>
+<p class="chart-source">Source: IEA, <a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai#regional-outlook">Energy and AI (2025), Regional outlook</a>, CC BY 4.0. Chart redrawn by TransformerPath from the values in the report text.</p>
+</figure>
+<figure class="data-figure" id="sweden" data-chart="sweden" data-max="7500" data-market="country europe sweden" data-topic="grid" aria-labelledby="sweden-title">
+<figcaption><p class="chart-kicker">Grid connection · Sweden · MW</p><h3 id="sweden-title">Sweden: capacity in cases exposed to the connection pause</h3><p>Snapshot on 3 December 2026. Svenska kraftnät paused certain decisions through 30 June 2027 for individual electricity users drawing at least 50 MW.</p></figcaption>
+<dl class="chart-bars">
+<div><dt>Directly affected cases</dt><dd><span>About 2,750 MW</span><span class="bar" aria-hidden="true"><span class="fill" style="--fill:36.666667%"></span></span></dd></div>
+<div><dt>Additional cases that may be affected</dt><dd><span>About 6,900 MW</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:92%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>3,750</span><span>7,500 MW</span></div>
+<p class="chart-note"><strong>Buyer takeaway:</strong> These are connection cases, not confirmed load or transformer orders. Keep the factory slot and energisation date separate. Already-reserved capacity is unaffected; the operator says signed agreements are generally unaffected.</p>
+<p class="chart-source">Source: <a href="https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen/">Svenska kraftnät, connection announcement (3 December 2026, Swedish)</a>.</p>
+</figure>
+<figure class="data-figure" id="us-distribution" data-chart="us-distribution" data-max="30" data-market="country united-states" data-topic="procurement" aria-labelledby="us-distribution-title">
+<figcaption><p class="chart-kicker">Procurement benchmark · United States · Months</p><h3 id="us-distribution-title">US distribution transformer lead-time ranges</h3><p>Historical ranges cited by the US Department of Energy. The shaded segments show ranges, not averages.</p></figcaption>
+<dl class="chart-bars">
+<div><dt>2019</dt><dd><span>3–6 months</span><span class="bar" aria-hidden="true"><span class="range-mark" style="--start:10%;--span:10%"></span></span></dd></div>
+<div><dt>2023</dt><dd><span>12–30 months</span><span class="bar" aria-hidden="true"><span class="range-mark" style="--start:40%;--span:60%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>15</span><span>30 months</span></div>
+<p class="chart-note"><strong>Buyer takeaway:</strong> This historical benchmark is for US distribution transformers. It is not a current delivery quote or the same population as the global large power transformer survey.</p>
+<p class="chart-source">Source: <a href="https://www.energy.gov/oe/articles/doe-and-industry-team-keep-lights-america">US Department of Energy, DOE and Industry Team Up to Keep the Lights On for America (22 February 2024)</a>.</p>
+</figure>
+</section>
+<section class="chart-reading" aria-labelledby="reading-title">
+<h2 id="reading-title">Read before comparing</h2>
+<p>Different units answer different questions. Years measure waiting time, kilometres measure network work, and TWh measures energy use. None can be added or converted directly into transformer market share or equipment tonnage.</p>
+<details><summary>What counts as direct demand evidence?</summary><p>A tender, contract award and delivered transformer are different stages. Match the original reference and equipment scope before comparing counts; do not count one project more than once. Report stated units or MVA separately from values and avoid extrapolating a partial market to the world.</p></details>
+<p><a href="/tenders.html">Check current transformer tenders</a> · <a href="/intel.html">Read Daily Intel</a></p>
+</section>
+</main>
+</body>
+</html>

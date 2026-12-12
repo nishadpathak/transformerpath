@@ -57,6 +57,13 @@ function itemObj(it) {
 // ── Read intel.html and inject into GRID_NEWS. ────────────────────────────────
 const htmlFile = 'intel.html';
 let html = fs.readFileSync(htmlFile, 'utf8');
+const chartsAnchor = '<p>Curated global transformer market briefings, utility tenders, material benchmarks, and factory intelligence.</p>';
+const chartsLink = '<p id="intel-market-charts-link"><a href="/guides/transformer-market-charts/">Market charts: lead times, grid renewal and data-centre electricity →</a></p>';
+if (!html.includes('id="intel-market-charts-link"') && html.includes(chartsAnchor)) {
+  html = html.replace(chartsAnchor, chartsAnchor + '\n    ' + chartsLink);
+  fs.writeFileSync(htmlFile, html);
+}
+
 
 // Group items by region bucket.
 const byRegion = {};
