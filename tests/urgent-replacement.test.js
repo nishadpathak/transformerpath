@@ -37,7 +37,7 @@ check('flag on still renders no offer', offer.leadOfferMarkup(true) === '');
 
 const page = fs.readFileSync(path.join(root, 'request-urgent.html'), 'utf8');
 const hub = fs.readFileSync(path.join(root, 'rental-emergency.html'), 'utf8');
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText(root);
 const builder = fs.readFileSync(path.join(root, 'build-rental-emergency.js'), 'utf8');
 
 function visible(html) {

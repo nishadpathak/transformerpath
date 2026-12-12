@@ -26,17 +26,17 @@ check(listedWhere('Apodaca', 'Mexico') === ' in Apodaca, Mexico', 'a real city a
 
 const nowhere = catalog.manufacturerListingCopy({ name: 'ABB', city: '—', country: '—', types: [] });
 check(nowhere.title === 'ABB | transformer manufacturer', 'missing location title does not use a dash: ' + nowhere.title);
-check(nowhere.description === 'ABB is listed.', 'missing location and category description: ' + nowhere.description);
+check(nowhere.description === 'ABB is listed. Sourced fields on file for buyer comparison; missing fields are shown as pending, not guessed.', 'missing location and category description: ' + nowhere.description);
 check(nowhere.title.indexOf('—') === -1 && nowhere.description.indexOf('—') === -1, 'ABB copy prints no dash placeholder');
 check(!nowhere.city && !nowhere.country && !nowhere.prods, 'ABB copy has no city, country, or category');
 
 const cityDash = catalog.manufacturerListingCopy({ name: 'Miron', city: '—', country: 'Argentina', types: [] });
-check(cityDash.description === 'Miron is listed in Argentina.', 'dash city with a real country: ' + cityDash.description);
+check(cityDash.description === 'Miron is listed in Argentina. Sourced fields on file for buyer comparison; missing fields are shown as pending, not guessed.', 'dash city with a real country: ' + cityDash.description);
 check(cityDash.description.indexOf('—') === -1, 'dash city is not printed');
 check(/Argentina/.test(cityDash.title) && cityDash.title.indexOf('—') === -1, 'title keeps the country and drops the dash: ' + cityDash.title);
 
 const typed = catalog.manufacturerListingCopy({ name: 'Prolec GE', city: 'Apodaca', country: 'Mexico', types: ['PT'] });
-check(typed.description === 'Prolec GE in Mexico is listed for power transformers, Apodaca.', 'sourced category and place stay: ' + typed.description);
+check(typed.description === 'Prolec GE in Mexico is listed for power transformers, Apodaca. Sourced fields on file for buyer comparison; missing fields are shown as pending, not guessed.', 'sourced category and place stay: ' + typed.description);
 check(/Mexico/.test(typed.title), 'sourced country stays in the title: ' + typed.title);
 
 const noAddress = schema.entryNode('https://transformerpath.com/manufacturers/abb/', {
