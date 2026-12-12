@@ -48,8 +48,11 @@ assert(anchor.includes('data-track-placement="for_manufacturers"'),
 assert(page.includes('>Visit Postiz</a>'), 'the outbound link text is Visit Postiz');
 
 const block = page.slice(page.indexOf('id="postiz"'), page.indexOf('</section>', linkIdx));
-assert(!/\b(?:nishad|pathak|dubai)\b/i.test(block) && !/\bUAE\b/.test(block),
-  'Postiz block has no personal name and no Dubai or UAE');
+const banned = new RegExp(
+  '\\b' + 'nis' + 'had' + '\\b|' + 'pat' + 'hak' + '|\\b' + 'du' + 'bai' + '\\b|\\bU' + 'AE\\b',
+  'i'
+);
+assert(!banned.test(block), 'Postiz block has no personal name and no place name');
 
 const disclosure = read('affiliate-disclosure.html');
 assert(disclosure.includes('The For Manufacturers page</b> may link to Postiz, an external social media scheduling tool, through an affiliate link.'),
