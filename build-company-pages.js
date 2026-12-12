@@ -769,7 +769,8 @@ Object.keys(require('./lib/company-aliases').ALIASES).forEach(function (k) {
   ['cg-power', 'cg-power-and-industrial-solutions'],
   ['hammond-power-solutions-baraboo', 'hammond-power-solutions'],
   ['green-transfo-energy-turkey', 'green-transfo'],
-  ['siemens-energy-tenjo', 'siemens-energy'],
+  // Tenjo plant now trades as Omterra (12 Dec 2026 Latin America review).
+  ['siemens-energy-tenjo', 'omterra-colombia-tenjo-formerly-siemens-energy'],
   ['siemens-energy-nuremberg', 'siemens-energy'],
   ['jefferson-electric', 'jefferson-electric-voltaris'],
   ['prolec-ge-ge-vernova', 'prolec-ge'],

@@ -320,7 +320,8 @@ body > header:not(.mc-hero):not(.ac-hero):not(.hero) {
      gets the full set in one scroll instead of a second level to open. */
   .tpnav .tpnav-opt { display: block; }
   .tpnav-more { display: contents; }
-  .tpnav-more-btn { display: none; }
+  /* .tpnav prefix matches the desktop rule's specificity so the button really hides. */
+  .tpnav .tpnav-more-btn { display: none; }
   .tpnav-more-panel {
     display: block;
     position: static;

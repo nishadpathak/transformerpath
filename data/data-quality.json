@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-11T12:41:47.388Z",
-  "generated_at": "2026-12-11T12:41:47.388Z",
-  "updated": "2026-12-11",
+  "generated": "2026-12-12T08:16:22.775Z",
+  "generated_at": "2026-12-12T08:16:22.775Z",
+  "updated": "2026-12-12",
   "schema": "https://transformerpath.com/data-quality.schema.json",
   "counts": {
-    "manufacturers": 1056,
+    "manufacturers": 1044,
     "projects": 305,
     "tenders": 267,
     "awards": 74,
-    "intel_items": 514,
+    "intel_items": 524,
     "issues": 66,
     "by_severity": {
       "CRITICAL": 6,
@@ -34,7 +34,7 @@
       "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
       "severity": "CRITICAL",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "duplicate_manufacturer",
@@ -46,7 +46,7 @@
       "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
       "severity": "CRITICAL",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "duplicate_manufacturer",
@@ -58,7 +58,7 @@
       "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
       "severity": "CRITICAL",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "duplicate_manufacturer",
@@ -70,7 +70,7 @@
       "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
       "severity": "CRITICAL",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "duplicate_manufacturer",
@@ -82,7 +82,7 @@
       "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
       "severity": "CRITICAL",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "duplicate_manufacturer",
@@ -94,7 +94,7 @@
       "recommended_action": "Confirm whether these are distinct legal entities or a single company with multiple brands.",
       "severity": "CRITICAL",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -106,7 +106,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -118,7 +118,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -130,7 +130,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -142,7 +142,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -154,7 +154,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -166,7 +166,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -178,7 +178,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -190,7 +190,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -202,7 +202,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -214,7 +214,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -226,7 +226,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -238,7 +238,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -250,7 +250,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -262,7 +262,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -274,7 +274,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -286,7 +286,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -298,7 +298,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tender_without_source",
@@ -310,7 +310,7 @@
       "recommended_action": "Attach the official procurement/source URL, or mark the record for review.",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -322,7 +322,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -334,7 +334,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -346,7 +346,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -358,7 +358,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -370,7 +370,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "invalid_tender_status",
@@ -382,7 +382,7 @@
       "recommended_action": "Reclassify against the tender lifecycle (EXPECTED/OPEN/CLOSING_SOON/CLOSED/EVALUATION/AWARDED/CANCELLED).",
       "severity": "MEDIUM",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -394,7 +394,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -406,7 +406,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -418,7 +418,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -430,7 +430,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -442,7 +442,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -454,7 +454,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -466,7 +466,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -478,7 +478,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -490,7 +490,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -502,7 +502,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -514,7 +514,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -526,7 +526,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -538,7 +538,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -550,7 +550,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -562,7 +562,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -574,7 +574,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -586,7 +586,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -598,7 +598,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -610,7 +610,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -622,7 +622,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -634,7 +634,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -646,7 +646,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -658,7 +658,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -670,7 +670,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -682,7 +682,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -694,7 +694,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -706,7 +706,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -718,7 +718,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -730,7 +730,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -742,7 +742,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -754,7 +754,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -766,7 +766,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -778,7 +778,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -790,7 +790,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -802,7 +802,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     },
     {
       "issue": "tier_classification_methodology",
@@ -814,7 +814,7 @@
       "recommended_action": "Publish the classification methodology alongside the reported-capability records.",
       "severity": "LOW",
       "status": "OPEN",
-      "detected": "2026-12-11"
+      "detected": "2026-12-12"
     }
   ]
 }

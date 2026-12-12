@@ -1,6 +1,6 @@
 {
   "$schema": "https://transformerpath.com/gcc-coverage-report.schema.json",
-  "generated": "2026-12-11T12:40:45.688Z",
+  "generated": "2026-12-12T08:16:08.877Z",
   "title": "INTEL P0 — GCC TRANSFORMER ACTIVITY COVERAGE",
   "gcc_coverage": {
     "UAE": {
@@ -765,17 +765,17 @@
     "publishing": "HOLD_FOR_REVIEW / REVIEW_QUEUE / INTERNAL_COVERAGE_ONLY — never auto-publish"
   },
   "freshness": {
-    "statement": "2/6+ P0 portal probes live this build — at least one official list returned transformer vocabulary",
+    "statement": "0/6+ P0 portal probes live this build — no live portal body yet (gated/unreachable); registry still populated",
     "markets_registered": 6,
-    "markets_adapter_live": 2,
+    "markets_adapter_live": 0,
     "markets_with_validated_candidates": 6,
-    "latest_source_checked_at": "2026-12-11",
+    "latest_source_checked_at": "2026-12-12",
     "latest_confirmed_event_date": "2026-09-25",
     "data_current_claim_allowed": false,
     "honesty": "Do NOT declare DATA CURRENT because the build ran today. Freshness depends on source coverage + source_checked_at + validated newest record.",
     "adapter_probe": {
       "probed": 13,
-      "live": 2,
+      "live": 0,
       "honesty": "live = HTTP reachable + transformer vocabulary observed. Gated portals are not counted as live adapters."
     }
   },

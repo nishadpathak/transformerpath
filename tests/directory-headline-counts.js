@@ -36,9 +36,10 @@ check('site-stats.manufacturingCountries equals the census', stats.manufacturing
 check('database headline leads with the public company count', stats.databaseHeadline.indexOf(rendered + ' manufacturers') === 0 && stats.databaseHeadline.indexOf(countries + ' manufacturing countries') > 0, stats.databaseHeadline);
 check('config.counters.manufacturers equals the public company count', cfg.counters.manufacturers === rendered, String(cfg.counters.manufacturers));
 check('config.counters.manufacturingCountries equals the census', cfg.counters.manufacturingCountries === countries, String(cfg.counters.manufacturingCountries));
-/* 8 hidden plant-alias rows: the original 7 plus Siemens Energy (Nuremberg),
- * added 10 Dec 2026 as a census plant row that alias-collapses into Siemens Energy. */
-check('rendered directory hides the plant-alias rows', rendered === makers - 8, String(rendered));
+/* 7 hidden plant-alias rows. Siemens Energy (Nuremberg) was added 10 Dec 2026;
+ * the Tenjo plant left the list on 12 Dec 2026 when it was renamed Omterra Colombia
+ * and given its own profile. */
+check('rendered directory hides the plant-alias rows', rendered === makers - 7, String(rendered));
 check('SSR company headline uses the public label', !!companiesB && companiesB[1] === makerLabel, companiesB && companiesB[1]);
 check('SSR manufacturing-country count equals the census', !!countriesB && Number(countriesB[1]) === countries, countriesB && countriesB[1]);
 check('Showing line uses the public label', !!shown && shown[1] === makerLabel && Number(shown[2]) === countries, shown && shown[0]);
