@@ -225,7 +225,12 @@ function countryOptions(rows) {
 }
 
 function ensureSitemap(locs) {
-  let xml = fs.readFileSync('sitemap.xml', 'utf8');
+  /* sitemap.xml is a section index; rental pages live in the core
+   * section, so insert there. A plain urlset is edited in place. */
+  const indexXml = fs.readFileSync('sitemap.xml', 'utf8');
+  const file = /<sitemapindex[\s>]/.test(indexXml) && fs.existsSync('sitemap-core.xml')
+    ? 'sitemap-core.xml' : 'sitemap.xml';
+  let xml = fs.readFileSync(file, 'utf8');
   locs.forEach(function (loc) {
     if (xml.indexOf('<loc>' + loc + '</loc>') !== -1) return;
     const line = '  <url><loc>' + loc + '</loc><lastmod>' + CHECKED + '</lastmod></url>\n';
@@ -238,7 +243,7 @@ function ensureSitemap(locs) {
     if (at === -1) xml = xml.replace('</urlset>', line + '</urlset>');
     else xml = xml.slice(0, at) + line + xml.slice(at);
   });
-  fs.writeFileSync('sitemap.xml', xml);
+  fs.writeFileSync(file, xml);
 }
 
 function ensureContentDates(rels) {

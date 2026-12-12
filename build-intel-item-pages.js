@@ -43,5 +43,8 @@ const block = '<!--TP_INTEL_ITEM_PAGES--><section aria-label="Latest Intel item 
   '</ul><p><a href="/intel-archive.html">All Intel item pages</a></p></section><!--/TP_INTEL_ITEM_PAGES-->';
 if (/<\/main>/i.test(intel)) intel = intel.replace(/<\/main>/i, block + '</main>');
 else intel = intel.replace(/<\/body>/i, block + '</body>');
+/* intel/ now exists, so intel.html is a directory-shadow page: its
+ * links and assets must be root-absolute (tests/directory-relative-links.js). */
+intel = require('./lib/shadow-asset-paths').rootAbsoluteAssets(intel);
 fs.writeFileSync('intel.html', intel);
 console.log('intel item pages: ' + items.length + ' + archive index; latest 50 linked from intel.html');
