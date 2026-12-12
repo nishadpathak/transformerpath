@@ -226,9 +226,10 @@
     if (acct) {
       try {
         var cfg = window.TP_SUPABASE;
-        if (!cfg || !cfg.url || !cfg.anon) {
-          acct.style.display = 'none';           /* accounts not configured: no dead menu entry */
-        }
+        /* The link ships hidden. Show it only when sign-in is configured, so
+           visitors never land on a page that says accounts are not open. */
+        if (cfg && cfg.url && cfg.anon) acct.removeAttribute('hidden');
+        else acct.style.display = 'none';
       } catch (e) { /* never let this break the header */ }
     }
   });
