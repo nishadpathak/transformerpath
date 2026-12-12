@@ -54,7 +54,7 @@ const DIST = 'dist';
 // Whole directories copied verbatim — served content only.
 const DIRS = [
   'accessories', 'applications', 'admin', 'approved-vendors', 'books', 'brand', 'case-studies', 'checkout', 'claim-listing', 'tools', 'engineer-track', 'epc', 'guides', 'learn', 'laboratories', 'logistics', 'education', 'monitoring', 'recycling', 'services', 'rental-emergency', 'jobs',
-  'components', 'directory', 'events', 'grids', 'knowledge', 'machinery', 'manufacturers',
+  'components', 'directory', 'events', 'grids', 'intel', 'knowledge', 'machinery', 'manufacturers',
   'markets', 'materials', 'media', 'projects', 'buy-early', 'spare-capacity', 'lead-times', 'bottlenecks', 'factory-capacity', 'commissioning-jobs', 'templates', 'tenders', 'topics', 'utilities',
   'viz', 'vendor',
 ];
@@ -245,7 +245,7 @@ for (const f of PUBLIC_PDFS) {
 
 // Partial sitemaps exist only after the URL or byte cap in lib/sitemap-split.js.
 for (const f of fs.readdirSync('.')) {
-  if (/^sitemap-\d+\.xml$/.test(f)) { copyFile(f, f); count++; }
+  if (/^sitemap-[a-z0-9-]+\.xml$/.test(f)) { copyFile(f, f); count++; }
 }
 
 // 3. Public directories. data/ is NOT copied wholesale — only JSON files

@@ -678,7 +678,7 @@ function renderManufacturers(html) {
     const real = shown.filter((m) => !/^Served by/i.test(m[0])).length;
     const href = countryHref(c.country);
     const link = href ? `<a href="${href}">${esc(label)}</a>` : esc(label);
-    return `<div class="ctry-card"><div class="ctry-head"><span class="flag">${esc(c.flag)}</span><h3>${link}</h3><span class="cnt">${real} maker${real !== 1 ? 's' : ''}</span></div>` + shown.map(makerRow).join('') + '</div>';
+    return `<div class="ctry-card"><div class="ctry-head"><span class="flag">${esc(c.flag)}</span><h2 style="font-size:1.05rem;margin:0">${link}</h2><span class="cnt">${real} maker${real !== 1 ? 's' : ''}</span></div>` + shown.map(makerRow).join('') + '</div>';
   };
   const board = regions.filter((rg) => groups[rg]).map((region) =>
     `<div class="region-h">${esc(region)}</div>` + groups[region].map((c) => countryCard(c, c.country)).join('')).join('') +
