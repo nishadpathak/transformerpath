@@ -910,3 +910,5 @@ h1 a.event-badge, h2 a.event-badge, .kg-card-title + a.event-badge { font-size: 
   [data-tp-widget-mount] { min-height: 340px; }
 }
 
+
+@media (max-width:640px){ .table-wrap>table.ic-table{min-width:0} .ic-table td{white-space:normal} }
