@@ -24,7 +24,10 @@ function checkItem(file, where, it) {
 const news = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/intel-news.json'), 'utf8'));
 (Array.isArray(news) ? news : []).forEach((it, i) => checkItem('intel-news.json', '[' + i + ']', it));
 const intel = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/intel.json'), 'utf8'));
-let n = news.length;
+const milestones = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/manufacturing-milestones.json'), 'utf8'));
+if (!Array.isArray(milestones)) throw new Error('Invalid manufacturing-milestones.json');
+milestones.forEach((it, i) => checkItem('manufacturing-milestones.json', '[' + i + ']', it));
+let n = news.length + milestones.length;
 for (const [region, block] of Object.entries(intel)) {
   if (!block || !Array.isArray(block.items)) continue;
   block.items.forEach((it, i) => { n++; checkItem('intel.json', region + '[' + i + ']', it); });
