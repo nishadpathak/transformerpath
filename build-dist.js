@@ -72,6 +72,7 @@ const FILES_FROM_MIXED_DIRS = [
   'lib/supplier-passport.js',   // Passport form, off unless the flag is on
   'lib/component-availability.js', // Availability listings, off unless the flag is on
   'lib/saved-design.js',        // calculator save/open snapshot helper
+  'lib/tender-saved-searches.js', // tender board saved searches and portal alert signup
   'lib/dga-interpret.js',       // free DGA interpreter; the PDF is built in the function
   'lib/eu-core-duty.js',        // duty checker: EU incorporated-core safeguard estimate
   'lib/bid-evaluator.js',       // quote evaluator: price plus buyer loss rates
