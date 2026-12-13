@@ -1,6 +1,6 @@
 {
   "$schema": "https://transformerpath.com/laboratories.schema.json",
-  "generated": "2026-09-13",
+  "generated": "2026-12-13",
   "total_laboratories": 197,
   "standards": [
     "IEC 60076",
@@ -23,15 +23,15 @@
         "switching_impulse": null,
         "partial_discharge": null,
         "temperature_rise": null,
-        "short_circuit": null,
+        "short_circuit": true,
         "sound_level": null,
-        "dielectric_withstand": null,
+        "dielectric_withstand": true,
         "oil_testing": null,
         "materials_testing": null,
         "sfra": null
       },
-      "description": "CESI's KEMA Labs high-power and high-voltage laboratory in Arnhem, Netherlands, offering short-circuit withstand tests on transformers up to 800 kV and an own jetty for testing large power transformers on barge.",
-      "last_verified": "2026-12-04",
+      "description": "CESI KEMA Labs high-power/high-voltage laboratory in Arnhem. KEMA Labs group transformer ratings up to 600 MVA / 400 kV primary winding; component testing at 800 kV and above (group values, not Arnhem-specific).",
+      "last_verified": "2026-12-13",
       "source": "https://www.cesi.it/labs/arnhem/",
       "rfq_eligible": true,
       "public_record": {
@@ -44,7 +44,22 @@
         ]
       },
       "profile_page": true,
-      "directory_publish": true
+      "directory_publish": true,
+      "technical_evidence": {
+        "checked": "2026-12-13",
+        "fields": {
+          "group_transformer_ratings": "up to 600 MVA, up to 400 kV primary winding, over 400 tons (KEMA Labs group, not Arnhem-specific)",
+          "components": "testing capabilities for components operating at 800 kV and above since 2015",
+          "accreditation": "ISO/IEC 17020, 17025, 17065 (group statement; body not named on page)",
+          "capabilities_true": [
+            "short_circuit",
+            "dielectric_withstand"
+          ]
+        },
+        "quote": "Up to 600 MVA rated power / Up to 400 kV primary winding voltage",
+        "source_url": "https://www.cesi.it/kemalabs/testing-labs/transformer-testing/",
+        "note": "Official page checked 2026-12-13; group/network values labelled as such, not site-specific unless stated."
+      }
     },
     {
       "id": "lab:kema-labs-milan",
@@ -53,7 +68,7 @@
       "city": "Milan",
       "website": "https://www.cesi.it/labs/milan/",
       "third_party_independent": true,
-      "max_voltage_kv": 1000,
+      "max_voltage_kv": null,
       "short_circuit_capacity": "High-power synthetic & direct testing",
       "capabilities": {
         "lightning_impulse": true,
@@ -69,14 +84,26 @@
       },
       "accreditation": {
         "standard": "ISO/IEC 17025",
-        "body": "ACCREDIA (Italy)",
-        "scope": "HV dielectric, thermal and dynamic tests for electrical grid equipment",
-        "valid_until": "2028-06-30"
+        "body": "",
+        "scope": "ISO/IEC 17025 group statement",
+        "valid_until": ""
       },
       "description": "EHV and UHV testing facility covering power transformers, HVDC bushings, instrument transformers and grid components with full third-party certification.",
-      "last_verified": "2026-10-14",
+      "last_verified": "2026-12-13",
       "source": "https://www.cesi.it/labs/milan/",
-      "rfq_eligible": true
+      "rfq_eligible": true,
+      "technical_evidence": {
+        "checked": "2026-12-13",
+        "fields": {
+          "group_dielectric": "AC up to 1.2 MV, LI up to 3.5 MV, SI up to 2.5 MV, RIV/corona 600 kV AC (network-wide; Milan listed as HV lab location, values not Milan-specific)",
+          "accreditation": "ISO/IEC 17025 group statement"
+        },
+        "quote": "Dielectric test (IEC 60060-1): AC up to 1.2 MV, LI up to 3.5 MV, SI up to 2.5 MV",
+        "source_url": "https://www.cesi.it/kemalabs/testing-labs/high-voltage-testing/",
+        "note": "Official page checked 2026-12-13; group/network values labelled as such, not site-specific unless stated."
+      },
+      "directory_publish": true,
+      "profile_page": true
     },
     {
       "id": "lab:veiki-vnl-budapest",
@@ -130,7 +157,7 @@
       "city": "Berlin",
       "website": "https://www.cesi.it/labs/berlin/",
       "third_party_independent": true,
-      "max_voltage_kv": 420,
+      "max_voltage_kv": null,
       "short_circuit_capacity": "2 × 1200 MVA short-circuit generators (maximum 2400 MVA)",
       "capabilities": {
         "lightning_impulse": true,
@@ -146,14 +173,26 @@
       },
       "accreditation": {
         "standard": "ISO/IEC 17025",
-        "body": "DAkkS (German National Accreditation Body)",
-        "scope": "Testing of electrical equipment for medium and high voltage networks",
-        "valid_until": "2028-04-15"
+        "body": "",
+        "scope": "ISO/IEC 17025 group; DAkkS named only in a 2015 IPH test report for HV switchgear/cables/LV apparatus fields",
+        "valid_until": ""
       },
       "description": "Historic German high-power test laboratory with specialized facilities for distribution transformers, dry-type cast resin units and sub-transmission equipment.",
-      "last_verified": "2026-10-14",
+      "last_verified": "2026-12-13",
       "source": "https://www.cesi.it/labs/berlin/",
-      "rfq_eligible": true
+      "rfq_eligible": true,
+      "technical_evidence": {
+        "checked": "2026-12-13",
+        "fields": {
+          "group_dielectric": "same KEMA network values as Milan; Berlin listed as HV + high-power location",
+          "accreditation": "ISO/IEC 17025 group; DAkkS named only in a 2015 IPH test report for HV switchgear/cables/LV apparatus fields"
+        },
+        "quote": "High Voltage Testing Laboratories Locations: Italy – Milan, Germany – Berlin ... Netherlands – Arnhem",
+        "source_url": "https://www.cesi.it/kemalabs/testing-labs/high-voltage-testing/",
+        "note": "Official page checked 2026-12-13; group/network values labelled as such, not site-specific unless stated."
+      },
+      "directory_publish": true,
+      "profile_page": true
     },
     {
       "id": "lab:cpri-bengaluru",
@@ -204,30 +243,52 @@
       "city": "Vadodara, Gujarat",
       "website": "https://www.erda.org",
       "third_party_independent": true,
-      "max_voltage_kv": 400,
-      "short_circuit_capacity": "High-power short circuit laboratory up to 50 MVA class",
+      "max_voltage_kv": null,
+      "short_circuit_capacity": "Distribution transformer thermal/dynamic short-circuit up to 33 kV, 4000 kVA (official)",
       "capabilities": {
         "lightning_impulse": true,
-        "switching_impulse": false,
+        "switching_impulse": null,
         "partial_discharge": true,
-        "temperature_rise": true,
+        "temperature_rise": null,
         "short_circuit": true,
-        "sound_level": true,
+        "sound_level": null,
         "dielectric_withstand": true,
         "oil_testing": true,
-        "materials_testing": true,
-        "sfra": true
+        "materials_testing": null,
+        "sfra": null
       },
       "accreditation": {
         "standard": "ISO/IEC 17025",
-        "body": "NABL (India)",
-        "scope": "Routine, type and special tests on distribution and sub-transmission transformers",
-        "valid_until": "2027-11-30"
+        "body": "NABL",
+        "scope": "NABL, IS/ISO/IEC 17025, Vadodara laboratory (official quality page)",
+        "valid_until": ""
       },
       "description": "Co-operative non-profit industrial research and testing organization serving India's electrical manufacturing corridor with extensive transformer oil and dielectric labs.",
-      "last_verified": "2026-08-12",
+      "last_verified": "2026-12-13",
       "source": "NABL laboratory certification record",
-      "rfq_eligible": true
+      "rfq_eligible": true,
+      "technical_evidence": {
+        "checked": "2026-12-13",
+        "fields": {
+          "accreditation": "NABL, IS/ISO/IEC 17025, Vadodara laboratory (official quality page)",
+          "equipment_class_kv": 400,
+          "pd_lab": "900 kV/2700 kVA resonant system, PD + capacitance/tan-delta up to 400 kV class CT/VT/cables/bushings/dry-type transformers; background <2 pC at 900 kV",
+          "impulse": "HV impulse laboratory up to 1600 kVp (2022 announcement)",
+          "short_circuit": "distribution transformers thermal/dynamic SC only up to 33 kV, 4000 kVA; CT short-time withstand up to 400 kV class, 50 kA/3 s",
+          "capabilities_true": [
+            "lightning_impulse",
+            "partial_discharge",
+            "short_circuit",
+            "dielectric_withstand",
+            "oil_testing"
+          ]
+        },
+        "quote": "allow evaluation upto 400 kV Electrical Equipment, at Vadodara",
+        "source_url": "https://onlinetestbooking.erda.org/news-events.html",
+        "note": "Official page checked 2026-12-13; group/network values labelled as such, not site-specific unless stated."
+      },
+      "directory_publish": true,
+      "profile_page": true
     },
     {
       "id": "lab:keri-changwon",
@@ -277,67 +338,8 @@
       "city": "Watertown, Massachusetts",
       "website": "https://www.doble.com",
       "third_party_independent": true,
-      "max_voltage_kv": 500,
-      "short_circuit_capacity": "Analytical & dielectric test focus (no high-power short-circuit)",
-      "capabilities": {
-        "lightning_impulse": false,
-        "switching_impulse": false,
-        "partial_discharge": true,
-        "temperature_rise": false,
-        "short_circuit": false,
-        "sound_level": false,
-        "dielectric_withstand": true,
-        "oil_testing": true,
-        "materials_testing": true,
-        "sfra": true
-      },
-      "accreditation": {
-        "standard": "ISO/IEC 17025",
-        "body": "A2LA (American Association for Laboratory Accreditation)",
-        "scope": "Electrical, dielectric and chemical testing of insulating fluids and solid insulation",
-        "valid_until": "2027-08-31"
-      },
-      "description": "Industry benchmark laboratory for dielectric diagnostics, DGA, furan analysis, corrosive sulfur detection, and insulation aging assessment.",
-      "last_verified": "2026-08-22",
-      "source": "A2LA Accreditation Certificate #1842.01",
-      "rfq_eligible": true
-    },
-    {
-      "id": "lab:tjh2b-analytical",
-      "name": "TJ|H2b Analytical Services",
-      "country": "USA",
-      "city": "Sacramento, California",
-      "website": "https://www.tjh2b.com",
-      "third_party_independent": true,
-      "max_voltage_kv": 765,
-      "short_circuit_capacity": "Fluid & materials analytical testing (no high-power short-circuit)",
-      "capabilities": {
-        "lightning_impulse": false,
-        "switching_impulse": false,
-        "partial_discharge": false,
-        "temperature_rise": false,
-        "short_circuit": false,
-        "sound_level": false,
-        "dielectric_withstand": true,
-        "oil_testing": true,
-        "materials_testing": true,
-        "sfra": false
-      },
-      "accreditation": {
-        "standard": "ISO/IEC 17025",
-        "body": "PJLA (Perry Johnson Laboratory Accreditation)",
-        "scope": "Chemical and physical analysis of dielectric oil, PCB screening, and dissolved gases",
-        "valid_until": "2028-01-31"
-      },
-      "description": "Worldwide analytical testing laboratory specializing in oil condition monitoring, degree of polymerization (DP) measurement, and forensic failure analysis.",
-      "last_verified": "2026-08-16",
-      "source": "PJLA Accreditation Registry",
-      "rfq_eligible": true
-    },
-    {
-      "third_party_independent": true,
       "max_voltage_kv": null,
-      "short_circuit_capacity": "See the laboratory’s published scope — not restated here",
+      "short_circuit_capacity": "Analytical & dielectric test focus (no high-power short-circuit)",
       "capabilities": {
         "lightning_impulse": null,
         "switching_impulse": null,
@@ -346,17 +348,110 @@
         "short_circuit": null,
         "sound_level": null,
         "dielectric_withstand": null,
+        "oil_testing": true,
+        "materials_testing": true,
+        "sfra": null
+      },
+      "accreditation": {
+        "standard": "ISO/IEC 17025",
+        "body": "ANAB",
+        "scope": "ANAB ISO/IEC 17025, cert AT-2637 (HQ Marlborough, MA); five accredited labs in North America",
+        "valid_until": ""
+      },
+      "description": "Industry benchmark laboratory for dielectric diagnostics, DGA, furan analysis, corrosive sulfur detection, and insulation aging assessment.",
+      "last_verified": "2026-12-13",
+      "source": "A2LA Accreditation Certificate #1842.01",
+      "rfq_eligible": true,
+      "technical_evidence": {
+        "checked": "2026-12-13",
+        "fields": {
+          "accreditation": "ANAB ISO/IEC 17025, cert AT-2637 (HQ Marlborough, MA); five accredited labs in North America",
+          "location_correction": "Official page lists headquarters Marlborough, MA - not Watertown; rename/re-slug record",
+          "capabilities_true": [
+            "oil_testing",
+            "materials_testing"
+          ],
+          "tests": "200+ tests on liquid and solid insulation: DGA, furans, water-in-oil, DP, oil quality, metals, PCBs",
+          "hv_lab_note": "Older official page lists HV testing AC 300 kV, DC 400 kV, impulse 1,200 kV - separate from materials lab, verify currency before use"
+        },
+        "quote": "ISO/IEC 17025 laboratories certified by ANAB",
+        "source_url": "https://www.doble.com/services/lab-services-overview/",
+        "note": "Official page checked 2026-12-13; group/network values labelled as such, not site-specific unless stated."
+      },
+      "directory_publish": true,
+      "profile_page": true
+    },
+    {
+      "id": "lab:tjh2b-analytical",
+      "name": "TJ|H2b Analytical Services",
+      "country": "USA",
+      "city": "Sacramento, California",
+      "website": "https://www.tjh2b.com",
+      "third_party_independent": true,
+      "max_voltage_kv": null,
+      "short_circuit_capacity": "Fluid & materials analytical testing (no high-power short-circuit)",
+      "capabilities": {
+        "lightning_impulse": null,
+        "switching_impulse": null,
+        "partial_discharge": null,
+        "temperature_rise": null,
+        "short_circuit": null,
+        "sound_level": null,
+        "dielectric_withstand": null,
+        "oil_testing": true,
+        "materials_testing": true,
+        "sfra": null
+      },
+      "accreditation": {
+        "standard": "ISO/IEC 17025",
+        "body": "",
+        "scope": "ISO/IEC 17025 listed among accreditations; accreditation body NOT named on official about page",
+        "valid_until": ""
+      },
+      "description": "Worldwide analytical testing laboratory specializing in oil condition monitoring, degree of polymerization (DP) measurement, and forensic failure analysis.",
+      "last_verified": "2026-12-13",
+      "source": "PJLA Accreditation Registry",
+      "rfq_eligible": true,
+      "technical_evidence": {
+        "checked": "2026-12-13",
+        "fields": {
+          "accreditation": "ISO/IEC 17025 listed among accreditations; accreditation body NOT named on official about page",
+          "capabilities_true": [
+            "oil_testing",
+            "materials_testing"
+          ],
+          "scope": "diagnostic testing of oil, gas and other insulating materials in HV equipment"
+        },
+        "quote": "specializing in diagnostic testing of oil, gas, and other insulating materials used in high-voltage equipment",
+        "source_url": "https://tjh2b.com/about/",
+        "note": "Official page checked 2026-12-13; group/network values labelled as such, not site-specific unless stated."
+      },
+      "directory_publish": true,
+      "profile_page": true
+    },
+    {
+      "third_party_independent": true,
+      "max_voltage_kv": null,
+      "short_circuit_capacity": "fault current up to 38 kV/670 MVA three-phase, 44.8 kV/400 MVA single-phase; short-time withstand up to 90 kArms/240 kApeak single-phase, 75 kArms/200 kApeak three-phase, incl. transformers",
+      "capabilities": {
+        "lightning_impulse": null,
+        "switching_impulse": null,
+        "partial_discharge": null,
+        "temperature_rise": null,
+        "short_circuit": true,
+        "sound_level": null,
+        "dielectric_withstand": null,
         "oil_testing": null,
         "materials_testing": null,
         "sfra": null
       },
       "accreditation": {
         "standard": "ISO/IEC 17025",
-        "body": "National accreditation body as published by the laboratory",
-        "scope": "As published on the laboratory website",
+        "body": "Standards Council of Canada (SCC)",
+        "scope": "Standards Council of Canada (SCC) ISO/IEC 17025:2017, file 15669, valid to 2029-01-13, Surrey BC",
         "valid_until": ""
       },
-      "last_verified": "2026-09-13",
+      "last_verified": "2026-12-13",
       "source": "https://www.powertechlabs.com/",
       "rfq_eligible": true,
       "id": "lab:powertech-surrey",
@@ -364,7 +459,23 @@
       "country": "Canada",
       "city": "Surrey, BC",
       "website": "https://www.powertechlabs.com/",
-      "description": "Independent Canadian high-voltage laboratory offering transformer and insulation tests as published on its website."
+      "description": "Independent Canadian high-voltage laboratory offering transformer and insulation tests as published on its website.",
+      "technical_evidence": {
+        "checked": "2026-12-13",
+        "fields": {
+          "accreditation": "Standards Council of Canada (SCC) ISO/IEC 17025:2017, file 15669, valid to 2029-01-13, Surrey BC",
+          "short_circuit": "fault current up to 38 kV/670 MVA three-phase, 44.8 kV/400 MVA single-phase; short-time withstand up to 90 kArms/240 kApeak single-phase, 75 kArms/200 kApeak three-phase, incl. transformers",
+          "capabilities_true": [
+            "short_circuit"
+          ],
+          "secondary_only": "INMR guide (not official) lists LI 3200 kV, SI 2000 kV, PD/RIV 900 kV, transformers up to 550 kV class - do not set max_kV from secondary source alone"
+        },
+        "quote": "Our lab can provide fault current at rated voltage up to 38 kV and 670 MVA for three-phase tests",
+        "source_url": "https://powertechlabs.com/testing-certification/high-power-testing/",
+        "note": "Official page checked 2026-12-13; group/network values labelled as such, not site-specific unless stated."
+      },
+      "directory_publish": true,
+      "profile_page": true
     },
     {
       "third_party_independent": false,
@@ -425,11 +536,11 @@
       },
       "accreditation": {
         "standard": "ISO/IEC 17025",
-        "body": "National accreditation body as published by the laboratory",
-        "scope": "As published on the laboratory website",
+        "body": "",
+        "scope": "Labs guided by ABNT NBR ISO/IEC 17025:2017 with QMS >20 years; Cgcre/Inmetro accreditation only for high-demand services or on client request - NOT blanket accredited",
         "valid_until": ""
       },
-      "last_verified": "2026-09-13",
+      "last_verified": "2026-12-13",
       "source": "https://www.cepel.br/",
       "rfq_eligible": true,
       "id": "lab:cepel",
@@ -437,31 +548,43 @@
       "country": "Brazil",
       "city": "Rio de Janeiro",
       "website": "https://www.cepel.br/",
-      "description": "Brazilian electrical energy research centre with high-voltage test facilities. Scope as published by CEPEL."
+      "description": "Brazilian electrical energy research centre with high-voltage test facilities. Scope as published by CEPEL.",
+      "technical_evidence": {
+        "checked": "2026-12-13",
+        "fields": {
+          "accreditation": "Labs guided by ABNT NBR ISO/IEC 17025:2017 with QMS >20 years; Cgcre/Inmetro accreditation only for high-demand services or on client request - NOT blanket accredited",
+          "secondary_only": "INMR guide lists HV lab LI 3.2 MV indoor/6.0 MV outdoor, SI 2.8 MV, AC 1.1 MV, high-power SC transformers, max 100 kV single-phase/750 MVA - secondary, verify on cepel.br before publishing values"
+        },
+        "quote": "Cepel decidiu ser acreditado apenas para serviços com alta demanda ou mediante solicitação específica do cliente (accredited only for high-demand services or on specific client request)",
+        "source_url": "https://www.cepel.br/ensaios/",
+        "note": "Official page checked 2026-12-13; group/network values labelled as such, not site-specific unless stated."
+      },
+      "directory_publish": true,
+      "profile_page": true
     },
     {
       "third_party_independent": true,
       "max_voltage_kv": null,
-      "short_circuit_capacity": "See the laboratory’s published scope — not restated here",
+      "short_circuit_capacity": "dynamic short-circuit stability of power transformers up to 120 MVA; three 2500 MVA SC generators",
       "capabilities": {
-        "lightning_impulse": null,
-        "switching_impulse": null,
-        "partial_discharge": null,
-        "temperature_rise": null,
-        "short_circuit": null,
+        "lightning_impulse": true,
+        "switching_impulse": true,
+        "partial_discharge": true,
+        "temperature_rise": true,
+        "short_circuit": true,
         "sound_level": null,
-        "dielectric_withstand": null,
+        "dielectric_withstand": true,
         "oil_testing": null,
         "materials_testing": null,
         "sfra": null
       },
       "accreditation": {
         "standard": "ISO/IEC 17025",
-        "body": "National accreditation body as published by the laboratory",
-        "scope": "As published on the laboratory website",
+        "body": "RENAR",
+        "scope": "RENAR (Romanian Accreditation Association, ILAC/EA member) ISO/IEC 17025 since 1995; LOVAG registered laboratory",
         "valid_until": ""
       },
-      "last_verified": "2026-09-13",
+      "last_verified": "2026-12-13",
       "source": "https://www.icmet.ro/",
       "rfq_eligible": true,
       "id": "lab:icmet-craiova",
@@ -469,7 +592,32 @@
       "country": "Romania",
       "city": "Craiova",
       "website": "https://www.icmet.ro/",
-      "description": "Romanian national institute for electrical testing and research, including transformer tests as published."
+      "description": "Romanian national institute for electrical testing and research, including transformer tests as published.",
+      "technical_evidence": {
+        "checked": "2026-12-13",
+        "fields": {
+          "accreditation": "RENAR (Romanian Accreditation Association, ILAC/EA member) ISO/IEC 17025 since 1995; LOVAG registered laboratory",
+          "lightning_impulse_kvp": 4200,
+          "switching_impulse_kv": 2600,
+          "ac_withstand": "up to 1200 kV screened hall, 1800 kV outdoor; applied-voltage tests up to 800 kV",
+          "partial_discharge": "PD measurement, free PD sources up to 500 kV; on-site PD on power transformers",
+          "short_circuit": "dynamic short-circuit stability of power transformers up to 120 MVA; three 2500 MVA SC generators",
+          "capabilities_true": [
+            "lightning_impulse",
+            "switching_impulse",
+            "partial_discharge",
+            "temperature_rise",
+            "short_circuit",
+            "dielectric_withstand"
+          ],
+          "equipment_note": "external insulation tests for equipment up to 400 kV; networks up to 420 kV"
+        },
+        "quote": "Since 1995, the laboratory has been accredited by RENAR in accordance with IEC/ISO 17025",
+        "source_url": "https://icmet.ro/en/structura-organizatorica/departament-cercetare-dezvoltare/divizia-inalta-tensiune/colectiv-incercari-electrice/incercari-echipamente-inalta-tensiune/",
+        "note": "Official page checked 2026-12-13; group/network values labelled as such, not site-specific unless stated."
+      },
+      "directory_publish": true,
+      "profile_page": true
     },
     {
       "id": "lab:b-aoding-zhengheng-electric-power-technology-co-ltd",
@@ -1981,7 +2129,9 @@
       "source": "Unclaimed listing from the event batch. ELECRAMA 2025 (previous exhibitor)",
       "directory_source_title": "Unclaimed listing from the event batch. ELECRAMA 2025 (previous exhibitor)",
       "rfq_eligible": false,
-      "profile_page": true
+      "profile_page": true,
+      "duplicate_of": "lab:erda-vadodara",
+      "directory_publish": false
     },
     {
       "id": "lab:nippen-electrical-instruments-company",
@@ -3521,7 +3671,9 @@
             "url": "http://www.geochem.ae/admin/data/img/uploads/GeoChemMiddle%20East%20LB%20TEST021.pdf"
           }
         ]
-      }
+      },
+      "directory_publish": false,
+      "publish_hold": "outreach leak check: sales contact in public_record"
     },
     {
       "id": "lab:diel",
