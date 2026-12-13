@@ -22742,22 +22742,26 @@
   for = "/sitemap.xml"
   [headers.values]
     Content-Type = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
 
 [[headers]]
   for = "/sitemap-*.xml"
   [headers.values]
     Content-Type = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
 
 # /llms.txt and /llms-full.txt are plain text for agents (llmstxt.org).
 [[headers]]
   for = "/llms.txt"
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
 
 [[headers]]
   for = "/llms-full.txt"
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
 
 # Security headers. The CSP stays permissive on purpose: pages use inline
 # scripts and styles, and the browser also calls Stripe, Supabase, Google
@@ -22799,9 +22803,116 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# CSS and JS are addressed with a content hash query (scripts/stamp-static-cache.js).
-# The URL changes when the bytes change, so a year-long immutable cache is safe.
-# The service worker script is the exception: browsers must be able to see a new one.
+# Nested pages (manufacturers/<slug>/index.html etc.) revalidate too; the
+# root document is requested as "/" and matches no *.html pattern.
+[[headers]]
+  for = "/**/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# Intel/Tenders are the freshness surfaces: a 5-minute shared/browser TTL
+# absorbs repeat hits without letting a deadline or headline sit stale.
+# Dated Intel archives change rarely, so they get an hour.
+[[headers]]
+  for = "/intel.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=60"
+
+[[headers]]
+  for = "/tenders.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=60"
+
+[[headers]]
+  for = "/tenders/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=60"
+
+[[headers]]
+  for = "/intel-*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# Published data JSON: short TTL by default. The freshness/provenance clocks
+# revalidate on every request so a cached copy can never claim a newer
+# generation than the HTML around it (sw.js is network-first for these too).
+[[headers]]
+  for = "/data/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=3600"
+
+[[headers]]
+  for = "/data/freshness.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/data/intel-status.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/data/site-stats.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/data/build-provenance.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Unhashed images/fonts: a week plus stale-while-revalidate, never immutable
+# (the filename does not change when the bytes do).
+[[headers]]
+  for = "/**/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/**/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/**/*.jpeg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/**/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/**/*.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/**/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/**/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# CSS and JS are addressed with a content hash query (scripts/stamp-static-cache.js
+# rewrites every published HTML/CSS reference to ?v=<hash>). Immutable is safe
+# ONLY under that precondition: the URL changes when the bytes change. A new
+# asset type must join the stamper before it joins this list. The service
+# worker script is the exception: browsers must be able to see a new one.
 [[headers]]
   for = "/*.css"
   [headers.values]
@@ -22841,6 +22952,7 @@
   for = "/manifest.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 # Manufacturer entity pages moved to nested /manufacturers/<company>/ (build-company-pages.js).
 [[redirects]]
@@ -23147,6 +23259,11 @@
   force = true
 
 # Same-domain duplicate profiles. Checked 2026-10-15.
+[[redirects]]
+  from = "/manufacturers/al-fanar/"
+  to = "/manufacturers/alfanar/"
+  status = 301
+  force = true
 [[redirects]]
   from = "/manufacturers/bhel-bharat-heavy-electricals/"
   to = "/manufacturers/bhel/"
