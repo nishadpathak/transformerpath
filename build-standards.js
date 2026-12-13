@@ -104,6 +104,58 @@ const STANDARDS_DATA = (() => {
 })();
 const stdJson = scrubLegacyLabels(JSON.stringify(STANDARDS_DATA));
 
+const MATRIX_DATA = {
+    temp: '<table class="std-tbl" style="margin-top:8px"><thead><tr><th>Parameter</th><th>IEC 60076-2 (International)</th><th>IEEE C57.12.00 (North America)</th><th>IS 2026 / GB 1094</th></tr></thead><tbody>' +
+      '<tr><td><b>Ambient Baseline</b></td><td>40°C peak, 30°C monthly avg, 20°C annual avg</td><td>40°C peak, 30°C 24-hr daily average</td><td>40°C peak (IS 2026 specifies 50°C tropical option)</td></tr>' +
+      '<tr><td><b>Top Oil Temperature Rise</b></td><td><b style="color:var(--amber)">60 K</b> (mineral oil with conservator)</td><td><b style="color:var(--amber)">65 K</b></td><td>60 K (50 K / 55 K in high ambient zones)</td></tr>' +
+      '<tr><td><b>Average Winding Rise</b></td><td><b style="color:var(--amber)">65 K</b> (by resistance method)</td><td><b style="color:var(--amber)">65 K</b></td><td>65 K (55 K in tropical specifications)</td></tr>' +
+      '<tr><td><b>Hot-Spot Temperature Rise</b></td><td><b style="color:var(--amber)">78 K</b> (max 118°C continuous)</td><td><b style="color:var(--amber)">80 K</b> (max 120°C continuous)</td><td>78 K (118°C normal life expectation)</td></tr>' +
+      '<tr><td><b>Forced Oil Flow (ODAF)</b></td><td>Specific oil duct velocity verification</td><td>ODAF (older IEEE nameplates: FOA or FOW)</td><td>Conforms to IEC 60076-2 Annex A</td></tr>' +
+      '</tbody></table>',
+    bil: '<table class="std-tbl" style="margin-top:8px"><thead><tr><th>System Voltage (kV)</th><th>IEC 60076-3 Lightning Impulse (BIL)</th><th>IEEE C57.12.00 Basic Impulse Level</th><th>Power Frequency Withstand (AC 1 min)</th></tr></thead><tbody>' +
+      '<tr><td><b>11 / 12 kV</b></td><td>75 kV / 95 kV (List 1 / List 2)</td><td>95 kV / 110 kV</td><td>28 kV (IEC) / 34 kV (IEEE)</td></tr>' +
+      '<tr><td><b>33 / 36 kV</b></td><td>170 kV</td><td>200 kV</td><td>70 kV (IEC) / 70 kV (IEEE)</td></tr>' +
+      '<tr><td><b>66 / 72.5 kV</b></td><td>325 kV</td><td>350 kV</td><td>140 kV (IEC) / 140 kV (IEEE)</td></tr>' +
+      '<tr><td><b>132 / 145 kV</b></td><td>550 kV / 650 kV</td><td>550 kV / 650 kV</td><td>230 kV / 275 kV</td></tr>' +
+      '<tr><td><b>220 / 245 kV</b></td><td>950 kV / 1050 kV</td><td>900 kV / 1050 kV</td><td>395 kV / 460 kV</td></tr>' +
+      '<tr><td><b>400 / 420 kV</b></td><td>1425 kV (Switching Impulse 1050 kV)</td><td>1300 kV / 1425 kV (SIL 1050 kV)</td><td>630 kV AC induced (IEC)</td></tr>' +
+      '<tr><td><b>765 / 800 kV</b></td><td>2100 kV (Switching Impulse 1550 kV)</td><td>2050 kV (SIL 1550 kV)</td><td>830 kV AC induced (IEC)</td></tr>' +
+      '</tbody></table>',
+    loss: '<table class="std-tbl" style="margin-top:8px"><thead><tr><th>Measurement &amp; Guaranteed Limits</th><th>IEC 60076-1 (Clause 10)</th><th>IEEE C57.12.00 (Clause 9)</th><th>Commercial Impact</th></tr></thead><tbody>' +
+      '<tr><td><b>Total Loss Tolerance</b></td><td>+10% of guaranteed total loss</td><td>+6% of total guaranteed loss</td><td>Exceeding tolerance triggers penalty or rejection</td></tr>' +
+      '<tr><td><b>Component Loss (P₀ or Pk)</b></td><td>+15% on individual P₀ or Pk (provided total ≤ +10%)</td><td>+10% on component loss</td><td>No-load loss P₀ penalized heavily ($5–10/W)</td></tr>' +
+      '<tr><td><b>Impedance Tolerance (Z%)</b></td><td>±10% (for Z ≥ 10%) · ±15% (for Z &lt; 10%)</td><td>±7.5% for two-winding units</td><td>Critical for parallel transformer sharing</td></tr>' +
+      '<tr><td><b>Voltage Ratio Tolerance</b></td><td>±0.5% or 1/10th of actual impedance %</td><td>±0.5% on rated tap</td><td>Guarantees tap switch voltage symmetry</td></tr>' +
+      '<tr><td><b>Reference Temperature</b></td><td>75°C (mineral oil) / 85°C (synthetic ester)</td><td>85°C for 65°C rise units</td><td>All load losses must be normalized before compare</td></tr>' +
+      '</tbody></table>',
+    sc: '<table class="std-tbl" style="margin-top:8px"><thead><tr><th>Short-Circuit Verification</th><th>IEC 60076-5</th><th>IEEE C57.12.90-2026</th><th>Engineering Significance</th></tr></thead><tbody>' +
+      '<tr><td><b>Thermal Withstand Duration</b></td><td><b>2.0 seconds</b> standard</td><td><b>2.0 seconds</b> (up to 3.0s for small units)</td><td>Prevents conductor annealing / insulation charring</td></tr>' +
+      '<tr><td><b>Dynamic Peak Factor (k√2)</b></td><td>k√2 ≈ 2.55 (for X/R ≥ 14)</td><td>k_peak based on X/R per C57.12.00</td><td>Determines maximum radial &amp; axial bursting force</td></tr>' +
+      '<tr><td><b>Pre-Fault System Voltage</b></td><td>1.05 p.u. of rated voltage</td><td>1.05 p.u. maximum operating voltage</td><td>Ensures full fault energy transfer</td></tr>' +
+      '<tr><td><b>Post-Test Integrity Criteria</b></td><td>Max 1.0% impedance shift, visual active part inspection, SFRA</td><td>Max 2.0% impedance shift, dielectric re-test</td><td>Confirms no winding deformation occurred</td></tr>' +
+      '</tbody></table>',
+    term: '<table class="std-tbl" style="margin-top:8px"><thead><tr><th>Marking &amp; Notation</th><th>IEC 60076 Convention</th><th>IEEE / ANSI C57 Convention</th><th>Notes &amp; Phase Relationship</th></tr></thead><tbody>' +
+      '<tr><td><b>HV Primary Terminals</b></td><td>1U, 1V, 1W (Phase) · 1N (Neutral)</td><td>H₁, H₂, H₃ (Phase) · H₀ (Neutral)</td><td>IEC uses numeric prefix for winding level</td></tr>' +
+      '<tr><td><b>LV Secondary Terminals</b></td><td>2U, 2V, 2W (Phase) · 2N (Neutral)</td><td>X₁, X₂, X₃ (Phase) · X₀ (Neutral)</td><td>Tertiary terminals: 3U/3V/3W vs Y₁/Y₂/Y₃</td></tr>' +
+      '<tr><td><b>Standard Phase Shift</b></td><td>Clock notation (e.g. Dyn11 = LV leads HV by +30°)</td><td>Standard 30° LV lag (H₁-X₁ angular displacement)</td><td>Dyn11 is European/GCC norm; Dyn1 is common in US/ANSI</td></tr>' +
+      '<tr><td><b>Nameplate Vector Diagram</b></td><td>Phasor clock diagram mandatory</td><td>Phasor vector diagram with angular displacement</td><td>Crucial for substation commissioning &amp; relaying</td></tr>' +
+      '</tbody></table>'
+  };
+
+/* Server-render the registry and the first matrix tab, so the page text
+   matches the headline count without JavaScript. The script below replaces
+   them when filters or tabs are used. */
+function registryCard(d) {
+  const eff = d.efficiency_requirements ? '<div style="font-size:.82rem;color:var(--muted);margin-top:6px"><b>Efficiency / Mandate:</b> ' + esc(d.efficiency_requirements) + '</div>' : '';
+  const deadline = d.compliance_deadline ? '<div style="font-size:.8rem;color:var(--muted)"><b>Enforcement / Edition:</b> ' + esc(d.compliance_deadline) + '</div>' : '';
+  return '<div class="std-reg-card"><div class="std-reg-top"><div><span class="std-reg-code">' + esc(d.standard_code) + '</span> &nbsp; <span class="std-pill">' + esc(d.country) + '</span></div></div>' +
+    '<div class="std-reg-title">' + esc(d.title) + '</div>' +
+    '<div style="font-size:.82rem;color:var(--muted);margin-bottom:8px"><b>Body:</b> ' + esc(d.standard_body) + ' &nbsp;|&nbsp; <b>Frequency:</b> ' + esc(d.frequency_hz) + ' &nbsp;|&nbsp; <b>Voltages:</b> ' + esc(d.voltage_levels_kv) + '</div>' +
+    '<p style="color:var(--text);font-size:.9rem;line-height:1.5;margin:4px 0">' + esc(d.scope) + '</p>' + eff + deadline +
+    '<div style="margin-top:12px">' + (d.website ? '<a href="' + esc(d.website) + '" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Official Standards Portal ↗</a>' : '') + '</div></div>';
+}
+const REGISTRY_SSR = STANDARDS_DATA.map(registryCard).join('');
+
 const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Global Transformer Standards & Regulations Directory — IEC, IEEE, National Standards | TransformerPath</title>' +
   '<meta name="description" content="Worldwide directory of electrical transformer standards, test codes, and regulatory efficiency mandates (IEC 60076, IEEE C57, EU Ecodesign, US DOE 2024, IS 1180, GB/T 1094). Verified scopes, frequencies, and voltage levels.">' +
   '<link rel="canonical" href="https://transformerpath.com/standards.html"><meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="Global Transformer Standards & Regulations Directory"><meta property="og:url" content="https://transformerpath.com/standards.html"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0d1b2e">' +
@@ -135,7 +187,7 @@ const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta cha
     '<select id="stdCategory"><option value="">All Categories</option></select>' +
     '<button id="stdReset" class="btn btn-outline btn-sm">Reset</button>' +
   '</div>' +
-  '<div id="stdRegistryGrid"></div>' +
+  '<div id="stdRegistryGrid">' + REGISTRY_SSR + '</div>' +
 
   '<h2 class="std-h2" style="margin-top:40px">Major Frameworks Comparison</h2>' +
   STANDARDS.map(function (s) {
@@ -155,7 +207,7 @@ const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta cha
       '<button type="button" class="cat-pill" data-tab="term">🔤 Terminal Markings &amp; Vector Groups</button>' +
     '</div>' +
     '<div id="stdMatrixContent" style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:18px; overflow-x:auto;">' +
-      '<!-- Loaded by JS -->' +
+      MATRIX_DATA.temp +
     '</div>' +
   '</div>' +
 
@@ -217,43 +269,7 @@ const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta cha
     }).join('');
   }
 
-  var MATRIX_DATA = {
-    temp: '<table class="std-tbl" style="margin-top:8px"><thead><tr><th>Parameter</th><th>IEC 60076-2 (International)</th><th>IEEE C57.12.00 (North America)</th><th>IS 2026 / GB 1094</th></tr></thead><tbody>' +
-      '<tr><td><b>Ambient Baseline</b></td><td>40°C peak, 30°C monthly avg, 20°C annual avg</td><td>40°C peak, 30°C 24-hr daily average</td><td>40°C peak (IS 2026 specifies 50°C tropical option)</td></tr>' +
-      '<tr><td><b>Top Oil Temperature Rise</b></td><td><b style="color:var(--amber)">60 K</b> (mineral oil with conservator)</td><td><b style="color:var(--amber)">65 K</b></td><td>60 K (50 K / 55 K in high ambient zones)</td></tr>' +
-      '<tr><td><b>Average Winding Rise</b></td><td><b style="color:var(--amber)">65 K</b> (by resistance method)</td><td><b style="color:var(--amber)">65 K</b></td><td>65 K (55 K in tropical specifications)</td></tr>' +
-      '<tr><td><b>Hot-Spot Temperature Rise</b></td><td><b style="color:var(--amber)">78 K</b> (max 118°C continuous)</td><td><b style="color:var(--amber)">80 K</b> (max 120°C continuous)</td><td>78 K (118°C normal life expectation)</td></tr>' +
-      '<tr><td><b>Forced Oil Flow (ODAF)</b></td><td>Specific oil duct velocity verification</td><td>ODAF (older IEEE nameplates: FOA or FOW)</td><td>Conforms to IEC 60076-2 Annex A</td></tr>' +
-      '</tbody></table>',
-    bil: '<table class="std-tbl" style="margin-top:8px"><thead><tr><th>System Voltage (kV)</th><th>IEC 60076-3 Lightning Impulse (BIL)</th><th>IEEE C57.12.00 Basic Impulse Level</th><th>Power Frequency Withstand (AC 1 min)</th></tr></thead><tbody>' +
-      '<tr><td><b>11 / 12 kV</b></td><td>75 kV / 95 kV (List 1 / List 2)</td><td>95 kV / 110 kV</td><td>28 kV (IEC) / 34 kV (IEEE)</td></tr>' +
-      '<tr><td><b>33 / 36 kV</b></td><td>170 kV</td><td>200 kV</td><td>70 kV (IEC) / 70 kV (IEEE)</td></tr>' +
-      '<tr><td><b>66 / 72.5 kV</b></td><td>325 kV</td><td>350 kV</td><td>140 kV (IEC) / 140 kV (IEEE)</td></tr>' +
-      '<tr><td><b>132 / 145 kV</b></td><td>550 kV / 650 kV</td><td>550 kV / 650 kV</td><td>230 kV / 275 kV</td></tr>' +
-      '<tr><td><b>220 / 245 kV</b></td><td>950 kV / 1050 kV</td><td>900 kV / 1050 kV</td><td>395 kV / 460 kV</td></tr>' +
-      '<tr><td><b>400 / 420 kV</b></td><td>1425 kV (Switching Impulse 1050 kV)</td><td>1300 kV / 1425 kV (SIL 1050 kV)</td><td>630 kV AC induced (IEC)</td></tr>' +
-      '<tr><td><b>765 / 800 kV</b></td><td>2100 kV (Switching Impulse 1550 kV)</td><td>2050 kV (SIL 1550 kV)</td><td>830 kV AC induced (IEC)</td></tr>' +
-      '</tbody></table>',
-    loss: '<table class="std-tbl" style="margin-top:8px"><thead><tr><th>Measurement &amp; Guaranteed Limits</th><th>IEC 60076-1 (Clause 10)</th><th>IEEE C57.12.00 (Clause 9)</th><th>Commercial Impact</th></tr></thead><tbody>' +
-      '<tr><td><b>Total Loss Tolerance</b></td><td>+10% of guaranteed total loss</td><td>+6% of total guaranteed loss</td><td>Exceeding tolerance triggers penalty or rejection</td></tr>' +
-      '<tr><td><b>Component Loss (P₀ or Pk)</b></td><td>+15% on individual P₀ or Pk (provided total ≤ +10%)</td><td>+10% on component loss</td><td>No-load loss P₀ penalized heavily ($5–10/W)</td></tr>' +
-      '<tr><td><b>Impedance Tolerance (Z%)</b></td><td>±10% (for Z ≥ 10%) · ±15% (for Z &lt; 10%)</td><td>±7.5% for two-winding units</td><td>Critical for parallel transformer sharing</td></tr>' +
-      '<tr><td><b>Voltage Ratio Tolerance</b></td><td>±0.5% or 1/10th of actual impedance %</td><td>±0.5% on rated tap</td><td>Guarantees tap switch voltage symmetry</td></tr>' +
-      '<tr><td><b>Reference Temperature</b></td><td>75°C (mineral oil) / 85°C (synthetic ester)</td><td>85°C for 65°C rise units</td><td>All load losses must be normalized before compare</td></tr>' +
-      '</tbody></table>',
-    sc: '<table class="std-tbl" style="margin-top:8px"><thead><tr><th>Short-Circuit Verification</th><th>IEC 60076-5</th><th>IEEE C57.12.90-2026</th><th>Engineering Significance</th></tr></thead><tbody>' +
-      '<tr><td><b>Thermal Withstand Duration</b></td><td><b>2.0 seconds</b> standard</td><td><b>2.0 seconds</b> (up to 3.0s for small units)</td><td>Prevents conductor annealing / insulation charring</td></tr>' +
-      '<tr><td><b>Dynamic Peak Factor (k√2)</b></td><td>k√2 ≈ 2.55 (for X/R ≥ 14)</td><td>k_peak based on X/R per C57.12.00</td><td>Determines maximum radial &amp; axial bursting force</td></tr>' +
-      '<tr><td><b>Pre-Fault System Voltage</b></td><td>1.05 p.u. of rated voltage</td><td>1.05 p.u. maximum operating voltage</td><td>Ensures full fault energy transfer</td></tr>' +
-      '<tr><td><b>Post-Test Integrity Criteria</b></td><td>Max 1.0% impedance shift, visual active part inspection, SFRA</td><td>Max 2.0% impedance shift, dielectric re-test</td><td>Confirms no winding deformation occurred</td></tr>' +
-      '</tbody></table>',
-    term: '<table class="std-tbl" style="margin-top:8px"><thead><tr><th>Marking &amp; Notation</th><th>IEC 60076 Convention</th><th>IEEE / ANSI C57 Convention</th><th>Notes &amp; Phase Relationship</th></tr></thead><tbody>' +
-      '<tr><td><b>HV Primary Terminals</b></td><td>1U, 1V, 1W (Phase) · 1N (Neutral)</td><td>H₁, H₂, H₃ (Phase) · H₀ (Neutral)</td><td>IEC uses numeric prefix for winding level</td></tr>' +
-      '<tr><td><b>LV Secondary Terminals</b></td><td>2U, 2V, 2W (Phase) · 2N (Neutral)</td><td>X₁, X₂, X₃ (Phase) · X₀ (Neutral)</td><td>Tertiary terminals: 3U/3V/3W vs Y₁/Y₂/Y₃</td></tr>' +
-      '<tr><td><b>Standard Phase Shift</b></td><td>Clock notation (e.g. Dyn11 = LV leads HV by +30°)</td><td>Standard 30° LV lag (H₁-X₁ angular displacement)</td><td>Dyn11 is European/GCC norm; Dyn1 is common in US/ANSI</td></tr>' +
-      '<tr><td><b>Nameplate Vector Diagram</b></td><td>Phasor clock diagram mandatory</td><td>Phasor vector diagram with angular displacement</td><td>Crucial for substation commissioning &amp; relaying</td></tr>' +
-      '</tbody></table>'
-  };
+  var MATRIX_DATA = ${JSON.stringify(MATRIX_DATA)};
 
   var matrixBox = document.getElementById('stdMatrixContent');
   if(matrixBox && MATRIX_DATA.temp) matrixBox.innerHTML = MATRIX_DATA.temp;

@@ -1162,13 +1162,13 @@
 
 [[redirects]]
   from = "/webinars"
-  to = "/events"
+  to = "/events.html#webinars"
   status = 301
   force = true
 
 [[redirects]]
   from = "/webinars.html"
-  to = "/events"
+  to = "/events.html#webinars"
   status = 301
   force = true
 
@@ -5731,20 +5731,6 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/elecsa/"
-  status = 301
-  force = true
-  query = {slug = "elecsa"}
-
-[[redirects]]
-  from = "/claim-listing"
-  to = "/claim-listing/elecsa/"
-  status = 301
-  force = true
-  query = {slug = "elecsa"}
-
-[[redirects]]
-  from = "/claim-listing/"
   to = "/claim-listing/electric-and-magnetic-company/"
   status = 301
   force = true
@@ -7103,17 +7089,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/faraday-transformadores/"
+  to = "/claim-listing/faraday/"
   status = 301
   force = true
-  query = {slug = "faraday-transformadores"}
+  query = {slug = "faraday"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/faraday-transformadores/"
+  to = "/claim-listing/faraday/"
   status = 301
   force = true
-  query = {slug = "faraday-transformadores"}
+  query = {slug = "faraday"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -7940,20 +7926,6 @@
   status = 301
   force = true
   query = {slug = "grupo-inselqro"}
-
-[[redirects]]
-  from = "/claim-listing/"
-  to = "/claim-listing/grupo-temi/"
-  status = 301
-  force = true
-  query = {slug = "grupo-temi"}
-
-[[redirects]]
-  from = "/claim-listing"
-  to = "/claim-listing/grupo-temi/"
-  status = 301
-  force = true
-  query = {slug = "grupo-temi"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -9637,20 +9609,6 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/ilumatic-transformadores/"
-  status = 301
-  force = true
-  query = {slug = "ilumatic-transformadores"}
-
-[[redirects]]
-  from = "/claim-listing"
-  to = "/claim-listing/ilumatic-transformadores/"
-  status = 301
-  force = true
-  query = {slug = "ilumatic-transformadores"}
-
-[[redirects]]
-  from = "/claim-listing/"
   to = "/claim-listing/imefo-trasformatori/"
   status = 301
   force = true
@@ -9858,20 +9816,6 @@
   status = 301
   force = true
   query = {slug = "indutrans-s-r-l-industrias-transformadores-bolivia"}
-
-[[redirects]]
-  from = "/claim-listing/"
-  to = "/claim-listing/inelco-transformadores/"
-  status = 301
-  force = true
-  query = {slug = "inelco-transformadores"}
-
-[[redirects]]
-  from = "/claim-listing"
-  to = "/claim-listing/inelco-transformadores/"
-  status = 301
-  force = true
-  query = {slug = "inelco-transformadores"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -10127,17 +10071,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/itb-transformadores/"
+  to = "/claim-listing/itb-equipamentos-eletricos/"
   status = 301
   force = true
-  query = {slug = "itb-transformadores"}
+  query = {slug = "itb-equipamentos-eletricos"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/itb-transformadores/"
+  to = "/claim-listing/itb-equipamentos-eletricos/"
   status = 301
   force = true
-  query = {slug = "itb-transformadores"}
+  query = {slug = "itb-equipamentos-eletricos"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -11261,20 +11205,6 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/kinko-transformadores-uruguay/"
-  status = 301
-  force = true
-  query = {slug = "kinko-transformadores-uruguay"}
-
-[[redirects]]
-  from = "/claim-listing"
-  to = "/claim-listing/kinko-transformadores-uruguay/"
-  status = 301
-  force = true
-  query = {slug = "kinko-transformadores-uruguay"}
-
-[[redirects]]
-  from = "/claim-listing/"
   to = "/claim-listing/kiran-power-kprs/"
   status = 301
   force = true
@@ -12056,20 +11986,6 @@
   status = 301
   force = true
   query = {slug = "magnetron"}
-
-[[redirects]]
-  from = "/claim-listing/"
-  to = "/claim-listing/magnetron-brasil/"
-  status = 301
-  force = true
-  query = {slug = "magnetron-brasil"}
-
-[[redirects]]
-  from = "/claim-listing"
-  to = "/claim-listing/magnetron-brasil/"
-  status = 301
-  force = true
-  query = {slug = "magnetron-brasil"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -14747,20 +14663,6 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/promelsa/"
-  status = 301
-  force = true
-  query = {slug = "promelsa"}
-
-[[redirects]]
-  from = "/claim-listing"
-  to = "/claim-listing/promelsa/"
-  status = 301
-  force = true
-  query = {slug = "promelsa"}
-
-[[redirects]]
-  from = "/claim-listing/"
   to = "/claim-listing/prominsa/"
   status = 301
   force = true
@@ -15122,20 +15024,6 @@
   status = 301
   force = true
   query = {slug = "recons-power-equipments-private-limited"}
-
-[[redirects]]
-  from = "/claim-listing/"
-  to = "/claim-listing/record-electric-s-a-e-c-a-division-transformadores/"
-  status = 301
-  force = true
-  query = {slug = "record-electric-s-a-e-c-a-division-transformadores"}
-
-[[redirects]]
-  from = "/claim-listing"
-  to = "/claim-listing/record-electric-s-a-e-c-a-division-transformadores/"
-  status = 301
-  force = true
-  query = {slug = "record-electric-s-a-e-c-a-division-transformadores"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -17253,17 +17141,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/siemens-energy-brasil/"
+  to = "/claim-listing/omterra-brasil-formerly-siemens-energy/"
   status = 301
   force = true
-  query = {slug = "siemens-energy-brasil"}
+  query = {slug = "omterra-brasil-formerly-siemens-energy"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/siemens-energy-brasil/"
+  to = "/claim-listing/omterra-brasil-formerly-siemens-energy/"
   status = 301
   force = true
-  query = {slug = "siemens-energy-brasil"}
+  query = {slug = "omterra-brasil-formerly-siemens-energy"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -18723,17 +18611,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/tesla-transformadores/"
+  to = "/claim-listing/nacional-de-transformadores-s-a-s-tesla/"
   status = 301
   force = true
-  query = {slug = "tesla-transformadores"}
+  query = {slug = "nacional-de-transformadores-s-a-s-tesla"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/tesla-transformadores/"
+  to = "/claim-listing/nacional-de-transformadores-s-a-s-tesla/"
   status = 301
   force = true
-  query = {slug = "tesla-transformadores"}
+  query = {slug = "nacional-de-transformadores-s-a-s-tesla"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -19647,17 +19535,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/transformadores-ch-ltda/"
+  to = "/claim-listing/transformadores-ch/"
   status = 301
   force = true
-  query = {slug = "transformadores-ch-ltda"}
+  query = {slug = "transformadores-ch"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/transformadores-ch-ltda/"
+  to = "/claim-listing/transformadores-ch/"
   status = 301
   force = true
-  query = {slug = "transformadores-ch-ltda"}
+  query = {slug = "transformadores-ch"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -19717,20 +19605,6 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/transformadores-ecuatorianos-s-a-transelec-ecuador/"
-  status = 301
-  force = true
-  query = {slug = "transformadores-ecuatorianos-s-a-transelec-ecuador"}
-
-[[redirects]]
-  from = "/claim-listing"
-  to = "/claim-listing/transformadores-ecuatorianos-s-a-transelec-ecuador/"
-  status = 301
-  force = true
-  query = {slug = "transformadores-ecuatorianos-s-a-transelec-ecuador"}
-
-[[redirects]]
-  from = "/claim-listing/"
   to = "/claim-listing/transformadores-ges/"
   status = 301
   force = true
@@ -19773,17 +19647,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/transformadores-itaipu/"
+  to = "/claim-listing/itaipu-transformadores/"
   status = 301
   force = true
-  query = {slug = "transformadores-itaipu"}
+  query = {slug = "itaipu-transformadores"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/transformadores-itaipu/"
+  to = "/claim-listing/itaipu-transformadores/"
   status = 301
   force = true
-  query = {slug = "transformadores-itaipu"}
+  query = {slug = "itaipu-transformadores"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -19801,17 +19675,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/transformadores-miron/"
+  to = "/claim-listing/miron/"
   status = 301
   force = true
-  query = {slug = "transformadores-miron"}
+  query = {slug = "miron"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/transformadores-miron/"
+  to = "/claim-listing/miron/"
   status = 301
   force = true
-  query = {slug = "transformadores-miron"}
+  query = {slug = "miron"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -19843,17 +19717,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/transformadores-paraguay-s-a-trafopar/"
+  to = "/claim-listing/transformadores-paraguayos-s-a-trafopar/"
   status = 301
   force = true
-  query = {slug = "transformadores-paraguay-s-a-trafopar"}
+  query = {slug = "transformadores-paraguayos-s-a-trafopar"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/transformadores-paraguay-s-a-trafopar/"
+  to = "/claim-listing/transformadores-paraguayos-s-a-trafopar/"
   status = 301
   force = true
-  query = {slug = "transformadores-paraguay-s-a-trafopar"}
+  query = {slug = "transformadores-paraguayos-s-a-trafopar"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -19885,17 +19759,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/transformadores-tadeo-czerweny-s-a/"
+  to = "/claim-listing/tadeo-czerweny/"
   status = 301
   force = true
-  query = {slug = "transformadores-tadeo-czerweny-s-a"}
+  query = {slug = "tadeo-czerweny"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/transformadores-tadeo-czerweny-s-a/"
+  to = "/claim-listing/tadeo-czerweny/"
   status = 301
   force = true
-  query = {slug = "transformadores-tadeo-czerweny-s-a"}
+  query = {slug = "tadeo-czerweny"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -19913,31 +19787,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/transformadores-transmat-ltda/"
+  to = "/claim-listing/transformadores-tusan/"
   status = 301
   force = true
-  query = {slug = "transformadores-transmat-ltda"}
+  query = {slug = "transformadores-tusan"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/transformadores-transmat-ltda/"
+  to = "/claim-listing/transformadores-tusan/"
   status = 301
   force = true
-  query = {slug = "transformadores-transmat-ltda"}
-
-[[redirects]]
-  from = "/claim-listing/"
-  to = "/claim-listing/transformadores-tusan-cge/"
-  status = 301
-  force = true
-  query = {slug = "transformadores-tusan-cge"}
-
-[[redirects]]
-  from = "/claim-listing"
-  to = "/claim-listing/transformadores-tusan-cge/"
-  status = 301
-  force = true
-  query = {slug = "transformadores-tusan-cge"}
+  query = {slug = "transformadores-tusan"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -22083,17 +21943,17 @@
 
 [[redirects]]
   from = "/claim-listing/"
-  to = "/claim-listing/zetrak/"
+  to = "/claim-listing/transformadores-zetrak/"
   status = 301
   force = true
-  query = {slug = "zetrak"}
+  query = {slug = "transformadores-zetrak"}
 
 [[redirects]]
   from = "/claim-listing"
-  to = "/claim-listing/zetrak/"
+  to = "/claim-listing/transformadores-zetrak/"
   status = 301
   force = true
-  query = {slug = "zetrak"}
+  query = {slug = "transformadores-zetrak"}
 
 [[redirects]]
   from = "/claim-listing/"
@@ -22926,7 +22786,7 @@
 
 [[redirects]]
   from = "/manufacturers/siemens-energy-tenjo/"
-  to = "/manufacturers/siemens-energy/"
+  to = "/manufacturers/omterra-colombia-tenjo-formerly-siemens-energy/"
   status = 301
   force = true
 

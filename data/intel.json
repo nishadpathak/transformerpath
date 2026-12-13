@@ -743,6 +743,61 @@
         "tender_watch": false,
         "age_tier": "RECENT",
         "date_label": "30 Nov 2026"
+      },
+      {
+        "title": "Saudi Arabia: Saudi Energy signs Hitachi Energy/Nesma deal for 3,000 MW HVDC converter stations linking Eastern and Central regions",
+        "snippet": "Saudi Energy signed an agreement with a Hitachi Energy and Nesma Infrastructure & Technology consortium to build HVDC converter stations linking Saudi Arabia's Eastern and Central regions, with 3,000 MW total capacity, at the Localization and Export Forum in Riyadh on 30 November-1 December 2026. The deal was one of 119 agreements totalling SAR 102.6 billion; that total is not this contract's value. Contract value, route, schedule and converter-transformer ratings were not disclosed. This is separate from the SAR 17 billion-plus transformer and reactor localisation agreements already reported in TransformerPath Intel.",
+        "value": "3,000 MW HVDC converter stations · Eastern-Central link · value not disclosed",
+        "src": "Saudi Press Agency reporting via Construction Week Saudi · 1 Dec 2026 [en]",
+        "url": "https://www.constructionweeksaudi.com/news/saudi-energy-119-agreements-hvdc-hitachi-nesma-transformers",
+        "lang": "en",
+        "awardee": "Hitachi Energy / Nesma Infrastructure & Technology",
+        "country": "Saudi Arabia",
+        "cls": "SUPPORTED",
+        "date_iso": "2026-12-01",
+        "publication_date": "2026-12-01",
+        "evidence_grade": "SUPPORTED",
+        "evidence_note": "Evidence: SUPPORTED. Saudi Press Agency reporting via trade press; no Hitachi Energy primary release found as of 11 Dec 2026, so graded below CONFIRMED. Lead surfaced via user-shared LinkedIn links and verified independently; no LinkedIn text copied.",
+        "equipment_scope": "general-substation",
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "1 Dec 2026"
+      },
+      {
+        "title": "Oman: Nama PWP launches RfQ for three hydrogen-ready IPPs totalling 3,155 MW (pipeline; transformer scope not stated)",
+        "snippet": "Nama Power and Water Procurement launched a request for qualification (tender OPWP/2026/047) on 3 December 2026 for three CCGT independent power projects - Manah 3 (1,770 MW), Barka 6 (780 MW) and Dhofar 4 (605 MW) - with hydrogen-ready turbines capable of retrofit to up to 30% hydrogen. Early power is targeted for 1 April 2030 and full operation for 1 April 2031, with combined estimated cost of RO 1.405 billion and statements of qualification due 31 December 2026. This stage is for developers only, and the primary release does not state transformer or substation scope; it is carried as a general-generation pipeline signal, not equipment procurement.",
+        "value": "3,155 MW across 3 IPPs · RO 1.405bn estimated · SOQ due 31 Dec 2026 · transformer scope not stated",
+        "src": "Nama Power and Water Procurement (Oman PWP) · 3 Dec 2026 [en]",
+        "url": "https://omanpwp.om/news-details/nama-pwp-launches-qualification-process-for-three-new-power-plants-using-hydrogen-ready-gas-turbines",
+        "lang": "en",
+        "country": "Oman",
+        "cls": "PIPELINE",
+        "date_iso": "2026-12-03",
+        "publication_date": "2026-12-03",
+        "evidence_grade": "CONFIRMED",
+        "evidence_note": "Evidence: CONFIRMED for the RfQ launch (primary Oman PWP release). Transformer scope is not stated in the release and none is inferred. Lead surfaced via user-shared LinkedIn links and verified independently.",
+        "equipment_scope": "unclear",
+        "age_tier": "RECENT",
+        "date_label": "3 Dec 2026"
+      },
+      {
+        "title": "Saudi Arabia: Westinghouse board approves indicative AP1000 offer for first nuclear plant programme (proposal, not award)",
+        "snippet": "Westinghouse announced on 8 December 2026 that its board approved submission of a proposal for two AP1000 units, about 2.3 GW, to Duwayhin Nuclear Energy Company for Saudi Arabia's first nuclear power plant programme. No award, contract, cost or timeline has been announced. Transformer relevance is future generator step-up and grid-connection demand only if the proposal is awarded; this is a pipeline signal, not equipment procurement.",
+        "value": "2 x AP1000 proposed · about 2.3 GW · proposal stage, no award",
+        "src": "Westinghouse press release · 8 Dec 2026 [en]",
+        "url": "https://info.westinghousenuclear.com/news/westinghouse-board-of-directors-approves-ap1000-indicative-offer-for-saudi-arabia",
+        "lang": "en",
+        "awardee": "Westinghouse Electric Company",
+        "country": "Saudi Arabia",
+        "cls": "PIPELINE",
+        "date_iso": "2026-12-08",
+        "publication_date": "2026-12-08",
+        "evidence_grade": "CONFIRMED",
+        "evidence_note": "Evidence: CONFIRMED for board approval of the indicative offer (primary Westinghouse release); explicitly not an award. Lead surfaced via user-shared LinkedIn links and verified independently.",
+        "equipment_scope": "unclear",
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "8 Dec 2026"
       }
     ]
   },
@@ -1168,7 +1223,7 @@
         "date_label": "27 Oct 2026"
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -1185,7 +1240,9 @@
         "country": "India",
         "evidence_note": "Evidence: CONFIRMED. The POWERGRID PDF at https://www.powergrid.in/sites/default/files/meetings-notices-file/tbcbLOI.pdf was fetched 13 Nov 2026. The letter is dated 11th November, 2026 and states the figures above. A named signatory on the letter is not repeated here.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "POWERGRID cancels Transformer Package TR53T procurement in India",
@@ -1343,6 +1400,25 @@
         "tender_watch": false,
         "age_tier": "FRESH",
         "date_label": "10 Dec 2026"
+      },
+      {
+        "title": "India: Toshiba TTDI signs Rs 737 crore Telangana MoU for 1200 kV equipment and small power transformers (planned)",
+        "snippet": "Toshiba Transmission & Distribution Systems (India) signed an MoU with the Telangana government on 9 December 2026 for a proposed Rs 737 crore investment in new Telangana manufacturing facilities focused on 1200 kV ultra-high-voltage transmission equipment and small power transformers, with a virtual groundbreaking at the Invest Telangana Global Summit 2026 in Hyderabad. The company says this is additional to its April 2025 Rs 562 crore Telangana MoU, now in advanced execution, and is expected to create over 300 direct jobs over three years. The facilities are also aimed at equipment for India's proposed 1150 kV transmission corridors and global T&D transformer demand. Status: planned - no plant site, construction start, commissioning date or MVA capacity announced, so this is not operating capacity or plant-demonstrated 1200 kV capability.",
+        "value": "Rs 737 crore proposed · 1200 kV UHV equipment · small power transformers · 300+ jobs expected · planned",
+        "src": "Toshiba India press release · 9 Dec 2026 [en]",
+        "url": "https://toshiba-india.com/pr-toshiba-signs-mou-with-government-of-telangana-at-invest-telangana-global-summit-2026-for-strategic-investment-of-rs-737-crores-in-power-transmission-and-distribution-equipment-manufacturing.aspx",
+        "lang": "en",
+        "awardee": "Toshiba Transmission & Distribution Systems (India)",
+        "country": "India",
+        "cls": "PIPELINE",
+        "date_iso": "2026-12-09",
+        "publication_date": "2026-12-09",
+        "evidence_grade": "CONFIRMED",
+        "evidence_note": "Evidence: CONFIRMED for the MoU signing (primary Toshiba India release, 9 Dec 2026); the facilities themselves are planned only. User-flagged lead verified independently against the primary source; no site, schedule or capacity inferred.",
+        "equipment_scope": "transformer",
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "9 Dec 2026"
       }
     ]
   },
@@ -5341,7 +5417,7 @@
         "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5358,10 +5434,12 @@
         "country": "Spain",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 783582-2026 was fetched 13 Nov 2026. publication-date 2026-11-11+01:00, official language SPA. The description names a 66/20 kV GIS substation of 20 MVA. The estimated-value and total-value fields are 10529429.4 and do not name a currency.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5378,10 +5456,12 @@
         "country": "Germany",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 783832-2026 was fetched 13 Nov 2026. publication-date 2026-11-11+01:00, official language DEU. The description names a ventilation system for four large transformers and does not state a transformer rating or a contract value.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5401,7 +5481,7 @@
         "transformer_scope_confirmed": true
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5418,7 +5498,9 @@
         "country": "Romania",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 785656-2026 was fetched 13 Nov 2026. publication-date 2026-11-11+01:00, official language RON. The description states the lei figures. The total-value field retrieved is 9446841 and does not name a currency.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "age_tier": "RECENT",
@@ -5603,7 +5685,7 @@
         "transformer_scope_confirmed": true
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5620,7 +5702,9 @@
         "country": "Slovenia",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 784363-2026 was fetched 13 Nov 2026. publication-date 2026-11-11+01:00, official language SLV. The description names charging infrastructure at three substations and does not name a transformer.",
         "equipment_scope": "general-substation",
-        "transformer_scope_confirmed": false
+        "transformer_scope_confirmed": false,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "age_tier": "RECENT",
@@ -5878,7 +5962,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "4 Dec 2026"
       },
       {
@@ -6715,6 +6799,63 @@
         "tender_watch": false,
         "age_tier": "FRESH",
         "date_label": "8 Dec 2026"
+      },
+      {
+        "title": "Portugal: DayOne plans EUR 5bn, 440 MW data-centre campus at Pego (planned load signal; no transformer scope stated)",
+        "snippet": "DayOne said on 7 December 2026 it will invest about EUR 5 billion in a three-phase data-centre campus of up to 440 MW IT capacity on 82 hectares at Pego, Abrantes, the former coal plant site, with construction from 2027 and service from 2029. No substation or transformer procurement detail has been disclosed, so this is carried only as a grid-load pipeline signal with that caveat, not as equipment demand with a named scope.",
+        "value": "EUR 5bn planned · up to 440 MW IT · construction from 2027 · transformer scope not stated",
+        "src": "Reuters via Business Times · 7 Dec 2026 [en]",
+        "url": "https://www.businesstimes.com.sg/international/asean/singapores-dayone-joins-portugals-data-centre-boom-us5-4-billion-project",
+        "lang": "en",
+        "awardee": "DayOne",
+        "country": "Portugal",
+        "cls": "PIPELINE",
+        "date_iso": "2026-12-07",
+        "publication_date": "2026-12-07",
+        "evidence_grade": "SUPPORTED",
+        "evidence_note": "Evidence: SUPPORTED (Reuters reporting, corroborated by DataCenterDynamics). No transformer or substation procurement detail disclosed; none inferred. Lead surfaced via user-shared LinkedIn links and verified independently.",
+        "equipment_scope": "unclear",
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "7 Dec 2026"
+      },
+      {
+        "title": "Transformer components, not complete transformers: Türkiye: Trench Group to invest over EUR 40m in HSP dry-type HV bushing plant near Ankara (planned)",
+        "snippet": "Trench Group announced on 10 December 2026 an investment of more than EUR 40 million in a new dry-type high-voltage bushing plant near Ankara, to be operated by its new HSP Türkiye company and to supply transformer manufacturers in Türkiye and abroad. Assembly, electrical testing and packaging are planned from mid-2027, with full-scope manufacturing from 2028; two HV test bays will cover up to 550 kV, production starts with bushings up to 170 kV, and planned output is 4,000 to 5,000 bushings a year by 2031, with around 250 jobs by then. This is bushing component capacity, not complete-transformer capacity, and the plant is not yet operating. Status: planned.",
+        "value": "Over EUR 40m planned · 4,000-5,000 bushings/year by 2031 · production from mid-2027",
+        "src": "Trench Group via PR Newswire · 10 Dec 2026 [en]",
+        "url": "https://www.prnewswire.com/news-releases/new-bushing-plant-in-turkiye-trench-group-accelerates-capacity-expansion-for-global-grid-build-out-302963253.html",
+        "lang": "en",
+        "awardee": "Trench Group / HSP Türkiye",
+        "country": "Türkiye",
+        "cls": "PIPELINE",
+        "date_iso": "2026-12-10",
+        "publication_date": "2026-12-10",
+        "evidence_grade": "CONFIRMED",
+        "evidence_note": "Evidence: CONFIRMED for the investment announcement (primary Trench Group release via PR Newswire, 10 Dec 2026); the factory itself is planned only. Lead surfaced on Transformer Magazine (11 Dec 2026) and verified independently against the primary release; no competitor text or data copied. Bushing component capacity, not plant-demonstrated complete-transformer capability.",
+        "equipment_scope": "unclear",
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "10 Dec 2026"
+      },
+      {
+        "title": "Transformer components, not complete transformers: Bulgaria: ENPAY EUR 60m Shumen transformerboard and components expansion due to start by end-January 2027",
+        "snippet": "Bulgaria's economy ministry has granted priority-investment-project status to ENPAY Transformer Components Bulgaria's EUR 60 million expansion in Industrial Park Shumen, covering new transformerboard production and expanded capacity for existing transformer components, with 100 new jobs of which nearly 90 are already created. Construction began in March 2026 and the company expects the new plant to start operating by the end of January 2027, nearly doubling component production capacity, with about 97% of output expected to be exported. This is insulation/component capacity, not complete-transformer capacity, and the expanded plant is not yet operating.",
+        "value": "EUR 60m · 100 jobs (nearly 90 created) · start expected by end-Jan 2027",
+        "src": "Bulgarian Ministry of Economy via BCCI InfoBusiness · 11 Dec 2026 [bg]",
+        "url": "https://www.infobusiness.bcci.bg/vruchiha-sertifikat-za-prioriteten-proekt-za-investitsiya-ot-60-mln-evro-v-shumen.html",
+        "lang": "bg",
+        "awardee": "ENPAY Transformer Components Bulgaria EOOD",
+        "country": "Bulgaria",
+        "cls": "PIPELINE",
+        "date_iso": "2026-12-11",
+        "publication_date": "2026-12-11",
+        "evidence_grade": "CONFIRMED",
+        "evidence_note": "Evidence: CONFIRMED for the priority-project certificate and investment figures (Bulgarian economy ministry statement reported by BCCI InfoBusiness, 11 Dec 2026, corroborated by SeeNews reporting the ministry release on 10 Dec); plant start by end-January 2027 is the company's expectation, not yet operating capacity. Lead surfaced on Transformer Technology and verified independently against Bulgarian sources; no competitor text or data copied.",
+        "equipment_scope": "unclear",
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "11 Dec 2026"
       }
     ]
   },
@@ -8585,7 +8726,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "4 Dec 2026"
       },
       {
@@ -8603,7 +8744,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "4 Dec 2026"
       },
       {
@@ -8621,7 +8762,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "4 Dec 2026"
       },
       {
@@ -8638,7 +8779,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "unclear",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "4 Dec 2026"
       },
       {
@@ -8832,14 +8973,71 @@
         "tender_watch": false,
         "age_tier": "FRESH",
         "date_label": "9 Dec 2026"
+      },
+      {
+        "title": "Mozambique: Holambique Energia and Kintech break ground on USD 20m Beluluane plant for power transformers and smart meters (planned)",
+        "snippet": "Holambique Energia, in partnership with Kintech International, held a groundbreaking ceremony on 10 December 2026 for an approximately USD 20 million electrical materials factory at Beluluane Industrial Park, Maputo Province. MozParks says the plant will manufacture smart electricity, water and gas meters as well as power transformers, with expected output once operational of about 600,000 smart meters and 5,000 to 10,000 transformers a year, and more than 200 direct jobs. No transformer ratings, voltage classes or commissioning date were stated. Status: planned - groundbreaking held, not yet operating, so no plant-demonstrated capability yet.",
+        "value": "USD 20 million · 5,000-10,000 transformers/year expected · 200+ direct jobs · planned",
+        "src": "MozParks · 10 Dec 2026 [en]",
+        "url": "https://mozparks.co.mz/usd-20-million-electrical-materials-factory-to-be-built-at-beluluane-industrial-park/",
+        "lang": "en",
+        "awardee": "Holambique Energia / Kintech International",
+        "country": "Mozambique",
+        "cls": "PIPELINE",
+        "date_iso": "2026-12-10",
+        "publication_date": "2026-12-10",
+        "evidence_grade": "CONFIRMED",
+        "evidence_note": "Evidence: CONFIRMED for the groundbreaking and stated plans (MozParks release, 10 Dec 2026, the industrial park operator). Ratings and commissioning date not disclosed; output figures are company/park expectations, not demonstrated production.",
+        "equipment_scope": "transformer",
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "10 Dec 2026"
+      },
+      {
+        "title": "Australia: Wilson Transformer 300 MVA natural-ester unit passes FAT for Reeves Plains BESS",
+        "snippet": "Wilson Transformer Company announced on 26 November 2026 completion of factory acceptance testing on a 300 MVA, 275/33-33 kV natural-ester-filled transformer for GenusPlus Group and Alinta Energy's Reeves Plains battery project in South Australia, describing it as among the largest ester-filled units it has built. Genus and ICN project pages corroborate the 250 MW, four-hour Stage 1 battery with two step-up transformers and a new substation in scope. The announcement does not state the plant of manufacture or a delivery or energisation date, so no plant-demonstrated location is claimed here.",
+        "value": "300 MVA · 275/33-33 kV · natural ester · FAT completed",
+        "src": "Wilson Transformer Company announcement · 26 Nov 2026 [en]",
+        "url": "https://genus.com.au/latest-news/how-genus-and-alinta-removed-risk-in-delivering-reeves-plains",
+        "lang": "en",
+        "awardee": "Wilson Transformer Company",
+        "country": "Australia",
+        "cls": "CONFIRMED",
+        "date_iso": "2026-11-26",
+        "publication_date": "2026-11-26",
+        "evidence_grade": "CONFIRMED",
+        "evidence_note": "Evidence: CONFIRMED (company-announced FAT completion), corroborated on project scope by Genus (EPC) and ICN project pages. Lead surfaced via user-shared LinkedIn links and verified independently; no LinkedIn text copied. Plant of manufacture and delivery date not stated.",
+        "equipment_scope": "transformer",
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "26 Nov 2026"
+      },
+      {
+        "title": "Uzbekistan: NURA Group and Oman's Voltamp Energy sign MoU for planned HV transformer plant up to 220 kV / 250 MVA",
+        "snippet": "NURA Group says it has signed a memorandum of understanding with Oman's Voltamp Energy SAOG for a joint manufacturing enterprise in the Akhangaran Industrial Zone, Tashkent Region, producing high-voltage transformers up to 220 kV and 250 MVA per unit. The preliminary, non-binding package also includes evaluation of a 500 MW Fergana solar project and copper-conductor localisation. Industry-association reporting via UzDaily and Trend put annual capacity at 5,000 MVA and some reports mention 220-500 kV; the 500 kV figure is unconfirmed and is not relied on here. No investment value, construction start or commissioning date is confirmed. Status: planned only - no capability evidence, excluded from plant-demonstrated shortlists.",
+        "value": "Planned plant · up to 220 kV / 250 MVA per unit (NURA) · 5,000 MVA/year reported by association · MoU stage",
+        "src": "NURA Group · Nov 2026 [en]; Uzeltekhsanoat via UzDaily · 17 Nov 2026 [en]",
+        "url": "https://nuragroup.uz/en/company_news/nura-group-and-omans-voltamp-energy-saog-to-launch-high-voltage-transformer-manufacturing-in-uzbekistan/",
+        "lang": "en",
+        "awardee": "NURA Group / Voltamp Energy SAOG",
+        "country": "Uzbekistan",
+        "cls": "PIPELINE",
+        "date_iso": "2026-11-17",
+        "publication_date": "2026-11-17",
+        "evidence_grade": "SUPPORTED",
+        "evidence_note": "Evidence: SUPPORTED. NURA Group's own statement for the MoU and unit ratings; annual capacity attributed to association reporting, and conflicting 500 kV reports flagged as unconfirmed rather than published as fact. Lead surfaced via user-shared LinkedIn links and verified independently.",
+        "equipment_scope": "transformer",
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "17 Nov 2026"
       }
     ]
   },
-  "updated": "2026-12-10T12:00:00.000Z",
+  "updated": "2026-12-11T12:00:00.000Z",
   "refresh_meta": {
     "cadence": "Curated source checks",
     "refreshed_at_build": true,
-    "newest_validated_content_date": "2026-12-10",
+    "newest_validated_content_date": "2026-12-11",
     "note": "updated reflects newest validated CONTENT observation (float/publication/event/update) — not source_checked_at and not a silent redeploy clock. Excludes tender_close_date and future dates. Publication requires gcc-intel-review.json decision=PUBLISH with reviewer and reviewed_at. Held candidates are not auto-published.",
     "gcc_published": [
       "uae-dewa-2122600155",

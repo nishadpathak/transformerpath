@@ -911,4 +911,14 @@ h1 a.event-badge, h2 a.event-badge, .kg-card-title + a.event-badge { font-size: 
 }
 
 
-@media (max-width:640px){ .table-wrap>table.ic-table{min-width:0} .ic-table td{white-space:normal} }
+@media (max-width:640px){ .table-wrap>table.ic-table{min-width:0} .ic-table td{white-space:normal}
+  /* Stack the interconnector rows as cards so the Status column is never cut off. */
+  .ic-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ic-table,.ic-table tbody,.ic-table tr,.ic-table td{display:block;width:100%}
+  .ic-table tr{border-bottom:1px solid var(--border);padding:6px 0}
+  .ic-table td{border-bottom:0;padding:4px 14px}
+  .ic-table td:nth-child(2)::before{content:'Technology: ';color:var(--muted);font-weight:600}
+  .ic-table td:nth-child(3)::before{content:'Capacity: ';color:var(--muted);font-weight:600}
+  .ic-table td:nth-child(4)::before{content:'Status: ';color:var(--muted);font-weight:600}
+  .ic-table .badge{white-space:normal}
+}

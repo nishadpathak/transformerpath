@@ -3,7 +3,7 @@
     "brand": "Hitachi Energy USA",
     "url": "https://www.hitachienergy.com/",
     "slug": "hitachi-energy-usa",
-    "siteCount": 17,
+    "siteCount": 18,
     "sites": [
       {
         "name": "Hitachi Energy USA",
@@ -34,8 +34,22 @@
         "brand_slug": "hitachi-energy-usa"
       },
       {
+        "name": "Hitachi Energy Reynosa",
+        "city": "Reynosa, Tamaulipas",
+        "country": "Mexico",
+        "region": "North America",
+        "url": "https://www.hitachienergy.com/",
+        "products": [
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hitachi-energy-usa:reynosa-tamaulipas",
+        "brand_slug": "hitachi-energy-usa"
+      },
+      {
         "name": "Hitachi Energy Brasil",
-        "city": "Guarulhos, SP",
+        "city": "Guarulhos, SP + Blumenau, SC",
         "country": "Brazil",
         "region": "Latin America",
         "url": "https://www.hitachienergy.com",
@@ -44,12 +58,12 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:hitachi-energy-usa:guarulhos-sp",
+        "facility_id": "fac:hitachi-energy-usa:guarulhos-sp-blumenau-sc",
         "brand_slug": "hitachi-energy-usa"
       },
       {
         "name": "Hitachi Energy Colombia",
-        "city": "Bogotá",
+        "city": "Dosquebradas, Risaralda + Bogotá",
         "country": "Colombia",
         "region": "Latin America",
         "url": "https://www.hitachienergy.com/",
@@ -58,7 +72,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:hitachi-energy-usa:bogota",
+        "facility_id": "fac:hitachi-energy-usa:dosquebradas-risaralda-bogota",
         "brand_slug": "hitachi-energy-usa"
       },
       {
@@ -275,7 +289,7 @@
         "brand_slug": "siemens-energy"
       },
       {
-        "name": "Siemens Energy (Guanajuato)",
+        "name": "Omterra México (Guanajuato; formerly Siemens Energy)",
         "city": "Guanajuato",
         "country": "Mexico",
         "region": "North America",
@@ -290,7 +304,7 @@
         "brand_slug": "siemens-energy"
       },
       {
-        "name": "Siemens Energy Brasil",
+        "name": "Omterra Brasil (formerly Siemens Energy)",
         "city": "Jundiaí, SP",
         "country": "Brazil",
         "region": "Latin America",
@@ -724,6 +738,60 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Hammond Power Solutions",
+    "url": "https://americas.hammondpowersolutions.com/",
+    "slug": "hammond-power-solutions",
+    "siteCount": 3,
+    "sites": [
+      {
+        "name": "Hammond Power Solutions (Baraboo)",
+        "city": "Baraboo, WI",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://americas.hammondpowersolutions.com/",
+        "products": [
+          "DRY",
+          "DT",
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hammond-power-solutions:baraboo-wi",
+        "brand_slug": "hammond-power-solutions"
+      },
+      {
+        "name": "Hammond Power Solutions",
+        "city": "Guelph, ON",
+        "country": "Canada",
+        "region": "North America",
+        "url": "https://americas.hammondpowersolutions.com/",
+        "products": [
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hammond-power-solutions:guelph-on",
+        "brand_slug": "hammond-power-solutions"
+      },
+      {
+        "name": "Hammond Power Solutions (Monterrey)",
+        "city": "Monterrey, Nuevo León",
+        "country": "Mexico",
+        "region": "North America",
+        "url": "https://americas.hammondpowersolutions.com/",
+        "products": [
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hammond-power-solutions:monterrey-nuevo-leon",
+        "brand_slug": "hammond-power-solutions"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Ormazabal",
     "url": "https://www.ormazabal.com",
     "slug": "ormazabal",
@@ -909,46 +977,6 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Hammond Power Solutions",
-    "url": "https://americas.hammondpowersolutions.com/",
-    "slug": "hammond-power-solutions",
-    "siteCount": 2,
-    "sites": [
-      {
-        "name": "Hammond Power Solutions (Baraboo)",
-        "city": "Baraboo, WI",
-        "country": "USA",
-        "region": "North America",
-        "url": "https://americas.hammondpowersolutions.com/",
-        "products": [
-          "DRY",
-          "DT",
-          "PT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:hammond-power-solutions:baraboo-wi",
-        "brand_slug": "hammond-power-solutions"
-      },
-      {
-        "name": "Hammond Power Solutions",
-        "city": "Guelph, ON",
-        "country": "Canada",
-        "region": "North America",
-        "url": "https://americas.hammondpowersolutions.com/",
-        "products": [
-          "DRY"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:hammond-power-solutions:guelph-on",
-        "brand_slug": "hammond-power-solutions"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
     "brand": "HD Hyundai Electric",
     "url": "https://www.hd-hyundaielectric.com/",
     "slug": "hd-hyundai-electric",
@@ -983,46 +1011,6 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:hd-hyundai-electric:ulsan",
         "brand_slug": "hd-hyundai-electric"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Zetrak",
-    "url": "https://zetrak.com.mx/",
-    "slug": "zetrak",
-    "siteCount": 2,
-    "sites": [
-      {
-        "name": "Transformadores Zetrak",
-        "city": "Tlalnepantla",
-        "country": "Mexico",
-        "region": "North America",
-        "url": "https://zetrak.com.mx/",
-        "products": [
-          "DT",
-          "DRY"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:zetrak:tlalnepantla",
-        "brand_slug": "zetrak"
-      },
-      {
-        "name": "Zetrak",
-        "city": "Queretaro",
-        "country": "Mexico",
-        "region": "North America",
-        "url": "https://zetrak.com.mx/",
-        "products": [
-          "PT",
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:zetrak:queretaro",
-        "brand_slug": "zetrak"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -2817,7 +2805,7 @@
     "sites": [
       {
         "name": "DEEMSA",
-        "city": "Estado de México",
+        "city": "Atizapán de Zaragoza, Estado de México",
         "country": "Mexico",
         "region": "North America",
         "url": "https://www.deemsa.com.mx/",
@@ -2827,7 +2815,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:deemsa:estado-de-mexico",
+        "facility_id": "fac:deemsa:atizapan-de-zaragoza-estado-de-mexico",
         "brand_slug": "deemsa"
       }
     ],
@@ -2842,7 +2830,7 @@
     "sites": [
       {
         "name": "Grupo Edmar",
-        "city": "Guadalajara, Jalisco",
+        "city": "Irapuato, Guanajuato",
         "country": "Mexico",
         "region": "North America",
         "url": "https://www.grupoedmar.com/",
@@ -2852,7 +2840,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:grupo-edmar:guadalajara-jalisco",
+        "facility_id": "fac:grupo-edmar:irapuato-guanajuato",
         "brand_slug": "grupo-edmar"
       }
     ],
@@ -2968,7 +2956,7 @@
     "sites": [
       {
         "name": "Transformadores RTE",
-        "city": "San Luis Potosí",
+        "city": "Zapopan, Jalisco",
         "country": "Mexico",
         "region": "North America",
         "url": "https://www.transformadoresrte.com/",
@@ -2977,7 +2965,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-rte:san-luis-potosi",
+        "facility_id": "fac:transformadores-rte:zapopan-jalisco",
         "brand_slug": "transformadores-rte"
       }
     ],
@@ -2992,7 +2980,7 @@
     "sites": [
       {
         "name": "Transformadores TJ",
-        "city": "Estado de México",
+        "city": "Tlajomulco de Zúñiga, Jalisco",
         "country": "Mexico",
         "region": "North America",
         "url": "https://transformadorestj.com.mx/",
@@ -3001,8 +2989,33 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-tj:estado-de-mexico",
+        "facility_id": "fac:transformadores-tj:tlajomulco-de-zuniga-jalisco",
         "brand_slug": "transformadores-tj"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Transformadores Zetrak",
+    "url": "https://zetrak.com.mx/",
+    "slug": "transformadores-zetrak",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Transformadores Zetrak",
+        "city": "Polotitlán, Estado de México",
+        "country": "Mexico",
+        "region": "North America",
+        "url": "https://zetrak.com.mx/",
+        "products": [
+          "DT",
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:transformadores-zetrak:polotitlan-estado-de-mexico",
+        "brand_slug": "transformadores-zetrak"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -3065,7 +3078,7 @@
     "sites": [
       {
         "name": "Comtrafo",
-        "city": "Joinville, SC",
+        "city": "Cornélio Procópio, PR",
         "country": "Brazil",
         "region": "Latin America",
         "url": "https://www.comtrafo.com.br",
@@ -3075,33 +3088,8 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:comtrafo:joinville-sc",
+        "facility_id": "fac:comtrafo:cornelio-procopio-pr",
         "brand_slug": "comtrafo"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Ilumatic Transformadores",
-    "url": "https://www.ilumatic.com.br/",
-    "slug": "ilumatic-transformadores",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Ilumatic Transformadores",
-        "city": "São Paulo, SP",
-        "country": "Brazil",
-        "region": "Latin America",
-        "url": "https://www.ilumatic.com.br/",
-        "products": [
-          "DT",
-          "DRY"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:ilumatic-transformadores:sao-paulo-sp",
-        "brand_slug": "ilumatic-transformadores"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -3157,14 +3145,14 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "ITB Transformadores",
+    "brand": "ITB Equipamentos Elétricos",
     "url": "https://www.itb.ind.br",
-    "slug": "itb-transformadores",
+    "slug": "itb-equipamentos-eletricos",
     "siteCount": 1,
     "sites": [
       {
-        "name": "ITB Transformadores",
-        "city": "São Paulo",
+        "name": "ITB Equipamentos Elétricos",
+        "city": "Birigui, SP",
         "country": "Brazil",
         "region": "Latin America",
         "url": "https://www.itb.ind.br",
@@ -3173,8 +3161,8 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:itb-transformadores:sao-paulo",
-        "brand_slug": "itb-transformadores"
+        "facility_id": "fac:itb-equipamentos-eletricos:birigui-sp",
+        "brand_slug": "itb-equipamentos-eletricos"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -3188,7 +3176,7 @@
     "sites": [
       {
         "name": "ITEL Transformadores",
-        "city": "Itatiba, SP",
+        "city": "Uberlândia, MG",
         "country": "Brazil",
         "region": "Latin America",
         "url": "https://www.iteltransformadores.com.br/",
@@ -3199,7 +3187,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:itel-transformadores:itatiba-sp",
+        "facility_id": "fac:itel-transformadores:uberlandia-mg",
         "brand_slug": "itel-transformadores"
       }
     ],
@@ -3250,31 +3238,6 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:luterma-transformadores:sao-paulo-sp",
         "brand_slug": "luterma-transformadores"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Magnetron Brasil",
-    "url": "https://www.magnetron.com.br/",
-    "slug": "magnetron-brasil",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Magnetron Brasil",
-        "city": "Curitiba, PR",
-        "country": "Brazil",
-        "region": "Latin America",
-        "url": "https://www.magnetron.com.br/",
-        "products": [
-          "DT",
-          "DRY"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:magnetron-brasil:curitiba-pr",
-        "brand_slug": "magnetron-brasil"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -3404,31 +3367,6 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Transformadores Itaipu",
-    "url": "https://www.transformadoresitaipu.com.br/",
-    "slug": "transformadores-itaipu",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Transformadores Itaipu",
-        "city": "Mococa, SP",
-        "country": "Brazil",
-        "region": "Latin America",
-        "url": "https://www.transformadoresitaipu.com.br/",
-        "products": [
-          "DT",
-          "PT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-itaipu:mococa-sp",
-        "brand_slug": "transformadores-itaipu"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
     "brand": "TSEA Energia",
     "url": "https://www.tseaenergia.com.br",
     "slug": "tsea-energia",
@@ -3461,7 +3399,7 @@
     "sites": [
       {
         "name": "Vale Transformadores",
-        "city": "São Paulo",
+        "city": "Blumenau, SC",
         "country": "Brazil",
         "region": "Latin America",
         "url": "https://valetransformadores.com.br",
@@ -3470,7 +3408,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:vale-transformadores:sao-paulo",
+        "facility_id": "fac:vale-transformadores:blumenau-sc",
         "brand_slug": "vale-transformadores"
       }
     ],
@@ -3509,7 +3447,7 @@
     "sites": [
       {
         "name": "WEG Equipamentos Elétricos",
-        "city": "Jaraguá do Sul / Blumenau, SC",
+        "city": "Jaraguá do Sul / Blumenau, SC + Gravataí, RS + Betim, MG",
         "country": "Brazil",
         "region": "Latin America",
         "url": "https://www.weg.net",
@@ -3520,7 +3458,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:weg-equipamentos-eletricos:jaragua-do-sul-blumenau-sc",
+        "facility_id": "fac:weg-equipamentos-eletricos:jaragua-do-sul-blumenau-sc-gravatai-rs-betim-mg",
         "brand_slug": "weg-equipamentos-eletricos"
       }
     ],
@@ -3560,17 +3498,18 @@
     "sites": [
       {
         "name": "ITAM – Indústria de Transformadores Amazonas Ltda.",
-        "city": "Manaus",
+        "city": "Manaus, AM",
         "country": "Brazil",
         "region": "Latin America",
         "url": "https://www.itam.com.br/",
         "products": [
           "PT",
-          "DT"
+          "DT",
+          "DRY"
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:itam-industria-de-transformadores-amazonas-ltda:manaus",
+        "facility_id": "fac:itam-industria-de-transformadores-amazonas-ltda:manaus-am",
         "brand_slug": "itam-industria-de-transformadores-amazonas-ltda"
       }
     ],
@@ -3609,7 +3548,7 @@
     "sites": [
       {
         "name": "Faraday",
-        "city": "Buenos Aires",
+        "city": "Quilmes Oeste, Buenos Aires Province",
         "country": "Argentina",
         "region": "Latin America",
         "url": "http://faradaysa.com.ar",
@@ -3619,33 +3558,8 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:faraday:buenos-aires",
+        "facility_id": "fac:faraday:quilmes-oeste-buenos-aires-province",
         "brand_slug": "faraday"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Faraday Transformadores",
-    "url": "https://www.faraday.com.ar/",
-    "slug": "faraday-transformadores",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Faraday Transformadores",
-        "city": "Buenos Aires",
-        "country": "Argentina",
-        "region": "Latin America",
-        "url": "https://www.faraday.com.ar/",
-        "products": [
-          "DT",
-          "DRY"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:faraday-transformadores:buenos-aires",
-        "brand_slug": "faraday-transformadores"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -3659,16 +3573,19 @@
     "sites": [
       {
         "name": "Fohama Electromecánica",
-        "city": "Buenos Aires",
+        "city": "Buenos Aires (CABA)",
         "country": "Argentina",
         "region": "Latin America",
         "url": "https://fohama.com.ar",
         "products": [
-          "DT"
+          "PT",
+          "DT",
+          "DRY",
+          "SR"
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:fohama-electromecanica:buenos-aires",
+        "facility_id": "fac:fohama-electromecanica:buenos-aires-caba",
         "brand_slug": "fohama-electromecanica"
       }
     ],
@@ -3683,7 +3600,7 @@
     "sites": [
       {
         "name": "INELPA Transformadores",
-        "city": "Buenos Aires",
+        "city": "Rafaela, Santa Fe",
         "country": "Argentina",
         "region": "Latin America",
         "url": "https://www.inelpa.com.ar",
@@ -3692,7 +3609,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:inelpa-transformadores:buenos-aires",
+        "facility_id": "fac:inelpa-transformadores:rafaela-santa-fe",
         "brand_slug": "inelpa-transformadores"
       }
     ],
@@ -3756,7 +3673,7 @@
     "sites": [
       {
         "name": "Tadeo Czerweny",
-        "city": "Villa Gobernador Gálvez, Santa Fe",
+        "city": "Gálvez, Santa Fe",
         "country": "Argentina",
         "region": "Latin America",
         "url": "https://www.tadeoczerweny.com",
@@ -3766,7 +3683,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:tadeo-czerweny:villa-gobernador-galvez-santa-fe",
+        "facility_id": "fac:tadeo-czerweny:galvez-santa-fe",
         "brand_slug": "tadeo-czerweny"
       }
     ],
@@ -3781,7 +3698,7 @@
     "sites": [
       {
         "name": "Tecnoelectro",
-        "city": "Buenos Aires",
+        "city": "Carrodilla, Mendoza",
         "country": "Argentina",
         "region": "Latin America",
         "url": "https://tecno-electro.com",
@@ -3790,7 +3707,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:tecnoelectro:buenos-aires",
+        "facility_id": "fac:tecnoelectro:carrodilla-mendoza",
         "brand_slug": "tecnoelectro"
       }
     ],
@@ -3805,7 +3722,7 @@
     "sites": [
       {
         "name": "Trafomen",
-        "city": "Buenos Aires",
+        "city": "Maipú, Mendoza",
         "country": "Argentina",
         "region": "Latin America",
         "url": "https://trafomen.com.ar",
@@ -3814,7 +3731,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:trafomen:buenos-aires",
+        "facility_id": "fac:trafomen:maipu-mendoza",
         "brand_slug": "trafomen"
       }
     ],
@@ -3822,74 +3739,24 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Transformadores Miron",
-    "url": "https://www.transformadormiron.com.ar",
-    "slug": "transformadores-miron",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Transformadores Miron",
-        "city": "Buenos Aires",
-        "country": "Argentina",
-        "region": "Latin America",
-        "url": "https://www.transformadormiron.com.ar",
-        "products": [
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-miron:buenos-aires",
-        "brand_slug": "transformadores-miron"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Transformadores Tadeo Czerweny S.A.",
-    "url": "https://www.tadeoczerweny.com.ar/",
-    "slug": "transformadores-tadeo-czerweny-s-a",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Transformadores Tadeo Czerweny S.A.",
-        "city": "Gálvez, Santa Fe",
-        "country": "Argentina",
-        "region": "Latin America",
-        "url": "https://www.tadeoczerweny.com.ar/",
-        "products": [
-          "PT",
-          "DT",
-          "SR"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-tadeo-czerweny-s-a:galvez-santa-fe",
-        "brand_slug": "transformadores-tadeo-czerweny-s-a"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
     "brand": "TTE (Tubos Trans Electric)",
-    "url": "http://www.tte.com.ar/web2022/portugues/infraestructura_ferreyra.php",
+    "url": "http://www.tte.com.ar/",
     "slug": "tte-tubos-trans-electric",
     "siteCount": 1,
     "sites": [
       {
         "name": "TTE (Tubos Trans Electric)",
-        "city": "Buenos Aires",
+        "city": "Córdoba (Planta Ferreyra)",
         "country": "Argentina",
         "region": "Latin America",
-        "url": "http://www.tte.com.ar/web2022/portugues/infraestructura_ferreyra.php",
+        "url": "http://www.tte.com.ar/",
         "products": [
           "PT",
           "DT"
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:tte-tubos-trans-electric:buenos-aires",
+        "facility_id": "fac:tte-tubos-trans-electric:cordoba-planta-ferreyra",
         "brand_slug": "tte-tubos-trans-electric"
       }
     ],
@@ -3932,11 +3799,40 @@
         "country": "Argentina",
         "region": "Latin America",
         "url": "https://miron.com.ar",
-        "products": [],
+        "products": [
+          "PT",
+          "DT",
+          "DRY"
+        ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:miron:general-rodriguez",
         "brand_slug": "miron"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Mayo Transformadores",
+    "url": "https://gcmayo.com/",
+    "slug": "mayo-transformadores",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Mayo Transformadores",
+        "city": "Rosario, Santa Fe + Villa María / Córdoba",
+        "country": "Argentina",
+        "region": "Latin America",
+        "url": "https://gcmayo.com/",
+        "products": [
+          "DT",
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:mayo-transformadores:rosario-santa-fe-villa-maria-cordoba",
+        "brand_slug": "mayo-transformadores"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -3974,7 +3870,7 @@
     "sites": [
       {
         "name": "EIS Energy",
-        "city": "Colombia",
+        "city": "Funza, Cundinamarca",
         "country": "Colombia",
         "region": "Latin America",
         "url": "https://www.eisenergy.com.co",
@@ -3983,7 +3879,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:eis-energy:colombia",
+        "facility_id": "fac:eis-energy:funza-cundinamarca",
         "brand_slug": "eis-energy"
       }
     ],
@@ -4024,7 +3920,7 @@
     "sites": [
       {
         "name": "RYMEL Ingeniería Eléctrica",
-        "city": "Medellín, Antioquia",
+        "city": "Copacabana, Antioquia",
         "country": "Colombia",
         "region": "Latin America",
         "url": "https://rymel.com.co",
@@ -4035,7 +3931,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:rymel-ingenieria-electrica:medellin-antioquia",
+        "facility_id": "fac:rymel-ingenieria-electrica:copacabana-antioquia",
         "brand_slug": "rymel-ingenieria-electrica"
       }
     ],
@@ -4043,13 +3939,13 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Siemens Energy (Tenjo)",
+    "brand": "Omterra Colombia (Tenjo; formerly Siemens Energy)",
     "url": "https://www.siemens-energy.com/co/es.html",
-    "slug": "siemens-energy-tenjo",
+    "slug": "omterra-colombia-tenjo-formerly-siemens-energy",
     "siteCount": 1,
     "sites": [
       {
-        "name": "Siemens Energy (Tenjo)",
+        "name": "Omterra Colombia (Tenjo; formerly Siemens Energy)",
         "city": "Tenjo",
         "country": "Colombia",
         "region": "Latin America",
@@ -4059,22 +3955,22 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:siemens-energy-tenjo:tenjo",
-        "brand_slug": "siemens-energy-tenjo"
+        "facility_id": "fac:omterra-colombia-tenjo-formerly-siemens-energy:tenjo",
+        "brand_slug": "omterra-colombia-tenjo-formerly-siemens-energy"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Tesla Transformadores",
+    "brand": "Nacional de Transformadores S.A.S. (Tesla)",
     "url": "https://tesla.com.co",
-    "slug": "tesla-transformadores",
+    "slug": "nacional-de-transformadores-s-a-s-tesla",
     "siteCount": 1,
     "sites": [
       {
-        "name": "Tesla Transformadores",
-        "city": "Colombia",
+        "name": "Nacional de Transformadores S.A.S. (Tesla)",
+        "city": "Funza (Siberia), Cundinamarca",
         "country": "Colombia",
         "region": "Latin America",
         "url": "https://tesla.com.co",
@@ -4083,8 +3979,33 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:tesla-transformadores:colombia",
-        "brand_slug": "tesla-transformadores"
+        "facility_id": "fac:nacional-de-transformadores-s-a-s-tesla:funza-siberia-cundinamarca",
+        "brand_slug": "nacional-de-transformadores-s-a-s-tesla"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "FYR Ingenieros S.A.C. (Transformadores)",
+    "url": "https://www.fyringenieros.com/",
+    "slug": "fyr-ingenieros-s-a-c-transformadores",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "FYR Ingenieros S.A.C. (Transformadores)",
+        "city": "Bogotá",
+        "country": "Colombia",
+        "region": "Latin America",
+        "url": "https://www.fyringenieros.com/",
+        "products": [
+          "DT",
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:fyr-ingenieros-s-a-c-transformadores:bogota",
+        "brand_slug": "fyr-ingenieros-s-a-c-transformadores"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -4124,7 +4045,7 @@
     "sites": [
       {
         "name": "Transformadores CH",
-        "city": "Santiago",
+        "city": "Colina, Santiago",
         "country": "Chile",
         "region": "Latin America",
         "url": "https://www.transformadores.cl",
@@ -4134,7 +4055,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-ch:santiago",
+        "facility_id": "fac:transformadores-ch:colina-santiago",
         "brand_slug": "transformadores-ch"
       }
     ],
@@ -4142,14 +4063,14 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Transformadores Tusan (CGE)",
+    "brand": "Transformadores Tusan",
     "url": "https://tusan.cl",
-    "slug": "transformadores-tusan-cge",
+    "slug": "transformadores-tusan",
     "siteCount": 1,
     "sites": [
       {
-        "name": "Transformadores Tusan (CGE)",
-        "city": "San Bernardo, Santiago",
+        "name": "Transformadores Tusan",
+        "city": "Estación Central, Santiago",
         "country": "Chile",
         "region": "Latin America",
         "url": "https://tusan.cl",
@@ -4160,56 +4081,8 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-tusan-cge:san-bernardo-santiago",
-        "brand_slug": "transformadores-tusan-cge"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Transformadores CH Ltda",
-    "url": "http://www.transfoch.cl/",
-    "slug": "transformadores-ch-ltda",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Transformadores CH Ltda",
-        "city": "Quilicura, Santiago",
-        "country": "Chile",
-        "region": "Latin America",
-        "url": "http://www.transfoch.cl/",
-        "products": [
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-ch-ltda:quilicura-santiago",
-        "brand_slug": "transformadores-ch-ltda"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Transformadores Transmat Ltda",
-    "url": "http://www.transmat.cl/",
-    "slug": "transformadores-transmat-ltda",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Transformadores Transmat Ltda",
-        "city": "Concepcion, Biobio",
-        "country": "Chile",
-        "region": "Latin America",
-        "url": "http://www.transmat.cl/",
-        "products": [
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-transmat-ltda:concepcion-biobio",
-        "brand_slug": "transformadores-transmat-ltda"
+        "facility_id": "fac:transformadores-tusan:estacion-central-santiago",
+        "brand_slug": "transformadores-tusan"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -4235,30 +4108,6 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:weg-chile-planta-transformadores:lampa-santiago",
         "brand_slug": "weg-chile-planta-transformadores"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Inelco Transformadores",
-    "url": "http://www.inelco.cl/",
-    "slug": "inelco-transformadores",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Inelco Transformadores",
-        "city": "Macul, Santiago",
-        "country": "Chile",
-        "region": "Latin America",
-        "url": "http://www.inelco.cl/",
-        "products": [
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:inelco-transformadores:macul-santiago",
-        "brand_slug": "inelco-transformadores"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -4338,55 +4187,6 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Promelsa",
-    "url": "https://www.promelsa.com.pe",
-    "slug": "promelsa",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Promelsa",
-        "city": "Lima",
-        "country": "Peru",
-        "region": "Latin America",
-        "url": "https://www.promelsa.com.pe",
-        "products": [
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:promelsa:lima",
-        "brand_slug": "promelsa"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "FYR Ingenieros S.A.C. (Transformadores)",
-    "url": "https://www.fyringenieros.com/",
-    "slug": "fyr-ingenieros-s-a-c-transformadores",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "FYR Ingenieros S.A.C. (Transformadores)",
-        "city": "Ate, Lima",
-        "country": "Peru",
-        "region": "Latin America",
-        "url": "https://www.fyringenieros.com/",
-        "products": [
-          "DT",
-          "DRY"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:fyr-ingenieros-s-a-c-transformadores:ate-lima",
-        "brand_slug": "fyr-ingenieros-s-a-c-transformadores"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
     "brand": "Transformadores y Servicios S.A.C. (TRANSERSAC)",
     "url": "http://www.transersac.com.pe/",
     "slug": "transformadores-y-servicios-s-a-c-transersac",
@@ -4442,14 +4242,17 @@
     "sites": [
       {
         "name": "ITESA",
-        "city": "—",
+        "city": "Lima",
         "country": "Peru",
         "region": "Latin America",
         "url": "https://www.itesa.com.pe",
-        "products": [],
+        "products": [
+          "PT",
+          "DT"
+        ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:itesa:",
+        "facility_id": "fac:itesa:lima",
         "brand_slug": "itesa"
       }
     ],
@@ -4464,15 +4267,42 @@
     "sites": [
       {
         "name": "CEA Compañía Electro Andina",
-        "city": "—",
+        "city": "Los Olivos, Lima",
         "country": "Peru",
         "region": "Latin America",
         "url": "https://cea.com.pe",
-        "products": [],
+        "products": [
+          "DT",
+          "IT"
+        ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:cea-compania-electro-andina:",
+        "facility_id": "fac:cea-compania-electro-andina:los-olivos-lima",
         "brand_slug": "cea-compania-electro-andina"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "CDA Ingenieros",
+    "url": "https://cda-ingenieros.com",
+    "slug": "cda-ingenieros",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "CDA Ingenieros",
+        "city": "Lima",
+        "country": "Peru",
+        "region": "Latin America",
+        "url": "https://cda-ingenieros.com",
+        "products": [
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:cda-ingenieros:lima",
+        "brand_slug": "cda-ingenieros"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -4510,7 +4340,7 @@
     "sites": [
       {
         "name": "Corpoteca (TECA)",
-        "city": "Venezuela",
+        "city": "Ciudad Ojeda, Zulia",
         "country": "Venezuela",
         "region": "Latin America",
         "url": "https://corpoteca.com",
@@ -4519,33 +4349,8 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:corpoteca-teca:venezuela",
+        "facility_id": "fac:corpoteca-teca:ciudad-ojeda-zulia",
         "brand_slug": "corpoteca-teca"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Grupo TEMI",
-    "url": "https://www.grupotemi.com",
-    "slug": "grupo-temi",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Grupo TEMI",
-        "city": "Valencia",
-        "country": "Venezuela",
-        "region": "Latin America",
-        "url": "https://www.grupotemi.com",
-        "products": [
-          "PT",
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:grupo-temi:valencia",
-        "brand_slug": "grupo-temi"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -4729,7 +4534,7 @@
     "sites": [
       {
         "name": "Moretran",
-        "city": "Ecuador",
+        "city": "Guayaquil (Pascuales)",
         "country": "Ecuador",
         "region": "Latin America",
         "url": "https://www.moretran.ec",
@@ -4738,7 +4543,7 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:moretran:ecuador",
+        "facility_id": "fac:moretran:guayaquil-pascuales",
         "brand_slug": "moretran"
       }
     ],
@@ -4764,31 +4569,6 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:rvr-transformadores:quito",
         "brand_slug": "rvr-transformadores"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Transformadores Ecuatorianos S.A. (TRANSELEC Ecuador)",
-    "url": "http://www.transelec.com.ec/",
-    "slug": "transformadores-ecuatorianos-s-a-transelec-ecuador",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Transformadores Ecuatorianos S.A. (TRANSELEC Ecuador)",
-        "city": "Guayaquil, Guayas",
-        "country": "Ecuador",
-        "region": "Latin America",
-        "url": "http://www.transelec.com.ec/",
-        "products": [
-          "DT",
-          "PT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-ecuatorianos-s-a-transelec-ecuador:guayaquil-guayas",
-        "brand_slug": "transformadores-ecuatorianos-s-a-transelec-ecuador"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -4861,30 +4641,6 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:inelectrica-cia-ltda-transformadores:quito",
         "brand_slug": "inelectrica-cia-ltda-transformadores"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "CDA Ingenieros",
-    "url": "https://cda-ingenieros.com",
-    "slug": "cda-ingenieros",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "CDA Ingenieros",
-        "city": "Bolivia",
-        "country": "Bolivia",
-        "region": "Latin America",
-        "url": "https://cda-ingenieros.com",
-        "products": [
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:cda-ingenieros:bolivia",
-        "brand_slug": "cda-ingenieros"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -4987,30 +4743,6 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Kinko Transformadores (Uruguay)",
-    "url": "http://www.kinko.com.uy/",
-    "slug": "kinko-transformadores-uruguay",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Kinko Transformadores (Uruguay)",
-        "city": "Montevideo",
-        "country": "Uruguay",
-        "region": "Latin America",
-        "url": "http://www.kinko.com.uy/",
-        "products": [
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:kinko-transformadores-uruguay:montevideo",
-        "brand_slug": "kinko-transformadores-uruguay"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
     "brand": "Urutransfo S.A.",
     "url": "http://www.urutransfo.com.uy/",
     "slug": "urutransfo-s-a",
@@ -5059,14 +4791,14 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Transformadores Paraguay S.A. (TRAFOPAR)",
+    "brand": "Transformadores Paraguayos S.A. (TRAFOPAR)",
     "url": "http://www.trafopar.com.py/",
-    "slug": "transformadores-paraguay-s-a-trafopar",
+    "slug": "transformadores-paraguayos-s-a-trafopar",
     "siteCount": 1,
     "sites": [
       {
-        "name": "Transformadores Paraguay S.A. (TRAFOPAR)",
-        "city": "Asuncion / Fernando de la Mora",
+        "name": "Transformadores Paraguayos S.A. (TRAFOPAR)",
+        "city": "Fernando de la Mora + Ciudad del Este",
         "country": "Paraguay",
         "region": "Latin America",
         "url": "http://www.trafopar.com.py/",
@@ -5076,8 +4808,8 @@
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:transformadores-paraguay-s-a-trafopar:asuncion-fernando-de-la-mora",
-        "brand_slug": "transformadores-paraguay-s-a-trafopar"
+        "facility_id": "fac:transformadores-paraguayos-s-a-trafopar:fernando-de-la-mora-ciudad-del-este",
+        "brand_slug": "transformadores-paraguayos-s-a-trafopar"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -5132,30 +4864,6 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Record Electric S.A.E.C.A. (Division Transformadores)",
-    "url": "https://www.recordelectric.com/",
-    "slug": "record-electric-s-a-e-c-a-division-transformadores",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Record Electric S.A.E.C.A. (Division Transformadores)",
-        "city": "Asuncion",
-        "country": "Paraguay",
-        "region": "Latin America",
-        "url": "https://www.recordelectric.com/",
-        "products": [
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:record-electric-s-a-e-c-a-division-transformadores:asuncion",
-        "brand_slug": "record-electric-s-a-e-c-a-division-transformadores"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
     "brand": "Trafosur",
     "url": "https://www.trafosur.com.py",
     "slug": "trafosur",
@@ -5163,40 +4871,18 @@
     "sites": [
       {
         "name": "Trafosur",
-        "city": "—",
+        "city": "Asunción",
         "country": "Paraguay",
         "region": "Latin America",
         "url": "https://www.trafosur.com.py",
-        "products": [],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:trafosur:",
-        "brand_slug": "trafosur"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "ELECSA",
-    "url": "https://www.elecsa.com.gt/",
-    "slug": "elecsa",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "ELECSA",
-        "city": "Mixco, Guatemala City",
-        "country": "Guatemala",
-        "region": "Latin America",
-        "url": "https://www.elecsa.com.gt/",
         "products": [
           "DT",
           "DRY"
         ],
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:elecsa:mixco-guatemala-city",
-        "brand_slug": "elecsa"
+        "facility_id": "fac:trafosur:asuncion",
+        "brand_slug": "trafosur"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",

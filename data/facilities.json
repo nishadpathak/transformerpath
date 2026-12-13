@@ -1,7 +1,7 @@
 {
   "$schema": "https://transformerpath.com/facilities.schema.json",
-  "generated_at": "2026-12-11T12:41:40.828Z",
-  "count": 1130,
+  "generated_at": "2026-12-12T08:16:17.690Z",
+  "count": 1119,
   "public_count": 35,
   "note": "count = every explicit plant record (census city or sourced). public_count = plants with sourced evidence, counted once per city and country inside a company group. A sister-company copy of the same plant is not counted again. HQ-clone facilities are not created.",
   "facilities": [
@@ -3927,12 +3927,12 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:cda-ingenieros:bolivia",
+      "id": "fac:cda-ingenieros:lima",
       "company_id": "cmp:cda-ingenieros",
       "company_name": "CDA Ingenieros",
       "facility_name": "CDA Ingenieros",
-      "city": "Bolivia",
-      "country": "Bolivia",
+      "city": "Lima",
+      "country": "Peru",
       "region": "Latin America",
       "status": "UNCLEAR",
       "claim_type": "",
@@ -3957,11 +3957,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:cea-compania-electro-andina:peru",
+      "id": "fac:cea-compania-electro-andina:los-olivos",
       "company_id": "cmp:cea-compania-electro-andina",
       "company_name": "CEA Compañía Electro Andina",
       "facility_name": "CEA Compañía Electro Andina",
-      "city": "—",
+      "city": "Los Olivos, Lima",
       "country": "Peru",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -3969,7 +3969,10 @@
       "produces": "",
       "public_count": false,
       "capabilities": {
-        "transformer_types": [],
+        "transformer_types": [
+          "TR_DISTRIBUTION",
+          "IT"
+        ],
         "max_voltage_kv": null,
         "max_mva": null,
         "annual_mva_capacity": null,
@@ -4642,11 +4645,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:comtrafo:joinville",
+      "id": "fac:comtrafo:cornelio-procopio",
       "company_id": "cmp:comtrafo",
       "company_name": "Comtrafo",
       "facility_name": "Comtrafo",
-      "city": "Joinville, SC",
+      "city": "Cornélio Procópio, PR",
       "country": "Brazil",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -4765,11 +4768,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:corpoteca-teca:venezuela",
+      "id": "fac:corpoteca-teca:ciudad-ojeda",
       "company_id": "cmp:corpoteca-teca",
       "company_name": "Corpoteca (TECA)",
       "facility_name": "Corpoteca (TECA)",
-      "city": "Venezuela",
+      "city": "Ciudad Ojeda, Zulia",
       "country": "Venezuela",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -5410,11 +5413,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:deemsa:estado-de-mexico",
+      "id": "fac:deemsa:atizapan-de-zaragoza",
       "company_id": "cmp:deemsa",
       "company_name": "DEEMSA",
       "facility_name": "DEEMSA",
-      "city": "Estado de México",
+      "city": "Atizapán de Zaragoza, Estado de México",
       "country": "Mexico",
       "region": "North America",
       "status": "UNCLEAR",
@@ -6447,11 +6450,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:eis-energy:colombia",
+      "id": "fac:eis-energy:funza",
       "company_id": "cmp:eis-energy",
       "company_name": "EIS Energy",
       "facility_name": "EIS Energy",
-      "city": "Colombia",
+      "city": "Funza, Cundinamarca",
       "country": "Colombia",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -6567,37 +6570,6 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.elpowertech.com",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:elecsa:mixco",
-      "company_id": "cmp:elecsa",
-      "company_name": "ELECSA",
-      "facility_name": "ELECSA",
-      "city": "Mixco, Guatemala City",
-      "country": "Guatemala",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION",
-          "TR_DRY_CAST"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.elecsa.com.gt/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -9329,11 +9301,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:faraday:buenos-aires",
+      "id": "fac:faraday:quilmes-oeste",
       "company_id": "cmp:faraday",
       "company_name": "Faraday",
       "facility_name": "Faraday",
-      "city": "Buenos Aires",
+      "city": "Quilmes Oeste, Buenos Aires Province",
       "country": "Argentina",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -9356,37 +9328,6 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "http://faradaysa.com.ar",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:faraday-transformadores:buenos-aires",
-      "company_id": "cmp:faraday-transformadores",
-      "company_name": "Faraday Transformadores",
-      "facility_name": "Faraday Transformadores",
-      "city": "Buenos Aires",
-      "country": "Argentina",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION",
-          "TR_DRY_CAST"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.faraday.com.ar/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -9666,11 +9607,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:fohama-electromecanica:buenos-aires",
+      "id": "fac:fohama-electromecanica:buenos-aires-caba",
       "company_id": "cmp:fohama-electromecanica",
       "company_name": "Fohama Electromecánica",
       "facility_name": "Fohama Electromecánica",
-      "city": "Buenos Aires",
+      "city": "Buenos Aires (CABA)",
       "country": "Argentina",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -9679,7 +9620,10 @@
       "public_count": false,
       "capabilities": {
         "transformer_types": [
-          "TR_DISTRIBUTION"
+          "TR_POWER",
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST",
+          "SR"
         ],
         "max_voltage_kv": null,
         "max_mva": null,
@@ -9976,12 +9920,12 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:fyr-ingenieros-s-a-c-transformadores:ate",
+      "id": "fac:fyr-ingenieros-s-a-c-transformadores:bogota",
       "company_id": "cmp:fyr-ingenieros-s-a-c-transformadores",
       "company_name": "FYR Ingenieros S.A.C. (Transformadores)",
       "facility_name": "FYR Ingenieros S.A.C. (Transformadores)",
-      "city": "Ate, Lima",
-      "country": "Peru",
+      "city": "Bogotá",
+      "country": "Colombia",
       "region": "Latin America",
       "status": "UNCLEAR",
       "claim_type": "",
@@ -10723,11 +10667,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:grupo-edmar:guadalajara",
+      "id": "fac:grupo-edmar:irapuato",
       "company_id": "cmp:grupo-edmar",
       "company_name": "Grupo Edmar",
       "facility_name": "Grupo Edmar",
-      "city": "Guadalajara, Jalisco",
+      "city": "Irapuato, Guanajuato",
       "country": "Mexico",
       "region": "North America",
       "status": "UNCLEAR",
@@ -10750,37 +10694,6 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.grupoedmar.com/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:grupo-temi:valencia",
-      "company_id": "cmp:grupo-temi",
-      "company_name": "Grupo TEMI",
-      "facility_name": "Grupo TEMI",
-      "city": "Valencia",
-      "country": "Venezuela",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_POWER",
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.grupotemi.com",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -11255,6 +11168,66 @@
         "produces": ""
       },
       "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://americas.hammondpowersolutions.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:hammond-power-solutions:monterrey",
+      "company_id": "cmp:hammond-power-solutions",
+      "company_name": "Hammond Power Solutions",
+      "facility_name": "Hammond Power Solutions (Monterrey)",
+      "city": "Monterrey, Nuevo León",
+      "country": "Mexico",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DRY_CAST"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://americas.hammondpowersolutions.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:hammond-power-solutions-monterrey:monterrey",
+      "company_id": "cmp:hammond-power-solutions-monterrey",
+      "company_name": "Hammond Power Solutions (Monterrey)",
+      "facility_name": "Hammond Power Solutions (Monterrey) — Monterrey, Nuevo León",
+      "city": "Monterrey, Nuevo León",
+      "country": "Mexico",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DRY_CAST"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
       "source_url": "https://americas.hammondpowersolutions.com/",
       "last_checked": "2026-08-28",
@@ -12238,8 +12211,8 @@
       "id": "fac:hitachi-energy-brasil:guarulhos",
       "company_id": "cmp:hitachi-energy-brasil",
       "company_name": "Hitachi Energy Brasil",
-      "facility_name": "Hitachi Energy Brasil — Guarulhos, SP",
-      "city": "Guarulhos, SP",
+      "facility_name": "Hitachi Energy Brasil — Guarulhos, SP + Blumenau, SC",
+      "city": "Guarulhos, SP + Blumenau, SC",
       "country": "Brazil",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -12303,11 +12276,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:hitachi-energy-colombia:bogota",
+      "id": "fac:hitachi-energy-colombia:dosquebradas",
       "company_id": "cmp:hitachi-energy-colombia",
       "company_name": "Hitachi Energy Colombia",
-      "facility_name": "Hitachi Energy Colombia — Bogotá",
-      "city": "Bogotá",
+      "facility_name": "Hitachi Energy Colombia — Dosquebradas, Risaralda + Bogotá",
+      "city": "Dosquebradas, Risaralda + Bogotá",
       "country": "Colombia",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -12516,6 +12489,40 @@
       "capabilities": {
         "transformer_types": [
           "TR_POWER",
+          "TR_DISTRIBUTION",
+          "TR_POWER",
+          "TR_POWER_HVDC",
+          "TR_GSU",
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.hitachienergy.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:hitachi-energy-reynosa:reynosa",
+      "company_id": "cmp:hitachi-energy-reynosa",
+      "company_name": "Hitachi Energy Reynosa",
+      "facility_name": "Hitachi Energy Reynosa — Reynosa, Tamaulipas",
+      "city": "Reynosa, Tamaulipas",
+      "country": "Mexico",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
           "TR_DISTRIBUTION",
           "TR_POWER",
           "TR_POWER_HVDC",
@@ -12800,7 +12807,7 @@
       "company_id": "cmp:hitachi-energy-usa",
       "company_name": "Hitachi Energy USA",
       "facility_name": "Hitachi Energy Brasil",
-      "city": "Guarulhos, SP",
+      "city": "Guarulhos, SP + Blumenau, SC",
       "country": "Brazil",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -12856,11 +12863,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:hitachi-energy-usa:bogota",
+      "id": "fac:hitachi-energy-usa:dosquebradas",
       "company_id": "cmp:hitachi-energy-usa",
       "company_name": "Hitachi Energy USA",
       "facility_name": "Hitachi Energy Colombia",
-      "city": "Bogotá",
+      "city": "Dosquebradas, Risaralda + Bogotá",
       "country": "Colombia",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -12991,6 +12998,36 @@
       "capabilities": {
         "transformer_types": [
           "TR_POWER",
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.hitachienergy.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:hitachi-energy-usa:reynosa",
+      "company_id": "cmp:hitachi-energy-usa",
+      "company_name": "Hitachi Energy USA",
+      "facility_name": "Hitachi Energy Reynosa",
+      "city": "Reynosa, Tamaulipas",
+      "country": "Mexico",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
           "TR_DISTRIBUTION"
         ],
         "max_voltage_kv": null,
@@ -13896,37 +13933,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:ilumatic-transformadores:sao-paulo",
-      "company_id": "cmp:ilumatic-transformadores",
-      "company_name": "Ilumatic Transformadores",
-      "facility_name": "Ilumatic Transformadores",
-      "city": "São Paulo, SP",
-      "country": "Brazil",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION",
-          "TR_DRY_CAST"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.ilumatic.com.br/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:imefo-trasformatori:milano",
       "company_id": "cmp:imefo-trasformatori",
       "company_name": "IMEFO Trasformatori",
@@ -14360,36 +14366,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:inelco-transformadores:macul",
-      "company_id": "cmp:inelco-transformadores",
-      "company_name": "Inelco Transformadores",
-      "facility_name": "Inelco Transformadores",
-      "city": "Macul, Santiago",
-      "country": "Chile",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "http://www.inelco.cl/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:inelectrica-cia-ltda-transformadores:quito",
       "company_id": "cmp:inelectrica-cia-ltda-transformadores",
       "company_name": "Inelectrica Cia. Ltda. (Transformadores)",
@@ -14420,11 +14396,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:inelpa-transformadores:buenos-aires",
+      "id": "fac:inelpa-transformadores:rafaela",
       "company_id": "cmp:inelpa-transformadores",
       "company_name": "INELPA Transformadores",
       "facility_name": "INELPA Transformadores",
-      "city": "Buenos Aires",
+      "city": "Rafaela, Santa Fe",
       "country": "Argentina",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -14701,7 +14677,7 @@
       "company_id": "cmp:itam-industria-de-transformadores-amazonas-ltda",
       "company_name": "ITAM – Indústria de Transformadores Amazonas Ltda.",
       "facility_name": "ITAM – Indústria de Transformadores Amazonas Ltda.",
-      "city": "Manaus",
+      "city": "Manaus, AM",
       "country": "Brazil",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -14711,7 +14687,8 @@
       "capabilities": {
         "transformer_types": [
           "TR_POWER",
-          "TR_DISTRIBUTION"
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
         ],
         "max_voltage_kv": null,
         "max_mva": null,
@@ -14728,11 +14705,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:itb-transformadores:sao-paulo",
-      "company_id": "cmp:itb-transformadores",
-      "company_name": "ITB Transformadores",
-      "facility_name": "ITB Transformadores",
-      "city": "São Paulo",
+      "id": "fac:itb-equipamentos-eletricos:birigui",
+      "company_id": "cmp:itb-equipamentos-eletricos",
+      "company_name": "ITB Equipamentos Elétricos",
+      "facility_name": "ITB Equipamentos Elétricos",
+      "city": "Birigui, SP",
       "country": "Brazil",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -14758,11 +14735,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:itel-transformadores:itatiba",
+      "id": "fac:itel-transformadores:uberlandia",
       "company_id": "cmp:itel-transformadores",
       "company_name": "ITEL Transformadores",
       "facility_name": "ITEL Transformadores",
-      "city": "Itatiba, SP",
+      "city": "Uberlândia, MG",
       "country": "Brazil",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -14790,11 +14767,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:itesa:peru",
+      "id": "fac:itesa:lima",
       "company_id": "cmp:itesa",
       "company_name": "ITESA",
       "facility_name": "ITESA",
-      "city": "—",
+      "city": "Lima",
       "country": "Peru",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -14802,7 +14779,10 @@
       "produces": "",
       "public_count": false,
       "capabilities": {
-        "transformer_types": [],
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION"
+        ],
         "max_voltage_kv": null,
         "max_mva": null,
         "annual_mva_capacity": null,
@@ -16379,36 +16359,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:kinko-transformadores-uruguay:montevideo",
-      "company_id": "cmp:kinko-transformadores-uruguay",
-      "company_name": "Kinko Transformadores (Uruguay)",
-      "facility_name": "Kinko Transformadores (Uruguay)",
-      "city": "Montevideo",
-      "country": "Uruguay",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "http://www.kinko.com.uy/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:kiran-power-kprs:bengaluru",
       "company_id": "cmp:kiran-power-kprs",
       "company_name": "Kiran Power (KPRS)",
@@ -17588,37 +17538,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:magnetron-brasil:curitiba",
-      "company_id": "cmp:magnetron-brasil",
-      "company_name": "Magnetron Brasil",
-      "facility_name": "Magnetron Brasil",
-      "city": "Curitiba, PR",
-      "country": "Brazil",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION",
-          "TR_DRY_CAST"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.magnetron.com.br/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:magnus-transformadores:itupeva",
       "company_id": "cmp:magnus-transformadores",
       "company_name": "Magnus Transformadores",
@@ -18190,6 +18109,37 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.matlakse.co.za",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:mayo-transformadores:rosario",
+      "company_id": "cmp:mayo-transformadores",
+      "company_name": "Mayo Transformadores",
+      "facility_name": "Mayo Transformadores",
+      "city": "Rosario, Santa Fe + Villa María / Córdoba",
+      "country": "Argentina",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION",
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://gcmayo.com/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -19028,7 +18978,11 @@
       "produces": "",
       "public_count": false,
       "capabilities": {
-        "transformer_types": [],
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
+        ],
         "max_voltage_kv": null,
         "max_mva": null,
         "annual_mva_capacity": null,
@@ -19289,11 +19243,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:moretran:ecuador",
+      "id": "fac:moretran:guayaquil-pascuales",
       "company_id": "cmp:moretran",
       "company_name": "Moretran",
       "facility_name": "Moretran",
-      "city": "Ecuador",
+      "city": "Guayaquil (Pascuales)",
       "country": "Ecuador",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -19529,6 +19483,36 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.myerspowerproducts.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:nacional-de-transformadores-s-a-s-tesla:funza-siberia",
+      "company_id": "cmp:nacional-de-transformadores-s-a-s-tesla",
+      "company_name": "Nacional de Transformadores S.A.S. (Tesla)",
+      "facility_name": "Nacional de Transformadores S.A.S. (Tesla)",
+      "city": "Funza (Siberia), Cundinamarca",
+      "country": "Colombia",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://tesla.com.co",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -20293,6 +20277,103 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.omsantrafo.com.tr",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:omterra-brasil-formerly-siemens-energy:jundiai",
+      "company_id": "cmp:omterra-brasil-formerly-siemens-energy",
+      "company_name": "Omterra Brasil (formerly Siemens Energy)",
+      "facility_name": "Omterra Brasil (formerly Siemens Energy) — Jundiaí, SP",
+      "city": "Jundiaí, SP",
+      "country": "Brazil",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER",
+          "TR_POWER",
+          "TR_POWER_HVDC",
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.siemens-energy.com",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:omterra-colombia-tenjo-formerly-siemens-energy:tenjo",
+      "company_id": "cmp:omterra-colombia-tenjo-formerly-siemens-energy",
+      "company_name": "Omterra Colombia (Tenjo; formerly Siemens Energy)",
+      "facility_name": "Omterra Colombia (Tenjo; formerly Siemens Energy)",
+      "city": "Tenjo",
+      "country": "Colombia",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.siemens-energy.com/co/es.html",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:omterra-mexico-guanajuato-formerly-siemens-energy:guanajuato",
+      "company_id": "cmp:omterra-mexico-guanajuato-formerly-siemens-energy",
+      "company_name": "Omterra México (Guanajuato; formerly Siemens Energy)",
+      "facility_name": "Omterra México (Guanajuato; formerly Siemens Energy) — Guanajuato",
+      "city": "Guanajuato",
+      "country": "Mexico",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION",
+          "TR_POWER",
+          "TR_POWER_HVDC",
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.siemens-energy.com/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -21957,36 +22038,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:promelsa:lima",
-      "company_id": "cmp:promelsa",
-      "company_name": "Promelsa",
-      "facility_name": "Promelsa",
-      "city": "Lima",
-      "country": "Peru",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.promelsa.com.pe",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:prominsa:santo-domingo",
       "company_id": "cmp:prominsa",
       "company_name": "Prominsa",
@@ -22603,36 +22654,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:record-electric-s-a-e-c-a-division-transformadores:asuncion",
-      "company_id": "cmp:record-electric-s-a-e-c-a-division-transformadores",
-      "company_name": "Record Electric S.A.E.C.A. (Division Transformadores)",
-      "facility_name": "Record Electric S.A.E.C.A. (Division Transformadores)",
-      "city": "Asuncion",
-      "country": "Paraguay",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.recordelectric.com/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:reltech-transformers-zimbabwe:bulawayo",
       "company_id": "cmp:reltech-transformers-zimbabwe",
       "company_name": "Reltech Transformers Zimbabwe",
@@ -23209,11 +23230,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:rymel-ingenieria-electrica:medellin",
+      "id": "fac:rymel-ingenieria-electrica:copacabana",
       "company_id": "cmp:rymel-ingenieria-electrica",
       "company_name": "RYMEL Ingeniería Eléctrica",
       "facility_name": "RYMEL Ingeniería Eléctrica",
-      "city": "Medellín, Antioquia",
+      "city": "Copacabana, Antioquia",
       "country": "Colombia",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -25795,6 +25816,67 @@
       "confidence": "LIMITED"
     },
     {
+      "id": "fac:siemens-energy:jundiai",
+      "company_id": "cmp:siemens-energy",
+      "company_name": "Siemens Energy",
+      "facility_name": "Omterra Brasil (formerly Siemens Energy)",
+      "city": "Jundiaí, SP",
+      "country": "Brazil",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.siemens-energy.com",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:siemens-energy:guanajuato",
+      "company_id": "cmp:siemens-energy",
+      "company_name": "Siemens Energy",
+      "facility_name": "Omterra México (Guanajuato; formerly Siemens Energy)",
+      "city": "Guanajuato",
+      "country": "Mexico",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.siemens-energy.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
       "id": "fac:siemens-energy:munich",
       "company_id": "cmp:siemens-energy",
       "company_name": "Siemens Energy",
@@ -25876,37 +25958,6 @@
       "capabilities": {
         "transformer_types": [
           "TR_POWER"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.siemens-energy.com/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:siemens-energy:guanajuato",
-      "company_id": "cmp:siemens-energy",
-      "company_name": "Siemens Energy",
-      "facility_name": "Siemens Energy (Guanajuato)",
-      "city": "Guanajuato",
-      "country": "Mexico",
-      "region": "North America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_POWER",
-          "TR_DISTRIBUTION"
         ],
         "max_voltage_kv": null,
         "max_mva": null,
@@ -26013,36 +26064,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:siemens-energy:tenjo",
-      "company_id": "cmp:siemens-energy",
-      "company_name": "Siemens Energy",
-      "facility_name": "Siemens Energy (Tenjo)",
-      "city": "Tenjo",
-      "country": "Colombia",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_POWER"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.siemens-energy.com/co/es.html",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:siemens-energy:weiz",
       "company_id": "cmp:siemens-energy",
       "company_name": "Siemens Energy",
@@ -26050,36 +26071,6 @@
       "city": "Weiz, Styria",
       "country": "Austria",
       "region": "Europe",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_POWER"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.siemens-energy.com",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:siemens-energy:jundiai",
-      "company_id": "cmp:siemens-energy",
-      "company_name": "Siemens Energy",
-      "facility_name": "Siemens Energy Brasil",
-      "city": "Jundiaí, SP",
-      "country": "Brazil",
-      "region": "Latin America",
       "status": "UNCLEAR",
       "claim_type": "",
       "produces": "",
@@ -26227,40 +26218,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:siemens-energy-guanajuato:guanajuato",
-      "company_id": "cmp:siemens-energy-guanajuato",
-      "company_name": "Siemens Energy (Guanajuato)",
-      "facility_name": "Siemens Energy (Guanajuato) — Guanajuato",
-      "city": "Guanajuato",
-      "country": "Mexico",
-      "region": "North America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_POWER",
-          "TR_DISTRIBUTION",
-          "TR_POWER",
-          "TR_POWER_HVDC",
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "Company intelligence store (listed plant city)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.siemens-energy.com/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:siemens-energy-guangzhou:guangzhou",
       "company_id": "cmp:siemens-energy-guangzhou",
       "company_name": "Siemens Energy (Guangzhou)",
@@ -26334,39 +26291,6 @@
       "city": "Weiz, Styria",
       "country": "Austria",
       "region": "Europe",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_POWER",
-          "TR_POWER",
-          "TR_POWER_HVDC",
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "Company intelligence store (listed plant city)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.siemens-energy.com",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:siemens-energy-brasil:jundiai",
-      "company_id": "cmp:siemens-energy-brasil",
-      "company_name": "Siemens Energy Brasil",
-      "facility_name": "Siemens Energy Brasil — Jundiaí, SP",
-      "city": "Jundiaí, SP",
-      "country": "Brazil",
-      "region": "Latin America",
       "status": "UNCLEAR",
       "claim_type": "",
       "produces": "",
@@ -27743,11 +27667,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:tadeo-czerweny:villa-gobernador-galvez",
+      "id": "fac:tadeo-czerweny:galvez",
       "company_id": "cmp:tadeo-czerweny",
       "company_name": "Tadeo Czerweny",
       "facility_name": "Tadeo Czerweny",
-      "city": "Villa Gobernador Gálvez, Santa Fe",
+      "city": "Gálvez, Santa Fe",
       "country": "Argentina",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -28337,11 +28261,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:tecnoelectro:buenos-aires",
+      "id": "fac:tecnoelectro:carrodilla",
       "company_id": "cmp:tecnoelectro",
       "company_name": "Tecnoelectro",
       "facility_name": "Tecnoelectro",
-      "city": "Buenos Aires",
+      "city": "Carrodilla, Mendoza",
       "country": "Argentina",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -28674,36 +28598,6 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://the-rsgroup.com/tesar/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:tesla-transformadores:colombia",
-      "company_id": "cmp:tesla-transformadores",
-      "company_name": "Tesla Transformadores",
-      "facility_name": "Tesla Transformadores",
-      "city": "Colombia",
-      "country": "Colombia",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://tesla.com.co",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -29742,11 +29636,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:trafomen:buenos-aires",
+      "id": "fac:trafomen:maipu",
       "company_id": "cmp:trafomen",
       "company_name": "Trafomen",
       "facility_name": "Trafomen",
-      "city": "Buenos Aires",
+      "city": "Maipú, Mendoza",
       "country": "Argentina",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -29834,11 +29728,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:trafosur:paraguay",
+      "id": "fac:trafosur:asuncion",
       "company_id": "cmp:trafosur",
       "company_name": "Trafosur",
       "facility_name": "Trafosur",
-      "city": "—",
+      "city": "Asunción",
       "country": "Paraguay",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -29846,7 +29740,10 @@
       "produces": "",
       "public_count": false,
       "capabilities": {
-        "transformer_types": [],
+        "transformer_types": [
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
+        ],
         "max_voltage_kv": null,
         "max_mva": null,
         "annual_mva_capacity": null,
@@ -30254,11 +30151,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:transformadores-ch:santiago",
+      "id": "fac:transformadores-ch:colina",
       "company_id": "cmp:transformadores-ch",
       "company_name": "Transformadores CH",
       "facility_name": "Transformadores CH",
-      "city": "Santiago",
+      "city": "Colina, Santiago",
       "country": "Chile",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -30281,36 +30178,6 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.transformadores.cl",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:transformadores-ch-ltda:quilicura",
-      "company_id": "cmp:transformadores-ch-ltda",
-      "company_name": "Transformadores CH Ltda",
-      "facility_name": "Transformadores CH Ltda",
-      "city": "Quilicura, Santiago",
-      "country": "Chile",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "http://www.transfoch.cl/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -30342,6 +30209,36 @@
       "source_tier": "Tier C",
       "source_url": "http://www.transgua.com.gt/",
       "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:transformadores-del-cibao-srl:santiago-de-los-caballeros",
+      "company_id": "cmp:transformadores-del-cibao-srl",
+      "company_name": "Transformadores del Cibao SRL",
+      "facility_name": "Transformadores del Cibao SRL — Santiago de los Caballeros",
+      "city": "Santiago de los Caballeros",
+      "country": "Dominican Republic",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "",
+      "last_checked": "2026-08-15",
       "confidence": "LIMITED"
     },
     {
@@ -30432,37 +30329,6 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "http://www.transfodom.com/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:transformadores-ecuatorianos-s-a-transelec-ecuador:guayaquil",
-      "company_id": "cmp:transformadores-ecuatorianos-s-a-transelec-ecuador",
-      "company_name": "Transformadores Ecuatorianos S.A. (TRANSELEC Ecuador)",
-      "facility_name": "Transformadores Ecuatorianos S.A. (TRANSELEC Ecuador)",
-      "city": "Guayaquil, Guayas",
-      "country": "Ecuador",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION",
-          "TR_POWER"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "http://www.transelec.com.ec/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -30561,37 +30427,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:transformadores-itaipu:mococa",
-      "company_id": "cmp:transformadores-itaipu",
-      "company_name": "Transformadores Itaipu",
-      "facility_name": "Transformadores Itaipu",
-      "city": "Mococa, SP",
-      "country": "Brazil",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION",
-          "TR_POWER"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.transformadoresitaipu.com.br/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:transformadores-itaipu-s-a:hernandarias",
       "company_id": "cmp:transformadores-itaipu-s-a",
       "company_name": "Transformadores Itaipu S.A.",
@@ -30618,36 +30453,6 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "http://www.trafotaipu.com.py/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:transformadores-miron:buenos-aires",
-      "company_id": "cmp:transformadores-miron",
-      "company_name": "Transformadores Miron",
-      "facility_name": "Transformadores Miron",
-      "city": "Buenos Aires",
-      "country": "Argentina",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.transformadormiron.com.ar",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -30682,11 +30487,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:transformadores-paraguay-s-a-trafopar:asuncion-fernando-de-la-mora",
-      "company_id": "cmp:transformadores-paraguay-s-a-trafopar",
-      "company_name": "Transformadores Paraguay S.A. (TRAFOPAR)",
-      "facility_name": "Transformadores Paraguay S.A. (TRAFOPAR)",
-      "city": "Asuncion / Fernando de la Mora",
+      "id": "fac:transformadores-paraguayos-s-a-trafopar:fernando-de-la-mora-ciudad-del-este",
+      "company_id": "cmp:transformadores-paraguayos-s-a-trafopar",
+      "company_name": "Transformadores Paraguayos S.A. (TRAFOPAR)",
+      "facility_name": "Transformadores Paraguayos S.A. (TRAFOPAR)",
+      "city": "Fernando de la Mora + Ciudad del Este",
       "country": "Paraguay",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -30713,11 +30518,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:transformadores-rte:san-luis-potosi",
+      "id": "fac:transformadores-rte:zapopan",
       "company_id": "cmp:transformadores-rte",
       "company_name": "Transformadores RTE",
       "facility_name": "Transformadores RTE",
-      "city": "San Luis Potosí",
+      "city": "Zapopan, Jalisco",
       "country": "Mexico",
       "region": "North America",
       "status": "UNCLEAR",
@@ -30773,43 +30578,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:transformadores-tadeo-czerweny-s-a:galvez",
-      "company_id": "cmp:transformadores-tadeo-czerweny-s-a",
-      "company_name": "Transformadores Tadeo Czerweny S.A.",
-      "facility_name": "Transformadores Tadeo Czerweny S.A.",
-      "city": "Gálvez, Santa Fe",
-      "country": "Argentina",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_POWER",
-          "TR_DISTRIBUTION",
-          "SR"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.tadeoczerweny.com.ar/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:transformadores-tj:estado-de-mexico",
+      "id": "fac:transformadores-tj:tlajomulco-de-zuniga",
       "company_id": "cmp:transformadores-tj",
       "company_name": "Transformadores TJ",
       "facility_name": "Transformadores TJ",
-      "city": "Estado de México",
+      "city": "Tlajomulco de Zúñiga, Jalisco",
       "country": "Mexico",
       "region": "North America",
       "status": "UNCLEAR",
@@ -30835,41 +30608,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:transformadores-transmat-ltda:concepcion",
-      "company_id": "cmp:transformadores-transmat-ltda",
-      "company_name": "Transformadores Transmat Ltda",
-      "facility_name": "Transformadores Transmat Ltda",
-      "city": "Concepcion, Biobio",
-      "country": "Chile",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "http://www.transmat.cl/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:transformadores-tusan-cge:san-bernardo",
-      "company_id": "cmp:transformadores-tusan-cge",
-      "company_name": "Transformadores Tusan (CGE)",
-      "facility_name": "Transformadores Tusan (CGE)",
-      "city": "San Bernardo, Santiago",
+      "id": "fac:transformadores-tusan:estacion-central",
+      "company_id": "cmp:transformadores-tusan",
+      "company_name": "Transformadores Tusan",
+      "facility_name": "Transformadores Tusan",
+      "city": "Estación Central, Santiago",
       "country": "Chile",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -30957,11 +30700,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:transformadores-zetrak:tlalnepantla",
+      "id": "fac:transformadores-zetrak:polotitlan",
       "company_id": "cmp:transformadores-zetrak",
       "company_name": "Transformadores Zetrak",
-      "facility_name": "Transformadores Zetrak — Tlalnepantla",
-      "city": "Tlalnepantla",
+      "facility_name": "Transformadores Zetrak",
+      "city": "Polotitlán, Estado de México",
       "country": "Mexico",
       "region": "North America",
       "status": "UNCLEAR",
@@ -30981,7 +30724,7 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Company intelligence store (listed plant city)",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://zetrak.com.mx/",
       "last_checked": "2026-08-28",
@@ -31736,11 +31479,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:tte-tubos-trans-electric:buenos-aires",
+      "id": "fac:tte-tubos-trans-electric:cordoba-planta-ferreyra",
       "company_id": "cmp:tte-tubos-trans-electric",
       "company_name": "TTE (Tubos Trans Electric)",
       "facility_name": "TTE (Tubos Trans Electric)",
-      "city": "Buenos Aires",
+      "city": "Córdoba (Planta Ferreyra)",
       "country": "Argentina",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -31762,7 +31505,7 @@
       },
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
-      "source_url": "http://www.tte.com.ar/web2022/portugues/infraestructura_ferreyra.php",
+      "source_url": "http://www.tte.com.ar/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -32438,11 +32181,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:vale-transformadores:sao-paulo",
+      "id": "fac:vale-transformadores:blumenau",
       "company_id": "cmp:vale-transformadores",
       "company_name": "Vale Transformadores",
       "facility_name": "Vale Transformadores",
-      "city": "São Paulo",
+      "city": "Blumenau, SC",
       "country": "Brazil",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -33297,7 +33040,7 @@
       "company_id": "cmp:weg-equipamentos-eletricos",
       "company_name": "WEG Equipamentos Elétricos",
       "facility_name": "WEG Equipamentos Elétricos",
-      "city": "Jaraguá do Sul / Blumenau, SC",
+      "city": "Jaraguá do Sul / Blumenau, SC + Gravataí, RS + Betim, MG",
       "country": "Brazil",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -34100,68 +33843,6 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://www.zesaholdings.co.zw/ZENT",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:zetrak:tlalnepantla",
-      "company_id": "cmp:zetrak",
-      "company_name": "Zetrak",
-      "facility_name": "Transformadores Zetrak",
-      "city": "Tlalnepantla",
-      "country": "Mexico",
-      "region": "North America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION",
-          "TR_DRY_CAST"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://zetrak.com.mx/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:zetrak:queretaro",
-      "company_id": "cmp:zetrak",
-      "company_name": "Zetrak",
-      "facility_name": "Zetrak",
-      "city": "Queretaro",
-      "country": "Mexico",
-      "region": "North America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_POWER",
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://zetrak.com.mx/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },

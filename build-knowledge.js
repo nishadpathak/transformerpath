@@ -2341,11 +2341,13 @@ function membership(taxonomy) {
 function hubCard(a, grade, lifecycle, label, role) {
   const search = [a.title, a.question, a.topic, a.slug, a.level, lifecycle, label].join(' ').toLowerCase();
   const roleHtml = role === 'pillar' ? '<span class="kh-role">Pillar</span>' : '';
-  return '<a class="card kcard" href="knowledge/' + a.slug + '.html" data-topic="' + esc(a.topic) + '" data-level="' + esc(a.level) + '" data-lifecycle="' + esc(lifecycle) + '" data-search="' + esc(search) + '">' +
+  return '<a class="card kcard" href="knowledge/' + a.slug + '.html" data-topic="' + esc(a.topic) + '" data-level="' + esc(a.level) + '" data-lifecycle="' + esc(lifecycle) + '" data-grade="' + esc(grade) + '" data-search="' + esc(search) + '">' +
     roleHtml +
     '<span class="topic" style="color:var(--accent);font-size:.72rem;text-transform:uppercase">' + esc(a.topic) + '</span>' +
     '<h3>' + esc(a.title) + '</h3>' +
-    '<span class="kh-meta">' + esc(a.level) + ' · ' + a.minutes + ' min · <span class="kh-grade kh-grade-' + esc(grade) + '">' + esc(grade) + '</span></span>' +
+    /* The DEEP/OK/THIN editorial grade is an internal depth score. It stays on
+     * data-grade for the team and is no longer printed to readers (12 Dec 2026 review). */
+    '<span class="kh-meta">' + esc(a.level) + ' · ' + a.minutes + ' min</span>' +
     '<span class="kh-life">' + esc(label) + '</span>' +
     '</a>';
 }

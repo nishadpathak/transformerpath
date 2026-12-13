@@ -312,7 +312,7 @@ function renderEvents(html) {
   const cards = ['calendar', 'workshop', 'webinar'].map((kind) => {
     const rows = list.filter((ev) => listingGroup(ev) === kind);
     if (!rows.length) return '';
-    const head = GROUP_HEAD[kind] ? `<h2 class="event-group">${GROUP_HEAD[kind]}</h2>\n` : '';
+    const head = GROUP_HEAD[kind] ? `<h2 class="event-group" id="${kind}s">${GROUP_HEAD[kind]}</h2>\n` : '';
     return head + eventCalendarCards.rows(rows).map(row => row.members.length > 1
       ? eventCalendarCards.groupCard(row, { dates: dateLine(row.ev), relative: relLabel(row.ev) })
       : eventCard(row.ev)).join('\n');
@@ -461,7 +461,7 @@ function renderJobs(html) {
      <span class="ld">${esc(j.fn)} · verified ${esc(j.last_verified_at)}</span>
      <a class="lapply" href="${esc(j.posting_url)}" target="_blank" rel="noopener">Apply →</a>
      ${j.featured ? '<p class="job-featured-note">' + esc(j.featured_note) + '</p>' : ''}
-   </div>`).join('\n') : '<p class="jobs-empty">0 live openings.</p>');
+   </div>`).join('\n') : '<p class="jobs-empty">0 live openings. No vacancy has passed the check right now. Use the employer careers pages below, or <a href="/subscribe.html">get the Daily Brief</a> for industry news by email.</p>');
 
   // default view of the employer board (no search / country / function filter)
   const groups = {};

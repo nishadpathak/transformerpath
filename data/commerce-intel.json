@@ -1,19 +1,19 @@
 {
   "$schema": "https://transformerpath.com/commerce-intel.schema.json",
-  "generated": "2026-12-11T12:41:57.457Z",
+  "generated": "2026-12-12T08:17:02.112Z",
   "honesty_note": "Revenue and conversion figures are NOT shown because live Stripe/Supabase transaction data is not available in this static build. No revenue, no conversion rate and no pipeline value are fabricated. The figures below are real platform-scale and prospect signals derived from the canonical datasets.",
   "metrics": {
     "platform_scale": {
-      "manufacturers": 1048,
+      "manufacturers": 1037,
       "projects": 305,
       "tenders": 267,
       "open_tenders": 17,
       "awards": 74,
-      "events": 357
+      "events": 363
     },
     "prospect_signals": {
-      "supplier_prospects_with_website": 1014,
-      "upcoming_events": 142
+      "supplier_prospects_with_website": 1001,
+      "upcoming_events": 149
     }
   },
   "supplier_prospects": [
@@ -302,7 +302,7 @@
       "name": "Faraday",
       "country": "Argentina",
       "region": "Latin America",
-      "city": "Buenos Aires",
+      "city": "Quilmes Oeste, Buenos Aires Province",
       "categories": [
         "PT",
         "DT"
@@ -311,24 +311,15 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
-      "name": "Faraday Transformadores",
-      "country": "Argentina",
-      "region": "Latin America",
-      "city": "Buenos Aires",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.faraday.com.ar/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
       "name": "Fohama Electromecánica",
       "country": "Argentina",
       "region": "Latin America",
-      "city": "Buenos Aires",
+      "city": "Buenos Aires (CABA)",
       "categories": [
-        "DT"
+        "PT",
+        "DT",
+        "DRY",
+        "SR"
       ],
       "website": "https://fohama.com.ar",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -337,11 +328,23 @@
       "name": "INELPA Transformadores",
       "country": "Argentina",
       "region": "Latin America",
-      "city": "Buenos Aires",
+      "city": "Rafaela, Santa Fe",
       "categories": [
         "DT"
       ],
       "website": "https://www.inelpa.com.ar",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Mayo Transformadores",
+      "country": "Argentina",
+      "region": "Latin America",
+      "city": "Rosario, Santa Fe + Villa María / Córdoba",
+      "categories": [
+        "DT",
+        "PT"
+      ],
+      "website": "https://gcmayo.com/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -360,7 +363,11 @@
       "country": "Argentina",
       "region": "Latin America",
       "city": "General Rodríguez",
-      "categories": [],
+      "categories": [
+        "PT",
+        "DT",
+        "DRY"
+      ],
       "website": "https://miron.com.ar",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
@@ -380,7 +387,7 @@
       "name": "Tadeo Czerweny",
       "country": "Argentina",
       "region": "Latin America",
-      "city": "Villa Gobernador Gálvez, Santa Fe",
+      "city": "Gálvez, Santa Fe",
       "categories": [
         "PT",
         "DT"
@@ -392,7 +399,7 @@
       "name": "Tecnoelectro",
       "country": "Argentina",
       "region": "Latin America",
-      "city": "Buenos Aires",
+      "city": "Carrodilla, Mendoza",
       "categories": [
         "DT"
       ],
@@ -403,7 +410,7 @@
       "name": "Trafomen",
       "country": "Argentina",
       "region": "Latin America",
-      "city": "Buenos Aires",
+      "city": "Maipú, Mendoza",
       "categories": [
         "DT"
       ],
@@ -411,39 +418,15 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
-      "name": "Transformadores Miron",
-      "country": "Argentina",
-      "region": "Latin America",
-      "city": "Buenos Aires",
-      "categories": [
-        "DT"
-      ],
-      "website": "https://www.transformadormiron.com.ar",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Transformadores Tadeo Czerweny S.A.",
-      "country": "Argentina",
-      "region": "Latin America",
-      "city": "Gálvez, Santa Fe",
-      "categories": [
-        "PT",
-        "DT",
-        "SR"
-      ],
-      "website": "https://www.tadeoczerweny.com.ar/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
       "name": "TTE (Tubos Trans Electric)",
       "country": "Argentina",
       "region": "Latin America",
-      "city": "Buenos Aires",
+      "city": "Córdoba (Planta Ferreyra)",
       "categories": [
         "PT",
         "DT"
       ],
-      "website": "http://www.tte.com.ar/web2022/portugues/infraestructura_ferreyra.php",
+      "website": "http://www.tte.com.ar/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -807,17 +790,6 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
-      "name": "CDA Ingenieros",
-      "country": "Bolivia",
-      "region": "Latin America",
-      "city": "Bolivia",
-      "categories": [
-        "DT"
-      ],
-      "website": "https://cda-ingenieros.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
       "name": "Electro Red Bolivia (Division Transformadores)",
       "country": "Bolivia",
       "region": "Latin America",
@@ -866,7 +838,7 @@
       "name": "Comtrafo",
       "country": "Brazil",
       "region": "Latin America",
-      "city": "Joinville, SC",
+      "city": "Cornélio Procópio, PR",
       "categories": [
         "PT",
         "DT"
@@ -878,23 +850,11 @@
       "name": "Hitachi Energy Brasil",
       "country": "Brazil",
       "region": "Latin America",
-      "city": "Guarulhos, SP",
+      "city": "Guarulhos, SP + Blumenau, SC",
       "categories": [
         "PT"
       ],
       "website": "https://www.hitachienergy.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Ilumatic Transformadores",
-      "country": "Brazil",
-      "region": "Latin America",
-      "city": "São Paulo, SP",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.ilumatic.com.br/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -924,19 +884,20 @@
       "name": "ITAM – Indústria de Transformadores Amazonas Ltda.",
       "country": "Brazil",
       "region": "Latin America",
-      "city": "Manaus",
+      "city": "Manaus, AM",
       "categories": [
         "PT",
-        "DT"
+        "DT",
+        "DRY"
       ],
       "website": "https://www.itam.com.br/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
-      "name": "ITB Transformadores",
+      "name": "ITB Equipamentos Elétricos",
       "country": "Brazil",
       "region": "Latin America",
-      "city": "São Paulo",
+      "city": "Birigui, SP",
       "categories": [
         "DT"
       ],
@@ -947,7 +908,7 @@
       "name": "ITEL Transformadores",
       "country": "Brazil",
       "region": "Latin America",
-      "city": "Itatiba, SP",
+      "city": "Uberlândia, MG",
       "categories": [
         "DT",
         "PT",
@@ -980,18 +941,6 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
-      "name": "Magnetron Brasil",
-      "country": "Brazil",
-      "region": "Latin America",
-      "city": "Curitiba, PR",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.magnetron.com.br/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
       "name": "Magnus Transformadores",
       "country": "Brazil",
       "region": "Latin America",
@@ -1001,6 +950,17 @@
         "DRY"
       ],
       "website": "https://magnustrafo.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Omterra Brasil (formerly Siemens Energy)",
+      "country": "Brazil",
+      "region": "Latin America",
+      "city": "Jundiaí, SP",
+      "categories": [
+        "PT"
+      ],
+      "website": "https://www.siemens-energy.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1024,17 +984,6 @@
         "DT"
       ],
       "website": "https://www.romagnole.com.br/en/sobre-nos/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Siemens Energy Brasil",
-      "country": "Brazil",
-      "region": "Latin America",
-      "city": "Jundiaí, SP",
-      "categories": [
-        "PT"
-      ],
-      "website": "https://www.siemens-energy.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1073,18 +1022,6 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
-      "name": "Transformadores Itaipu",
-      "country": "Brazil",
-      "region": "Latin America",
-      "city": "Mococa, SP",
-      "categories": [
-        "DT",
-        "PT"
-      ],
-      "website": "https://www.transformadoresitaipu.com.br/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
       "name": "TSEA Energia",
       "country": "Brazil",
       "region": "Latin America",
@@ -1100,7 +1037,7 @@
       "name": "Vale Transformadores",
       "country": "Brazil",
       "region": "Latin America",
-      "city": "São Paulo",
+      "city": "Blumenau, SC",
       "categories": [
         "DT"
       ],
@@ -1122,7 +1059,7 @@
       "name": "WEG Equipamentos Elétricos",
       "country": "Brazil",
       "region": "Latin America",
-      "city": "Jaraguá do Sul / Blumenau, SC",
+      "city": "Jaraguá do Sul / Blumenau, SC + Gravataí, RS + Betim, MG",
       "categories": [
         "PT",
         "DT",
@@ -1416,17 +1353,6 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
-      "name": "Inelco Transformadores",
-      "country": "Chile",
-      "region": "Latin America",
-      "city": "Macul, Santiago",
-      "categories": [
-        "DT"
-      ],
-      "website": "http://www.inelco.cl/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
       "name": "RHONA",
       "country": "Chile",
       "region": "Latin America",
@@ -1443,7 +1369,7 @@
       "name": "Transformadores CH",
       "country": "Chile",
       "region": "Latin America",
-      "city": "Santiago",
+      "city": "Colina, Santiago",
       "categories": [
         "PT",
         "DT"
@@ -1452,32 +1378,10 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
-      "name": "Transformadores CH Ltda",
+      "name": "Transformadores Tusan",
       "country": "Chile",
       "region": "Latin America",
-      "city": "Quilicura, Santiago",
-      "categories": [
-        "DT"
-      ],
-      "website": "http://www.transfoch.cl/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Transformadores Transmat Ltda",
-      "country": "Chile",
-      "region": "Latin America",
-      "city": "Concepcion, Biobio",
-      "categories": [
-        "DT"
-      ],
-      "website": "http://www.transmat.cl/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Transformadores Tusan (CGE)",
-      "country": "Chile",
-      "region": "Latin America",
-      "city": "San Bernardo, Santiago",
+      "city": "Estación Central, Santiago",
       "categories": [
         "DT",
         "DRY",
@@ -2236,6 +2140,94 @@
       "categories": [],
       "website": "https://www.leeec.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Luoyang Aisite Transformers",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Luoyang",
+      "categories": [],
+      "website": "https://www.aisite-ast.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Luoyang Xinghe Special Transformer",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Luoyang",
+      "categories": [],
+      "website": "https://en.xinghetb.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Nanjing Liye Power Transformer",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Nanjing",
+      "categories": [],
+      "website": "https://www.china-liye.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Nantong Longxiang Electrical Equipment",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Nantong",
+      "categories": [],
+      "website": "https://www.ntlxdq.com.cn",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "NINGBO TIAN'AN SMART GRID TECHNOLOGY CO., LTD.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "—",
+      "categories": [],
+      "website": "http://en.cntaz.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Ningbo Tianan (Group) Co., Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Ningbo, Zhejiang",
+      "categories": [
+        "PT",
+        "DT",
+        "DRY"
+      ],
+      "website": "https://www.tianan.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Pearl Electric Co., Ltd.",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Guangzhou",
+      "categories": [],
+      "website": "https://www.pearltransformer.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Qingdao Qingdian Electric Group",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Qingdao, Shandong",
+      "categories": [
+        "DT",
+        "DRY"
+      ],
+      "website": "http://www.qdqb.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Rockwill",
+      "country": "China",
+      "region": "East Asia",
+      "city": "Wenzhou",
+      "categories": [],
+      "website": "https://www.rockwill.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
     }
   ],
   "event_prospects": [
@@ -2254,6 +2246,14 @@
       "region": "Asia",
       "date": "2026-12-16",
       "url": "https://en.www.low-cf.jp/east/en/outline.html"
+    },
+    {
+      "name": "Weidmann year-end webinar: transformer insulation and the year ahead",
+      "city": "Online",
+      "country": "",
+      "region": "Global",
+      "date": "2026-12-16",
+      "url": "https://www.weidmann-electrical.com/events/tom-prevost-returns-live-from-florida/"
     },
     {
       "name": "Doble Life of a Transformer Seminar 2027",
@@ -2294,6 +2294,14 @@
       "region": "Eurasia",
       "date": "2027-01-20",
       "url": "https://www.expointurkey.org/electricity-eurasia-2027"
+    },
+    {
+      "name": "India Energy Week 2027",
+      "city": "Kolkata",
+      "country": "India",
+      "region": "Asia",
+      "date": "2027-01-28",
+      "url": "https://www.indiaenergyweek.com/"
     },
     {
       "name": "ELECS KOREA 2027",
@@ -2472,6 +2480,14 @@
       "url": "https://downstream.co.nz/"
     },
     {
+      "name": "European Industrial Energy Days 2027",
+      "city": "Rotterdam",
+      "country": "Netherlands",
+      "region": "Europe",
+      "date": "2027-03-10",
+      "url": "https://www.european-industrial-energy-days.com/"
+    },
+    {
       "name": "AMPER 2027 (Brno) — Central Europe's largest electrotechnics fair",
       "city": "Brno",
       "country": "Czech Republic",
@@ -2645,7 +2661,7 @@
       "country": "Germany",
       "region": "Europe",
       "date": "2027-04-27",
-      "url": "https://www.cigresymposium2027.de/?utm_source=transformerpath"
+      "url": "https://www.cigresymposium2027.de/"
     },
     {
       "name": "CWIEME Berlin 2027",
@@ -2814,6 +2830,14 @@
       "region": "Asia",
       "date": "2027-06-03",
       "url": "https://en.china-epower.com/"
+    },
+    {
+      "name": "IEEE EIC 2027 (45th edition)",
+      "city": "Kitchener",
+      "country": "Canada",
+      "region": "Americas",
+      "date": "2027-06-06",
+      "url": "https://ieee-eic.org/"
     },
     {
       "name": "ELEKTRO 2027 (35th Anniversary)",
@@ -3064,6 +3088,22 @@
       "url": "https://www.powertranstech.com/"
     },
     {
+      "name": "TRANSFORM 2027",
+      "city": "Istanbul",
+      "country": "Turkey",
+      "region": "Europe",
+      "date": "2027-10-12",
+      "url": "https://www.transform.net/"
+    },
+    {
+      "name": "IEEE PES Transformers Committee — Fall 2027",
+      "city": "Indian Wells",
+      "country": "USA",
+      "region": "Americas",
+      "date": "2027-10-17",
+      "url": "https://www.transformerscommittee.org/"
+    },
+    {
       "name": "WETEX 2027 (29th edition)",
       "city": "Dubai",
       "country": "UAE",
@@ -3125,7 +3165,7 @@
       "country": "Thailand",
       "region": "Asia",
       "date": "2027-11-08",
-      "url": "https://www.cigre.org/GB/events/cigre-symposia"
+      "url": "https://www.cigre.org/event/symposium/2027/TH/bangkok/call-for-papers-cigre-symposium-2027"
     },
     {
       "name": "Enlit Europe 2027",
@@ -3142,6 +3182,14 @@
       "region": "Asia",
       "date": "2027-12-01",
       "url": "https://ieema.org/event/trafotech-global-2/"
+    },
+    {
+      "name": "Reuters Events Energy LIVE 2027",
+      "city": "Houston",
+      "country": "USA",
+      "region": "Americas",
+      "date": "2027-12-01",
+      "url": "https://events.reutersevents.com/energy-live/"
     },
     {
       "name": "EP Shanghai 2027 (34th edition)",

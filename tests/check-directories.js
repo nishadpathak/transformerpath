@@ -123,7 +123,7 @@ function expectRedirect(src, dest) {
 expectRedirect('cg-power', 'cg-power-and-industrial-solutions');
 expectRedirect('hammond-power-solutions-baraboo', 'hammond-power-solutions');
 expectRedirect('green-transfo-energy-turkey', 'green-transfo');
-expectRedirect('siemens-energy-tenjo', 'siemens-energy');
+expectRedirect('siemens-energy-tenjo', 'omterra-colombia-tenjo-formerly-siemens-energy');
 expectRedirect('siemens-energy-nuremberg', 'siemens-energy');
 expectRedirect('jefferson-electric', 'jefferson-electric-voltaris');
 expectRedirect('bhel-bharat-heavy-electricals', 'bhel');
