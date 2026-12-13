@@ -14,7 +14,7 @@ const docs = Object.entries(hub.FILES).map(([lang, file]) => {
   assert(built, 'Missing generated document: ' + file);
   return [lang, file, dir ? fs.readFileSync(path.join(dir, file), 'utf8') : built.html];
 });
-const census = model.regions.find((region) => region.slug === 'latin-america');
+const census = { count: geo.latamRows(model).reduce((n, r) => n + r.count, 0) };
 const modifications = geo.contentDates({}, null);
 for (const [lang, file, html] of docs) {
   const canonical = 'https://transformerpath.com' + hub.PATHS[lang];
@@ -30,8 +30,12 @@ for (const [lang, file, html] of docs) {
   if (dir || fs.existsSync(path.join(__dirname, '..', step.ES_FILE))) {
     assert(html.includes('href="' + step.ROOT + 'es/"'), lang + ' missing STEP guide');
   }
-  for (const url of ['/tenders.html', '/intel.html',
-    '/laboratories/cidet-sabaneta/', '/services/reinhausen-brasil/',
+  const profileUrls = lang === 'es'
+    ? ['/laboratories/cidet-sabaneta/es/', '/services/reinhausen-brasil/']
+    : lang === 'pt-BR'
+      ? ['/laboratories/cidet-sabaneta/', '/services/reinhausen-brasil/pt-br/']
+      : ['/laboratories/cidet-sabaneta/', '/services/reinhausen-brasil/'];
+  for (const url of ['/tenders.html', '/intel.html', ...profileUrls,
     'https://sidof.segob.gob.mx/notas/docFuente/5804060']) {
     assert(html.includes('href="' + url + '"'), lang + ' missing ' + url);
   }

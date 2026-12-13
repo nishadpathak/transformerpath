@@ -18,6 +18,31 @@
 // CONTEXT is production and the request host is this site (or absent, as in
 // a direct function test). Deploy previews, branch deploys, and a missing
 // CONTEXT are recorded and not sent, including when a Resend key is present.
+//
+// Reliability (2026-12-13 system design): the Resend call goes through
+// lib/job-queue (deterministic job id, exponential backoff + jitter,
+// dead-letter log line) and lib/resilience (5s timeout, circuit breaker
+// shared across warm invocations). Transient failures (network, timeout,
+// 408/429/5xx) retry up to 3 attempts inside this invocation — the queue
+// store is in-memory, so nothing is promised beyond it; Netlify Forms
+// remains the durable record of the lead. A 4xx rejection is not retried.
+// The deterministic job id is sent as the provider Idempotency-Key
+// (hour-bucketed, so a genuinely repeated enquiry an hour later still
+// emails, while retries of this submission cannot double-send).
+
+const { createJobQueue } = require('../lib/job-queue');
+const { fetchWithTimeout, createCircuitBreaker, isRetryableStatus } = require('../lib/resilience');
+
+const resendBreaker = createCircuitBreaker({
+  name: 'resend',
+  failureThreshold: 5,
+  resetTimeoutMs: 30000,
+  isFailure: (err, res) => !!err || isRetryableStatus(res && res.status),
+  onStateChange: (e) => console.warn('notify: resend circuit ' + e.from + ' -> ' + e.to),
+});
+
+const idempotency = require('../lib/idempotency');
+const rateLimit = require('../lib/rate-limit');
 
 function envMail() {
   return {
@@ -119,30 +144,92 @@ exports.handler = async (event) => {
     return { statusCode: 200, body: JSON.stringify({ sent: false, reason: 'not_configured' }) };
   }
 
-  const bodyText = `New TransformerPath enquiry\n\n${linesFor(data) || '(no fields captured)'}\n\n—\nSent from the TransformerPath website.`;
+  /* Identical resubmission inside 10 minutes (double-click, retry, the
+   * same RFQ posted twice) replays the first send instead of emailing
+   * the inbox again. Any changed field is a new enquiry. The primary
+   * Netlify Forms submission is unaffected either way. */
+  const idem = idempotency.resolveKey(event, 'notify', data);
+  if (idempotency.seen(idem.key)) {
+    return { statusCode: 200, body: JSON.stringify({ sent: true, deduped: true }) };
+  }
 
-  try {
-    const res = await fetch('https://api.resend.com/emails', {
+  const limit = rateLimit.check(event, 'notify', { capacity: 10, refillPerMinute: 10 });
+  if (!limit.allowed) return rateLimit.tooManyRequests(limit);
+
+  const bodyText = `New TransformerPath enquiry\n\n${linesFor(data) || '(no fields captured)'}\n\n—\nSent from the TransformerPath website.`;
+  const subject = '🔔 TransformerPath enquiry' + (data.form ? ` — ${data.form}` : '');
+  const hourBucket = Math.floor(Date.now() / 3600000);
+
+  const queue = createJobQueue({
+    defaultMaxAttempts: 3,
+    baseDelayMs: 300,
+    maxDelayMs: 2000,
+    onDeadLetter: (job) => {
+      /* Structured, PII-free: ids/status only, never the lead's fields.
+       * This log line is the dead-letter record until a durable store
+       * lands; alert on "notify_dead_letter" (docs/system-design-2026-12-13.md). */
+      console.error(JSON.stringify({
+        event: 'notify_dead_letter', jobId: job.id, type: job.type,
+        attempts: job.attempts, status: job.lastError && job.lastError.status,
+        code: job.lastError && job.lastError.code,
+      }));
+    },
+  });
+  const { job } = queue.enqueue({
+    type: 'notify-email',
+    payload: { form: formName(data) || null, reference: data.reference || null },
+    dedupeKey: { to: mail.to, subject, text: bodyText },
+  });
+
+  let providerStatus = null;
+  const summary = await queue.process(async () => {
+    let res;
+    try {
+      res = await resendBreaker.exec(() => fetchWithTimeout('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${mail.key}`,
+        'Idempotency-Key': job.id + ':' + hourBucket,
       },
-      body: JSON.stringify({
-        from: mail.from,
-        to: [mail.to],
-        subject: '🔔 TransformerPath enquiry' + (data.form ? ` — ${data.form}` : ''),
-        text: bodyText,
-      }),
-    });
-    if (!res.ok) {
-      const t = await res.text();
-      console.error('Resend error:', res.status, t);
-      return { statusCode: 200, body: JSON.stringify({ sent: false, reason: 'provider_error' }) };
+      body: JSON.stringify({ from: mail.from, to: [mail.to], subject, text: bodyText }),
+      }, { timeoutMs: 5000 }));
+    } catch (err) {
+      /* Breaker open: the 30s cooldown outlasts this invocation's retry
+       * budget, so dead-letter now (lead is safe in Netlify Forms)
+       * instead of burning attempts against a known-down upstream. */
+      if (err && err.code === 'ECIRCUITOPEN') err.retryable = false;
+      throw err;
     }
-    return { statusCode: 200, body: JSON.stringify({ sent: true }) };
-  } catch (e) {
-    console.error('Notify failed:', e && e.message);
-    return { statusCode: 200, body: JSON.stringify({ sent: false, reason: 'error' }) };
+    if (!res.ok) {
+      providerStatus = res.status;
+      const t = typeof res.text === 'function' ? await res.text().catch(() => '') : '';
+      console.error('Resend error:', res.status, t);
+      const err = new Error('Resend HTTP ' + res.status);
+      err.status = res.status;
+      err.retryable = isRetryableStatus(res.status);
+      const retryAfter = res.headers && typeof res.headers.get === 'function'
+        ? Number(res.headers.get('retry-after')) : NaN;
+      if (Number.isFinite(retryAfter) && retryAfter > 0) err.retryAfterMs = retryAfter * 1000;
+      throw err;
+    }
+    return { status: res.status || 200 };
+  }, { waitForRetries: true, maxWaitMs: 10000 });
+
+  const done = queue.get(job.id);
+  if (done.status === 'completed') {
+    idempotency.record(idem.key, { sent: true });
+    return { statusCode: 200, body: JSON.stringify({ sent: true, attempts: done.attempts }) };
   }
+  console.error('Notify failed after ' + done.attempts + ' attempt(s):',
+    done.lastError && done.lastError.message);
+  return {
+    statusCode: 200,
+    body: JSON.stringify({
+      sent: false,
+      reason: providerStatus ? 'provider_error' : 'error',
+      attempts: done.attempts,
+      dead_lettered: summary.deadLettered > 0,
+    }),
+  };
 };

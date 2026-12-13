@@ -12,6 +12,8 @@
  */
 'use strict';
 const sb = require('./lib/supabase-server');
+const idempotency = require('../lib/idempotency');
+const rateLimit = require('../lib/rate-limit');
 
 const RESEND_API_KEY = (process.env.RESEND_API_KEY || '').trim();
 const NOTIFY_TO = (process.env.NOTIFY_TO || 'hello@transformerpath.com').trim();
@@ -22,7 +24,7 @@ const ALLOWED = new Set(['DEWA', 'Etimad', 'MEWRE', 'KAHRAMAA', 'Nama', 'OETC'])
 function cors() {
   return {
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Idempotency-Key',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Content-Type': 'application/json'
   };
@@ -102,6 +104,34 @@ exports.handler = async function (event) {
   }
   const keywords = String(data.keywords || presets.join(',')).slice(0, 400);
 
+  /* Identical resubmission (double-click / retry) replays the recorded
+   * outcome for 10 minutes instead of re-emailing subscriber + operator.
+   * A changed preset/keyword set is a new intent and goes through. */
+  const idem = idempotency.resolveKey(event, 'watchlist-subscribe', {
+    email: email,
+    presets: presets.slice().sort(),
+    keywords: keywords
+  });
+  const replay = idempotency.seen(idem.key);
+  if (replay) {
+    return {
+      statusCode: 200,
+      headers: cors(),
+      body: JSON.stringify(Object.assign({}, replay, { deduped: true }))
+    };
+  }
+
+  const limit = rateLimit.check(event, 'watchlist-subscribe', { capacity: 10, refillPerMinute: 1 });
+  if (!limit.allowed) return rateLimit.tooManyRequests(limit);
+  /* Per-recipient cap as well, so rotating IPs cannot mail-bomb one inbox
+   * with varying keywords that dodge the dedupe key. Key is hashed. */
+  const emailLimit = rateLimit.checkKey(
+    'watchlist-subscribe-email',
+    idempotency.deterministicKey('watchlist-email', { email: email }),
+    { capacity: 3, refillPerMinute: 0.2 }
+  );
+  if (!emailLimit.allowed) return rateLimit.tooManyRequests(emailLimit);
+
   const store = await upsertSupabase(email, presets, keywords);
 
   const confirmText =
@@ -122,16 +152,21 @@ exports.handler = async function (event) {
       (store.reason ? ' (' + store.reason + ')' : '') + '\n'
   );
 
+  const outcome = {
+    ok: true,
+    stored: store.stored,
+    store_reason: store.reason || null,
+    emailed_user: userMail.sent,
+    emailed_operator: opMail.sent,
+    reason: userMail.sent ? null : (userMail.reason || 'not_configured')
+  };
+  /* Record only a real effect; a total failure (nothing stored, nothing
+   * emailed) stays retryable rather than deduped away for 10 minutes. */
+  if (store.stored || userMail.sent) idempotency.record(idem.key, outcome);
+
   return {
     statusCode: 200,
     headers: cors(),
-    body: JSON.stringify({
-      ok: true,
-      stored: store.stored,
-      store_reason: store.reason || null,
-      emailed_user: userMail.sent,
-      emailed_operator: opMail.sent,
-      reason: userMail.sent ? null : (userMail.reason || 'not_configured')
-    })
+    body: JSON.stringify(outcome)
   };
 };

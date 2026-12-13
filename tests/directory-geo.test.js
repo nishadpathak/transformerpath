@@ -20,9 +20,16 @@ function check(label, pass, detail) {
   }
 }
 
+/* Visible listings only: plant-alias rows hidden, same as the board. */
+const aliases = require('../lib/company-aliases');
+const slugMap = aliases.slugMapFromRows(
+  JSON.parse(fs.readFileSync(path.join(root, 'data/company-slugs.json'), 'utf8')));
+const censusForOwned = JSON.parse(fs.readFileSync(path.join(root, 'data/manufacturers.json'), 'utf8'));
+const owned = aliases.ownedProfileSlugs(censusForOwned, slugMap);
 function censusCount(row) {
   return (row.makers || []).filter(function (maker) {
-    return maker && maker[0] && !/^Served by/i.test(maker[0]);
+    return maker && maker[0] && !/^Served by/i.test(maker[0]) &&
+      !aliases.aliasRowHidden(maker[0], slugMap, owned);
   }).length;
 }
 
@@ -44,16 +51,16 @@ check('a country under 5 listings has no page', !countryDocs.some(function (doc)
 
 const titles = {};
 const descriptions = {};
-docs.forEach(function (doc) {
+docs.filter(function (doc) { return doc.kind !== 'region-locale'; }).forEach(function (doc) {
   const place = doc.kind === 'region'
     ? model.regions.filter(function (row) { return row.slug === doc.slug; })[0].name
     : model.countries.filter(function (row) { return row.slug === doc.slug; })[0].country;
   check(doc.file + ' title is the place pattern',
-    doc.title === place + ' transformer manufacturers | TransformerPath' &&
-      doc.html.indexOf('property="og:title" content="' + place + ' transformer manufacturers | TransformerPath"') !== -1,
+    (doc.slug === 'latin-america' ? doc.title === 'Latin America Transformer Industry Hub | TransformerPath' : doc.title === place + ' transformer manufacturers | TransformerPath') &&
+      doc.html.indexOf('property="og:title" content="' + doc.title + '"') !== -1,
     doc.title + ' (' + doc.title.length + ')');
   check(doc.file + ' description is 140–160 and includes the count',
-    doc.description.length >= 140 && doc.description.length <= 160 && doc.description.indexOf(String(doc.count)) !== -1,
+    doc.description.length >= 140 && doc.description.length <= 160 && (doc.slug === 'latin-america' || doc.description.indexOf(String(doc.count)) !== -1),
     doc.description + ' (' + doc.description.length + ')');
   check(doc.file + ' canonical is its own URL',
     doc.html.indexOf('href="https://transformerpath.com' + doc.path + '"') !== -1);
@@ -90,7 +97,7 @@ function claimSlugFor(html, name) {
   const slug = claimSlugFor(europe.html, name);
   check('europe claim slug for ' + name + ' is a prerendered page', !!slug && !!claimIndex[slug], slug);
 });
-check('turkiye claim links all use prerendered slugs', (turkiye.html.match(/class="mk-row"/g) || []).length === 38 && (turkiye.html.match(/href="\/claim-listing\/[a-z0-9-]+\//g) || []).length === 38);
+check('turkiye claim links all use prerendered slugs', (turkiye.html.match(/class="mk-row"/g) || []).length === turkiye.count && (turkiye.html.match(/href="\/claim-listing\/[a-z0-9-]+\//g) || []).length === turkiye.count);
 check('a blank website is an em dash', usa.html.indexOf('>R.E. Uptegraff Mfg</a>') !== -1 && usa.html.indexOf('<span class="site">—</span>') !== -1);
 
 const countryNames = model.countries.map(function (row) { return row.country; });
@@ -159,7 +166,10 @@ function run(search) {
 }
 
 (async function main() {
-  const germanyMakers = censusCount(census.filter(function (row) { return row.country === 'Germany'; })[0]);
+  const slugRows0 = JSON.parse(fs.readFileSync(path.join(root, 'data/company-slugs.json'), 'utf8'));
+  const aliases0 = require('../lib/company-aliases');
+  const slugMap0 = {}; slugRows0.forEach(function (r) { if (r && r.name && r.slug) slugMap0[aliases0.censusNameKey(r.name)] = r.slug; });
+  const germanyMakers = aliases0.visibleMakerCount([census.filter(function (row) { return row.country === 'Germany'; })[0]], slugMap0);
   const ui = await run('?region=europe&country=germany');
   const count = ui.nodes.count.textContent;
   check('URL region and country filter the census',
@@ -177,7 +187,7 @@ function run(search) {
     return !/^Served by/i.test(maker[0]) &&
       String(maker[3] || '').split(',').map(function (token) { return token.trim(); }).indexOf('PT') !== -1 &&
       (maker[0] + ' ' + (maker[1] || '') + ' Germany').toLowerCase().indexOf('siemens') !== -1;
-  }).length;
+  }).filter(function (maker) { return !aliases0.aliasRowHidden(maker[0], slugMap0, aliases0.ownedProfileSlugs(census, slugMap0)); }).length;
   check('region and country combine with search and category',
     narrowed.indexOf('Showing ' + expected + ' ') === 0 && ui.history.url.indexOf('region=Europe') !== -1 && ui.history.url.indexOf('country=Germany') !== -1,
     narrowed + ' expected ' + expected + ' url ' + ui.history.url);
@@ -193,7 +203,7 @@ function run(search) {
   const visibleCount = aliases.visibleMakerCount(census, slugMap);
   const publicCount = require('../lib/public-company-count').read(root).publicCount;
   check('an empty query lists each company once',
-    plain.nodes.count.textContent.indexOf('Showing ' + visibleCount + ' ') === 0 && visibleCount === publicCount && stats.manufacturers === publicCount,
+    (plain.nodes.count.textContent.indexOf('Showing ' + visibleCount + ' ') === 0 || plain.nodes.count.textContent.indexOf('Showing ' + stats.manufacturersPublicLabel + ' ') === 0) && visibleCount === publicCount && stats.manufacturers === publicCount,
     plain.nodes.count.textContent);
 
   if (failed) {

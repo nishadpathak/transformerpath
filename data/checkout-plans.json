@@ -19,7 +19,7 @@
     "verified_manufacturer": {
       "label": "Verified Manufacturer",
       "priceLabel": "$499 one-time payment · covers 12 months",
-      "includes": "Identity and contact details checked. Not a product certification. Covers 12 months. Single payment, no auto-renewal. The VERIFIED MANUFACTURER badge appears only after review.",
+      "includes": "Identity and contact details checked. Not a product certification. Covers 12 months. Single payment, no auto-renewal. Prices in USD, plus tax where applicable. The VERIFIED MANUFACTURER badge appears only after review.",
       "amountCents": 49900,
       "gated": false,
       "attribution": "company_slug"
@@ -75,7 +75,7 @@
     "learning": {
       "label": "Learning",
       "priceLabel": "$199 one-time payment · 12 months access",
-      "includes": "26-chapter design course, tutorial and academy, 11 interactive 3D models, the live design calculator, and the Design Engineer Track. 1 seat. Single payment for 12 months. No auto-renewal.",
+      "includes": "26-chapter design course, tutorial and academy, 11 interactive 3D models, the live design calculator, and the Design Engineer Track. 1 seat. Single payment for 12 months. No auto-renewal. Prices in USD, plus tax where applicable.",
       "amountCents": 19900,
       "gated": false,
       "attribution": null
@@ -83,7 +83,7 @@
     "engineering_pro": {
       "label": "Engineering Pro",
       "priceLabel": "$599 one-time payment · 12 months access",
-      "includes": "Everything in Learning, plus BOM and active-material costing, PDF engineering reports, rating-plate drafting, factory test-report drafting, and the country design adapter. 1 seat. Single payment for 12 months. No auto-renewal. Saved designs and the project workspace are not included yet.",
+      "includes": "Everything in Learning, plus BOM and active-material costing, PDF engineering reports, rating-plate drafting, factory test-report drafting, and the country design adapter. 1 seat. Single payment for 12 months. No auto-renewal. Prices in USD, plus tax where applicable. Saved designs and the project workspace are not included yet.",
       "amountCents": 59900,
       "gated": false,
       "attribution": null
@@ -123,7 +123,7 @@
     "engineering_team": {
       "label": "Engineering Team",
       "priceLabel": "$1,999 one-time payment · 12 months access",
-      "includes": "Everything in Engineering Pro, for up to 10 people on one shared access link. Single payment for 12 months. No auto-renewal. Shared design library and team rollout guide are not included yet.",
+      "includes": "Everything in Engineering Pro, for up to 10 people on one shared access link. Single payment for 12 months. No auto-renewal. Prices in USD, plus tax where applicable. Shared design library and team rollout guide are not included yet.",
       "amountCents": 199900,
       "gated": false,
       "attribution": null
@@ -131,7 +131,7 @@
     "featured_listing": {
       "label": "Featured Listing",
       "priceLabel": "$299/yr plus tax",
-      "includes": "A labelled Featured slot on the directory and country pages for 12 months, plus tax. Set up after the Stripe checkout is confirmed. Featured is a paid placement, not a recommendation.",
+      "includes": "A labelled Featured slot on the directory and country pages for 12 months, plus tax. Auto-renews annually at the then-current price unless cancelled before renewal. Reminder emails 30 and 7 days before renewal. Set up after the Stripe checkout is confirmed. Featured is a paid placement, not a recommendation.",
       "amountCents": 29900,
       "gated": false,
       "attribution": "company_slug"
@@ -139,7 +139,7 @@
     "featured_verified": {
       "label": "Featured + Verified",
       "priceLabel": "$699/yr plus tax",
-      "includes": "The Featured directory slot plus the reviewed Verified Manufacturer badge, for 12 months, plus tax. Neither label is published before review.",
+      "includes": "The Featured directory slot plus the reviewed Verified Manufacturer badge, for 12 months, plus tax. Auto-renews annually at the then-current price unless cancelled before renewal. Reminder emails 30 and 7 days before renewal. Neither label is published before review.",
       "amountCents": 69900,
       "gated": false,
       "attribution": "company_slug"
@@ -147,7 +147,7 @@
     "component_sponsor": {
       "label": "Component Sponsor",
       "priceLabel": "$199/mo plus tax",
-      "includes": "One sponsor section on pressboard, core steel, copper, or bushings, billed monthly, plus tax. The section stays empty until a sponsor is reviewed.",
+      "includes": "One sponsor section on pressboard, core steel, copper, or bushings, billed monthly, plus tax. Auto-renews monthly at the then-current price unless cancelled before the next billing date. The section stays empty until a sponsor is reviewed.",
       "amountCents": 19900,
       "gated": false,
       "attribution": "component"
