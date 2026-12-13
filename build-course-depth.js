@@ -23,7 +23,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SRC = 'masterclass.html';
+const SRC = 'functions/lib/masterclass-chapters.js (+ masterclass-supplements.js)';
 
 function read(src) {
   return fs.readFileSync(src, 'utf8');
@@ -146,12 +146,16 @@ function classify(a) {
 }
 
 function main() {
-  if (!fs.existsSync(SRC)) {
-    console.log('course-depth: ' + SRC + ' is not published; audit left unchanged.');
-    return;
-  }
-  const html = read(SRC);
-  const chapters = splitChapters(html);
+  // Measure the committed paid-chapter payload (+ weekly supplements), which
+  // is what entitled readers actually receive. The old masterclass.html
+  // source is gitignored/absent on clones, which left this audit frozen.
+  const CH = require('./functions/lib/masterclass-chapters');
+  const { withSupplement } = require('./functions/lib/masterclass-supplements');
+  const chapters = Object.entries(CH).map(([id, ch]) => {
+    const html = withSupplement(id, ch.html || '');
+    const headM = html.match(/<h2>\s*(\d+)\.\s*([^<]+)/i);
+    return headM ? { num: parseInt(headM[1], 10), title: headM[2].trim(), html } : null;
+  }).filter(Boolean);
   if (chapters.length === 0) {
     console.error('course-depth: no numbered chapters found in ' + SRC);
     process.exit(1);
@@ -178,7 +182,7 @@ function main() {
   lines.push('# Course Depth Matrix — TX Design Masterclass');
   lines.push('');
   lines.push('> **Audit, not an editor.** This matrix measures the *actual engineering content* of each of the '
-    + rows.length + ' masterclass chapters against concrete markers present in `masterclass.html`. '
+    + rows.length + ' masterclass chapters against concrete markers present in the served chapter payload. '
     + 'It flags chapters that look thin so they can be deepened with real content — it does not invent figures, '
     + 'equations, standards or capability, and it does not recommend filler. Low depth is a *flag*, not a claim of error.');
   lines.push('');
@@ -205,7 +209,7 @@ function main() {
   lines.push('');
   lines.push('## Method');
   lines.push('');
-  lines.push('- Split `masterclass.html` on numbered `<h2>` chapter headings; each chapter runs to the next numbered heading.');
+  lines.push('- Measured each numbered chapter in `functions/lib/masterclass-chapters.js` plus `masterclass-supplements.js` (what entitled readers receive). Free chapters 1-3 live in the public preview and are not in this payload.');
   lines.push('- Tallied markers: `<h3>` subsections, `class="eq"` equations, `class="fig"` figures, `class="table-wrap"` '
     + 'tables, `class="note"` + `class="keypoint"` call-outs, `class="embed-panel"/embed-open` interactive 3D models.');
   lines.push('- Grade thresholds (non-design chapters): DEEP ≥ 6 points, ADEQUATE ≥ 4 points, DEPTH_FLAG < 4 points, where '

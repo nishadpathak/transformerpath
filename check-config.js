@@ -162,14 +162,12 @@ check('verified Supplier Pro has no uncheckouted price',
   && VERIFIED.indexOf('bJeeV66C4cJL9g4d5EfYY0d') < 0
   && !/mailto:hello@transformerpath\.com\?subject=Supplier%20Pro/.test(VERIFIED));
 check('verified has Listed (free) tier', /<h2>Listed<\/h2>[\s\S]*?<div class="price">Free<\/div>/.test(VERIFIED));
-check('verified founding offer is Verified Manufacturer, priced, and coming soon', (function () {
+check('verified $199 founding offer is parked (not published, no checkout)', (function () {
   const price = String(bp.foundingVerified.price);
-  const at = VERIFIED.indexOf('$' + price);
-  if (at < 0) return false;
-  const window = VERIFIED.slice(Math.max(0, at - 500), at + 800);
-  return window.indexOf('Verified Manufacturer founding offer') >= 0
-    && window.indexOf('Coming soon') >= 0
-    && window.indexOf('buy.stripe.com') < 0
+  return bp.foundingVerified.status === 'parked'
+    && VERIFIED.indexOf('Verified Manufacturer founding offer') < 0
+    && VERIFIED.indexOf('id="founding-verified"') < 0
+    && VERIFIED.indexOf('buy.stripe.com') < 0
     && VERIFIED.indexOf('Pay $' + price) < 0;
 })());
 

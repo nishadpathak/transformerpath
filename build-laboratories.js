@@ -524,7 +524,7 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
     const htmlPage = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(lab.name) + ' — Unclaimed laboratory listing | TransformerPath</title>' +
       '<meta name="description" content="' + esc(metaDesc.metaDescription(lab.description, metaDesc.profileFallback({ name: lab.name, category: 'transformer testing laboratory listing', city: lab.city, country: lab.country }))) + '">' +
-      '<link rel="canonical" href="' + url + '">' +
+      '<link rel="canonical" href="' + url + '">' + require('./lib/directory-readiness').organizationSchema({name:lab.name,url:url,website:lab.website,city:lab.city,country:lab.country,description:lab.description,section:'Laboratories',sectionUrl:'https://transformerpath.com/laboratories.html'}) +
       '<meta name="robots" content="' + ((lab.directory_publish === true || listingRichness.filled(lab.website)) ? 'index,follow' : listingRichness.robots(listingRichness.stubProfileIndexable())) + '">' +
       '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
       '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
@@ -534,7 +534,7 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
       (id ? '<p style="font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(id) + '">' + esc(id) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
       profileRecord(lab) +
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: lab.name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html'), omitVerified: providerOnly.has(slug) }) +
-      '</main>\n' + FOOT + '\n<script src="../../analytics.js" defer></script>\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
+      '<nav aria-label="Related directories" style="margin:24px 0;font-size:.9rem"><a href="../../directory.html">Directory</a> · <a href="../../manufacturers.html">Manufacturers</a> · <a href="../../laboratories.html">Laboratories</a> · <a href="../../machinery.html">Machinery</a> · <a href="../../services.html">Services</a> · <a href="../../tenders.html">Tenders</a> · <a href="../../compare.html">Compare</a></nav>' +'</main>\n' + FOOT + '\n<script src="../../analytics.js" defer></script>\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
     if (lab.directory_publish === true && (outreach.leaked(htmlPage) || outreach.leakedPlace(htmlPage))) {
       throw new Error('outreach or place flag leaked into laboratory profile ' + slug);
     }

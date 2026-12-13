@@ -154,7 +154,33 @@
 <main id="main" tabindex="-1" class="cmp-wrap">
   <nav style="font-size:.82rem;color:var(--muted);margin-bottom:12px"><a href="directory.html" style="color:var(--accent)">Directory</a> › Capability Comparison</nav>
   <h1>Technical Comparison of <span style="color:var(--accent)">Transformer Manufacturers</span></h1>
-  <p class="lead">Side-by-side comparison of transformer manufacturers on <b>published</b> capability: voltage and MVA figures with their source, check date and scope (single plant vs group-wide maximum), manufacturing facilities, standards, and provenance. Where a figure is not sourced it is shown as <b>unknown</b> — never estimated. <b>No ranking, no scores, no commercial bias.</b> How figures are labelled: <a href="methodology.html#rating-evidence" style="color:var(--accent)">rating-evidence methodology</a>.</p>
+  <p class="lead">Side-by-side comparison of transformer manufacturers on <b>published</b> capability: voltage and MVA figures with their source, check date and scope (single plant vs group-wide maximum), manufacturing facilities, standards, and provenance. Where a figure is not sourced it is shown as <b>unknown</b> — never estimated. <b>No ranking, no scores, no commercial bias.</b> How figures are labelled: <a href="methodology.html#rating-evidence" style="color:var(--accent)">rating-evidence methodology</a>. Buying in Europe? See the <a href="europe-shortlist.html" style="color:var(--accent)">European plant-evidence shortlist</a> — which plants have demonstrated your MVA and kV together.</p>
+
+
+  <div class="picker" id="specFinder">
+    <h2>Spec finder — who has a sourced figure covering your rating?</h2>
+    <p class="sub">Enter a category and rating/voltage. Only makers with a recorded figure covering your spec are shown: <b>unknown specs are never matched</b>, and group / annual-capacity MVA figures do not count as a single-unit rating. Payment never affects inclusion or order. Separate kV and MVA maxima do not prove one plant can build that combination.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <label style="flex:2 1 200px;font-size:.8rem;color:var(--muted)">Category
+        <select class="pick-input" id="sfCategory" style="margin-top:5px">
+          <option value="">Select…</option>
+          <option>Power Transformer</option><option>Distribution Transformer</option><option>Dry-Type / Cast Resin</option>
+          <option>Bushings</option><option>Tap-Changers (OLTC/DETC)</option><option>Insulation Materials</option>
+          <option>Transformer Oil &amp; Fluids</option><option>Radiators / Cooling</option><option>Monitoring &amp; Protection</option>
+          <option>Testing / Site Services</option><option>Other Components</option>
+        </select></label>
+      <label style="flex:1 1 130px;font-size:.8rem;color:var(--muted)">Rating (MVA / kVA)<input class="pick-input" id="sfRating" type="text" placeholder="e.g. 100 MVA" style="margin-top:5px"></label>
+      <label style="flex:1 1 130px;font-size:.8rem;color:var(--muted)">Voltage (kV)<input class="pick-input" id="sfVoltage" type="text" placeholder="e.g. 132 / 33 kV" style="margin-top:5px"></label>
+      <label style="flex:1 1 160px;font-size:.8rem;color:var(--muted)">Delivery destination<input class="pick-input" id="sfDest" type="text" placeholder="e.g. Riyadh, Saudi Arabia" style="margin-top:5px"></label>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+      <button type="button" class="btn btn-amber btn-sm" id="sfSearch" data-track="spec_finder_search">Find makers with sourced figures →</button>
+      <a class="btn btn-outline btn-sm" href="calculator.html#tco">Estimate losses / total owning cost (TCO) →</a>
+      <a class="btn btn-outline btn-sm" href="rfq.html">Submit an RFQ instead →</a>
+    </div>
+    <div id="sfResults" aria-live="polite" style="margin-top:14px"></div>
+    <p class="sub" style="margin:10px 0 0">No match usually means the figure is not sourced on file — unknown, not incapable. Claim or update a profile to add a sourced plant rating. TCO needs your loss figures and energy price; TransformerPath does not invent prices.</p>
+  </div>
 
   <div class="picker">
     <h2>Select Manufacturers to Compare (up to 5)</h2>
@@ -188,7 +214,7 @@
   <div class="cta">
     <b style="color:var(--text);font-size:1.05rem">Technical Shortlisting to Qualified Procurement</b>
     <p style="color:var(--muted);font-size:.92rem;margin:6px auto 14px;max-width:640px">Ready to evaluate pricing and lead-times? Submit an RFQ and TransformerPath will route your technical parameters directly to verified suppliers.</p>
-    <a class="btn btn-amber" id="ctaRfq" href="rfq.html" data-track="rfq_started" data-track-utility="compare">Submit an RFQ →</a>
+    <a class="btn btn-amber" id="ctaRfq" href="rfq.html" data-track="rfq_started" data-track-utility="compare">Submit an RFQ →</a> <a class="btn btn-outline" href="calculator.html#tco">Loss / TCO calculator →</a>
   </div>
   <p class="row-note">Rating figures are published maxima as recorded, each shown with its source, check date and scope where the record states them. <b>Unknown</b> means no sourced figure is on file — it is not a zero and not a judgement on the maker. A group-wide or annual-capacity maximum is not evidence that one named plant can build your rating combination. Verify the exact combination, test scope and current plant status with the manufacturer before commercial award. See the <a href="methodology.html#rating-evidence" style="color:var(--accent)">rating-evidence methodology</a>.</p>
 </main>
@@ -215,6 +241,7 @@
   </div>
 </footer>
 <script src="analytics.js" defer></script>
+<script src="rfq-engine.js"></script>
 <script>
 var DATA = null;
 var ACCESSORIES = null;
@@ -508,6 +535,47 @@ Promise.all([
 }).catch(function(){
   document.getElementById('cmp').innerHTML='<div class="empty">Supplier data unavailable.</div>';
 });
+/* Spec finder: honest matching via rfq-engine.js (unknown never matched,
+   group/annual capacity never counts as a unit rating, payment-blind). */
+(function(){
+  var btn=document.getElementById('sfSearch');
+  if(!btn) return;
+  function v(id){ var e=document.getElementById(id); return e?String(e.value||'').trim():''; }
+  btn.addEventListener('click',function(){
+    var box=document.getElementById('sfResults');
+    if(!window.TP_RFQ){ box.innerHTML='<p class="sub">Spec-finder data is still loading — try again in a moment.</p>'; return; }
+    var req={category:v('sfCategory'),rating:v('sfRating'),voltage:v('sfVoltage'),destination:v('sfDest')};
+    var res=window.TP_RFQ.explain(req);
+    if(res.error){ box.innerHTML='<p class="sub" data-spec-finder-error="1">'+esc(res.error)+'</p>'; return; }
+    var q=new URLSearchParams();
+    if(req.rating) q.set('rating',req.rating);
+    if(req.voltage) q.set('voltage',req.voltage);
+    if(req.destination) q.set('country',req.destination);
+    var head='<p class="sub" data-spec-finder-summary="1"><b>'+res.matches.length+'</b> maker'+(res.matches.length===1?'':'s')+
+      ' with a recorded figure covering your spec. Excluded: '+res.excluded_unknown_spec+' with unknown spec, '+
+      res.excluded_capacity_figure+' whose MVA figure is group/annual capacity (not a unit rating), '+
+      res.excluded_below_spec+' below spec'+(req.destination?', '+res.excluded_place+' with no listed place matching the destination':'')+
+      '. Order is research completeness, then name — not a ranking; payment does not affect it.</p>';
+    if(!res.matches.length){
+      box.innerHTML=head+'<p class="sub">No sourced figure on file covers this spec. That is unknown, not proof no maker can build it — widen the spec, drop the destination, or <a href="rfq.html?'+esc(q.toString())+'" style="color:var(--accent)">submit an RFQ</a> for manual review.</p>';
+      return;
+    }
+    box.innerHTML=head+res.matches.map(function(m){
+      var cmpQ=new URLSearchParams(q); cmpQ.set('m',m.slug);
+      var rfqQ=new URLSearchParams(q); rfqQ.set('suppliers',m.slug);
+      var profile=m.is_accessory?('accessories/'+m.slug+'/'):('manufacturers/'+m.slug+'/');
+      return '<div style="padding:9px 12px;border-bottom:1px solid var(--border);font-size:.9rem">'+
+        '<a href="'+esc(profile)+'" style="color:var(--accent);font-weight:700">'+esc(m.name)+'</a> '+
+        '<span style="color:var(--muted);font-size:.8rem">'+esc(m.country||'')+(m.reported_mva?' · '+esc(m.reported_mva):' · MVA unknown')+(m.reported_voltage?' · '+esc(m.reported_voltage):' · kV unknown')+
+        ' · evidence: '+esc(m.evidence_label)+' · '+esc(m.spec_scope_label)+'</span>'+
+        '<div style="font-size:.8rem;color:var(--muted);margin-top:2px">'+(m.reasons||[]).map(esc).join(' · ')+'</div>'+
+        '<div style="font-size:.8rem;margin-top:4px"><a href="compare.html?'+esc(cmpQ.toString())+'" style="color:var(--accent)">Compare</a> · '+
+        '<a href="rfq.html?'+esc(rfqQ.toString())+'" style="color:var(--accent)">RFQ with this spec</a> · '+
+        '<a href="calculator.html#tco" style="color:var(--accent)">Loss / TCO calculator</a></div></div>';
+    }).join('');
+  });
+})();
+
 </script>
 <script src="tp-freshness.js?v=9" defer></script>
 <script src="tp-feedback.js?v=9" defer></script>

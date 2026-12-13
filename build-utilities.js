@@ -18,6 +18,7 @@ const fs = require('fs');
 const { splitEntityIntel } = require('./lib/entity-intel');
 const outreach = require('./lib/directory-outreach');
 const metaDesc = require('./lib/meta-description');
+const countryMatch = require('./lib/country-match');
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
@@ -101,7 +102,7 @@ const STRATEGIC = [
 
 function buildUtility(u) {
   // Pull live data: find the country grid record + this operator.
-  const gridRec = GRIDS.find((c) => ci(c.country).indexOf(ci(u.country)) >= 0);
+  const gridRec = GRIDS.find((c) => countryMatch.sameCountry(c.country, u.country));
   const op = (gridRec && (gridRec.grids || []).find((x) => ci(x[0]).indexOf(ci(u.name)) >= 0)) || [];
   const opName = op[0] || u.name;
   const opDesc = op[1] || u.blurb;
@@ -139,11 +140,11 @@ function buildUtility(u) {
 
   // Events in this country (from events.json).
   const evArr = Array.isArray(EVENTS) ? EVENTS : (EVENTS.events || []);
-  const evMatches = evArr.filter((e) => ci((e.c || '') + (e.co || '')).indexOf(ci(country)) >= 0 || ci(e.co || '').indexOf(ci(country)) >= 0);
+  const evMatches = evArr.filter((e) => countryMatch.sameCountry(e.co, country));
   const evHtml = evMatches.slice(0, 3).map((e) => '<li style="margin:6px 0"><a href="' + esc(e.u || '#') + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(e.n) + '</a> <span style="color:var(--muted);font-size:.85rem">' + esc((e.s || '').slice(0, 10)) + ' · ' + esc((e.c || '') + ', ' + (e.co || '')) + '</span></li>').join('') || '<li style="color:var(--muted)">No confirmed transformer industry events for this market yet.</li>';
 
   // Related projects: match by country, and by utility name where possible.
-  const projMatches = PROJECTS.filter((p) => ci(p.country || '').indexOf(ci(country)) >= 0 || ci((p.utility || '') + ' ' + (p.country || '')).indexOf(ci(opName)) >= 0);
+  const projMatches = PROJECTS.filter((p) => countryMatch.sameCountry(p.country, country) || countryMatch.mentionsCountry(p.utility || '', opName));
   const projHtml = projMatches.slice(0, 4).map((p) => '<li style="margin:6px 0"><a href="../../projects/' + slugify(p.project) + '/" style="color:var(--accent)">' + esc(p.project) + '</a> <span style="color:var(--muted);font-size:.85rem">' + esc((p.status || '')) + ' · ' + ((p.transformer_requirement || 'UNKNOWN').toUpperCase()) + '</span></li>').join('') || '<li style="color:var(--muted)">No transformer-relevant project records yet for this market — see the <a href="../../projects.html" style="color:var(--accent)">projects list</a>.</li>';
 
   // Voltage classes (parse the operator's declared voltage + a sensible ladder).

@@ -385,6 +385,7 @@ Object.keys(censusByName).forEach((name) => {
     rec.provenance_type = 'PUBLIC_SOURCE';
   }
   rec.last_verified = (rec.research_status === 'ACTIVE_CONFIRMED') ? '2026-08-28' : '2026-08-15';
+  if (['PRODELCA S.A.','Transformadores FOIS S.A.','SJ Transformadores','Tecnelectro Costa Rica','Veltron Power'].includes(rec.name)) { rec.last_verified = '2026-12-12'; rec.provenance_type = 'OFFICIAL_SOURCE'; }
   if (EXHIBITOR_NEW.has(rec.name)) rec.last_verified = '—';
 
   // Commercial status is a separate axis (always LISTED here unless a paid
