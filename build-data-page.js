@@ -48,7 +48,7 @@ function sampleHref(product) {
 function trustStrip(product) {
   return '<ul class="csv-trust">'
     + '<li>Delivery: checkout returns to <a href="/data/download">/data/download</a>. The file is sent when the Stripe session is paid. The link lasts 15 minutes. If that check is not configured, the file is emailed within 1 business day.</li>'
-    + '<li>Commercial licence: ' + esc(csv.LICENCE) + '</li>'
+    + '<li>File licence: ' + esc(csv.LICENCE) + '</li>'
     + '<li>Refunds: <a href="/about.html">14-day refund request</a></li>'
     + '<li>Sample: ' + sampleHref(product) + '</li>'
     + '</ul>';
