@@ -1,0 +1,62 @@
+{
+  "batch2": [
+    {
+      "city": "Copenhagen",
+      "country": "Denmark",
+      "evidence_grade": "SUPPORTED",
+      "name": "NKT A/S",
+      "proposed_slug": "nkt",
+      "roles": [
+        "Component Manufacturer"
+      ],
+      "source_note": "Danish power cable producer and accessory manufacturer based in Copenhagen; HVDC/HVAC cable solutions. Secondary source \u2014 confirm against official site before publishing specs.",
+      "source_url": "https://en.wikipedia.org/wiki/NKT_A/S",
+      "website": "https://www.nkt.com/"
+    },
+    {
+      "city": "Anyang",
+      "country": "South Korea",
+      "evidence_grade": "SUPPORTED",
+      "name": "LS Cable & System Ltd.",
+      "proposed_slug": "ls-cable-and-system",
+      "roles": [
+        "Component Manufacturer"
+      ],
+      "source_note": "South Korea-based power/telecommunication cable manufacturer, HQ Anyang, LS Group parent. Secondary source \u2014 confirm against official site before publishing specs.",
+      "source_url": "https://en.wikipedia.org/wiki/LS_Cable_%26_System",
+      "website": "https://www.lscns.com"
+    }
+  ],
+  "batch3_queue": [
+    {
+      "name": "Preformed Line Products",
+      "note": "Not in canonical set by name search 2026-12-11; verify official source, role and HQ before candidate promotion.",
+      "status": "needs_source_check"
+    },
+    {
+      "name": "TE Connectivity (energy)",
+      "note": "Not in canonical set by name search 2026-12-11; verify energy/transformer relevance and entity scope.",
+      "status": "needs_source_check"
+    },
+    {
+      "name": "KDN Co., Ltd.",
+      "note": "Not in canonical set by name search 2026-12-11; verify official source and role.",
+      "status": "needs_source_check"
+    }
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Deduped against canonical companies.json (2,001) on 2026-12-11. Candidates publish only through the normal profile-generation batch with sourced fields; capability claims below are as stated by the cited source, not TransformerPath-verified. Rejected candidates are kept with reasons \u2014 not faked into the directory.",
+  "rejected": [
+    {
+      "name": "Dawonsys Co., Ltd.",
+      "reason": "Checked 2026-12-11: power-supply/railway manufacturer; converter transformers in ITER consortium were Hyosung's scope, not Dawonsys'. Not a transformer manufacturer \u2014 excluded rather than padded in.",
+      "source_url": "http://www.iter.org/newsline/197/945"
+    },
+    {
+      "name": "Transformers and Rectifiers (India) Ltd (TARIL)",
+      "reason": "Already canonical as transformers-and-rectifiers-india-taril (4 facilities) AND duplicate thin profile transformers-and-rectifiers-india-ltd (Component Manufacturer, same website transformerindia.com) \u2014 duplicate merge review, not a missing company. Checked 2026-12-11.",
+      "source_url": "https://www.transformerindia.com/about-us"
+    }
+  ],
+  "status": "candidates_verified_not_published"
+}
