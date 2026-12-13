@@ -24,8 +24,8 @@ const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</
 
 /* Meta descriptions stay a complete sentence and always name the RFQ status. */
 function hubMeta(lead) {
-  const note = 'RFQ routing is coming soon.';
-  let base = String(lead || '').replace(/\s*RFQ routing is coming soon\.?/gi, ' ').replace(/\s+/g, ' ').trim();
+  const note = 'Supplier response is not guaranteed.';
+  let base = String(lead || '').replace(/\s*supplier response is not guaranteed\.?/gi, ' ').replace(/\s+/g, ' ').trim();
   const limit = 160 - note.length - 1;
   if (base.length > limit) {
     base = base.slice(0, limit).replace(/\s+\S*$/, '').replace(/[.,;:\s]+$/, '');
@@ -81,7 +81,7 @@ const META = {
 function page(cat) {
   const meta = META[cat];
   const items = COMPONENTS[cat].map(([n, d]) => `<div class="card"><h3 style="color:var(--ink);margin:0 0 6px">${esc(n)}</h3><p style="color:var(--muted);font-size:.92rem">${esc(d)}</p><p style="margin-top:10px;font-size:.83rem"><a href="../manufacturers.html" style="color:var(--accent);font-weight:700">Find suppliers →</a> · <a href="../rfq.html" style="color:var(--accent);font-weight:700">Request quotes →</a></p></div>`).join('');
-  const suppliers = `<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center"><b style="color:var(--text);font-size:.98rem">Request ${esc(meta.t)}?</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Post an RFQ. RFQ routing is coming soon.</p><a class="btn btn-amber" href="../rfq.html" data-track="rfq_started" data-track-component_category="${esc(meta.t)}">Request an RFQ</a> <a class="btn btn-outline btn-sm" href="../list-company.html" data-track="supplier_claim_started" data-track-component_category="${esc(meta.t)}">Supply this? Claim your company →</a></div>`;
+  const suppliers = `<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center"><b style="color:var(--text);font-size:.98rem">Request ${esc(meta.t)}?</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Post an RFQ. Supplier response is not guaranteed.</p><a class="btn btn-amber" href="../rfq.html" data-track="rfq_started" data-track-component_category="${esc(meta.t)}">Request an RFQ</a> <a class="btn btn-outline btn-sm" href="../list-company.html" data-track="supplier_claim_started" data-track-component_category="${esc(meta.t)}">Supply this? Claim your company →</a></div>`;
   const faq = meta.faq || [];
   const faqSchema = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) })}</script>`;
   const faqHtml = faq.length ? `<h2 style="font-size:1.2rem;color:var(--ink);margin-top:26px">Frequently asked</h2>` + faq.map(function (f) { return `<div style="margin:12px 0"><b style="color:var(--ink)">${esc(f[0])}</b><p style="color:var(--text);margin:4px 0 0;line-height:1.7">${esc(f[1])}</p></div>`; }).join('') : '';
@@ -148,7 +148,7 @@ console.log('generated', indexLinks.length, 'component pages');
 
 /* ── Per-country manufacturer pages (/manufacturers/<country>) ─────────────── */
 function slugify(n){ return String(n).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/&/g,'and').replace(/['’´]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,''); }
-const { resolveCompanyAlias, censusNameKey } = require('./lib/company-aliases');
+const { resolveCompanyAlias, censusNameKey, ownedProfileSlugs, aliasRowHidden } = require('./lib/company-aliases');
 const comtrade = require('./lib/comtrade-hs8504');
 const ratingEvidence = require('./lib/rating-evidence');
 const MGF = JSON.parse(fs.readFileSync('data/manufacturers.json', 'utf8'));
@@ -158,6 +158,11 @@ const availability = require('./lib/availability');
 const eventBadges = require('./event-badges');
 const AVAILABILITY = availability.load();
 var CSMAP={}; try{ JSON.parse(fs.readFileSync('data/company-slugs.json','utf8')).forEach(function(c){ CSMAP[censusNameKey(c.name)] = c.slug; }); }catch(e){}
+// Visible makers only: plant-alias rows of a company already listed are
+// hidden here exactly as on the manufacturers board, so country counts
+// agree on every surface.
+const OWNED_PROFILES = ownedProfileSlugs(MGF, CSMAP);
+const visibleMaker = (m) => !aliasRowHidden(m[0], CSMAP, OWNED_PROFILES);
 
 let DIRECTORY_INDEX = { companies: [] };
 try { DIRECTORY_INDEX = JSON.parse(fs.readFileSync('data/directory-index.json', 'utf8')); } catch (e) {}
@@ -208,9 +213,23 @@ function directoryCoverageHtml(label, names, slugs) {
     '<div class="mk-checklist"><span>Before requesting a quote:</span> voltage class · MVA or kVA · transformer type · cooling · applicable IEC/IEEE standard · FAT and test-bay requirements · delivery location</div>' +
     '</section>';
 }
-function marketLinkHtml(country) {
+function marketLinkHtml(country, region) {
   const marketSlug = slugify(country);
-  return fs.existsSync('markets/' + marketSlug + '/index.html') ? '<a class="btn btn-outline btn-sm" href="/markets/' + marketSlug + '/">Read ' + esc(country) + ' market context →</a>' : '';
+  const links = [];
+  if (fs.existsSync('markets/' + marketSlug + '/index.html')) links.push('<a class="btn btn-outline btn-sm" href="/markets/' + marketSlug + '/">Read ' + esc(country) + ' market context →</a>');
+  if (fs.existsSync('grids/' + marketSlug + '/index.html')) links.push('<a class="btn btn-outline btn-sm" href="/grids/' + marketSlug + '/">' + esc(country) + ' grid →</a>');
+  if (fs.existsSync('tenders/country/' + marketSlug + '/index.html')) links.push('<a class="btn btn-outline btn-sm" href="/tenders/country/' + marketSlug + '/">' + esc(country) + ' tenders →</a>');
+  if (region === 'Latin America' || marketSlug === 'mexico') {
+    links.push('<a class="btn btn-outline btn-sm" href="/directory/region/latin-america/es/" hreflang="es">América Latina (español)</a>');
+    links.push('<a class="btn btn-outline btn-sm" href="/directory/region/latin-america/pt-br/" hreflang="pt-BR">América Latina (português)</a>');
+  }
+  return links.join(' ');
+}
+function countryMetaDescription(c, real) {
+  const examples = real.slice(0, 2).map(function (m) { return m[0]; }).join(', ');
+  let text = real.length + ' transformer manufacturer' + (real.length === 1 ? '' : 's') + ' listed in ' + c.country + (examples ? ', including ' + examples : '') + '. Compare power, distribution and dry-type makers.';
+  if (text.length > 160) text = real.length + ' transformer manufacturers listed in ' + c.country + '. Compare power, distribution and dry-type makers, official sites and evidence.';
+  return text;
 }
 
 function localDirectoryToolsHtml(includeType) {
@@ -245,7 +264,7 @@ function makerSlugFor(name) {
 }
 function countryShortlistHtml(c, slug) {
   if (!SHORTLIST_COUNTRIES[slug]) return '';
-  const real = c.makers.filter(function (m) { return !/^Served by/i.test(m[0]); });
+  const real = c.makers.filter(function (m) { return !/^Served by/i.test(m[0]) && visibleMaker(m); });
   const rows = real.map(function (m) {
     const cslug = makerSlugFor(m[0]);
     const e = cslug && ratingEvidence.LOCAL_PLANT_EVIDENCE[cslug];
@@ -284,8 +303,8 @@ for (const c of MGF) {
   if (!c.makers.some(function(x){ return !/^Served by/i.test(x[0]); })) continue;
   const slug = slugify(c.country);
   if (!slug) continue;
-  const real = c.makers.filter((m) => !/^Served by/i.test(m[0]).valueOf() && !/^Served by/i.test(m[0]));
-  const rows = c.makers.map((m) => {
+  const real = c.makers.filter((m) => !/^Served by/i.test(m[0]) && visibleMaker(m));
+  const rows = c.makers.filter(visibleMaker).map((m) => {
     if (/^Served by/i.test(m[0])) return '<div class="mk-row"><span class="note">' + esc(m[0]) + '</span></div>';
     const alias = resolveCompanyAlias(m[0]);
     const cslug = alias.aliased ? alias.slug : CSMAP[censusNameKey(m[0])];
@@ -297,8 +316,8 @@ for (const c of MGF) {
     const rowAttrs = ' data-directory-row data-search="' + esc([m[0], m[1], m[3]].filter(Boolean).join(' ')) + '" data-types="' + esc(m[3] || '') + '" data-site="' + (m[2] ? 'yes' : 'no') + '" data-evidence="' + (record ? 'yes' : 'no') + '"';
     return '<div class="mk-row"' + rowAttrs + '><div class="mk-main">' + nameHtml + eventBadges.htmlFor({ slug: cslug, name: m[0] }) + vbadge2(m) + (flag ? availability.markHtml(flag, cslug) : '') + tpills2(m[3]) + '<span class="city">' + esc(m[1] || '') + (m[5] ? ' · est. ' + esc(m[5]) : '') + '</span></div><div class="mk-actions">' + (m[2] ? '<a href="' + esc(m[2]) + '" target="_blank" rel="noopener" class="prof">Official site ↗</a>' : '') + (cslug ? ' ' + claimListing.linkHtml(cslug) : '') + '</div>' + directoryRecordHtml(m[0], cslug) + (SHORTLIST_COUNTRIES[slug] ? (ratingEvidence.localEvidenceHtml(cslug) || ratingEvidence.UNKNOWN_LOCAL_HTML) : '') + '</div>';
   }).join('');
-  const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark">\n<head>\n<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>' + esc(c.country) + ' Transformer Manufacturers | TransformerPath</title>\n<meta name="description" content="Power, distribution and dry-type transformer manufacturers and suppliers in ' + esc(c.country) + '. Compare makers, then post a requirement on the RFQ board.">\n<link rel="canonical" href="https://transformerpath.com/manufacturers/' + slug + '.html">\n<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="' + esc(c.country) + ' Transformer Manufacturers"><meta property="og:url" content="https://transformerpath.com/manufacturers/' + slug + '.html"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="index,follow">\n<link rel="stylesheet" href="../style.css?v=13"><link rel="stylesheet" href="../tp-nav.css?v=13"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin><link rel="preconnect" href="https://www.google-analytics.com"><link rel="icon" type="image/svg+xml" href="../brand/favicon.svg"><link rel="icon" href="../brand/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">\n<style>.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 80px}.c-wrap h1{font-size:1.9rem;color:var(--ink);overflow-wrap:anywhere}.c-wrap .lead{color:var(--muted);font-size:1rem}.c-wrap .mk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;padding:14px 0;border-bottom:1px solid var(--border);font-size:.95rem}.c-wrap .mk-row b{color:var(--ink)}.c-wrap .mk-main{min-width:0}.c-wrap .mk-row .city{color:var(--muted);font-size:.85rem;margin-left:7px}.c-wrap .mk-actions{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;justify-content:flex-end}.c-wrap .mk-row .prof{color:var(--accent);font-size:.8rem;font-weight:600}.c-wrap .tpill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:1px 8px;font-size:.7rem;color:var(--text);margin-left:4px}.c-wrap .v-badge{color:var(--green);font-size:.7rem;font-weight:700}.c-wrap .mk-evidence{grid-column:1/-1;margin-top:2px}.c-wrap .mk-chips{display:flex;gap:5px;flex-wrap:wrap}.c-wrap .mk-chip{font-size:.72rem;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:999px;padding:2px 8px}.c-wrap .mk-meta,.c-wrap .mk-muted{display:block;color:var(--muted);font-size:.75rem;margin-top:5px}.c-wrap .mk-brief{margin:20px 0 24px;padding:18px;border:1px solid var(--border);background:rgba(255,255,255,.025)}.c-wrap .mk-brief-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.c-wrap .mk-brief h2{font-size:1.1rem;margin:3px 0 0;color:var(--ink)}.c-wrap .mk-kicker{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}.c-wrap .mk-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}.c-wrap .mk-stats div{border-top:2px solid var(--accent);padding:8px 6px}.c-wrap .mk-stats strong,.c-wrap .mk-stats span{display:block}.c-wrap .mk-stats strong{font-size:1.2rem;color:var(--ink)}.c-wrap .mk-stats span{font-size:.7rem;color:var(--muted)}.c-wrap .mk-brief-copy{color:var(--muted);font-size:.86rem;line-height:1.5}.c-wrap .mk-checklist{padding:10px 12px;background:rgba(245,166,35,.08);color:var(--text);font-size:.8rem;line-height:1.6}.c-wrap .mk-checklist span{font-weight:700;color:var(--accent)}.c-wrap .mk-shortlist{margin:20px 0 24px;padding:18px;border:1px solid var(--border);background:rgba(255,255,255,.025)}.c-wrap .mk-shortlist h2{font-size:1.1rem;margin:0 0 8px;color:var(--ink)}.c-wrap .mk-shortlist-table{width:100%;border-collapse:collapse;font-size:.88rem}.c-wrap .mk-shortlist-table th,.c-wrap .mk-shortlist-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}.c-wrap .mk-shortlist-table th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}@media(max-width:620px){.c-wrap .mk-row{grid-template-columns:1fr}.c-wrap .mk-actions{justify-content:flex-start}.c-wrap .mk-stats{grid-template-columns:repeat(2,1fr)}.c-wrap .mk-brief-head{align-items:flex-start;flex-direction:column}}' + availability.chipCss() + '</style>\n' + paidListings.directorySchemaHtml({ name: c.country + ' Transformer Manufacturers', url: 'https://transformerpath.com/manufacturers/' + slug + '.html', description: 'Transformer manufacturers and suppliers in ' + c.country + '.', total: real.length, items: real.map(function (m) { const a = resolveCompanyAlias(m[0]); const cs = a.aliased ? a.slug : CSMAP[censusNameKey(m[0])]; return cs ? { name: m[0], url: 'https://transformerpath.com/manufacturers/' + cs + '/' } : null; }).filter(Boolean), crumbs: [{ name: 'Home', url: 'https://transformerpath.com/' }, { name: 'Manufacturers', url: 'https://transformerpath.com/manufacturers.html' }, { name: c.country }] }) + '\n</head>\n<body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap">\n<nav style="font-size:.8rem;color:var(--muted);margin-bottom:10px"><a href="../manufacturers.html" style="color:var(--accent)">Manufacturers</a> \u203a ' + esc(c.country) + '</nav>\n<p aria-hidden="true" style="font-size:1.6rem;margin:0">' + esc(c.flag) + '</p><h1>Transformer Manufacturers in ' + esc(c.country) + '</h1>\\n<p class="lead">' + real.length + ' manufacturer' + (real.length !== 1 ? 's' : '') + ' listed in ' + esc(c.country) + ' (' + esc(c.region) + '). Power, distribution and dry-type transformer suppliers. This page is a research index, not a certification or capacity guarantee.</p>\\n' +
-'<div class="mk-brief-actions">' + marketLinkHtml(c.country) + ' <a class="btn btn-amber btn-sm" href="../rfq.html?country=' + encodeURIComponent(c.country) + '">Request a country shortlist →</a></div>\\n' +
+  const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark">\n<head>\n<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>' + esc(c.country) + ' Transformer Manufacturers | TransformerPath</title>\n<meta name="description" content="' + esc(countryMetaDescription(c, real)) + '">\n<link rel="canonical" href="https://transformerpath.com/manufacturers/' + slug + '.html">\n<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="' + esc(c.country) + ' Transformer Manufacturers"><meta property="og:url" content="https://transformerpath.com/manufacturers/' + slug + '.html"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="index,follow">\n<link rel="stylesheet" href="../style.css?v=13"><link rel="stylesheet" href="../tp-nav.css?v=13"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin><link rel="preconnect" href="https://www.google-analytics.com"><link rel="icon" type="image/svg+xml" href="../brand/favicon.svg"><link rel="icon" href="../brand/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">\n<style>.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 80px}.c-wrap h1{font-size:1.9rem;color:var(--ink);overflow-wrap:anywhere}.c-wrap .lead{color:var(--muted);font-size:1rem}.c-wrap .mk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;padding:14px 0;border-bottom:1px solid var(--border);font-size:.95rem}.c-wrap .mk-row b{color:var(--ink)}.c-wrap .mk-main{min-width:0}.c-wrap .mk-row .city{color:var(--muted);font-size:.85rem;margin-left:7px}.c-wrap .mk-actions{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;justify-content:flex-end}.c-wrap .mk-row .prof{color:var(--accent);font-size:.8rem;font-weight:600}.c-wrap .tpill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:1px 8px;font-size:.7rem;color:var(--text);margin-left:4px}.c-wrap .v-badge{color:var(--green);font-size:.7rem;font-weight:700}.c-wrap .mk-evidence{grid-column:1/-1;margin-top:2px}.c-wrap .mk-chips{display:flex;gap:5px;flex-wrap:wrap}.c-wrap .mk-chip{font-size:.72rem;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:999px;padding:2px 8px}.c-wrap .mk-meta,.c-wrap .mk-muted{display:block;color:var(--muted);font-size:.75rem;margin-top:5px}.c-wrap .mk-brief{margin:20px 0 24px;padding:18px;border:1px solid var(--border);background:rgba(255,255,255,.025)}.c-wrap .mk-brief-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.c-wrap .mk-brief h2{font-size:1.1rem;margin:3px 0 0;color:var(--ink)}.c-wrap .mk-kicker{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}.c-wrap .mk-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}.c-wrap .mk-stats div{border-top:2px solid var(--accent);padding:8px 6px}.c-wrap .mk-stats strong,.c-wrap .mk-stats span{display:block}.c-wrap .mk-stats strong{font-size:1.2rem;color:var(--ink)}.c-wrap .mk-stats span{font-size:.7rem;color:var(--muted)}.c-wrap .mk-brief-copy{color:var(--muted);font-size:.86rem;line-height:1.5}.c-wrap .mk-checklist{padding:10px 12px;background:rgba(245,166,35,.08);color:var(--text);font-size:.8rem;line-height:1.6}.c-wrap .mk-checklist span{font-weight:700;color:var(--accent)}.c-wrap .mk-shortlist{margin:20px 0 24px;padding:18px;border:1px solid var(--border);background:rgba(255,255,255,.025)}.c-wrap .mk-shortlist h2{font-size:1.1rem;margin:0 0 8px;color:var(--ink)}.c-wrap .mk-shortlist-table{width:100%;border-collapse:collapse;font-size:.88rem}.c-wrap .mk-shortlist-table th,.c-wrap .mk-shortlist-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}.c-wrap .mk-shortlist-table th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}@media(max-width:620px){.c-wrap .mk-row{grid-template-columns:1fr}.c-wrap .mk-actions{justify-content:flex-start}.c-wrap .mk-stats{grid-template-columns:repeat(2,1fr)}.c-wrap .mk-brief-head{align-items:flex-start;flex-direction:column}}' + availability.chipCss() + '</style>\n' + paidListings.directorySchemaHtml({ name: c.country + ' Transformer Manufacturers', url: 'https://transformerpath.com/manufacturers/' + slug + '.html', description: countryMetaDescription(c, real), total: real.length, items: real.map(function (m) { const a = resolveCompanyAlias(m[0]); const cs = a.aliased ? a.slug : CSMAP[censusNameKey(m[0])]; return cs ? { name: m[0], url: 'https://transformerpath.com/manufacturers/' + cs + '/' } : null; }).filter(Boolean), crumbs: [{ name: 'Home', url: 'https://transformerpath.com/' }, { name: 'Manufacturers', url: 'https://transformerpath.com/manufacturers.html' }, { name: c.country }] }) + '\n</head>\n<body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap">\n<nav style="font-size:.8rem;color:var(--muted);margin-bottom:10px"><a href="../manufacturers.html" style="color:var(--accent)">Manufacturers</a> \u203a ' + esc(c.country) + '</nav>\n<p aria-hidden="true" style="font-size:1.6rem;margin:0">' + esc(c.flag) + '</p><h1>Transformer Manufacturers in ' + esc(c.country) + '</h1><p class="lead">' + real.length + ' manufacturer' + (real.length !== 1 ? 's' : '') + ' listed in ' + esc(c.country) + ' (' + esc(c.region) + '). Power, distribution and dry-type transformer suppliers. This page is a research index, not a certification or capacity guarantee.</p>\\n' +
+'<div class="mk-brief-actions">' + marketLinkHtml(c.country, c.region) + ' <a class="btn btn-amber btn-sm" href="../rfq.html?country=' + encodeURIComponent(c.country) + '">Request a country shortlist →</a></div>\\n' +
 directoryCoverageHtml(c.country + ' manufacturers', real.map(function (m) { return m[0]; }), real.map(function (m) { const a = resolveCompanyAlias(m[0]); return a.aliased ? a.slug : CSMAP[censusNameKey(m[0])]; })) +
 countryShortlistHtml(c, slug) + localDirectoryToolsHtml(true) + '\n' + comtrade.sectionHtml(c.country) + '\n<p class="avail-filters">' + availability.chipHtml() + '</p>' + availability.emptyHtml() + '\n<div>' + rows + '</div>\n' + paidListings.featuredListingSlotHtml({ scope: 'country', country: c.country }) + paidListings.directoryCtaBlockHtml({ audience: 'manufacturers in ' + c.country }) + '\n<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:16px"><b style="color:var(--text)">Looking for a transformer supplier?</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a requirement and TransformerPath can match it against relevant manufacturers.</p><a class="btn btn-amber" href="../rfq.html" data-track="rfq_started" data-track-country="'+esc(c.country)+'">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../list-company.html" data-track="supplier_claim_started" data-track-country="'+esc(c.country)+'">Listed here? Claim your company →</a></div>\n</main>\n' + FOOT + '\n<script src="../analytics.js?v=2" defer></script>\n' + availability.filterScript() + localDirectoryScript() + '\n</body>\n</html>';
   fs.writeFileSync('manufacturers/' + slug + '.html', eventBadges.ensureDefer(html));
@@ -327,7 +346,7 @@ TYPE_HUBS.forEach(function (th) {
 
   MGF.forEach(function (c) {
     (c.makers || []).forEach(function (m) {
-      if (/^Served by/i.test(m[0])) return;
+      if (/^Served by/i.test(m[0]) || !visibleMaker(m)) return;
       const types = (m[3] || '').toUpperCase();
       if (types.indexOf(th.code) >= 0) {
         const item = { name: m[0], city: m[1], url: m[2], types: m[3], flagV: m[4], est: m[5], country: c.country, flag: c.flag, countrySlug: slugify(c.country) };
@@ -373,7 +392,7 @@ TYPE_HUBS.forEach(function (th) {
       '</head>\n<body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap">\n' +
       '<nav style="font-size:.82rem;color:var(--muted);margin-bottom:12px">' + crumbs + '</nav>\n' +
       '<h1>' + esc(title) + '</h1>\n' +
-      '<p class="lead">' + esc(lead) + ' Listing ' + makersList.length + ' listed manufacturers with technical capabilities, locations and comparison tools. RFQ routing is coming soon.</p>\n' +
+      '<p class="lead">' + esc(lead) + ' Listing ' + makersList.length + ' listed manufacturers with technical capabilities, locations and comparison tools. Supplier response is not guaranteed.</p>\n' +
       (extraHtml || '') +
       directoryCoverageHtml(title, makersList.map(function (m) { return m.name; }), makersList.map(function (m) { const a = resolveCompanyAlias(m.name); return a.aliased ? a.slug : CSMAP[censusNameKey(m.name)]; })) +
       localDirectoryToolsHtml(false) +
@@ -381,7 +400,7 @@ TYPE_HUBS.forEach(function (th) {
       '<div style="margin:20px 0">' + rows + '</div>\n' +
       '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:18px 20px;text-align:center;margin-top:28px">' +
       '<b style="color:var(--text);font-size:1.1rem">Procuring ' + esc(title) + '?</b>' +
-      '<p style="color:var(--muted);font-size:.9rem;margin:6px 0 14px">Submit your required MVA, voltage class, and standards. RFQ routing is coming soon.</p>' +
+      '<p style="color:var(--muted);font-size:.9rem;margin:6px 0 14px">Submit your required MVA, voltage class, and standards. Supplier response is not guaranteed.</p>' +
       '<a class="btn btn-amber" href="/rfq.html?spec=' + encodeURIComponent(title) + '">Submit Technical RFQ</a> ' +
       '<a class="btn btn-outline btn-sm" href="/directory.html" style="margin-left:8px">Open Sourcing Directory →</a>' +
       '</div>\n' +

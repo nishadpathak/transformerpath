@@ -193,7 +193,7 @@ function main() {
     return bullet(label || p.title || p.rel, p.rel, p.html);
   }
   const full = [];
-  full.push('# TransformerPath\n\n> An independent global information platform for the transformer industry.\n\nExpanded map of citeable pages. Each line uses the description already published on that page.\n');
+  full.push('# TransformerPath\n\n> An independent global information platform for the transformer industry.\n\nTransformerPath is a vendor-neutral directory and intelligence platform for the transformer industry — not a transformer factory or buyer.\n\nExpanded map of citeable pages. Each line uses the description already published on that page.\n');
   full.push(section('Directory', [
     fullBullet(directory, 'Directory'),
     fullBullet(manufacturers, 'Manufacturers')

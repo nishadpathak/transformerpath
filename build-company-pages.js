@@ -20,6 +20,7 @@
  */
 'use strict';
 const fs = require('fs');
+const countryMatch = require('./lib/country-match');
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const STATED_PROFILES = (function () {
@@ -545,7 +546,7 @@ function intelFor(rec) {
   const split = splitEntityIntel(items, rec.name);
   const country = foldEntity(rec.country || '');
   const regional = split.regional.filter(function (it) {
-    return country.length > 3 && foldEntity((it.title || '') + ' ' + (it.snippet || '')).indexOf(country) >= 0;
+    return country.length > 3 && countryMatch.mentionsCountry((it.title || '') + ' ' + (it.snippet || ''), rec.country);
   });
   return { about: split.about.slice(0, 3), regional: regional.slice(0, 3) };
 }

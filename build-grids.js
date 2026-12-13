@@ -26,6 +26,8 @@ function slugify(s) { return String(s || '').normalize('NFKD').replace(/[\u0300-
 const ci = (s) => (s || '').toLowerCase();
 
 const gridDates = require('./lib/grid-record-dates');
+const countryMatch = require('./lib/country-match');
+const paidListings = require('./lib/paid-listings');
 const GRID_DATES = gridDates.load();
 const GRIDS = JSON.parse(fs.readFileSync('data/grids.json', 'utf8'));
 const MANUF = JSON.parse(fs.readFileSync('data/manufacturers.json', 'utf8'));
@@ -42,7 +44,7 @@ const COUNTRY_MARKET = {};
     'United Kingdom': 'united-kingdom', 'Italy': 'italy', 'Spain': 'spain', 'Netherlands': 'netherlands',
     'Poland': 'poland', 'Sweden': 'sweden', 'Norway': 'norway', 'Canada': 'canada', 'Mexico': 'mexico',
     'Australia': 'australia', 'New Zealand': 'new-zealand', 'South Africa': 'south-africa', 'Egypt': 'egypt',
-    'Japan': 'japan', 'Chile': 'chile', 'Argentina': 'argentina', 'Colombia': 'colombia', 'Peru': 'peru',
+    'Japan': 'japan', 'Chile': 'chile', 'Argentina': 'argentina', 'Colombia': 'colombia', 'Peru': 'peru', 'Venezuela': 'venezuela',
     'Austria': 'austria', 'Belgium': 'belgium', 'Denmark': 'denmark', 'Finland': 'finland', 'Ireland': 'ireland',
     'Portugal': 'portugal', 'Switzerland': 'switzerland', 'Czechia': 'czechia', 'Romania': 'romania',
     'Thailand': 'thailand', 'Malaysia': 'malaysia', 'Philippines': 'philippines', 'Pakistan': 'pakistan',
@@ -60,12 +62,12 @@ const countryMarket = (c) => COUNTRY_MARKET[ci(c)] || '';
 // country name; fall back to the grid name unchanged.
 function censusCountry(name) {
   const a = { 'United Arab Emirates': 'UAE', 'United States': 'USA', 'Türkiye': 'Türkiye', 'Côte d\'Ivoire': 'Côte d\'Ivoire' };
-  return a[ci(name)] === undefined ? name : a[ci(name)];
+  return a[name] === undefined ? name : a[name];
 }
 // Manufacturer Census record for a grid country (validated at build time).
 function censusFor(country) {
   const want = censusCountry(country);
-  return MANUF.find((x) => ci(x.country) === ci(want)) || null;
+  return MANUF.find((x) => countryMatch.sameCountry(x.country, want)) || null;
 }
 // Manufacturer per-country page URL slug (build-seo writes manufacturers/<slug>.html).
 function manufCountrySlug(c) {
@@ -102,9 +104,10 @@ function gridPage(g) {
   const manufSlug = manufCountrySlug(g.country);
   const manufLink = fs.existsSync('manufacturers/' + manufSlug + '.html') ? '<a class="tpill" href="../../manufacturers/' + manufSlug + '.html">' + esc(censusCountry(g.country)) + ' manufacturers (' + makers.length + ')</a>' : '';
   // Projects for this country.
-  const projects = PROJECTS.filter((p) => ci(p.country) === ci(g.country));
+  const projects = PROJECTS.filter((p) => countryMatch.sameCountry(p.country, g.country));
   const projHtml = projects.map((p) => '<li style="margin:5px 0"><a href="../../projects/' + slugify(p.project) + '/" style="color:var(--accent);font-weight:600">' + esc(p.project) + '</a> <span style="color:var(--muted);font-size:.82rem">· ' + esc(p.voltage || '') + ' · ' + esc(p.status || '') + '</span></li>').join('') || '<li style="color:var(--muted)">No transformer-relevant project recorded yet.</li>';
-  const related = (marketHtml || manufLink || utilPills || projects.length) ? '<h2>Related TransformerPath</h2><div style="margin:4px 0;line-height:2">' + (marketHtml || '') + ' ' + (manufLink || '') + ' ' + utilPills + '</div>' +
+  const latamHtml = (g.region === 'Latin America' || countryMatch.sameCountry(g.country, 'Mexico')) ? '<a class="tpill" href="../../directory/region/latin-america/es/" hreflang="es">América Latina (español)</a> <a class="tpill" href="../../directory/region/latin-america/pt-br/" hreflang="pt-BR">América Latina (português)</a>' : '';
+  const related = (marketHtml || manufLink || utilPills || latamHtml || projects.length) ? '<h2>Related TransformerPath</h2><div style="margin:4px 0;line-height:2">' + (marketHtml || '') + ' ' + (manufLink || '') + ' ' + utilPills + ' ' + latamHtml + '</div>' +
       (projects.length ? '<h2>Transformer-relevant projects</h2><ul>' + projHtml + '</ul>' : '') : '';
 
   const operatorRows = g.grids.map((x) => {

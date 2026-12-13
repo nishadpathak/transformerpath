@@ -22,6 +22,7 @@ const { classifyEquipmentScope, scopeHeadline, scopeBadgeText } = require('./lib
 const { isOfficialProcurementUrl } = require('./lib/tender-sources');
 const { slugify: tenderSlug } = require('./lib/tender-sitemap');
 const { H2_PROJECTS_ACTIVE, H2_HISTORICAL_REFERENCE } = require('./build-intel-audit');
+const { parseIntelDate } = require('./lib/intel-date');
 
 const TODAY_STR = new Date().toISOString().slice(0, 10);
 const TODAY = new Date(TODAY_STR + 'T00:00:00Z');
@@ -73,41 +74,10 @@ function extractConst(src, name, startFrom) {
 }
 
 function parseItemDate(src) {
-  const s = String(src || '');
-  let m = s.match(/\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(20\d{2})\b/i);
-  if (m) {
-    const mi = MONTH[m[2].toLowerCase().replace(/\./g, '').slice(0, 3)];
-    const day = Number(m[1]);
-    const year = Number(m[3]);
-    if (mi != null && day >= 1 && day <= 31) {
-      const iso = year + '-' + String(mi + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-      const d = new Date(Date.UTC(year, mi, day));
-      return { iso: iso, label: day + ' ' + MON[mi] + ' ' + year, precision: 'day', dateObj: d };
-    }
-  }
-  m = s.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(20\d{2})\b/i);
-  if (m) {
-    const mi = MONTH[m[1].toLowerCase().replace(/\./g, '').slice(0, 3)];
-    const year = Number(m[2]);
-    if (mi != null) {
-      const iso = year + '-' + String(mi + 1).padStart(2, '0') + '-01';
-      const d = new Date(Date.UTC(year, mi, 1));
-      return { iso: iso, label: MON[mi] + ' ' + year, precision: 'month', dateObj: d };
-    }
-  }
-  m = s.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
-  if (m) {
-    const mi = Number(m[2]) - 1;
-    const d = new Date(Date.UTC(Number(m[1]), mi, Number(m[3])));
-    return { iso: m[0], label: Number(m[3]) + ' ' + (MON[mi] || m[2]) + ' ' + m[1], precision: 'day', dateObj: d };
-  }
-  m = s.match(/\b(20\d{2})\b/);
-  if (m) {
-    const yr = Number(m[1]);
-    const d = new Date(Date.UTC(yr, 11, 31));
-    return { iso: m[1] + '-12-31', label: m[1], precision: 'year', dateObj: d };
-  }
-  return { iso: null, label: '', precision: 'unknown', dateObj: null };
+  // Precision-preserving shared parser: year-only sources encode as
+  // "YYYY", never YYYY-12-31 (see lib/intel-date.js).
+  const p = parseIntelDate(src);
+  return { iso: p.iso, label: p.label, precision: p.precision, dateObj: p.dateObj };
 }
 
 function classifyAgeTier(dateObj) {
@@ -546,7 +516,7 @@ Object.keys(TECH_WATCH || {}).forEach(function (cat) {
     src: hr.location + ' · Commissioned ' + hr.commercial_operation,
     sourceName: 'Historical Reference',
     date: hr.commercial_operation,
-    dateIso: hr.commercial_operation + '-01-01',
+    dateIso: String(hr.commercial_operation).slice(0, 4), // year precision: never a fake 1 Jan
     datePrecision: 'year',
     url: 'intel.html#panel-reference',
     provenance: 'PRIMARY',

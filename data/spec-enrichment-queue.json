@@ -1,0 +1,430 @@
+{
+  "_comment": "Tier-1 country x spec gate (both sourced MVA and kV maxima, >= 5 per country) and enrichment queue. Gate is never lowered; missing values stay unknown until quoted from a manufacturer page/catalogue with scope (plant vs group/product line) and MVA basis.",
+  "as_of": "2026-12-13",
+  "gate": 5,
+  "coverage": [
+    {
+      "country": "United States",
+      "tracked_in_specs": 17,
+      "with_both_maxima": 5,
+      "with_either": 5,
+      "qualifies": true,
+      "both_slugs": [
+        "ge-vernova",
+        "mitsubishi-electric-power-products-meppi",
+        "resolute-grid",
+        "vantran-industries",
+        "virginia-transformer-corp"
+      ]
+    },
+    {
+      "country": "Germany",
+      "tracked_in_specs": 3,
+      "with_both_maxima": 2,
+      "with_either": 2,
+      "qualifies": false,
+      "both_slugs": [
+        "sgb-smit-group",
+        "siemens-energy"
+      ]
+    },
+    {
+      "country": "United Kingdom",
+      "tracked_in_specs": 2,
+      "with_both_maxima": 0,
+      "with_either": 0,
+      "qualifies": false,
+      "both_slugs": []
+    },
+    {
+      "country": "Saudi Arabia",
+      "tracked_in_specs": 3,
+      "with_both_maxima": 0,
+      "with_either": 0,
+      "qualifies": false,
+      "both_slugs": []
+    },
+    {
+      "country": "UAE",
+      "tracked_in_specs": 1,
+      "with_both_maxima": 1,
+      "with_either": 1,
+      "qualifies": false,
+      "both_slugs": [
+        "al-budoor-transformers"
+      ]
+    },
+    {
+      "country": "Canada",
+      "tracked_in_specs": 2,
+      "with_both_maxima": 1,
+      "with_either": 1,
+      "qualifies": false,
+      "both_slugs": [
+        "hammond-power-solutions"
+      ]
+    },
+    {
+      "country": "France",
+      "tracked_in_specs": 2,
+      "with_both_maxima": 0,
+      "with_either": 1,
+      "qualifies": false,
+      "both_slugs": []
+    },
+    {
+      "country": "Netherlands",
+      "tracked_in_specs": 1,
+      "with_both_maxima": 1,
+      "with_either": 1,
+      "qualifies": false,
+      "both_slugs": [
+        "royal-smit-transformers-b-v-sgb-smit-group"
+      ]
+    },
+    {
+      "country": "Japan",
+      "tracked_in_specs": 4,
+      "with_both_maxima": 2,
+      "with_either": 2,
+      "qualifies": false,
+      "both_slugs": [
+        "mitsubishi-electric",
+        "toshiba-energy-systems"
+      ]
+    },
+    {
+      "country": "South Korea",
+      "tracked_in_specs": 5,
+      "with_both_maxima": 4,
+      "with_either": 4,
+      "qualifies": false,
+      "both_slugs": [
+        "hd-hyundai-electric",
+        "hyosung-heavy-industries",
+        "iljin-electric",
+        "ls-electric"
+      ]
+    },
+    {
+      "country": "Australia",
+      "tracked_in_specs": 3,
+      "with_both_maxima": 2,
+      "with_either": 2,
+      "qualifies": false,
+      "both_slugs": [
+        "ampcontrol-transformers",
+        "wilson-transformer-company"
+      ]
+    },
+    {
+      "country": "Italy",
+      "tracked_in_specs": 4,
+      "with_both_maxima": 2,
+      "with_either": 2,
+      "qualifies": false,
+      "both_slugs": [
+        "specialtrasfo-spa",
+        "tmc-transformers"
+      ]
+    }
+  ],
+  "queue": [
+    {
+      "slug": "schneider-electric-australia-transformers",
+      "name": "Schneider Electric Australia Transformers",
+      "country": "Australia",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "hitachi-energy-canada",
+      "name": "Hitachi Energy Canada",
+      "country": "Canada",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "alstom-traction-transformers",
+      "name": "Alstom (traction transformers)",
+      "country": "France",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "schneider-electric",
+      "name": "Schneider Electric",
+      "country": "France",
+      "missing": [
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "sgb-neumark-works",
+      "name": "SGB (Neumark works)",
+      "country": "Germany",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "altrafo-trasformatori",
+      "name": "Altrafo Trasformatori",
+      "country": "Italy",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "hitachi-energy-italy",
+      "name": "Hitachi Energy Italy",
+      "country": "Italy",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "aichi-electric-co-ltd",
+      "name": "Aichi Electric Co., Ltd.",
+      "country": "Japan",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "hitachi-energy-japan",
+      "name": "Hitachi Energy Japan",
+      "country": "Japan",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "alfanar",
+      "name": "alfanar",
+      "country": "Saudi Arabia",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "elsewedy-electric-kingdom-of-saudi-arabia",
+      "name": "Elsewedy Electric (Kingdom of Saudi Arabia)",
+      "country": "Saudi Arabia",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "saudi-power-transformer-company-sptc",
+      "name": "Saudi Power Transformer Company (SPTC)",
+      "country": "Saudi Arabia",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "hico-technology",
+      "name": "HICO Technology",
+      "country": "South Korea",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "custom-transformers-ltd",
+      "name": "Custom Transformers Ltd",
+      "country": "United Kingdom",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "ge-vernova-hvdc-transformers",
+      "name": "GE Vernova (HVDC transformers)",
+      "country": "United Kingdom",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "acme-electric-hubbell",
+      "name": "Acme Electric (Hubbell)",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "altran-corporation",
+      "name": "Altran Corporation",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "bridgeport-magnetics",
+      "name": "Bridgeport Magnetics",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "core-transformers",
+      "name": "CORE Transformers",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "ctm-magnetics",
+      "name": "CTM Magnetics",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "electronetics-llc",
+      "name": "Electronetics LLC",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "emerald-transformer",
+      "name": "Emerald Transformer",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "foster-transformer-company",
+      "name": "Foster Transformer Company",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "hd-hyundai-power-transformers-usa",
+      "name": "HD Hyundai Power Transformers USA",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "hitachi-energy-usa",
+      "name": "Hitachi Energy USA",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "jefferson-electric-voltaris",
+      "name": "Jefferson Electric (Voltaris)",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    },
+    {
+      "slug": "schneider-electric-square-d",
+      "name": "Schneider Electric / Square D",
+      "country": "United States",
+      "missing": [
+        "mva",
+        "kv"
+      ],
+      "status": "unknown_until_sourced",
+      "next_step": "Read the manufacturer product page or catalogue; record value, quote, source_url, verified date, scope (plant vs group/product line) and MVA basis, or leave unknown."
+    }
+  ]
+}

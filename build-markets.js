@@ -200,7 +200,7 @@ const MARKETS = [
       ['Why is Turkish manufacturing important?', 'A strong domestic OEM base produces and exports distribution and power transformers at scale, making it a competitive sourcing hub.'],
     ] },
   { slug: 'brazil', name: 'Brazil', gridsName: 'Brazil', manufName: 'Brazil', region: 'Latin America', flag: '🇧🇷',
-    intel: 'RoW', kw: ['brazil', 'brazilian', 'ons', 'sin', 'eletrobras'],
+    intel: 'RoW', kw: ['brazil', 'brazilian', 'eletrobras', 'sistema interligado nacional'],
     blurb: 'Brazil runs a predominantly hydro-based, 60 Hz grid (the SIN — Sistema Interligado Nacional), with a large and competitive domestic transformer industry and rising demand from transmission auction expansion, renewables and grid modernisation.',
     tech: ['500 kV / 230 / 138 / 88 / 69 kV transmission; 60 Hz', 'ONS (Operador Nacional do Sistema) grid codes and interconnection rules', 'A large domestic power/distribution transformer OEM base', 'Hydro-dominated generation plus growing wind and solar build-out', 'Transmission auctions (leilões) drive substation and transformer packages'],
     faq: [
@@ -509,7 +509,7 @@ function makersFor(m) {
   const list = [];
   MANUF.forEach(function (g) {
     if (ci(g.country) === ci(m.manufName)) {
-      g.makers.forEach(function (x) { list.push({ name: x[0], city: x[1], url: x[2], types: x[3], countrySlug: slugify(g.country) }); });
+      g.makers.filter(function (x) { return !/^Served by/i.test(x[0]); }).forEach(function (x) { list.push({ name: x[0], city: x[1], url: x[2], types: x[3], countrySlug: slugify(g.country) }); });
     }
   });
   return list;
@@ -931,7 +931,7 @@ const idxFoot = fs.readFileSync('_partials/footer.html', 'utf8').trim();
 
 const idx = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
   '<title>Transformer Markets Intelligence by Country | TransformerPath</title>' +
-  '<meta name="description" content="Country transformer intelligence dashboards — grid operators, manufacturing bases, factories, components, procurement records and project pipelines. RFQ routing is coming soon.">' +
+  '<meta name="description" content="Country transformer intelligence dashboards — grid operators, manufacturing bases, factories, components, procurement records and project pipelines. Supplier response is not guaranteed.">' +
   '<link rel="canonical" href="https://transformerpath.com/markets.html"><link rel="stylesheet" href="style.css?v=14"><link rel="stylesheet" href="tp-nav.css?v=13"><link rel="icon" type="image/svg+xml" href="brand/favicon.svg">' +
   '<style>' +
   '.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:20px}' +
@@ -945,7 +945,7 @@ const idx = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta char
   '<div class="container" style="max-width:1120px">' +
   '<span style="display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent);background:rgba(11,95,165,.08);padding:4px 12px;border-radius:999px;margin-bottom:12px">Geographic Intelligence Hubs</span>' +
   '<h1 style="font-size:2.2rem;margin:0 0 12px;color:var(--ink)">Global Transformer Markets by Country</h1>' +
-  '<p style="color:var(--muted);max-width:820px;font-size:1.02rem;line-height:1.6">Comprehensive procurement &amp; intelligence dashboards for the world\'s primary transformer markets: grid frequency and voltage architectures, transmission system operators, domestic manufacturing facilities, component suppliers, open notices where verified and project pipelines. RFQ routing is coming soon.</p>' +
+  '<p style="color:var(--muted);max-width:820px;font-size:1.02rem;line-height:1.6">Comprehensive procurement &amp; intelligence dashboards for the world\'s primary transformer markets: grid frequency and voltage architectures, transmission system operators, domestic manufacturing facilities, component suppliers, open notices where verified and project pipelines. Supplier response is not guaranteed.</p>' +
   '</div></section>' +
   '<main class="container" style="max-width:1120px;padding:0 20px 70px">' +
   regional.teasers() + '<div class="market-grid">' +

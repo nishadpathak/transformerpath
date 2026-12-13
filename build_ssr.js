@@ -651,7 +651,10 @@ function renderManufacturers(html) {
     JSON.parse(fs.readFileSync('data/directory-index.json', 'utf8')).companies.forEach(function (c) {
       if (!c || c.kind !== 'manufacturer') return;
       const kv = c.voltage && c.voltage.value ? String(c.voltage.value) : '';
-      const mva = c.mva && c.mva.value ? String(c.mva.value) : '';
+      // Guard: >2,500 MVA is annual/group capacity, never a unit rating
+      // (e.g. Prolec GE 100,000 MVA annual). Suppress from spec column.
+      const mvaNum = c.mva && typeof c.mva.num === 'number' ? c.mva.num : null;
+      const mva = c.mva && c.mva.value && !(mvaNum > 2500) ? String(c.mva.value) : '';
       if (kv || mva) specByName[censusNameKey(c.name)] = [kv, mva].filter(Boolean).join(' · ');
     });
   } catch (e) {}
@@ -709,13 +712,74 @@ function renderManufacturers(html) {
   html = stampListedCount(html, makers);
   html = inject(html, '<div class="stat-row" id="statRow">', 'mfg-stats', stats);
 
+  // Hero, schema and freshness stamp use the same sovereign-country
+  // count as the stat tile. Hong Kong/GCC listings stay in the
+  // directory but are not counted as countries (lib/public-company-count).
+  const pcc = require('./lib/public-company-count');
+  const nonCountry = pcc.nonCountryPlaceNames(DATA);
+  html = html.replace(/Browse [\d,]+\+? manufacturers across \d+ countries/,
+    'Browse ' + makerLabel + ' manufacturers across ' + countryCount + ' countries');
+  const placeGroups = DATA.filter((c) => c.country && c.country !== '—')
+    .slice().sort((a, b) => compareCountries(a.country, b.country));
+  const directorySchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: 'Transformer Manufacturers Directory by Country',
+        url: 'https://transformerpath.com/manufacturers.html',
+        description: makerLabel + ' transformer manufacturers across ' + countryCount +
+          ' countries, listed country by country.' +
+          (nonCountry.length ? ' ' + nonCountry.join(' and ') +
+            ' listings are shown separately and not counted as countries.' : ''),
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: placeGroups.length,
+          itemListElement: placeGroups.map((c, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: c.country + ' Transformer Manufacturers',
+            url: 'https://transformerpath.com' + countryHref(c.country)
+          }))
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://transformerpath.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Manufacturers' }
+        ]
+      }
+    ]
+  };
+  html = html.replace(/<script type="application\/ld\+json" data-tp-directory-schema="1">[\s\S]*?<\/script>/,
+    '<script type="application/ld+json" data-tp-directory-schema="1">' +
+    JSON.stringify(directorySchema) + '</script>');
+  let statsUpdated = '';
+  try { statsUpdated = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8')).updated || ''; } catch (e) {}
+  const freshnessLine = 'Directory data as of <time data-stat="updated"' +
+    (/^\d{4}-\d{2}-\d{2}$/.test(statsUpdated) ? ' datetime="' + statsUpdated + '"' : '') +
+    '>' + (statsUpdated || '—') + '</time> · ' + countryCount +
+    ' sovereign manufacturing countries' +
+    (nonCountry.length ? ' (' + nonCountry.join(' and ') +
+      ' listings shown separately, not counted as countries)' : '') +
+    ' · country counts match the makers listed under each country.';
+  if (html.indexOf('<!--SSR:mfg-freshness-->') !== -1) {
+    html = html.replace(/<!--SSR:mfg-freshness-->[\s\S]*?<!--\/SSR:mfg-freshness-->/,
+      '<!--SSR:mfg-freshness-->' + freshnessLine + '<!--/SSR:mfg-freshness-->');
+  } else {
+    html = html.replace(/(<p style="color:var\(--muted\);max-width:760px">Browse [^<]*<\/p>)/,
+      '$1\n    <p class="tp-data-as-of" style="color:var(--muted);font-size:.82rem;margin:8px 0 14px">' +
+      '<!--SSR:mfg-freshness-->' + freshnessLine + '<!--/SSR:mfg-freshness--></p>');
+  }
+
   // Quick-jump "By country" bar — regenerated from the census so it is
   // ALPHABETICAL and carries each country's canonical count: "USA (41) · …".
   // (Replaces the hand-maintained bare-name list.)
   const jump = DATA.slice().sort((a, b) => compareCountries(a.country, b.country)).map((c) => {
     const slug = c.country.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     if (!slug) return '';
-    const n = c.makers.filter((m) => !/^Served by/i.test(m[0])).length;
+    const n = visibleMakers(c.makers).filter((m) => !/^Served by/i.test(m[0])).length;
     return `<a href="/manufacturers/${slug}.html" style="color:var(--accent)">${esc(c.country)} (${n})</a>`;
   }).filter(Boolean).join(' | ');
   html = html.replace(/<p style="font-size:\.8rem;line-height:1\.9">[\s\S]*?<\/p>/, '<p style="font-size:.8rem;line-height:1.9">' + jump + '</p>');
