@@ -1,0 +1,60 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const step = require('../lib/event-step-spotlight');
+const { applyOrganicSpotlights } = require('../lib/event-organic-spotlights');
+const { registration } = require('../lib/event-enlit-registration');
+
+const editions = require('../data/events-canonical.json').canonical_editions;
+const edition = editions.find(e => e.id === 'step-power-transformers-2027');
+const enlitEdition = editions.find(e => e.id === 'enlit-europe-2027');
+const today = '2026-11-26';
+const src = fs.readFileSync(path.join(__dirname, '../lib/event-step-spotlight.js'), 'utf8');
+const organicSrc = fs.readFileSync(path.join(__dirname, '../lib/event-organic-spotlights.js'), 'utf8');
+const card = step.spotlight(edition, today, 'events_hub');
+const list = fs.readFileSync('events.html', 'utf8');
+const spot = list.slice(list.indexOf('id="organic-event-spotlights"'), list.indexOf('<!-- TP_ENLIT_EUROPE_END -->'));
+
+assert.equal(step.STEP_REGISTRATION_URL, 'https://step-latam.com/en/');
+assert.equal((src.match(/https:\/\/step-latam\.com\/en\//g) || []).length, 1, 'registration URL lives on one swappable line');
+assert.match(src, /STEP_REGISTRATION_URL = 'https:\/\/step-latam\.com\/en\/'/);
+assert.doesNotMatch(src + organicSrc, /require\(['\"][^'\"]*paid-listings/);
+assert.doesNotMatch(src + organicSrc, /featuredEventHtml\(/);
+assert.equal(card.includes(step.STEP_REGISTRATION_URL), true);
+assert.match(card, /id="step-registration"/);
+assert.match(card, /STEP 2027 — Power Transformers Seminar/);
+assert.match(card, /3–5 March 2027/);
+assert.match(card, /Hotel InterContinental Medellín, Colombia/);
+assert.match(card, /rel="noopener noreferrer"/);
+assert.match(card, /data-track="event_registration_click"/);
+assert.match(card, /data-track-event_id="step-power-transformers-2027"/);
+assert.match(card, /data-track-registration_type="organiser"/);
+assert.match(card, /data-track-placement="events_hub"/);
+assert.match(card, /href="\/events\/step-power-transformers-2027\/"/);
+assert.doesNotMatch(card, /partner|featured|sponsored|data-paid-badge|official partner/i);
+assert.doesNotMatch(card, /rel="sponsored"/);
+assert.equal(step.spotlight(edition, '2027-03-06', 'events_hub'), '');
+assert.equal(step.spotlight({ ...edition, city: 'TBC' }, today, 'events_hub'), '');
+assert.equal(step.spotlight({ ...edition, date_status: 'PROJECTED' }, today, 'events_hub'), '');
+
+assert.equal(applyOrganicSpotlights(list, enlitEdition, edition, today), list);
+const stepAt = list.indexOf('id="step-registration"');
+const enlitAt = list.indexOf('id="enlit-registration"');
+const searchAt = list.indexOf('id="event-search"');
+assert(stepAt > 0 && enlitAt > 0 && stepAt < searchAt && enlitAt < searchAt);
+assert(spot.includes('id="step-registration"') && spot.includes('id="enlit-registration"'));
+assert.doesNotMatch(spot, /partner|featured|sponsored|data-paid-badge/i);
+assert(list.includes(registration(enlitEdition, today, 'events_hub')), 'Enlit hub card is preserved byte-for-byte');
+assert.equal((list.match(/id="enlit-registration"/g) || []).length, 1);
+assert.equal((list.match(/id="step-registration"/g) || []).length, 1);
+
+const dropped = applyOrganicSpotlights(list, enlitEdition, { ...edition, city: 'TBC' }, today);
+assert.doesNotMatch(dropped, /id="step-registration"/);
+assert(dropped.includes(registration(enlitEdition, today, 'events_hub')));
+const enlitOnly = applyOrganicSpotlights(list, { ...enlitEdition, city: 'TBC' }, edition, today);
+assert.doesNotMatch(enlitOnly, /id="enlit-registration"/);
+assert.match(enlitOnly, /id="step-registration"/);
+assert(enlitOnly.indexOf('id="step-registration"') < enlitOnly.indexOf('id="event-search"'));
+
+console.log('STEP 2027 organic spotlight is present, swappable, unpaid, and Enlit stays intact.');
