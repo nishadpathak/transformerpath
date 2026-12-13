@@ -175,7 +175,7 @@ const dates = JSON.parse(read('data/sitemap-content-dates.json')).pages;
   'learn/on-demand/thermal-class/summary.html',
   'learn/on-demand/hidden-problems/index.html',
   'learn/on-demand/hidden-problems/summary.html'
-].forEach((rel) => check(dates[rel] === '2026-12-11', rel + ' has a committed sitemap content date'));
+].forEach((rel) => check(dates[rel] === '2026-12-13', rel + ' has a committed sitemap content date'));
 
 if (failed) {
   console.error('\n' + failed + ' failed');
