@@ -26,6 +26,7 @@ check('file ends with a newline', text.endsWith('\n'));
 check('heading is the brand name', lines[0] === '# TransformerPath');
 check('blank line follows the heading', lines[1] === '');
 check('summary is one blockquote line', lines[2].indexOf('> ') === 0 && lines[3] === '');
+check('states not a factory or buyer', text.indexOf('TransformerPath is a vendor-neutral directory and intelligence platform for the transformer industry — not a transformer factory or buyer') !== -1);
 check('contact is the brand inbox', text.indexOf('hello@transformerpath.com') !== -1);
 check('no other mailbox', (text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || []).every(function (mail) {
   return mail === 'hello@transformerpath.com';
@@ -88,6 +89,8 @@ const full = fs.readFileSync(path.join(root, 'llms-full.txt'), 'utf8');
   check('llms-full.txt includes ' + pair[0], full.indexOf(pair[1]) !== -1, pair[1]);
 });
 check('llms-full.txt is an expanded llms file', full.indexOf('# TransformerPath') === 0 && full.length > text.length);
+check('llms-full.txt states not a factory or buyer', full.indexOf('not a transformer factory or buyer') !== -1);
+check('build-llms.js keeps not-a-factory line in llms-full.txt', fs.readFileSync(path.join(root, 'build-llms.js'), 'utf8').indexOf('not a transformer factory or buyer') !== -1);
 check('llms-full.txt descriptions are attached', full.indexOf('](https://transformerpath.com/events.html):') !== -1);
 
 const headers = fs.readFileSync(path.join(root, '_headers'), 'utf8');

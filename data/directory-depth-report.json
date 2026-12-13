@@ -1,0 +1,815 @@
+{
+  "generated_at": "2026-12-13T03:26:17.294Z",
+  "note": "Directory depth/evidence coverage. Completeness is not quality or ranking; payment never an input. Unknowns explicit.",
+  "coverage": {
+    "total": 2024,
+    "website": 1769,
+    "country": 1877,
+    "city": 507,
+    "capabilities": 1591,
+    "capability_source": 801,
+    "facilities": 1047,
+    "sourced_specs": 145,
+    "avg_depth_score": 57.1,
+    "bands": {
+      "deep": 45,
+      "partial": 1446,
+      "thin": 533
+    },
+    "entity_types": {
+      "manufacturer_facility_unknown": 475,
+      "material_supplier": 131,
+      "service_provider": 118,
+      "manufacturer_with_facility_evidence": 1047,
+      "testing_laboratory": 195,
+      "logistics": 48,
+      "unknown": 10
+    }
+  },
+  "taxonomy": {
+    "raw_vocabulary": 380,
+    "canonical": [
+      {
+        "label": "Other (unclassified)",
+        "companies_count": 2254
+      },
+      {
+        "label": "Insulation materials",
+        "companies_count": 90
+      },
+      {
+        "label": "Oil & diagnostics",
+        "companies_count": 73
+      },
+      {
+        "label": "Service & repair",
+        "companies_count": 69
+      },
+      {
+        "label": "Bushings",
+        "companies_count": 59
+      },
+      {
+        "label": "Logistics & heavy transport",
+        "companies_count": 53
+      },
+      {
+        "label": "Cores / electrical steel",
+        "companies_count": 45
+      },
+      {
+        "label": "Testing",
+        "companies_count": 38
+      },
+      {
+        "label": "Tap changers (OLTC)",
+        "companies_count": 31
+      },
+      {
+        "label": "Conductors / winding wire",
+        "companies_count": 30
+      },
+      {
+        "label": "Special transformers",
+        "companies_count": 20
+      },
+      {
+        "label": "Distribution transformers",
+        "companies_count": 14
+      },
+      {
+        "label": "Tanks / fabrication",
+        "companies_count": 12
+      },
+      {
+        "label": "Power transformers",
+        "companies_count": 11
+      },
+      {
+        "label": "Accessories & fittings",
+        "companies_count": 10
+      },
+      {
+        "label": "Dry-type / cast-resin transformers",
+        "companies_count": 7
+      },
+      {
+        "label": "Manufacturing machinery",
+        "companies_count": 3
+      },
+      {
+        "label": "Rentals",
+        "companies_count": 3
+      },
+      {
+        "label": "Monitoring",
+        "companies_count": 2
+      },
+      {
+        "label": "Training",
+        "companies_count": 1
+      }
+    ],
+    "unclassified_raw": [
+      "Asset lifecycle support",
+      "BIS/BEE and industrial certification consultants",
+      "Barge & Ocean Vessel",
+      "Barge and rail load-out",
+      "Breathers (silica gel)",
+      "Buchholz relays",
+      "Calibration",
+      "Coil replacement",
+      "Commissioning Supervision",
+      "Cooling fans",
+      "Customs Clearance & Route Engineering",
+      "DC high-voltage generators",
+      "DDP / DPE (densified pressboard)",
+      "Dry-Out & Degassing",
+      "Electrical audits of transformers",
+      "Electrical contractor",
+      "Electrical laminated wood (densified laminated birch/beech) and machined parts for oil-immersed transformers: boards, bolts, nuts, pressure rings and formed parts",
+      "Engineered heavy lifting",
+      "Factory calibration",
+      "Failure investigation",
+      "Field Assembly & Commissioning",
+      "Field Assembly & Vacuum Processing",
+      "Field installation and commissioning",
+      "Fleet Condition Assessment",
+      "Forensic Failure Analysis",
+      "Girder Bridge Trailer (550 Tonne Capacity)",
+      "Heavy Road Haulage & Girder Frames",
+      "Heavy Road Haulage & SPMT",
+      "Heavy lifting",
+      "Hydraulic Gantry & Jacking Systems",
+      "Hydraulic Gantry & Slide Systems",
+      "Hydraulic Jack-and-Slide",
+      "Hydraulic Jacking & Sliding Systems",
+      "Hydraulic Multi-Axle Platform Trailers (SPMT)",
+      "Hydraulic transformer unloading",
+      "INST",
+      "ISO/IEC 17025",
+      "IT",
+      "Industrial coatings",
+      "Industrial end user (oil extraction and feed mill)",
+      "Inland River Barging",
+      "Inland Waterway / Danube Barging",
+      "Installation and commissioning",
+      "Installation and commissioning support",
+      "Installation and project cargo shipping",
+      "Jack & Slide / Hydraulic Gantries",
+      "Jacking and sliding",
+      "LAB_HIGH_VOLTAGE",
+      "Life Extension",
+      "Life Extension & Modernization",
+      "Lifting equipment and project engineering",
+      "Low-tension transformers and voltage stabilizers",
+      "Low-voltage current transformers and voltage transformers",
+      "MAC_DRYING",
+      "MAC_HANDLING",
+      "MAC_OIL_FILTRATION",
+      "MAC_WINDING",
+      "Modernization & Life Extension",
+      "Modular Hydraulic Platform Trailers",
+      "Multimodal Freight Forwarding",
+      "Ocean & River Vessel Charter",
+      "Ocean Charter & Heavy Lift Vessels",
+      "Ocean heavy-lift and project cargo shipping",
+      "Oil Regeneration & Drying",
+      "Oil re-refining",
+      "Oil reclamation",
+      "Oil-circulation pumps",
+      "Oil-level indicators",
+      "On-Site Assembly & EHV Commissioning",
+      "On-Site Oil Regeneration",
+      "PAD_MOUNTED",
+      "PCB handling",
+      "POLE_MOUNTED",
+      "Power, distribution and solar inverter-duty transformers",
+      "Pressboard and kraft bonding adhesives",
+      "Pressure-relief devices",
+      "Radiators / cooling systems",
+      "Retrofits & Uprating",
+      "Roll-on / Roll-off (RoRo) Barging",
+      "Route Planning & Swept Path Surveys",
+      "Route and bridge capacity studies",
+      "SPECIAL",
+      "SPMT & Conventional Heavy Trailers",
+      "SR",
+      "Sensformer Digital Upgrades",
+      "Silicon steel slitting",
+      "Skidding & Foundation Setting",
+      "Strand Jack & Tower Gantry Lifting",
+      "Substation Commissioning",
+      "Substation Plinth Setting",
+      "Substation Retrofits",
+      "Substation installation, commissioning and servicing",
+      "TR_AUTO",
+      "TR_DISTRIBUTION",
+      "TR_DRY_CAST",
+      "TR_GSU",
+      "TR_POWER",
+      "TR_POWER_HVDC",
+      "TR_SPEC_EARTHING",
+      "TR_SPEC_MOBILE",
+      "TR_SPEC_RENEWABLE",
+      "TR_TRACTION",
+      "TX",
+      "Technical support",
+      "Temperature indicators",
+      "Transformer cooling radiators",
+      "Transformer explosion and fire prevention",
+      "Transformer inspection",
+      "Transformer installation and commissioning",
+      "Transformer manufacturing, job work, used transformer sales and purchase",
+      "Transformer oil / ester fluids",
+      "Transformer oil analysis",
+      "Transformer oil coolers and pressed-steel radiators",
+      "Transformer oil purification",
+      "Transformer recycling and dismantling",
+      "Transformer supply and aftermarket support",
+      "Turnkey Pad Setting",
+      "Turnkey Substation Installation",
+      "UHV Class Life Extension",
+      "Vessel Stevedoring",
+      "electrical-steel slitting and cut-to-length",
+      "epoxy and polyurethane formulations",
+      "fan thermostats",
+      "laminations",
+      "magnet wire / CTC",
+      "on-site vacuum dehydration and regeneration",
+      "transformer advisory and condition assessment",
+      "transformer aluminium",
+      "transformer components / shielding"
+    ],
+    "note": "Original capability text preserved on profiles; canonical labels are for filtering only."
+  },
+  "parent_graph": {
+    "sourced_links": 15,
+    "parents_with_children": 10,
+    "children": {
+      "ge-vernova": [
+        "prolec-ge",
+        "ge-vernova-monchengladbach"
+      ],
+      "sgb-smit-group": [
+        "sgb-smit-czech"
+      ],
+      "elsewedy-electric-transformers": [
+        "elsewedy-electric-indonesia",
+        "elsewedy-electric-pakistan"
+      ],
+      "hyosung-heavy-industries": [
+        "hyosung-hico-ltd"
+      ],
+      "siemens-energy": [
+        "siemens-energy-charlotte",
+        "siemens-energy-guangzhou",
+        "siemens-energy-jinan",
+        "siemens-energy-guanajuato"
+      ],
+      "prolec-ge": [
+        "prolec-ge-goldsboro"
+      ],
+      "maschinenfabrik-reinhausen-mr-reinhausen-group": [
+        "cedaspe-reinhausen-group"
+      ],
+      "doble-engineering-company-esco-technologies": [
+        "morgan-schaffer"
+      ],
+      "proterial-ltd": [
+        "metglas-inc"
+      ],
+      "weg": [
+        "zest-weg-group-africa-pty-ltd"
+      ]
+    },
+    "issues": [],
+    "note": "Only sourced parent links; shared domain alone is not parent evidence."
+  },
+  "avl_index": {
+    "total": 1,
+    "by_country": {
+      "Saudi Arabia": [
+        "memf-power-transformer-industrial-co"
+      ]
+    },
+    "by_category": {
+      "Distribution transformers (up to 36 kV)": [
+        "memf-power-transformer-industrial-co"
+      ]
+    },
+    "sourced": 1,
+    "note": "AVL index lists only records on file with source+date; absence is not disapproval, presence is not TransformerPath certification."
+  },
+  "duplicate_review": {
+    "exact_name_groups": [],
+    "shared_domain_groups": [
+      {
+        "domain": "abb.com",
+        "slugs": [
+          "abb",
+          "abb-india-limited"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "new.abb.com",
+        "slugs": [
+          "abb-thailand",
+          "abb-turkiye"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "hubbell.com",
+        "slugs": [
+          "acme-electric-hubbell",
+          "hipotronics-hubbell",
+          "pcore-electric-company-hubbell-power-systems"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "actom.co.za",
+        "slugs": [
+          "actom",
+          "actom-power-and-distribution-transformers"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "alfanar.com",
+        "slugs": [
+          "alfanar",
+          "alfanar-maroc"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "aqgroup.com",
+        "slugs": [
+          "aq-group-ab-transformers-division",
+          "aq-trafotek-oy"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "micafluid.ch",
+        "slugs": [
+          "arasis-micafluid-ag",
+          "micafluid-ag"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "baronusa.com",
+        "slugs": [
+          "baron-usa-baron-purification",
+          "baron-usa-llc"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "bhel.com",
+        "slugs": [
+          "bharat-heavy-electricals-limited-bhel-transformer-service",
+          "bharat-heavy-electricals-ltd",
+          "bhel"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "reinhausen.com",
+        "slugs": [
+          "cedaspe-reinhausen-group",
+          "maschinenfabrik-reinhausen-mr-reinhausen-group",
+          "messko-gmbh-reinhausen-group",
+          "mr-do-brasil-industria-mecanica-ltda",
+          "reinhausen-middle-east-fze"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "cesi.it",
+        "slugs": [
+          "cesi-labs-mannheim-fgh-engineering-and-test",
+          "cesi-s-p-a",
+          "iph-institut-pruffeld-fur-elektrische-hochleistungstechnik-cesi-group",
+          "kema-labs-cesi-group-arnhem",
+          "kema-labs-cesi-group-milan",
+          "kema-labs-cesi-group-prague",
+          "kema-labs-chalfont-cesi-group"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "xd.com.cn",
+        "slugs": [
+          "china-xd-group-xian-xd-transformer",
+          "china-xd-group-xi-an-xd-high-voltage-bushing-co-ltd"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "daelimtransformer.com",
+        "slugs": [
+          "daelim-belefic-daelim-transformer",
+          "daelim-transformer-us"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "deltastar.com",
+        "slugs": [
+          "delta-star",
+          "delta-star-canada",
+          "delta-star-field-services"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "doble.com",
+        "slugs": [
+          "doble-engineering-company-esco-technologies",
+          "doble-engineering-materials-and-dielectric-laboratory",
+          "doble-engineering-professional-services"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "matelec.com",
+        "slugs": [
+          "elico-matelec-group",
+          "matelec-sal"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "elsewedyelectric.com",
+        "slugs": [
+          "elsewedy-electric-kingdom-of-saudi-arabia",
+          "elsewedy-electric-transformers",
+          "elsewedy-electric-algeria",
+          "elsewedy-electric-ethiopia",
+          "elsewedy-electric-indonesia",
+          "elsewedy-electric-pakistan",
+          "elsewedy-electric-tandd-services"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "fujielectric.com",
+        "slugs": [
+          "fuji-electric",
+          "fuji-electric-co-ltd"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "gevernova.com",
+        "slugs": [
+          "ge-vernova-grid-solutions",
+          "ge-vernova-hvdc-transformers",
+          "ge-vernova-monchengladbach",
+          "ge-vernova-tandd-india"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "globecore.com",
+        "slugs": [
+          "globe-core-gmbh",
+          "globecore"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "haefely.com",
+        "slugs": [
+          "haefely-ag-haefely-hipotronics",
+          "haefely-ag-hubbell-inc"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "hd-hyundaielectric.com",
+        "slugs": [
+          "hd-hyundai-electric",
+          "hd-hyundai-power-transformers-usa"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "hedrich.com",
+        "slugs": [
+          "hedrich-group",
+          "hedrich-group-hedrich-gmbh"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "highvolt.com",
+        "slugs": [
+          "highvolt-pruftechnik-dresden",
+          "highvolt-pruftechnik-dresden-gmbh"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "hitachienergy.com",
+        "slugs": [
+          "hitachi-energy",
+          "hitachi-energy-bad-honnef",
+          "hitachi-energy-chongqing-shanghai",
+          "hitachi-energy-insulation-and-components-nanjangud-formerly-raman-boards",
+          "hitachi-energy-brasil",
+          "hitachi-energy-canada",
+          "hitachi-energy-colombia",
+          "hitachi-energy-finland",
+          "hitachi-energy-india",
+          "hitachi-energy-india-ltd",
+          "hitachi-energy-italy",
+          "hitachi-energy-japan",
+          "hitachi-energy-malaysia",
+          "hitachi-energy-poland-transformers",
+          "hitachi-energy-spain",
+          "hitachi-energy-sweden-ab-ludvika-1000-kv-plant",
+          "hitachi-energy-thailand",
+          "hitachi-energy-transformer-services",
+          "hitachi-energy-transformers-sae",
+          "hitachi-energy-turkiye",
+          "hitachi-energy-usa",
+          "hitachi-energy-vietnam",
+          "national-industri-hitachi-energy",
+          "pucaro-elektro-isolierstoffe-gmbh"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "huaming.com",
+        "slugs": [
+          "huaming-power-equipment-co-ltd",
+          "shanghai-huaming-power-equipment"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "kinectrics.com",
+        "slugs": [
+          "kinectrics",
+          "kinectrics-india-private-limited"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "kolektor-etra.si",
+        "slugs": [
+          "kolektor-etra",
+          "kolektor-etra-beograd-abs-minel-trafo"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "kryfs.com",
+        "slugs": [
+          "kryfs-power-components",
+          "kryfs-power-components-ltd"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "ltc-group.com",
+        "slugs": [
+          "legnano-teknoelectric-company-middle-east-fzco-ltc",
+          "ltc-group"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "matelecgroup.com",
+        "slugs": [
+          "matelec-egypt",
+          "matelec-group"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "mehru.net",
+        "slugs": [
+          "mehru-electrical-and-mechanical-engineers",
+          "mehru-electrical-and-mechanical-engineers-pvt-ltd"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "meidensha.com",
+        "slugs": [
+          "meiden-singapore-pte-ltd-transformers-and-substation",
+          "meidensha"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "orissatransformers.in",
+        "slugs": [
+          "orissa-transformers-otpl",
+          "orissa-transformers-private-limited"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "ormazabal.com",
+        "slugs": [
+          "ormazabal",
+          "ormazabal-maroc",
+          "ormazabal-portugal"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "pfisterer.com",
+        "slugs": [
+          "pfisterer-pfisterer-middle-east-fzco",
+          "pfisterer-holding-se"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "phenixtech.com",
+        "slugs": [
+          "phenix-technologies",
+          "phenix-technologies-inc"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "prolec.energy",
+        "slugs": [
+          "prolec-ge",
+          "prolec-ge-goldsboro",
+          "prolec-ge-waukesha-tap-changer-division"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "the-rsgroup.com",
+        "slugs": [
+          "rauscher-and-stoecklin-rands-group",
+          "tesar-gulf",
+          "tesar-s-r-l"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "raychemrpg.com",
+        "slugs": [
+          "raychem-rpg",
+          "raychem-rpg-p-ltd"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "sgb-smit.com",
+        "slugs": [
+          "royal-smit-transformers-b-v-sgb-smit-group",
+          "sgb-neumark-works",
+          "sgb-transformer-changzhou",
+          "sgb-transformers-india-pvt-ltd",
+          "sgb-austria-gmbh-neumarkter-trafo",
+          "sgb-smit-group-service-and-overhaul"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "siemens.com",
+        "slugs": [
+          "russelectric",
+          "siemens",
+          "siemens-ltd",
+          "siemens-pakistan"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "sintef.no",
+        "slugs": [
+          "sats-certification",
+          "sintef-energy-lab"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "se.com",
+        "slugs": [
+          "schneider-electric",
+          "schneider-electric-square-d",
+          "schneider-electric-australia-transformers",
+          "schneider-electric-austria-transformers",
+          "schneider-electric-belgium-transformers-division",
+          "schneider-electric-egypt-transformers",
+          "schneider-electric-india",
+          "schneider-electric-mfg-batam",
+          "schneider-electric-nigeria",
+          "schneider-electric-qatar-wll",
+          "schneider-electric-singapore-pte-ltd",
+          "tamco-switchgear-schneider"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "siemens-energy.com",
+        "slugs": [
+          "siemens-energy",
+          "siemens-energy-charlotte",
+          "siemens-energy-guanajuato",
+          "siemens-energy-guangzhou",
+          "siemens-energy-jinan",
+          "siemens-energy-transformers-weiz",
+          "siemens-energy-brasil",
+          "siemens-energy-india",
+          "siemens-energy-kft-budapest-transformer-factory",
+          "siemens-energy-qatar-wll",
+          "siemens-energy-transformer-lifecycle-management",
+          "siemens-transformer-wuhan"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "en.sieyuan.com",
+        "slugs": [
+          "sieyuan-electric-incl-changzhou-sieyuan-toshiba",
+          "sieyuan-electric-co-ltd"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "tanelec.co.tz",
+        "slugs": [
+          "tanelec-kenya-branch",
+          "tanelec-limited-tanzania-electric-supply-jv",
+          "tanelec-uganda-ltd"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "telk.com",
+        "slugs": [
+          "telk-transformers-and-electricals-kerala",
+          "telk-transformers-and-electricals-kerala-ltd"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "transformerindia.com",
+        "slugs": [
+          "transformers-and-rectifiers-india-ltd",
+          "transformers-and-rectifiers-india-taril"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "vijaielectricals.com",
+        "slugs": [
+          "vijai-electricals",
+          "vijai-electricals-algeria-sonelgaz-jv"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "voltampenergy.com",
+        "slugs": [
+          "voltamp-energy-saog-voltamp-power-voltamp-transformers",
+          "voltamp-qatar-llc-q-transfo"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "voltechgroup.com",
+        "slugs": [
+          "voltech-group",
+          "voltech-manufacturing-company-limited"
+        ],
+        "action": "review_duplicate_vs_plant"
+      },
+      {
+        "domain": "weg.net",
+        "slugs": [
+          "weg-chile-planta-transformadores",
+          "weg-equipamentos-eletricos",
+          "weg-transformer-services"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      },
+      {
+        "domain": "weidmann-electrical.com",
+        "slugs": [
+          "weidmann-electrical-technology",
+          "weidmann-electrical-technology-diagnostics",
+          "weidmann-electrical-technology-weidmann-group"
+        ],
+        "action": "likely_parent_subsidiary_or_plants_keep_separate_link_parent"
+      }
+    ],
+    "note": "No auto-merge: merges need sourced evidence; plant/subsidiary profiles stay separate and parent-linked."
+  }
+}

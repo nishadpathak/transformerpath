@@ -830,12 +830,11 @@ async function main() {
       && hiddenPrice(intelProProduct(intel))
       && noPrice(card) && noPrice(intel);
   })());
-  check('verified founding offer uses the Verified Manufacturer name and is coming soon', (function () {
+  check('verified $199 founding offer is parked (not published)', (function () {
     const html = fs.readFileSync('verified.html', 'utf8');
-    const at = html.indexOf('Verified Manufacturer founding offer');
-    const block = at < 0 ? '' : html.slice(at, html.indexOf('</p>', at));
-    return at >= 0 && block.indexOf('$199') >= 0 && block.indexOf('Coming soon') >= 0
-      && block.indexOf('buy.stripe.com') < 0 && block.indexOf('$499') >= 0
+    return html.indexOf('Verified Manufacturer founding offer') < 0
+      && html.indexOf('id="founding-verified"') < 0
+      && html.indexOf('buy.stripe.com') < 0 && html.indexOf('$499') >= 0
       && html.indexOf('Pay $499 one-time payment · covers 12 months') >= 0
       && html.indexOf('no auto-renewal') >= 0
       && html.indexOf('href="/checkout/?product=verified_manufacturer"') >= 0

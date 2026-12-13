@@ -44,8 +44,11 @@ function nextStep(product) {
   if (product === 'supplier_pro') {
     return 'Supplier Pro stays pending verification. The inbox still counts only the included leads on file. Payment does not release a buyer contact. See ' + origin() + '/rfq.html?paid=supplier_pro';
   }
-  if (product === 'featured_listing' || product === 'featured_verified' || product === 'component_sponsor') {
-    return "Payment received. We'll set up your listing within 2 business days via hello@transformerpath.com.";
+  if (product === 'component_sponsor') {
+    return "Payment received. We'll set up your sponsorship within 2 business days via hello@transformerpath.com. Component Sponsor auto-renews monthly at the then-current price unless cancelled before the next billing date.";
+  }
+  if (product === 'featured_listing' || product === 'featured_verified') {
+    return "Payment received. We'll set up your listing within 2 business days via hello@transformerpath.com. This plan auto-renews annually at the then-current price unless cancelled before renewal; reminder emails are sent 30 and 7 days before renewal.";
   }
   return null;
 }

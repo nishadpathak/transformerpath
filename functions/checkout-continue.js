@@ -23,6 +23,8 @@ const { isConfigured, client } = require('./lib/supabase-server');
 const gate = require('../lib/checkout-gate');
 const emailGate = require('../checkout-email');
 const checkoutSession = require('../lib/checkout-session');
+const idempotency = require('../lib/idempotency');
+const rateLimit = require('../lib/rate-limit');
 
 const STRIPE_API = 'https://api.stripe.com/v1/checkout/sessions';
 
@@ -33,7 +35,7 @@ function json(statusCode, body) {
       'content-type': 'application/json',
       'cache-control': 'no-store',
       'access-control-allow-origin': '*',
-      'access-control-allow-headers': 'content-type, accept',
+      'access-control-allow-headers': 'content-type, accept, idempotency-key',
       'access-control-allow-methods': 'POST, OPTIONS'
     },
     body: JSON.stringify(body)
@@ -147,12 +149,14 @@ async function openSession(opts) {
     const err = new Error('fields');
     throw err;
   }
+  const stripeHeaders = {
+      Authorization: 'Bearer ' + secret,
+    'Content-Type': 'application/x-www-form-urlencoded'
+  };
+  if (opts.idempotencyKey) stripeHeaders['Idempotency-Key'] = opts.idempotencyKey;
   const res = await (opts.fetchImpl || fetch)(STRIPE_API, {
     method: 'POST',
-    headers: {
-      Authorization: 'Bearer ' + secret,
-      'Content-Type': 'application/x-www-form-urlencoded'
-    },
+    headers: stripeHeaders,
     body: form.toString()
   });
   let session = null;
@@ -268,6 +272,32 @@ exports.handler = async function (event) {
   const from = String(body.from || query.from || '').trim();
   if (!emailGate.validEmail(email)) return json(400, { error: 'email required' });
 
+  const limit = rateLimit.check(event, 'checkout-continue', { capacity: 15, refillPerMinute: 15 });
+  if (!limit.allowed) {
+    if (wantsJson(event)) return rateLimit.tooManyRequests(limit);
+    return {
+      statusCode: 429,
+      headers: {
+        'content-type': 'text/html; charset=utf-8',
+        'cache-control': 'no-store',
+        'retry-after': String(limit.retryAfterSeconds)
+      },
+      body: '<!doctype html><meta charset="utf-8"><title>Checkout</title><p>Too many checkout attempts. Wait '
+        + limit.retryAfterSeconds + ' seconds and try again.</p><p><a href="/pricing.html">Back to pricing</a></p>'
+    };
+  }
+
+  /* Stable fields only — leadId may be a fresh UUID per attempt, so it
+   * must not enter the key or a retry would mint a second session. */
+  const idem = idempotency.resolveKey(event, 'checkout-continue', {
+    product: product,
+    email: email.toLowerCase(),
+    company_slug: slug || null,
+    event_id: eventId || null,
+    component: component || null,
+    company: company || null
+  });
+
   /* A lead id is the Stripe client_reference_id. Products with no directory
    * slug still get one, so an abandoned Payment Link can be joined to the row. */
   const leadId = gate.cleanLeadId(body.lead_id || query.lead_id) || (!slug && !eventId && !component ? crypto.randomUUID() : '');
@@ -299,7 +329,8 @@ exports.handler = async function (event) {
       component: component,
       from: from,
       leadId: leadId,
-      company: company
+      company: company,
+      idempotencyKey: idem.key
     });
   } catch (err) {
     const step = safeToken(err && (err.missing ? 'config' : (err.step || (err.message === 'price' ? 'price' : ''))));

@@ -18,7 +18,7 @@ const root = path.join(__dirname, '..');
 const doc = JSON.parse(fs.readFileSync(path.join(root, 'data/company-availability.json'), 'utf8'));
 const rows = doc.companies || [];
 const map = availability.load(root);
-const prices = 'Featured $299/yr, Featured + Verified $699/yr, Component Sponsor $199/mo.';
+const prices = 'Featured $299/yr plus tax (auto-renews annually; reminder emails 30 and 7 days before renewal), Featured + Verified $699/yr plus tax (auto-renews annually), Component Sponsor $199/mo plus tax (auto-renews monthly). Prices in USD, plus tax where applicable.';
 
 check('sidecar rows are the loaded flags', rows.length === Object.keys(map).length && rows.length > 0, String(rows.length));
 rows.forEach(function (row) {

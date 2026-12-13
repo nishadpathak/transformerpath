@@ -24,7 +24,7 @@ function esc(s) {
 function evidence(company, hubSlug) {
   if (hubSlug === '400-kv' && company.max_voltage_kv) {
     const v = company.max_voltage_kv;
-    return esc(v.value) + ' kV' + (v.scope ? ' (' + esc(v.scope) + ')' : '') + '. <q>' + esc(v.quote) + '</q> <a href="' + esc(v.source_url) + '" target="_blank" rel="noopener">source</a>';
+    return esc(v.value) + ' kV' + (v.scope ? ' (' + esc(String(v.scope).replace(/_/g, ' ')) + ')' : '') + '. <q>' + esc(v.quote) + '</q> <a href="' + esc(v.source_url) + '" target="_blank" rel="noopener">source</a>';
   }
   const code = hubSlug === 'distribution-transformers' ? 'DT' : hubSlug === 'dry-type-transformers' ? 'DRY' : 'PT';
   const product = (company.products || []).find(function (p) { return p.code === code; });

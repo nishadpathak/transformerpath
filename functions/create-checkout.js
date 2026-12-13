@@ -32,6 +32,8 @@
 'use strict';
 const paid = require('../lib/paid-listings');
 const gate = require('../lib/checkout-gate');
+const idempotency = require('../lib/idempotency');
+const rateLimit = require('../lib/rate-limit');
 
 const STRIPE_API = 'https://api.stripe.com/v1/checkout/sessions';
 
@@ -41,7 +43,7 @@ function json(statusCode, body) {
     headers: {
       'content-type': 'application/json',
       'access-control-allow-origin': '*',
-      'access-control-allow-headers': 'content-type',
+      'access-control-allow-headers': 'content-type, idempotency-key',
       'access-control-allow-methods': 'POST, OPTIONS'
     },
     body: JSON.stringify(body)
@@ -114,6 +116,20 @@ exports.handler = async function (event) {
   const missing = missingConfig(product);
   if (missing.length) return json(503, { configured: false, missing: missing });
 
+  const limit = rateLimit.check(event, 'create-checkout', { capacity: 15, refillPerMinute: 15 });
+  if (!limit.allowed) return rateLimit.tooManyRequests(limit);
+
+  /* Same buyer + product + attribution retrying (double-click, network
+   * retry) replays one Stripe session instead of minting several. A
+   * client Idempotency-Key header, when sent, names the intent instead. */
+  const idem = idempotency.resolveKey(event, 'create-checkout', {
+    product: product,
+    email: email.toLowerCase(),
+    company_slug: companySlug || null,
+    event_id: eventId || null,
+    component: component || null
+  });
+
   const secret = process.env.STRIPE_SECRET_KEY.trim();
   const price = process.env[spec.priceEnv].trim();
   const origin = siteOrigin();
@@ -141,7 +157,8 @@ exports.handler = async function (event) {
       method: 'POST',
       headers: {
         Authorization: 'Bearer ' + secret,
-        'Content-Type': 'application/x-www-form-urlencoded'
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'Idempotency-Key': idem.key
       },
       body: form.toString()
     });
