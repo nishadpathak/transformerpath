@@ -22,6 +22,11 @@
 .tp-checkout-fields .tp-checkout-help{font-weight:400;color:var(--muted);font-size:.82rem;line-height:1.45}
 .tp-checkout-fields button{width:100%;margin-top:4px}
 #checkout-includes{color:var(--text);font-size:.95rem;line-height:1.55;margin:8px 0 0;max-width:640px}
+.tp-checkout-trust{margin:0 0 18px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--card);max-width:640px}
+.tp-checkout-trust h2{font-size:1.05rem;margin:0 0 8px}
+.tp-checkout-trust ul{margin:0;padding-left:1.15rem}
+.tp-checkout-trust li{margin:0 0 6px;line-height:1.45}
+.tp-checkout-trust p{margin:10px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -124,6 +129,15 @@
 </section>
 <section class="block">
   <div class="container" style="max-width:720px">
+    <aside id="checkout-trust" class="tp-checkout-trust" aria-label="What this checkout includes">
+      <h2>Before you pay</h2>
+      <ul>
+        <li><b>What you get.</b> The self-serve product named on this page: course access, a CSV file, a report, or a directory listing. The plan name and what it includes appear here before you continue.</li>
+        <li><b>One-time payment.</b> Learning, Engineering Pro, Engineering Team, CSV files, reports, and Verified Manufacturer are a single payment with no automatic renewal. A price labelled per month or per year keeps that cadence, and it is shown before you continue.</li>
+        <li><b>Receipt and invoice.</b> Stripe emails a receipt to the address on this checkout as soon as payment succeeds. That receipt is your invoice.</li>
+      </ul>
+      <p><b>Refunds.</b> Plans are single payments with <strong>no auto-renewal</strong>. You may request a refund within <strong>14 days</strong> of purchase if the learning material was not substantially accessed — details are in <a href="/terms.html">Terms — Refunds &amp; cancellation</a>. Contact <a href="mailto:hello@transformerpath.com?subject=Refund%20request">hello@transformerpath.com</a> or use the refund CTA on <a href="/about.html">About</a>.</p>
+    </aside>
     <form id="checkout-gate" method="POST" action="/.netlify/functions/checkout-continue">
       <input type="hidden" name="product" id="f-product" value="">
       <input type="hidden" name="slug" id="f-slug" value="">
@@ -218,7 +232,7 @@
   var form = document.getElementById('checkout-gate');
   if (product.trim() === 'featured_exhibitor') {
     document.getElementById('checkout-title').textContent = 'Featured Exhibitor';
-    document.getElementById('checkout-price').textContent = 'Checkout is not open. If you already paid, use the sponsor form to submit your details.';
+    document.getElementById('checkout-price').textContent = 'Planned. Checkout is not open. If you already paid, use the sponsor form to submit your details.';
     form.hidden = true;
     form.querySelectorAll('input, button').forEach(function (control) { control.disabled = true; });
     document.getElementById('exhibitor-checkout-notice').hidden = false;
@@ -296,6 +310,14 @@
     var plan = doc && doc.plans && doc.plans[product];
     if (!plan) {
       closeCheckout('Checkout', 'This link does not name a plan. Open pricing and choose one.');
+      return null;
+    }
+    if (plan.paused) {
+      closeCheckout(plan.label, 'Planned. Checkout is not open.');
+      if (product.trim() === 'featured_exhibitor') {
+        var exhibitorNotice = document.getElementById('exhibitor-checkout-notice');
+        if (exhibitorNotice) exhibitorNotice.hidden = false;
+      }
       return null;
     }
     if (!plan.gated) {

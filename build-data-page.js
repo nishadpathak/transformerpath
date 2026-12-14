@@ -36,6 +36,24 @@ function payControl(product) {
   return '<a class="btn btn-amber csv-pay" href="#' + esc(product) + '" rel="nofollow" data-csv-product="' + esc(product) + '">' + esc(spec.button) + '</a>';
 }
 
+function sampleHref(product) {
+  if (product === 'csv_bundle') {
+    return '<a href="#directory-sample">directory</a>, <a href="#tenders-sample">tenders</a>, and <a href="#awards-sample">awards</a> 10-row samples';
+  }
+  const anchor = product === 'csv_directory' ? 'directory-sample'
+    : product === 'csv_tenders' ? 'tenders-sample' : 'awards-sample';
+  return '<a href="#' + anchor + '">10-row sample</a>';
+}
+
+function trustStrip(product) {
+  return '<ul class="csv-trust">'
+    + '<li>Delivery: checkout returns to <a href="/data/download">/data/download</a>. The file is sent when the Stripe session is paid. The link lasts 15 minutes. If that check is not configured, the file is emailed within 1 business day.</li>'
+    + '<li>File licence: ' + esc(csv.LICENCE) + '</li>'
+    + '<li>Refunds: <a href="/about.html">14-day refund request</a></li>'
+    + '<li>Sample: ' + sampleHref(product) + '</li>'
+    + '</ul>';
+}
+
 function fieldList(columns) {
   return '<p class="csv-fields">Fields: ' + columns.map(function (col) {
     return '<code>' + esc(col) + '</code>';
@@ -53,7 +71,7 @@ function sampleTable(preview) {
     }).join('');
     return '<tr>' + cells + '</tr>';
   }).join('');
-  return '<div class="csv-sample" data-csv-preview="' + esc(preview.key) + '" data-preview-rows="' + shown + '">' +
+  return '<div class="csv-sample" id="' + esc(preview.key) + '-sample" data-csv-preview="' + esc(preview.key) + '" data-preview-rows="' + shown + '">' +
     '<p>Free sample — ' + shown + ' of ' + preview.total.toLocaleString('en-US') + ' rows. The paid file is the full export.</p>' +
     '<div class="csv-wrap"><table><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
     '</div>';
@@ -64,6 +82,7 @@ function card(id, title, price, body, product) {
     '<h2>' + esc(title) + '</h2>' +
     '<p class="csv-price">' + esc(price) + '</p>' +
     body +
+    trustStrip(product) +
     '<p class="csv-buy">' + payControl(product) + '</p>' +
     '</section>';
 }
@@ -75,24 +94,26 @@ function render(model) {
   const tenders = model.previews.tenders;
   const awards = model.previews.awards;
   const directoryBody =
-    '<p>' + esc(model.directoryScope) + '</p>' +
+    '<p><a href="#directory-sample">Open the 10-row sample</a>. Rows in this file: ' + directory.total.toLocaleString('en-US') + '.</p>' +
+    sampleTable(directory) +
     '<p>The directory index <code>generated</code> field is the time that file was built: ' + esc(model.directoryGenerated) + '. It is not a check date for each row. ' + esc(model.evidenceNotes) + '</p>' +
-    '<p>Rows in this file: ' + directory.total.toLocaleString('en-US') + '.</p>' +
     fieldList(directory.headers) +
     '<p>A row whose evidence, claim, or research status is INFERRED or unverified shows an em dash for <code>last_verified</code>.</p>' +
-    sampleTable(directory);
+    '<details class="csv-reconcile"><summary>How these row counts reconcile</summary><p>' + esc(model.directoryScope) + '</p></details>';
   const tenderBody =
+    '<p><a href="#tenders-sample">Open the 10-row sample</a></p>' +
+    sampleTable(tenders) +
     '<p>' + esc(model.tenderComment) + '</p>' +
     '<p>The tender register <code>updated</code> field is the day that file was built: ' + esc(model.tenderUpdated) + '. It is not a check date for each row. Rows in this file: ' + tenders.total.toLocaleString('en-US') + '.</p>' +
     fieldList(tenders.headers) +
-    '<p>A row whose status or transformer scope is INFERRED or unverified shows an em dash for <code>last_verified</code>.</p>' +
-    sampleTable(tenders);
+    '<p>A row whose status or transformer scope is INFERRED or unverified shows an em dash for <code>last_verified</code>.</p>';
   const awardBody =
+    '<p><a href="#awards-sample">Open the 10-row sample</a></p>' +
+    sampleTable(awards) +
     '<p>' + esc(model.awardComment) + '</p>' +
     '<p>The award register <code>updated</code> field is the day that file was built: ' + esc(model.awardUpdated) + '. It is not a check date for each row. Rows in this file: ' + awards.total.toLocaleString('en-US') + '.</p>' +
     fieldList(awards.headers) +
-    '<p>A row whose award status, transformer scope, claim, or confidence is INFERRED or unverified shows an em dash for <code>last_verified</code>.</p>' +
-    sampleTable(awards);
+    '<p>A row whose award status, transformer scope, claim, or confidence is INFERRED or unverified shows an em dash for <code>last_verified</code>.</p>';
   const bundleBody =
     '<p>The bundle is the three files on this page: the directory CSV (' + directory.total.toLocaleString('en-US') + ' rows), the tenders CSV (' + tenders.total.toLocaleString('en-US') + ' rows), and the awards CSV (' + awards.total.toLocaleString('en-US') + ' rows). It is not a fourth dataset.</p>';
 
@@ -125,6 +146,11 @@ function render(model) {
     '.csv-fields,.csv-fields code,.csv-page code,.csv-page a,.csv-page p{overflow-wrap:anywhere}\n' +
     '.csv-buy{margin:14px 0}\n' +
     '.csv-pay{text-decoration:none;display:inline-block}\n' +
+    '.csv-trust{list-style:none;margin:12px 0 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:.82rem;line-height:1.45}\n' +
+    '.csv-trust li{margin:0 0 4px}\n' +
+    '.csv-trust li:last-child{margin:0}\n' +
+    '.csv-reconcile{margin:8px 0 12px;font-size:.9rem}\n' +
+    '.csv-reconcile summary{cursor:pointer;font-weight:700}\n' +
     '.csv-wrap{overflow-x:auto;max-width:100%;margin:0 0 18px;border:1px solid var(--border);border-radius:12px}\n' +
     '.csv-wrap table{width:100%;max-width:100%;border-collapse:collapse;font-size:.78rem}\n' +
     '.csv-wrap th,.csv-wrap td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%}\n' +

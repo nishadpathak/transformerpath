@@ -84,7 +84,7 @@ function main() {
   return '<nav class="crumbs"><a href="/manufacturers.html">Manufacturers</a> · <a href="/buy-early/">Buy early</a> · <a href="/spare-capacity/">Mid-tier makers</a> · Lead times</nav>' +
     '<h1>Grid lead-time tracker</h1>' +
     '<p class="lead">Free public summary of typical lead times by transformer class and by region. Each figure is copied from the linked source, with that source\'s as-of date. TransformerPath adds no lead-time number of its own.</p>' +
-    '<p>' + tally.sourced + ' of ' + tally.cells + ' cells have a sourced figure. The other ' + tally.dashed + ' are a dash: no public source in this set states a duration for that class and region. Ordering ahead is covered in the <a href="/buy-early/">free buying guide</a>. Makers outside the largest groups are on the <a href="/spare-capacity/">mid-tier list</a>. Row-level records already on file are on the <a href="/factory-capacity/">factory capacity tracker</a>.</p>' +
+    '<p>' + tally.sourced + ' of ' + tally.cells + ' cells have a sourced figure. The other ' + tally.dashed + ' are a dash: no public source in this set states a duration for that class and region. Ordering ahead is covered in the <a href="/buy-early/">free buying guide</a>. Makers outside the largest groups are on the <a href="/spare-capacity/">mid-tier list</a>. Row-level records already on file are on the <a href="/factory-capacity/">factory capacity tracker</a>. The <a href="/tools/order-by-date/">order-by-date planner</a> subtracts one of these published figures from a need-on-site date.</p>' +
     '<!--tp-ad-slot-->' +
     '<h2>Typical lead times</h2>' +
     tableHtml() +

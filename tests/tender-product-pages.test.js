@@ -22,7 +22,7 @@ const index = fs.readFileSync('tenders/products.html', 'utf8');
 const sitemap = require('../lib/sitemap-read').readSitemapText('.');
 
 check('product index exists', index.indexOf('data-product-index="1"') >= 0);
-check('product index has the alert CTA', index.indexOf('data-tender-cta="1"') >= 0 && index.indexOf('Get full global transformer tender alerts') >= 0);
+check('product index has the alert CTA', index.indexOf('data-tender-cta="1"') >= 0 && index.indexOf('Saved tender searches') >= 0 && index.indexOf('Wider tender alerts are a separate partner service') === -1);
 check('product index links the configured partner URL', index.indexOf('href="' + TENDER_PARTNER_URL + '"') >= 0);
 check('internal partner link is not sponsored', TENDER_PARTNER_URL.charAt(0) === '/' && index.indexOf('rel="sponsored') === -1);
 check('product index does not name an aggregator', /tendersontime/i.test(index) === false);

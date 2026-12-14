@@ -110,6 +110,7 @@ const PUBLISHED_LIB = new Set([
   'lib/rfq-leads.js',
   'lib/provenance-badge.js',
   'lib/saved-design.js',
+  'lib/tender-saved-searches.js',
   'lib/learning-catalog.js',
   'lib/dga-interpret.js',
   'lib/eu-core-duty.js',

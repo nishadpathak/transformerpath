@@ -2,19 +2,30 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { registration, applyEnlitRegistration } = require('../lib/event-enlit-registration');
-const edition = require('../data/events-canonical.json').canonical_editions.find(e => e.id === 'enlit-europe-2027');
+const { applyOrganicSpotlights } = require('../lib/event-organic-spotlights');
+const editions = require('../data/events-canonical.json').canonical_editions;
+const edition = editions.find(e => e.id === 'enlit-europe-2027');
+const stepEdition = editions.find(e => e.id === 'step-power-transformers-2027');
 const list = fs.readFileSync('events.html', 'utf8');
 const detail = fs.readFileSync('events/enlit-europe-2027/index.html', 'utf8');
 const today = '2026-11-26';
-const testList = applyEnlitRegistration(list, edition, today);
+const testList = applyOrganicSpotlights(list, edition, stepEdition, today);
 const exact = new RegExp('href="https://www[.]enlit[.]world/enlit-europe/pre-register"');
+const hub = registration(edition, today, 'events_hub');
 assert.equal(testList, list);
+assert(list.includes(hub), 'hub keeps the Enlit spotlight markup from event-enlit-registration');
 assert.equal((list.match(/id="enlit-registration"/g) || []).length, 1);
 assert(list.indexOf('id="enlit-registration"') < list.indexOf('id="event-search"'));
 assert.match(list, /href="\/events\/enlit-europe-2027\/#enlit-registration"/);
-for (const page of [list, detail, registration(edition, today, 'edition')]) {
+assert.match(hub, exact);
+assert.match(hub, /href="https:\/\/www\.enlit\.world\/register"/);
+assert.match(hub, /interest list/);
+assert.match(hub, /does not issue a ticket/);
+assert.match(hub, /Membership is separate from event registration/);
+assert.doesNotMatch(hub, /media\.enlit\.world|utm_|_hsenc|affiliate|sponsored/i);
+for (const page of [detail, registration(edition, today, 'edition')]) {
   const intro = page.match(/<section[^>]+id="enlit-registration"[\s\S]*?<\/section>/)?.[0];
-  assert(intro, 'live entry point has a standalone editorial registration block');
+  assert(intro, 'edition page has a standalone editorial registration block');
   assert.match(intro, exact);
   assert.match(intro, /href="https:\/\/www\.enlit\.world\/register"/);
   assert.match(intro, /interest list/);

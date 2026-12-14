@@ -175,10 +175,11 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
       if (/^calculator_/.test(name) && !p.tool && pageTool()) p.tool = pageTool();
       // Affiliate sub-IDs are public placement slugs, never visitor IDs.
       // Keep the existing report breakdown for this event only.
+      // Live KKday buttons use the activities slug; kkday is accepted too.
       if (name === 'affiliate_click' && props) {
-        if (/^(?:(?:event|trip)_[a-z][a-z0-9_]{1,80}_(?:hotel|flight|insurance|esim)|(?:learn|academy|jobs)_pdh_pro|for_manufacturers_postiz)$/.test(props.sub_id || '') &&
+        if (/^(?:(?:event|trip)_[a-z][a-z0-9_]{1,80}_(?:hotel|flight|insurance|esim|transfer|car|kkday|activities)|(?:learn|academy|jobs)_pdh_pro|for_manufacturers_postiz|for_manufacturers_pandadoc|for_manufacturers_volza)$/.test(props.sub_id || '') &&
             !/\d{5}/.test(props.sub_id)) p.sub_id = props.sub_id;
-        if (/^(?:hotel|flight|insurance|esim|learn|academy|jobs|for_manufacturers)$/.test(props.placement || '')) p.placement = props.placement;
+        if (/^(?:hotel|flight|insurance|esim|learn|academy|jobs|for_manufacturers|transfer|car|kkday|activities)$/.test(props.placement || '')) p.placement = props.placement;
       }
       if (provider === 'plausible') {
         window.plausible(name, { props: p, u: baseLocation() });
