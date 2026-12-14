@@ -154,8 +154,11 @@ const tenderSummary = TENDERS.map(function (t) {
     source_url: (t.source_urls && t.source_urls[0]) || '',
   };
 });
-const openTenders = tenderSummary.filter(function (t) { return t.status === 'OPEN' || t.status === 'CLOSING_SOON'; });
-const preAwardTenders = tenderSummary.filter(function (t) { return PREAWARD.indexOf(t.status) >= 0; });
+/* Open means the deadline has not passed, not just the stored status. */
+const { isPast, publishedDeadline } = require('./lib/deadline');
+const isOpenTender = function (t) { return (t.status === 'OPEN' || t.status === 'CLOSING_SOON') && !isPast(publishedDeadline(t)); };
+const openTenders = tenderSummary.filter(isOpenTender);
+const preAwardTenders = tenderSummary.filter(function (t) { return t.status === 'EXPECTED' || t.status === 'EVALUATION' || isOpenTender(t); });
 // Awarded tenders are the award result feed (source-confirmed).
 const awardSummary = tenderSummary.filter(function (t) { return t.status === 'AWARDED'; });
 

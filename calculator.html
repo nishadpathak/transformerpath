@@ -11,14 +11,14 @@
 <meta name="theme-color" content="#0d1b2e">
 <meta name="description" content="An analytical transformer design workspace (BETA / engineering review) with a leakage-field solver; first-pass core, turns and conductor sizing runs analytically. Outputs are analytical estimates — verify against current standards and a qualified design engineer before use.">
 <link rel="canonical" href="https://transformerpath.com/calculator.html">
-<link rel="stylesheet" href="tp-nav.css?v=15">
-<link rel="stylesheet" href="tp-theme.css?v=6">
-<link rel="stylesheet" href="tp-feedback.css?v=15">
+<link rel="stylesheet" href="tp-nav.css?v=16">
+<link rel="stylesheet" href="tp-theme.css?v=7">
+<link rel="stylesheet" href="tp-feedback.css?v=16">
 <script src="fem-leakage.js?v=1" defer></script>
 <script src="viz/nameplate-short-circuit.js" defer></script>
-<script src="analytics.js?v=8" defer></script>
+<script src="analytics.js?v=9" defer></script>
 <script>window.TP_COURSE_GATE={freeTeaser:true};</script>
-<script src="course-gate.js?v=8" data-free-teaser="1"></script>
+<script src="course-gate.js?v=9" data-free-teaser="1"></script>
 <meta property="og:title" content="Transformer Design Calculator — Distribution | Power | Cast Resin">
 <meta property="og:description" content="Analytical transformer design workspace (BETA / engineering review) with a leakage-field solver; first-pass core, turns and conductor sizing runs analytically. Outputs are analytical estimates — verify before use.">
 <meta property="og:url" content="https://transformerpath.com/calculator.html">
@@ -200,8 +200,9 @@
   </script>
   <script src="google-auth-config.js" defer></script>
   <script src="tp-auth.js?v=1" defer></script>
-  <script src="tp-nav.js?v=8" defer></script>
-  <script src="tp-pwa.js?v=8" defer></script>
+  <script src="tp-nav.js?v=9" defer></script>
+  <script src="tp-pwa.js?v=9" defer></script>
+  <script src="/directory-nav.js?v=1" defer></script>
 </header>
 <div id="main" tabindex="-1" class="calc-header">
   <div class="wrap" style="padding:0">
@@ -2790,7 +2791,7 @@ function saySave(text) {
 var savingDesign = false;
 $('btn_save_account').addEventListener('click', function () {
   if (savingDesign) return;
-  if (!window.TP || !TP.whenReady) { saySave('Accounts are being set up.'); return; }
+  if (!window.TP || !TP.whenReady) { saySave('Accounts are coming soon.'); return; }
   savingDesign = true;
   var btn = $('btn_save_account');
   if (btn) btn.disabled = true;
@@ -2800,7 +2801,7 @@ $('btn_save_account').addEventListener('click', function () {
   }
   TP.whenReady().then(function (state) {
     if (!state || !state.configured || !TP.user || !TP.user.email) {
-      saySave(state && state.configured ? 'Sign in to save this design.' : 'Accounts are being set up.');
+      saySave(state && state.configured ? 'Sign in to save this design.' : 'Accounts are coming soon.');
       return;
     }
     if (!LAST) calc();
@@ -2822,10 +2823,10 @@ function loadSavedDesignFromQuery() {
   var designId = params.get('design');
   var revisionId = params.get('revision');
   if (!designId && !revisionId) return;
-  if (!window.TP || !TP.whenReady) { saySave('Accounts are being set up. This design cannot be opened yet.'); return; }
+  if (!window.TP || !TP.whenReady) { saySave('Accounts are coming soon. This design cannot be opened yet.'); return; }
   TP.whenReady().then(function (state) {
     if (!state || !state.configured) {
-      saySave('Accounts are being set up. This design cannot be opened yet.');
+      saySave('Accounts are coming soon. This design cannot be opened yet.');
       return;
     }
     if (!TP.user || !TP.user.email) {
@@ -2853,7 +2854,7 @@ function loadSavedDesignFromQuery() {
 <script src="supabase.js"></script>
 <script>loadSavedDesignFromQuery();</script>
 
-<script src="tp-freshness.js?v=8" defer></script>
-<script src="tp-feedback.js?v=8" defer></script>
+<script src="tp-freshness.js?v=9" defer></script>
+<script src="tp-feedback.js?v=9" defer></script>
 </body>
 </html>

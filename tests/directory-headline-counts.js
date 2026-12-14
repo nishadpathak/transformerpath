@@ -23,10 +23,10 @@ const stats = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8'));
 const cfg = JSON.parse(fs.readFileSync('data/config.json', 'utf8'));
 const html = fs.readFileSync('manufacturers.html', 'utf8');
 const statsBlock = html.match(/<!--SSR:mfg-stats-->([\s\S]*?)<!--\/SSR:mfg-stats-->/);
-const shown = html.match(/Showing ([^<]*?) companies across (\d+) countries/);
+const shown = html.match(/Showing ([^<]*?) companies across (\d+) manufacturing countries/);
 const size = html.match(/"size"\s*:\s*(\d+)/);
 const companiesB = statsBlock && statsBlock[1].match(/<b>([^<]+)<\/b><small>Companies<\/small>/);
-const countriesB = statsBlock && statsBlock[1].match(/<b>(\d+)<\/b><small>Countries<\/small>/);
+const countriesB = statsBlock && statsBlock[1].match(/<b>(\d+)<\/b><small>Manufacturing countries<\/small>/);
 const makerLabel = publicCountLabel(rendered);
 
 console.log('=== DIRECTORY HEADLINE COUNTS ===');
@@ -36,16 +36,19 @@ check('site-stats.manufacturingCountries equals the census', stats.manufacturing
 check('database headline leads with the public company count', stats.databaseHeadline.indexOf(rendered + ' manufacturers') === 0 && stats.databaseHeadline.indexOf(countries + ' manufacturing countries') > 0, stats.databaseHeadline);
 check('config.counters.manufacturers equals the public company count', cfg.counters.manufacturers === rendered, String(cfg.counters.manufacturers));
 check('config.counters.manufacturingCountries equals the census', cfg.counters.manufacturingCountries === countries, String(cfg.counters.manufacturingCountries));
-check('rendered directory hides the plant-alias rows', rendered === makers - 7, String(rendered));
+/* 8 hidden plant-alias rows: the original 7 plus Siemens Energy (Nuremberg),
+ * added 10 Dec 2026 as a census plant row that alias-collapses into Siemens Energy. */
+check('rendered directory hides the plant-alias rows', rendered === makers - 8, String(rendered));
 check('SSR company headline uses the public label', !!companiesB && companiesB[1] === makerLabel, companiesB && companiesB[1]);
-check('SSR country count equals the census', !!countriesB && Number(countriesB[1]) === countries, countriesB && countriesB[1]);
+check('SSR manufacturing-country count equals the census', !!countriesB && Number(countriesB[1]) === countries, countriesB && countriesB[1]);
 check('Showing line uses the public label', !!shown && shown[1] === makerLabel && Number(shown[2]) === countries, shown && shown[0]);
 check('Dataset size equals the rendered directory', !!size && Number(size[1]) === rendered, size && size[1]);
 check('builder rewrites the directory SSR block from the census', /SSR:mfg-stats/.test(fs.readFileSync('build-site-stats.js', 'utf8')));
 
 ['index.html', 'directory.html', 'pricing.html', 'intel.html'].forEach((file) => {
   const page = fs.readFileSync(file, 'utf8');
-  check(file + ' manufacturer headline is the public label', page.indexOf('data-stat="manufacturersPublicLabel">' + makerLabel) >= 0, makerLabel);
+  const attr = file === 'directory.html' ? 'data-directory-stat="manufacturers"' : 'data-stat="manufacturersPublicLabel"';
+  check(file + ' manufacturer headline is the public label', page.includes(attr + '>' + makerLabel + '</'), makerLabel);
   check(file + ' does not publish the raw manufacturer count', !new RegExp('data-stat="manufacturers">\\s*' + rendered + '\\b').test(page));
 });
 

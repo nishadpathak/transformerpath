@@ -19,7 +19,7 @@ const root = path.join(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/rental-emergency-providers.json'), 'utf8'));
 const companies = data.companies || [];
 const hub = fs.readFileSync(path.join(root, 'rental-emergency.html'), 'utf8');
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText(root);
 const excluded = ['Hitachi Energy', 'Southern States LLC', 'Mahati Industries'];
 const generic = /^(info|sales|enquiry|enquiries|contact|hello|support|service|office|admin)@/i;
 

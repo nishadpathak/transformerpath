@@ -89,7 +89,7 @@
     return '<article class="intel-post" id="p-' + esc(p.id) + '" data-desk="' + esc(p.desk) + '" data-region="' + esc(p.region) + '" data-age="' + esc(p.ageTier || '') + '" data-scope="' + esc(p.equipment_scope || '') + '" data-transformer-scope="' + (p.transformer_scope_confirmed ? 'confirmed' : 'not-confirmed') + '">' +
       '<div class="intel-avatar" aria-hidden="true">TP</div>' +
       '<div class="intel-body">' +
-      '<div class="intel-byline"><strong>TransformerPath</strong><span class="intel-handle">@intel</span>' +
+      '<div class="intel-byline"><strong>TransformerPath</strong> <span class="intel-handle">@intel</span> · ' +
       '<span class="intel-date" title="Source date — not the page-build clock">' + date + '</span> ' + age + '</div>' +
       '<h3 class="intel-headline"><a href="' + esc(href) + '"' + (p.url ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.headline) + '</a></h3>' +
       (p.soWhat ? '<p class="intel-sowhat">' + esc(p.soWhat) + '</p>' : '') +

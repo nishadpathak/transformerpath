@@ -33,7 +33,7 @@ function relOf(file) {
 
 function relatedHtml(links) {
   if (!links || !links.length) return '';
-  return '<section data-tp-seo="related" aria-label="Related pages" style="margin-top:28px">' +
+  return '<section data-tp-seo="related" aria-label="Related pages" class="container" style="margin-top:28px;padding-bottom:32px">' +
     '<h2>Related on TransformerPath</h2><ul>' +
     links.map(function (l) {
       return '<li><a href="' + html.esc(l.href) + '">' + html.esc(l.text) + '</a></li>';

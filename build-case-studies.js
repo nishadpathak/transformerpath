@@ -60,3 +60,4 @@ CS.forEach((c) => {
   } catch (e) { console.error('!! ' + c.slug + ' failed: ' + e.message); }
 });
 console.log('case study pages:', built);
+console.log('case-studies static links:', require('./lib/static-directory-links').inject('case-studies.html', 'case-studies', 'All case studies'));

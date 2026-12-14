@@ -5,6 +5,7 @@
 'use strict';
 const fs = require('fs');
 const { statusDotColor } = require('./lib/intel-freshness');
+const { injectIntelSchema } = require('./lib/intel-schema');
 
 function readJson(p) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return null; }
@@ -83,6 +84,9 @@ stampFile('intel.html', function (s) {
     return upsertAttrs(a + b, 'freshnessLine') + '>';
   });
   s = s.replace(/(id="freshnessLine"[^>]*>)[\s\S]*?(<\/span>)/, '$1' + line + '$2');
+  /* Refresh the CollectionPage/ItemList JSON-LD from the rendered timeline
+   * so its anchors always match the items on the page. */
+  s = injectIntelSchema(s);
   return s;
 });
 

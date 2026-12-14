@@ -113,7 +113,22 @@
       var box = a.closest('[data-tp-flight]');
       if (!box) return;
       var href = flightHref(box);
-      if (!href) { e.preventDefault(); return; }
+      if (!href) {
+        /* No departure airport yet. A same-page #tp-travel href stays put
+         * and focuses the origin field; a listing card's href points at
+         * the event page's travel section, so let it navigate there
+         * (same tab, no affiliate rel on an internal link). */
+        var fallback = a.getAttribute('href') || '';
+        if (fallback.charAt(0) === '#') {
+          e.preventDefault();
+          var origin = box.querySelector('[data-tp-origin]');
+          if (origin) origin.focus();
+        } else if (!/^https?:/i.test(fallback)) {
+          a.target = '_self';
+          a.removeAttribute('rel');
+        }
+        return;
+      }
       a.href = href;
       a.rel = 'noopener sponsored nofollow';
     }, true);

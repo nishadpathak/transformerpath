@@ -32,8 +32,9 @@ const siemens = slugs.find(function (r) { return r.slug === 'siemens-energy'; })
 check('a public website makes a manufacturer profile indexable', rich.manufacturerIndexable({ name: 'ABB', slug: 'abb', url: 'https://www.abb.com/' }) === true);
 check('a manufacturer without a website stays noindex', rich.manufacturerIndexable({ name: 'No Site', slug: 'no-site', url: '' }) === false);
 check('Siemens Energy stays indexable', siemens && siemens.indexable === true);
-check('thin manufacturer page still exists', exists('manufacturers/acme-electric-hubbell/index.html'));
-check('thin manufacturer page is noindex', /noindex/.test(robots('manufacturers/acme-electric-hubbell/index.html')));
+check('a manufacturer with no public website still has a page', exists('manufacturers/alfa-trafo/index.html'));
+check('a manufacturer with no public website stays noindex', /noindex/.test(robots('manufacturers/alfa-trafo/index.html')));
+check('a public website keeps the profile index,follow', acme && acme.indexable === true && /content="index,follow"/.test(robots('manufacturers/acme-electric-hubbell/index.html')));
 check('rich manufacturer page is index,follow', /content="index,follow"/.test(robots('manufacturers/siemens-energy/index.html')));
 
 const accessories = JSON.parse(fs.readFileSync(path.join(root, 'data/accessories.json'), 'utf8')).suppliers;
@@ -64,7 +65,7 @@ check('laboratory stub page still exists', exists('laboratories/zera-india-priva
 check('a laboratory with no website stays noindex', /noindex/.test(robots('laboratories/tuv-rheinland-shanghai-co-ltd/index.html')));
 check('the laboratory builder indexes a profile that has a public website', fs.readFileSync(path.join(root, 'build-laboratories.js'), 'utf8').indexOf('listingRichness.filled(lab.website)') !== -1);
 check('a laboratory with a public website is index,follow', /content="index,follow"/.test(robots('laboratories/zera-india-private-limited/index.html')));
-check('a laboratory with a public website is in the sitemap', fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').indexOf('https://transformerpath.com/laboratories/zera-india-private-limited/') !== -1);
+check('a laboratory with a public website is in the sitemap', require('../lib/sitemap-read').readSitemapText(root).indexOf('https://transformerpath.com/laboratories/zera-india-private-limited/') !== -1);
 check('service hub stays indexable', /content="index,follow"/.test(robots('services.html')));
 check('laboratory hub stays indexable', /content="index,follow"/.test(robots('laboratories.html')));
 
@@ -120,8 +121,9 @@ fs.readdirSync(path.join(root, 'laboratories')).forEach(function (name) {
 });
 check('laboratory profiles with a website are indexable and the rest stay noindex', labIndexErrors.length === 0, labIndexErrors.slice(0, 8).join(', '));
 
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-check('thin manufacturer is out of the sitemap', sitemap.indexOf('/manufacturers/acme-electric-hubbell/') === -1);
+const sitemap = require('../lib/sitemap-read').readSitemapText(root);
+check('a manufacturer with no public website stays out of the sitemap', sitemap.indexOf('/manufacturers/alfa-trafo/') === -1);
+check('a public-website profile stays in the sitemap', sitemap.indexOf('/manufacturers/acme-electric-hubbell/') !== -1);
 check('rich manufacturer stays in the sitemap', sitemap.indexOf('/manufacturers/siemens-energy/') !== -1);
 check('unclaimed accessory is out of the sitemap', sitemap.indexOf('/accessories/3m/') === -1);
 check('unclaimed service is out of the sitemap', sitemap.indexOf('/services/utb-transformers/') === -1);

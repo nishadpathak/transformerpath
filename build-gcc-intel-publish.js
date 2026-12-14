@@ -262,7 +262,7 @@ if (gccNewest) {
   if (!prev || capped > prev) intel.updated = capped;
 }
 intel.refresh_meta = {
-  cadence: 'once daily at 06:00 UTC, only when TP_BUILD_HOOK_URL is set',
+  cadence: 'Curated source checks',
   refreshed_at_build: true,
   newest_validated_content_date: gccNewest,
   note: 'updated reflects newest validated CONTENT observation (float/publication/event/update) — not source_checked_at and not a silent redeploy clock. Excludes tender_close_date and future dates. Publication requires gcc-intel-review.json decision=PUBLISH with reviewer and reviewed_at. Held candidates are not auto-published.',

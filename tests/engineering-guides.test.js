@@ -49,7 +49,7 @@ check('guides index links each guide', slugs.every(function (slug) {
   return guidesIndex.indexOf('/guides/' + slug + '/') >= 0 && fs.existsSync(path.join(__dirname, '..', 'guides', slug, 'index.html'));
 }));
 
-const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText(path.join(__dirname, '..'));
 check('sitemap lists the guides index', sitemap.indexOf('https://transformerpath.com/guides/</loc>') >= 0);
 slugs.forEach(function (slug) {
   check('sitemap lists ' + slug, sitemap.indexOf('https://transformerpath.com/guides/' + slug + '/</loc>') >= 0);

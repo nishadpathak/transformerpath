@@ -711,7 +711,7 @@ function checkAdminArtifacts() {
     }
   });
   if (exists('sitemap.xml')) {
-    const sm = fs.readFileSync('sitemap.xml', 'utf8');
+    const sm = require('./lib/sitemap-read').readSitemapText('.');
     if (/admin\.html|\/admin\//i.test(sm)) {
       fail('admin', 'sitemap.xml lists admin surfaces');
     } else {

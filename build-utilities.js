@@ -17,6 +17,7 @@
 const fs = require('fs');
 const { splitEntityIntel } = require('./lib/entity-intel');
 const outreach = require('./lib/directory-outreach');
+const metaDesc = require('./lib/meta-description');
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
@@ -219,14 +220,14 @@ extraUtilities.forEach(function (row) {
   const loc = country === 'GCC' ? 'GCC' : [row.state, country].filter(Boolean).join(', ');
   const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + esc(row.name) + ' — Utility listing | TransformerPath</title>' +
-    '<meta name="description" content="' + esc((row.description || row.name).slice(0, 180)) + '">' +
+    '<meta name="description" content="' + esc(metaDesc.metaDescription(outreach.scrubPublic(row.description || ''), metaDesc.profileFallback({ name: row.name, category: 'utility listing', city: row.city, country: country }))) + '">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta name="robots" content="index,follow">' +
     '<link rel="stylesheet" href="../../style.css"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
     '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
     '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../utilities.html">Utilities</a> › ' + esc(row.name) + '</nav>' +
     '<h1>' + esc(row.name) + '</h1>' +
-    '<p>' + esc(outreach.scrubPublic(row.description || '')) + '</p>' +
+    '<p>' + esc(metaDesc.visibleText(outreach.scrubPublic(row.description || ''))) + '</p>' +
     '<p>Location: ' + esc(loc || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
     (row.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' +
       (/^https?:\/\//i.test(row.source) ? '<a href="' + esc(row.source) + '">Official evidence</a>' : esc(row.source)) +

@@ -227,6 +227,7 @@
 .hero-stage__3dnote{ color:#9fb0c4; font-size:.9rem; max-width:34rem; margin:0 0 8px; }
 .hero-stage.is-3d-ready .hero-stage__poster{ opacity:0; transition:opacity .5s ease; pointer-events:none; }
 .hero-stage.is-3d-unavailable .hero-stage__hint{ display:none; }
+.hero-stage.is-3d-unavailable .hero-stage__poster{ opacity:.18; }
 .hero-stage__scrim{
   position:absolute; inset:0; z-index:1; pointer-events:none;
   background:
@@ -395,6 +396,16 @@
     <div id="heroVideoSlot"></div>
   </div>
 </dialog>
+
+<aside class="tp-context-cta" aria-label="Self-serve products" style="background:var(--card);border-bottom:1px solid var(--border)">
+  <div class="container" style="padding:14px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center">
+    <p style="margin:0;font-size:.92rem;font-weight:700">Buy a file or a course. One-time checkout.</p>
+    <a class="btn btn-amber btn-sm" href="/data.html">Tenders CSV — $99</a>
+    <a class="btn btn-outline btn-sm" href="/data.html">Data CSVs</a>
+    <a class="btn btn-outline btn-sm" href="/pricing.html#engineers">Learning — $199</a>
+    <a class="btn btn-outline btn-sm" href="/pricing.html#engineers">Engineering Pro — $599</a>
+  </div>
+</aside>
 
 <img class="home-hero-banner" src="brand/hero-800.jpg" srcset="brand/hero-800.jpg 800w, brand/hero.jpg 1774w" sizes="(max-width: 768px) 100vw, 800px" width="1774" height="887" loading="lazy" alt="TransformerPath. Intelligence, Engineering, Manufacturers, Markets, Tools.">
 <nav id="market-shortcuts" class="market-shortcuts" aria-label="Market resources">
@@ -814,13 +825,13 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="hero-live-pill" id="hero-live-pill" data-intel-status="DATA CURRENT" data-intel-source="2026-12-04" data-intel-checked="2026-12-06">
+        <div class="hero-live-pill" id="hero-live-pill" data-intel-status="UPDATED 10 Dec 2026" data-intel-source="2026-12-10" data-intel-checked="2026-12-11">
           <span class="live-dot" id="hero-live-dot" aria-hidden="true" style="background:#1a9d4a"></span>
-          <span class="live-badge-text" id="hero-live-status">DATA CURRENT</span>
+          <span class="live-badge-text" id="hero-live-status">UPDATED 10 Dec 2026</span>
           <span class="live-sep">&middot;</span>
-          <span id="hero-live-date">Latest sourced item 4 Dec 2026</span>
+          <span id="hero-live-date">Latest sourced item 10 Dec 2026</span>
           <span class="live-sep">&middot;</span>
-          <span id="hero-live-check">source checked 6 Dec 2026</span>
+          <span id="hero-live-check">source checked 11 Dec 2026</span>
         </div>
         <h2>Transformer market coverage</h2>
         <p class="lead">See the latest sourced briefing and the directory’s worldwide coverage.</p>
@@ -887,9 +898,9 @@
             <b data-stat="tenders">267</b>
             <span>Tenders Tracked</span>
           </a>
-          <a href="tenders.html?status=open" class="strip-item is-live" title="22 open tenders accepting bids right now">
+          <a href="tenders.html?status=open" class="strip-item is-live" title="17 open tenders accepting bids right now">
             <span class="strip-live-dot" aria-hidden="true"></span>
-            <b class="is-amber" data-stat="openTenders">22</b>
+            <b class="is-amber" data-stat="openTenders">17</b>
             <span>Open Tenders</span>
           </a>
           <a href="/intel.html?type=awards" class="strip-item" title="74 awards tracked, split by transformer scope">
@@ -901,12 +912,12 @@
               · <span data-award-scope="unknown"><b data-stat="awardsUnknown">24</b> unknown</span>
             </span>
           </a>
-          <a href="/events.html" class="strip-item" title="Explore 143 upcoming industry conferences and exhibitions">
-            <b data-stat="upcomingEvents">143</b>
+          <a href="/events.html" class="strip-item" title="Explore 149 upcoming industry conferences and exhibitions">
+            <b data-stat="upcomingEvents">149</b>
             <span>Upcoming Events</span>
           </a>
         </div>
-        <p class="tp-data-as-of" style="color:#c4d2e4;font-size:.82rem;margin:8px 0 0">data as of <time data-stat="updated" datetime="2026-12-06">2026-12-06</time></p>
+        <p class="tp-data-as-of" style="color:#c4d2e4;font-size:.82rem;margin:8px 0 0">data as of <time data-stat="updated" datetime="2026-12-11">2026-12-11</time></p>
         <p class="panel-foot"><span>Interactive 3D engineering models &amp; daily market briefings.</span> <a href="explorer.html">Explore 3D Model &rarr;</a></p>
       </div>
     </div>
@@ -918,14 +929,14 @@
     <div class="section-head reveal">
       <h2>Transformer Intel — At a Glance</h2>
       <p id="glanceSub"><!--GLANCE:sub-->
-Latest sourced item <b>4 Dec 2026</b>. Dates are on the source, not this visit.
+Latest sourced item <b>10 Dec 2026</b>. Dates are on the source, not this visit.
 <!--/GLANCE:sub--></p>
     </div>
     <div class="grid grid-3" id="glanceCards">
 <!--GLANCE:cards-->
-<a class="card reveal in" data-glance-date="2026-12-04" data-glance-headline="Austria: APG delivers the first 300 MVA transformer to the Spannberg substation" href="/intel.html#p-grid-www-apg-at-news-presse-290-tonnen-versorgungssic"><span class="g-region">Europe</span><h3 style="font-size:1rem">Austria: APG delivers the first 300 MVA transformer to the Spannberg substation</h3><p>Netz Niederösterreich is building the 30/110 kV part of the joint project.</p><p class="g-val" style="margin-top:8px">4 Dec 2026 · 300 MVA · 380/110 kV · first of three</p></a>
-<a class="card reveal in" data-glance-date="2026-12-04" data-glance-headline="China: Chongqing Wangbian Electric wins the Baiyinhua 110 kV main-transformer package" href="/intel.html#p-news-www-chnenergybidding-com-cn-bidweb-001-001006-00"><span class="g-region">RoW</span><h3 style="font-size:1rem">China: Chongqing Wangbian Electric wins the Baiyinhua 110 kV main-transformer package</h3><p>The result notice does not state a unit count, an MVA rating, or a contract price.</p><p class="g-val" style="margin-top:8px">4 Dec 2026 · 110 kV main transformer · price and unit count not stated</p></a>
-<a class="card reveal in" data-glance-date="2026-12-04" data-glance-headline="China: Guangdong Mingyang Electric wins the Urumqi wind package of 35 kV transformers and ring-main units" href="/intel.html#p-news-www-chnenergybidding-com-cn-bidweb-001-001006-00"><span class="g-region">RoW</span><h3 style="font-size:1rem">China: Guangdong Mingyang Electric wins the Urumqi wind package of 35 kV transformers and ring-main units</h3><p>The result notice does not split that scope, and it does not state unit counts, a transformer MVA rating, or a contract price.</p><p class="g-val" style="margin-top:8px">4 Dec 2026 · 35 kV transformers and ring-main units · one package · price not stated</p></a>
+<a class="card reveal in" data-glance-date="2026-12-10" data-glance-headline="Czechia: SororMos wins Veolia’s design-and-build contract to replace Karviná transformer T4" href="/intel.html#p-grid-ted-europa-eu-en-notice-detail-860449-2026"><span class="g-region">Europe</span><h3 style="font-size:1rem">Czechia: SororMos wins Veolia’s design-and-build contract to replace Karviná transformer T4</h3><p>The notice does not name the manufacturer of the new 63 MVA transformer.</p><p class="g-val" style="margin-top:8px">10 Dec 2026 · Replace 50 MVA 110/22 kV T4 with 63 MVA · result CZK 71,122,433 · design-and-build</p></a>
+<a class="card reveal in" data-glance-date="2026-12-10" data-glance-headline="General substation, not transformer-specific: India: POWERGRID to implement ₹31,427.54 crore Leh transmission scheme to integrate 7.5 GW of renewable power" href="/intel.html#p-grid-www-tndindia-com-powergrid-to-implement-e2-82-b9"><span class="g-region">India</span><h3 style="font-size:1rem">General substation, not transformer-specific: India: POWERGRID to implement ₹31,427.54 crore Leh transmission scheme to integrate 7.5 GW of renewable power</h3><p>The report does not name a transformer or transformer rating.</p><p class="g-val" style="margin-top:8px">10 Dec 2026 · ₹31,427.54 crore estimated · 7.5 GW (3.75 GW solar hours + 3.75 GW non-solar hours) · RTM</p></a>
+<a class="card reveal in" data-glance-date="2026-12-10" data-glance-headline="General substation, not transformer-specific: UK: Balfour Beatty wins c.£400m SSEN Transmission contract for two Netherton Hub substations near Peterhead" href="/intel.html#p-grid-6ix-com-news-balfour-beatty-secures-cpound400m-s"><span class="g-region">Europe</span><h3 style="font-size:1rem">General substation, not transformer-specific: UK: Balfour Beatty wins c.£400m SSEN Transmission contract for two Netherton Hub substations near Peterhead</h3><p>The release does not name a transformer.</p><p class="g-val" style="margin-top:8px">10 Dec 2026 · c.£400 million · 28-bay 400 kV substation · six-bay 132 kV substation expandable to 15 bays · completion 2031</p></a>
 <!--/GLANCE:cards-->
     </div>
     <p class="glance-materials" style="margin-top:18px;color:var(--muted);font-size:.9rem"><b style="color:var(--text)">Prices &amp; materials</b> — Copper <b data-m="copper" style="color:var(--accent)">≈$14,170/t</b> (LME 3-month reference); Aluminium <b data-m="aluminium" style="color:var(--accent)">≈$3,182/t</b> (LME reference). <b>Historical market reference</b> — not a live feed. <a href="/materials/crgo/#crgo-why">CRGO: no public daily index — see why</a>. <span data-m-obs="copper">prices as of 20 Aug 2026, updated when a new LME official settlement is recorded</span> · <a href="materials.html" style="color:var(--accent);font-weight:600">Materials &rarr;</a></p>
@@ -1003,9 +1014,9 @@ Latest sourced item <b>4 Dec 2026</b>. Dates are on the source, not this visit.
       <a class="card reveal" href="/intel.html"><span class="emoji" aria-hidden="true">📰</span><h3>Daily Intel →</h3><p>Daily global briefing — tenders, supplier moves, prices — ordered by your region.</p></a>
       <a class="card reveal" href="/grids.html"><span class="emoji" aria-hidden="true">🌐</span><h3>World Grids →</h3><p><span data-stat="countries">151</span> countries, <span data-stat="gridOperators">166</span> operators — voltages, frequencies and official links.</p></a>
       <a class="card reveal" href="/map.html"><span class="emoji" aria-hidden="true">🗺️</span><h3>Industry Map →</h3><p>Zoom a world map of manufacturers, utilities, suppliers and events. Pins are country-level unless a site coordinate exists.</p></a>
-      <a class="card reveal" href="/events.html"><span class="emoji" aria-hidden="true">📅</span><h3>Events →</h3><p id="home-next-events">Next confirmed editions: Designing a Condition Monitoring Strategy for New vs. Aging Transformer Fleets (8–9 Dec 2026); Saudi Arabia Smart Grid Conference 2026 (SASG 26, 14th edition) (14–16 Dec 2026); ENEX 2027 (Tokyo) — Global Environment & Energy Exhibition (16–18 Dec 2026); Saudi Elenex 2027 (1–4 Nov 2027). Official pages checked 2026-12-07.</p></a>
+      <a class="card reveal" href="/events.html"><span class="emoji" aria-hidden="true">📅</span><h3>Events →</h3><p id="home-next-events">Next confirmed editions: Saudi Arabia Smart Grid Conference 2026 (SASG 26, 14th edition) (14–16 Dec 2026); ENEX 2027 (Tokyo) — Global Environment & Energy Exhibition (16–18 Dec 2026); Weidmann year-end webinar: transformer insulation and the year ahead (16 Dec 2026); Saudi Elenex 2027 (1–4 Nov 2027). Official pages checked 2026-12-11.</p></a>
       <a class="card reveal" href="/manufacturers.html"><span class="emoji" aria-hidden="true">🏭</span><h3>Manufacturers →</h3><p>A growing sourced directory of <span data-stat="manufacturersPublicLabel">1,000+</span> transformer makers — power, distribution and dry-type — country by country.</p></a>
-      <a class="card reveal" href="/rental-emergency.html"><span class="emoji" aria-hidden="true">⚡</span><h3>Rental &amp; emergency providers →</h3><p>18 companies that rent transformers or mobile substations, or do emergency replacement, listed by country and type.</p></a>
+      <a class="card reveal" href="/rental-emergency.html"><span class="emoji" aria-hidden="true">⚡</span><h3>Rental &amp; emergency providers →</h3><p>21 companies that rent transformers or mobile substations, or do emergency replacement, listed by country and type.</p></a>
       <a class="card reveal" href="markets.html"><span class="emoji" aria-hidden="true">🌍</span><h3>Markets →</h3><p>Country intelligence hubs — grid operators, manufacturers, projects, events and technical context, market by market.</p></a>
       <a class="card reveal" href="/learn.html"><span class="emoji" aria-hidden="true">🎓</span><h3>Learn →</h3><p>A 26-chapter design course — 3D models and a live design calculator, included with 12 months access.</p></a>
       <a class="card reveal" href="knowledge.html"><span class="emoji" aria-hidden="true">💡</span><h3>Knowledge →</h3><p>Clear, source-referenced answers to transformer-engineering questions, from cooling codes to DGA and bushings.</p></a>
@@ -1020,15 +1031,15 @@ Latest sourced item <b>4 Dec 2026</b>. Dates are on the source, not this visit.
 <section class="cta-strip">
   <div class="container">
     <h2>Ready to Power Up Your Transformer Business?</h2>
-    <p>Get the Daily Brief — one email each morning, free.</p>
-    <a href="subscribe.html" class="btn btn-amber">Subscribe Free →</a>
+    <p>Daily Intel is free on the site now. The Daily Brief email edition is in preparation — join the founding list, free.</p>
+    <a href="subscribe.html" class="btn btn-amber">Join the founding list →</a>
   </div>
 </section>
 
 <section class="block" style="background:linear-gradient(135deg,var(--navy),#1b3a5c)">
   <div class="container" style="max-width:680px;text-align:center;color:#fff">
     <h2 style="color:#fff;font-size:1.8rem;margin-bottom:8px">Want to design transformers, not just read about them?</h2>
-    <p style="color:#c4d2e4;margin:0 auto 20px;max-width:520px">A 26-chapter design course, ten interactive 3D models and a live IEC 60076 design calculator — plans from $199.</p>
+    <p style="color:#c4d2e4;margin:0 auto 20px;max-width:520px">A 26-chapter design course, eleven interactive 3D models and a live IEC 60076 design calculator — plans from $199.</p>
     <a href="pricing.html" class="btn btn-amber">See plans →</a>
   </div>
 </section>

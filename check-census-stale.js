@@ -20,7 +20,7 @@ const SKIP_DIRS = new Set([
   '.git', 'vendor', 'media', 'backup-pre-sprint', 'tests',
   'accessories', 'manufacturers', 'markets', 'utilities', 'components',
   'materials', 'events', 'projects', 'tenders', 'knowledge', 'grids',
-  'laboratories', 'machinery', 'services', 'logistics', 'associations',
+  'laboratories', 'machinery', 'services', 'logistics', 'associations', 'intel',
   'buyers', 'education', 'applications', 'standards', 'books'
 ]);
 

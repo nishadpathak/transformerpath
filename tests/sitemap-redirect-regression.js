@@ -25,8 +25,10 @@ function pageFor(urlPath) {
 }
 
 const root = path.join(__dirname, '..');
-const xml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-const result = checkSitemap(xml, root);
+/* checkSitemap walks the section index itself; absence checks below
+ * need the child sections too, since page URLs live there now. */
+const xml = require('../lib/sitemap-read').readSitemapText(root);
+const result = checkSitemap(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), root);
 check('sitemap check reports no errors', result.errors.length === 0, result.errors.slice(0, 5).join(' | '));
 check('czech-republic.html is not in the sitemap', xml.indexOf('czech-republic.html') === -1);
 

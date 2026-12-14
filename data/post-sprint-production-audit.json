@@ -1,6 +1,6 @@
 {
   "$schema": "https://transformerpath.com/production-audit.schema.json",
-  "generated": "2026-12-06T06:19:45.974Z",
+  "generated": "2026-12-11T12:41:58.421Z",
   "note": "POST-SPRINT PRODUCTION AUDIT. READ-ONLY verification of checked-in source + generated data + served HTML. Does not assert anything about an unobserved live runtime. UNKNOWN > INCORRECT.",
   "surfaces": [
     {
@@ -94,7 +94,7 @@
     {
       "surface": "components.html",
       "kind": "components",
-      "title": "Transformer Component Manufacturers Directory (Deep Dive) | TransformerPath",
+      "title": "Transformer Component Manufacturers Directory | TransformerPath",
       "source_present": true,
       "sitemap_indexed": true,
       "has_canonical": true,

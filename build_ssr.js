@@ -26,6 +26,7 @@ const path = require('path');
 const { resolveStatus, isTravelSafe, isDiscoverable, isUpcoming, showSoonBadge } = require('./lib/event-status');
 const { eventHref, eventPageMap, resolveEventSlug } = require('./lib/event-href');
 const { loadEvents } = require('./lib/events-reader');
+const eventCalendarCards = require('./lib/event-calendar-cards');
 const { dateLine, allowsCalendar, badgeText } = require('./lib/event-display');
 const { eventBadge, intelBadge } = require('./lib/provenance-badge');
 const { publicCountLabel, stampListedCount } = require('./lib/public-count-label');
@@ -275,21 +276,23 @@ function renderEvents(html) {
     const st = evState(ev).st;
     return st.key === 'CONFIRMED_UPCOMING' || st.key === 'LIVE';
   });
-  const up = upEligible.sort((a, b) => a.s.localeCompare(b.s)).slice(0, 3);
-  const upNext = up.map((ev) => {
+  const up = eventCalendarCards.rows(upEligible.sort((a, b) => a.s.localeCompare(b.s))).slice(0, 3);
+  const upNext = up.map((row) => {
+    const ev = row.ev;
+    if (row.members.length > 1) return eventCalendarCards.groupCard(row, { compact: true, dates: dateLine(ev) });
     const d = relDays(ev.s);
     const lbl = '';
     // Absolute date is the primary, timezone-stable label; the relative badge is
     // recomputed client-side (data-rel="<start date>", data-rel-end="<end date>") so it can never go stale
     // between builds (a crawl can never see "Today" or "Live now" for a passed event).
-    return `<div class="up-next-card"><span class="up-next-abs">${fmt(ev.s)} → ${fmt(ev.e)}</span><h3>${esc(ev.n)}</h3><span class="up-next-rel" data-rel="${esc(ev.s)}" data-rel-end="${esc(ev.e)}">${lbl}</span><div class="venue">📍 ${esc(ev.v)} — ${esc(ev.c)}, ${esc(ev.co)}</div><a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">View →</a> <a class="btn btn-outline btn-sm" href="${esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a></div>`;
+    return `<div class="up-next-card"><span class="up-next-abs">${fmt(ev.s)} → ${fmt(ev.e)}</span><h3>${esc(ev.n)}</h3><span class="up-next-rel" data-rel="${esc(ev.s)}" data-rel-end="${esc(ev.e)}">${lbl}</span><div class="venue">📍 ${esc(eventCalendarCards.venueLabel(ev))}</div><a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">View →</a> <a class="btn btn-outline btn-sm" href="${esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a></div>`;
   }).join('\n');
 
   function eventCard(ev) {
     const soon = allowsCalendar(ev) && showSoonBadge(ev, TODAY);
     const trav = travelable(ev);
     const dateLbl = dateLine(ev);
-    const venueLbl = `${esc(ev.v) || 'Not yet published by organiser'} — ${esc(ev.c) || 'Not yet published by organiser'}, ${esc(ev.co)}`;
+    const venueLbl = esc(eventCalendarCards.venueLabel(ev));
     const kind = listingGroup(ev);
     return `<div class="intel-item event-card" data-start="${esc(ev.s)}" data-end="${esc(ev.e)}" data-event-kind="${kind}">
       <h3>${esc(ev.n)}${soon ? '<span class="badge-soon">Soon</span>' : ''}${badgeHTML(ev)}</h3>
@@ -310,7 +313,9 @@ function renderEvents(html) {
     const rows = list.filter((ev) => listingGroup(ev) === kind);
     if (!rows.length) return '';
     const head = GROUP_HEAD[kind] ? `<h2 class="event-group">${GROUP_HEAD[kind]}</h2>\n` : '';
-    return head + rows.map(eventCard).join('\n');
+    return head + eventCalendarCards.rows(rows).map(row => row.members.length > 1
+      ? eventCalendarCards.groupCard(row, { dates: dateLine(row.ev), relative: relLabel(row.ev) })
+      : eventCard(row.ev)).join('\n');
   }).filter(Boolean).join('\n');
 
   html = inject(html, '<div id="grid">', 'events-grid', cards);
@@ -636,19 +641,44 @@ function renderManufacturers(html) {
     const slug = String(country || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     return slug ? '/manufacturers/' + slug + '.html' : '';
   };
+  // Scannable spec column: published kV/MVA only where a sourced record
+  // states it (directory index, or plant-scoped brochure evidence);
+  // otherwise explicit unknown. Annual/group capacity figures are never
+  // presented here as a unit rating. See methodology.html#rating-evidence.
+  const ratingEvidence = require('./lib/rating-evidence');
+  const specByName = {};
+  try {
+    JSON.parse(fs.readFileSync('data/directory-index.json', 'utf8')).companies.forEach(function (c) {
+      if (!c || c.kind !== 'manufacturer') return;
+      const kv = c.voltage && c.voltage.value ? String(c.voltage.value) : '';
+      const mva = c.mva && c.mva.value ? String(c.mva.value) : '';
+      if (kv || mva) specByName[censusNameKey(c.name)] = [kv, mva].filter(Boolean).join(' · ');
+    });
+  } catch (e) {}
+  Object.keys(ratingEvidence.LOCAL_PLANT_EVIDENCE).forEach(function (slug) {
+    const e = ratingEvidence.LOCAL_PLANT_EVIDENCE[slug];
+    specByName[censusNameKey(e.name)] = 'up to ' + e.kv + ' · ' + e.mva + ' (plant)';
+  });
+  const specSpan = (m) => {
+    const spec = specByName[censusNameKey(m[0])];
+    return spec
+      ? `<span class="mk-spec" data-spec="sourced">${esc(spec)}</span>`
+      : '<span class="mk-spec mk-spec-unknown" data-spec="unknown">kV/MVA unknown</span>';
+  };
   const makerRow = (m) => {
     if (/^Served by/i.test(m[0])) return `<div class="mk-row"><span class="note">${esc(m[0])}</span></div>`;
     const slug = paySlug(m[0]);
     const nameInner = csl(m) ? `<a class="prof" href="/manufacturers/${csl(m)}/" style="color:var(--accent);font-weight:700">${esc(m[0])}</a>` : `<b>${esc(m[0])}</b>`;
     const badges = eventBadges.htmlFor({ slug: slug, name: m[0] });
-    return `<div class="mk-row"><span class="mk-name">${nameInner}${badges}</span>${vbadge(m, slug)}${verifyCtas(m[0], slug)}</div>`;
+    const city = m[1] && m[1] !== '—' ? `<span class="city">${esc(m[1])}${m[5] ? ' · est. ' + esc(m[5]) : ''}</span>` : '<span class="city">Location not recorded</span>';
+    return `<div class="mk-row"><span class="mk-name">${nameInner}${badges}</span>${city}${specSpan(m)}${vbadge(m, slug)}${verifyCtas(m[0], slug)}</div>`;
   };
   const countryCard = (c, label) => {
     const shown = visibleMakers(c.makers);
     const real = shown.filter((m) => !/^Served by/i.test(m[0])).length;
     const href = countryHref(c.country);
     const link = href ? `<a href="${href}">${esc(label)}</a>` : esc(label);
-    return `<div class="ctry-card"><div class="ctry-head"><span class="flag">${esc(c.flag)}</span><h3>${link}</h3><span class="cnt">${real} maker${real !== 1 ? 's' : ''}</span></div>` + shown.map(makerRow).join('') + '</div>';
+    return `<div class="ctry-card"><div class="ctry-head"><span class="flag">${esc(c.flag)}</span><h2 style="font-size:1.05rem;margin:0">${link}</h2><span class="cnt">${real} maker${real !== 1 ? 's' : ''}</span></div>` + shown.map(makerRow).join('') + '</div>';
   };
   const board = regions.filter((rg) => groups[rg]).map((region) =>
     `<div class="region-h">${esc(region)}</div>` + groups[region].map((c) => countryCard(c, c.country)).join('')).join('') +
@@ -667,7 +697,7 @@ function renderManufacturers(html) {
   const regionCount = new Set(DATA.map((c) => c.region).filter(Boolean)).size;
   const makerLabel = publicCountLabel(makers);
   const stats = `<div class="s"><b>${makerLabel}</b><small>Companies</small></div>
-     <div class="s"><b>${countryCount}</b><small>Countries</small></div>
+     <div class="s"><b>${countryCount}</b><small>Manufacturing countries</small></div>
      <div class="s"><b>${regionCount}</b><small>Regions</small></div>
      <div class="s"><b>${completeness}%</b><small>Data completeness</small></div>`;
 
@@ -675,7 +705,7 @@ function renderManufacturers(html) {
   html = html.replace(/<script type="application\/json" id="tp-event-badges-data">[\s\S]*?<\/script>\s*<script src="\/event-badges\.js"><\/script>\s*/, '');
   html = html.replace('<script>\nconst DATA_URL', eventBadges.mountHtml() + '<script>\nconst DATA_URL');
   html = inject(html, '<p style="color:var(--muted); font-size:.85rem; margin-bottom:14px" id="count">', 'mfg-count',
-    `Showing ${makerLabel} companies across ${countryCount} countries`);
+    `Showing ${makerLabel} companies across ${countryCount} manufacturing countries`);
   html = stampListedCount(html, makers);
   html = inject(html, '<div class="stat-row" id="statRow">', 'mfg-stats', stats);
 
@@ -706,6 +736,7 @@ function renderManufacturers(html) {
   html = html.replace(/const AVAILABILITY = [^;]*;/, 'const AVAILABILITY = ' + JSON.stringify(availabilityBySlug) + ';');
   html = html.replace(/const EARNED_VERIFIED_SLUGS = [^;]*;/, 'const EARNED_VERIFIED_SLUGS = ' + JSON.stringify(earnedSlugs) + ';');
   html = html.replace(/const MAKER_ALIAS = [^;]*;/, 'const MAKER_ALIAS = ' + JSON.stringify(aliasSlugs) + ';');
+  html = html.replace(/const MAKER_SPEC = [^;]*;/, 'const MAKER_SPEC = ' + JSON.stringify(specByName) + ';');
 
   const featuredSlot = paidListings.featuredListingSlotHtml({ scope: 'directory', doc: paidDoc });
   const featuredRe = /<section class="tp-featured-slot" data-featured-slot="directory"[\s\S]*?<\/section>/;
@@ -722,6 +753,16 @@ function renderManufacturers(html) {
  * ------------------------------------------------------------------ */
 function renderIntel(html) {
   let records = 0;
+  const isCurrent = html.includes('const INTEL_CLOSED_TENDER_URLS = ');
+  let closed = new Set();
+  if (isCurrent) {
+    const { closedTenderSources } = require('./lib/intel-activity');
+    const { tenders } = JSON.parse(fs.readFileSync('data/tenders.json', 'utf8'));
+    closed = closedTenderSources(tenders);
+    const noticeUrls = JSON.stringify([...closed].sort()).replace(/</g, '\\u003c');
+    html = html.replace(/(const INTEL_CLOSED_TENDER_URLS = )new Set\([^\r\n]*\);/,
+      (_, prefix) => prefix + 'new Set(' + noticeUrls + ');');
+  }
   const CLASSIFY = {
     CONFIRMED: { help: 'Event confirmed.' },
     INFERRED:  { help: 'Opportunity reasonably inferred from the source.' },
@@ -732,21 +773,45 @@ function renderIntel(html) {
   function tag(items, base) {
     return (items || []).map(function(it) { return (it && !it.cls) ? Object.assign({}, it, { cls: base }) : it; });
   }
+  /* Region desks are real headings with stable anchors (region-gcc,
+   * region-europe, ...), not divs whose ids only exist after JS runs. */
+  const regionIds = {};
+  function regionHead(label) {
+    const base = String(label || 'region').split('(')[0].trim().toLowerCase()
+      .replace(/&amp;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+      .split('-').slice(0, 4).join('-') || 'region';
+    let id = 'region-' + base;
+    if (regionIds[id]) id = id + '-' + (++regionIds[id]); else regionIds[id] = 1;
+    return '<h2 class="region-h" id="' + id + '">' + esc(label) + '</h2>';
+  }
   function card(it) {
     const langCode = (it.lang && it.lang !== 'en') ? String(it.lang).toUpperCase() : '';
     const langBadge = langCode ? `<span class="lang-badge" title="Source language: ${esc(langCode)}.">${esc(langCode)}</span>` : '';
     const cls = it.cls && CLASSIFY[it.cls] ? `<span class="cls-badge cls-${esc(it.cls)}" title="${esc(CLASSIFY[it.cls].help)}">${esc(it.cls)}</span>` : '';
     const ev = (it.evidence_grade && it.evidence_grade !== 'CONFIRMED' && it.evidence_grade !== it.cls && CLASSIFY[it.evidence_grade])
       ? `<span class="cls-badge cls-${esc(it.evidence_grade)}" title="${esc(CLASSIFY[it.evidence_grade].help)}">${esc(it.evidence_grade)}</span>` : '';
-    const newBadge = it.isNew ? '<span class="new-badge">NEW</span>' : '';
+    // NEW was an unbounded editorial flag. The live timeline has sourced date
+    // badges; only dated archive snapshots should keep their old NEW label.
+    const newBadge = isCurrent
+      ? (closed.has(it.url) ? '<span class="cls-badge cls-CLOSED">SUBMISSIONS CLOSED</span>' : '')
+      : (it.isNew ? '<span class="new-badge">NEW</span>' : '');
     const badges = [langBadge, cls, ev, newBadge].filter(Boolean).join(' ');
     const val = it.value ? `<span class="val">${esc(it.value)}</span> · ` : '';
     const src = it.src ? `<span class="src">${esc(it.src)}</span>` : '';
-    const url = it.url || '#';
+    /* Some archive items were recorded without a source URL. Never emit a
+     * dead href="#": the title renders as plain text and the meta line
+     * says the source link was not recorded. No invented source. */
+    const url = /^https?:\/\//i.test(it.url || '') ? it.url : '';
+    const title = url
+      ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(it.title)}</a>`
+      : esc(it.title);
+    const share = url
+      ? `<a class="tp-li-share-inline" data-linkedin-share data-url="${esc(url)}" href="${esc('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url))}" rel="noopener" title="Share this item on LinkedIn">LinkedIn</a>`
+      : '<span class="src">source link not recorded</span>';
     return `<div class="card">
-      <div class="card-title"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(it.title)}</a> ${badges}</div>
+      <div class="card-title">${title} ${badges}</div>
       <div class="card-snippet">${esc(it.snippet)}</div>
-      <div class="card-meta">${val}${src}<a class="tp-li-share-inline" data-linkedin-share data-url="${esc(url)}" href="${esc('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url))}" rel="noopener" title="Share this item on LinkedIn">LinkedIn</a></div>
+      <div class="card-meta">${val}${src}${share}</div>
     </div>`;
   }
 
@@ -766,7 +831,7 @@ function renderIntel(html) {
           const href = p.url || ('intel.html#p-' + p.id);
           return '<article class="intel-post" id="p-' + esc(p.id) + '">' +
             '<div class="intel-avatar" aria-hidden="true">TP</div><div class="intel-body">' +
-            '<div class="intel-byline"><strong>TransformerPath</strong><span class="intel-date">' +
+            '<div class="intel-byline"><strong>TransformerPath</strong> <span class="intel-date">' +
             esc(p.date || 'Date not stated') + '</span></div>' +
             '<h3 class="intel-headline"><a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(p.headline) + '</a></h3>' +
             (p.soWhat ? '<p class="intel-sowhat">' + esc(p.soWhat) + '</p>' : '') +
@@ -801,7 +866,7 @@ function renderIntel(html) {
           const r = NEWS[k];
           if (!r || !r.items || !r.items.length) continue;
           records += r.items.length;
-          newsHtml += `<div class="region-h">${esc(r.label || k)}</div>` + tag(r.items, 'INFERRED').map(card).join('');
+          newsHtml += regionHead(r.label || k) + tag(r.items, 'INFERRED').map(card).join('');
         }
         html = injectById(html, 'panel-news', newsHtml);
       }
@@ -819,7 +884,7 @@ function renderIntel(html) {
           const r = GRID_NEWS[k];
           if (!r || !r.items || !r.items.length) continue;
           records += r.items.length;
-          gridHtml += `<div class="region-h">${esc(r.label || k)}</div>` + tag(r.items, 'CONFIRMED').map(card).join('');
+          gridHtml += regionHead(r.label || k) + tag(r.items, 'CONFIRMED').map(card).join('');
         }
         html = injectById(html, 'panel-grid', gridHtml);
       }
@@ -830,7 +895,7 @@ function renderIntel(html) {
       const REPAIR_NEWS = extractConst(html, 'REPAIR_NEWS');
       if (Array.isArray(REPAIR_NEWS)) {
         records += REPAIR_NEWS.length;
-        const repHtml = `<div class="region-h">Transformer Service &amp; Repair Demand</div>` + tag(REPAIR_NEWS, 'WATCH').map(card).join('');
+        const repHtml = regionHead('Transformer Service & Repair Demand') + tag(REPAIR_NEWS, 'WATCH').map(card).join('');
         html = injectById(html, 'panel-repair', repHtml);
       }
     } catch (e) { /* ignore */ }
@@ -843,8 +908,8 @@ function renderIntel(html) {
         const rows = FACTORIES.map(f => `<tr>
           <td><span class="dot ${esc(f.color || '')}"></span><strong>${esc(f.name)}</strong></td>
           <td>${esc(f.loc || '')}</td><td>${esc(f.backer || '')}</td><td>${esc(f.cap || '')}</td>
-          <td>${esc(f.status || '')}</td><td><a class="plain" href="${esc(f.src || '#')}" target="_blank" rel="noopener">source</a></td></tr>`).join('');
-        const facHtml = `<div class="region-h">New / Expanding Transformer Factories</div>
+          <td>${esc(f.status || '')}</td><td>${/^https?:\/\//i.test(f.src || '') ? `<a class="plain" href="${esc(f.src)}" target="_blank" rel="noopener">source</a>` : '<span class="src">not recorded</span>'}</td></tr>`).join('');
+        const facHtml = regionHead('New / Expanding Transformer Factories') + `
           <div class="table-wrap"><table class="factory-grid"><thead><tr><th scope="col">Project</th><th scope="col">Location</th><th scope="col">Backer</th><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">Src</th></tr></thead><tbody>${rows}</tbody></table></div>`;
         html = injectById(html, 'panel-factories', facHtml);
       }
@@ -858,8 +923,8 @@ function renderIntel(html) {
         const rows = PIPELINE.map(p => `<tr>
           <td><strong>${esc(p.project)}</strong></td><td>${esc(p.buyer || '')}</td><td>${esc(p.scope || '')}</td>
           <td>${esc(p.expected || '')}</td><td>${esc(p.status || '')}</td>
-          <td><a class="plain" href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.src || 'source')}</a></td></tr>`).join('');
-        const pipHtml = `<div class="region-h">Pre-Award Pipeline — tenders &amp; expected awards to chase</div>
+          <td>${/^https?:\/\//i.test(p.url || '') ? `<a class="plain" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src || 'source')}</a>` : `<span class="src">${esc(p.src || 'not recorded')}</span>`}</td></tr>`).join('');
+        const pipHtml = regionHead('Pre-Award Pipeline — tenders & expected awards to chase') + `
           <div class="table-wrap"><table class="factory-grid"><thead><tr><th scope="col">Project</th><th scope="col">Buyer</th><th scope="col">Scope</th><th scope="col">Expected</th><th scope="col">Status</th><th scope="col">Src</th></tr></thead><tbody>${rows}</tbody></table></div>`;
         html = injectById(html, 'panel-pipeline', pipHtml);
       }
@@ -877,7 +942,7 @@ function renderIntel(html) {
             <td><strong>${esc(p[0])}</strong>${near ? ' <span class="new-badge" title="GCC / India — addressable">●</span>' : ''}</td>
             <td>${esc(p[1])}</td><td>${esc(p[2])}</td><td>${esc(p[3])}</td><td>${esc(p[4])}</td><td>${esc(p[5])}</td></tr>`;
         }).join('');
-        const h2Html = `<div class="region-h">Green Hydrogen Projects — electrolyser &amp; grid-connection transformer demand</div>
+        const h2Html = regionHead('Green Hydrogen Projects — electrolyser & grid-connection transformer demand') + `
           <div style="font-size:.85rem;opacity:.85;margin:4px 0 10px">Every ~100 MW electrolyser block needs rectifier-transformer sets plus a dedicated grid-connection substation. Rectifier duty (high harmonics, thermal cycling) favours upgraded insulation systems — aramid / hybrid kits over standard kraft. Highlighted rows = GCC / Egypt / India, addressable. Seeded from the Grids census; statuses maintained by the daily job.</div>
           <div class="table-wrap"><table class="factory-grid"><thead><tr><th scope="col">Project</th><th scope="col">Location</th><th scope="col">Electrolyser</th><th scope="col">Output</th><th scope="col">Status</th><th scope="col">Note</th></tr></thead><tbody>${rows}</tbody></table></div>`;
         html = injectById(html, 'panel-h2', h2Html);
@@ -893,10 +958,11 @@ function renderIntel(html) {
           const r = TECH_WATCH[k];
           if (!r || !r.items || !r.items.length) continue;
           records += r.items.length;
-          techCards += `<div class="region-h">${esc(r.label || k)}</div>` + tag(r.items, 'WATCH').map(card).join('');
+          techCards += regionHead(r.label || k) + tag(r.items, 'WATCH').map(card).join('');
         }
         const note = `<div style="font-size:.85rem;opacity:.85;margin:4px 0 10px">Weekly scan of transformer &amp; grid-equipment technology — solid-state transformers, SF₆-free HV, ester/insulation fluids, hybrid &amp; amorphous cores, and digital-twin monitoring. <span class="new-badge">NEW</span> = added this week. Items with an addressable angle are noted in the snippet.</div>`;
-        const techHtml = `<div class="region-h">Technology Watch — worldwide</div>` + note + techCards;
+        const currentNote = isCurrent ? note.replace(' <span class="new-badge">NEW</span> = added this week.', '') : note;
+        const techHtml = regionHead('Technology Watch — worldwide') + currentNote + techCards;
         html = injectById(html, 'panel-tech', techHtml);
       }
     } catch (e) { /* ignore */ }
@@ -956,6 +1022,7 @@ function renderDirectoryPage(html) {
   let siteStats = {};
   try { siteStats = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8')); } catch (e) { siteStats = {}; }
   html = replaceInnerById(html, 'directoryRoot', directorySsr.directoryRoot(index.companies || [], siteStats));
+  html = directorySsr.directoryStatsHtml(html, index.companies || []);
   html = html.replace(/<script type="application\/json" id="tp-event-badges-data">[\s\S]*?<\/script>\s*<script src="\/event-badges\.js"><\/script>\s*/, '');
   html = html.replace('<script src="tp-directory.js"', eventBadges.mountHtml() + '<script src="tp-directory.js"');
   return { page: html, records: (index.companies || []).length };

@@ -3,7 +3,7 @@
     "brand": "Hitachi Energy USA",
     "url": "https://www.hitachienergy.com/",
     "slug": "hitachi-energy-usa",
-    "siteCount": 16,
+    "siteCount": 17,
     "sites": [
       {
         "name": "Hitachi Energy USA",
@@ -59,6 +59,20 @@
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:hitachi-energy-usa:bogota",
+        "brand_slug": "hitachi-energy-usa"
+      },
+      {
+        "name": "Hitachi Energy (Bad Honnef)",
+        "city": "Bad Honnef",
+        "country": "Germany",
+        "region": "Europe",
+        "url": "https://www.hitachienergy.com/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hitachi-energy-usa:bad-honnef",
         "brand_slug": "hitachi-energy-usa"
       },
       {
@@ -242,10 +256,39 @@
   },
   {
     "brand": "Siemens Energy",
-    "url": "https://www.siemens-energy.com",
+    "url": "https://www.siemens-energy.com/",
     "slug": "siemens-energy",
-    "siteCount": 6,
+    "siteCount": 11,
     "sites": [
+      {
+        "name": "Siemens Energy (Charlotte)",
+        "city": "Charlotte, NC",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://www.siemens-energy.com/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:siemens-energy:charlotte-nc",
+        "brand_slug": "siemens-energy"
+      },
+      {
+        "name": "Siemens Energy (Guanajuato)",
+        "city": "Guanajuato",
+        "country": "Mexico",
+        "region": "North America",
+        "url": "https://www.siemens-energy.com/",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:siemens-energy:guanajuato",
+        "brand_slug": "siemens-energy"
+      },
       {
         "name": "Siemens Energy Brasil",
         "city": "Jundiaí, SP",
@@ -272,6 +315,20 @@
         "status": "UNCLEAR",
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:siemens-energy:munich",
+        "brand_slug": "siemens-energy"
+      },
+      {
+        "name": "Siemens Energy (Nuremberg)",
+        "city": "Nuremberg",
+        "country": "Germany",
+        "region": "Europe",
+        "url": "https://www.siemens-energy.com/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:siemens-energy:nuremberg",
         "brand_slug": "siemens-energy"
       },
       {
@@ -330,6 +387,267 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:siemens-energy:wuhan-hubei",
         "brand_slug": "siemens-energy"
+      },
+      {
+        "name": "Siemens Energy (Guangzhou)",
+        "city": "Guangzhou",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.siemens-energy.com/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:siemens-energy:guangzhou",
+        "brand_slug": "siemens-energy"
+      },
+      {
+        "name": "Siemens Energy (Jinan)",
+        "city": "Jinan",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.siemens-energy.com/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:siemens-energy:jinan",
+        "brand_slug": "siemens-energy"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Elsewedy Electric Algeria",
+    "url": "https://www.elsewedyelectric.com/",
+    "slug": "elsewedy-electric-algeria",
+    "siteCount": 6,
+    "sites": [
+      {
+        "name": "Elsewedy Electric (Kingdom of Saudi Arabia)",
+        "city": "Dammam",
+        "country": "Saudi Arabia",
+        "region": "Middle East",
+        "url": "https://www.elsewedyelectric.com/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:elsewedy-electric-algeria:dammam",
+        "brand_slug": "elsewedy-electric-algeria"
+      },
+      {
+        "name": "Elsewedy Electric (Transformers)",
+        "city": "Cairo",
+        "country": "Egypt",
+        "region": "Africa",
+        "url": "https://www.elsewedyelectric.com/",
+        "products": [
+          "PT",
+          "DT",
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:elsewedy-electric-algeria:cairo",
+        "brand_slug": "elsewedy-electric-algeria"
+      },
+      {
+        "name": "Elsewedy Electric Algeria",
+        "city": "Ain Defla",
+        "country": "Algeria",
+        "region": "Africa",
+        "url": "https://www.elsewedyelectric.com/",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:elsewedy-electric-algeria:ain-defla",
+        "brand_slug": "elsewedy-electric-algeria"
+      },
+      {
+        "name": "Elsewedy Electric Ethiopia",
+        "city": "Dukem, Oromia",
+        "country": "Ethiopia",
+        "region": "Africa",
+        "url": "https://www.elsewedyelectric.com/",
+        "products": [
+          "DT",
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:elsewedy-electric-algeria:dukem-oromia",
+        "brand_slug": "elsewedy-electric-algeria"
+      },
+      {
+        "name": "Elsewedy Electric Pakistan",
+        "city": "Karachi",
+        "country": "Pakistan",
+        "region": "South Asia",
+        "url": "https://www.elsewedyelectric.com/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:elsewedy-electric-algeria:karachi",
+        "brand_slug": "elsewedy-electric-algeria"
+      },
+      {
+        "name": "Elsewedy Electric Indonesia",
+        "city": "Cileungsi, Bogor",
+        "country": "Indonesia",
+        "region": "Southeast Asia",
+        "url": "https://www.elsewedyelectric.com/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:elsewedy-electric-algeria:cileungsi-bogor",
+        "brand_slug": "elsewedy-electric-algeria"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Prolec GE",
+    "url": "https://www.prolec.energy/",
+    "slug": "prolec-ge",
+    "siteCount": 4,
+    "sites": [
+      {
+        "name": "Prolec GE (GE Vernova)",
+        "city": "Shreveport, LA",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://www.prolec.energy/",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:prolec-ge:shreveport-la",
+        "brand_slug": "prolec-ge"
+      },
+      {
+        "name": "Prolec GE (Goldsboro)",
+        "city": "Goldsboro, NC",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://www.prolec.energy/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:prolec-ge:goldsboro-nc",
+        "brand_slug": "prolec-ge"
+      },
+      {
+        "name": "Prolec GE",
+        "city": "Apodaca, Nuevo León",
+        "country": "Mexico",
+        "region": "North America",
+        "url": "https://www.prolec.energy/",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:prolec-ge:apodaca-nuevo-leon",
+        "brand_slug": "prolec-ge"
+      },
+      {
+        "name": "Prolec GE Brasil",
+        "city": "Canoas, RS",
+        "country": "Brazil",
+        "region": "Latin America",
+        "url": "https://www.prolec.energy",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:prolec-ge:canoas-rs",
+        "brand_slug": "prolec-ge"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "GE Vernova T&D India",
+    "url": "https://www.gevernova.com",
+    "slug": "ge-vernova-tandd-india",
+    "siteCount": 4,
+    "sites": [
+      {
+        "name": "GE Vernova (HVDC transformers)",
+        "city": "Stafford",
+        "country": "United Kingdom",
+        "region": "Europe",
+        "url": "https://www.gevernova.com",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:ge-vernova-tandd-india:stafford",
+        "brand_slug": "ge-vernova-tandd-india"
+      },
+      {
+        "name": "GE Vernova (Mönchengladbach)",
+        "city": "Mönchengladbach",
+        "country": "Germany",
+        "region": "Europe",
+        "url": "https://www.gevernova.com/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:ge-vernova-tandd-india:monchengladbach",
+        "brand_slug": "ge-vernova-tandd-india"
+      },
+      {
+        "name": "GE Vernova (Grid Solutions)",
+        "city": "Kocaeli (Gebze)",
+        "country": "Türkiye",
+        "region": "Eurasia",
+        "url": "https://www.gevernova.com",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:ge-vernova-tandd-india:kocaeli-gebze",
+        "brand_slug": "ge-vernova-tandd-india"
+      },
+      {
+        "name": "GE Vernova T&D India",
+        "city": "Vadodara / Noida",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://www.gevernova.com",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:ge-vernova-tandd-india:vadodara-noida",
+        "brand_slug": "ge-vernova-tandd-india"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -400,183 +718,6 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:sgb-neumark-works:changzhou-jiangsu",
         "brand_slug": "sgb-neumark-works"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Elsewedy Electric Algeria",
-    "url": "https://www.elsewedyelectric.com/",
-    "slug": "elsewedy-electric-algeria",
-    "siteCount": 4,
-    "sites": [
-      {
-        "name": "Elsewedy Electric (Kingdom of Saudi Arabia)",
-        "city": "Dammam",
-        "country": "Saudi Arabia",
-        "region": "Middle East",
-        "url": "https://www.elsewedyelectric.com/",
-        "products": [
-          "PT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:elsewedy-electric-algeria:dammam",
-        "brand_slug": "elsewedy-electric-algeria"
-      },
-      {
-        "name": "Elsewedy Electric (Transformers)",
-        "city": "Cairo",
-        "country": "Egypt",
-        "region": "Africa",
-        "url": "https://www.elsewedyelectric.com/",
-        "products": [
-          "PT",
-          "DT",
-          "DRY"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:elsewedy-electric-algeria:cairo",
-        "brand_slug": "elsewedy-electric-algeria"
-      },
-      {
-        "name": "Elsewedy Electric Algeria",
-        "city": "Ain Defla",
-        "country": "Algeria",
-        "region": "Africa",
-        "url": "https://www.elsewedyelectric.com/",
-        "products": [
-          "PT",
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:elsewedy-electric-algeria:ain-defla",
-        "brand_slug": "elsewedy-electric-algeria"
-      },
-      {
-        "name": "Elsewedy Electric Ethiopia",
-        "city": "Dukem, Oromia",
-        "country": "Ethiopia",
-        "region": "Africa",
-        "url": "https://www.elsewedyelectric.com/",
-        "products": [
-          "DT",
-          "PT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:elsewedy-electric-algeria:dukem-oromia",
-        "brand_slug": "elsewedy-electric-algeria"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "Prolec GE",
-    "url": "https://www.prolec.energy/",
-    "slug": "prolec-ge",
-    "siteCount": 3,
-    "sites": [
-      {
-        "name": "Prolec GE (GE Vernova)",
-        "city": "Shreveport, LA",
-        "country": "USA",
-        "region": "North America",
-        "url": "https://www.prolec.energy/",
-        "products": [
-          "PT",
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:prolec-ge:shreveport-la",
-        "brand_slug": "prolec-ge"
-      },
-      {
-        "name": "Prolec GE",
-        "city": "Apodaca, Nuevo León",
-        "country": "Mexico",
-        "region": "North America",
-        "url": "https://www.prolec.energy/",
-        "products": [
-          "PT",
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:prolec-ge:apodaca-nuevo-leon",
-        "brand_slug": "prolec-ge"
-      },
-      {
-        "name": "Prolec GE Brasil",
-        "city": "Canoas, RS",
-        "country": "Brazil",
-        "region": "Latin America",
-        "url": "https://www.prolec.energy",
-        "products": [
-          "PT",
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:prolec-ge:canoas-rs",
-        "brand_slug": "prolec-ge"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
-    "brand": "GE Vernova T&D India",
-    "url": "https://www.gevernova.com",
-    "slug": "ge-vernova-tandd-india",
-    "siteCount": 3,
-    "sites": [
-      {
-        "name": "GE Vernova (HVDC transformers)",
-        "city": "Stafford",
-        "country": "United Kingdom",
-        "region": "Europe",
-        "url": "https://www.gevernova.com",
-        "products": [
-          "PT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:ge-vernova-tandd-india:stafford",
-        "brand_slug": "ge-vernova-tandd-india"
-      },
-      {
-        "name": "GE Vernova (Grid Solutions)",
-        "city": "Kocaeli (Gebze)",
-        "country": "Türkiye",
-        "region": "Eurasia",
-        "url": "https://www.gevernova.com",
-        "products": [
-          "PT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:ge-vernova-tandd-india:kocaeli-gebze",
-        "brand_slug": "ge-vernova-tandd-india"
-      },
-      {
-        "name": "GE Vernova T&D India",
-        "city": "Vadodara / Noida",
-        "country": "India",
-        "region": "South Asia",
-        "url": "https://www.gevernova.com",
-        "products": [
-          "PT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:ge-vernova-tandd-india:vadodara-noida",
-        "brand_slug": "ge-vernova-tandd-india"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -2346,6 +2487,55 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:texas-transformers-and-equipment:dallas",
         "brand_slug": "texas-transformers-and-equipment"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Hyosung HICO, Ltd.",
+    "url": "https://www.hyosunghico.com/",
+    "slug": "hyosung-hico-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Hyosung HICO, Ltd.",
+        "city": "Memphis, TN",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://www.hyosunghico.com/",
+        "products": [
+          "PT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:hyosung-hico-ltd:memphis-tn",
+        "brand_slug": "hyosung-hico-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Emerald Transformer",
+    "url": "https://www.emeraldtransformer.com",
+    "slug": "emerald-transformer",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Emerald Transformer",
+        "city": "McKinney, TX",
+        "country": "USA",
+        "region": "North America",
+        "url": "https://www.emeraldtransformer.com",
+        "products": [
+          "PT",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:emerald-transformer:mckinney-tx",
+        "brand_slug": "emerald-transformer"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -10678,32 +10868,6 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Federal Power Transformers LLC",
-    "url": "https://federalpowertransformers.com",
-    "slug": "federal-power-transformers-llc",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Federal Power Transformers LLC",
-        "city": "ICAD-1, Mussafah, Abu Dhabi",
-        "country": "UAE",
-        "region": "Middle East",
-        "url": "https://federalpowertransformers.com",
-        "products": [
-          "PT",
-          "DRY",
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:federal-power-transformers-llc:icad-1-mussafah-abu-dhabi",
-        "brand_slug": "federal-power-transformers-llc"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
     "brand": "Global Transformers & Switchgear (GTS)",
     "url": "https://globaltransformers.com/",
     "slug": "global-transformers-and-switchgear-gts",
@@ -10795,6 +10959,32 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:federal-transformers-company-llc:",
         "brand_slug": "federal-transformers-company-llc"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Federal Power Transformers LLC",
+    "url": "https://federalpowertransformers.com",
+    "slug": "federal-power-transformers-llc",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Federal Power Transformers LLC",
+        "city": "ICAD-1, Mussafah, Abu Dhabi",
+        "country": "GCC",
+        "region": "Middle East",
+        "url": "https://federalpowertransformers.com",
+        "products": [
+          "PT",
+          "DRY",
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:federal-power-transformers-llc:icad-1-mussafah-abu-dhabi",
+        "brand_slug": "federal-power-transformers-llc"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -11893,6 +12083,81 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:matlakse:bloemfontein",
         "brand_slug": "matlakse"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "ArmCoil Afrika",
+    "url": "https://armcoilafrika.co.za/",
+    "slug": "armcoil-afrika",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "ArmCoil Afrika",
+        "city": "Roodepoort",
+        "country": "South Africa",
+        "region": "Africa",
+        "url": "https://armcoilafrika.co.za/",
+        "products": [
+          "DT",
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:armcoil-afrika:roodepoort",
+        "brand_slug": "armcoil-afrika"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "GANELEC",
+    "url": "https://ganelec.co.za",
+    "slug": "ganelec",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "GANELEC",
+        "city": "Johannesburg",
+        "country": "South Africa",
+        "region": "Africa",
+        "url": "https://ganelec.co.za",
+        "products": [
+          "PT",
+          "DT",
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:ganelec:johannesburg",
+        "brand_slug": "ganelec"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Transformer Manufacturers (Pty) Ltd",
+    "url": "https://transformerman.com",
+    "slug": "transformer-manufacturers-pty-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Transformer Manufacturers (Pty) Ltd",
+        "city": "Germiston",
+        "country": "South Africa",
+        "region": "Africa",
+        "url": "https://transformerman.com",
+        "products": [
+          "DT"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:transformer-manufacturers-pty-ltd:germiston",
+        "brand_slug": "transformer-manufacturers-pty-ltd"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -14584,30 +14849,6 @@
     "lastVerified": "2026-08-28"
   },
   {
-    "brand": "Sandas & Co",
-    "url": "https://sandasindia.com/",
-    "slug": "sandas-and-co",
-    "siteCount": 1,
-    "sites": [
-      {
-        "name": "Sandas & Co",
-        "city": "Kolkata",
-        "country": "India",
-        "region": "South Asia",
-        "url": "https://sandasindia.com/",
-        "products": [
-          "DT"
-        ],
-        "status": "UNCLEAR",
-        "source": "TransformerPath census (site list; status unclassified)",
-        "facility_id": "fac:sandas-and-co:kolkata",
-        "brand_slug": "sandas-and-co"
-      }
-    ],
-    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
-    "lastVerified": "2026-08-28"
-  },
-  {
     "brand": "Savio Transformers",
     "url": "https://www.saviotransformers.com",
     "slug": "savio-transformers",
@@ -17191,6 +17432,32 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:pvj-power-solutions-pvt-ltd:nalagarh",
         "brand_slug": "pvj-power-solutions-pvt-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Modern Transformers Pvt. Ltd.",
+    "url": "https://www.moderntransformers.com",
+    "slug": "modern-transformers-pvt-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Modern Transformers Pvt. Ltd.",
+        "city": "Ghaziabad",
+        "country": "India",
+        "region": "South Asia",
+        "url": "https://www.moderntransformers.com",
+        "products": [
+          "PT",
+          "DT",
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:modern-transformers-pvt-ltd:ghaziabad",
+        "brand_slug": "modern-transformers-pvt-ltd"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
@@ -20786,6 +21053,32 @@
     "lastVerified": "2026-08-28"
   },
   {
+    "brand": "Chongqing Yuhe Electric Power Equipment Co., Ltd.",
+    "url": "https://www.yoheep.com/en/about-us.html",
+    "slug": "chongqing-yuhe-electric-power-equipment-co-ltd",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Chongqing Yuhe Electric Power Equipment Co., Ltd.",
+        "city": "Fuling District, Chongqing",
+        "country": "China",
+        "region": "East Asia",
+        "url": "https://www.yoheep.com/en/about-us.html",
+        "products": [
+          "PT",
+          "DT",
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:chongqing-yuhe-electric-power-equipment-co-ltd:fuling-district-chongqing",
+        "brand_slug": "chongqing-yuhe-electric-power-equipment-co-ltd"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
     "brand": "Aichi Electric Co., Ltd.",
     "url": "https://www.aichidenki.jp/",
     "slug": "aichi-electric-co-ltd",
@@ -23611,6 +23904,32 @@
         "source": "TransformerPath census (site list; status unclassified)",
         "facility_id": "fac:orion-transformers-and-electrics:",
         "brand_slug": "orion-transformers-and-electrics"
+      }
+    ],
+    "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",
+    "lastVerified": "2026-08-28"
+  },
+  {
+    "brand": "Nile Transformers",
+    "url": "https://niletransformers.com/",
+    "slug": "nile-transformers",
+    "siteCount": 1,
+    "sites": [
+      {
+        "name": "Nile Transformers",
+        "city": "Jinja",
+        "country": "Uganda",
+        "region": "Africa",
+        "url": "https://niletransformers.com/",
+        "products": [
+          "PT",
+          "DT",
+          "DRY"
+        ],
+        "status": "UNCLEAR",
+        "source": "TransformerPath census (site list; status unclassified)",
+        "facility_id": "fac:nile-transformers:jinja",
+        "brand_slug": "nile-transformers"
       }
     ],
     "source": "TransformerPath census (grouped by shared official website; sites verified where independent source exists)",

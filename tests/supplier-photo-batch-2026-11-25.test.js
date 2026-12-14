@@ -12,7 +12,7 @@ const json = path => JSON.parse(fs.readFileSync(path, 'utf8'));
 const direct = json('data/directory-batch-manifest.json').direct_profile_links;
 const data = json('data/accessories.json').suppliers;
 const indexed = json('data/directory-index.json').companies;
-const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText('.');
 const client = fs.readFileSync('tp-directory.js', 'utf8');
 const profileUrl = vm.runInNewContext(client.slice(client.indexOf('function profileUrl('), client.indexOf('function availabilityMark(')) + '; profileUrl');
 const today = '2026-11-25';

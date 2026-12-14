@@ -6,7 +6,9 @@
  * file flag jobs_rfq_payments is true). Public pages use Payment Links, not
  * this function, and those buttons use the same switch.
  *
- * Body: { product, company_slug?, event_id?, email }
+ * Body: { product, company_slug?, event_id?, component?, email }
+ * company_slug is required for Featured / Verified / bundle, event_id
+ * for Featured Event, and component for Component Sponsor.
  * product is a key of lib/paid-listings PRODUCTS, including the six job and RFQ products.
  *
  * Env (names only — never commit values):
@@ -29,8 +31,7 @@
  */
 'use strict';
 const paid = require('../lib/paid-listings');
-const { checkoutPaused } = require('../lib/checkout-gate');
-const { jobsRfqPaymentsEnabled } = require('../lib/feature-flags');
+const gate = require('../lib/checkout-gate');
 
 const STRIPE_API = 'https://api.stripe.com/v1/checkout/sessions';
 
@@ -74,29 +75,41 @@ exports.handler = async function (event) {
   catch (e) { return json(400, { error: 'invalid json' }); }
 
   const product = String(body.product || '').trim();
-  if (checkoutPaused(product)) return json(409, { configured: false, error: 'checkout_unavailable', message: 'Featured Exhibitor checkout is not available.' });
+  if (gate.checkoutPaused(product)) return json(409, { configured: false, error: 'checkout_unavailable', message: 'Featured Exhibitor checkout is not available.' });
   const spec = paid.PRODUCTS[product];
   if (!spec) return json(400, { error: 'unknown product' });
-  if (paid.JOBS_RFQ_GROUPS && (paid.JOBS_RFQ_GROUPS.jobs.indexOf(product) !== -1 || paid.JOBS_RFQ_GROUPS.rfq.indexOf(product) !== -1 || paid.JOBS_RFQ_GROUPS.supplier.indexOf(product) !== -1)) {
-    if (!jobsRfqPaymentsEnabled()) return json(403, { configured: false, enabled: false, error: 'payments_disabled' });
+  if (!gate.jobsRfqCheckoutOpen(product)) {
+    return json(403, { configured: false, enabled: false, error: 'payments_disabled', message: 'This checkout is not open yet. It is coming soon — email hello@transformerpath.com to register interest.' });
   }
 
   const email = String(body.email || '').trim();
   if (!validEmail(email)) return json(400, { error: 'email required' });
 
-  const companySlug = String(body.company_slug || '').trim();
-  const eventId = String(body.event_id || '').trim();
+  /* Attribution is required per product (see lib/checkout-gate.js) and
+   * rides in Stripe metadata plus client_reference_id. Verified slugs
+   * and event ids are also checked against the catalog, as before;
+   * Featured / bundle slugs are format-checked only, because labs,
+   * machinery, services, and components listings are not all in the
+   * manufacturer catalog. */
+  const attribution = gate.validateAttribution(product, {
+    slug: body.company_slug || body.slug,
+    event: body.event_id || body.event,
+    component: body.component
+  });
+  if (!attribution.ok) return json(400, { error: attribution.error, field: attribution.field });
+
+  const companySlug = attribution.field === 'company_slug' ? attribution.value
+    : gate.cleanSlug(body.company_slug || body.slug);
+  const eventId = attribution.field === 'event_id' ? attribution.value
+    : gate.cleanSlug(body.event_id || body.event);
   const component = paid.normalizeComponent(body.component);
 
-  if (product === 'verified_manufacturer') {
-    if (!companySlug) return json(400, { error: 'company_slug required' });
-    if (!paid.knownCompanySlug(companySlug)) return json(400, { error: 'unknown slug' });
+  if (product === 'verified_manufacturer' && !paid.knownCompanySlug(companySlug)) {
+    return json(400, { error: 'unknown slug' });
   }
-  if (product === 'featured_event' || product === 'featured_exhibitor') {
-    if (!eventId) return json(400, { error: 'event_id required' });
-    if (!paid.knownEventId(eventId)) return json(400, { error: 'unknown event' });
+  if ((product === 'featured_event' || product === 'featured_exhibitor') && !paid.knownEventId(eventId)) {
+    return json(400, { error: 'unknown event' });
   }
-  if (product === 'component_sponsor' && !component) return json(400, { error: 'component required' });
 
   const missing = missingConfig(product);
   if (missing.length) return json(503, { configured: false, missing: missing });
@@ -120,6 +133,7 @@ exports.handler = async function (event) {
   if (companySlug) form.set('metadata[company_slug]', companySlug);
   if (eventId) form.set('metadata[event_id]', eventId);
   if (component) form.set('metadata[component]', component);
+  if (attribution.value) form.set('client_reference_id', attribution.value);
 
   let res;
   try {

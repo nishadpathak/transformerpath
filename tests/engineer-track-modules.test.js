@@ -28,7 +28,7 @@ const modules = [1, 2, 3, 4].map(function (n) {
 const track = fs.readFileSync(path.join(root, 'engineer-track.html'), 'utf8');
 const learn = fs.readFileSync(path.join(root, 'learn.html'), 'utf8');
 const dist = fs.readFileSync(path.join(root, 'build-dist.js'), 'utf8');
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText(root);
 const dirs = dist.match(/const DIRS = \[([\s\S]*?)\];/);
 check('publish copies the engineer-track directory', !!(dirs && dirs[1].indexOf("'engineer-track'") !== -1));
 

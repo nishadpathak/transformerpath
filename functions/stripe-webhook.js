@@ -40,7 +40,7 @@ const { sendKind } = require('./lib/verified-mail');
 const flow = require('../lib/verified-flow');
 const paidListings = require('../lib/paid-listings');
 const digitalProducts = require('../lib/digital-products');
-const { listingProduct, companySlugFromReference, componentFromSession } = paidListings;
+const { listingProduct, companySlugFromReference, componentFromSession, normalizeComponent } = paidListings;
 const { classifyCourse } = require('../lib/course-payment');
 
 const PAID_LISTING_PRODUCTS = {
@@ -155,12 +155,18 @@ function paidListingRow(session) {
   const product = paidListingProduct(session);
   let companySlug = meta.company_slug || null;
   const reference = companySlugFromReference(session.client_reference_id);
-  if (!companySlug && reference && product !== 'featured_event' && product !== 'featured_exhibitor') {
+  if (!companySlug && reference && product !== 'featured_event' && product !== 'featured_exhibitor' && product !== 'component_sponsor') {
     companySlug = reference;
   }
   let eventId = meta.event_id || null;
   if (!eventId && reference && (product === 'featured_event' || product === 'featured_exhibitor')) {
     eventId = reference;
+  }
+  /* A Component Sponsor Payment Link fallback carries the component in
+   * client_reference_id; it is not a company slug. */
+  let component = componentFromSession(session);
+  if (!component && product === 'component_sponsor' && reference) {
+    component = normalizeComponent(reference);
   }
   return {
     session_id: session.id,
@@ -172,7 +178,7 @@ function paidListingRow(session) {
     currency: session.currency || null,
     livemode: session.livemode === true,
     status: 'paid_pending_verification',
-    component: componentFromSession(session),
+    component: component,
     created_at: isoNow()
   };
 }

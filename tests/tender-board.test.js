@@ -7,7 +7,7 @@
 const fs = require('fs');
 const { validateNotice } = require('../lib/tender-notices');
 const { isOfficialProcurementUrl, isAggregatorUrl } = require('../lib/tender-sources');
-const { TENDER_PARTNER_URL } = require('../lib/tender-partner');
+const savedSearches = require('../lib/tender-saved-searches');
 
 let failed = 0;
 function check(label, pass, detail) {
@@ -47,7 +47,13 @@ for (const n of northCarolina) {
 }
 check('product and region filters exist', html.indexOf('id="productFilter"') >= 0 && html.indexOf('id="regionFilter"') >= 0);
 check('expired view is hidden by default', /id="expiredView" hidden/.test(html));
-check('alert CTA uses the partner constant', html.indexOf('data-tender-cta="1"') >= 0 && html.indexOf('href="' + TENDER_PARTNER_URL + '"') >= 0);
+const savedStart = html.indexOf('id="tp-saved-searches"');
+const savedEnd = html.indexOf('<div class="t-stats"');
+const saved = savedStart >= 0 && savedEnd > savedStart ? html.slice(savedStart, savedEnd) : '';
+check('saved searches replace the contact alert fallback', saved.indexOf('data-tender-cta="1"') >= 0 && saved.indexOf('Saved tender searches') >= 0 && saved.indexOf('href="/contact.html"') === -1 && saved.indexOf(savedSearches.ALERT_ENDPOINT) === -1);
+check('contextual tenders CSV call to action stays', html.indexOf('class="tender-csv-cta"') >= 0 && html.indexOf('Tenders CSV — $99') >= 0 && html.indexOf('href="/data.html"') >= 0);
+check('voltage or MVA class filter is on the board', html.indexOf('id="classFilter"') >= 0 && html.indexOf('500 kV and above') >= 0);
+check('saved searches use the browser script', html.indexOf('/lib/tender-saved-searches.js') >= 0 && html.indexOf('TP_TENDER_SEARCHES.mount') >= 0 && html.indexOf('params.get("class")') >= 0);
 check('listing does not mark the internal CTA as sponsored', html.indexOf('rel="sponsored') === -1);
 check('listing does not name an aggregator', /tendersontime/i.test(html) === false);
 check('expired empty state follows the filters', html.indexOf('toggleEmpty("expiredEmpty",expView,name==="expired")') >= 0);

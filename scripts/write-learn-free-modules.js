@@ -54,9 +54,30 @@ const COURSES = [
     lead: 'How a transformer works: mutual induction, the induced-voltage equation, ideal and real behaviour, and the rating inputs that drive the later modules.',
     body: [
       p('A transformer moves power between two circuits by a changing magnetic field. It does not create energy, and it does not, in the ideal picture, change frequency. Two or more windings share a core. Alternating current in one winding produces alternating flux. That flux links the other winding and induces a voltage. The course that follows this module is the design sequence: core, windings, insulation, cooling, losses, and the tests that show whether the finished unit matches the rating. This module is only the behaviour those later choices have to serve.'),
+      h2('What you will learn'),
+      ul([
+        'Explain how changing magnetic flux induces voltage in both windings.',
+        'Derive the 4.44 factor for sinusoidal flux and calculate an induced RMS winding voltage.',
+        'Distinguish induced winding voltage from measured terminal voltage and identify when the sinusoidal formula does not apply.'
+      ]),
       h2('Mutual induction, stated without a design'),
       p('The primary winding is the one that receives power from the source. The secondary is the one that delivers power to the load. Those names describe the direction of power in a two-winding unit. They are not a statement that one winding is always the high-voltage winding. A generator step-up transformer takes a lower voltage from the machine and delivers a higher voltage to the line. The induced voltage in a winding is set by how fast the flux changes and by how many turns link that flux.'),
-      p('For a sinusoidal flux, the root-mean-square voltage induced in a winding is written E = 4.44 · f · N · B · A. Here f is frequency in hertz, N is the number of turns, B is the peak flux density, and A is the net core area that carries the flux. The factor 4.44 is the root-mean-square value of a sine wave’s derivative, √2 · π, rounded. It is not a tolerance, and it is not a value taken from a purchaser’s specification. If the applied voltage is not sinusoidal, the flux is not sinusoidal either, and the 4.44 factor does not apply as written. Saturation is a different matter. With a near-sinusoidal supply voltage the flux stays near-sinusoidal, because the voltage sets the flux. What becomes highly distorted is the magnetising current.'),
+      h2('Where the 4.44 comes from'),
+      p('For sinusoidal linked flux, write Φ(t) = Φ<sub>peak</sub> sin(2πft), where f is the frequency in hertz and Φ<sub>peak</sub> is peak flux in webers. Faraday’s law gives the instantaneous voltage e(t) = −N · dΦ/dt for a winding whose N turns link that flux. The minus sign gives the polarity for the chosen reference direction; it does not affect the RMS magnitude.'),
+      '<ol id="emf-derivation">\n' +
+      '<li><strong>Differentiate:</strong> the induced voltage is a cosine with peak magnitude 2πfNΦ<sub>peak</sub>.</li>\n' +
+      '<li><strong>Convert the voltage, not the flux, to RMS:</strong> divide that peak voltage by √2.</li>\n' +
+      '<li><strong>Collect the constants:</strong> 2π/√2 = √2π ≈ 4.44288. So E<sub>RMS</sub> ≈ 4.44 · f · N · Φ<sub>peak</sub>. When Φ<sub>peak</sub> = B<sub>peak</sub> · A, use peak flux density B<sub>peak</sub> in teslas and effective net core area A in square metres.</li>\n</ol>\n',
+      p('This is an induced winding voltage, not a guaranteed terminal voltage under load. Faraday’s law still applies to a distorted flux waveform, but its derivative is not a single sinusoid; use the RMS of the actual induced waveform rather than the 4.44 shortcut. In a real transformer, a nearly sinusoidal induced voltage can coexist with a distorted magnetising current, particularly near saturation.'),
+      p('Derivation reference: <a href="https://pages.mtu.edu/~avsergue/EET3390/Lectures/CHAPTER4.pdf#page=15">Michigan Technological University, Distribution Transformers, “The Universal EMF equation” (PDF)</a>.'),
+      h2('Worked example: two windings, one flux'),
+      p('In a fictional single-phase teaching example, two windings with 120 and 30 turns link the same sinusoidal flux. Let the frequency be 50 Hz, the peak flux density 1.0 T and the effective core area 0.004 m². The peak flux is 1.0 × 0.004 = 0.004 Wb.'),
+      ul([
+        '<strong>120-turn winding:</strong> 4.44 × 50 × 120 × 0.004 ≈ <strong>106.6 V RMS</strong>.',
+        '<strong>30-turn winding:</strong> 4.44 × 50 × 30 × 0.004 ≈ <strong>26.6 V RMS</strong>.',
+        '<strong>Check:</strong> the ratio before rounding is 4:1, the same as the turns ratio when both windings link the same flux.'
+      ]),
+      p('These are induced voltages for a stipulated flux. The example does not size a core, predict a loaded terminal voltage, or qualify a transformer for service.'),
       p('An ideal transformer has no resistance, no leakage flux, and no magnetising current. Under that fiction the voltage ratio equals the turns ratio, and the currents are in the inverse ratio, so the power in equals the power out. A real transformer spends some of the voltage on winding resistance and on leakage reactance. It draws a magnetising current even with the secondary open. The core dissipates no-load loss as heat. Those four departures are why a nameplate rating is not the same thing as the ideal equation, and why a later module has to size copper, steel, and cooling instead of stopping at the turns ratio.'),
       h2('The rating inputs this course keeps in view'),
       p('Four inputs drive everything downstream. Rated power, in kilovolt-amperes, is the continuous throughput the cooling on the nameplate can support at rated voltage and rated frequency. It is not a measure of efficiency, and it is not a short-circuit rating. The voltage ratio states the rated voltages of the windings. Frequency is part of the rating because flux depends on voltage, frequency, and turns together. A unit wound and tested at one frequency is not automatically rated at the other. Phases fix whether the currents and voltages in the equation are line quantities or winding quantities. On a three-phase unit, line current and winding current differ when the winding is connected in delta, and line voltage and winding voltage differ when it is connected in star.'),
@@ -67,7 +88,12 @@ const COURSES = [
         'The ideal turns ratio is the start of a design, not the guarantee. Resistance, leakage, magnetising current, and core loss are still to come.',
         'Line and winding quantities are not interchangeable. The connection decides which voltage and which current the conductor sees.'
       ]),
-      p('Later modules size the core, the windings, the insulation, and the cooling, and they work a numerical example. Those pages stay on the paid plan. Nothing in this module is a design you can issue, and nothing in it replaces the edition named in the contract.')
+      h2('Quick quiz: check your understanding'),
+      p('Try each question before opening the answer. No sign-in or score is required.'),
+      '<ol id="design-module-1-quiz">\n' +
+      '<li><p>Why do you divide by √2 in the derivation?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>It converts the peak induced voltage of a sinusoid to RMS. The flux in the formula remains a peak flux.</p></details></li>\n' +
+      '<li><p>A third winding has 60 turns in the example. What voltage does it have if it links the same flux?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>4.44 × 50 × 60 × 0.004 = 53.28, or about 53.3 V RMS. That is half the induced voltage of the 120-turn winding.</p></details></li>\n' +
+      '<li><p>Can you use 4.44 unchanged if the linked flux is not sinusoidal?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>No. Use Faraday’s law and take the RMS of the voltage waveform it gives. The 4.44 factor comes from the sinusoidal case.</p></details></li>\n</ol>\n'
     ].join('')
   },
   {
@@ -558,8 +584,9 @@ const COURSES = [
 ];
 
 const DESIGN_CONTINUE = '<section class="guide-card" aria-labelledby="design-continue-title">\n' +
-  '<h2 id="design-continue-title" style="margin-top:0">Keep learning for free</h2>\n' +
-  '<p>Build on this lesson with <a href="/learn/volume-0/module-1/">Magnetic circuit basics</a>, or go back to the <a href="/learn.html#design-curriculum">design curriculum</a> to see the full sequence.</p>\n' +
+  '<h2 id="design-continue-title" style="margin-top:0">Next in the design course</h2>\n' +
+  '<p><a href="/learn.html#design-chapter-2">Preview Chapter 2: Classification &amp; Specification</a>. It moves from voltage and flux to the transformer type, cooling class and specification. The preview is free; the full course remains on the Learning plan.</p>\n' +
+  '<p>For more free practice first, read <a href="/learn/volume-0/module-1/">Magnetic circuit basics</a>, or see the full <a href="/learn.html#design-curriculum">design curriculum</a>.</p>\n' +
   '</section>\n';
 
 function pageHtml(course, header, footer) {

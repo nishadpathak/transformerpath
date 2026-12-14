@@ -40,6 +40,7 @@ const { stampHtml } = require('./adsense-inject');
 const { ensureLegalFooter } = require('./lib/legal-footer');
 const { ensureSiteX, chromeGaps } = require('./lib/site-x');
 const { ensureSkipTarget } = require('./lib/skip-target');
+const { ensureAnalytics } = require('./lib/analytics-stamp');
 const { rootAbsoluteAssets } = require('./lib/shadow-asset-paths');
 
 const DIST = 'dist';
@@ -53,14 +54,15 @@ const DIST = 'dist';
 // Whole directories copied verbatim — served content only.
 const DIRS = [
   'accessories', 'applications', 'admin', 'approved-vendors', 'books', 'brand', 'case-studies', 'checkout', 'claim-listing', 'tools', 'engineer-track', 'epc', 'guides', 'learn', 'laboratories', 'logistics', 'education', 'monitoring', 'recycling', 'services', 'rental-emergency', 'jobs',
-  'components', 'directory', 'events', 'grids', 'knowledge', 'machinery', 'manufacturers',
+  'components', 'directory', 'events', 'grids', 'intel', 'knowledge', 'machinery', 'manufacturers',
   'markets', 'materials', 'media', 'projects', 'buy-early', 'spare-capacity', 'lead-times', 'bottlenecks', 'factory-capacity', 'commissioning-jobs', 'templates', 'tenders', 'topics', 'utilities',
   'viz', 'vendor',
 ];
 
 // Individual files from directories that are NOT wholly public.
 const FILES_FROM_MIXED_DIRS = [
-  'lib/event-search.js',        // loaded by search.html; the rest of lib/ is build-time
+  'lib/event-search.js',        // event search resolution for search.html
+  'lib/event-calendar-cards.js', // shared Events page grouping and location labels
   'lib/job-board.js',           // jobs page and the review queue; rules, not a data file
   'lib/rfq-leads.js',           // RFQ consent, redaction, and the 5-supplier cap
   'lib/rfq-board.js',           // public reply columns, stage, and record kind
@@ -70,8 +72,11 @@ const FILES_FROM_MIXED_DIRS = [
   'lib/supplier-passport.js',   // Passport form, off unless the flag is on
   'lib/component-availability.js', // Availability listings, off unless the flag is on
   'lib/saved-design.js',        // calculator save/open snapshot helper
+  'lib/tender-saved-searches.js', // tender board saved searches and portal alert signup
   'lib/dga-interpret.js',       // free DGA interpreter; the PDF is built in the function
   'lib/eu-core-duty.js',        // duty checker: EU incorporated-core safeguard estimate
+  'lib/bid-evaluator.js',       // quote evaluator: price plus buyer loss rates
+  'lib/order-by-date.js',       // order planner: published lead times only
   'lib/commissioning-jobs.js',  // HV/MV board filter; payment does not publish a row
   'lib/learning-catalog.js',    // Skills Passport and engineer-track progress catalog
   'js/tp-grid-calc.js',         // Grid Lab formulas; js/ is not copied wholesale
@@ -243,7 +248,7 @@ for (const f of PUBLIC_PDFS) {
 
 // Partial sitemaps exist only after the URL or byte cap in lib/sitemap-split.js.
 for (const f of fs.readdirSync('.')) {
-  if (/^sitemap-\d+\.xml$/.test(f)) { copyFile(f, f); count++; }
+  if (/^sitemap-[a-z0-9-]+\.xml$/.test(f)) { copyFile(f, f); count++; }
 }
 
 // 3. Public directories. data/ is NOT copied wholesale — only JSON files
@@ -322,7 +327,7 @@ let stampErrors = 0;
     catch (err) { console.error('  ! unreadable ' + rel); stampErrors++; continue; }
     let next;
     try {
-      next = ensureSkipTarget(ensureSiteX(ensureLegalFooter(stampHtml(html, rel))));
+      next = ensureAnalytics(ensureSkipTarget(ensureSiteX(ensureLegalFooter(stampHtml(html, rel)))), rel);
       // Netlify also serves published root files at /name/, even without an
       // explicit rewrite or sibling directory. Their links still belong to
       // the site root. Preserve intentional local links in real subdirectories.

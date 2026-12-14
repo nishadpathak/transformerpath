@@ -201,7 +201,7 @@ function seed() {
   const urls = new Set();
   const sm = path.join(DIST, 'sitemap.xml');
   if (fs.existsSync(sm)) {
-    const xml = fs.readFileSync(sm, 'utf8');
+    const xml = require('../lib/sitemap-read').readSitemapText(DIST);
     const locs = xml.match(/<loc>([^<]+)<\/loc>/g) || [];
     locs.forEach(function (row) {
       const loc = row.replace(/<\/?loc>/g, '');
@@ -228,9 +228,9 @@ async function main() {
   const redirects = [];
   const summary = { crawled: 0, ok: 0, redirects: 0, missing: 0, chains: 0, canonical: 0, noindexInSitemap: 0 };
   const sitemap = new Set(queue.filter(function (u) {
-    return compiled.every(function (item) { return item.rule.from !== u; }) || fs.existsSync(path.join(DIST, 'sitemap.xml')) && fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8').indexOf(HOST + u) !== -1;
+    return compiled.every(function (item) { return item.rule.from !== u; }) || fs.existsSync(path.join(DIST, 'sitemap.xml')) && require('../lib/sitemap-read').readSitemapText(DIST).indexOf(HOST + u) !== -1;
   }));
-  const smText = fs.existsSync(path.join(DIST, 'sitemap.xml')) ? fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8') : '';
+  const smText = fs.existsSync(path.join(DIST, 'sitemap.xml')) ? require('../lib/sitemap-read').readSitemapText(DIST) : '';
   while (queue.length) {
     const urlPath = queue.shift();
     if (seen.has(urlPath)) continue;

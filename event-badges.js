@@ -265,7 +265,7 @@
       live.forEach(function (item) {
         html += liveBadge(item.event, pastYears, now);
         if (item.stand) {
-          html += '<span class="event-stand" data-event-stand="' + esc(item.event.slug) + '">Stand ' + esc(item.stand) + '</span>';
+          html += ' <span class="event-stand" data-event-stand="' + esc(item.event.slug) + '">Stand ' + esc(item.stand) + '</span>';
         }
       });
       if (past.length) html += historyBadge(past[0].event, pastYears, live.length === 1 ? live[0].event : null);

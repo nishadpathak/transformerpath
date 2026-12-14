@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="Learn Transformer Design — Course Matched to the Books | TransformerPath">
 <meta name="twitter:description" content="Learn transformer design, operations, diagnostics, manufacturing and HVDC — the 26-chapter design course plus a book-matched series path (Volumes 0–22, all coming soon).">
 <meta name="twitter:image" content="https://transformerpath.com/brand/og-image.png">
-<link rel="stylesheet" href="/style.css?v=15">
+<link rel="stylesheet" href="/style.css?v=16">
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><link rel="icon" href="/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
@@ -88,6 +88,11 @@
 .price-side .learn-buy { display:flex; width:100%; margin-top:8px; white-space:normal; text-align:center; }
 .learn-team-buy { flex:1 1 16rem; min-width:0; white-space:normal; text-align:center; }
 @media (max-width:720px){ .price-side { flex-basis:100%; } }
+.yearend-2026{background:var(--card);color:var(--ink);border-bottom:1px solid var(--border);border-top:3px solid var(--amber)}
+html.yearend-2026-off .yearend-2026{display:none}
+.yearend-2026 p{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:.92rem;line-height:1.4}
+.yearend-2026 a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--amber);color:var(--navy);font-weight:800;text-decoration:none}
+.yearend-2026 a:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0d1b2e">
@@ -95,10 +100,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TransformerPath">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Transformer Design & Construction — Complete Engineering Course", "description": "The TransformerPath course: a 26-chapter design course plus a book-matched path through operations, diagnostics, manufacturing, components, protection, specials, site work, loading, repair, standards, asset management, the engineer handbook and HVDC.", "provider": {"@type": "Organization", "name": "TransformerPath", "url": "https://transformerpath.com/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}, "offers": [{"@type": "Offer", "name": "Learning", "price": "199", "priceCurrency": "USD", "url": "/checkout/?product=learning", "availability": "https://schema.org/InStock", "description": "$199 one-time payment · 12 months access. No auto-renewal. Self-serve only."}, {"@type": "Offer", "name": "Engineering Pro", "price": "599", "priceCurrency": "USD", "url": "/checkout/?product=engineering_pro", "availability": "https://schema.org/InStock", "description": "$599 one-time payment · 12 months access. No auto-renewal. Self-serve only."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Transformer Design & Construction — Complete Engineering Course", "description": "The TransformerPath course: a 26-chapter design course plus a book-matched path through operations, diagnostics, manufacturing, components, protection, specials, site work, loading, repair, standards, asset management, the engineer handbook and HVDC.", "provider": {"@type": "Organization", "name": "TransformerPath", "url": "https://transformerpath.com/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}, "offers": [{"@type": "Offer", "name": "Learning", "price": "199", "priceCurrency": "USD", "url": "/checkout/?product=learning", "availability": "https://schema.org/InStock", "description": "$199 one-time payment · 12 months access. No auto-renewal. Self-serve only."}, {"@type": "Offer", "name": "Engineering Pro", "price": "599", "priceCurrency": "USD", "url": "/checkout/?product=engineering_pro", "availability": "https://schema.org/InStock", "description": "$599 one-time payment · 12 months access. No auto-renewal. Self-serve only."}, {"@type": "Offer", "name": "Engineering Team", "price": "1999", "priceCurrency": "USD", "url": "/checkout/?product=engineering_team", "availability": "https://schema.org/InStock", "description": "$1,999 one-time payment · 12 months access for up to 10 people on one shared access link. No auto-renewal. Self-serve only."}]}</script>
 <script src="/consent.js" defer></script>
-    <link rel="stylesheet" href="/tp-nav.css?v=15">
-  <link rel="stylesheet" href="/tp-feedback.css?v=15">
+    <link rel="stylesheet" href="/tp-nav.css?v=16">
+  <link rel="stylesheet" href="/tp-feedback.css?v=16">
 </head>
 <body>
 
@@ -187,9 +192,35 @@
   </script>
   <script src="/google-auth-config.js" defer></script>
   <script src="/tp-auth.js?v=1" defer></script>
-  <script src="/tp-nav.js?v=8" defer></script>
-  <script src="/tp-pwa.js?v=8" defer></script>
+  <script src="/tp-nav.js?v=9" defer></script>
+  <script src="/tp-pwa.js?v=9" defer></script>
+  <script src="/directory-nav.js?v=1" defer></script>
 </header>
+<script>
+if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.classList.add('yearend-2026-off');
+</script>
+<div class="yearend-2026" role="region" aria-label="Planning notice">
+  <p>Start 2027 ahead: 12 months of TransformerPath Learning from $199. One payment, no auto-renew. <a href="?utm_campaign=yearend2026#learning-plans">See plans</a></p>
+</div>
+<script>
+(function () {
+  var link = document.querySelector('.yearend-2026 a');
+  if (!link) return;
+  link.addEventListener('click', function (event) {
+    var id = (link.getAttribute('href') || '').split('#')[1];
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    var url = new URL(window.location.href);
+    url.searchParams.set('utm_campaign', 'yearend2026');
+    url.hash = id;
+    history.pushState(null, '', url.pathname + url.search + url.hash);
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
+  });
+})();
+</script>
 <main id="main" tabindex="-1">
 <section class="hero learn-hero">
   <div class="container">
@@ -218,6 +249,32 @@
       <p style="margin:12px 0 0">Free static notes, with no account: <a href="/engineer-track/module-1.html">Module 1</a>, <a href="/engineer-track/module-2.html">Module 2</a>, <a href="/engineer-track/module-3.html">Module 3</a>, <a href="/engineer-track/module-4.html">Module 4</a>.</p>
       <p style="margin:8px 0 0"><a href="/engineer-track/module-3.html#seven-diagnostic-tests">Field diagnostics and reporting checklist</a> for liquid-filled transformers. <a href="/engineer-track/module-3.html#field-diagnostics-visuals">Field diagnostics videos and 3D</a>.</p>
     </div>
+
+    <section id="core-path" aria-labelledby="core-path-title" style="margin:0 0 28px">
+      <h2 id="core-path-title">Numbered core path</h2>
+      <p>Six steps through material already on TP Learn. Each step on the path page ends with a short self-check that runs in the browser. Nothing is removed from the curriculum, the free modules, the 3D tools, or the factory, installation, and repair paths.</p>
+      <ol>
+        <li><a href="/learn/core-path/#step-1">How a transformer works</a> — <a href="/learn/design/module-1/">free design lesson</a>, <a href="/learn/volume-0/module-1/">Volume 0</a>, <a href="/learn/volume-1/module-1/">Volume 1</a></li>
+        <li><a href="/learn/core-path/#step-2">Insulation as a system</a> — <a href="/learn/volume-7/module-1/">Volume 7</a>, <a href="/learn/insulation-assembly/">insulation lab</a>, <a href="/learn/on-demand/moisture-in-insulation/">moisture module</a></li>
+        <li><a href="/learn/core-path/#step-3">How the factory builds it</a> — <a href="/learn/factory-path/">Factory Path</a>, <a href="/learn/factory-path/how-factories-build/">drying, winding, and routine tests</a>, <a href="/learn/volume-6/module-1/">Volume 6</a></li>
+        <li><a href="/learn/core-path/#step-4">Factory tests</a> — <a href="/learn/volume-3/module-1/">Volume 3</a>, <a href="/learn/factory-path/fat/">fictional test-report exercise</a></li>
+        <li><a href="/learn/core-path/#step-5">Field evidence and hidden problems</a> — <a href="/learn/volume-4/module-1/">Volume 4</a>, <a href="/learn/volume-5/module-1/">Volume 5</a>, <a href="/engineer-track/module-3.html#field-diagnostics-visuals">field diagnostics videos and 3D</a>, <a href="/learn/on-demand/hidden-problems/">hidden-problems module</a></li>
+        <li><a href="/learn/core-path/#step-6">Site, loading, and the rest of the life</a> — <a href="/learn/volume-13/module-1/">Volume 13</a>, <a href="/learn/volume-14/module-1/">Volume 14</a>, <a href="/learn/volume-15/module-1/">Volume 15</a>, <a href="/learn/installation-path/">Installation Path</a>, <a href="/learn/repair-path/">Repair Path</a></li>
+      </ol>
+      <p><a class="btn btn-amber" href="/learn/core-path/">Open the core path and self-checks</a></p>
+    </section>
+
+    <section id="on-demand-modules" aria-labelledby="on-demand-title" style="margin:0 0 28px">
+      <h2 id="on-demand-title">On-demand modules</h2>
+      <p>Four self-contained readings. Each one is a structured explainer of about six or seven minutes, with a printable summary, a Markdown download, and a self-check that stays in the browser.</p>
+      <ul>
+        <li><a href="/learn/on-demand/moisture-in-insulation/">Moisture in transformer insulation</a></li>
+        <li><a href="/learn/on-demand/cleanliness-contamination/">Cleanliness and contamination control</a></li>
+        <li><a href="/learn/on-demand/thermal-class/">Thermal class and high-temperature insulation</a></li>
+        <li><a href="/learn/on-demand/hidden-problems/">Hidden problems and field failure cases</a></li>
+      </ul>
+      <p><a href="/learn/factory-path/how-factories-build/">How factories build it</a> sits beside the existing Factory Path and covers drying, winding, and routine factory tests. The six practice stations are unchanged.</p>
+    </section>
 
     <!-- Flagship entry points: free labs, 3D explorer and Tools Hub -->
     <div class="hero-cards learn-showcase learn-anchor" id="learning-tools">
@@ -275,15 +332,6 @@
     <!-- Curriculum spotlight (auto-rotates by ISO week). JS fills it only when available. -->
     <div class="featured" id="featured" hidden></div>
 
-    <!-- Series path (volumes in order) -->
-    <div class="section-head" id="series-path" style="margin-bottom:14px"><h2>The book-matched path</h2><p>Volumes 0–22 in series order. Every volume is coming soon — none is on sale yet. Each card is original course copy that points to the matching volume — not a reprint of the book.</p></div>
-    <div id="seriespath" style="margin-bottom:36px">
-      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V0–V2</span> Design</h3><p>Fundamentals, practical distribution design and power transformer design (all coming soon) — beside the 26-chapter design core.</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-0/">📘 Volume 0</a><a href="/books/volume-1/">📘 Volume 1</a><a href="/books/volume-2/">📘 Volume 2</a></div></div>
-      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V3–V5</span> Test, diagnostics, failures</h3><p>Factory testing, diagnostics and forensic investigation of a failed unit (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-3/">📘 Volume 3</a><a href="/books/volume-4/">📘 Volume 4</a><a href="/books/volume-5/">📘 Volume 5</a></div></div>
-      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V6–V10</span> Works, materials, losses, withstand</h3><p>Manufacturing, insulation, components, loss economics and short-circuit strength (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-6/">📘 Volume 6</a></div></div>
-      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V11–V16</span> Network, specials, site, loading, repair, standards</h3><p>Protection, special transformers, site work, loading, repair and quality assurance (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-11/">📘 Volume 11</a></div></div>
-      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V17–V22</span> Fleet, handbook, HVDC, procurement, safety, mobile units</h3><p>Utility asset management, the question-indexed handbook, converters and HVDC, procurement and supply chain, safety and environment, and mobile transformers (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-19/">📘 Volume 19</a><a href="/books/volume-20/">📘 Volume 20</a><a href="/books/volume-21/">📘 Volume 21</a><a href="/books/volume-22/">📘 Volume 22</a></div></div>
-    </div>
     <!-- free-module-index:start -->
 <nav aria-label="Free modules" id="free-modules" style="margin:0 0 28px">
 <h2>Free module 1 of each course</h2>
@@ -316,6 +364,45 @@
 </ul>
 </nav>
 <!-- free-module-index:end -->
+
+    <!-- Email capture: existing Netlify "subscribe" form, segmented by interest.
+         No confirmation email is promised: none is sent for this form. -->
+    <section class="card" id="learn-updates" aria-labelledby="learn-updates-title" style="margin:0 0 28px;padding:22px 24px;border:1px solid var(--border)">
+      <h2 id="learn-updates-title" style="margin:0 0 8px">Get TransformerPath learning updates by email</h2>
+      <p style="color:var(--muted);margin:0 0 14px">Leave your email to hear when new free modules, tools and course material are published. This uses the existing TransformerPath subscribe form, tagged for learning updates. No confirmation email is sent for this form.</p>
+      <form name="subscribe" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="newsletter_signup" id="learnBriefForm">
+        <input type="hidden" name="form-name" value="subscribe">
+        <p hidden><label>Leave empty: <input name="bot-field"></label></p>
+        <input type="hidden" name="name" value="">
+        <input type="hidden" name="company" value="">
+        <input type="hidden" name="interest" value="Learn">
+        <label for="learn-brief-email" style="font-size:.82rem;font-weight:700">Email</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <input id="learn-brief-email" type="email" name="email" required placeholder="you@company.com" autocomplete="email" style="flex:1;min-width:12rem;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+          <button type="submit" class="btn btn-amber" style="cursor:pointer">Sign up for learning updates</button>
+        </div>
+        <p id="learnBriefError" style="display:none;margin:8px 0 0;color:#fecaca;font-size:.82rem">That did not send. Try again, or email <a href="mailto:hello@transformerpath.com" style="color:var(--accent)">hello@transformerpath.com</a>.</p>
+        <p id="learnBriefThanks" style="display:none;margin:8px 0 0;color:#bbf7d0;font-size:.82rem">Thanks &mdash; your email has been recorded for learning updates.</p>
+        <p style="margin:8px 0 0;font-size:.82rem;color:var(--muted)"><a href="/privacy.html" style="color:var(--accent)">Privacy</a></p>
+      </form>
+      <script>
+      (function(){
+        var f=document.getElementById('learnBriefForm'); if(!f) return;
+        f.addEventListener('submit',function(e){
+          e.preventDefault();
+          if(!f.checkValidity()){ f.reportValidity(); return; }
+          if(window.TP_NOTIFY) window.TP_NOTIFY(f);
+          var btn=f.querySelector('button[type="submit"]');
+          var err=document.getElementById('learnBriefError');
+          if(btn) btn.disabled=true;
+          if(err) err.style.display='none';
+          fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+            .then(function(r){ if(!r.ok) throw new Error('Failed'); if(btn) btn.style.display='none'; document.getElementById('learnBriefThanks').style.display='block'; })
+            .catch(function(){ if(btn) btn.disabled=false; if(err) err.style.display='block'; });
+        });
+      })();
+      </script>
+    </section>
 
     <!-- Curriculum -->
     <div class="section-head learn-anchor" id="design-curriculum" style="margin-bottom:18px">
@@ -354,7 +441,7 @@
     </div>
 
     <!-- Premium: what the paid tiers unlock (Stripe) -->
-    <section class="card learn-anchor" id="learning-plans" aria-labelledby="learn-plans-title" style="margin-bottom:24px;padding:26px 28px;border:2px solid var(--amber)">
+    <section class="card learn-anchor" id="learning-plans" tabindex="-1" aria-labelledby="learn-plans-title" style="margin-bottom:24px;padding:26px 28px;border:2px solid var(--amber)">
       <div style="display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">
         <div style="max-width:60ch">
           <span style="display:inline-block;background:var(--amber);color:var(--navy);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 10px;border-radius:999px;margin-bottom:10px">Premium</span>
@@ -375,12 +462,31 @@
           <div style="font-size:.78rem;font-weight:800;margin-top:12px">Engineering Pro</div>
           <a class="btn btn-amber learn-buy" href="/checkout/?product=engineering_pro" target="_blank" rel="noopener" data-track="learning_checkout_started" data-track-plan="Engineering Pro">$599 one-time payment · 12 months access</a>
           <div style="font-size:.78rem;font-weight:800;margin-top:12px">Engineering Team</div>
-          <p class="tp-soon" style="margin:8px 0 0">$1,999 one-time payment · 12 months access (planned). Not available to purchase. Shared team seats are not included yet.</p>
+          <a class="btn btn-amber learn-buy" href="/checkout/?product=engineering_team" target="_blank" rel="noopener" data-track="learning_checkout_started" data-track-plan="Engineering Team">$1,999 one-time payment · 12 months access</a>
+          <div class="plan-line" style="font-size:.75rem;color:var(--muted);margin-top:8px">Everything in Engineering Pro, for up to 10 people on one shared access link. <a href="/teams.html">Team access details</a></div>
           <div class="plan-line" style="font-size:.75rem;color:var(--muted);margin-top:8px">No auto-renewal · self-serve only</div>
         </div>
       </div>
     </section>
 
+    <!-- PDH Pro affiliate (disclosure before link) -->
+    <section class="card" id="pdh-pro" aria-labelledby="pdh-pro-title-learn" style="margin:0 0 24px;padding:26px 28px;border:1px solid var(--border)">
+      <h2 id="pdh-pro-title-learn" style="margin:0 0 8px">Need PDH hours for PE licence renewal?</h2>
+      <p style="color:var(--muted);margin:0 0 12px">TransformerPath Learn builds transformer engineering knowledge; it is not a continuing-education credit provider. If you also need PDH hours for licence renewal, PDH Pro is one external option for online continuing-education courses.</p>
+      <p style="color:var(--muted);font-size:.88rem;margin:0"><strong>Affiliate disclosure:</strong> the link below is an affiliate link. TransformerPath may earn a commission if you buy through it, at no extra cost to you. See the <a href="/affiliate-disclosure.html">affiliate disclosure</a>.</p>
+      <p style="margin:14px 0"><a href="https://pdh-pro.com?fpr=transformerpath-197f5d" target="_blank" rel="sponsored nofollow noopener" data-track="affiliate_click" data-track-partner="PDH Pro" data-track-context="learn" data-track-sub_id="learn_pdh_pro" data-track-placement="learn" style="display:inline-block;background:var(--amber);color:var(--navy);font-weight:800;padding:12px 22px;border-radius:10px;text-decoration:none">Visit PDH Pro for continuing-education courses &rarr;</a></p>
+      <p style="color:var(--muted);font-size:.88rem;margin:0">TransformerPath does not accredit courses and does not award PDH or PE credit. Whether a course counts toward your licence renewal depends on your licensing board &mdash; acceptance varies by board, so check your board&rsquo;s rules before you buy.</p>
+    </section>
+
+    <!-- Series path (volumes in order) -->
+    <div class="section-head" id="series-path" style="margin-bottom:14px"><h2>The book-matched path</h2><p>Volumes 0–22 in series order. Every volume is coming soon — none is on sale yet. Each card is original course copy that points to the matching volume — not a reprint of the book.</p></div>
+    <div id="seriespath" style="margin-bottom:36px">
+      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V0–V2</span> Design</h3><p>Fundamentals, practical distribution design and power transformer design (all coming soon) — beside the 26-chapter design core.</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-0/">📘 Volume 0</a><a href="/books/volume-1/">📘 Volume 1</a><a href="/books/volume-2/">📘 Volume 2</a></div></div>
+      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V3–V5</span> Test, diagnostics, failures</h3><p>Factory testing, diagnostics and forensic investigation of a failed unit (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-3/">📘 Volume 3</a><a href="/books/volume-4/">📘 Volume 4</a><a href="/books/volume-5/">📘 Volume 5</a></div></div>
+      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V6–V10</span> Works, materials, losses, withstand</h3><p>Manufacturing, insulation, components, loss economics and short-circuit strength (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-6/">📘 Volume 6</a><a href="/books/volume-7/">📘 Volume 7</a><a href="/books/volume-8/">📘 Volume 8</a><a href="/books/volume-9/">📘 Volume 9</a><a href="/books/volume-10/">📘 Volume 10</a></div></div>
+      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V11–V16</span> Network, specials, site, loading, repair, standards</h3><p>Protection, special transformers, site work, loading, repair and quality assurance (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-11/">📘 Volume 11</a><a href="/books/volume-12/">📘 Volume 12</a><a href="/books/volume-13/">📘 Volume 13</a><a href="/books/volume-14/">📘 Volume 14</a><a href="/books/volume-15/">📘 Volume 15</a><a href="/books/volume-16/">📘 Volume 16</a></div></div>
+      <div class="module"><h3><span class="mod-no" style="width:auto;padding:0 8px;border-radius:8px">V17–V22</span> Fleet, handbook, HVDC, procurement, safety, mobile units</h3><p>Utility asset management, the question-indexed handbook, converters and HVDC, procurement and supply chain, safety and environment, and mobile transformers (all coming soon).</p><div class="links"><a href="#free-modules">Free modules</a><a href="/books/volume-17/">📘 Volume 17</a><a href="/books/volume-18/">📘 Volume 18</a><a href="/books/volume-19/">📘 Volume 19</a><a href="/books/volume-20/">📘 Volume 20</a><a href="/books/volume-21/">📘 Volume 21</a><a href="/books/volume-22/">📘 Volume 22</a></div></div>
+    </div>
     <div id="paid-tools" class="card learn-anchor" style="margin:44px 0 18px;padding:28px 26px;text-align:center;border:1px solid var(--border)">
       <h2 style="margin:0 0 8px">Self-test and first-pass sizing</h2>
       <p style="color:var(--muted);margin:0 0 16px">The knowledge check and sizing tool below run in the browser. For a second exercise, try reviewing a fictional factory acceptance test report.</p>
@@ -446,7 +552,7 @@
       q: "1. Under sinusoidal flux excitation, what fundamental constant links Induced EMF (E) to frequency (f), turns (N), flux density (B_m), and core area (A_c)?",
       opts: ["2.22 (π / √2)", "4.44 (√2 · π)", "6.28 (2π)", "1.414 (√2)"],
       ans: 1,
-      exp: "E = 4.44 · f · N · B_m · A_c. The constant 4.44 derives from the RMS value of a sinusoidal derivative (2π / √2 = √2 · π ≈ 4.44288)."
+      exp: "E = 4.44 · f · N · B_m · A_c. Faraday’s law gives a peak induced voltage of 2π · f · N · B_m · A_c for sinusoidal flux. Dividing the peak voltage by √2 gives its RMS value, so 2π / √2 ≈ 4.44."
     },
     {
       q: "2. If a power transformer experiences a through-fault with twice (2×) the rated short-circuit current, how do the radial electromagnetic forces change?",
@@ -628,7 +734,7 @@
   </form>
   <p id="feedbackThanks" style="display:none;color:var(--text);font-size:.86rem;margin:8px 0 0">✓ Thanks — that helps us prioritise.</p>
 </div>
-<script>(function(){var f=document.getElementById('pageFeedback');if(!f)return;var page=f.querySelector('input[name="page"]');if(page)page.value=location.pathname;f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return;}fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(ok).catch(function(){location.href='mailto:hello@transformerpath.com?subject=Feedback: '+encodeURIComponent(location.pathname)+'&body='+encodeURIComponent((f.querySelector('input[name=useful]:checked')||{}).value||'')+'%0A'+encodeURIComponent((f.querySelector('input[name=note]')||{}).value||'');});function ok(){f.style.display='none';var t=document.getElementById('feedbackThanks');if(t)t.style.display='block';}});})();</script>
+<script>(function(){var f=document.getElementById('pageFeedback');if(!f)return;var page=f.querySelector('input[name="page"]');if(page)page.value=location.pathname;f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return;}fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;ok();}).catch(function(){location.href='mailto:hello@transformerpath.com?subject=Feedback: '+encodeURIComponent(location.pathname)+'&body='+encodeURIComponent((f.querySelector('input[name=useful]:checked')||{}).value||'')+'%0A'+encodeURIComponent((f.querySelector('input[name=note]')||{}).value||'');});function ok(){f.style.display='none';var t=document.getElementById('feedbackThanks');if(t)t.style.display='block';}});})();</script>
 </main>
 
 <footer>
@@ -757,9 +863,9 @@ if (seriesEl) {
 }
 </script>
 
-<script src="/analytics.js?v=8" defer></script>
-<script src="/tp-freshness.js?v=8" defer></script>
-<script src="/tp-feedback.js?v=8" defer></script>
+<script src="/analytics.js?v=9" defer></script>
+<script src="/tp-freshness.js?v=9" defer></script>
+<script src="/tp-feedback.js?v=9" defer></script>
 </body>
 </html>
 

@@ -22,10 +22,18 @@ function countStatus(list, statuses) {
   return list.filter(function (row) { return statuses.indexOf(row.status) >= 0; }).length;
 }
 
+/* Open means the deadline had not passed as of the stats build date, not
+   just the stored status (a CLOSING_SOON row can expire between builds). */
+const { isPast, publishedDeadline } = require('../lib/deadline');
+const asOfInstant = new Date(String(stats.updated).slice(0, 10) + 'T00:00:00Z');
+function isOpen(row) {
+  return (row.status === 'OPEN' || row.status === 'CLOSING_SOON') && !isPast(publishedDeadline(row), asOfInstant);
+}
+
 const expected = {
   tenders: tenders.length,
-  openTenders: countStatus(tenders, ['OPEN', 'CLOSING_SOON']),
-  preAward: countStatus(tenders, ['EXPECTED', 'OPEN', 'CLOSING_SOON', 'EVALUATION']),
+  openTenders: tenders.filter(isOpen).length,
+  preAward: tenders.filter(function (row) { return row.status === 'EXPECTED' || row.status === 'EVALUATION' || isOpen(row); }).length,
   tendersPreAward: countStatus(tenders, ['EVALUATION', 'EXPECTED', 'UNDATED']),
   tendersAwarded: countStatus(tenders, ['AWARDED']),
   tendersCountries: new Set(tenders.map(function (row) { return row.country; }).filter(Boolean)).size,
@@ -56,7 +64,7 @@ function pageStat(html, key) {
 
 const pages = {
   'index.html': ['tenders', 'openTenders', 'awards', 'awardsConfirmed'],
-  'directory.html': ['factories', 'capabilities', 'manufacturingCountries', 'indexedEntities'],
+  'directory.html': ['factories', 'capabilities'],
   'tenders.html': ['tenders', 'openTenders', 'tendersPreAward', 'tendersAwarded', 'tendersCountries'],
   'awards.html': ['awards', 'awardsCountries', 'awardsRegions', 'awardsConfirmed']
 };
@@ -71,10 +79,22 @@ Object.keys(pages).forEach(function (file) {
   });
 });
 
+// The full directory and the OEM-only card deliberately have different geography scopes.
+const directoryPage = fs.readFileSync('directory.html', 'utf8');
+const directorySsr = require('../lib/directory-ssr');
+const companies = directory.companies || [];
+const renderedDirectory = directorySsr.directoryRoot(companies, stats);
+const renderedCards = directorySsr.directoryStatsHtml(directoryPage, companies);
+const { countryKey, isCountry } = require('../tp-directory');
+const locations = rows => new Set(rows.map(row => countryKey(row.country)).filter(isCountry)).size;
+check('directory OEM geography matches indexed manufacturer rows', renderedCards.includes('data-directory-stat="manufacturerCountries">' + locations(companies.filter(row => row.kind === 'manufacturer')) + '</span>'));
+check('directory ecosystem geography matches all indexed rows', renderedDirectory.includes('data-directory-stat="countries">' + locations(companies) + '</div>'));
+check('directory indexed entity fallback matches site-stats', renderedDirectory.includes('data-directory-stat="indexedEntities">' + stats.indexedEntities + '</div>'));
+
 const home = fs.readFileSync('index.html', 'utf8');
 const makerLabel = publicCountLabel(stats.manufacturers);
 check('homepage manufacturer copy is the public label', home.indexOf('data-stat="manufacturersPublicLabel">' + makerLabel) >= 0 && home.indexOf('directory of <span data-stat="manufacturersPublicLabel">' + makerLabel + '</span> transformer makers') >= 0, makerLabel);
-check('directory manufacturer headline is the public label', fs.readFileSync('directory.html', 'utf8').indexOf('data-stat="manufacturersPublicLabel">' + makerLabel) >= 0, makerLabel);
+check('directory manufacturer headline is the public label', directoryPage.includes('data-directory-stat="manufacturers">' + makerLabel + '</div>') && renderedDirectory.includes('data-directory-stat="manufacturers">' + makerLabel + '</div>'), makerLabel);
 if (stats.manufacturers !== 906) {
   check('homepage manufacturer fallback is not the stale 906', !/data-stat="manufacturers(?:PublicLabel)?">\s*906\b/.test(home));
 }

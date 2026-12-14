@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-/* Fail if the owner name is in tracked text, or if public HTML
- * still offers a personal service. Binary files (NUL bytes) are skipped.
- * github.com owner-repo URLs are the only allowed exception.
+/* Fail if the owner name is in tracked text, in a tracked or dist
+ * filename, or in binary metadata (e.g. PDF Creator/Author strings),
+ * or if public HTML still offers a personal service. There are no
+ * exceptions: owner-repo URLs must not appear on public surfaces either.
  *
  * Run: node scripts/check-no-owner-name.js
  */
@@ -12,16 +13,11 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const nameRe = new RegExp('\\b' + 'nis' + 'had' + '\\b|' + 'pat' + 'hak' + '|\\b' + 'nm' + 'p' + '\\b', 'i');
-const allowRe = new RegExp('https?://github\\.com/' + 'nis' + 'had' + 'pat' + 'hak' + '\\b[^\\s)\"\'<>]*', 'gi');
 const phraseRe = new RegExp(
   ['web' + 'inar', 'consult' + 'ing', 'master' + 'class', 'onboarding ' + 'session', 'capstone ' + 'review'].join('|'),
   'i'
 );
 const skipPhrase = new Set(['tests', 'docs', 'node_modules', '.git', 'transformerpath', 'archive', '_private', 'functions']);
-
-function stripAllowed(text) {
-  return text.replace(allowRe, ' ');
-}
 
 function maskAbsoluteUrls(text) {
   return text.replace(/https?:\/\/[^\s"'<>]+/gi, function (url) {
@@ -115,7 +111,7 @@ function stripExhibitorQuotations(text) {
 }
 
 function scanText(rel, text) {
-  const scrubbed = stripAllowed(text);
+  const scrubbed = text;
   const nameHit = nameRe.exec(scrubbed);
   nameRe.lastIndex = 0;
   if (nameHit) report(rel, scrubbed, nameHit.index, 'owner name');
@@ -131,11 +127,22 @@ function scanText(rel, text) {
 }
 
 function scanFile(file) {
+  const rel = relOf(file);
+  /* Filenames are public URLs once published; the name must not be in one. */
+  if (nameRe.test(rel)) { nameRe.lastIndex = 0; problems.push(rel + ' owner name in filename'); }
+  nameRe.lastIndex = 0;
   let buf;
   try { buf = fs.readFileSync(file); }
   catch (e) { return; }
-  if (buf.includes(0)) return;
-  scanText(relOf(file), buf.toString('utf8'));
+  if (buf.includes(0)) {
+    /* Binary (PDF/image): still fail on the name in embedded metadata text. */
+    const latin = buf.toString('latin1');
+    /* Full name parts only: initials occur by chance in compressed data. */
+    const hit = new RegExp('nis' + 'had|' + 'pat' + 'hak', 'i').exec(latin);
+    if (hit) problems.push(rel + ' owner name in binary metadata');
+    return;
+  }
+  scanText(rel, buf.toString('utf8'));
 }
 
 function trackedFiles() {

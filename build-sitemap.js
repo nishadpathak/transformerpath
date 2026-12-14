@@ -109,7 +109,10 @@ function writeSitemap() {
       missing.push(r.rel);
       return;
     }
-    unique.push({ rel: r.rel, loc: r.loc, lastmod: lastmod });
+    var top = r.rel.split('/')[0];
+    var section = ['manufacturers','accessories','events','grids','directory','guides','intel'].indexOf(top) !== -1 ? top
+      : (/^intel(-|\.html)/.test(r.rel) ? 'intel' : 'core');
+    unique.push({ rel: r.rel, loc: r.loc, lastmod: lastmod, section: section });
   });
   if (omitted.length) {
     console.log('sitemap omitted ' + omitted.length + ' undated tender pages:');
@@ -128,14 +131,14 @@ function writeSitemap() {
     doc.pages = pages;
     fs.writeFileSync(cachePath, JSON.stringify(doc, null, 2) + '\n');
   }
-  const planned = sitemapSplit.plan(unique);
+  const planned = sitemapSplit.plan(unique, { bySection: true });
   const keep = {};
   planned.files.forEach(function (file) { keep[file.name] = 1; });
   planned.files.forEach(function (file) {
     fs.writeFileSync(path.join(ROOT, file.name), file.xml);
   });
   fs.readdirSync(ROOT).forEach(function (name) {
-    if (/^sitemap-\d+\.xml$/.test(name) && !keep[name]) fs.unlinkSync(path.join(ROOT, name));
+    if (/^sitemap-[a-z0-9-]+\.xml$/.test(name) && !keep[name]) fs.unlinkSync(path.join(ROOT, name));
   });
   const distinct = {};
   unique.forEach(function (r) { distinct[r.lastmod] = 1; });

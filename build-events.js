@@ -25,6 +25,7 @@ const eventSeo = require('./lib/event-seo');
 const stepLocale = require('./lib/step-locale');
 const { applyEventVisitorSpotlight } = require('./lib/event-visitor-spotlight');
 const enlit = require('./lib/event-enlit-registration');
+const organic = require('./lib/event-organic-spotlights');
 const epFloor = require('./lib/ep-shanghai-floor');
 const PAID_LISTINGS = paidListings.load();
 
@@ -412,7 +413,7 @@ Object.keys(groups).forEach((slug) => {
     }
     writePage('events/' + ev.id + '/index.html', shell(
       eventSeo.eventProfileTitle(ev),
-      ev.description || ev.name,
+      eventSeo.editionMetaDescription(ev),
       edUrl,
       edBody,
       ldScript(edUrl, edCrumbs, eventInput),
@@ -433,8 +434,9 @@ Object.keys(groups).forEach((slug) => {
 const confirmedUpcoming = ALL.filter((ev) => allowsCalendar(ev) && ev.end >= TODAY);
 if (!SERIES_FILTER.length) {
 const eventsHub = fs.readFileSync('events.html', 'utf8');
-const eventsSpotlight = enlit.applyEnlitRegistration(
-  applyEventVisitorSpotlight(eventsHub, byId['ep-shanghai-2026']), byId['enlit-europe-2027'], TODAY);
+const eventsSpotlight = organic.applyOrganicSpotlights(
+  applyEventVisitorSpotlight(eventsHub, byId['ep-shanghai-2026']),
+  byId['enlit-europe-2027'], byId['step-power-transformers-2027'], TODAY);
 if (eventsSpotlight !== eventsHub) fs.writeFileSync('events.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(eventsSpotlight));
 /* Calendars: CONFIRMED upcoming only. */
 fs.mkdirSync('events/ics', { recursive: true });
@@ -485,6 +487,9 @@ if (fs.existsSync('events')) {
     }
   });
 }
+/* Static index of every indexable series hub and edition: hub cards link
+ * only featured/upcoming editions, leaving the rest orphaned. */
+console.log('events static links:', require('./lib/static-directory-links').inject('events.html', 'events', 'All recorded events and series'));
 }
 
 const noindexSeries = {};

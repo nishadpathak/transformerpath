@@ -51,6 +51,17 @@ function claim(text, source) {
     esc(source.label) + '</a> <time datetime="' + esc(source.date) + '">' + esc(source.display) + '</time>.</p>';
 }
 
+function evidenceTag(kind) {
+  const sourced = kind === 'sourced';
+  return '<span class="evidence-tag ' + (sourced ? 'evidence-sourced' : 'evidence-unknown') + '">' +
+    (sourced ? 'Sourced' : 'Buyer-dependent') + '</span> ';
+}
+
+function checklistHeading() {
+  return '<h2 id="buyer-evidence">Buyer Evidence and Unknowns Checklist</h2>' +
+    '<p>This checklist repeats figures already quoted on these pages and marks what those sources do not confirm. It adds no figure of its own.</p>';
+}
+
 function guides() {
   return '<p>Ordering timelines that public sources state are collected in the <a href="/buy-early/">buying guide</a>. Typical lead times by class and region are on the <a href="/lead-times/">grid lead-time tracker</a>. Mid-tier manufacturers already in the directory are on the <a href="/spare-capacity/">mid-tier list</a>. A dash on that list means no public dated capacity note is on file.</p>';
 }
@@ -76,6 +87,11 @@ const STYLES = [
   '.card-list li{margin:0 0 10px}',
   '.card-list a{display:block;padding:12px 14px;border:1px solid var(--border);border-radius:10px;text-decoration:none}',
   '.tp-component-sponsor a.btn{white-space:normal;max-width:100%;height:auto}',
+  '.evidence-list{list-style:none;padding:0;margin:12px 0 18px}',
+  '.evidence-list li{margin:0 0 10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px}',
+  '.evidence-tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}',
+  '.evidence-sourced{color:#4ade80}',
+  '.evidence-unknown{color:#e8c46a}',
   '@media (max-width:720px){',
   '.c-wrap{padding:20px 14px 64px}',
   '.c-wrap h1{font-size:1.4rem}',
@@ -160,6 +176,21 @@ function hubMain() {
     '<li><a href="/bottlenecks/insulation-pressboard-paper/">Insulation pressboard and paper</a></li>' +
     '<li><a href="/bottlenecks/test-bay-capacity/">Test bay and factory capacity</a></li>' +
     '</ul>' +
+    checklistHeading() +
+    '<h3>Dated and sourced</h3>' +
+    claim(evidenceTag('sourced') + 'The review states that each facility typically has 1 to 2 test beds, that testing can take a week for large power transformers, and that a lack of test beds limits production.', SC) +
+    claim(evidenceTag('sourced') + 'The review says stakeholders reported that it takes 12 to 16 weeks on average to manufacture a large power transformer if all the materials are available, then one week to test and one week to prepare the unit for shipping.', SC) +
+    claim(evidenceTag('sourced') + 'The report says manufacturing facilities have a limited number of build slots, and that a slot can be used for a large power transformer, a smaller transformer, or a core refurbishment.', LPT) +
+    claim(evidenceTag('sourced') + 'The review says high-voltage bushings often have a long lead time of up to five months, citing a 2014 Department of Energy report for that figure, and that industry engagement and literature review indicated only a few domestic bushing suppliers.', SC) +
+    claim(evidenceTag('sourced') + 'The report states that grain-oriented electrical steel, continuously transposed copper wire, and insulating materials have a significant impact on large power transformer availability and price.', LPT) +
+    '<h3>Not confirmed on these pages</h3>' +
+    '<ul class="evidence-list">' +
+    '<li data-evidence="buyer-dependent">' + evidenceTag('unknown') + 'OEM slot confirmation. The dated report states that facilities have a limited number of build slots. These pages do not confirm a slot for a named order.</li>' +
+    '<li data-evidence="buyer-dependent">' + evidenceTag('unknown') + 'Sub-supplier bushing allocation. The bushing explainer quotes the February 2022 lead time and the domestic-supplier note. These pages do not publish an allocation of a bushing to a named transformer order.</li>' +
+    '<li data-evidence="buyer-dependent">' + evidenceTag('unknown') + 'On-load tap changer allocation. The insulation explainer records that the February 2022 review prints stakeholder week counts for tap changers and does not print a pressboard or paper week count. These pages do not quote a tap-changer week count, and they do not publish a sub-supplier allocation to a named order.</li>' +
+    '<li data-evidence="buyer-dependent">' + evidenceTag('unknown') + 'Factory acceptance witness dates. The dated review states one week to test after materials are available, and 1 to 2 test beds at a facility. These pages do not publish a witness date for any unit.</li>' +
+    '<li data-evidence="buyer-dependent">' + evidenceTag('unknown') + 'Type-test validity. These pages do not state whether a type test covers a serial number. That check stays with the buyer and the contract.</li>' +
+    '</ul>' +
     '<h2>Buyer pages</h2>' +
     guides() +
     contact();
@@ -241,6 +272,8 @@ function bushingsMain() {
     claim('The five-month bushing lead time, the count of domestic suppliers as “a few,” and the porcelain sourcing limit are the bushing supply figures the February 2022 review states. It does not publish a later week count for bushings.', SC) +
     '<h2>Buyer mitigations</h2>' +
     claim('The same review says manufacture of a large power transformer takes 12 to 16 weeks on average only if all the materials are available. A bushing lead time of up to five months, as that review states it, sits on the clock before that manufacture interval can start.', SC) +
+    checklistHeading() +
+    '<ul class="evidence-list"><li data-evidence="buyer-dependent">' + evidenceTag('unknown') + 'Sub-supplier bushing allocation. The lead time and the domestic-supplier note above are what the February 2022 review states. These pages do not publish an allocation of a bushing to a named transformer order. The <a href="/bottlenecks/#buyer-evidence">full checklist</a> also covers OEM slots, on-load tap changers, factory-acceptance witness dates, and type-test validity.</li></ul>' +
     guides() +
     directory([
       { href: '/components.html#bushings', label: 'Bushings in the components directory' },

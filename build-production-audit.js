@@ -69,7 +69,7 @@ function main() {
     const smUrl = (s.path.endsWith('/index.html'))
       ? s.path.replace(/index\.html$/, '')
       : s.path;
-    const sitemap = read('sitemap.xml').includes('transformerpath.com/' + smUrl);
+    const sitemap = require('./lib/sitemap-read').readSitemapText('.').includes('transformerpath.com/' + smUrl);
     const hasCanonical = /<link rel="canonical"/.test(html);
     const hasH1 = /<h1[ >]/.test(html);
     // client-experience: is it a mere static shell or does it fetch/drive data?

@@ -241,6 +241,13 @@ function runInline(file, needle, endNeedle) {
   context.window = context;
   context.globalThis = context;
   vm.createContext(context);
+  if (file === 'events.html') {
+    const script = '/lib/event-calendar-cards.js';
+    const html = fs.readFileSync(file, 'utf8');
+    const dependency = html.indexOf('src="' + script + '"');
+    assert.ok(dependency >= 0 && dependency < html.indexOf('const EVENTS'), 'Events loads its shared renderer before the inline script');
+    vm.runInContext(fs.readFileSync(script.slice(1), 'utf8'), context, { filename: script, timeout: 5000 });
+  }
   vm.runInContext(code, context, { filename: file, timeout: 20000 });
   return { elements: dom.elements, context: context };
 }

@@ -121,9 +121,17 @@ function gridPage(g) {
     '.gw-wrap{max-width:960px;margin:0 auto;padding:44px 20px 90px}.gw-wrap h1{font-size:1.9rem;color:var(--ink)}.gw-wrap .lead{color:var(--muted);font-size:1rem;max-width:760px;margin:8px 0 18px}.gw-wrap .evmeta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:var(--muted);margin:6px 0 16px}.gw-wrap .evmeta b{color:var(--text)}.gw-wrap .tpill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.74rem;color:var(--text);margin:3px 4px 3px 0}.gw-wrap h2{font-size:1.2rem;color:var(--ink);margin-top:26px}.gw-wrap .grid-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.92rem}.gw-wrap .grid-row b{color:var(--ink);min-width:170px}.gw-wrap .grid-row .desc{color:var(--muted);font-size:.86rem;flex:1}.gw-wrap .grid-row .kv{color:var(--accent);font-size:.82rem;font-weight:600}.gw-wrap .grid-row a{color:var(--accent);font-size:.8rem;font-weight:600}.gw-wrap .op-updated{display:block;font-size:.75rem;font-weight:600}.gw-wrap ul{padding-left:18px;line-height:1.7}</style></head><body>\n' +
     HEAD + '\n<main class="gw-wrap">' +
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../grids.html" style="color:var(--accent)">Grids</a> › ' + esc(g.region) + ' › ' + esc(g.country) + '</nav>' +
-    '<h1>' + (g.flag || '') + ' ' + esc(g.country) + ' Electrical Grid</h1>' +
+    (g.flag ? '<p aria-hidden="true" style="font-size:1.6rem;margin:0">' + esc(g.flag) + '</p>' : '') +
+    '<h1>' + esc(g.country) + ' Electrical Grid</h1>' +
     '<p class="lead">Reference profile of the ' + esc(g.country) + ' electricity grid — grid frequency, synchronous area, and the main transmission &amp; distribution operators with their operating voltages. Compiled from the TransformerPath worldwide grid census.</p>' +
     '<div class="evmeta"><span><b>Region</b> ' + esc(g.region) + '</span><span><b>Frequency</b> ' + esc(g.freq || '—') + ' Hz</span><span><b>Synchronous area</b> ' + esc(g.sync || '—') + '</span><span><b>Operators</b> ' + g.grids.length + '</span><span><b>' + esc(gridDates.censusLabel(GRID_DATES)) + '</b></span></div>' +
+    '<h2>Transformer context</h2><p class="lead">' + esc(g.country) + ' operates at ' + esc(g.freq || '—') +
+    ' Hz in the ' + esc(g.sync || 'recorded') + ' synchronous area, with ' + g.grids.length +
+    ' operator record' + (g.grids.length === 1 ? '' : 's') + ' in the census' +
+    (makers.length ? ' and ' + makers.length + ' manufacturer' + (makers.length === 1 ? '' : 's') + ' listed in-country' : ' and no in-country manufacturer listed yet') +
+    (projects.length ? '; ' + projects.length + ' transformer-relevant project' + (projects.length === 1 ? ' is' : 's are') + ' recorded below' : '') +
+    '. Operating voltages are shown per operator; a listing here is a reference record, not utility approval or a supply guarantee. ' +
+    'See <a href="../../tenders.html">open tenders</a> and <a href="../../intel.html">Daily Intel</a> for current demand signals.</p>' +
     '<h2>Grid operators</h2>' + operatorRows +
     related +
     '<p style="font-size:.78rem;color:var(--muted);margin-top:16px">' + esc(gridDates.censusLabel(GRID_DATES)) + '. Each operator row shows that operator record\'s own updated date. Operator, voltage and frequency data are as recorded and may change. Report a <a href="mailto:hello@transformerpath.com?subject=Grid%20correction" style="color:var(--accent)">correction</a>.</p>' +

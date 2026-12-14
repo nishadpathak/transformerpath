@@ -10,7 +10,9 @@
 'use strict';
 const fs = require('fs');
 const listingRichness = require('./lib/listing-richness');
+const metaDesc = require('./lib/meta-description');
 const outreach = require('./lib/directory-outreach');
+const paidListings = require('./lib/paid-listings');
 
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const CSSV = (JSON.parse(fs.readFileSync('data/config.json', 'utf8')).assets || {}).css || 14;
@@ -111,13 +113,13 @@ function profileRecord(lab) {
   const extras = require('./lib/stated-profile').extraFacts(lab);
   if (!rec) {
     return '<p>Unclaimed listing. Accreditation is not claimed.</p>' +
-      '<p>' + esc(lab.description || '') + '</p>' +
+      '<p>' + esc(metaDesc.visibleText(lab.description)) + '</p>' +
       (lab.event_note && String(lab.description || '').indexOf(lab.event_note) === -1 ? '<p data-event-note="1">' + esc(lab.event_note) + '</p>' : '') +
       extras +
       '<p>' + loc + web + '</p>';
   }
   let html = '<p>Unclaimed directory listing. The facts below are copied from the company\'s public website. Checked ' + esc(rec.checked || lab.last_verified || '') + '.</p>';
-  html += '<p>' + esc(lab.description || '') + '</p>';
+  html += '<p>' + esc(metaDesc.visibleText(lab.description)) + '</p>';
   if (lab.event_note && String(lab.description || '').indexOf(lab.event_note) === -1) html += '<p data-event-note="1">' + esc(lab.event_note) + '</p>';
   html += extras;
   html += '<p>' + loc + web + '</p>';
@@ -271,6 +273,7 @@ function render() {
 
 .card-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
 </style>
+${paidListings.directorySchemaHtml({ name: 'Transformer Testing Laboratories Directory', url: 'https://transformerpath.com/laboratories.html', description: 'Find transformer test labs by country and capability.', total: LABS.length, items: LABS.map(function (l) { return { name: l.name, url: 'https://transformerpath.com/laboratories/' + labSlug(l) + '/' }; }), crumbs: [{ name: 'Home', url: 'https://transformerpath.com/' }, { name: 'Directory', url: 'https://transformerpath.com/directory.html' }, { name: 'Testing Laboratories' }] })}
 </head>
 <body>
 ${HEAD}
@@ -339,6 +342,7 @@ ${HEAD}
     <p style="color:var(--muted);font-size:.92rem;max-width:640px;margin:0 auto 16px">TransformerPath assists utilities, grid operators and OEMs in coordinating type-testing slots, specialized impulse testing, and short-circuit withstand verification with independent accredited laboratories.</p>
     <a href="rfq.html?type=testing" class="btn btn-amber">Inquire for Laboratory Testing &rarr;</a>
   </div>
+${paidListings.directoryCtaBlockHtml({ audience: 'testing laboratories' })}
 </main>
 
 ${FOOT}
@@ -519,7 +523,7 @@ document.getElementById('capToggles').addEventListener('click', function(e) {
     const badge = eventBadges.htmlFor({ slug: slug, name: lab.name });
     const htmlPage = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(lab.name) + ' — Unclaimed laboratory listing | TransformerPath</title>' +
-      '<meta name="description" content="' + esc((lab.description || lab.name).slice(0, 180)) + '">' +
+      '<meta name="description" content="' + esc(metaDesc.metaDescription(lab.description, metaDesc.profileFallback({ name: lab.name, category: 'transformer testing laboratory listing', city: lab.city, country: lab.country }))) + '">' +
       '<link rel="canonical" href="' + url + '">' +
       '<meta name="robots" content="' + ((lab.directory_publish === true || listingRichness.filled(lab.website)) ? 'index,follow' : listingRichness.robots(listingRichness.stubProfileIndexable())) + '">' +
       '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +

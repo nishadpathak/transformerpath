@@ -18,7 +18,7 @@ const root = path.join(__dirname, '..');
 const doc = sitemap.counts(root);
 const report = JSON.parse(fs.readFileSync(path.join(root, 'data/manufacturer-sitemap.json'), 'utf8'));
 const stats = JSON.parse(fs.readFileSync(path.join(root, 'data/site-stats.json'), 'utf8'));
-const xml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const xml = require('../lib/sitemap-read').readSitemapText(root);
 const locs = (xml.match(/<loc>([^<]+)<\/loc>/g) || []).map(function (row) {
   return row.replace(/<\/?loc>/g, '');
 });

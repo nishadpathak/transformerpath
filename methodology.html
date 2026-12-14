@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg"><link rel="icon" href="brand/favicon.ico" sizes="any">
-<link rel="stylesheet" href="style.css?v=15"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=16"><link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d1b2e">
 <style>
 .mth-wrap{max-width:860px;margin:0 auto;padding:44px 20px 90px;overflow-x:auto}
@@ -33,8 +33,8 @@
 .mth-wrap .conf-LIMITED{background:#1d2330;color:#9fb0c4;border:1px solid rgba(159,176,196,.35)}
 .mth-wrap .card2{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:18px 0}
 </style>
-    <link rel="stylesheet" href="tp-nav.css?v=15">
-  <link rel="stylesheet" href="tp-feedback.css?v=15">
+    <link rel="stylesheet" href="tp-nav.css?v=16">
+  <link rel="stylesheet" href="tp-feedback.css?v=16">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -122,8 +122,9 @@
   </script>
   <script src="google-auth-config.js" defer></script>
   <script src="tp-auth.js?v=1" defer></script>
-  <script src="tp-nav.js?v=8" defer></script>
-  <script src="tp-pwa.js?v=8" defer></script>
+  <script src="tp-nav.js?v=9" defer></script>
+  <script src="tp-pwa.js?v=9" defer></script>
+  <script src="/directory-nav.js?v=1" defer></script>
 </header>
 <main id="main" tabindex="-1" class="mth-wrap">
   <h1>Research methodology &amp; data integrity</h1>
@@ -163,6 +164,19 @@
   <h2>Transformer-scope grading</h2>
   <p>Transformer-relevant projects carry a scope grade so a grid/substation project is never misread as confirmed transformer equipment. <b>CONFIRMED</b> = transformer equipment explicitly documented · <b>INFERRED</b> = reasonably inferred from the substation/grid scope · <b>UNKNOWN</b> = not yet documented. Inference is always shown as inference, never as confirmation.</p>
 
+  <h2 id="rating-evidence">Rating evidence: plant vs group, source, date, unknowns</h2>
+  <p>Published voltage (kV) and rating (MVA) figures in the <a href="manufacturers.html">manufacturers directory</a>, country shortlists and the <a href="compare.html">comparison tool</a> are labelled so a buyer can tell what the figure actually describes:</p>
+  <table>
+    <tr><th style="width:190px">Label</th><th>What it means</th></tr>
+    <tr><td><b>Plant-scoped</b></td><td>The source states the figure for a named factory (for example a maker brochure stating that facility manufactures power transformers up to a stated MVA and kV class). The facility, source and check date are shown beside the figure.</td></tr>
+    <tr><td><b>Group / annual-capacity</b></td><td>The recorded figure describes a group, a multi-plant network or annual production capacity. It is <b>not</b> a single-unit rating and not evidence that one named plant can build that unit.</td></tr>
+    <tr><td><b>Scope not stated</b></td><td>A figure is on file but the source record does not say whether it is plant, group or annual capacity. It must not be read as single-plant capability.</td></tr>
+    <tr><td><b>Unknown</b></td><td>No sourced figure is on file. Unknown is shown explicitly; it is never estimated, back-filled from a parent group, or treated as zero. An unknown rating is not a judgement on the maker.</td></tr>
+  </table>
+  <p><b>Source and date beside the figure.</b> Where the record carries them, the source (brochure, filing, catalogue or disclosure) and the date it was checked are displayed with the rating. If either is missing, that absence is stated rather than a default date or tier being shown.</p>
+  <p><b>Combination evidence.</b> Separate kV and MVA maxima — even plant-scoped ones — do not prove the same plant can build that combination, for example 100 MVA at 132 kV. Shortlisting should ask the maker for a reference list or type-test evidence for the exact rating combination at the named plant, plus test scope and whether the plant is operating or planned. Operating status is shown as recorded in the research record and should be re-verified before award.</p>
+  <p><b>Vendor-neutral.</b> Rating-evidence labels are applied the same way to every maker. Payment (Featured, Verified or sponsorship) never changes a figure, its scope label, its source or its check date, and unknowns are not hidden for paying companies.</p>
+
   <h2 id="provenance">Verified tick</h2>
   <p>A small tick appears only when a primary official source states the fact and that source was checked on a recorded date. Hover, focus, or tap the tick for <b>Sourced — not a product certification · Source: organiser site · checked 14 Oct 2026</b>. The source type in that note is a link to the source URL. A secondary source, a directory listing, or a confirmed fact with no check date shows no tick and no trust label.</p>
 
@@ -185,20 +199,20 @@
 </table>
 <h3>Bahrain</h3>
 <table><tr><th>Source</th><th>Id</th><th>Check cadence</th><th>Last checked</th><th>Status</th></tr>
-<tr><td>Kingdom of Bahrain Tender Board</td><td><code>bahrain-tender-board</code></td><td>Daily</td><td>2026-12-06</td><td>MANUAL_REVIEW</td></tr>
-<tr><td>Electricity &amp; Water Authority (EWA) — Central Stores Directorate</td><td><code>ewa-bahrain</code></td><td>Daily</td><td>2026-12-06</td><td>MANUAL_REVIEW</td></tr>
+<tr><td>Kingdom of Bahrain Tender Board</td><td><code>bahrain-tender-board</code></td><td>Daily</td><td>2026-12-11</td><td>MANUAL_REVIEW</td></tr>
+<tr><td>Electricity &amp; Water Authority (EWA) — Central Stores Directorate</td><td><code>ewa-bahrain</code></td><td>Daily</td><td>2026-12-11</td><td>MANUAL_REVIEW</td></tr>
 </table>
 <h3>Kuwait</h3>
 <table><tr><th>Source</th><th>Id</th><th>Check cadence</th><th>Last checked</th><th>Status</th></tr>
-<tr><td>Ministry of Electricity, Water &amp; Renewable Energy (MEWRE)</td><td><code>mewre-kuwait</code></td><td>Daily</td><td>2026-12-06</td><td>BLOCKED_AUTH</td></tr>
-<tr><td>Kuwait Central Agency for Public Tenders / Central Procurement</td><td><code>kuwait-central-procurement</code></td><td>Daily</td><td>2026-12-06</td><td>BLOCKED_AUTH</td></tr>
+<tr><td>Ministry of Electricity, Water &amp; Renewable Energy (MEWRE)</td><td><code>mewre-kuwait</code></td><td>Daily</td><td>2026-12-11</td><td>BLOCKED_AUTH</td></tr>
+<tr><td>Kuwait Central Agency for Public Tenders / Central Procurement</td><td><code>kuwait-central-procurement</code></td><td>Daily</td><td>2026-12-11</td><td>BLOCKED_AUTH</td></tr>
 </table>
 <h3>Oman</h3>
 <table><tr><th>Source</th><th>Id</th><th>Check cadence</th><th>Last checked</th><th>Status</th></tr>
-<tr><td>Authority for Public Services Regulation (APSR)</td><td><code>apsr-oman</code></td><td>Twice a week</td><td>2026-12-06</td><td>BLOCKED_AUTH</td></tr>
-<tr><td>Invest Oman / Ministry of Commerce, Industry and Investment Promotion</td><td><code>invest-oman</code></td><td>Twice a week</td><td>2026-12-06</td><td>BLOCKED_AUTH</td></tr>
-<tr><td>Oman Electricity Transmission Company (OETC)</td><td><code>oetc</code></td><td>Twice a week</td><td>2026-12-06</td><td>ACTIVE</td></tr>
-<tr><td>Nama Group</td><td><code>nama-group</code></td><td>Twice a week</td><td>2026-12-06</td><td>MANUAL_REVIEW</td></tr>
+<tr><td>Authority for Public Services Regulation (APSR)</td><td><code>apsr-oman</code></td><td>Twice a week</td><td>2026-12-11</td><td>BLOCKED_AUTH</td></tr>
+<tr><td>Invest Oman / Ministry of Commerce, Industry and Investment Promotion</td><td><code>invest-oman</code></td><td>Twice a week</td><td>2026-12-11</td><td>BLOCKED_AUTH</td></tr>
+<tr><td>Oman Electricity Transmission Company (OETC)</td><td><code>oetc</code></td><td>Twice a week</td><td>2026-12-11</td><td>ACTIVE</td></tr>
+<tr><td>Nama Group</td><td><code>nama-group</code></td><td>Twice a week</td><td>2026-12-11</td><td>MANUAL_REVIEW</td></tr>
 <tr><td>Voltamp Energy SAOG</td><td><code>voltamp-oman</code></td><td>Weekly</td><td>Not checked</td><td>NEEDS_ADAPTER</td></tr>
 <tr><td>Oman Observer / ONA</td><td><code>oman-observer</code></td><td>Daily</td><td>Not checked</td><td>NEEDS_ADAPTER</td></tr>
 <tr><td>Times of Oman</td><td><code>times-of-oman</code></td><td>Weekly</td><td>Not checked</td><td>NEEDS_ADAPTER</td></tr>
@@ -206,20 +220,20 @@
 </table>
 <h3>Qatar</h3>
 <table><tr><th>Source</th><th>Id</th><th>Check cadence</th><th>Last checked</th><th>Status</th></tr>
-<tr><td>Qatar General Electricity &amp; Water Corporation (KAHRAMAA)</td><td><code>kahramaa</code></td><td>Daily</td><td>2026-12-06</td><td>MANUAL_REVIEW</td></tr>
+<tr><td>Qatar General Electricity &amp; Water Corporation (KAHRAMAA)</td><td><code>kahramaa</code></td><td>Daily</td><td>2026-12-11</td><td>MANUAL_REVIEW</td></tr>
 <tr><td>Central Tender Committee / Government Procurement</td><td><code>qatar-tender-committee</code></td><td>Twice a week</td><td>Not checked</td><td>NEEDS_ADAPTER</td></tr>
 </table>
 <h3>Saudi Arabia</h3>
 <table><tr><th>Source</th><th>Id</th><th>Check cadence</th><th>Last checked</th><th>Status</th></tr>
-<tr><td>Etimad Government Procurement Portal</td><td><code>etimad</code></td><td>Daily</td><td>2026-12-06</td><td>BLOCKED_AUTH</td></tr>
-<tr><td>Saudi Water Authority (الهيئة السعودية للمياه)</td><td><code>saudi-water-authority</code></td><td>Daily</td><td>2026-12-06</td><td>BLOCKED_AUTH</td></tr>
-<tr><td>Saudi Electricity Company / Saudi Energy</td><td><code>sec-saudi-energy</code></td><td>Daily</td><td>2026-12-06</td><td>BLOCKED_AUTH</td></tr>
+<tr><td>Etimad Government Procurement Portal</td><td><code>etimad</code></td><td>Daily</td><td>2026-12-11</td><td>BLOCKED_AUTH</td></tr>
+<tr><td>Saudi Water Authority (الهيئة السعودية للمياه)</td><td><code>saudi-water-authority</code></td><td>Daily</td><td>2026-12-11</td><td>BLOCKED_AUTH</td></tr>
+<tr><td>Saudi Electricity Company / Saudi Energy</td><td><code>sec-saudi-energy</code></td><td>Daily</td><td>2026-12-11</td><td>BLOCKED_AUTH</td></tr>
 <tr><td>Saudi Power Procurement Company (SPPC)</td><td><code>sppc</code></td><td>Weekly</td><td>Not checked</td><td>NEEDS_ADAPTER</td></tr>
 <tr><td>SaudiGulf Projects</td><td><code>saudigulf-projects</code></td><td>Not recorded</td><td>Not checked</td><td>—</td></tr>
 </table>
 <h3>United Arab Emirates</h3>
 <table><tr><th>Source</th><th>Id</th><th>Check cadence</th><th>Last checked</th><th>Status</th></tr>
-<tr><td>Dubai Electricity &amp; Water Authority (DEWA)</td><td><code>dewa-open-tenders</code></td><td>Daily</td><td>2026-12-06</td><td>ACTIVE</td></tr>
+<tr><td>Dubai Electricity &amp; Water Authority (DEWA)</td><td><code>dewa-open-tenders</code></td><td>Daily</td><td>2026-12-11</td><td>ACTIVE</td></tr>
 <tr><td>Emirates Water and Electricity Company (EWEC)</td><td><code>ewec</code></td><td>Weekly</td><td>Not checked</td><td>NEEDS_ADAPTER</td></tr>
 <tr><td>TAQA Transmission</td><td><code>taqa-transmission</code></td><td>Weekly</td><td>Not checked</td><td>NEEDS_ADAPTER</td></tr>
 <tr><td>Sharjah Electricity, Water and Gas Authority (SEWA)</td><td><code>sewa</code></td><td>Twice a week</td><td>Not checked</td><td>NEEDS_ADAPTER</td></tr>
@@ -241,7 +255,8 @@
   <h2>Last verified</h2>
   <p>Each entity and fact carries a <b>last verified</b> date — the last time we confirmed it against its source. Dates are shown so you can judge currency. TransformerPath data is a snapshot of published public information on that date; always carry out your own due diligence before a commercial decision.</p>
 
-  <h2>Commercial independence</h2>
+  <h2 id="vendor-neutral">Vendor-neutral &amp; commercial independence</h2>
+  <p>TransformerPath is <b>vendor-neutral</b>: no manufacturer or supplier receives favouritism in directory listings, Daily Intel, rankings, recommendations or course content. Payment buys visibility (labelled Featured or Sponsored placement) and verification labour (identity and contact checks) — never ranking, evidence grade, research confidence or capability claims. Sponsored and Featured content is labelled as such. Verified means identity and contact details were checked; it is not a product certification, and TransformerPath is not accredited to certify products or companies. TransformerPath is a directory and intelligence platform, not a transformer factory or buyer.</p>
   <p>A company that pays TransformerPath (verified profile, sponsor, advertising, logo, catalogue, contact) receives <b>no</b> higher research confidence, better editorial treatment, preferential Intel, fake rankings or suppressed negative factual data. RFQ routing is coming soon. Commercial products change <i>presentation</i>, never <i>research integrity</i>. Research data remains editorially independent.</p>
 
   <h2>Neutral institutional voice</h2>
@@ -272,7 +287,7 @@
 </footer>
 
 <script src="analytics.js" defer></script>
-<script src="tp-freshness.js?v=8" defer></script>
-<script src="tp-feedback.js?v=8" defer></script>
+<script src="tp-freshness.js?v=9" defer></script>
+<script src="tp-feedback.js?v=9" defer></script>
 </body>
 </html>

@@ -24,7 +24,7 @@ function check(name, cond) {
   else { failed++; console.log('  FAIL  ' + name); }
 }
 
-check('setup copy is on the page', workspace.indexOf('Accounts are being set up.') !== -1);
+check('setup copy is on the page', workspace.indexOf('Accounts are coming soon.') !== -1);
 check('signed-in header names the email slot', workspace.indexOf('Signed in as <span id="tpEmail">') !== -1);
 check('magic link and Google are the sign-in actions',
   workspace.indexOf('Email me a sign-in link') !== -1 && workspace.indexOf('Continue with Google') !== -1);

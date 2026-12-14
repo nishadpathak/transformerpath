@@ -97,6 +97,9 @@ body > header:not(.mc-hero):not(.ac-hero):not(.hero) {
 }
 .tpnav a,
 .tpnav .tpnav-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #cbd5e1;
   font-size: .88rem;
   font-weight: 500;
@@ -136,7 +139,7 @@ body > header:not(.mc-hero):not(.ac-hero):not(.hero) {
   border-left: 1px solid rgba(255, 255, 255, .14);
   flex: none;
 }
-.tp-x-link { display: inline-flex; align-items: center; justify-content: center; }
+.tp-x-link { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .tp-x-link svg { width: 15px; height: 15px; display: block; }
 
 /* ── Dropdown: for DIRECTORY ────────────────────────────────────────── */
@@ -174,7 +177,9 @@ body > header:not(.mc-hero):not(.ac-hero):not(.hero) {
 .tpnav-dropdown:focus-within .tpnav-dropdown-panel,
 .tpnav-dropdown.open .tpnav-dropdown-panel { display: block; }
 .tpnav-dropdown-panel a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 8px 12px;
   font-size: .86rem;
   border-radius: 6px;
@@ -217,7 +222,9 @@ body > header:not(.mc-hero):not(.ac-hero):not(.hero) {
 .tpnav-more:focus-within .tpnav-more-panel,
 .tpnav-more.open .tpnav-more-panel { display: block; }
 .tpnav-more-panel a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 8px 12px;
   font-size: .86rem;
   border-radius: 6px;

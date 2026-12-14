@@ -15,8 +15,6 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var root = document.getElementById('directoryRoot');
-  var DATA = null;
 
   var EV = {
     CONFIRMED: 'Confirmed', COMPANY_REPORTED: 'Company reported',
@@ -34,9 +32,68 @@
     return '<a class="btn btn-outline btn-sm claim-listing-link" href="' + esc(href) + '" data-claim-listing="1">Claim this listing</a>';
   }
   var UNKNOWN_COUNTRY = 'Country not recorded';
+  function countryKey(country) {
+    var s = String(country || '').replace(/\s+/g, ' ').trim();
+    if (!s || /^[-–—]+$/.test(s) || /^(?:unknown|not stated|n\/a|country not recorded)$/i.test(s)) return UNKNOWN_COUNTRY;
+    var map = { gcc: 'GCC', 'gulf cooperation council': 'GCC', 'united states': 'USA', 'united states of america': 'USA', usa: 'USA', turkey: 'Türkiye', turkiye: 'Türkiye', 'türkiye': 'Türkiye', 'united arab emirates': 'UAE', uae: 'UAE', 'czech republic': 'Czechia', czechia: 'Czechia' };
+    return Object.prototype.hasOwnProperty.call(map, s.toLowerCase()) ? map[s.toLowerCase()] : s;
+  }
+  function isCountry(name) { return name !== UNKNOWN_COUNTRY && name !== 'GCC'; }
+  function isRepairCrossListing(c) { return c.sourcing_on_hold !== true && !!c.repair_scope; }
+  function coverage(list) {
+    var kinds = Object.create(null), countries = Object.create(null), makerCountries = new Set();
+    list.forEach(function (c) {
+      var country = countryKey(c.country);
+      countries[country] = (countries[country] || 0) + 1;
+      kinds[c.kind] = (kinds[c.kind] || 0) + 1;
+      if (c.kind === 'manufacturer' && isCountry(country)) makerCountries.add(country);
+      if (c.kind !== 'service_repair' && isRepairCrossListing(c)) kinds.service_repair = (kinds.service_repair || 0) + 1;
+    });
+    return { kinds: kinds, countries: countries, stats: {
+      countries: Object.keys(countries).filter(isCountry).length,
+      manufacturerCountries: makerCountries.size,
+      indexedEntities: list.length,
+      manufacturers: publicCountLabel(kinds.manufacturer || 0),
+      component_supplier: kinds.component_supplier || 0,
+      machinery_manufacturer: kinds.machinery_manufacturer || 0,
+      testing_laboratory: kinds.testing_laboratory || 0,
+      service_repair: kinds.service_repair || 0,
+      transport_logistics: kinds.transport_logistics || 0,
+      industry_association: kinds.industry_association || 0
+    }};
+  }
+  function sourceHtml(c) {
+    var source = String(c.sources && c.sources.capability_source || '').trim();
+    if (/^https?:/i.test(source)) {
+      try {
+        var url = /^https?:\/\/\S+$/i.test(source) && new URL(source);
+        if (url && (url.protocol === 'https:' || url.protocol === 'http:') && url.hostname && !url.username && !url.password) {
+          return '<a href="' + esc(url.href) + '" target="_blank" rel="noopener">Capability source</a>';
+        }
+      } catch (e) { /* Invalid URL: use the known provenance label instead. */ }
+      source = '';
+    }
+    var labels = {
+      OFFICIAL_SOURCE: 'Official source', MANUFACTURER_SUPPLIED: 'Manufacturer supplied',
+      TRANSFORMERPATH_RESEARCHED: 'TransformerPath researched', PUBLIC_SOURCE: 'Public source',
+      ESTIMATED: 'Estimated'
+    };
+    source = source || c.provenance_type || '';
+    return esc(Object.prototype.hasOwnProperty.call(labels, source) ? labels[source] : source || 'Not stated');
+  }
+
+  // The build and browser use the same scope and provenance rules.
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { coverage: coverage, countryKey: countryKey, isCountry: isCountry, sourceHtml: sourceHtml, UNKNOWN_COUNTRY: UNKNOWN_COUNTRY };
+    return;
+  }
+
+  var root = document.getElementById('directoryRoot');
+  var DATA = null;
   var countriesByKey = Object.create(null);
   var countryFacets = Object.create(null);
   var kindFacets = Object.create(null);
+  var dirStats = {};
   var countryHtml = '';
   var searchable = new WeakMap();
 
@@ -44,12 +101,6 @@
     return (Array.isArray(value) ? value : typeof value === 'string' ? value.split(/[;,]/) : [])
       .filter(function (v) { return typeof v === 'string' && v.trim(); })
       .map(function (v) { return v.trim(); });
-  }
-  function countryKey(country) {
-    var s = String(country || '').replace(/\s+/g, ' ').trim();
-    if (!s || /^[-–—]+$/.test(s) || /^(?:unknown|not stated|n\/a)$/i.test(s)) return UNKNOWN_COUNTRY;
-    var map = { gcc: 'GCC', 'gulf cooperation council': 'GCC', 'united states': 'USA', 'united states of america': 'USA', usa: 'USA', turkey: 'Türkiye', turkiye: 'Türkiye', 'türkiye': 'Türkiye', 'united arab emirates': 'UAE', uae: 'UAE', 'czech republic': 'Czechia', czechia: 'Czechia' };
-    return Object.prototype.hasOwnProperty.call(map, s.toLowerCase()) ? map[s.toLowerCase()] : s;
   }
   function countrySortKey(name) {
     var n = String(name == null ? '' : name).trim().replace(/\s+/g, ' ');
@@ -77,9 +128,7 @@
   }
 
   function manufacturerHeadline() {
-    if (typeof STATS.manufacturersPublicLabel === 'string' && STATS.manufacturersPublicLabel) return STATS.manufacturersPublicLabel;
-    if (typeof STATS.manufacturers === 'number') return publicCountLabel(STATS.manufacturers);
-    return '—';
+    return dirStats.manufacturers || '—';
   }
 
   function kpiValue(value) {
@@ -114,12 +163,14 @@
     fetchJson('/data/directory-index.json').then(function (j) {
       if (!j || !Array.isArray(j.companies)) throw new Error('Invalid directory index');
       DATA = j.companies.filter(function (c) { return c && typeof c === 'object'; });
-      DATA.forEach(function (c) {
-        var cc = countryKey(c.country);
-        countriesByKey[cc.toLowerCase()] = cc;
-        countryFacets[cc] = (countryFacets[cc] || 0) + 1;
-        kindFacets[c.kind] = (kindFacets[c.kind] || 0) + 1;
-        if (c.kind !== 'service_repair' && c.sourcing_on_hold !== true && c.repair_scope) kindFacets.service_repair = (kindFacets.service_repair || 0) + 1;
+      var view = coverage(DATA);
+      countryFacets = view.countries;
+      kindFacets = view.kinds;
+      dirStats = view.stats;
+      Object.keys(countryFacets).forEach(function (cc) { countriesByKey[cc.toLowerCase()] = cc; });
+      document.querySelectorAll('[data-directory-stat]').forEach(function (el) {
+        var value = dirStats[el.getAttribute('data-directory-stat')];
+        if (value != null) el.textContent = value;
       });
       countryHtml = countryOptions();
       render();
@@ -233,7 +284,7 @@
     var primaryWords = words.filter(function (w) { return !STOPWORDS[w]; });
     words = primaryWords.length ? primaryWords : words;
     var hits = DATA.filter(function (c) {
-      if (kind && c.kind !== kind && !(kind === 'service_repair' && c.sourcing_on_hold !== true && c.repair_scope)) return false;
+      if (kind && c.kind !== kind && !(kind === 'service_repair' && isRepairCrossListing(c))) return false;
       if (country && countryKey(c.country) !== country) return false;
       if (evFilter && c.evidence !== evFilter) return false;
       if (onlyMultiPlant && (c.sourcing_on_hold === true || recordedLocationCount(c) <= 1)) return false;
@@ -377,7 +428,7 @@
         '<div class="kg-comp-wrapper">' +
           '<span>Completeness: <b>' + compScore + '%</b></span>' +
           '<span class="kg-comp-bar"><span class="kg-comp-fill ' + compClass + '" style="width:' + compScore + '%"></span></span>' +
-          '<span style="font-size:.72rem;color:var(--muted)">· Provenance: ' + esc(c.sources && c.sources.capability_source || c.provenance_type || 'Not stated') + '</span>' +
+          '<span style="font-size:.72rem;color:var(--muted)">· Provenance: ' + sourceHtml(c) + '</span>' +
         '</div>' +
       '</div>' +
       '<div class="kg-card-actions">' +
@@ -426,7 +477,7 @@
   }
 
   function countryOptions() {
-    var names = Object.keys(countryFacets).filter(function (name) { return name !== UNKNOWN_COUNTRY && name !== 'GCC'; }).sort(compareCountries);
+    var names = Object.keys(countryFacets).filter(isCountry).sort(compareCountries);
     var options = '<option value="">All locations</option>';
     if (names.length) options += '<optgroup label="Countries and territories (' + names.length + ')">' + names.map(function (cc) {
       return '<option value="' + esc(cc) + '">' + esc(cc) + ' (' + countryFacets[cc] + ')</option>';
@@ -453,7 +504,7 @@
 
     var tabsConfig = [
       { key: '', label: '🌐 All Ecosystem', count: DATA.length },
-      { key: 'manufacturer', label: '⚡ Manufacturers', count: (typeof STATS.manufacturers === 'number' ? STATS.manufacturers : (kindFacets.manufacturer || 0)), headline: manufacturerHeadline() },
+      { key: 'manufacturer', label: '⚡ Manufacturers', count: (kindFacets.manufacturer || 0), headline: manufacturerHeadline() },
       { key: 'component_supplier', label: '🧩 Components & Materials', count: kindFacets.component_supplier || 0 },
       { key: 'service_repair', label: '🛠️ Service & Repair', count: kindFacets.service_repair || 0 },
       { key: 'transport_logistics', label: '🚢 Logistics', count: kindFacets.transport_logistics || 0 },
@@ -493,6 +544,10 @@
         var active = tb.getAttribute('data-set-kind') === kind;
         tb.classList.toggle('active', active);
         tb.setAttribute('aria-pressed', String(active));
+        var tabKind = tb.getAttribute('data-set-kind');
+        var badge = tb.querySelector('.badge-cnt');
+        if (badge) badge.textContent = tabKind === '' ? DATA.length :
+          tabKind === 'manufacturer' ? manufacturerHeadline() : (kindFacets[tabKind] || 0);
       });
 
       syncControl('dirQ', q);
@@ -505,8 +560,6 @@
       syncControl('dirType', type);
       syncControl('dirKv', String(minKv));
       syncControl('dirEv', evFilter);
-      var allBadge = root.querySelector('[data-set-kind=""] .badge-cnt');
-      if (allBadge) allBadge.textContent = DATA.length;
       renderResults(hits);
 
       if (!wired) { wire(); wired = true; }
@@ -524,11 +577,11 @@
         '<p style="color:#b8c4d4;font-size:.95rem;margin:0;max-width:840px;line-height:1.5">An interconnected, sourced database connecting power and distribution transformer OEMs, component &amp; material suppliers, service contractors, heavy transport, testing laboratories, associations, training academies, and buyers. <b>Factual evidence, sourced records, zero subjective rankings.</b></p>' +
         dataAsOfHtml(STATS.updated) +
         '<div class="kg-kpi-grid">' +
-          '<div class="kg-kpi-box"><div class="kg-kpi-val" data-stat="manufacturersPublicLabel">' + manufacturerHeadline() + '</div><div class="kg-kpi-lbl">Manufacturers</div></div>' +
+          '<div class="kg-kpi-box"><div class="kg-kpi-val" data-directory-stat="manufacturers">' + manufacturerHeadline() + '</div><div class="kg-kpi-lbl">Manufacturers</div></div>' +
           '<div class="kg-kpi-box"><div class="kg-kpi-val" data-stat="factories">' + kpiValue(STATS.factories) + '</div><div class="kg-kpi-lbl">Sourced plants</div></div>' +
           '<div class="kg-kpi-box"><div class="kg-kpi-val" data-stat="capabilities">' + kpiValue(STATS.capabilities) + '</div><div class="kg-kpi-lbl">Capabilities</div></div>' +
-          '<div class="kg-kpi-box"><div class="kg-kpi-val" data-stat="manufacturingCountries">' + kpiValue(STATS.manufacturingCountries) + '</div><div class="kg-kpi-lbl">Countries</div></div>' +
-          '<div class="kg-kpi-box"><div class="kg-kpi-val" data-stat="indexedEntities">' + kpiValue(STATS.indexedEntities) + '</div><div class="kg-kpi-lbl">Indexed entities</div></div>' +
+          '<div class="kg-kpi-box"><div class="kg-kpi-val" data-directory-stat="countries">' + dirStats.countries + '</div><div class="kg-kpi-lbl">Countries and territories with directory records</div></div>' +
+          '<div class="kg-kpi-box"><div class="kg-kpi-val" data-directory-stat="indexedEntities">' + dirStats.indexedEntities + '</div><div class="kg-kpi-lbl">Indexed entities</div></div>' +
         '</div>' +
       '</details>';
 

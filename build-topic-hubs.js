@@ -108,5 +108,8 @@ CFG.pilot_topics.forEach((t) => {
   index.push(aggreg);
   console.log('OK topics/' + t.key + '/ [manufacturers ' + aggreg.manufacturers + ' | intel ' + aggreg.intel + ' | projects ' + aggreg.projects + ' | tenders ' + aggreg.tenders + ' | knowledge ' + aggreg.knowledge + ' | events ' + aggreg.events + ' | materials ' + aggreg.materials + ']');
 });
+CFG.pilot_topics.forEach((t) => {
+  require('./lib/static-directory-links').inject('topics/' + t.key + '/index.html', 'topics', 'All topic hubs');
+});
 fs.writeFileSync('data/topic-index.json', JSON.stringify({ generated: new Date().toISOString(), topics: index }, null, 2));
 console.log('topic hubs: ' + index.length + ' | data/topic-index.json written');

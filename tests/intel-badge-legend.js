@@ -67,7 +67,8 @@ const evRe = /evidence_grade:\s*"([^"]+)"/g;
 let em;
 while ((em = evRe.exec(intel))) seen.add(em[1]);
 
-const missing = [...seen].filter(function (text) { return !legend.has(text); }).sort();
+// NEW is still rendered by build_ssr only on dated archive snapshots.
+const missing = [...seen].filter(function (text) { return text !== 'NEW' && !legend.has(text); }).sort();
 check('every rendered badge has a legend entry', missing.length === 0, missing.join(', '));
 
 const staticHtml = intel.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
@@ -87,11 +88,41 @@ check('German source badges stay DE (at least 3 on this page)', de >= 3, String(
 check('legend defines DE as German', legend.has('DE') && intel.indexOf('DE — German source language') >= 0);
 check('legend defines CONFIRMED', legend.has('CONFIRMED'));
 
-const clientJoins = /\[langBadge, cls, ev, it\.isNew \? '<span class="new-badge">NEW<\/span>' : ''\]\.filter\(Boolean\)\.join\(' '\)/.test(intel);
+const clientJoins = /\[langBadge, cls, ev, tenderBadge\]\.filter\(Boolean\)\.join\(' '\)/.test(intel);
 const ssrJoins = /\[langBadge, cls, ev, newBadge\]\.filter\(Boolean\)\.join\(' '\)/.test(fs.readFileSync('build_ssr.js', 'utf8'));
 check('client card separates badges with a space', clientJoins);
 check('SSR card separates badges with a space', ssrJoins);
 check('feed age badge is not glued to the date', !/<\/span>' \+ age/.test(fs.readFileSync('intel-feed-ui.js', 'utf8')) && !/<\/span>' \+ age/.test(fs.readFileSync('build-intel-feed-ui.js', 'utf8')));
+
+const closedTenderSources = require('../lib/intel-activity').closedTenderSources;
+const canonical = 'https://ted.europa.eu/en/notice/-/detail/711752-2026';
+const now = new Date('2026-12-09T03:00:00Z');
+const fixture = { official_procurement_url: canonical, source_verified: true, status: 'OPEN' };
+const expired = { ...fixture, close_at: '2026-12-09T06:59:00+04:00' };
+const future = { ...fixture, close_at: '2026-12-09T07:01:00+04:00' };
+check('past exact deadline marks the verified notice as closed', closedTenderSources([expired], now).has(canonical));
+check('future or unverified tender does not get a closed badge',
+  !closedTenderSources([future, { ...expired, source_verified: false }], now).has(canonical));
+check('an amended future instant wins over a stale closed state',
+  !closedTenderSources([{ ...future, status: 'CLOSED', deadline: '2026-12-08' }], now).has(canonical));
+check('mixed lot statuses do not mark the whole notice closed',
+  !closedTenderSources([expired, future], now).has(canonical));
+check('a date-only deadline is not closed on the deadline date',
+  !closedTenderSources([{ ...fixture, deadline: '2026-12-09' }], now).has(canonical));
+check('live legacy items do not show stale NEW badges', !/<span class="new-badge">NEW<\/span>/.test(staticHtml));
+check('public alert copy omits internal service configuration', !/TP_BUILD_HOOK_URL|Digests send when Resend/.test(intel));
+check('both timeline renderers separate the account byline from the date',
+  ['build-intel-feed-ui.js', 'intel-feed-ui.js'].every(function (path) {
+    return fs.readFileSync(path, 'utf8').includes('</strong> <span class="intel-handle">@intel</span> · ');
+  }));
+const closureIndex = /const INTEL_CLOSED_TENDER_URLS = new Set\((\[[^\r\n]*\])\);/.exec(intel);
+if (closureIndex && JSON.parse(closureIndex[1]).includes(canonical)) {
+  const title = staticHtml.split('<div class="card-title">').find(function (card) {
+    return card.slice(0, card.indexOf('</div>')).includes(canonical);
+  });
+  check('generated ŽĎAS card labels the confirmed closed submission',
+    title && title.slice(0, title.indexOf('</div>')).includes('SUBMISSIONS CLOSED'));
+}
 
 if (failed) {
   console.error('INTEL BADGE LEGEND FAILED (' + failed + ')');

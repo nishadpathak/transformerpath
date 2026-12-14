@@ -6,6 +6,7 @@
 'use strict';
 const fs = require('fs');
 const outreach = require('./lib/directory-outreach');
+const metaDesc = require('./lib/meta-description');
 const eventBadges = require('./event-badges');
 const STATED = JSON.parse(fs.readFileSync('data/stated-profiles.json', 'utf8'));
 
@@ -35,7 +36,7 @@ function profile(section, row) {
   const loc = locOf(row);
   const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + esc(row.name) + ' — ' + esc(section.title) + ' | TransformerPath</title>' +
-    '<meta name="description" content="' + esc((row.description || row.name).slice(0, 180)) + '">' +
+    '<meta name="description" content="' + esc(metaDesc.metaDescription(outreach.scrubPublic(row.description || ''), metaDesc.profileFallback({ name: row.name, category: outreach.scrubPublic(row.category || '') || section.title, city: row.city, country: outreach.publicCountry(row.country) }))) + '">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta name="robots" content="index,follow">' +
     '<link rel="stylesheet" href="../../style.css?v=14"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
@@ -50,7 +51,7 @@ function profile(section, row) {
         (note ? '<p data-event-note="1">' + esc(note) + '</p>' : '');
     })() +
     (row.category ? '<p style="color:var(--muted)">' + esc(outreach.scrubPublic(row.category)) + '</p>' : '') +
-    '<p>' + esc(outreach.scrubPublic(row.description || '')) + '</p>' +
+    '<p>' + esc(metaDesc.visibleText(outreach.scrubPublic(row.description || ''))) + '</p>' +
     (section.dir === 'manufacturers' ? require('./lib/ep-shanghai-floor').standTagHtml(row.slug) : '') +
     require('./lib/stated-profile').extraFacts(row) +
     '<p>Location: ' + esc(loc) + (row.website ? ' · <a href="' + esc(row.website) + '"' + (section.dir === 'manufacturers' ? ' target="_blank" rel="noopener nofollow" data-track="official_website_click" data-track-manufacturer="' + esc(row.name) + '"' : '') + '>Official website</a>' : '') + '</p>' +
@@ -58,7 +59,7 @@ function profile(section, row) {
     '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +
     ((section.dir === 'manufacturers' || section.dir === 'epc') ? require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: row.slug, trackName: row.name, omitClaimLink: !fs.existsSync('claim-listing/' + row.slug + '/index.html') }) : '') +
     (section.dir === 'manufacturers' ? '<p><a href="../../correct-company.html?company=' + encodeURIComponent(row.name) + '" data-track="manufacturer_correction_started" data-track-manufacturer="' + esc(row.name) + '">Suggest a correction →</a></p>' : '') +
-    '</main>\n' + FOOT + '\n' + (section.dir === 'epc' ? '<script src="../../analytics.js" defer></script>\n' : '') + '</body></html>\n';
+    '</main>\n' + FOOT + '\n<script src="../../consent.js" defer></script>\n<script src="../../analytics.js" defer></script>\n</body></html>\n';
   if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into ' + url);
   fs.mkdirSync(section.dir + '/' + row.slug, { recursive: true });
   fs.writeFileSync(section.dir + '/' + row.slug + '/index.html', page);

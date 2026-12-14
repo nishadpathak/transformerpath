@@ -77,7 +77,7 @@ check('pages are not an eighth primary label', ['>Buy early<', '>Mid-tier makers
   return bar.indexOf(label) !== -1;
 }) && (bar.match(/>Intel<|>Directory<|>Projects<|>Tenders<|>Events<|>Learn<|>RFQ</g) || []).length === 7);
 
-const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText('.');
 check('sitemap lists both pages', sitemap.indexOf('https://transformerpath.com/buy-early/') !== -1 && sitemap.indexOf('https://transformerpath.com/spare-capacity/') !== -1);
 check('publish copies both page directories', (function () {
   const src = fs.readFileSync('build-dist.js', 'utf8');

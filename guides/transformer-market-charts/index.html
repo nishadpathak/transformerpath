@@ -24,7 +24,7 @@
 <legend>Find a benchmark</legend>
 <div class="chart-filter-controls">
 <label><span id="chart-market-label">Market</span><select id="chart-market" aria-labelledby="chart-market-label">
-<option value="">All markets</option><option value="global">Global</option><option value="regional">Regional comparisons</option><option value="country">Country charts</option><option value="china">China</option><option value="europe">Europe</option><option value="japan">Japan</option><option value="southeast-asia">Southeast Asia</option><option value="sweden">Sweden</option><option value="united-states">United States</option>
+<option value="">All markets</option><option value="global">Global</option><option value="regional">Regional comparisons</option><option value="country">Country charts</option><option value="brazil">Brazil</option><option value="china">China</option><option value="europe">Europe</option><option value="japan">Japan</option><option value="southeast-asia">Southeast Asia</option><option value="sweden">Sweden</option><option value="united-states">United States</option>
 </select></label>
 <label><span id="chart-topic-label">Topic</span><select id="chart-topic" aria-labelledby="chart-topic-label">
 <option value="">All topics</option><option value="procurement">Transformer lead times</option><option value="grid">Grids and connections</option><option value="demand">Electricity demand and generation</option>
@@ -112,7 +112,17 @@
 </section>
 <section class="chart-group" id="countries" aria-labelledby="countries-title">
 <h2 id="countries-title">Countries</h2>
-<nav class="chart-nav" aria-label="Countries covered"><a href="#china">China</a><a href="#japan">Japan</a><a href="#sweden">Sweden</a><a href="#united-states">United States</a><a href="#us-distribution">US lead times</a></nav>
+<nav class="chart-nav" aria-label="Countries covered"><a href="#brazil">Brazil</a><a href="#china">China</a><a href="#japan">Japan</a><a href="#sweden">Sweden</a><a href="#united-states">United States</a><a href="#us-distribution">US lead times</a></nav>
+<figure class="data-figure" id="brazil" data-chart="brazil-transmission" data-max="100000" data-market="country brazil" data-topic="grid" aria-labelledby="brazil-title">
+<figcaption><p class="chart-kicker">Planning scenario · Brazil · MVA added</p><h3 id="brazil-title">Brazil: planned additions to transmission transformation capacity</h3><p>The PDE 2036 reference scenario projects 99,600 MVA of additions over 2027–2036. Bars show the two five-year periods, not annual rates.</p></figcaption>
+<dl class="chart-bars">
+<div><dt>2027–2031</dt><dd><span>76,500 MVA</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:76.5%"></span></span></dd></div>
+<div><dt>2032–2036</dt><dd><span>23,100 MVA</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:23.1%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>50,000</span><span>100,000 MVA</span></div>
+<p class="chart-note"><strong>How to read it:</strong> The larger share is planned for the first five years. This is a national transmission planning scenario, not installed capacity, a tender pipeline or a count of transformer orders. Check individual projects for scope and timing.</p>
+<p class="chart-source">Source: Brazil’s MME and EPE, <a href="https://www.gov.br/mme/pt-br/assuntos/secretarias/sntep/publicacoes/plano-decenal-de-expansao-de-energia/pde-2036/cadernos/pde-2036_caderno-de-transmissao-de-energia-eletrica.pdf/%40%40download/file#page=56">PDE 2036 transmission chapter, reference-scenario indicators (Portuguese)</a>, <a href="https://www.epe.gov.br/pt/imprensa/noticias/pde-2036-preve-r-127-bilhoes-em-investimentos-na-transmissao-de-energia-e-ampliacao-da-rede-eletrica-ate-2036">released 27 November 2026</a>. Values rounded in the source.</p>
+</figure>
 <figure class="data-figure" id="country-demand" data-chart="country-demand" data-max="250" data-market="country china japan united-states" data-topic="demand" aria-labelledby="country-demand-title">
 <figcaption>
 <p class="chart-kicker">Base case projection · Selected countries · TWh per year</p>
@@ -129,7 +139,7 @@
 <div id="united-states"><dt>United States</dt><dd><span>About +240 TWh</span><span class="bar" aria-hidden="true"><span class="fill outlook" style="--fill:96%"></span></span></dd></div>
 </dl>
 <div class="chart-scale" aria-hidden="true"><span>0</span><span>125</span><span>250 TWh</span></div>
-<p class="chart-note"><strong>How to read it:</strong> These selected countries are not a global ranking. Markets not shown are not zero, and higher electricity use does not establish transformer order volumes.</p>
+<p class="chart-note"><strong>How to read it:</strong> These selected countries are not a global ranking. Markets not shown are not zero, and higher electricity use does not establish transformer order volumes. These projections are from the 2025 edition and are not a breakdown of the 2026 global outlook above.</p>
 <p class="chart-source">Source: IEA, <a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai#regional-outlook">Energy and AI (2025), Regional outlook</a>, CC BY 4.0. Chart redrawn by TransformerPath from the values in the report text.</p>
 </figure>
 <figure class="data-figure" id="sweden" data-chart="sweden" data-max="7500" data-market="country europe sweden" data-topic="grid" aria-labelledby="sweden-title">

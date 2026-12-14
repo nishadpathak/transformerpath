@@ -49,7 +49,7 @@ check('index keeps the listing website', index['bemag-transformer'] && index['be
 const form = fs.readFileSync(path.join(root, 'claim-listing/index.html'), 'utf8');
 const received = fs.readFileSync(path.join(root, 'claim-listing/received/index.html'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'claim-listing.js'), 'utf8');
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemap = require('../lib/sitemap-read').readSitemapText(root);
 const CONFIRM = 'We review claims manually; corrected data appears once verified.';
 
 function visible(html) {
@@ -111,7 +111,7 @@ slugRows.forEach(function (row) {
 });
 const visibleMakers = aliases.visibleMakerCount(census, slugMap);
 check('directory board links every visible maker', (ssr.match(/data-claim-listing="1"/g) || []).length === visibleMakers, visibleMakers + ' visible, ' + makers + ' census');
-check('plant alias rows collapse onto the company profile', visibleMakers === makers - 7, String(visibleMakers));
+check('plant alias rows collapse onto the company profile', visibleMakers === makers - 8, String(visibleMakers));
 check('directory script renders the same claim link', board.indexOf('function claimListingLink') >= 0 && board.indexOf('data-claim-listing="1"') >= 0);
 
 let profileMiss = 0;
