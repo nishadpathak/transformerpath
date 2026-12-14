@@ -107,20 +107,26 @@ email.saveLead(row, {
   assert.strictEqual(/for delete/.test(sql), false);
   assert.ok(/revoke all on table public\.checkout_leads from public, anon, authenticated/.test(sql));
 
-  function gateCount(file) {
+  function gateLinks(file) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     const hrefs = html.match(/href="\/checkout\/\?product=[^"]+"/g) || [];
     const raw = html.match(/href="https:\/\/buy\.stripe\.com\/[^"]+"/g) || [];
     assert.strictEqual(raw.length, 0, file + ' raw stripe hrefs ' + raw.length);
-    return hrefs.length;
+    return hrefs;
   }
-  assert.ok(gateCount('pricing.html') >= 9);
-  assert.strictEqual(gateCount('claim-profile.html'), 1);
+  const links = gateLinks('pricing.html');
+  for (const plan of ['learning', 'engineering_pro', 'engineering_team', 'featured_listing',
+    'verified_manufacturer', 'featured_verified', 'component_sponsor', 'featured_event']) {
+    assert.ok(links.includes('href="/checkout/?product=' + plan + '"'), plan);
+  }
+  assert.ok(!links.some(link => link.includes('product=featured_exhibitor')));
+  assert.strictEqual(gateLinks('claim-profile.html').length, 1);
   const gatePage = fs.readFileSync(path.join(root, 'checkout/index.html'), 'utf8');
   assert.ok(/<input type="email"[^>]*data-checkout-email[^>]*required|required[^>]*data-checkout-email/.test(gatePage));
   assert.ok(gatePage.indexOf('data-checkout-company') !== -1);
   assert.ok(gatePage.indexOf('name="company"') !== -1);
-  assert.strictEqual(/data-checkout-company[^>]*required|required[^>]*data-checkout-company/.test(gatePage), false);
+  const companyInput = gatePage.match(/<input\b[^>]*data-checkout-company[^>]*>/);
+  assert.ok(companyInput && !/\brequired\b/.test(companyInput[0]));
   const companySql = fs.readFileSync(path.join(root, 'supabase/migrations/20261115100000_checkout_leads_company.sql'), 'utf8');
   assert.ok(/add column if not exists company text/.test(companySql));
   assert.ok(/checkout_leads_company_check/.test(companySql));
