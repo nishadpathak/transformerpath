@@ -169,7 +169,7 @@
           </select>
           <span class="tp-checkout-help">The section this sponsorship covers, so this payment is attached to the right section.</span>
         </label>
-        <button class="btn btn-amber" id="checkout-submit" type="submit">Continue to payment</button>
+        <button class="btn btn-amber" id="checkout-submit" type="submit" disabled>Continue to payment</button>
       </div>
       <p id="checkout-status" style="color:var(--muted);font-size:.9rem;margin:8px 0 0">Your email is attached to this Stripe checkout. It is not saved as a TransformerPath lead until this step stores it. Cancel on the card page returns to TransformerPath pricing. A listing checkout returns to the TransformerPath page you opened it from. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
     </form>
@@ -217,6 +217,12 @@
   var component = q.get('component') || '';
   var attributionField = '';
   var checkoutOpen = false;
+  // Never forward form fields, raw query values or Stripe URLs.
+  function measure(step) {
+    try {
+      if (window.TP_TRACK) window.TP_TRACK(step, { plan: product });
+    } catch (_) { /* Measurement must not interrupt checkout. */ }
+  }
   var SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   function cleanSlugValue(value) {
     var v = String(value || '').trim().toLowerCase();
@@ -305,10 +311,11 @@
     }
   }
   fetch('/data/checkout-plans.json', { credentials: 'same-origin' }).then(function (r) {
-    return r.ok ? r.json() : {};
+    if (!r.ok) throw new Error('Price unavailable');
+    return r.json();
   }).then(function (doc) {
-    var plan = doc && doc.plans && doc.plans[product];
-    if (!plan) {
+    var plan = doc && doc.plans && Object.prototype.hasOwnProperty.call(doc.plans, product) && doc.plans[product];
+    if (!plan || !plan.label || !plan.priceLabel) {
       closeCheckout('Checkout', 'This link does not name a plan. Open pricing and choose one.');
       return null;
     }
@@ -335,14 +342,11 @@
         closeCheckout(plan.label, 'Checkout is not open yet — coming soon. Email hello@transformerpath.com to register interest.');
       });
   }).catch(function () {
-    /* Plan data unreachable: leave the generic form to the server,
-     * which enforces the gate and attribution on every POST. */
-    checkoutOpen = true;
-    if (submitButton) submitButton.disabled = false;
+    closeCheckout('Price unavailable', 'Reload this page to try again. Payment has not started.');
   });
   form.addEventListener('submit', function (ev) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    if (!checkoutOpen) return;
+    if (!checkoutOpen || submitButton.disabled) return;
     var statusEl = document.getElementById('checkout-status');
     if (attributionField === 'company_slug' && !cleanSlugValue(slug)) {
       var slugInput = form.querySelector('[data-checkout-slug]');
@@ -399,7 +403,13 @@
       productName: product,
       pagePath: location.pathname + location.search
     });
-    Promise.resolve(tools.rememberLead(row)).then(function (saved) {
+    submitButton.disabled = true;
+    measure('checkout_submitted');
+    function retry() {
+      submitButton.disabled = false;
+      measure('checkout_failed');
+    }
+    Promise.resolve().then(function () { return tools.rememberLead(row); }).then(function (saved) {
       return tools.continueCheckout({
         product: product,
         email: email,
@@ -417,14 +427,23 @@
       var session = res && res.url && tools.isCheckoutSessionUrl(res.url);
       var fallback = res && res.payment_link && res.url && tools.isPaymentLinkUrl && tools.isPaymentLinkUrl(res.url);
       if (!res || !res.ok || !res.url || (!session && !fallback)) {
+        retry();
         if (status) status.textContent = (res && res.message) || failure;
         return;
       }
       if (status && tools.leadNotice) status.textContent = tools.leadNotice(out.browserSaved === true || res.saved === true);
+      measure('checkout_redirect');
       location.assign(res.url);
     }).catch(function () {
+      retry();
       if (status) status.textContent = failure;
     });
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted && checkoutOpen) {
+      submitButton.disabled = false;
+      document.getElementById('checkout-status').textContent = '';
+    }
   });
 })();
 </script>
