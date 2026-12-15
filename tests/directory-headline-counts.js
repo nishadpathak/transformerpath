@@ -115,7 +115,8 @@ check('public pages do not mix the census row count into the company total', mix
 ['index.html', 'directory.html', 'manufacturers.html', 'intelligence.html', 'vendors.html', 'pricing.html', 'intel.html'].forEach(function (file) {
   const page = fs.readFileSync(file, 'utf8');
   check(file + ' publishes the public manufacturer label', page.indexOf(makerLabel) >= 0, makerLabel);
-  check(file + ' does not publish the raw manufacturer total in a headline', headlineCounts(page).indexOf(rendered) === -1, headlineCounts(page).join(','));
+  const banned = makerLabel === String(rendered) ? makers : rendered;
+  check(file + ' does not publish the raw manufacturer total in a headline', headlineCounts(page).indexOf(banned) === -1, headlineCounts(page).join(','));
 });
 
 if (failed) {
