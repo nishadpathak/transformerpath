@@ -189,3 +189,5 @@ assert.ok(!aff.includes('originIATA'));
 assert.ok(aff.includes("cabinEl.value === 'c'"));
 
 console.log('travelpayouts-affiliate.test.js OK');
+
+require("./editorial-affiliates.test.js");
