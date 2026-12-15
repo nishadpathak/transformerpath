@@ -10,14 +10,13 @@ assert.match(src, /Any later routing is manual, limited to at most 5 matched sup
 assert.match(src, /separate, redacted request summaries, not the form you submit/);
 assert.match(src, /The RFQ consent below covers the listed form fields, not emailed files\./);
 assert.match(src, /For confidential or restricted documents, ask how to share them before attaching anything/);
-assert.match(src, /mailto:hello@transformerpath\.com\?subject='\+encodeURIComponent\(refNo\)/);
+assert.match(src, /mailto:hello@transformerpath\.com\?subject='\+encodeURIComponent\(reference\)/);
 assert.doesNotMatch(src, /<input[^>]+type="file"/i);
-assert.match(src, /if\(stage!=='offered' && stage!=='reply in' && stage!=='closed'\)/);
-assert.doesNotMatch(src, /qualifiedMatchTrack\('offered'\)|Matched automatically\./);
+assert.doesNotMatch(src, /qualifiedMatchTrack\(|Matched automatically\./);
 assert.match(src, /TP_EVENT\('rfq_submitted', \{\}\)/);
 
-const post = src.slice(src.indexOf("function notifyInbox()"), src.indexOf('    }).finally(function(){ if(button)'));
-assert.match(post, /stored\.then\(function\(\)\{[\s\S]+Promise\.all\(\[notifyInbox\(\), reviewRequest\(\)\]\)/);
+const post = src.slice(src.indexOf("function notifyInbox()"));
+assert.match(post, /stored\.then\(function\(\)\{[\s\S]+receipt\.hidden=false;[\s\S]+notifyInbox\(\)\.then[\s\S]+reviewRequest\(\)\.then/);
 assert.match(post, /RFQ storage was not confirmed\. No supplier was contacted by this form/);
 
 console.log('RFQ intake copy, reviewed stages, contact/attachment boundaries and storage order passed.');
