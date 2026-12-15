@@ -293,6 +293,7 @@ function shell(title, desc, canonical, body, ld, eventId, flags) {
     '<link rel="canonical" href="' + canonical + '">' + (flags.alternates || '') +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath">' +
     '<meta property="og:title" content="' + esc(title) + '"><meta property="og:url" content="' + canonical + '">' +
+    (flags.ogDescription ? '<meta property="og:description" content="' + esc(flags.ogDescription) + '">' : '') +
     '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="' + robots + '">' +
     '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="stylesheet" href="../../tp-nav.css?v=' + CSSV + '">' +
     '<link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
@@ -373,6 +374,7 @@ Object.keys(groups).forEach((slug) => {
     const stepGuide = ev.id === stepLocale.ID && !eventSeo.shouldNoindexEdition(ev, TODAY);
     const edBody = '<nav style="font-size:.8rem"><a href="../../events.html">Events</a> › <a href="../' + esc(slug) + '/">' + esc(seriesName) + '</a> › ' + esc(ev.name) + '</nav>' +
       '<h1>' + esc(ev.name) + '</h1>' + (stepGuide ? stepLocale.handoffLink('en') : '') +
+      (ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-promo').editionPromo(TODAY) : '') +
       '<p>' + (badge || '') + '</p>' +
       '<p class="lead">' + esc(dateLine(ev)) + '</p>' +
       deadlineCallout(ev) + visitorCtaHtml(ev) + epFloor.editionBlock(ev.id) + enlit.registration(ev, TODAY, 'edition') +
@@ -408,6 +410,7 @@ Object.keys(groups).forEach((slug) => {
     ];
     const noindex = eventSeo.shouldNoindexEdition(ev, TODAY);
     const eventInput = eventSeo.editionInput(ev);
+    if (ev.id === 'step-power-transformers-2027') eventInput.organizer = 'STEP';
     if (ev.id === 'ep-shanghai-2026' && ev.visitor_cta && httpHref(ev.visitor_cta.href_after)) {
       eventInput.offer = { name: ev.visitor_cta.label, price: '0', priceCurrency: 'CNY', url: ev.visitor_cta.href_after };
     }
@@ -419,7 +422,8 @@ Object.keys(groups).forEach((slug) => {
       ldScript(edUrl, edCrumbs, eventInput),
       ev.id,
       { role: 'edition', eventId: ev.id, noindex: noindex, online: schema.isOnlineEvent(ev),
-        alternates: stepGuide ? stepLocale.alternateTags() : '' }
+        alternates: stepGuide ? stepLocale.alternateTags() : '',
+        ogDescription: ev.id === 'step-power-transformers-2027' ? eventSeo.editionMetaDescription(ev) : '' }
     ));
     if (stepGuide) {
       writePage(stepLocale.ES_FILE, stepLocale.renderGuide({ event: ev, sponsorLinked: Boolean(publishedHref('/services/reinhausen-brasil/')) }));
