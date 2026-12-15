@@ -13,5 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Generate the service directory as in production
+        run: node build-services.js
       - name: Phone overflow, archive stamps, and Netlify build table
         run: node tests/live-qa-layout-regression.js && node tests/case-study-links-regression.js && node tests/voice-elin-supplier-regression.js && node tests/sitemap-tender-slug-regression.js && node tests/link-fixes.js
