@@ -60,10 +60,19 @@ const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta cha
   '</head>\n<body>\n' + HEAD + '\n<main class="c-wrap" data-lead-times="1">' +
   '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="/tenders.html">Tenders</a> · <a href="/tenders/countries.html">Countries</a> · Lead times</nav>' +
   '<h1>Lead times and factory capacity</h1>' +
-  '<p class="lead">Free tracker. Every row is a figure already stored with a source URL and a day or a month. Last checked is that stored date. For a news item it is the publication date on the intel record, not a separate factory audit. For the Virginia Transformer capacity row it is the day that company page was read. A month is shown when the source label names a month and no day. Records with only a year, or with no date, are left off.</p>' +
+  '<p class="lead">Free tracker. In the tables, every row is a figure already stored with a source URL and a day or a month. Last checked is that stored date. For a news item it is the publication date on the intel record, not a separate factory audit. For the Virginia Transformer capacity row it is the day that company page was read. A month is shown when the source label names a month and no day. Records with only a year, or with no date, are left off.</p>' +
   '<p class="note">' + rows.length + ' rows · ' + lead.length + ' lead time · ' + capacity.length + ' factory capacity. <a href="/article-lead-times.html">Why lead times got longer</a> is a separate guide. Typical lead times by class and region are on the <a href="/lead-times/">grid lead-time tracker</a>.</p>' +
   '<h2>Lead times (' + lead.length + ')</h2>' + table(lead) +
   '<h2>Factory capacity (' + capacity.length + ')</h2>' + table(capacity) +
+  '<section id="planned-component-capacity" aria-labelledby="planned-components-heading">' +
+  '<h2 id="planned-components-heading">Planned component capacity</h2>' +
+  '<p class="note">Announced projects without a disclosed output figure are tracked separately from the tables above.</p>' +
+  '<article aria-labelledby="tervakoski-pressboard">' +
+  '<h3 id="tervakoski-pressboard"><a href="/accessories/tervakoski-oy-delfort/">Tervakoski Oy (delfort)</a> · Finland</h3>' +
+  '<p><strong>Planned, not operating:</strong> delfort announced an additional transformer pressboard machine at its Tervakoski mill, with operations planned for 2027. Annual output and a start month were not disclosed. This announcement is not evidence of additional supply being available to order.</p>' +
+  '<p class="note">In July, delfort also announced that German transformer insulation-kit maker Isotek had joined the group.</p>' +
+  '<p class="note">Sources: <a href="https://delfortgroup.com/press/delfort-invests-in-new-pressboard-machine-to-expand-its-portfolio-of-insulation-materials-for-the-transformer-industry/">delfort’s 22 May 2026 announcement</a> · <a href="https://delfortgroup.com/press/delfort-expands-its-electrical-insulation-materials-portfolio/">delfort’s 10 July 2026 update</a>.</p>' +
+  '</article></section>' +
   '<h2>Left off this page</h2>' +
   '<ul class="note">' +
   '<li>Intel items whose only date is a year, and intel items that have a URL but no date.</li>' +
