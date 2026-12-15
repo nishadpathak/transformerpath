@@ -188,4 +188,28 @@ const aff = fs.readFileSync('tp-affiliate.js', 'utf8');
 assert.ok(!aff.includes('originIATA'));
 assert.ok(aff.includes("cabinEl.value === 'c'"));
 
+const stepTravel = tp.spotlightLinks({
+  slug: 'step-power-transformers-2027',
+  city: 'Medellín',
+  country: 'Colombia',
+  checkIn: '2027-03-03',
+  checkOut: '2027-03-05',
+  today: '2026-12-15',
+  confirmed: true,
+  pageHref: '/events/step-power-transformers-2027/',
+  disclosureHref: '/affiliate-disclosure.html',
+});
+assert.ok(stepTravel.indexOf('data-tp-dest="MDE"') >= 0);
+assert.ok(stepTravel.indexOf('value="2027-03-02"') >= 0);
+assert.ok(stepTravel.indexOf('value="2027-03-06"') >= 0);
+assert.ok(stepTravel.indexOf('marker=736890') >= 0);
+assert.ok(stepTravel.indexOf('548938') >= 0);
+assert.ok(stepTravel.indexOf('rel="noopener sponsored nofollow"') >= 0);
+assert.ok(stepTravel.indexOf('Airport transfer in Medellín') >= 0);
+assert.ok(stepTravel.indexOf('eSIM for Colombia (Yesim)') >= 0);
+assert.ok(stepTravel.indexOf('search.hotellook.com') < 0);
+assert.ok(stepTravel.indexOf('booking.com') < 0);
+assert.ok(stepTravel.indexOf('visitorscoverage.com') < 0);
+assert.strictEqual(tp.spotlightLinks(Object.assign({}, mee, { today: '2027-06-01' })), '');
+
 console.log('travelpayouts-affiliate.test.js OK');
