@@ -46,8 +46,9 @@ ok(article.indexOf('>Advertisement<') !== -1, 'slot is labelled Advertisement');
 ok(article.indexOf('data-ad-slot="' + cfg.INCONTENT_SLOT + '"') !== -1, 'slot id comes from the constant');
 ok(article.indexOf('hidden') !== -1 && article.indexOf('tp-ad-collapsed') !== -1, 'placeholder slot is collapsed');
 ok(article.indexOf('<h1>Title</h1>') < slotAt, 'knowledge slot is below the title');
-ok(inject.headInner(article).indexOf(cfg.LOADER) !== -1, 'knowledge article loader is inside head');
-ok(article.split(cfg.LOADER).length === 2, 'knowledge article loader appears once');
+ok(inject.headInner(article).indexOf(cfg.LOADER) === -1, 'no AdSense loader before consent');
+ok(article.indexOf('tp-cookie-consent') !== -1, 'ad slot is consent-gated');
+ok(article.split(cfg.LOADER).length === 1, 'knowledge article has no pre-consent loader');
 ok(inject.stampHtml(article, 'knowledge/transformer-impedance.html') === article, 'stamping an article twice does not duplicate the loader');
 
 const PRICING = '<!DOCTYPE html><html><head></head><body><h1>Pricing</h1><section class="hero"></section></body></html>';
@@ -69,7 +70,7 @@ const LEARN = '<!DOCTYPE html><html><head><title>Learn</title></head><body><main
 const learn = inject.stampHtml(LEARN, 'learn.html');
 ok(inject.isLearnPage('learn.html') && inject.wantsInContentSlot('learn.html'), 'learn.html gets a slot');
 ok(inject.isLearnPage('engineer-track.html') && inject.isLearnPage('construction-guide.html'), 'track and construction guide are learn pages');
-ok(learn.split(cfg.LOADER).length === 2, 'learn page loader appears once');
+ok(learn.split(cfg.LOADER).length === 1, 'learn page has no pre-consent loader');
 ok(learn.indexOf('data-tp-ad="in-content"') > learn.indexOf('</section>'), 'learn slot is below the hero');
 ok(learn.indexOf('data-tp-ad="in-content"') < learn.indexOf('<h2>Next</h2>'), 'learn slot stays after the first section');
 ok(learn.split('data-tp-ad="in-content"').length === 2, 'learn page has one slot');
@@ -89,23 +90,23 @@ ok(guide.indexOf(cfg.LOADER) === -1, 'buy-early does not gain the AdSense loader
 ok(guide.indexOf('/consent.js') !== -1, 'buy-early gains the consent script when missing');
 
 const realLearn = inject.stampHtml(fs.readFileSync('learn.html', 'utf8'), 'learn.html');
-ok(realLearn.split(cfg.LOADER).length === 2 && realLearn.split('data-tp-ad="in-content"').length === 2, 'published learn.html gets one loader and one slot');
+ok(realLearn.split(cfg.LOADER).length === 1 && realLearn.split('data-tp-ad="in-content"').length === 2, 'published learn.html gets consent-gated slot, no loader');
 const realHero = realLearn.search(/<section[^>]*class="[^"]*\bhero\b/);
 ok(realLearn.indexOf('data-tp-ad="in-content"') > realLearn.indexOf('</section>', realHero), 'published learn slot is below the hero');
 
 const realTrack = inject.stampHtml(fs.readFileSync('engineer-track.html', 'utf8'), 'engineer-track.html');
-ok(realTrack.split(cfg.LOADER).length === 2 && realTrack.split('data-tp-ad="in-content"').length === 2, 'engineer track gets one loader and one slot');
+ok(realTrack.split(cfg.LOADER).length === 1 && realTrack.split('data-tp-ad="in-content"').length === 2, 'engineer track gets consent-gated slot');
 
 const realBuild = inject.stampHtml(fs.readFileSync('construction-guide.html', 'utf8'), 'construction-guide.html');
-ok(realBuild.split(cfg.LOADER).length === 2 && realBuild.split('data-tp-ad="in-content"').length === 2, 'construction guide gets one loader and one slot');
+ok(realBuild.split(cfg.LOADER).length === 1 && realBuild.split('data-tp-ad="in-content"').length === 2, 'construction guide gets consent-gated slot');
 ok(realBuild.indexOf('data-tp-ad="in-content"') > realBuild.search(/<h1[\s>]/), 'construction guide slot is below the title');
 
 const realArticle = inject.stampHtml(fs.readFileSync('knowledge/transformer-impedance.html', 'utf8'), 'knowledge/transformer-impedance.html');
-ok(realArticle.split(cfg.LOADER).length === 2 && realArticle.split('data-tp-ad="in-content"').length === 2, 'published knowledge article gets one loader and one slot');
+ok(realArticle.split(cfg.LOADER).length === 1 && realArticle.split('data-tp-ad="in-content"').length === 2, 'published knowledge article gets consent-gated slot');
 
 const realGuide = inject.stampHtml(fs.readFileSync('guides/us-eu-grid-equipment/index.html', 'utf8'), 'guides/us-eu-grid-equipment/index.html');
 ok(inject.isArticlePage('guides/us-eu-grid-equipment/index.html'), 'buyer guide is an article page');
-ok(realGuide.split(cfg.LOADER).length === 2 && realGuide.split('data-tp-ad="in-content"').length === 2, 'buyer guide gets one loader and one slot');
+ok(realGuide.split(cfg.LOADER).length === 1 && realGuide.split('data-tp-ad="in-content"').length === 2, 'buyer guide gets consent-gated slot');
 
 const consent = fs.readFileSync('consent.js', 'utf8');
 ok(consent.indexOf('adsbygoogle') === -1, 'consent.js does not inject the AdSense loader');

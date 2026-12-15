@@ -9,6 +9,9 @@
 
 [build.environment]
   TZ = "UTC"
+  # Live GCC portal probes hang/expire in Netlify builds; discovery data is
+  # committed and the report honestly stamps probes as skipped.
+  TP_SKIP_ADAPTER_PROBES = "1"
   # Public browser values written into supabase-config.js. Not the service-role key.
   SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY"
 
