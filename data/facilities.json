@@ -1,8 +1,8 @@
 {
   "$schema": "https://transformerpath.com/facilities.schema.json",
-  "generated_at": "2026-12-11T12:41:40.828Z",
-  "count": 1130,
-  "public_count": 35,
+  "generated_at": "2026-12-13T03:25:26.738Z",
+  "count": 1137,
+  "public_count": 29,
   "note": "count = every explicit plant record (census city or sourced). public_count = plants with sourced evidence, counted once per city and country inside a company group. A sister-company copy of the same plant is not counted again. HQ-clone facilities are not created.",
   "facilities": [
     {
@@ -671,34 +671,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:al-fanar:",
-      "company_id": "cmp:al-fanar",
-      "company_name": "Al Fanar",
-      "facility_name": "Al Fanar — —",
-      "city": "—",
-      "country": "—",
-      "region": "",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "Company intelligence store (listed plant city)",
-      "source_tier": "Tier C",
-      "source_url": "",
-      "last_checked": "2026-08-15",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:al-hassan-switchgear-and-transformers-co:buraimi-muscat",
       "company_id": "cmp:al-hassan-switchgear-and-transformers-co",
       "company_name": "Al Hassan Switchgear & Transformers Co.",
@@ -1216,6 +1188,34 @@
       "source_tier": "Tier C",
       "source_url": "https://www.alfanar.com/",
       "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:alfanar:",
+      "company_id": "cmp:alfanar",
+      "company_name": "alfanar",
+      "facility_name": "alfanar — —",
+      "city": "—",
+      "country": "—",
+      "region": "",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "",
+      "last_checked": "2026-08-15",
       "confidence": "LIMITED"
     },
     {
@@ -3176,10 +3176,10 @@
       "city": "Jebel Ali Free Zone (JAFZA), Dubai",
       "country": "UAE",
       "region": "Middle East",
-      "status": "SOURCED",
-      "claim_type": "INDEPENDENTLY_SOURCED",
+      "status": "UNCLEAR",
+      "claim_type": "",
       "produces": "",
-      "public_count": true,
+      "public_count": false,
       "capabilities": {
         "transformer_types": [
           "TR_DISTRIBUTION",
@@ -3193,15 +3193,11 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Official company page fetched 2026-10-14",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://beta-transformers.ae/",
-      "last_checked": "2026-10-14",
-      "confidence": "LIMITED",
-      "site": "RA08SC0-2, JAFZA, Dubai",
-      "source_type": "OFFICIAL_COMPANY",
-      "source_checked_at": "2026-10-14",
-      "evidence_quote": "Manufacturing Location RA08SC0-2 JAFZA DUBAI, UAE"
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
     },
     {
       "id": "fac:bey-trafo:sanl-urfa-eyyubiye",
@@ -4865,10 +4861,10 @@
       "city": "Al Ghail Industrial Area, Ras Al Khaimah",
       "country": "UAE",
       "region": "Middle East",
-      "status": "SOURCED",
-      "claim_type": "INDEPENDENTLY_SOURCED",
+      "status": "UNCLEAR",
+      "claim_type": "",
       "produces": "",
-      "public_count": true,
+      "public_count": false,
       "capabilities": {
         "transformer_types": [
           "TR_POWER",
@@ -4883,15 +4879,11 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Official company page fetched 2026-10-14",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://cruxtransformers.com/",
-      "last_checked": "2026-10-14",
-      "confidence": "LIMITED",
-      "site": "Al Ghail Industrial Area of RAKIA",
-      "source_type": "OFFICIAL_COMPANY",
-      "source_checked_at": "2026-10-14",
-      "evidence_quote": "Al Ghail Industrial Area of RAKIA Ras Al Khaima, UAE"
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
     },
     {
       "id": "fac:ctc-group:hanoi",
@@ -8383,10 +8375,10 @@
       "city": "Jebel Ali, Dubai",
       "country": "UAE",
       "region": "Middle East",
-      "status": "SOURCED",
-      "claim_type": "INDEPENDENTLY_SOURCED",
+      "status": "UNCLEAR",
+      "claim_type": "",
       "produces": "",
-      "public_count": true,
+      "public_count": false,
       "capabilities": {
         "transformer_types": [
           "TR_POWER",
@@ -8400,15 +8392,11 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Official company page fetched 2026-10-14",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
-      "source_url": "https://www.emiratestransformer.com/ae/en/",
-      "last_checked": "2026-10-14",
-      "confidence": "LIMITED",
-      "site": "Jebel Ali, Dubai",
-      "source_type": "OFFICIAL_COMPANY",
-      "source_checked_at": "2026-10-14",
-      "evidence_quote": "38+ years of manufacturing heritage in Jebel Ali, serving the GCC and beyond."
+      "source_url": "https://www.emiratestransformer.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
     },
     {
       "id": "fac:emo-ohrid-emo-transformatori:ohrid",
@@ -9121,10 +9109,10 @@
       "city": "Hamriyah Free Zone, Sharjah",
       "country": "UAE",
       "region": "Middle East",
-      "status": "SOURCED",
-      "claim_type": "INDEPENDENTLY_SOURCED",
+      "status": "UNCLEAR",
+      "claim_type": "",
       "produces": "",
-      "public_count": true,
+      "public_count": false,
       "capabilities": {
         "transformer_types": [
           "TR_DISTRIBUTION"
@@ -9137,15 +9125,11 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Official company page fetched 2026-10-14",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
-      "source_url": "https://eurogulftransformers.com/contact/",
-      "last_checked": "2026-10-14",
-      "confidence": "LIMITED",
-      "site": "Plot No. 2C-14 and 2C-15, Hamriyah Free Zone",
-      "source_type": "OFFICIAL_COMPANY",
-      "source_checked_at": "2026-10-14",
-      "evidence_quote": "Plot No. 2C-14 & 2C-15, Hamriyah Free Zone, Sharjah, U.A.E."
+      "source_url": "https://eurogulftransformers.com/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
     },
     {
       "id": "fac:evr-power-systems:hyderabad-chennai",
@@ -9360,11 +9344,11 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:faraday-transformadores:buenos-aires",
-      "company_id": "cmp:faraday-transformadores",
-      "company_name": "Faraday Transformadores",
-      "facility_name": "Faraday Transformadores",
-      "city": "Buenos Aires",
+      "id": "fac:faraday:quilmes",
+      "company_id": "cmp:faraday",
+      "company_name": "Faraday",
+      "facility_name": "Faraday — Quilmes",
+      "city": "Quilmes",
       "country": "Argentina",
       "region": "Latin America",
       "status": "UNCLEAR",
@@ -9373,8 +9357,8 @@
       "public_count": false,
       "capabilities": {
         "transformer_types": [
-          "TR_DISTRIBUTION",
-          "TR_DRY_CAST"
+          "TR_POWER",
+          "TR_DISTRIBUTION"
         ],
         "max_voltage_kv": null,
         "max_mva": null,
@@ -9384,9 +9368,9 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "TransformerPath census (site list; status unclassified)",
+      "source": "Company intelligence store (listed plant city)",
       "source_tier": "Tier C",
-      "source_url": "https://www.faraday.com.ar/",
+      "source_url": "https://faradaysa.com.ar",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -9545,12 +9529,12 @@
       "company_name": "Federal Power Transformers LLC",
       "facility_name": "Federal Power Transformers LLC",
       "city": "ICAD-1, Mussafah, Abu Dhabi",
-      "country": "UAE",
+      "country": "GCC",
       "region": "Middle East",
-      "status": "SOURCED",
-      "claim_type": "INDEPENDENTLY_SOURCED",
+      "status": "UNCLEAR",
+      "claim_type": "",
       "produces": "",
-      "public_count": true,
+      "public_count": false,
       "capabilities": {
         "transformer_types": [
           "TR_POWER",
@@ -9565,15 +9549,11 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Official company page fetched 2026-10-14",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
-      "source_url": "https://federalpowertransformers.com/",
-      "last_checked": "2026-10-14",
-      "confidence": "LIMITED",
-      "site": "ICAD 1, Mussafah",
-      "source_type": "OFFICIAL_COMPANY",
-      "source_checked_at": "2026-10-14",
-      "evidence_quote": "dedicated facility at ICAD1 - Abu Dhabi, for the manufacture of power transformers"
+      "source_url": "https://federalpowertransformers.com",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
     },
     {
       "id": "fac:federal-transformers-and-switchgears-zubair:rusayl",
@@ -10575,10 +10555,10 @@
       "city": "Jebel Ali Free Zone, Dubai",
       "country": "UAE",
       "region": "Middle East",
-      "status": "SOURCED",
-      "claim_type": "INDEPENDENTLY_SOURCED",
+      "status": "UNCLEAR",
+      "claim_type": "",
       "produces": "",
-      "public_count": true,
+      "public_count": false,
       "capabilities": {
         "transformer_types": [
           "TR_POWER",
@@ -10592,15 +10572,11 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Official company page fetched 2026-10-14",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://globaltransformers.com/",
-      "last_checked": "2026-10-14",
-      "confidence": "LIMITED",
-      "site": "Plot No. MO-07106, Jebel Ali Free Zone",
-      "source_type": "OFFICIAL_COMPANY",
-      "source_checked_at": "2026-10-14",
-      "evidence_quote": "Our Location PO Box 17963, Plot No. MO-07106, Jebel Ali, Free Zone, Dubai, U.A.E"
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
     },
     {
       "id": "fac:gnt-transformers:faridabad",
@@ -17588,9 +17564,9 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:magnetron-brasil:curitiba",
-      "company_id": "cmp:magnetron-brasil",
-      "company_name": "Magnetron Brasil",
+      "id": "fac:magnetron:curitiba",
+      "company_id": "cmp:magnetron",
+      "company_name": "Magnetron",
       "facility_name": "Magnetron Brasil",
       "city": "Curitiba, PR",
       "country": "Brazil",
@@ -19040,6 +19016,36 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://miron.com.ar",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:miron:buenos-aires",
+      "company_id": "cmp:miron",
+      "company_name": "Miron",
+      "facility_name": "Transformadores Miron",
+      "city": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.transformadormiron.com.ar",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -21678,6 +21684,37 @@
       "source_tier": "Tier C",
       "source_url": "https://www.primemeiden.com",
       "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:prodelca-s-a:las-mananitas",
+      "company_id": "cmp:prodelca-s-a",
+      "company_name": "PRODELCA S.A.",
+      "facility_name": "PRODELCA S.A. — Las Mañanitas",
+      "city": "Las Mañanitas",
+      "country": "Panama",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "https://prodelcasa.com/nosotros",
+      "last_checked": "2026-12-12",
       "confidence": "LIMITED"
     },
     {
@@ -26828,6 +26865,37 @@
       "confidence": "LIMITED"
     },
     {
+      "id": "fac:sj-transformadores:costa-rica",
+      "company_id": "cmp:sj-transformadores",
+      "company_name": "SJ Transformadores",
+      "facility_name": "SJ Transformadores — —",
+      "city": "—",
+      "country": "Costa Rica",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "https://sjtransformadores.com/",
+      "last_checked": "2026-12-12",
+      "confidence": "LIMITED"
+    },
+    {
       "id": "fac:skipperseil-limited:gurugram",
       "company_id": "cmp:skipperseil-limited",
       "company_name": "SkipperSeil Limited",
@@ -27774,6 +27842,38 @@
       "confidence": "LIMITED"
     },
     {
+      "id": "fac:tadeo-czerweny:galvez",
+      "company_id": "cmp:tadeo-czerweny",
+      "company_name": "Tadeo Czerweny",
+      "facility_name": "Transformadores Tadeo Czerweny S.A.",
+      "city": "Gálvez, Santa Fe",
+      "country": "Argentina",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION",
+          "SR"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "TransformerPath census (site list; status unclassified)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.tadeoczerweny.com.ar/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
       "id": "fac:taihan-electric-transformers:anyang",
       "company_id": "cmp:taihan-electric-transformers",
       "company_name": "Taihan Electric Transformers",
@@ -28337,6 +28437,36 @@
       "confidence": "LIMITED"
     },
     {
+      "id": "fac:tecnelectro-costa-rica:uruca",
+      "company_id": "cmp:tecnelectro-costa-rica",
+      "company_name": "Tecnelectro Costa Rica",
+      "facility_name": "Tecnelectro Costa Rica — Uruca, San José",
+      "city": "Uruca, San José",
+      "country": "Costa Rica",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "https://www.tecnelectrocr.com/",
+      "last_checked": "2026-12-12",
+      "confidence": "LIMITED"
+    },
+    {
       "id": "fac:tecnoelectro:buenos-aires",
       "company_id": "cmp:tecnoelectro",
       "company_name": "Tecnoelectro",
@@ -28622,10 +28752,10 @@
       "city": "Al Ain, Abu Dhabi",
       "country": "UAE",
       "region": "Middle East",
-      "status": "SOURCED",
-      "claim_type": "INDEPENDENTLY_SOURCED",
+      "status": "UNCLEAR",
+      "claim_type": "",
       "produces": "",
-      "public_count": true,
+      "public_count": false,
       "capabilities": {
         "transformer_types": [
           "TR_DRY_CAST",
@@ -28639,15 +28769,11 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Official company page fetched 2026-10-14",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "https://the-rsgroup.com/tesar/tesar-gulf/",
-      "last_checked": "2026-10-14",
-      "confidence": "LIMITED",
-      "site": "Al Ain production site",
-      "source_type": "OFFICIAL_COMPANY",
-      "source_checked_at": "2026-10-14",
-      "evidence_quote": "Tesar Gulf, with its production site in Al Ain (United Arab Emirates), has been developing and manufacturing cast resin transformers"
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
     },
     {
       "id": "fac:tesar-s-r-l:italy",
@@ -30467,6 +30593,37 @@
       "confidence": "LIMITED"
     },
     {
+      "id": "fac:transformadores-fois-s-a:juan-diaz",
+      "company_id": "cmp:transformadores-fois-s-a",
+      "company_name": "Transformadores FOIS S.A.",
+      "facility_name": "Transformadores FOIS S.A. — Juan Díaz",
+      "city": "Juan Díaz",
+      "country": "Panama",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "https://transformadoresfois.com/",
+      "last_checked": "2026-12-12",
+      "confidence": "LIMITED"
+    },
+    {
       "id": "fac:transformadores-ges:zaragoza",
       "company_id": "cmp:transformadores-ges",
       "company_name": "Transformadores Ges",
@@ -30622,36 +30779,6 @@
       "confidence": "LIMITED"
     },
     {
-      "id": "fac:transformadores-miron:buenos-aires",
-      "company_id": "cmp:transformadores-miron",
-      "company_name": "Transformadores Miron",
-      "facility_name": "Transformadores Miron",
-      "city": "Buenos Aires",
-      "country": "Argentina",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.transformadormiron.com.ar",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
       "id": "fac:transformadores-oliver-s-a-sucursal-portugal:sintra",
       "company_id": "cmp:transformadores-oliver-s-a-sucursal-portugal",
       "company_name": "Transformadores Oliver S.A. (Sucursal Portugal)",
@@ -30769,38 +30896,6 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "http://www.transanfelix.com/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:transformadores-tadeo-czerweny-s-a:galvez",
-      "company_id": "cmp:transformadores-tadeo-czerweny-s-a",
-      "company_name": "Transformadores Tadeo Czerweny S.A.",
-      "facility_name": "Transformadores Tadeo Czerweny S.A.",
-      "city": "Gálvez, Santa Fe",
-      "country": "Argentina",
-      "region": "Latin America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_POWER",
-          "TR_DISTRIBUTION",
-          "SR"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "TransformerPath census (site list; status unclassified)",
-      "source_tier": "Tier C",
-      "source_url": "https://www.tadeoczerweny.com.ar/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -30953,37 +31048,6 @@
       "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
       "source_url": "http://www.transersac.com.pe/",
-      "last_checked": "2026-08-28",
-      "confidence": "LIMITED"
-    },
-    {
-      "id": "fac:transformadores-zetrak:tlalnepantla",
-      "company_id": "cmp:transformadores-zetrak",
-      "company_name": "Transformadores Zetrak",
-      "facility_name": "Transformadores Zetrak — Tlalnepantla",
-      "city": "Tlalnepantla",
-      "country": "Mexico",
-      "region": "North America",
-      "status": "UNCLEAR",
-      "claim_type": "",
-      "produces": "",
-      "public_count": false,
-      "capabilities": {
-        "transformer_types": [
-          "TR_DISTRIBUTION",
-          "TR_DRY_CAST"
-        ],
-        "max_voltage_kv": null,
-        "max_mva": null,
-        "annual_mva_capacity": null,
-        "annual_capacity_note": "Not publicly disclosed",
-        "certifications": [],
-        "test_capabilities": [],
-        "produces": ""
-      },
-      "source": "Company intelligence store (listed plant city)",
-      "source_tier": "Tier C",
-      "source_url": "https://zetrak.com.mx/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
     },
@@ -31345,13 +31409,13 @@
       "company_id": "cmp:transtech-transformers-llc",
       "company_name": "Transtech Transformers LLC",
       "facility_name": "Transtech Transformers LLC",
-      "city": "ICAD II, Mussafah, Abu Dhabi",
+      "city": "Abu Dhabi",
       "country": "UAE",
       "region": "Middle East",
-      "status": "SOURCED",
-      "claim_type": "INDEPENDENTLY_SOURCED",
+      "status": "UNCLEAR",
+      "claim_type": "",
       "produces": "",
-      "public_count": true,
+      "public_count": false,
       "capabilities": {
         "transformer_types": [
           "TR_DISTRIBUTION",
@@ -31365,15 +31429,11 @@
         "test_capabilities": [],
         "produces": ""
       },
-      "source": "Official company page fetched 2026-10-14",
+      "source": "TransformerPath census (site list; status unclassified)",
       "source_tier": "Tier C",
-      "source_url": "http://transtech-ad.ae/",
-      "last_checked": "2026-10-14",
-      "confidence": "LIMITED",
-      "site": "ICAD II, Mussafah",
-      "source_type": "OFFICIAL_COMPANY",
-      "source_checked_at": "2026-10-14",
-      "evidence_quote": "Transtech Transfomers LLC ICAD II, Mussafah P.O.Box 128488, Abu Dhabi U.A.E."
+      "source_url": "http://www.transtech-ad.ae",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
     },
     {
       "id": "fac:transtron-electricals-pvt-ltd:meerut",
@@ -32526,6 +32586,37 @@
       "source_tier": "Tier C",
       "source_url": "https://vasile.com.ar",
       "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:veltron-power:lima",
+      "company_id": "cmp:veltron-power",
+      "company_name": "Veltron Power",
+      "facility_name": "Veltron Power — Lima",
+      "city": "Lima",
+      "country": "Peru",
+      "region": "Latin America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "https://veltronpower.com/",
+      "last_checked": "2026-12-12",
       "confidence": "LIMITED"
     },
     {
@@ -34166,6 +34257,38 @@
       "confidence": "LIMITED"
     },
     {
+      "id": "fac:zetrak:polotitlan",
+      "company_id": "cmp:zetrak",
+      "company_name": "Zetrak",
+      "facility_name": "Zetrak — Polotitlán",
+      "city": "Polotitlán",
+      "country": "Mexico",
+      "region": "North America",
+      "status": "UNCLEAR",
+      "claim_type": "",
+      "produces": "",
+      "public_count": false,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER",
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not publicly disclosed",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": ""
+      },
+      "source": "Company intelligence store (listed plant city)",
+      "source_tier": "Tier C",
+      "source_url": "https://zetrak.com.mx/",
+      "last_checked": "2026-08-28",
+      "confidence": "LIMITED"
+    },
+    {
       "id": "fac:zhejiang-huada-transformer:yueqing",
       "company_id": "cmp:zhejiang-huada-transformer",
       "company_name": "Zhejiang Huada Transformer",
@@ -34749,6 +34872,68 @@
       "source_url": "https://www.ztyg.com.cn/",
       "last_checked": "2026-08-28",
       "confidence": "LIMITED"
+    },
+    {
+      "id": "fac:siemens-energy:dammam",
+      "company_id": "cmp:siemens-energy",
+      "company_name": "Siemens Energy",
+      "facility_name": "Siemens Energy — Dammam",
+      "city": "Dammam",
+      "country": "Saudi Arabia",
+      "region": "Middle East",
+      "status": "OPERATIONAL",
+      "claim_type": "COMPANY_STATED",
+      "produces": "Critical energy equipment manufacture and service; expansion adds transformer production capacity and related services (company-stated 30 Nov 2026). No plant MVA/kV rating stated.",
+      "public_count": true,
+      "capabilities": {
+        "transformer_types": [
+          "TR_POWER"
+        ],
+        "max_voltage_kv": null,
+        "max_mva": null,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not stated in primary release. Expansion: ~€140m (~SAR 600m), additional 60,000 m², 130 expected new jobs, ~850 existing employees (30 Nov 2026).",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": "Transformer production capacity and related services (expansion); critical energy equipment manufacture/service"
+      },
+      "source": "Siemens Energy press release, 30 Nov 2026",
+      "source_tier": "Tier A",
+      "source_url": "https://www.omterra.com/global/en/home/press-releases/siemens-energy-strengthens-saudi-arabia-s-grid-with--1-4-billion.html",
+      "last_checked": "2026-12-14",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "fac:dingmao-dm-jiangsu:jiangyan",
+      "company_id": "cmp:dingmao-dm-jiangsu",
+      "company_name": "Dingmao (DM) — Jiangsu",
+      "facility_name": "Dingmao (DM) — Jiangyan, Taizhou",
+      "city": "Taizhou (Jiangyan District)",
+      "country": "China",
+      "region": "Asia",
+      "status": "OPERATIONAL",
+      "claim_type": "COMPANY_STATED",
+      "produces": "Transformers 35 kV and below incl. distribution up to 10 MVA (liquid-immersed, cast resin, dry-type, pole-top), reactors, HV silicon rectifiers, silicon-steel/amorphous cores and active parts (official site, checked 2026-12-15).",
+      "public_count": true,
+      "capabilities": {
+        "transformer_types": [
+          "TR_DISTRIBUTION",
+          "TR_DRY_CAST",
+          "TR_RECTIFIER"
+        ],
+        "max_voltage_kv": 35,
+        "max_mva": 10,
+        "annual_mva_capacity": null,
+        "annual_capacity_note": "Not stated. Site approx. 33,000 m2 (official about page). Single-phase pole-top monthly capacity 1,200 units stated on product page - units, not MVA.",
+        "certifications": [],
+        "test_capabilities": [],
+        "produces": "Distribution/specialty transformers to 10 MVA/35 kV, cores and active parts"
+      },
+      "source": "Dingmao official about/product pages",
+      "source_tier": "Tier A",
+      "source_url": "https://www.dmtransformer.com/about-us",
+      "last_checked": "2026-12-15",
+      "confidence": "HIGH"
     }
   ]
 }
