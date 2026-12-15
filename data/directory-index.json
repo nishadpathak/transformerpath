@@ -1,13 +1,13 @@
 {
   "$schema": "https://transformerpath.com/directory.schema.json",
-  "generated": "2026-12-11T12:41:41.038Z",
-  "count": 2064,
+  "generated": "2026-12-13T03:26:17.094Z",
+  "count": 2069,
   "counts": {
-    "manufacturers": 1048,
-    "component_suppliers": 580,
+    "manufacturers": 1047,
+    "component_suppliers": 581,
     "machinery_manufacturers": 40,
     "testing_laboratories": 197,
-    "services": 124,
+    "services": 129,
     "logistics": 49,
     "associations": 8,
     "education": 28,
@@ -1963,89 +1963,6 @@
       "factory_count": 1
     },
     {
-      "id": "cmp:al-fanar",
-      "canonical_id": "cmp:al-fanar",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Al Fanar",
-      "slug": "al-fanar",
-      "country": "—",
-      "region": "",
-      "website": "",
-      "headquarters": "",
-      "product_codes": [],
-      "capability_labels": [],
-      "transformer_types": {
-        "power": {},
-        "distribution": {},
-        "dry_type": {},
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:al-fanar:"
-      ],
-      "factories": [
-        {
-          "city": "—",
-          "country": "—",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": ""
-      },
-      "completeness_score": 25,
-      "missing_fields": [
-        "Headquarters address",
-        "Official corporate website",
-        "Classified transformer product types",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-15",
-      "research_completeness": 1,
-      "research_status": "RESEARCH_REQUIRED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": null,
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
-    },
-    {
       "id": "cmp:al-hassan-switchgear-and-transformers-co",
       "canonical_id": "cmp:al-hassan-switchgear-and-transformers-co",
       "roles": [
@@ -3520,6 +3437,7 @@
       "certs": [],
       "testing_capability": null,
       "facility_ids": [
+        "fac:alfanar:",
         "fac:alfanar:casablanca",
         "fac:alfanar:riyadh"
       ],
@@ -3527,6 +3445,13 @@
         {
           "city": "Riyadh",
           "country": "Saudi Arabia",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        },
+        {
+          "city": "—",
+          "country": "—",
           "produces": "",
           "claim_type": "",
           "source_url": ""
@@ -9112,8 +9037,8 @@
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "LISTED",
       "featured": false,
-      "listing_tier": "verified",
-      "verified": true,
+      "listing_tier": "listed",
+      "verified": false,
       "sources": {
         "website": "https://www.beytrafo.com.tr",
         "capability_source": "https://www.beytrafo.com.tr/",
@@ -25684,7 +25609,7 @@
       "slug": "faraday",
       "country": "Argentina",
       "region": "Latin America",
-      "website": "http://faradaysa.com.ar",
+      "website": "https://faradaysa.com.ar",
       "headquarters": "",
       "product_codes": [
         "PT",
@@ -25717,11 +25642,12 @@
       "certs": [],
       "testing_capability": null,
       "facility_ids": [
-        "fac:faraday:buenos-aires"
+        "fac:faraday:buenos-aires",
+        "fac:faraday:quilmes"
       ],
       "factories": [
         {
-          "city": "Buenos Aires",
+          "city": "Quilmes",
           "country": "Argentina",
           "produces": "",
           "claim_type": "",
@@ -25739,7 +25665,7 @@
       "source_meta": {
         "source_title": "",
         "source_type": "",
-        "source_url": "http://faradaysa.com.ar"
+        "source_url": "https://faradaysa.com.ar"
       },
       "completeness_score": 50,
       "missing_fields": [
@@ -25758,102 +25684,11 @@
       "listing_tier": "listed",
       "verified": false,
       "sources": {
-        "website": "http://faradaysa.com.ar",
+        "website": "https://faradaysa.com.ar",
         "capability_source": "",
         "capability_note": ""
       },
-      "factory_count": 1
-    },
-    {
-      "id": "cmp:faraday-transformadores",
-      "canonical_id": "cmp:faraday-transformadores",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Faraday Transformadores",
-      "slug": "faraday-transformadores",
-      "country": "Argentina",
-      "region": "Latin America",
-      "website": "https://www.faraday.com.ar/",
-      "headquarters": "",
-      "product_codes": [
-        "DT",
-        "DRY"
-      ],
-      "capability_labels": [
-        "Distribution transformer",
-        "Dry-type"
-      ],
-      "transformer_types": {
-        "power": {},
-        "distribution": {
-          "__present": true
-        },
-        "dry_type": {
-          "__present": true
-        },
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:faraday-transformadores:buenos-aires"
-      ],
-      "factories": [
-        {
-          "city": "Buenos Aires",
-          "country": "Argentina",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": "https://www.faraday.com.ar/"
-      },
-      "completeness_score": 50,
-      "missing_fields": [
-        "Headquarters address",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-28",
-      "research_completeness": 4,
-      "research_status": "ACTIVE_CONFIRMED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": "https://www.faraday.com.ar/",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
+      "factory_count": 2
     },
     {
       "id": "cmp:farady-electric-co-ltd",
@@ -47198,6 +47033,7 @@
       "certs": [],
       "testing_capability": null,
       "facility_ids": [
+        "fac:magnetron:curitiba",
         "fac:magnetron:pereira"
       ],
       "factories": [
@@ -47243,98 +47079,7 @@
         "capability_source": "",
         "capability_note": ""
       },
-      "factory_count": 1
-    },
-    {
-      "id": "cmp:magnetron-brasil",
-      "canonical_id": "cmp:magnetron-brasil",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Magnetron Brasil",
-      "slug": "magnetron-brasil",
-      "country": "Brazil",
-      "region": "Latin America",
-      "website": "https://www.magnetron.com.br/",
-      "headquarters": "",
-      "product_codes": [
-        "DT",
-        "DRY"
-      ],
-      "capability_labels": [
-        "Distribution transformer",
-        "Dry-type"
-      ],
-      "transformer_types": {
-        "power": {},
-        "distribution": {
-          "__present": true
-        },
-        "dry_type": {
-          "__present": true
-        },
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:magnetron-brasil:curitiba"
-      ],
-      "factories": [
-        {
-          "city": "Curitiba, PR",
-          "country": "Brazil",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": "https://www.magnetron.com.br/"
-      },
-      "completeness_score": 50,
-      "missing_fields": [
-        "Headquarters address",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-28",
-      "research_completeness": 4,
-      "research_status": "ACTIVE_CONFIRMED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": "https://www.magnetron.com.br/",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
+      "factory_count": 2
     },
     {
       "id": "cmp:magnus-transformadores",
@@ -51261,11 +51006,17 @@
       "region": "Latin America",
       "website": "https://miron.com.ar",
       "headquarters": "",
-      "product_codes": [],
-      "capability_labels": [],
+      "product_codes": [
+        "DT"
+      ],
+      "capability_labels": [
+        "Distribution transformer"
+      ],
       "transformer_types": {
         "power": {},
-        "distribution": {},
+        "distribution": {
+          "__present": true
+        },
         "dry_type": {},
         "special": {}
       },
@@ -51282,6 +51033,7 @@
       "certs": [],
       "testing_capability": null,
       "facility_ids": [
+        "fac:miron:buenos-aires",
         "fac:miron:general-rodriguez"
       ],
       "factories": [
@@ -51306,10 +51058,9 @@
         "source_type": "",
         "source_url": "https://miron.com.ar"
       },
-      "completeness_score": 35,
+      "completeness_score": 50,
       "missing_fields": [
         "Headquarters address",
-        "Classified transformer product types",
         "Maximum voltage rating",
         "Maximum unit MVA / rating",
         "Standards compliance (IEC/IEEE) & ISO certifications",
@@ -51317,7 +51068,7 @@
       ],
       "provenance_type": "PUBLIC_SOURCE",
       "last_verified": "2026-08-15",
-      "research_completeness": 2,
+      "research_completeness": 4,
       "research_status": "ACTIVE_LIMITED_DATA",
       "commercial_status": "LISTED",
       "featured": false,
@@ -51328,7 +51079,7 @@
         "capability_source": "",
         "capability_note": ""
       },
-      "factory_count": 1
+      "factory_count": 2
     },
     {
       "id": "cmp:mitsubishi-electric",
@@ -58862,6 +58613,97 @@
       "verified": false,
       "sources": {
         "website": "https://www.primemeiden.com",
+        "capability_source": "",
+        "capability_note": ""
+      },
+      "factory_count": 1
+    },
+    {
+      "id": "cmp:prodelca-s-a",
+      "canonical_id": "cmp:prodelca-s-a",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "kind": "manufacturer",
+      "name": "PRODELCA S.A.",
+      "slug": "prodelca-s-a",
+      "country": "Panama",
+      "region": "Latin America",
+      "website": "https://prodelcasa.com/nosotros",
+      "headquarters": "",
+      "product_codes": [
+        "DT",
+        "DRY"
+      ],
+      "capability_labels": [
+        "Distribution transformer",
+        "Dry-type"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {
+          "__present": true
+        },
+        "dry_type": {
+          "__present": true
+        },
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [
+        "fac:prodelca-s-a:las-mananitas"
+      ],
+      "factories": [
+        {
+          "city": "Las Mañanitas",
+          "country": "Panama",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        }
+      ],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INFERRED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "",
+        "source_type": "",
+        "source_url": "https://prodelcasa.com/nosotros"
+      },
+      "completeness_score": 50,
+      "missing_fields": [
+        "Headquarters address",
+        "Maximum voltage rating",
+        "Maximum unit MVA / rating",
+        "Standards compliance (IEC/IEEE) & ISO certifications",
+        "Test bay specifications & utility references"
+      ],
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-12",
+      "research_completeness": 4,
+      "research_status": "ACTIVE_LIMITED_DATA",
+      "commercial_status": "LISTED",
+      "featured": false,
+      "listing_tier": "listed",
+      "verified": false,
+      "sources": {
+        "website": "https://prodelcasa.com/nosotros",
         "capability_source": "",
         "capability_note": ""
       },
@@ -72232,6 +72074,97 @@
       "factory_count": 1
     },
     {
+      "id": "cmp:sj-transformadores",
+      "canonical_id": "cmp:sj-transformadores",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "kind": "manufacturer",
+      "name": "SJ Transformadores",
+      "slug": "sj-transformadores",
+      "country": "Costa Rica",
+      "region": "Latin America",
+      "website": "https://sjtransformadores.com/",
+      "headquarters": "",
+      "product_codes": [
+        "DT",
+        "DRY"
+      ],
+      "capability_labels": [
+        "Distribution transformer",
+        "Dry-type"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {
+          "__present": true
+        },
+        "dry_type": {
+          "__present": true
+        },
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [
+        "fac:sj-transformadores:costa-rica"
+      ],
+      "factories": [
+        {
+          "city": "—",
+          "country": "Costa Rica",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        }
+      ],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INFERRED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "",
+        "source_type": "",
+        "source_url": "https://sjtransformadores.com/"
+      },
+      "completeness_score": 50,
+      "missing_fields": [
+        "Headquarters address",
+        "Maximum voltage rating",
+        "Maximum unit MVA / rating",
+        "Standards compliance (IEC/IEEE) & ISO certifications",
+        "Test bay specifications & utility references"
+      ],
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-12",
+      "research_completeness": 4,
+      "research_status": "ACTIVE_LIMITED_DATA",
+      "commercial_status": "LISTED",
+      "featured": false,
+      "listing_tier": "listed",
+      "verified": false,
+      "sources": {
+        "website": "https://sjtransformadores.com/",
+        "capability_source": "",
+        "capability_note": ""
+      },
+      "factory_count": 1
+    },
+    {
       "id": "cmp:skipperseil-limited",
       "canonical_id": "cmp:skipperseil-limited",
       "roles": [
@@ -74842,11 +74775,13 @@
       "headquarters": "",
       "product_codes": [
         "PT",
-        "DT"
+        "DT",
+        "SR"
       ],
       "capability_labels": [
         "Power transformer",
-        "Distribution transformer"
+        "Distribution transformer",
+        "Shunt reactor"
       ],
       "transformer_types": {
         "power": {
@@ -74856,7 +74791,10 @@
           "__present": true
         },
         "dry_type": {},
-        "special": {}
+        "special": {
+          "__present": true,
+          "reactor": true
+        }
       },
       "voltage": {
         "value": "",
@@ -74871,11 +74809,12 @@
       "certs": [],
       "testing_capability": null,
       "facility_ids": [
+        "fac:tadeo-czerweny:galvez",
         "fac:tadeo-czerweny:villa-gobernador-galvez"
       ],
       "factories": [
         {
-          "city": "Villa Gobernador Gálvez, Santa Fe",
+          "city": "Gálvez, Santa Fe",
           "country": "Argentina",
           "produces": "",
           "claim_type": "",
@@ -74916,7 +74855,7 @@
         "capability_source": "",
         "capability_note": ""
       },
-      "factory_count": 1
+      "factory_count": 2
     },
     {
       "id": "cmp:taihan-electric-transformers",
@@ -76305,6 +76244,93 @@
       "verified": false,
       "sources": {
         "website": "https://www.talindia.com/",
+        "capability_source": "",
+        "capability_note": ""
+      },
+      "factory_count": 1
+    },
+    {
+      "id": "cmp:tecnelectro-costa-rica",
+      "canonical_id": "cmp:tecnelectro-costa-rica",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "kind": "manufacturer",
+      "name": "Tecnelectro Costa Rica",
+      "slug": "tecnelectro-costa-rica",
+      "country": "Costa Rica",
+      "region": "Latin America",
+      "website": "https://www.tecnelectrocr.com/",
+      "headquarters": "",
+      "product_codes": [
+        "DT"
+      ],
+      "capability_labels": [
+        "Distribution transformer"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {
+          "__present": true
+        },
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [
+        "fac:tecnelectro-costa-rica:uruca"
+      ],
+      "factories": [
+        {
+          "city": "Uruca, San José",
+          "country": "Costa Rica",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        }
+      ],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INFERRED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "",
+        "source_type": "",
+        "source_url": "https://www.tecnelectrocr.com/"
+      },
+      "completeness_score": 50,
+      "missing_fields": [
+        "Headquarters address",
+        "Maximum voltage rating",
+        "Maximum unit MVA / rating",
+        "Standards compliance (IEC/IEEE) & ISO certifications",
+        "Test bay specifications & utility references"
+      ],
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-12",
+      "research_completeness": 4,
+      "research_status": "ACTIVE_LIMITED_DATA",
+      "commercial_status": "LISTED",
+      "featured": false,
+      "listing_tier": "listed",
+      "verified": false,
+      "sources": {
+        "website": "https://www.tecnelectrocr.com/",
         "capability_source": "",
         "capability_note": ""
       },
@@ -82523,6 +82549,97 @@
       "factory_count": 1
     },
     {
+      "id": "cmp:transformadores-fois-s-a",
+      "canonical_id": "cmp:transformadores-fois-s-a",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "kind": "manufacturer",
+      "name": "Transformadores FOIS S.A.",
+      "slug": "transformadores-fois-s-a",
+      "country": "Panama",
+      "region": "Latin America",
+      "website": "https://transformadoresfois.com/",
+      "headquarters": "",
+      "product_codes": [
+        "DT",
+        "DRY"
+      ],
+      "capability_labels": [
+        "Distribution transformer",
+        "Dry-type"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {
+          "__present": true
+        },
+        "dry_type": {
+          "__present": true
+        },
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [
+        "fac:transformadores-fois-s-a:juan-diaz"
+      ],
+      "factories": [
+        {
+          "city": "Juan Díaz",
+          "country": "Panama",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        }
+      ],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INFERRED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "",
+        "source_type": "",
+        "source_url": "https://transformadoresfois.com/"
+      },
+      "completeness_score": 50,
+      "missing_fields": [
+        "Headquarters address",
+        "Maximum voltage rating",
+        "Maximum unit MVA / rating",
+        "Standards compliance (IEC/IEEE) & ISO certifications",
+        "Test bay specifications & utility references"
+      ],
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-12",
+      "research_completeness": 4,
+      "research_status": "ACTIVE_LIMITED_DATA",
+      "commercial_status": "LISTED",
+      "featured": false,
+      "listing_tier": "listed",
+      "verified": false,
+      "sources": {
+        "website": "https://transformadoresfois.com/",
+        "capability_source": "",
+        "capability_note": ""
+      },
+      "factory_count": 1
+    },
+    {
       "id": "cmp:transformadores-ges",
       "canonical_id": "cmp:transformadores-ges",
       "roles": [
@@ -82978,93 +83095,6 @@
       "factory_count": 1
     },
     {
-      "id": "cmp:transformadores-miron",
-      "canonical_id": "cmp:transformadores-miron",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Transformadores Miron",
-      "slug": "transformadores-miron",
-      "country": "Argentina",
-      "region": "Latin America",
-      "website": "https://www.transformadormiron.com.ar",
-      "headquarters": "",
-      "product_codes": [
-        "DT"
-      ],
-      "capability_labels": [
-        "Distribution transformer"
-      ],
-      "transformer_types": {
-        "power": {},
-        "distribution": {
-          "__present": true
-        },
-        "dry_type": {},
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:transformadores-miron:buenos-aires"
-      ],
-      "factories": [
-        {
-          "city": "Buenos Aires",
-          "country": "Argentina",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": "https://www.transformadormiron.com.ar"
-      },
-      "completeness_score": 50,
-      "missing_fields": [
-        "Headquarters address",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-28",
-      "research_completeness": 4,
-      "research_status": "ACTIVE_CONFIRMED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": "https://www.transformadormiron.com.ar",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
-    },
-    {
       "id": "cmp:transformadores-oliver-s-a-sucursal-portugal",
       "canonical_id": "cmp:transformadores-oliver-s-a-sucursal-portugal",
       "roles": [
@@ -83411,102 +83441,6 @@
       "verified": false,
       "sources": {
         "website": "http://www.transanfelix.com/",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
-    },
-    {
-      "id": "cmp:transformadores-tadeo-czerweny-s-a",
-      "canonical_id": "cmp:transformadores-tadeo-czerweny-s-a",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Transformadores Tadeo Czerweny S.A.",
-      "slug": "transformadores-tadeo-czerweny-s-a",
-      "country": "Argentina",
-      "region": "Latin America",
-      "website": "https://www.tadeoczerweny.com.ar/",
-      "headquarters": "",
-      "product_codes": [
-        "PT",
-        "DT",
-        "SR"
-      ],
-      "capability_labels": [
-        "Power transformer",
-        "Distribution transformer",
-        "Shunt reactor"
-      ],
-      "transformer_types": {
-        "power": {
-          "__present": true
-        },
-        "distribution": {
-          "__present": true
-        },
-        "dry_type": {},
-        "special": {
-          "__present": true,
-          "reactor": true
-        }
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:transformadores-tadeo-czerweny-s-a:galvez"
-      ],
-      "factories": [
-        {
-          "city": "Gálvez, Santa Fe",
-          "country": "Argentina",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": "https://www.tadeoczerweny.com.ar/"
-      },
-      "completeness_score": 50,
-      "missing_fields": [
-        "Headquarters address",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-28",
-      "research_completeness": 4,
-      "research_status": "ACTIVE_CONFIRMED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": "https://www.tadeoczerweny.com.ar/",
         "capability_source": "",
         "capability_note": ""
       },
@@ -83950,97 +83884,6 @@
       "verified": false,
       "sources": {
         "website": "http://www.transersac.com.pe/",
-        "capability_source": "",
-        "capability_note": ""
-      },
-      "factory_count": 1
-    },
-    {
-      "id": "cmp:transformadores-zetrak",
-      "canonical_id": "cmp:transformadores-zetrak",
-      "roles": [
-        "Transformer Manufacturer"
-      ],
-      "kind": "manufacturer",
-      "name": "Transformadores Zetrak",
-      "slug": "transformadores-zetrak",
-      "country": "Mexico",
-      "region": "North America",
-      "website": "https://zetrak.com.mx/",
-      "headquarters": "",
-      "product_codes": [
-        "DT",
-        "DRY"
-      ],
-      "capability_labels": [
-        "Distribution transformer",
-        "Dry-type"
-      ],
-      "transformer_types": {
-        "power": {},
-        "distribution": {
-          "__present": true
-        },
-        "dry_type": {
-          "__present": true
-        },
-        "special": {}
-      },
-      "voltage": {
-        "value": "",
-        "num": null,
-        "unit": "kV"
-      },
-      "mva": {
-        "value": "",
-        "num": null,
-        "unit": "MVA"
-      },
-      "certs": [],
-      "testing_capability": null,
-      "facility_ids": [
-        "fac:transformadores-zetrak:tlalnepantla"
-      ],
-      "factories": [
-        {
-          "city": "Tlalnepantla",
-          "country": "Mexico",
-          "produces": "",
-          "claim_type": "",
-          "source_url": ""
-        }
-      ],
-      "capability_evidence": {
-        "products": "INFERRED",
-        "voltage": "UNKNOWN",
-        "mva": "UNKNOWN"
-      },
-      "evidence": "INFERRED",
-      "claim_type": "INFERRED",
-      "confidence": "LIMITED",
-      "source_meta": {
-        "source_title": "",
-        "source_type": "",
-        "source_url": "https://zetrak.com.mx/"
-      },
-      "completeness_score": 50,
-      "missing_fields": [
-        "Headquarters address",
-        "Maximum voltage rating",
-        "Maximum unit MVA / rating",
-        "Standards compliance (IEC/IEEE) & ISO certifications",
-        "Test bay specifications & utility references"
-      ],
-      "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-08-28",
-      "research_completeness": 4,
-      "research_status": "ACTIVE_CONFIRMED",
-      "commercial_status": "LISTED",
-      "featured": false,
-      "listing_tier": "listed",
-      "verified": false,
-      "sources": {
-        "website": "https://zetrak.com.mx/",
         "capability_source": "",
         "capability_note": ""
       },
@@ -88233,6 +88076,97 @@
       "verified": false,
       "sources": {
         "website": "https://vasile.com.ar",
+        "capability_source": "",
+        "capability_note": ""
+      },
+      "factory_count": 1
+    },
+    {
+      "id": "cmp:veltron-power",
+      "canonical_id": "cmp:veltron-power",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "kind": "manufacturer",
+      "name": "Veltron Power",
+      "slug": "veltron-power",
+      "country": "Peru",
+      "region": "Latin America",
+      "website": "https://veltronpower.com/",
+      "headquarters": "",
+      "product_codes": [
+        "DT",
+        "DRY"
+      ],
+      "capability_labels": [
+        "Distribution transformer",
+        "Dry-type"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {
+          "__present": true
+        },
+        "dry_type": {
+          "__present": true
+        },
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [
+        "fac:veltron-power:lima"
+      ],
+      "factories": [
+        {
+          "city": "Lima",
+          "country": "Peru",
+          "produces": "",
+          "claim_type": "",
+          "source_url": ""
+        }
+      ],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INFERRED",
+      "confidence": "LIMITED",
+      "source_meta": {
+        "source_title": "",
+        "source_type": "",
+        "source_url": "https://veltronpower.com/"
+      },
+      "completeness_score": 50,
+      "missing_fields": [
+        "Headquarters address",
+        "Maximum voltage rating",
+        "Maximum unit MVA / rating",
+        "Standards compliance (IEC/IEEE) & ISO certifications",
+        "Test bay specifications & utility references"
+      ],
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-12",
+      "research_completeness": 4,
+      "research_status": "ACTIVE_LIMITED_DATA",
+      "commercial_status": "LISTED",
+      "featured": false,
+      "listing_tier": "listed",
+      "verified": false,
+      "sources": {
+        "website": "https://veltronpower.com/",
         "capability_source": "",
         "capability_note": ""
       },
@@ -92766,11 +92700,13 @@
       "headquarters": "",
       "product_codes": [
         "PT",
-        "DT"
+        "DT",
+        "DRY"
       ],
       "capability_labels": [
         "Power transformer",
-        "Distribution transformer"
+        "Distribution transformer",
+        "Dry-type"
       ],
       "transformer_types": {
         "power": {
@@ -92779,7 +92715,9 @@
         "distribution": {
           "__present": true
         },
-        "dry_type": {},
+        "dry_type": {
+          "__present": true
+        },
         "special": {}
       },
       "voltage": {
@@ -92795,12 +92733,13 @@
       "certs": [],
       "testing_capability": null,
       "facility_ids": [
+        "fac:zetrak:polotitlan",
         "fac:zetrak:queretaro",
         "fac:zetrak:tlalnepantla"
       ],
       "factories": [
         {
-          "city": "Queretaro",
+          "city": "Polotitlán",
           "country": "Mexico",
           "produces": "",
           "claim_type": "",
@@ -92841,7 +92780,7 @@
         "capability_source": "",
         "capability_note": ""
       },
-      "factory_count": 2
+      "factory_count": 3
     },
     {
       "id": "cmp:zhejiang-huada-transformer",
@@ -99383,6 +99322,70 @@
       "commercial_status": "",
       "sources": {
         "website": "https://www.envirotempfluids.com"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:casa-mcgregor",
+      "canonical_id": "cmp:casa-mcgregor",
+      "roles": [
+        "Transformer Supplier"
+      ],
+      "kind": "component_supplier",
+      "name": "Casa McGregor",
+      "slug": "casa-mcgregor",
+      "country": "Nicaragua",
+      "region": "",
+      "website": "https://casamcgregor.com.ni/product/transformadores-de-potencia/",
+      "headquarters": "—, Nicaragua",
+      "product_codes": [],
+      "capability_labels": [
+        "Power and distribution transformers"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": null,
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "INFERRED",
+        "voltage": "UNKNOWN",
+        "mva": "UNKNOWN"
+      },
+      "evidence": "INFERRED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "MEDIUM",
+      "source_meta": {
+        "source_title": "website-checked",
+        "source_type": "company_documentation",
+        "source_url": "https://casamcgregor.com.ni/product/transformadores-de-potencia/"
+      },
+      "research_completeness": 0,
+      "completeness_score": 50,
+      "provenance_type": "TRANSFORMERPATH_RESEARCHED",
+      "last_verified": "2026-12-12",
+      "research_status": "Official Website Checked",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://casamcgregor.com.ni/product/transformadores-de-potencia/"
       },
       "factory_count": 0,
       "featured": false,
@@ -128237,7 +128240,7 @@
       "id": "cmp:urja-mac",
       "canonical_id": "cmp:urja-mac",
       "roles": [
-        "Component Manufacturer"
+        "Transformer Supplier"
       ],
       "kind": "component_supplier",
       "name": "Urja Mac",
@@ -135312,7 +135315,7 @@
       "research_completeness": 9,
       "completeness_score": 95,
       "provenance_type": "OFFICIAL_SOURCE",
-      "last_verified": "2026-09-13",
+      "last_verified": "2026-12-13",
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "",
       "sources": {
@@ -136753,7 +136756,6 @@
       "capability_labels": [
         "Independent Test Laboratory",
         "ISO/IEC 17025",
-        "PD Measurement",
         "Oil & DGA Lab"
       ],
       "transformer_types": {
@@ -136763,8 +136765,8 @@
         "special": {}
       },
       "voltage": {
-        "value": "500 kV",
-        "num": 500,
+        "value": "",
+        "num": null,
         "unit": "kV"
       },
       "mva": {
@@ -136794,7 +136796,7 @@
       "research_completeness": 9,
       "completeness_score": 95,
       "provenance_type": "OFFICIAL_SOURCE",
-      "last_verified": "2026-08-22",
+      "last_verified": "2026-12-13",
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "",
       "sources": {
@@ -137348,12 +137350,12 @@
         "special": {}
       },
       "voltage": {
-        "value": "400 kV",
-        "num": 400,
+        "value": "",
+        "num": null,
         "unit": "kV"
       },
       "mva": {
-        "value": "High-power short circuit laboratory up to 50 MVA class",
+        "value": "Distribution transformer thermal/dynamic short-circuit up to 33 kV, 4000 kVA (official)",
         "num": null,
         "unit": "MVA"
       },
@@ -137379,7 +137381,7 @@
       "research_completeness": 9,
       "completeness_score": 95,
       "provenance_type": "OFFICIAL_SOURCE",
-      "last_verified": "2026-08-12",
+      "last_verified": "2026-12-13",
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "",
       "sources": {
@@ -138818,7 +138820,10 @@
       ],
       "capability_labels": [
         "Independent Test Laboratory",
-        "ISO/IEC 17025"
+        "ISO/IEC 17025",
+        "Impulse Testing",
+        "Short-Circuit Testing",
+        "PD Measurement"
       ],
       "transformer_types": {
         "power": {},
@@ -138832,7 +138837,7 @@
         "unit": "kV"
       },
       "mva": {
-        "value": "See the laboratory’s published scope — not restated here",
+        "value": "dynamic short-circuit stability of power transformers up to 120 MVA; three 2500 MVA SC generators",
         "num": null,
         "unit": "MVA"
       },
@@ -138858,7 +138863,7 @@
       "research_completeness": 9,
       "completeness_score": 95,
       "provenance_type": "OFFICIAL_SOURCE",
-      "last_verified": "2026-09-13",
+      "last_verified": "2026-12-13",
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "",
       "sources": {
@@ -139348,8 +139353,8 @@
         "special": {}
       },
       "voltage": {
-        "value": "420 kV",
-        "num": 420,
+        "value": "",
+        "num": null,
         "unit": "kV"
       },
       "mva": {
@@ -139379,7 +139384,7 @@
       "research_completeness": 9,
       "completeness_score": 95,
       "provenance_type": "OFFICIAL_SOURCE",
-      "last_verified": "2026-10-14",
+      "last_verified": "2026-12-13",
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "",
       "sources": {
@@ -139790,7 +139795,9 @@
       "product_codes": [
         "LAB_TESTING"
       ],
-      "capability_labels": [],
+      "capability_labels": [
+        "Short-Circuit Testing"
+      ],
       "transformer_types": {
         "power": {},
         "distribution": {},
@@ -139827,7 +139834,7 @@
       "research_completeness": 0,
       "completeness_score": 0,
       "provenance_type": "PUBLIC_SOURCE",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-13",
       "research_status": "RESEARCH_REQUIRED",
       "commercial_status": "",
       "sources": {
@@ -139869,8 +139876,8 @@
         "special": {}
       },
       "voltage": {
-        "value": "1000 kV",
-        "num": 1000,
+        "value": "",
+        "num": null,
         "unit": "kV"
       },
       "mva": {
@@ -139900,7 +139907,7 @@
       "research_completeness": 9,
       "completeness_score": 95,
       "provenance_type": "OFFICIAL_SOURCE",
-      "last_verified": "2026-10-14",
+      "last_verified": "2026-12-13",
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "",
       "sources": {
@@ -142427,7 +142434,8 @@
       ],
       "capability_labels": [
         "Independent Test Laboratory",
-        "ISO/IEC 17025"
+        "ISO/IEC 17025",
+        "Short-Circuit Testing"
       ],
       "transformer_types": {
         "power": {},
@@ -142441,7 +142449,7 @@
         "unit": "kV"
       },
       "mva": {
-        "value": "See the laboratory’s published scope — not restated here",
+        "value": "fault current up to 38 kV/670 MVA three-phase, 44.8 kV/400 MVA single-phase; short-time withstand up to 90 kArms/240 kApeak single-phase, 75 kArms/200 kApeak three-phase, incl. transformers",
         "num": null,
         "unit": "MVA"
       },
@@ -142467,7 +142475,7 @@
       "research_completeness": 9,
       "completeness_score": 95,
       "provenance_type": "OFFICIAL_SOURCE",
-      "last_verified": "2026-09-13",
+      "last_verified": "2026-12-13",
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "",
       "sources": {
@@ -144752,8 +144760,8 @@
         "special": {}
       },
       "voltage": {
-        "value": "765 kV",
-        "num": 765,
+        "value": "",
+        "num": null,
         "unit": "kV"
       },
       "mva": {
@@ -144783,7 +144791,7 @@
       "research_completeness": 9,
       "completeness_score": 95,
       "provenance_type": "OFFICIAL_SOURCE",
-      "last_verified": "2026-08-16",
+      "last_verified": "2026-12-13",
       "research_status": "ACTIVE_CONFIRMED",
       "commercial_status": "",
       "sources": {
@@ -149768,6 +149776,73 @@
       "profile_url": "/services/industrias-explorer/"
     },
     {
+      "id": "cmp:ingelmeco",
+      "canonical_id": "cmp:ingelmeco",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "kind": "service_repair",
+      "name": "INGELMECO",
+      "slug": "ingelmeco",
+      "country": "Honduras",
+      "region": "",
+      "website": "https://www.ingelmeco.com/Servicios",
+      "headquarters": "San Pedro Sula, Honduras",
+      "product_codes": [
+        "SERVICE_REPAIR"
+      ],
+      "capability_labels": [
+        "Distribution transformer supply and installation",
+        "Life Extension & Maintenance Management"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": "On-Site Diagnostic Testing & Overhaul",
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "CONFIRMED",
+        "voltage": "CONFIRMED",
+        "mva": "CONFIRMED"
+      },
+      "evidence": "CONFIRMED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "HIGH",
+      "source_meta": {
+        "source_title": "Official website verification",
+        "source_type": "company_documentation",
+        "source_url": "https://www.ingelmeco.com/Servicios"
+      },
+      "research_completeness": 8,
+      "completeness_score": 90,
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-12",
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://www.ingelmeco.com/Servicios"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
       "id": "cmp:integrated-engineering-software",
       "canonical_id": "cmp:integrated-engineering-software",
       "roles": [
@@ -150159,6 +150234,73 @@
       "verified": false,
       "listing_tier": "listed",
       "profile_url": "/services/jeddah-maintenance-rewinding-center/"
+    },
+    {
+      "id": "cmp:jg-electric-s-a",
+      "canonical_id": "cmp:jg-electric-s-a",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "kind": "service_repair",
+      "name": "JG Electric S.A.",
+      "slug": "jg-electric-costa-rica",
+      "country": "Costa Rica",
+      "region": "",
+      "website": "https://www.jge.co.cr/",
+      "headquarters": "Guachipelín de Escazú, Costa Rica",
+      "product_codes": [
+        "SERVICE_REPAIR"
+      ],
+      "capability_labels": [
+        "Distribution transformer supply and installation",
+        "Transformer repair and overhaul"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": "On-Site Diagnostic Testing & Overhaul",
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "CONFIRMED",
+        "voltage": "CONFIRMED",
+        "mva": "CONFIRMED"
+      },
+      "evidence": "CONFIRMED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "HIGH",
+      "source_meta": {
+        "source_title": "Official website verification",
+        "source_type": "company_documentation",
+        "source_url": "https://www.jge.co.cr/"
+      },
+      "research_completeness": 8,
+      "completeness_score": 90,
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-12",
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://www.jge.co.cr/"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
     },
     {
       "id": "cmp:jordan-transformer",
@@ -151569,6 +151711,73 @@
       "profile_url": "/services/reinhausen-middle-east/"
     },
     {
+      "id": "cmp:remoelectric",
+      "canonical_id": "cmp:remoelectric",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "kind": "service_repair",
+      "name": "REMOELECTRIC",
+      "slug": "remoelectric",
+      "country": "El Salvador",
+      "region": "",
+      "website": "https://remoelectric.com.sv/reparacion-y-mantenimiento-de-transformadores-secos/",
+      "headquarters": "San Salvador, El Salvador",
+      "product_codes": [
+        "SERVICE_REPAIR"
+      ],
+      "capability_labels": [
+        "Transformer rewinding",
+        "Transformer repair and overhaul"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": "On-Site Diagnostic Testing & Overhaul",
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "CONFIRMED",
+        "voltage": "CONFIRMED",
+        "mva": "CONFIRMED"
+      },
+      "evidence": "CONFIRMED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "HIGH",
+      "source_meta": {
+        "source_title": "Official website verification",
+        "source_type": "company_documentation",
+        "source_url": "https://remoelectric.com.sv/reparacion-y-mantenimiento-de-transformadores-secos/"
+      },
+      "research_completeness": 8,
+      "completeness_score": 90,
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-12",
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://remoelectric.com.sv/reparacion-y-mantenimiento-de-transformadores-secos/"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
       "id": "cmp:resa-power",
       "canonical_id": "cmp:resa-power",
       "roles": [
@@ -151969,6 +152178,73 @@
       "commercial_status": "",
       "sources": {
         "website": "https://seamarconi.com/it/"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:sermag",
+      "canonical_id": "cmp:sermag",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "kind": "service_repair",
+      "name": "SERMAG",
+      "slug": "sermag-nicaragua",
+      "country": "Nicaragua",
+      "region": "",
+      "website": "https://sermag.net/electricidad/",
+      "headquarters": "—, Nicaragua",
+      "product_codes": [
+        "SERVICE_REPAIR"
+      ],
+      "capability_labels": [
+        "Field Service & Commissioning",
+        "Life Extension & Maintenance Management"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": "On-Site Diagnostic Testing & Overhaul",
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "CONFIRMED",
+        "voltage": "CONFIRMED",
+        "mva": "CONFIRMED"
+      },
+      "evidence": "CONFIRMED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "HIGH",
+      "source_meta": {
+        "source_title": "Official website verification",
+        "source_type": "company_documentation",
+        "source_url": "https://sermag.net/electricidad/"
+      },
+      "research_completeness": 8,
+      "completeness_score": 90,
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-12",
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://sermag.net/electricidad/"
       },
       "factory_count": 0,
       "featured": false,
@@ -152446,6 +152722,73 @@
       "commercial_status": "",
       "sources": {
         "website": "https://www.techplus.co.zm/services/"
+      },
+      "factory_count": 0,
+      "featured": false,
+      "verified": false,
+      "listing_tier": "listed"
+    },
+    {
+      "id": "cmp:testing-el-salvador",
+      "canonical_id": "cmp:testing-el-salvador",
+      "roles": [
+        "Transformer Service Provider"
+      ],
+      "kind": "service_repair",
+      "name": "Testing El Salvador",
+      "slug": "testing-el-salvador",
+      "country": "El Salvador",
+      "region": "",
+      "website": "https://testing.com.sv/reparacion-transformadores/",
+      "headquarters": "—, El Salvador",
+      "product_codes": [
+        "SERVICE_REPAIR"
+      ],
+      "capability_labels": [
+        "Transformer repair and overhaul",
+        "Condition assessment and field service"
+      ],
+      "transformer_types": {
+        "power": {},
+        "distribution": {},
+        "dry_type": {},
+        "special": {}
+      },
+      "voltage": {
+        "value": "",
+        "num": null,
+        "unit": "kV"
+      },
+      "mva": {
+        "value": "",
+        "num": null,
+        "unit": "MVA"
+      },
+      "certs": [],
+      "testing_capability": "On-Site Diagnostic Testing & Overhaul",
+      "facility_ids": [],
+      "factories": [],
+      "capability_evidence": {
+        "products": "CONFIRMED",
+        "voltage": "CONFIRMED",
+        "mva": "CONFIRMED"
+      },
+      "evidence": "CONFIRMED",
+      "claim_type": "INDEPENDENTLY_SOURCED",
+      "confidence": "HIGH",
+      "source_meta": {
+        "source_title": "Official website verification",
+        "source_type": "company_documentation",
+        "source_url": "https://testing.com.sv/reparacion-transformadores/"
+      },
+      "research_completeness": 8,
+      "completeness_score": 90,
+      "provenance_type": "OFFICIAL_SOURCE",
+      "last_verified": "2026-12-12",
+      "research_status": "ACTIVE_CONFIRMED",
+      "commercial_status": "",
+      "sources": {
+        "website": "https://testing.com.sv/reparacion-transformadores/"
       },
       "factory_count": 0,
       "featured": false,
