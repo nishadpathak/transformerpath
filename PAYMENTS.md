@@ -209,3 +209,54 @@ node tests/stripe-test-session.js verified_manufacturer
 ```
 
 The script refuses a live key and prints the session id only.
+
+## Pricing wording + parked founding offer (2026-12-12)
+
+One tax phrase on buyer-facing surfaces: "Prices in USD, plus tax where
+applicable." Featured Listing ($299/yr) and Featured + Verified ($699/yr)
+are Stripe subscriptions: pricing, sponsor, terms, checkout copy
+(`lib/checkout-gate.js` → `data/checkout-plans.json`), generated-page
+templates and the paid receipt disclose annual auto-renewal at the
+then-current price unless cancelled before renewal, with reminder emails
+30 and 7 days before renewal. Component Sponsor ($199/mo) discloses
+monthly auto-renewal. Verified Manufacturer ($499), Learning ($199),
+Engineering Pro ($599) and Engineering Team ($1,999) are single payments
+covering 12 months with no auto-renewal. Prices themselves are unchanged.
+
+The $199 Verified Manufacturer founding offer is **parked**: removed from
+`verified.html`, marked `"status": "parked"` in `data/config.json`. Do not
+reinstate without a Stripe price and approved copy.
+
+Blocker (dashboard, not code): six gated products (`job_standard`,
+`job_featured`, `job_bundle_5`, `rfq_lead`, `rfq_lead_pro`,
+`supplier_pro`) stay closed on site (`gated: true`, checkout fails
+closed), but their Stripe Payment Links are still active for anyone with
+the direct URL. Automated Stripe writes returned 403, so deactivate those
+six links in the Stripe Dashboard (Payment Links → … → Deactivate) and
+confirm each direct URL no longer opens checkout. Also confirm in Stripe
+that subscription renewal-reminder emails are enabled, matching the
+30/7-day promise in the copy.
+
+## Personal access links (2026-12-15)
+
+Known Learning buyers can unlock a new device (e.g. their phone) with a
+personal link instead of depending on the checkout browser. The token sits
+in the URL fragment (`/learn.html#access=<token>`), is HMAC-signed and
+email-bound, expires with the paid term, and is verified server-side by
+`functions/personal-access.js`; redeeming also issues the normal signed
+entitlement token. Paid Learn pages are ad-free in an unlocked browser.
+
+Activation (Netlify env, never commit values):
+
+- `TP_PERSONAL_ACCESS_SECRET` — required long random string. Links issued
+  under it only redeem once the same value is set in Netlify and deployed.
+- `TP_PERSONAL_ACCESS_REVOKED_JTIS` — optional comma list of revoked link ids.
+- `TP_PERSONAL_ACCESS_MIN_VERSION` — optional; raise to rotate out older links.
+  Rotating the secret revokes every outstanding link at once.
+
+Issue a link (send only to the bound purchase email, record the jti privately):
+
+```bash
+TP_PERSONAL_ACCESS_SECRET=... node scripts/issue-personal-access-link.js \
+  --email buyer@example.com --plan learning --until 2027-12-14
+```

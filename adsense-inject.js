@@ -52,6 +52,15 @@ function isLearnPage(rel) {
   return n === 'learn.html' || n === 'engineer-track.html' || n === 'construction-guide.html';
 }
 
+/** Every Learn/course surface that gets tp-learn.js (progress, resume,
+ * paid ad-free, access-link redemption). Wider than the ad pages: module
+ * pages carry no ads but still record progress and course navigation. */
+function isCoursePage(rel) {
+  const n = norm(rel);
+  return isLearnPage(n) || n === 'academy.html'
+    || /^learn\/.+\.html$/.test(n) || /^engineer-track\/.+\.html$/.test(n);
+}
+
 function wantsAds(rel) {
   if (isSlotExcluded(rel)) return false;
   return isArticlePage(rel) || isLearnPage(rel);
@@ -94,8 +103,16 @@ function slotMarkup() {
     'function collapse(){root.classList.add("tp-ad-collapsed");root.setAttribute("hidden","");}',
     'if(!/^\\d{8,12}$/.test(slot||"")){collapse();return;}',
     'root.removeAttribute("hidden");root.classList.remove("tp-ad-collapsed");',
-    'try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}',
-    'catch(e){collapse();return;}',
+    'var started=false;function startAds(){if(started)return;started=true;',
+    'var sc=document.createElement("script");sc.async=true;sc.crossOrigin="anonymous";',
+    'sc.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + cfg.CLIENT + '";',
+    'sc.onload=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){collapse();}};',
+    'sc.onerror=collapse;document.head.appendChild(sc);}',
+    'function consentOk(){try{return localStorage.getItem("tp-cookie-consent")==="accepted";}catch(e){return false;}}',
+    /* Paid Learn is ad-free: never load AdSense for an unlocked/paid browser. */
+    'function paidOk(){try{var a=JSON.parse(localStorage.getItem("tp-course-access")||"null");if(a&&a.expiry>Date.now())return true;}catch(e){}return /(?:^|;\\s*)tp_ent=[^;]+/.test(document.cookie||"");}',
+    'if(paidOk()){collapse();root.remove();}else if(consentOk())startAds();else{collapse();window.addEventListener("tp-consent-changed",function(ev){',
+    'if(ev&&ev.detail&&ev.detail.consent==="accepted"){root.removeAttribute("hidden");root.classList.remove("tp-ad-collapsed");startAds();}});}',
     'function watch(){if(ins&&ins.getAttribute("data-ad-status")==="unfilled")collapse();}',
     'if(window.MutationObserver&&ins)new MutationObserver(watch).observe(ins,{attributes:true,attributeFilter:["data-ad-status"]});',
     'window.setTimeout(watch,4000);',
@@ -166,9 +183,10 @@ function stampHtml(html, rel) {
   if (!wantsAds(rel)) {
     out = stripAds(out);
   } else {
-    if (headInner(out).indexOf(cfg.LOADER) === -1) {
-      out = injectBeforeHeadClose(out, cfg.LOADER);
-    }
+    /* Audit 2026-12-12: no AdSense loader (hence no ad cookies) before
+     * consent, EEA or not. The slot script injects the loader only after
+     * Accept. This is consent gating, not a certified CMP claim. */
+    out = out.replace(LOADER_RE, '');
     if (wantsInContentSlot(rel)) out = placeSlot(out, rel);
   }
   // The homepage already has the consent controls. The visual-only hero
@@ -176,6 +194,9 @@ function stampHtml(html, rel) {
   if (norm(rel) === 'hero-3d.html') return out.replace(CONSENT_SCRIPT_RE, '');
   if (!/consent\.js/.test(out)) {
     out = injectBeforeHeadClose(out, '<script src="/consent.js" defer></script>');
+  }
+  if (isCoursePage(rel) && !/tp-learn\.js/.test(out)) {
+    out = injectBeforeHeadClose(out, '<script src="/tp-learn.js" defer></script>');
   }
   return out;
 }
@@ -185,6 +206,7 @@ module.exports = {
   isSlotExcluded: isSlotExcluded,
   isArticlePage: isArticlePage,
   isLearnPage: isLearnPage,
+  isCoursePage: isCoursePage,
   wantsAds: wantsAds,
   wantsInContentSlot: wantsInContentSlot,
   slotConfigured: slotConfigured,
