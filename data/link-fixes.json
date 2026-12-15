@@ -145,8 +145,8 @@
     {
       "file": "data/services.json",
       "from": "https://vrtpower.com/services/",
-      "to": "https://vrtpower.com/",
-      "result": "GET 404. Homepage GET 200, title VRT | custom transformer manufacturing, service, testing and spare parts."
+      "to": "https://www.vrtpower.com/",
+      "result": "GET 404. The official site redirects to https://www.vrtpower.com/, which returned HTTP 200."
     }
   ],
   "dropped_sources": [
