@@ -131,3 +131,116 @@
   Content-Type: text/calendar; charset=utf-8
   Content-Disposition: attachment; filename="world-smart-energy-week-fdba5f.ics"
 # END generated calendar download filenames
+
+# BEGIN cache policy (mirror of netlify.toml [[headers]] Cache-Control rules;
+# tests/system-design-freshness-cache.test.js asserts the two stay identical.
+# General rules first, specific overrides last: HTML revalidates, Intel/
+# Tenders and data JSON get a short TTL, freshness clocks revalidate,
+# CSS/JS are immutable only because stamp-static-cache.js content-hashes
+# their URLs, unhashed images/fonts get a week, sw.js + manifest revalidate.)
+/sitemap.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/sitemap-*.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/llms.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/llms-full.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/brand/*
+  Cache-Control: public, max-age=604800
+
+/build.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/**/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/robots.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/intel.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=60
+
+/tenders.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=60
+
+/tenders/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=60
+
+/intel-*.html
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/*.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/data/freshness.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/intel-status.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/site-stats.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data/build-provenance.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/**/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/**/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/**/*.jpeg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/**/*.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/**/*.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/**/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/**/*.woff2
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/viz/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/**/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/**/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=0, must-revalidate
+
+# END cache policy

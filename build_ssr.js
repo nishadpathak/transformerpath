@@ -651,7 +651,10 @@ function renderManufacturers(html) {
     JSON.parse(fs.readFileSync('data/directory-index.json', 'utf8')).companies.forEach(function (c) {
       if (!c || c.kind !== 'manufacturer') return;
       const kv = c.voltage && c.voltage.value ? String(c.voltage.value) : '';
-      const mva = c.mva && c.mva.value ? String(c.mva.value) : '';
+      // Guard: >2,500 MVA is annual/group capacity, never a unit rating
+      // (e.g. Prolec GE 100,000 MVA annual). Suppress from spec column.
+      const mvaNum = c.mva && typeof c.mva.num === 'number' ? c.mva.num : null;
+      const mva = c.mva && c.mva.value && !(mvaNum > 2500) ? String(c.mva.value) : '';
       if (kv || mva) specByName[censusNameKey(c.name)] = [kv, mva].filter(Boolean).join(' · ');
     });
   } catch (e) {}
@@ -709,13 +712,74 @@ function renderManufacturers(html) {
   html = stampListedCount(html, makers);
   html = inject(html, '<div class="stat-row" id="statRow">', 'mfg-stats', stats);
 
+  // Hero, schema and freshness stamp use the same sovereign-country
+  // count as the stat tile. Hong Kong/GCC listings stay in the
+  // directory but are not counted as countries (lib/public-company-count).
+  const pcc = require('./lib/public-company-count');
+  const nonCountry = pcc.nonCountryPlaceNames(DATA);
+  html = html.replace(/Browse [\d,]+\+? manufacturers across \d+ countries/,
+    'Browse ' + makerLabel + ' manufacturers across ' + countryCount + ' countries');
+  const placeGroups = DATA.filter((c) => c.country && c.country !== '—')
+    .slice().sort((a, b) => compareCountries(a.country, b.country));
+  const directorySchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: 'Transformer Manufacturers Directory by Country',
+        url: 'https://transformerpath.com/manufacturers.html',
+        description: makerLabel + ' transformer manufacturers across ' + countryCount +
+          ' countries, listed country by country.' +
+          (nonCountry.length ? ' ' + nonCountry.join(' and ') +
+            ' listings are shown separately and not counted as countries.' : ''),
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: placeGroups.length,
+          itemListElement: placeGroups.map((c, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: c.country + ' Transformer Manufacturers',
+            url: 'https://transformerpath.com' + countryHref(c.country)
+          }))
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://transformerpath.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Manufacturers' }
+        ]
+      }
+    ]
+  };
+  html = html.replace(/<script type="application\/ld\+json" data-tp-directory-schema="1">[\s\S]*?<\/script>/,
+    '<script type="application/ld+json" data-tp-directory-schema="1">' +
+    JSON.stringify(directorySchema) + '</script>');
+  let statsUpdated = '';
+  try { statsUpdated = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8')).updated || ''; } catch (e) {}
+  const freshnessLine = 'Directory data as of <time data-stat="updated"' +
+    (/^\d{4}-\d{2}-\d{2}$/.test(statsUpdated) ? ' datetime="' + statsUpdated + '"' : '') +
+    '>' + (statsUpdated || '—') + '</time> · ' + countryCount +
+    ' sovereign manufacturing countries' +
+    (nonCountry.length ? ' (' + nonCountry.join(' and ') +
+      ' listings shown separately, not counted as countries)' : '') +
+    ' · country counts match the makers listed under each country.';
+  if (html.indexOf('<!--SSR:mfg-freshness-->') !== -1) {
+    html = html.replace(/<!--SSR:mfg-freshness-->[\s\S]*?<!--\/SSR:mfg-freshness-->/,
+      '<!--SSR:mfg-freshness-->' + freshnessLine + '<!--/SSR:mfg-freshness-->');
+  } else {
+    html = html.replace(/(<p style="color:var\(--muted\);max-width:760px">Browse [^<]*<\/p>)/,
+      '$1\n    <p class="tp-data-as-of" style="color:var(--muted);font-size:.82rem;margin:8px 0 14px">' +
+      '<!--SSR:mfg-freshness-->' + freshnessLine + '<!--/SSR:mfg-freshness--></p>');
+  }
+
   // Quick-jump "By country" bar — regenerated from the census so it is
   // ALPHABETICAL and carries each country's canonical count: "USA (41) · …".
   // (Replaces the hand-maintained bare-name list.)
   const jump = DATA.slice().sort((a, b) => compareCountries(a.country, b.country)).map((c) => {
     const slug = c.country.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     if (!slug) return '';
-    const n = c.makers.filter((m) => !/^Served by/i.test(m[0])).length;
+    const n = visibleMakers(c.makers).filter((m) => !/^Served by/i.test(m[0])).length;
     return `<a href="/manufacturers/${slug}.html" style="color:var(--accent)">${esc(c.country)} (${n})</a>`;
   }).filter(Boolean).join(' | ');
   html = html.replace(/<p style="font-size:\.8rem;line-height:1\.9">[\s\S]*?<\/p>/, '<p style="font-size:.8rem;line-height:1.9">' + jump + '</p>');
@@ -866,7 +930,7 @@ function renderIntel(html) {
           const r = NEWS[k];
           if (!r || !r.items || !r.items.length) continue;
           records += r.items.length;
-          newsHtml += regionHead(r.label || k) + tag(r.items, 'INFERRED').map(card).join('');
+          newsHtml += regionHead(r.label || k) + tag(r.items.slice(0, 50), 'INFERRED').map(card).join('');
         }
         html = injectById(html, 'panel-news', newsHtml);
       }
@@ -884,7 +948,7 @@ function renderIntel(html) {
           const r = GRID_NEWS[k];
           if (!r || !r.items || !r.items.length) continue;
           records += r.items.length;
-          gridHtml += regionHead(r.label || k) + tag(r.items, 'CONFIRMED').map(card).join('');
+          gridHtml += regionHead(r.label || k) + tag(r.items.slice(0, 50), 'CONFIRMED').map(card).join('');
         }
         html = injectById(html, 'panel-grid', gridHtml);
       }
@@ -895,7 +959,7 @@ function renderIntel(html) {
       const REPAIR_NEWS = extractConst(html, 'REPAIR_NEWS');
       if (Array.isArray(REPAIR_NEWS)) {
         records += REPAIR_NEWS.length;
-        const repHtml = regionHead('Transformer Service & Repair Demand') + tag(REPAIR_NEWS, 'WATCH').map(card).join('');
+        const repHtml = regionHead('Transformer Service & Repair Demand') + tag(REPAIR_NEWS.slice(0, 50), 'WATCH').map(card).join('');
         html = injectById(html, 'panel-repair', repHtml);
       }
     } catch (e) { /* ignore */ }
@@ -958,7 +1022,7 @@ function renderIntel(html) {
           const r = TECH_WATCH[k];
           if (!r || !r.items || !r.items.length) continue;
           records += r.items.length;
-          techCards += regionHead(r.label || k) + tag(r.items, 'WATCH').map(card).join('');
+          techCards += regionHead(r.label || k) + tag(r.items.slice(0, 50), 'WATCH').map(card).join('');
         }
         const note = `<div style="font-size:.85rem;opacity:.85;margin:4px 0 10px">Weekly scan of transformer &amp; grid-equipment technology — solid-state transformers, SF₆-free HV, ester/insulation fluids, hybrid &amp; amorphous cores, and digital-twin monitoring. <span class="new-badge">NEW</span> = added this week. Items with an addressable angle are noted in the snippet.</div>`;
         const currentNote = isCurrent ? note.replace(' <span class="new-badge">NEW</span> = added this week.', '') : note;
@@ -1039,11 +1103,8 @@ const jobs = [
   ['intel.html', renderIntel, 'intel'],
 ];
 
-// Pre-render all dated intel archive editions
-const intelFiles = fs.readdirSync('.').filter(f => /^intel-2026-\d{2}-\d{2}\.html$/.test(f)).sort();
-for (const f of intelFiles) {
-  jobs.push([f, renderIntel, 'intel-archive']);
-}
+// Legacy dated Intel archives (intel-2026-*.html) are frozen duplicates:
+// _redirects sends them to /intel-archive.html; do not re-render them.
 
 const onlyFile = process.argv[2];
 for (const [file, fn, label] of jobs) {

@@ -2,7 +2,13 @@
    Only an existing configured provider receives events. Never put form data,
    private query parameters, or an unverified purchase into telemetry. */
 var PLAUSIBLE_DOMAIN = "";
-var GA4_ID = "G-98Q0V62L72";       // Google Analytics 4 — set (leave "" to disable)
+// Google Analytics 4 dual-tag: legacy property (history) + new hello@
+// property 569478491 (account 420315015, Asia/Dubai, USD) created
+// 2026-12-13 after access to the legacy property was lost. Both receive
+// the same consent-gated page_view and events; remove the legacy ID once
+// its access/history question is settled. Empty array disables GA4.
+var GA4_IDS = ["G-98Q0V62L72", "G-SKPXXSB89T"];
+var GA4_ID = GA4_IDS[0] || "";    // primary ID: loads gtag.js once
 var ADS_AW_ID = "";                // Google Ads conversion ID, e.g. "AW-123456789" (optional)
 var LINKEDIN_INSIGHT_ID = "";      // LinkedIn Insight Tag partner ID (optional)
 var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional)
@@ -32,7 +38,9 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   }
 
   var pageDimensionsSent = false;
-  var disabledKey = 'ga-disable-' + GA4_ID;
+  function setGaDisabled(disabled) {
+    GA4_IDS.forEach(function (id) { window['ga-disable-' + id] = disabled; });
+  }
 
   function cleanPath(path) {
     path = path || '/';
@@ -58,7 +66,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
 
   function startGa4() {
     if (!GA4_ID || !PROD_HOST || !consentOk()) return;
-    window[disabledKey] = false;
+    setGaDisabled(false);
     if (provider === 'ga4' || document.querySelector('script[data-tp-ga4]')) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
@@ -76,7 +84,10 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
       var value = q.get(pair[0]) || '';
       if (/^[a-z][a-z0-9_ -]{0,79}$/i.test(value) && !/\d{6}/.test(value)) config[pair[1]] = value;
     });
-    window.gtag('config', GA4_ID, config);
+    // Dual-tag: one gtag.js load, one config per property. Each config
+    // sends its own page_view; later gtag('event', …) calls carry no
+    // send_to, so every event goes to BOTH properties identically.
+    GA4_IDS.forEach(function (id) { window.gtag('config', id, config); });
     var g = document.createElement('script');
     g.async = true;
     g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
@@ -86,7 +97,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   }
 
   function syncConsent() {
-    if (GA4_ID) window[disabledKey] = !PROD_HOST || !consentOk();
+    if (GA4_ID) setGaDisabled(!PROD_HOST || !consentOk());
     if (PLAUSIBLE_DOMAIN) {
       if (!PROD_HOST || !consentOk() || provider) return;
       var s = document.createElement('script');
@@ -177,9 +188,9 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
       // Keep the existing report breakdown for this event only.
       // Live KKday buttons use the activities slug; kkday is accepted too.
       if (name === 'affiliate_click' && props) {
-        if (/^(?:(?:event|trip)_[a-z][a-z0-9_]{1,80}_(?:hotel|flight|insurance|esim|transfer|car|kkday|activities)|(?:learn|academy|jobs)_pdh_pro|for_manufacturers_postiz|for_manufacturers_pandadoc|for_manufacturers_volza)$/.test(props.sub_id || '') &&
+        if (/^(?:(?:event|trip)_[a-z][a-z0-9_]{1,80}_(?:hotel|flight|insurance|esim|transfer|car|kkday|activities)|(?:learn|academy|jobs|engineer_track|calculator|tools|learn_module)_pdh_pro|for_manufacturers_postiz|for_manufacturers_pandadoc|for_manufacturers_volza)$/.test(props.sub_id || '') &&
             !/\d{5}/.test(props.sub_id)) p.sub_id = props.sub_id;
-        if (/^(?:hotel|flight|insurance|esim|learn|academy|jobs|for_manufacturers|transfer|car|kkday|activities)$/.test(props.placement || '')) p.placement = props.placement;
+        if (/^(?:hotel|flight|insurance|esim|learn|academy|jobs|engineer_track|calculator|tools|learn_module|for_manufacturers|transfer|car|kkday|activities)$/.test(props.placement || '')) p.placement = props.placement;
       }
       if (provider === 'plausible') {
         window.plausible(name, { props: p, u: baseLocation() });

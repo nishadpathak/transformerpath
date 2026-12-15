@@ -126,8 +126,8 @@ async function main() {
     if (item.eventProfile) eventProfiles.push(item);
     else otherPages.push(item);
   });
-  assignUnique(otherPages, 'title', 12, 65);
-  assignUnique(eventProfiles, 'title', 12, 65);
+  assignUnique(otherPages, 'title', 12, 60);
+  assignUnique(eventProfiles, 'title', 12, 60);
   items.forEach(function (item) {
     item.draft = item.draftDesc;
     item.pads = item.padsDesc;

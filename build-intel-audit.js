@@ -31,6 +31,7 @@
  * Run: node build-intel-audit.js
  */
 'use strict';
+const { parseIntelDate } = require('./lib/intel-date');
 const fs = require('fs');
 const path = require('path');
 const { closedReason } = require('./lib/intel-activity');
@@ -38,31 +39,12 @@ const { closedReason } = require('./lib/intel-activity');
 const TODAY_STR = new Date().toISOString().slice(0, 10);
 const TODAY = new Date(TODAY_STR + 'T00:00:00Z');
 
-function parseDate(s) {
-  const str = String(s || '');
-  let m = str.match(/\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(20\d{2})\b/i);
-  const MONTHS = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
-  if (m) {
-    const mi = MONTHS[m[2].toLowerCase().slice(0,3)];
-    const day = Number(m[1]);
-    const yr = Number(m[3]);
-    return { date: new Date(Date.UTC(yr, mi, day)), precision: 'day', iso: yr + '-' + String(mi+1).padStart(2,'0') + '-' + String(day).padStart(2,'0'), label: day + ' ' + m[2].slice(0,3) + ' ' + yr };
-  }
-  m = str.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(20\d{2})\b/i);
-  if (m) {
-    const mi = MONTHS[m[1].toLowerCase().slice(0,3)];
-    const yr = Number(m[2]);
-    return { date: new Date(Date.UTC(yr, mi, 1)), precision: 'month', iso: yr + '-' + String(mi+1).padStart(2,'0') + '-01', label: m[1].slice(0,3) + ' ' + yr };
-  }
-  m = str.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
-  if (m) {
-    return { date: new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))), precision: 'day', iso: m[0], label: m[0] };
-  }
-  m = str.match(/\b(20\d{2})\b/);
-  if (m) {
-    return { date: new Date(Date.UTC(Number(m[1]), 11, 31)), precision: 'year', iso: m[1] + '-12-31', label: m[1] };
-  }
-  return { date: null, precision: 'unknown', iso: null, label: '' };
+function parseDate(src) {
+  // Precision-preserving: year-only sources encode as "YYYY", never
+  // YYYY-12-31 (see lib/intel-date.js). date is the conservative
+  // first day of the stated period, for age classification only.
+  const p = parseIntelDate(src);
+  return { date: p.dateObj, precision: p.precision, iso: p.iso, label: p.label };
 }
 
 function classifyAge(d) {

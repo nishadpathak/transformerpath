@@ -89,7 +89,7 @@ const ROOT_JS = [
   'follow-button.js', 'form-notify.js', 'intel-feed-ui.js', 'material-latest.js', 'quote-request.js', 'rfq-engine.js',
   'site-stats.js', 'supabase-config.js', 'supabase.js', 'sw.js',
   'directory-nav.js', // header link to directory sections; stamped pages and data.html load it
-  'tp-affiliate.js', 'tp-directory.js', 'tp-feedback.js', 'tp-freshness.js', 'tp-nav.js', 'tp-pwa.js', 'tp-parts.js',
+  'tp-affiliate.js', 'tp-directory.js', 'tp-feedback.js', 'tp-freshness.js', 'tp-nav.js', 'tp-pwa.js', 'tp-parts.js', 'tp-learn.js',
   'google-auth-config.js', 'tp-auth.js',
   'tp-theme.js', 'tp-shortlist.js', 'tp-shortlist-pilot.js', 'tp-watchlist.js', 'map.js',
   'tp-webgl-gate.js', 'paid-checkout.js', 'listing-payment.js', 'jobs-rfq-pay.js',
@@ -102,6 +102,7 @@ const ROOT_JS = [
 // Everything else at the root that must ship.
 const ROOT_OTHER = [
   'robots.txt', 'llms.txt', 'llms-full.txt', 'ads.txt', 'sitemap.xml', 'feed.xml', 'intel-feed.xml',
+  'manufacturer-specs-open.csv',
   'manifest.webmanifest', 'favicon.ico', 'apple-touch-icon.png',
   '_redirects', '_headers',
 ];
@@ -109,6 +110,10 @@ const ROOT_OTHER = [
 // The example test report is the one public PDF. Paid guides are built inside
 // functions and are not copied here. Any other PDF still fails the gate below.
 const PUBLIC_PDFS = new Set(['test-report-sample.pdf']);
+
+// The one public CSV: sourced manufacturer spec maxima (build-open-spec-csv.js).
+// Paid directory/tender/award CSVs stay gated; every other .csv is forbidden.
+const PUBLIC_CSVS = new Set(['manufacturer-specs-open.csv']);
 
 // Root stylesheets — small and fully enumerable.
 const ROOT_CSS_RE = /\.css$/;
@@ -359,7 +364,7 @@ const offenders = [];
     const p = path.join(dir, e.name);
     if (e.isDirectory()) { scan(p); continue; }
     const rel = path.relative(DIST, p).split(path.sep).join('/');
-    if (PUBLIC_PDFS.has(rel)) continue;
+    if (PUBLIC_PDFS.has(rel) || PUBLIC_CSVS.has(rel)) continue;
     if (FORBIDDEN_PATTERNS.some((re) => re.test(rel))) offenders.push(rel);
   }
 })(DIST);

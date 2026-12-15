@@ -306,6 +306,9 @@ if (fs.existsSync('manufacturers.html')) {
   html = html.replace(/Showing (?:[\d,]+\+|\d[\d,]*) companies across \d+ (?:manufacturing )?countries/,
     'Showing ' + makerLabel + ' companies across ' + current.manufacturingCountries + ' manufacturing countries');
   html = stampListedCount(html, renderedMakers);
+  html = html.replace(/Browse [\d,]+\+? manufacturers across \d+ countries/,
+    'Browse ' + makerLabel + ' manufacturers across ' + current.manufacturingCountries + ' countries');
+  html = stampAsOf(html, current.updated);
   html = html.replace(/("size"\s*:\s*)\d+/, '$1' + renderedMakers);
   html = stampPublicManufacturerLabel(html, current.manufacturersPublicLabel);
   ['manufacturers', 'manufacturerProfiles', 'manufacturerNoindex', 'manufacturerDirectories', 'manufacturerRedirects', 'manufacturerHiddenAliases'].forEach(function (key) {

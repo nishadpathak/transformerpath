@@ -270,7 +270,7 @@ ${eventBadges.mountHtml()}
     const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(row.company_name) + ' — Unclaimed service listing | TransformerPath</title>' +
       '<meta name="description" content="' + esc(metaDesc.metaDescription(publicRow.description, metaDesc.profileFallback({ name: row.company_name, category: (row.service_types || []).slice(0, 2).join(', ') || 'transformer service listing', city: publicRow.city, country: publicRow.country }))) + '">' +
-      '<link rel="canonical" href="' + url + '">' +
+      '<link rel="canonical" href="' + url + '">' + require('./lib/directory-readiness').organizationSchema({name:row.company_name,url:url,website:row.website,city:publicRow.city,country:publicRow.country,description:publicRow.description,section:'Services',sectionUrl:'https://transformerpath.com/services.html'}) +
       '<meta name="robots" content="' + (row.directory_publish === true ? 'index,follow' : listingRichness.robots(listingRichness.stubProfileIndexable())) + '">' +
       '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
       '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
@@ -284,7 +284,7 @@ ${eventBadges.mountHtml()}
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.company_name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
       '<p>' + (row.directory_publish === true ? 'Location: ' : '') + esc((keepLocation || outreach.publicCountry(row.country) !== 'GCC' ? [publicRow.city, publicRow.country].filter(Boolean).join(', ') : 'GCC') || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
       (capabilitySource ? '<p><a href="' + esc(capabilitySource) + '" rel="noopener">Source: published scope of services</a></p>' : '') +
-      '</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
+      '<nav aria-label="Related directories" style="margin:24px 0;font-size:.9rem"><a href="../../directory.html">Directory</a> · <a href="../../manufacturers.html">Manufacturers</a> · <a href="../../laboratories.html">Laboratories</a> · <a href="../../machinery.html">Machinery</a> · <a href="../../services.html">Services</a> · <a href="../../tenders.html">Tenders</a> · <a href="../../compare.html">Compare</a></nav>' +'</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
     if (row.directory_publish === true && (outreach.leaked(page) || (!keepLocation && outreach.leakedPlace(page)))) {
       throw new Error('outreach or place flag leaked into service profile ' + slug);
     }

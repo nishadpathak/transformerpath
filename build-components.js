@@ -2,7 +2,7 @@
 /* build-components.js — Transformer Component Manufacturers Directory.
  *
  * Generates components.html — directory organized across
- * all 21 component categories (Category -> Country -> State/Province) with verified
+ * all component categories in data/components-deep-dive.json (Category -> Country -> State/Province) with listed
  * supplier records, technical specifications, and RFQ board actions.
  *
  * Sourced from data/components-deep-dive.json.
@@ -55,13 +55,13 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transformer Component Manufacturers Directory | TransformerPath</title>
-<meta name="description" content="Global directory of verified transformer component, insulator, and accessory manufacturers across 22 specialized categories: bushings, high-voltage insulators, tap changers, Buchholz relays, radiators, breathers, pressboard, CTC, CRGO, and test equipment.">
+<title>Transformer Component Manufacturers & Suppliers Directory | TransformerPath</title>
+<meta name="description" content="${totalSuppliers}+ listed specialist manufacturers across ${CATEGORIES.length} transformer component categories — bushings, tap changers, radiators, pressboard, CRGO and test equipment.">
 <link rel="canonical" href="https://transformerpath.com/components.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TransformerPath">
-<meta property="og:title" content="Transformer Component Manufacturers Directory | TransformerPath">
-<meta property="og:description" content="Specialized directory of component and insulator manufacturers across 22 categories: Bushings, HV Insulators, OLTCs, Relays, Radiators, Pressboard, CRGO, CTC, and Testing Equipment.">
+<meta property="og:title" content="Transformer Component Manufacturers & Suppliers Directory | TransformerPath">
+<meta property="og:description" content="${totalSuppliers}+ listed specialist manufacturers across ${CATEGORIES.length} transformer component categories — bushings, tap changers, radiators, pressboard, CRGO and test equipment.">
 <meta property="og:url" content="https://transformerpath.com/components.html">
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
 <meta name="robots" content="index,follow">
@@ -107,6 +107,7 @@ const html = `<!DOCTYPE html>
 .supp-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
 </style>
 ${paidListings.directorySchemaHtml({ name: 'Transformer Component Manufacturers Directory', url: 'https://transformerpath.com/components.html', description: 'Global directory of transformer component and accessory manufacturers across specialized categories.', total: totalSuppliers, items: CATEGORIES.map(function (c) { return { name: c.name, url: 'https://transformerpath.com/components.html' }; }), crumbs: [{ name: 'Home', url: 'https://transformerpath.com/' }, { name: 'Directory', url: 'https://transformerpath.com/directory.html' }, { name: 'Component Manufacturers' }] })}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which transformer component suppliers are listed here?", "acceptedAnswer": {"@type": "Answer", "text": "Listed specialist manufacturers across the component categories on this page, including bushings, tap changers, radiators, pressboard, CRGO steel and test equipment, organised by category and country."}}, {"@type": "Question", "name": "Does a component listing prove capability, stock or approval?", "acceptedAnswer": {"@type": "Answer", "text": "No. A listing is a census record, not proof of factory capability, stock, or utility approval. Payment buys labelled visibility or verification labour, never ranking or evidence. A listing is also not a stock guarantee; confirm specification, quantity and dispatch terms with the supplier."}}, {"@type": "Question", "name": "Does payment change component supplier ranking?", "acceptedAnswer": {"@type": "Answer", "text": "No. Featured placement is labelled paid visibility and Verified is identity and contact checking; neither buys ranking, product certification, capability or approval."}}]}</script>
 </head>
 <body>
 ${HEAD}
@@ -115,7 +116,7 @@ ${HEAD}
   <div class="comp-head">
     <nav style="font-size:.82rem;color:var(--muted);margin-bottom:12px"><a href="index.html" style="color:var(--accent)">Home</a> › <a href="directory.html" style="color:var(--accent)">Directory</a> › Component Manufacturers</nav>
     <h1>Transformer <span style="color:var(--accent)">Component Manufacturers</span> Directory</h1>
-    <p class="lead">Specialized sub-directory for all 21 key transformer component and accessory categories, organized by <b>Category → Country → State/Province</b>. Listed specialist manufacturers with an official website recorded. RFQ routing is coming soon.</p>
+    <p class="lead">Specialized sub-directory for all ${CATEGORIES.length} key transformer component and accessory categories, organized by <b>Category → Country → State/Province</b>. Listed specialist manufacturers with an official website recorded. RFQ routing is coming soon.</p>
   </div>
 
   <div class="stats-bar">
@@ -170,11 +171,12 @@ ${HEAD}
   </section>
 
   <div class="cat-pills-bar" id="catPillsBar">
-    <button class="cat-pill-btn active" data-cat="">All 21 Categories</button>
+    <button class="cat-pill-btn active" data-cat="">All ${CATEGORIES.length} Categories</button>
   </div>
 
   <div id="compSectionsContainer"></div>
 ${paidListings.directoryCtaBlockHtml({ audience: 'component manufacturers' })}
+<section aria-label="Transformer component suppliers — frequently asked questions" style="margin:36px auto;max-width:900px;padding:0 20px"><h2 style="color:var(--ink)">Transformer component suppliers — frequently asked questions</h2><div style="margin:12px 0"><h3 style="color:var(--ink);font-size:1rem;margin:0 0 4px">Which transformer component suppliers are listed here?</h3><p style="color:var(--muted);margin:0;line-height:1.55">Listed specialist manufacturers across the component categories on this page, including bushings, tap changers, radiators, pressboard, CRGO steel and test equipment, organised by category and country.</p></div><div style="margin:12px 0"><h3 style="color:var(--ink);font-size:1rem;margin:0 0 4px">Does a component listing prove capability, stock or approval?</h3><p style="color:var(--muted);margin:0;line-height:1.55">No. A listing is a census record, not proof of factory capability, stock, or utility approval. Payment buys labelled visibility or verification labour, never ranking or evidence. A listing is also not a stock guarantee; confirm specification, quantity and dispatch terms with the supplier.</p></div><div style="margin:12px 0"><h3 style="color:var(--ink);font-size:1rem;margin:0 0 4px">Does payment change component supplier ranking?</h3><p style="color:var(--muted);margin:0;line-height:1.55">No. Featured placement is labelled paid visibility and Verified is identity and contact checking; neither buys ranking, product certification, capability or approval.</p></div><p style="color:var(--muted)">Next steps: <a href="/vendors.html">all vendors &amp; suppliers</a> · <a href="/manufacturers.html">transformer manufacturers</a> · <a href="/markets/saudi-arabia/">Saudi Arabia market</a> · <a href="/rfq.html">submit an RFQ</a></p></section>
 </main>
 
 ${FOOT}
@@ -384,5 +386,5 @@ const COMPONENTS = {
 </html>`;
 
 fs.writeFileSync('components.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
-console.log('components.html built with 21 deep-dive component categories (' + totalSuppliers + ' suppliers)');
+console.log('components.html built with ' + CATEGORIES.length + ' deep-dive component categories (' + totalSuppliers + ' suppliers)');
 console.log('components static links:', require('./lib/static-directory-links').inject('components.html', 'components', 'All component guides'));

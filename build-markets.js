@@ -144,6 +144,7 @@ const MARKETS = [
       ['Who buys transformers in Saudi Arabia?', 'The Saudi Electricity Company (SEC) and its subsidiaries, alongside independent power producers (IPPs) and the developer-owners of Vision 2030 giga-projects.'],
       ['What transformer voltage does Saudi Arabia use?', 'The Saudi Arabian Grid Code specifies 60 Hz nominal transmission frequency. Check project-specific voltage and frequency with the buyer.'],
       ['Why is upstream demand growing so fast?', 'Project awards rose sharply in 2026 (per TransformerPath intel), with substation and transmission build-out a direct consequence of large solar, industrial and giga-project loads.'],
+      ['Does a Saudi Arabia listing mean SEC approval or proven capability?', 'No. A listing is a census record, not proof of factory capability, stock, or utility approval. Payment buys labelled visibility or verification labour, never ranking or evidence. Confirm plant rating evidence and the buyer’s approval requirements separately.'],
     ] },
   { slug: 'kuwait', name: 'Kuwait', gridsName: 'Kuwait', manufName: 'Kuwait', region: 'Middle East', flag: '🇰🇼',
     intel: 'GCC', kw: ['kuwait', 'mew', 'mewre', 'capt', 'kuwait oil', 'knpc'],
@@ -200,7 +201,7 @@ const MARKETS = [
       ['Why is Turkish manufacturing important?', 'A strong domestic OEM base produces and exports distribution and power transformers at scale, making it a competitive sourcing hub.'],
     ] },
   { slug: 'brazil', name: 'Brazil', gridsName: 'Brazil', manufName: 'Brazil', region: 'Latin America', flag: '🇧🇷',
-    intel: 'RoW', kw: ['brazil', 'brazilian', 'ons', 'sin', 'eletrobras'],
+    intel: 'RoW', kw: ['brazil', 'brazilian', 'eletrobras', 'sistema interligado nacional'],
     blurb: 'Brazil runs a predominantly hydro-based, 60 Hz grid (the SIN — Sistema Interligado Nacional), with a large and competitive domestic transformer industry and rising demand from transmission auction expansion, renewables and grid modernisation.',
     tech: ['500 kV / 230 / 138 / 88 / 69 kV transmission; 60 Hz', 'ONS (Operador Nacional do Sistema) grid codes and interconnection rules', 'A large domestic power/distribution transformer OEM base', 'Hydro-dominated generation plus growing wind and solar build-out', 'Transmission auctions (leilões) drive substation and transformer packages'],
     faq: [
@@ -306,6 +307,7 @@ const MARKETS = [
       ['What voltage does Canada use?', 'Transmission runs at 765 kV, 500 kV, 315 kV and 230 kV, with 115 kV and lower distribution, at 60 Hz.'],
       ['Who buys transformers in Canada?', 'The provincial utilities (Hydro-Québec, BC Hydro, Ontario, etc.) and renewable/industrial developers.'],
       ['What standards apply?', 'Canadian utilities use ANSI/IEEE (C57) standards with local CSA requirements, at 60 Hz.'],
+      ['Does a Canada listing mean utility approval or proven capability?', 'No. A listing is a census record, not proof of factory capability, stock, or utility approval. Payment buys labelled visibility or verification labour, never ranking or evidence. Confirm plant rating evidence and the provincial utility’s requirements separately.'],
     ] },
   { slug: 'france', name: 'France', gridsName: 'France', manufName: 'France', region: 'Europe', flag: '🇫🇷',
     intel: 'Europe', kw: ['france', 'french', 'rte', 'edf'],
@@ -509,7 +511,7 @@ function makersFor(m) {
   const list = [];
   MANUF.forEach(function (g) {
     if (ci(g.country) === ci(m.manufName)) {
-      g.makers.forEach(function (x) { list.push({ name: x[0], city: x[1], url: x[2], types: x[3], countrySlug: slugify(g.country) }); });
+      g.makers.filter(function (x) { return !/^Served by/i.test(x[0]); }).forEach(function (x) { list.push({ name: x[0], city: x[1], url: x[2], types: x[3], countrySlug: slugify(g.country) }); });
     }
   });
   return list;
@@ -686,6 +688,16 @@ function suppliersFor(m) {
 }
 const fmt = function (d) { try { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
 
+function moneyLinksHtml(m) {
+  if (m.slug !== 'saudi-arabia' && m.slug !== 'canada') return '';
+  return '<nav aria-label="' + esc(m.name) + ' sourcing links" style="margin:14px 0;font-size:.92rem;line-height:1.7">' +
+    '<b style="color:var(--ink)">Source in ' + esc(m.name) + ':</b> ' +
+    '<a href="../../manufacturers/' + m.slug + '.html" style="color:var(--accent);font-weight:700">' + esc(m.name) + ' transformer manufacturers</a> · ' +
+    '<a href="../../vendors.html" style="color:var(--accent);font-weight:700">vendors &amp; suppliers</a> · ' +
+    '<a href="../../components.html" style="color:var(--accent);font-weight:700">component suppliers</a> · ' +
+    '<a href="../../calculator.html" style="color:var(--accent);font-weight:700">sizing calculator</a> · ' +
+    '<a href="../../rfq.html?country=' + encodeURIComponent(m.name) + '" style="color:var(--accent);font-weight:700">submit an RFQ</a></nav>';
+}
 function marketPage(m) {
   const isIndia = m.slug === 'india';
   const regionalSlug = regional.regionForCountry(m.gridsName);
@@ -694,14 +706,20 @@ function marketPage(m) {
   });
   const pageTitle = isIndia ? 'India Transformer Hub' : 'Transformer Industry — ' + m.name;
   const metaTitle = isIndia ? 'India Transformer Hub: Suppliers, News and Tenders' :
-    m.slug === 'china' ? 'China Transformer Market: Suppliers and Tenders' : pageTitle;
+    m.slug === 'china' ? 'China Transformer Market: Suppliers and Tenders' :
+    m.slug === 'saudi-arabia' ? 'Saudi Arabia Transformer Market: Manufacturers, Suppliers & Tenders' :
+    m.slug === 'canada' ? 'Canada Transformer Market: Manufacturers, Suppliers & Utilities' : pageTitle;
   const pageDescription = isIndia
     ? 'India transformer news, buyer tenders with IST submission times, contract awards and sourced supplier clusters across manufacturing, materials, testing and service.'
     : m.slug === 'china'
       ? 'China transformer suppliers, SGCC and CSG grid context, HS 8504 trade figures and sourced manufacturer records. Tenders listed when a verified notice exists.'
       : m.slug === 'usa'
         ? 'US transformer market: grid hardening, renewables, data-centre load and ageing assets, plus sourced manufacturers, projects and open tenders.'
-        : m.blurb;
+        : m.slug === 'saudi-arabia'
+          ? 'Saudi Arabia transformer market: SEC procurement, 60 Hz grid context, listed manufacturers and component suppliers, projects and tenders when verified.'
+          : m.slug === 'canada'
+            ? 'Canada transformer market: 60 Hz provincial utilities, ANSI/IEEE and CSA context, listed manufacturers and component suppliers, projects and grid operators.'
+            : m.blurb;
   const mk = makersFor(m); const g = gridsFor(m);
   const evs = eventsFor(m); const intel = intelFor(m);
   const utl = (g && g.grids) ? g.grids : [];
@@ -798,7 +816,7 @@ function marketPage(m) {
     '<meta name="description" content="' + esc(pageDescription) + '">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath">' +
-    '<meta property="og:title" content="' + esc(metaTitle) + '"><meta property="og:url" content="' + url + '">' +
+    '<meta property="og:title" content="' + esc(metaTitle) + '"><meta property="og:description" content="' + esc(pageDescription) + '"><meta property="og:url" content="' + url + '">' +
     '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="index,follow">' +
     '<link rel="stylesheet" href="../../style.css?v=12"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin><link rel="preconnect" href="https://www.google-analytics.com"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
     '<style>.c-wrap{max-width:940px;margin:0 auto;padding:44px 20px 90px}.c-wrap h1{font-size:1.9rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem;max-width:760px}.c-wrap .mk-row{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.92rem}.c-wrap .mk-row b{color:var(--ink)}.c-wrap .mk-row .city{color:var(--muted);font-size:.82rem}.c-wrap .mk-row .prof{color:var(--accent);font-size:.78rem;font-weight:600;margin-left:auto}.c-wrap h2{font-size:1.25rem;color:var(--ink);margin-top:26px}.c-wrap .tpill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.74rem;color:var(--text);margin:3px 4px 3px 0}.stats{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.stats .s{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 16px}.stats .s b{color:var(--accent);font-size:1.15rem;display:block}.stats .s span{color:var(--muted);font-size:.78rem}.tbl-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch}.vbadge{color:var(--green);font-weight:700;font-size:.78rem}</style>' + schema +
@@ -832,6 +850,7 @@ function marketPage(m) {
         '<p style="margin:10px 0 0;font-size:.74rem;color:var(--muted)">Pulled from tenders.json, events.json and curated intel at build. Discovery candidates are not auto-published as Intel cards.</p>' +
         '</div>';
     })()) +
+    moneyLinksHtml(m) +
     '<div class="stats">' +
     '<div class="s"><b>' + mk.length + '</b><span>manufacturers tracked</span></div>' +
     '<div class="s"><b>' + plantFigure(facs.length) + '</b><span>sourced plants</span></div>' +
@@ -931,7 +950,7 @@ const idxFoot = fs.readFileSync('_partials/footer.html', 'utf8').trim();
 
 const idx = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
   '<title>Transformer Markets Intelligence by Country | TransformerPath</title>' +
-  '<meta name="description" content="Country transformer intelligence dashboards — grid operators, manufacturing bases, factories, components, procurement records and project pipelines. RFQ routing is coming soon.">' +
+  '<meta name="description" content="Country transformer intelligence dashboards — grid operators, manufacturing bases, factories, components, procurement records and project pipelines. Supplier response is not guaranteed.">' +
   '<link rel="canonical" href="https://transformerpath.com/markets.html"><link rel="stylesheet" href="style.css?v=14"><link rel="stylesheet" href="tp-nav.css?v=13"><link rel="icon" type="image/svg+xml" href="brand/favicon.svg">' +
   '<style>' +
   '.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:20px}' +
@@ -945,7 +964,7 @@ const idx = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta char
   '<div class="container" style="max-width:1120px">' +
   '<span style="display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent);background:rgba(11,95,165,.08);padding:4px 12px;border-radius:999px;margin-bottom:12px">Geographic Intelligence Hubs</span>' +
   '<h1 style="font-size:2.2rem;margin:0 0 12px;color:var(--ink)">Global Transformer Markets by Country</h1>' +
-  '<p style="color:var(--muted);max-width:820px;font-size:1.02rem;line-height:1.6">Comprehensive procurement &amp; intelligence dashboards for the world\'s primary transformer markets: grid frequency and voltage architectures, transmission system operators, domestic manufacturing facilities, component suppliers, open notices where verified and project pipelines. RFQ routing is coming soon.</p>' +
+  '<p style="color:var(--muted);max-width:820px;font-size:1.02rem;line-height:1.6">Comprehensive procurement &amp; intelligence dashboards for the world\'s primary transformer markets: grid frequency and voltage architectures, transmission system operators, domestic manufacturing facilities, component suppliers, open notices where verified and project pipelines. Supplier response is not guaranteed.</p>' +
   '</div></section>' +
   '<main class="container" style="max-width:1120px;padding:0 20px 70px">' +
   regional.teasers() + '<div class="market-grid">' +

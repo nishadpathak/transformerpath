@@ -1,11 +1,8 @@
 /* TransformerPath cookie consent banner.
-   Google Analytics loads only after Accept (analytics.js listens for
-   tp-consent-changed). The AdSense loader is stamped into <head> by
-   build-dist.js on article and learn pages only, so the AdSense crawler
-   can see it there without a click. This file does not inject that script
-   on any page. Personalized ads for EEA, UK and Switzerland visitors are
-   gated by Google's certified CMP (AdSense → Privacy & messaging /
-   Funding Choices), not by this banner.
+   Google Analytics and the AdSense loader load only after Accept
+   (analytics.js and the ad slot listen for tp-consent-changed).
+   No ad cookies are set before consent, in any region. This banner
+   is consent gating, not a certified CMP.
 
    State (localStorage['tp-cookie-consent']):
      - 'accepted'  -> allow GA4
@@ -38,7 +35,7 @@
       'font-size:.82rem;line-height:1.4;');
     b.innerHTML =
       '<div class="tp-consent-inner">' +
-      '<div class="tp-consent-copy">We use essential cookies to keep the site working. With your consent we load Google Analytics. Advertising uses Google AdSense; visitors in the EEA, UK and Switzerland get Google&rsquo;s privacy message before personalized ads. <a href="/privacy.html">Privacy policy</a>.</div>' +
+      '<div class="tp-consent-copy">We use essential cookies to keep the site working. With your consent we load Google Analytics. With your consent we also load Google AdSense advertising. <a href="/privacy.html">Privacy policy</a>.</div>' +
       '<div class="tp-consent-actions">' +
       '<button type="button" data-c="accept">Accept</button>' +
       '<button type="button" data-c="essential">Essential only</button>' +
@@ -84,6 +81,16 @@
     var c = getConsent();
     if (c === 'accepted') return;
     if (c === 'essential') { return; }
+    /* Paid Learn is popup-free: on course pages an unlocked browser gets no
+     * banner, and nothing loads in its place (no GA/AdSense without consent). */
+    try {
+      var p = location.pathname;
+      var course = p === '/learn.html' || p === '/engineer-track.html' || p === '/academy.html'
+        || p === '/construction-guide.html' || p.indexOf('/learn/') === 0 || p.indexOf('/engineer-track/') === 0;
+      var a = JSON.parse(localStorage.getItem('tp-course-access') || 'null');
+      var paid = (a && a.expiry > Date.now()) || /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie || '');
+      if (course && paid) return;
+    } catch (e) {}
     showBanner();
   }
 

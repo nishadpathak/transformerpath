@@ -45,6 +45,13 @@ function machineTitle(m) {
   return href ? '<a href="' + href + '">' + esc(m.name) + '</a>' : esc(m.name);
 }
 
+function specRows(m) {
+  if (!m.specs || typeof m.specs !== 'object') return '';
+  var rows = Object.keys(m.specs).filter(function(k){return m.specs[k]!==null&&m.specs[k]!=='';}).map(function(k){
+    return '<li style="margin:3px 0;font-size:.82rem;color:var(--muted)">' + esc(k.replace(/_/g,' ')) + ': <b style="color:var(--text)">' + esc(m.specs[k]) + '</b></li>';
+  }).join('');
+  return rows ? '<div style="margin-top:10px"><span class="label">Specifications on file:</span><ul style="padding-left:18px;margin:4px 0">' + rows + '</ul></div>' : '';
+}
 function renderCardServer(m) {
   const features = (m.key_features || []).map(function(f) {
     return '<li style="margin:3px 0;font-size:.82rem;color:var(--muted)">' + esc(f) + '</li>';
@@ -67,7 +74,9 @@ function renderCardServer(m) {
       '<p><span class="label">Capacity / Range:</span> <b style="color:var(--text)">' + esc(m.capacity_range) + '</b></p>' +
       '<p><span class="label">Application:</span> ' + esc(m.transformer_application) + '</p>' +
       '<p><span class="label">Proven Reference Base:</span> ' + esc(m.installations_count || 'Verified manufacturing plants') + '</p>' +
-      '<div style="margin-top:10px"><span class="label">Key Technical Highlights:</span><ul style="padding-left:18px;margin:4px 0">' + features + '</ul></div>' +
+      specRows(m) +
+      specRows(m) +
+        '<div style="margin-top:10px"><span class="label">Key Technical Highlights:</span><ul style="padding-left:18px;margin:4px 0">' + features + '</ul></div>' +
     '</div>' +
     '<div class="card-foot">' +
       '<span class="verified-tag">Reviewed: ' + esc(m.last_verified || '2026') + '</span>' +
@@ -292,6 +301,8 @@ function renderCards() {
       return '<li style="margin:3px 0;font-size:.82rem;color:var(--muted)">' + esc(f) + '</li>';
     }).join('');
 
+var specHtml = (m.specs && typeof m.specs === 'object') ? Object.keys(m.specs).filter(function(k){return m.specs[k]!==null&&m.specs[k]!=='';}).map(function(k){return '<li style="margin:3px 0;font-size:.82rem;color:var(--muted)">' + esc(k.replace(/_/g,' ')) + ': <b style="color:var(--text)">' + esc(m.specs[k]) + '</b></li>';}).join('') : '';
+    specHtml = specHtml ? '<div style="margin-top:10px"><span class="label">Specifications on file:</span><ul style="padding-left:18px;margin:4px 0">' + specHtml + '</ul></div>' : '';
     var webUrl = safeUrl(m.website);
 
     return '<div class="mach-card" style="box-shadow:0 4px 18px rgba(0,0,0,.12)">' +
@@ -357,7 +368,7 @@ document.getElementById('catPills').addEventListener('click', function(e) {
     const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
       '<title>' + esc(m.name) + ' — Machinery | TransformerPath</title>' +
       '<meta name="description" content="' + esc(metaDesc.metaDescription(m.transformer_application, m.name)) + '">' +
-      '<link rel="canonical" href="' + url + '">' +
+      '<link rel="canonical" href="' + url + '">' + require('./lib/directory-readiness').organizationSchema({name:m.name,url:url,website:m.website,city:m.city,country:m.country,description:m.transformer_application,section:'Machinery',sectionUrl:'https://transformerpath.com/machinery.html'}) +
       '<meta name="robots" content="index,follow">' +
       '<link rel="stylesheet" href="../../style.css?v=14"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
       '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
@@ -371,7 +382,7 @@ document.getElementById('catPills').addEventListener('click', function(e) {
       (m.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(m.source) + '. Checked ' + esc(m.last_verified || '—') + '.</p>' : '') +
       '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: m.slug, trackName: m.name, omitClaimLink: !fs.existsSync('claim-listing/' + m.slug + '/index.html') }) +
-      '</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
+      '<nav aria-label="Related directories" style="margin:24px 0;font-size:.9rem"><a href="../../directory.html">Directory</a> · <a href="../../manufacturers.html">Manufacturers</a> · <a href="../../laboratories.html">Laboratories</a> · <a href="../../machinery.html">Machinery</a> · <a href="../../services.html">Services</a> · <a href="../../tenders.html">Tenders</a> · <a href="../../compare.html">Compare</a></nav>' +'</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
     if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into ' + url);
     fs.mkdirSync('machinery/' + m.slug, { recursive: true });
     fs.writeFileSync('machinery/' + m.slug + '/index.html', page);

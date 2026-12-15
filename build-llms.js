@@ -164,6 +164,13 @@ function main() {
   const calc = page('calculator.html');
   const directory = page('directory.html');
   const manufacturers = page('manufacturers.html');
+  const about = page('about.html');
+  const methodology = page('methodology.html');
+  const faq = page('faq.html');
+  const claimProfile = page('claim-profile.html');
+  const verifiedBadge = page('verified-badge.html');
+  const intel = page('intel.html');
+  const intelArchive = page('intel-archive.html');
 
   const cite = [];
   cite.push(section('Tenders, lead times and manufacturers by country', []));
@@ -193,7 +200,7 @@ function main() {
     return bullet(label || p.title || p.rel, p.rel, p.html);
   }
   const full = [];
-  full.push('# TransformerPath\n\n> An independent global information platform for the transformer industry.\n\nExpanded map of citeable pages. Each line uses the description already published on that page.\n');
+  full.push('# TransformerPath\n\n> An independent global information platform for the transformer industry.\n\nTransformerPath is a vendor-neutral directory and intelligence platform for the transformer industry — not a transformer factory or buyer.\n\nExpanded map of citeable pages. Each line uses the description already published on that page.\n');
   full.push(section('Directory', [
     fullBullet(directory, 'Directory'),
     fullBullet(manufacturers, 'Manufacturers')
@@ -210,6 +217,24 @@ function main() {
   full.push(section('Guides', guides().map(function (p) { return fullBullet(p, p.title); })));
   full.push(section('Learn', [fullBullet(learn)].filter(Boolean)));
   full.push(section('Calculators', [fullBullet(calc, 'Design calculator')].filter(Boolean)));
+  // Entity clarity + claim/badge + citable Intel archive. safeBullet drops
+  // any line whose own description would break the brand rules above.
+  full.push(section('About and methodology', [
+    about && safeBullet('About TransformerPath', about.rel, about.html),
+    methodology && safeBullet('Methodology', methodology.rel, methodology.html),
+    faq && safeBullet('FAQ', faq.rel, faq.html)
+  ].filter(Boolean)));
+  full.push(section('Claim a profile and Verified badge', [
+    claimProfile && safeBullet('Claim company profile', claimProfile.rel, claimProfile.html),
+    verifiedBadge && safeBullet('Verified badge embed code', verifiedBadge.rel, verifiedBadge.html)
+  ].filter(Boolean)));
+  full.push(section('Intel', [
+    intel && safeBullet('Daily Intel', intel.rel, intel.html),
+    intelArchive && safeBullet('Intel item archive', intelArchive.rel, intelArchive.html)
+  ].filter(Boolean)));
+  full.push(section('Open data', [
+    '- [Open manufacturer spec CSV](' + ORIGIN + '/manufacturer-specs-open.csv): Sourced maximum voltage and MVA per manufacturer, each with scope, basis, source URL, quote and checked date. Blank means not stated by the cited source.'
+  ]));
   const text = full.filter(function (block) { return block && String(block).trim(); }).join('\n').replace(/\n{3,}/g, '\n\n');
   fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), text.endsWith('\n') ? text : text + '\n');
   console.log('llms.txt citeable links ' + (tenderLines.length + leadLines.length + countryLines.length) + ', llms-full.txt ' + (text.match(/^- \[/gm) || []).length + ' pages');

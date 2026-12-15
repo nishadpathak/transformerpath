@@ -176,10 +176,14 @@ ACC.forEach((a) => {
   const isMaterial = cats.some((c) => /steel|crgo|conductor|copper|pressboard|wood|fluid|oil/i.test(c));
   if (isMaterial) co.roles.add('Material Supplier');
   const isComponent = cats.some((c) => /bushing|tap changer|oltc|relay|radiator|breather|valve|pump/i.test(c));
-  if (isComponent || !isMaterial) co.roles.add('Component Manufacturer');
+  const supplierOnly = /supplier/i.test(a.role || '') || /supplier/i.test(a.manufacturer_status || '');
+  if (supplierOnly && cats.some((c) => /power and distribution transformers/i.test(c))) co.roles.add('Transformer Supplier');
+  else if (isComponent || !isMaterial) co.roles.add('Component Manufacturer');
 
   if (a.city && !co.headquarters.city) co.headquarters.city = a.city;
+  if (a.verification_date && a.verification_date > co.provenance.last_verified) co.provenance.last_verified = a.verification_date;
   cats.forEach((cat) => co.capabilities.add(cat));
+  if (!co.sources.capability_source && a.evidence_source) co.sources.capability_source = a.evidence_source;
 });
 
 // Ingest Machinery Manufacturers from MACH
@@ -189,6 +193,7 @@ MACH.forEach((m) => {
   co.roles.add('Machinery Manufacturer');
   if (m.city && !co.headquarters.city) co.headquarters.city = m.city;
   if (m.category_id) co.capabilities.add(m.category_id);
+  if (!co.sources.capability_source && /^https?:\/\//.test(m.source || '')) co.sources.capability_source = m.source;
 });
 
 // Ingest Testing Laboratories from LABS
@@ -197,6 +202,7 @@ LABS.forEach((l) => {
   co.roles.add('Testing Laboratory');
   if (l.city && !co.headquarters.city) co.headquarters.city = l.city;
   co.capabilities.add('LAB_HIGH_VOLTAGE');
+  if (!co.sources.capability_source && /^https?:\/\//.test(l.source || '')) co.sources.capability_source = l.source;
   if (l.accreditation && l.accreditation.standard) {
     co.capabilities.add(l.accreditation.standard);
   }
@@ -208,7 +214,9 @@ SRV.forEach((s) => {
   const co = getOrCreateCompany(name, s.website, s.country, '');
   co.roles.add('Transformer Service Provider');
   if (s.city && !co.headquarters.city) co.headquarters.city = s.city;
+  if (s.verification_date && s.verification_date > co.provenance.last_verified) co.provenance.last_verified = s.verification_date;
   (s.service_types || []).forEach((st) => co.capabilities.add(st));
+  if (!co.sources.capability_source && s.verification_source) co.sources.capability_source = s.verification_source;
 });
 
 // Ingest Logistics Specialists from LOG
@@ -218,6 +226,8 @@ LOG.forEach((l) => {
   const co = getOrCreateCompany(name, l.website, l.country, '');
   co.roles.add('Logistics & Heavy Transport');
   if (l.city && !co.headquarters.city) co.headquarters.city = l.city;
+  (l.transport_modes || []).forEach((t) => co.capabilities.add(t));
+  if (!co.sources.capability_source && l.verification_source) co.sources.capability_source = l.verification_source;
 });
 
 // Ingest Buyers & Utilities from BYR

@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transformer Design Calculator — Distribution | Power | Cast Resin</title>
+<title>Transformer Sizing & Design Calculator — kVA, Core, Turns | TransformerPath</title>
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg"><link rel="icon" href="brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d1b2e">
-<meta name="description" content="An analytical transformer design workspace (BETA / engineering review) with a leakage-field solver; first-pass core, turns and conductor sizing runs analytically. Outputs are analytical estimates — verify against current standards and a qualified design engineer before use.">
+<meta name="description" content="Free transformer sizing and design calculator: first-pass kVA, core, turns, conductor, losses and short-circuit estimates. Beta — verify before fabrication.">
 <link rel="canonical" href="https://transformerpath.com/calculator.html">
 <link rel="stylesheet" href="tp-nav.css?v=16">
 <link rel="stylesheet" href="tp-theme.css?v=7">
@@ -19,15 +19,15 @@
 <script src="analytics.js?v=9" defer></script>
 <script>window.TP_COURSE_GATE={freeTeaser:true};</script>
 <script src="course-gate.js?v=9" data-free-teaser="1"></script>
-<meta property="og:title" content="Transformer Design Calculator — Distribution | Power | Cast Resin">
-<meta property="og:description" content="Analytical transformer design workspace (BETA / engineering review) with a leakage-field solver; first-pass core, turns and conductor sizing runs analytically. Outputs are analytical estimates — verify before use.">
+<meta property="og:title" content="Transformer Sizing & Design Calculator — kVA, Core, Turns | TransformerPath">
+<meta property="og:description" content="Free transformer sizing and design calculator: first-pass kVA, core, turns, conductor, losses and short-circuit estimates. Beta — verify before fabrication.">
 <meta property="og:url" content="https://transformerpath.com/calculator.html">
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TransformerPath">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Transformer Design Calculator — Distribution | Power | Cast Resin">
-<meta name="twitter:description" content="Analytical transformer design workspace (BETA / engineering review) with a leakage-field solver; first-pass core, turns and conductor sizing runs analytically. Outputs are analytical estimates — verify before use.">
+<meta name="twitter:title" content="Transformer Sizing & Design Calculator — kVA, Core, Turns | TransformerPath">
+<meta name="twitter:description" content="Free transformer sizing and design calculator: first-pass kVA, core, turns, conductor, losses and short-circuit estimates. Beta — verify before fabrication.">
 <meta name="twitter:image" content="https://transformerpath.com/brand/og-image.png">
 <script type="application/ld+json">
 {
@@ -113,6 +113,7 @@
     .inputs-col, header.nav, footer{display:none;} .cols{grid-template-columns:1fr;}
   }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I size a transformer in kVA?", "acceptedAnswer": {"@type": "Answer", "text": "Start from the load in kW and its power factor (kVA = kW ÷ power factor), then allow for motor starting, harmonics, ambient temperature, altitude, future load and the redundancy your specification requires. Enter the resulting rating, voltages, frequency and impedance here for a first-pass design check."}}, {"@type": "Question", "name": "What does this sizing calculator estimate?", "acceptedAnswer": {"@type": "Answer", "text": "First-pass core area, turns, conductor sizing, losses, impedance, thermal and short-circuit figures for distribution, power and cast-resin designs, using IEC 60076-referenced methods described on this page."}}, {"@type": "Question", "name": "Can I fabricate from these calculator outputs?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is a beta analytical workspace, not a certified compliance tool. Verify every output against the project specification, current published standards and a qualified design engineer before fabrication or purchase."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -591,7 +592,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="tco">
         <h2>17 · Total Owning Cost (TOC / TCO) &amp; Loss Capitalisation <span class="tag">IEC / IEEE / utility formulas</span></h2>
         <div class="table-wrap"><table class="res" id="t_toc"></table></div>
         <div class="note" style="margin-top:10px"><b>Formula:</b> $\text{TOC} = \text{CAPEX} + (A \times P_0) + (B \times P_k)$. A factor capitalises continuous no-load losses across the operational lifetime (8,760 h/year); B factor capitalises load-dependent copper losses based on expected load profile and loss factor.</div>
@@ -615,7 +616,16 @@
         <div class="note" style="margin-top:10px"><b>Method:</b> Harmonic currents from solar inverters, wind converters and data center UPS rectifiers increase winding eddy-current losses ($P_{\text{EC}} \propto h^2$). Harmonic Loss Factor $F_{\text{HL}}$ evaluates maximum permissible continuous loading to prevent premature insulation thermal degradation.</div>
       </div>
 
-      <footer>
+      <section aria-label="Transformer sizing calculator — frequently asked questions" style="margin:36px auto;max-width:900px;padding:0 20px"><h2 style="color:var(--ink)">Transformer sizing calculator — frequently asked questions</h2><div style="margin:12px 0"><h3 style="color:var(--ink);font-size:1rem;margin:0 0 4px">How do I size a transformer in kVA?</h3><p style="color:var(--muted);margin:0;line-height:1.55">Start from the load in kW and its power factor (kVA = kW ÷ power factor), then allow for motor starting, harmonics, ambient temperature, altitude, future load and the redundancy your specification requires. Enter the resulting rating, voltages, frequency and impedance here for a first-pass design check.</p></div><div style="margin:12px 0"><h3 style="color:var(--ink);font-size:1rem;margin:0 0 4px">What does this sizing calculator estimate?</h3><p style="color:var(--muted);margin:0;line-height:1.55">First-pass core area, turns, conductor sizing, losses, impedance, thermal and short-circuit figures for distribution, power and cast-resin designs, using IEC 60076-referenced methods described on this page.</p></div><div style="margin:12px 0"><h3 style="color:var(--ink);font-size:1rem;margin:0 0 4px">Can I fabricate from these calculator outputs?</h3><p style="color:var(--muted);margin:0;line-height:1.55">No. This is a beta analytical workspace, not a certified compliance tool. Verify every output against the project specification, current published standards and a qualified design engineer before fabrication or purchase.</p></div><p style="color:var(--muted)">Next steps: <a href="/manufacturers.html">find manufacturers</a> · <a href="/vendors.html">vendors &amp; suppliers</a> · <a href="/autotransformer-sizing.html">autotransformer sizing</a> · <a href="/rfq.html">submit an RFQ</a></p></section>
+<!-- PDH Pro affiliate (disclosure before link) -->
+<section class="card" id="pdh-pro" aria-labelledby="pdh-pro-title-calculator" style="margin:24px auto;padding:24px 26px;border:1px solid var(--border,#ddd);max-width:900px">
+  <h2 id="pdh-pro-title-calculator" style="margin:0 0 8px">Need PDH hours for PE licence renewal?</h2>
+  <p style="color:var(--muted,#555);margin:0 0 12px">TransformerPath builds transformer engineering knowledge; it is not a continuing-education credit provider. If you also need PDH hours for licence renewal, PDH Pro is one external option for online continuing-education courses.</p>
+  <p style="color:var(--muted,#555);font-size:.88rem;margin:0"><strong>Affiliate disclosure:</strong> the link below is an affiliate link. TransformerPath may earn a commission if you buy through it, at no extra cost to you. See the <a href="/affiliate-disclosure.html">affiliate disclosure</a>.</p>
+  <p style="margin:14px 0"><a href="https://pdh-pro.com?fpr=transformerpath-197f5d" target="_blank" rel="sponsored nofollow noopener" data-track="affiliate_click" data-track-partner="PDH Pro" data-track-context="calculator" data-track-sub_id="calculator_pdh_pro" data-track-placement="calculator" style="display:inline-block;background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 22px;border-radius:10px;text-decoration:none">Visit PDH Pro for continuing-education courses &rarr;</a></p>
+  <p style="color:var(--muted,#555);font-size:.88rem;margin:0">TransformerPath does not accredit courses and does not award PDH or PE credit. Whether a course counts toward your licence renewal depends on your licensing board &mdash; acceptance varies by board, so check your board&rsquo;s rules before you buy.</p>
+</section>
+<footer>
   <div class="container">
     <div class="cols">
       <div>
