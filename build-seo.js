@@ -281,7 +281,6 @@ const tpills2 = (types) => { if (!types) return ''; const T = { PT: 'Power', DT:
 fs.mkdirSync('manufacturers', { recursive: true });
 let countryIndex = [];
 for (const c of MGF) {
-  if (!c.makers.some(function(x){ return !/^Served by/i.test(x[0]); })) continue;
   const slug = slugify(c.country);
   if (!slug) continue;
   const real = c.makers.filter((m) => !/^Served by/i.test(m[0]).valueOf() && !/^Served by/i.test(m[0]));
@@ -395,11 +394,14 @@ TYPE_HUBS.forEach(function (th) {
   }
 
   const comboCountries = Object.keys(byCountry).filter(function (countryName) {
-    return byCountry[countryName].length >= 3;
+    return byCountry[countryName].length >= 1;
   }).sort(function (a, b) { return a.localeCompare(b); });
-  const countryNav = comboCountries.length
+  const linkedCountries = comboCountries.filter(function (countryName) {
+    return byCountry[countryName].length >= 3;
+  });
+  const countryNav = linkedCountries.length
     ? '<p style="font-size:.88rem;color:var(--muted);margin:8px 0 4px;line-height:1.8">By country: ' +
-      comboCountries.map(function (countryName) {
+      linkedCountries.map(function (countryName) {
         return '<a href="/manufacturers/' + th.slug + '/' + slugify(countryName) + '/" style="color:var(--accent)">' + esc(countryName) + ' (' + byCountry[countryName].length + ')</a>';
       }).join(' · ') + '</p>'
     : '';
@@ -437,7 +439,7 @@ TYPE_HUBS.forEach(function (th) {
         { name: th.name, url: '/manufacturers/' + th.slug + '/' },
         { name: countryName, url: '/manufacturers/' + th.slug + '/' + cslug + '/' }
       ],
-      false
+      list.length < 3
     );
     fs.writeFileSync(comboDir + '/index.html', comboHtml);
     comboHubCount++;

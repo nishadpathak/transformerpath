@@ -24,7 +24,7 @@
 <link rel="preload" as="image" href="media/power-transformer-3d-poster-800.jpg" imagesrcset="media/power-transformer-3d-poster-800.jpg 800w, media/power-transformer-3d-poster.jpg 1280w" imagesizes="100vw" media="(min-width: 769px)" fetchpriority="high">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Syne:wght@700;800&display=optional" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Syne:wght@700;800&display=optional"></noscript>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg"><link rel="icon" href="brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
@@ -119,8 +119,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TransformerPath">
 <script src="consent.js" defer></script>
-    <link rel="stylesheet" href="tp-nav.css?v=15">
-<link rel="stylesheet" href="tp-feedback.css?v=15">
+    <link rel="stylesheet" href="tp-nav.css?v=16">
+<link rel="stylesheet" href="tp-feedback.css?v=16">
 </head>
 <body>
 
@@ -209,8 +209,9 @@
   </script>
   <script src="google-auth-config.js" defer></script>
   <script src="tp-auth.js?v=1" defer></script>
-  <script src="tp-nav.js?v=8" defer></script>
-  <script src="tp-pwa.js?v=8" defer></script>
+  <script src="tp-nav.js?v=9" defer></script>
+  <script src="tp-pwa.js?v=9" defer></script>
+  <script src="/directory-nav.js?v=1" defer></script>
 </header>
 <main id="main" tabindex="-1">
 <!-- ══ Hero — full-bleed 3D model + video tour ══ -->
@@ -825,9 +826,9 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="hero-live-pill" id="hero-live-pill" data-intel-status="UPDATED 10 Dec 2026" data-intel-source="2026-12-10" data-intel-checked="2026-12-11">
-          <span class="live-dot" id="hero-live-dot" aria-hidden="true" style="background:#1a9d4a"></span>
-          <span class="live-badge-text" id="hero-live-status">UPDATED 10 Dec 2026</span>
+        <div class="hero-live-pill" id="hero-live-pill" data-intel-status="REFRESH DELAYED" data-intel-source="2026-12-10" data-intel-checked="2026-12-11">
+          <span class="live-dot" id="hero-live-dot" aria-hidden="true" style="background:#e0a800"></span>
+          <span class="live-badge-text" id="hero-live-status">REFRESH DELAYED</span>
           <span class="live-sep">&middot;</span>
           <span id="hero-live-date">Latest sourced item 10 Dec 2026</span>
           <span class="live-sep">&middot;</span>
@@ -1228,9 +1229,9 @@ if('IntersectionObserver' in window){
   <input name="url">
   <input name="title">
 </form>
-<script src="analytics.js?v=8" defer></script>
-<script src="site-stats.js?v=8" defer></script>
-<script src="material-latest.js?v=8" defer></script>
+<script src="analytics.js?v=9" defer></script>
+<script src="site-stats.js?v=9" defer></script>
+<script src="material-latest.js?v=9" defer></script>
 <script>
 /* Homepage 3D: poster first → idle/interaction → WebGL iframe. Never required.
    At 768px and below, and when reduced motion is requested, the static poster
@@ -1311,8 +1312,8 @@ if('IntersectionObserver' in window){
   });
 })();
 </script>
-<script src="tp-freshness.js?v=8" defer></script>
-<script src="tp-feedback.js?v=8" defer></script>
+<script src="tp-freshness.js?v=9" defer></script>
+<script src="tp-feedback.js?v=9" defer></script>
 <script>
 (function(){
   var modal = document.getElementById('heroVideoModal');

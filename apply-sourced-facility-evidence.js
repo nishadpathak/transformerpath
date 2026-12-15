@@ -10,7 +10,8 @@ const { dedupePublicPlants } = require('./lib/public-plant-count');
 const { sourcingOnHold } = require('./lib/sourcing-holds');
 const evidence = JSON.parse(fs.readFileSync('data/sourced-facility-evidence.json', 'utf8'));
 const doc = JSON.parse(fs.readFileSync('data/facilities.json', 'utf8'));
-const companies = JSON.parse(fs.readFileSync('data/companies.json', 'utf8')).companies || [];
+const companiesDoc = JSON.parse(fs.readFileSync('data/companies.json', 'utf8'));
+const companies = companiesDoc.companies || [];
 const companyById = {};
 companies.forEach(function (company) {
   companyById[company.id] = {
@@ -75,6 +76,27 @@ const missing = [];
     doc.facilities.push(row);
     byId[row.id] = row;
   }
+  if (row && sourcingOnHold(heldCompanySlug(p.company_id)) && !companyById[p.company_id]) {
+    const slug = heldCompanySlug(p.company_id);
+    const name = row.company_name || nameFromSlug(slug);
+    companies.push({
+      id: p.company_id,
+      name: name,
+      slug: slug,
+      roles: ['Manufacturer'],
+      headquarters: { country: p.country || row.country || '', city: p.city || row.city || '', address: '' },
+      website: p.source_url || '',
+      facility_ids: [p.facility_id],
+      factory_count: 1,
+      capabilities: [],
+      commercial_status: 'LISTED',
+      completeness_score: 50,
+      provenance: { type: 'PUBLIC_SOURCE', last_verified: p.source_checked_at || '' },
+      sources: { website: p.source_url || null, capability_source: '', capability_note: '' }
+    });
+    companyById[p.company_id] = { name: name, website: p.source_url || '', country: p.country || row.country || '' };
+    companiesDoc.count = companies.length;
+  }
   if (!row) { missing.push(p.facility_id); return; }
   row.status = 'SOURCED';
   row.public_count = true;
@@ -100,4 +122,5 @@ if (missing.length) {
 const plantCopies = dedupePublicPlants(doc.facilities || [], companyById);
 doc.public_count = (doc.facilities || []).filter(function (f) { return f && f.public_count; }).length;
 fs.writeFileSync('data/facilities.json', JSON.stringify(doc, null, 2) + '\n');
+fs.writeFileSync('data/companies.json', JSON.stringify(companiesDoc, null, 2) + '\n');
 console.log('apply-sourced-facility-evidence: ' + applied + ' plants, public_count=' + doc.public_count + (plantCopies ? ', sister copies uncounted ' + plantCopies : ''));
