@@ -229,11 +229,59 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
     <p class="hero-ctas"><a class="btn btn-amber learn-start" href="/learn/design/module-1/">Start free lesson: How a transformer works</a></p>
     <p class="learn-access">No sign-in required for the first lesson.</p>
     <nav class="learn-jumps" aria-label="On this Learn page">
+      <a href="#design-path">Design path</a>
       <a href="#free-modules">Free modules</a>
       <a href="#design-curriculum">Design curriculum</a>
       <a href="#learning-tools">3D &amp; tools</a>
       <a href="#learning-plans">Access plans</a>
+      <a href="#access-help">Access help</a>
     </nav>
+  </div>
+</section>
+
+<section class="block" id="design-path" aria-labelledby="design-path-title">
+  <div class="container" style="max-width:860px">
+    <div class="card" style="padding:22px 24px;border:1px solid var(--border)">
+      <h2 id="design-path-title" style="margin:0 0 8px">Design-first path</h2>
+      <p style="color:var(--muted);margin:0 0 14px">Five steps in design order — flux, sizing, losses, cooling, then short-circuit strength — worked end to end on a fictional 1,600 kVA, 35/0.4 kV distribution unit with quizzes and exercises. Progress is saved on this device, so you can stop and resume where you left off.</p>
+      <p id="tp-paid-note" hidden style="color:var(--muted);margin:0 0 10px"></p>
+      <p style="margin:0 0 6px"><a class="btn btn-amber" id="tp-resume" href="/learn/design/distribution-design/#flux">Continue the design path: Flux &amp; core →</a></p>
+      <p id="tp-path-progress-label" style="color:var(--muted);font-size:.88rem;margin:10px 0 6px">Design path progress on this device: 0 of 5 steps opened (0%).</p>
+      <div id="tp-path-progress" role="progressbar" aria-label="Design path progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:0 0 16px"><div data-progress-fill style="height:100%;width:0;background:var(--amber)"></div></div>
+      <ol id="tp-design-path" style="margin:0 0 4px 20px;padding:0;line-height:1.9">
+        <li><a href="/learn/design/distribution-design/#flux" data-tp-step="flux">Flux &amp; core</a> — core area and flux density <span data-step-state style="color:var(--muted);font-size:.85rem"></span></li>
+        <li><a href="/learn/design/distribution-design/#sizing" data-tp-step="sizing">Sizing &amp; windings</a> — conductor sizing and window check <span data-step-state style="color:var(--muted);font-size:.85rem"></span></li>
+        <li><a href="/learn/design/distribution-design/#losses" data-tp-step="losses">Losses &amp; impedance</a> — no-load/load loss, %Z, efficiency <span data-step-state style="color:var(--muted);font-size:.85rem"></span></li>
+        <li><a href="/learn/design/distribution-design/#cooling" data-tp-step="cooling">Cooling &amp; temperature rise</a> — ONAN/ONAF, radiators, hot-spot <span data-step-state style="color:var(--muted);font-size:.85rem"></span></li>
+        <li><a href="/learn/design/distribution-design/#short-circuit" data-tp-step="short-circuit">Short-circuit strength</a> — radial and axial forces <span data-step-state style="color:var(--muted);font-size:.85rem"></span></li>
+      </ol>
+    </div>
+
+    <div class="card" id="tp-install-card" style="padding:22px 24px;border:1px solid var(--border);margin-top:18px">
+      <h2 style="margin:0 0 8px">Learn on your phone</h2>
+      <p data-install-note style="color:var(--muted);margin:0 0 12px">Add TransformerPath Learn to your home screen and it opens like an app. It is a web app — there is no App Store or Play Store download. iPhone (Safari): tap Share, then “Add to Home Screen”. Android (Chrome): ⋮ menu, then “Add to Home screen” / “Install app”.</p>
+      <button type="button" id="tp-install-btn" class="btn btn-amber" hidden style="cursor:pointer">Install web app</button>
+      <p style="color:var(--muted);font-size:.88rem;margin:12px 0 0">Access and progress are stored per browser, so unlock access in the phone browser you will learn in — see <a href="#access-help">access help</a> if you paid on another device.</p>
+    </div>
+
+    <div class="card" id="access-help" style="padding:22px 24px;border:1px solid var(--border);margin-top:18px">
+      <h2 style="margin:0 0 8px">Sign-in &amp; access recovery</h2>
+      <ul style="margin:0 0 14px 20px;padding:0;line-height:1.7;color:var(--muted)">
+        <li><b style="color:var(--text)">Where to sign in:</b> use “Sign in” in the site header (Google sign-in) when it is shown. The first lesson and free modules need no sign-in.</li>
+        <li><b style="color:var(--text)">Paid access lives in your paying browser:</b> after checkout, access unlocks automatically in that browser for 12 months. It does not follow you to a phone or a cleared browser by itself, and paid Learn pages are ad-free in a browser where access is active.</li>
+        <li><b style="color:var(--text)">New phone or cleared browser:</b> open your personal access link (sent to your purchase email) on that device and confirm the same email below — or email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a> from your purchase email and ask for a new personal link. Links expire with your paid term and can be revoked and re-issued if forwarded.</li>
+      </ul>
+      <form id="tp-access-form" autocomplete="off">
+        <label style="display:block;font-size:.85rem;font-weight:700;margin:0 0 10px">Purchase email
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" style="display:block;width:100%;max-width:420px;margin-top:4px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+        </label>
+        <label style="display:block;font-size:.85rem;font-weight:700;margin:0 0 10px">Personal access link (paste the whole link)
+          <input type="text" name="token" autocomplete="off" spellcheck="false" placeholder="https://transformerpath.com/learn.html#access=…" style="display:block;width:100%;max-width:420px;margin-top:4px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+        </label>
+        <button type="submit" class="btn btn-amber" style="cursor:pointer">Unlock access on this device</button>
+        <p id="tp-access-status" role="status" style="color:var(--muted);margin:10px 0 0"></p>
+      </form>
+    </div>
   </div>
 </section>
 

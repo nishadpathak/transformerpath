@@ -1,7 +1,7 @@
 {
-  "_comment": "Top 150 directory profiles. The first 36 follow the tier list onto canonical slugs. The rest are indexable profiles ordered by research completeness, then name. A null or empty field has no public source on file. verified is the day the linked page was read.",
-  "checked": "2026-10-15",
-  "count": 151,
+  "_comment": "Top 150 directory profiles. The first 36 follow the tier list onto canonical slugs. The rest are indexable profiles ordered by research completeness, then name. A null or empty field has no public source on file. verified is the day the linked page was read. Enrichment 2026-12-11: Tier-1 records carry explicit scope (plant vs group/product line) and MVA basis; separate maxima are not a plant combination claim.",
+  "checked": "2026-12-13",
+  "count": 150,
   "companies": [
     {
       "slug": "hitachi-energy",
@@ -81,19 +81,51 @@
       "slug": "ge-vernova",
       "name": "GE Vernova",
       "country": "United States",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "value": 765,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://www.gevernova.com/grid-solutions/sites/default/files/2025-06/POWER%20TRANSFORMERS%20AND%20REACTORS-Brochure-EN-33273-Hybrid-202502-R002.pdf",
+        "verified": "2026-12-11",
+        "quote": "From 5 MVA up to 1500 MVA & 765 kV"
+      },
+      "mva": {
+        "min": null,
+        "max": 1500,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://www.gevernova.com/grid-solutions/sites/default/files/2025-06/POWER%20TRANSFORMERS%20AND%20REACTORS-Brochure-EN-33273-Hybrid-202502-R002.pdf",
+        "verified": "2026-12-11",
+        "quote": "From 5 MVA up to 1500 MVA & 765 kV"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
-      "products": []
+      "products": [
+        {
+          "code": "PT",
+          "source_url": "https://www.gevernova.com/grid-solutions/sites/default/files/2025-06/POWER%20TRANSFORMERS%20AND%20REACTORS-Brochure-EN-33273-Hybrid-202502-R002.pdf",
+          "verified": "2026-12-11",
+          "quote": "Conventional Power Transformers"
+        }
+      ]
     },
     {
       "slug": "schneider-electric",
       "name": "Schneider Electric",
       "country": "France",
       "max_voltage_kv": null,
-      "mva": null,
+      "mva": {
+        "max": 100,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://www.se.com/uk/en/product-range/60725-minera-mp/",
+        "verified": "2026-12-11",
+        "quote": "Rated power up to 100 MVA.",
+        "scope_note": "product-line: Minera MP"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -103,9 +135,36 @@
       "slug": "mitsubishi-electric",
       "name": "Mitsubishi Electric",
       "country": "Japan",
-      "max_voltage_kv": null,
-      "mva": null,
-      "plants": [],
+      "max_voltage_kv": {
+        "value": 1050,
+        "unit": "kV",
+        "scope": "named_plant",
+        "source_url": "https://psg.mitsubishielectric.co.uk/products/hv-substations/transformers/",
+        "verified": "2026-12-11",
+        "quote": "produces transformers with ratings up to 3000 MVA bank-capacity and 1050 kV voltage class",
+        "scope_note": "plant: Ako Works, Japan"
+      },
+      "mva": {
+        "max": 3000,
+        "unit": "MVA",
+        "basis": "bank_capacity",
+        "scope": "named_plant",
+        "source_url": "https://psg.mitsubishielectric.co.uk/products/hv-substations/transformers/",
+        "verified": "2026-12-11",
+        "quote": "produces transformers with ratings up to 3000 MVA bank-capacity and 1050 kV voltage class",
+        "scope_note": "plant: Ako Works, Japan"
+      },
+      "plants": [
+        {
+          "label": "Ako Works",
+          "city": "Ako",
+          "country": "Japan",
+          "status": "operating",
+          "source_url": "https://psg.mitsubishielectric.co.uk/products/hv-substations/transformers/",
+          "verified": "2026-12-11",
+          "quote": "most advanced transformer manufacturing facilities in the world at Ako in Japan"
+        }
+      ],
       "iso": [],
       "parent": null,
       "products": []
@@ -114,20 +173,70 @@
       "slug": "hd-hyundai-electric",
       "name": "HD Hyundai Electric",
       "country": "South Korea",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "value": 800,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://www.hd-hyundaielectric.com/elect/en/product/product1.jsp",
+        "verified": "2026-12-11",
+        "quote": "Up to 800kV and 1,500MVA"
+      },
+      "mva": {
+        "min": null,
+        "max": 1500,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://www.hd-hyundaielectric.com/elect/en/product/product1.jsp",
+        "verified": "2026-12-11",
+        "quote": "Up to 800kV and 1,500MVA"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
-      "products": []
+      "products": [
+        {
+          "code": "PT",
+          "source_url": "https://www.hd-hyundaielectric.com/elect/en/product/product1.jsp",
+          "verified": "2026-12-11",
+          "quote": "Power Transformer"
+        }
+      ]
     },
     {
       "slug": "toshiba-energy-systems",
       "name": "Toshiba Energy Systems",
       "country": "Japan",
-      "max_voltage_kv": null,
-      "mva": null,
-      "plants": [],
+      "max_voltage_kv": {
+        "value": 1200,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://toshiba.com/tic/product/power-transformer/",
+        "verified": "2026-12-11",
+        "quote": "voltage ratings up to 1200 kV and power capacities up to 1500 MVA",
+        "scope_note": "group/product-line: power transformers"
+      },
+      "mva": {
+        "max": 1500,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://toshiba.com/tic/product/power-transformer/",
+        "verified": "2026-12-11",
+        "quote": "voltage ratings up to 1200 kV and power capacities up to 1500 MVA",
+        "scope_note": "group/product-line: power transformers"
+      },
+      "plants": [
+        {
+          "label": "Hamakawasaki Operations",
+          "city": "Kawasaki",
+          "country": "Japan",
+          "status": "operating",
+          "source_url": "https://www.global.toshiba/ww/products-solutions/transmission/location.html",
+          "verified": "2026-12-11",
+          "quote": "Hamakawasaki Operations 2-1 Ukishima-cho, Kawasaki-ku Kawasaki-shi, Kanagawa 210-0862, Japan"
+        }
+      ],
       "iso": [],
       "parent": null,
       "products": []
@@ -161,9 +270,36 @@
       "slug": "cg-power-and-industrial-solutions",
       "name": "CG Power & Industrial Solutions",
       "country": "India",
-      "max_voltage_kv": null,
-      "mva": null,
-      "plants": [],
+      "max_voltage_kv": {
+        "value": 765,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://www.cgglobal.com/our_business/Power/Transformers-and-Reactors",
+        "verified": "2026-12-11",
+        "quote": "The range of Power Transformers offered is from 25 kVA to 1500 MVA, and 11 kV to 765 kV class",
+        "scope_note": "group/product-line: power transformers"
+      },
+      "mva": {
+        "max": 1500,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://www.cgglobal.com/our_business/Power/Transformers-and-Reactors",
+        "verified": "2026-12-11",
+        "quote": "The range of Power Transformers offered is from 25 kVA to 1500 MVA, and 11 kV to 765 kV class",
+        "scope_note": "group/product-line: power transformers"
+      },
+      "plants": [
+        {
+          "label": "Manufacturing Unit - Mandideep - Power Transformers",
+          "city": "Mandideep",
+          "country": "India",
+          "status": "operating",
+          "source_url": "https://www.cgglobal.com/worldwide_contact",
+          "verified": "2026-12-11",
+          "quote": "Manufacturing Unit - Mandideep - Power Transformers"
+        }
+      ],
       "iso": [],
       "parent": null,
       "products": []
@@ -172,31 +308,123 @@
       "slug": "elsewedy-electric-transformers",
       "name": "Elsewedy Electric (Transformers)",
       "country": "Egypt",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "value": 500,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://www.elsewedyelectric.com/product/power-distribution-23",
+        "verified": "2026-12-11",
+        "quote": "We produce a wide range of power transformers with power ratings up to 750 MVA and voltages up to 500 kV.",
+        "scope_note": "group/product-line: power transformers"
+      },
+      "mva": {
+        "max": 750,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://www.elsewedyelectric.com/product/power-distribution-23",
+        "verified": "2026-12-11",
+        "quote": "We produce a wide range of power transformers with power ratings up to 750 MVA and voltages up to 500 kV.",
+        "scope_note": "group/product-line: power transformers"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
-      "products": []
+      "products": [],
+      "datasheets": [
+        {
+          "title": "Transformers",
+          "url": "https://elsewedyelectric.com/storage/global-presence-region-catalogues/July2025/MZVT1UKaTha7lbUhUpbN.pdf"
+        }
+      ]
     },
     {
       "slug": "sgb-smit-group",
       "name": "SGB-SMIT Group",
       "country": "Germany",
-      "max_voltage_kv": null,
-      "mva": null,
-      "plants": [],
+      "max_voltage_kv": {
+        "value": 765,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://www.sgb-smit.com/fileadmin/user_upload/Downloads/Broschueren/Medium_Power_Transformers/NT_EN_2304.pdf",
+        "verified": "2026-12-11",
+        "quote": "Transformers from 30 kVA up to incl. 1,200 MVA in the voltage range up to 765 kV.",
+        "scope_note": "group"
+      },
+      "mva": {
+        "max": 1200,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://www.sgb-smit.com/fileadmin/user_upload/Downloads/Broschueren/Medium_Power_Transformers/NT_EN_2304.pdf",
+        "verified": "2026-12-11",
+        "quote": "produces power transformers from 30 kVA up to 1,200 MVA",
+        "scope_note": "group"
+      },
+      "plants": [
+        {
+          "label": "SGB Regensburg",
+          "city": "Regensburg",
+          "country": "Germany",
+          "status": "operating",
+          "source_url": "https://www.sgb-smit.com/fileadmin/user_upload/Downloads/Broschueren/Medium_Power_Transformers/NT_EN_2304.pdf",
+          "verified": "2026-12-11",
+          "quote": "At our Regensburg site, we develop and produce transformers up to 150 MVA and 300 kV"
+        },
+        {
+          "label": "Retrasib",
+          "city": "Sibiu",
+          "country": "Romania",
+          "status": "operating",
+          "source_url": "https://www.sgb-smit.com/fileadmin/user_upload/Downloads/Broschueren/Medium_Power_Transformers/NT_EN_2304.pdf",
+          "verified": "2026-12-11",
+          "quote": "In Sibiu, we produce transformers up to 350 MVA and 420kV."
+        }
+      ],
       "iso": [],
       "parent": null,
-      "products": []
+      "products": [],
+      "datasheets": [
+        {
+          "title": "Medium Power Transformers",
+          "url": "https://www.sgb-smit.com/fileadmin/user_upload/Downloads/Broschueren/Medium_Power_Transformers/NT_EN_2304.pdf"
+        }
+      ]
     },
     {
       "slug": "royal-smit-transformers-b-v-sgb-smit-group",
       "name": "Royal Smit Transformers B.V. (SGB-SMIT Group)",
       "country": "Netherlands",
-      "max_voltage_kv": null,
-      "mva": null,
-      "plants": [],
+      "max_voltage_kv": {
+        "value": 765,
+        "unit": "kV",
+        "scope": "named_plant",
+        "source_url": "https://www.sgb-smit.com/products",
+        "verified": "2026-12-12",
+        "quote": "Large Power Transformers up to 765KV / Large Power Transformers within the SGB-SMIT Group are manufactured in Nijmegen, the Netherlands.",
+        "scope_note": "plant: Nijmegen, Netherlands"
+      },
+      "mva": {
+        "max": 1200,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "named_plant",
+        "source_url": "https://www.sgb-smit.com/sgb-smit-group/locations/netherlands-nijmegen-royal-smit",
+        "verified": "2026-12-12",
+        "quote": "Large Power Transformers >100 MVA up to 1.200 MVA [1200 MVA, European thousands separator]",
+        "scope_note": "plant: Nijmegen, Netherlands; single/three-phase/bank not stated. Official careers page says 800 kV (voltage class) — 765 kV rated used, not paired as 800."
+      },
+      "plants": [
+        {
+          "label": "Royal SMIT Transformers B.V.",
+          "city": "Nijmegen",
+          "country": "Netherlands",
+          "status": "operating",
+          "source_url": "https://www.sgb-smit.com/sgb-smit-group/locations/netherlands-nijmegen-royal-smit",
+          "verified": "2026-12-12",
+          "quote": "Royal SMIT Transformers B.V. / Groenestraat 336 / NL-6531 JC Nijmegen"
+        }
+      ],
       "iso": [],
       "parent": null,
       "products": []
@@ -284,8 +512,25 @@
       "slug": "tmc-transformers",
       "name": "TMC Transformers",
       "country": "Italy",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "value": 52,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://www.tmctransformers.com/blog/dry-type-multipulse-transformers-vsd-and-rectifier-loads",
+        "verified": "2026-12-11",
+        "quote": "From small power/LV up to power ratings of 30MVA and 52kV system voltage.",
+        "scope_note": "product-line: multi-pulse/VSD transformers"
+      },
+      "mva": {
+        "max": 30,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://www.tmctransformers.com/blog/dry-type-multipulse-transformers-vsd-and-rectifier-loads",
+        "verified": "2026-12-11",
+        "quote": "From small power/LV up to power ratings of 30MVA and 52kV system voltage.",
+        "scope_note": "product-line: multi-pulse/VSD transformers"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -295,9 +540,36 @@
       "slug": "specialtrasfo-spa",
       "name": "Specialtrasfo SpA",
       "country": "Italy",
-      "max_voltage_kv": null,
-      "mva": null,
-      "plants": [],
+      "max_voltage_kv": {
+        "value": 145,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://specialtrasfo.com/products/furnace",
+        "verified": "2026-12-11",
+        "quote": "Primary voltage AC up to 145 kV",
+        "scope_note": "product-line: furnace transformers"
+      },
+      "mva": {
+        "max": 200,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://specialtrasfo.com/products/furnace",
+        "verified": "2026-12-11",
+        "quote": "Power ratings up to 200 MVA",
+        "scope_note": "product-line: furnace transformers"
+      },
+      "plants": [
+        {
+          "label": "Specialtrasfo premises",
+          "city": "Agrate Brianza",
+          "country": "Italy",
+          "status": "operating",
+          "source_url": "https://specialtrasfo.com/images/company/specialtrasfo-231-model.pdf",
+          "verified": "2026-12-11",
+          "quote": "premises, which host the offices and most of the Company’s production, located in Agrate Brianza (MB)"
+        }
+      ],
       "iso": [],
       "parent": null,
       "products": []
@@ -368,7 +640,17 @@
       "country": "South Korea",
       "max_voltage_kv": null,
       "mva": null,
-      "plants": [],
+      "plants": [
+        {
+          "label": "HICO America Memphis plant",
+          "city": "Memphis",
+          "country": "United States",
+          "status": "operating",
+          "source_url": "https://www.hicoamerica.com/blog/hico-america-celebrates-25-years-of-powering-america-as-us-department-of-energy-visits-memphis-transformer-plant",
+          "verified": "2026-12-12",
+          "quote": "Since proudly establishing its first domestic production facility in Memphis, Tennessee, in 2019"
+        }
+      ],
       "iso": [],
       "parent": null,
       "products": []
@@ -377,9 +659,36 @@
       "slug": "china-xd-group-xian-xd-transformer",
       "name": "China XD Group (Xi'an XD Transformer)",
       "country": "China",
-      "max_voltage_kv": null,
-      "mva": null,
-      "plants": [],
+      "max_voltage_kv": {
+        "value": 1000,
+        "unit": "kV",
+        "scope": "subsidiary_product_line",
+        "source_url": "http://www.xdxb.com.cn/qygk.htm",
+        "verified": "2026-12-12",
+        "quote": "国内首台1000kV 1000MVA单相有载调压变压器",
+        "scope_note": "AC evidenced; 1100 kV on official page is project firsts across AC/DC, not used as AC rated voltage"
+      },
+      "mva": {
+        "max": 1000,
+        "unit": "MVA",
+        "basis": "unit_rating",
+        "scope": "subsidiary_product_line",
+        "source_url": "http://www.xdxb.com.cn/qygk.htm",
+        "verified": "2026-12-12",
+        "quote": "2013年9月，为皖电东送淮南—上海特高压交流输电示范工程研制成功的国内首台1000kV 1000MVA单相有载调压变压器运行在芜湖站",
+        "scope_note": "single-phase unit, Xi'an XD Transformer; bank total not stated"
+      },
+      "plants": [
+        {
+          "label": "Xi'an XD Transformer",
+          "city": "Xi'an",
+          "country": "China",
+          "status": "operating",
+          "source_url": "http://www.xdxb.com.cn/lxwm.htm",
+          "verified": "2026-12-12",
+          "quote": "Address：No 485 Daqing Road, Xi'an, P, R , China"
+        }
+      ],
       "iso": [],
       "parent": null,
       "products": []
@@ -489,8 +798,25 @@
       "slug": "bhel",
       "name": "BHEL",
       "country": "India",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "value": 1200,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://www.bhel.com/product-services",
+        "verified": "2026-12-12",
+        "quote": "Power transformers for voltage up to 1200 kV",
+        "scope_note": "separate maximum; not evidence of 1000 MVA at 1200 kV in one unit"
+      },
+      "mva": {
+        "max": 1000,
+        "unit": "MVA",
+        "basis": "unit_rating",
+        "scope": "group_product_line",
+        "source_url": "https://www.bhel.com/product-services",
+        "verified": "2026-12-12",
+        "quote": "Autotransformers (up to 1000 MVA, 400 kV, 3Ph/ 600 MVA, 400 kV, 1 Ph/ 500 MVA, 765 kV, 1 Ph / 1000 MVA, 1200 kV, 1 Ph)",
+        "scope_note": "1000 MVA is the 400 kV three-phase unit; the same line's 1000 MVA/1200 kV 1Ph conflicts with BHEL annual report 333 MVA single-phase at 1200 kV (bank total) — not used as unit rating"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -571,8 +897,25 @@
       "slug": "weg",
       "name": "WEG",
       "country": "Brazil",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "value": 550,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://www.weg.net/catalog/weg/BR/en/Generation%2CTransmission-and-Distribution/Oil-type-Reactors-and-Transformers/Oil-Type-Power-Transformer/50-up-to-500-MVA/Oil-Transformer-75000-100000-kVA-138-0-13-8kV-ONAF/p/13122040",
+        "verified": "2026-12-11",
+        "quote": "including many specific characteristics when applied to systems with single-phase transformers, composing three-phase banks, and voltage classes up to 550 kV",
+        "scope_note": "product-line: large oil-type power transformers"
+      },
+      "mva": {
+        "max": 500,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://www.weg.net/catalog/weg/BR/en/Generation%2CTransmission-and-Distribution/Oil-type-Reactors-and-Transformers/Oil-Type-Power-Transformer/50-up-to-500-MVA/Oil-Transformer-75000-100000-kVA-138-0-13-8kV-ONAF/p/13122040",
+        "verified": "2026-12-11",
+        "quote": "Usual outputs are quite varied (80, 100, 150, 200, 300, 400 and 500 MVA)",
+        "scope_note": "product-line: large oil-type power transformers"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -583,15 +926,35 @@
       "name": "Hammond Power Solutions",
       "country": "Canada",
       "max_voltage_kv": {
-        "value": 46,
+        "value": 145,
         "unit": "kV",
-        "scope": "VPI class stated on the product list",
-        "source_url": "https://americas.hammondpowersolutions.com/",
-        "verified": "2026-10-15",
-        "quote": "VPI – Up to 46kV Class"
+        "scope": "group_product_line",
+        "source_url": "https://documents.hammondpowersolutions.com/documents/Literature/Company_and_Capabilities_Brochures/Capabilities_Brochures/HPS-Asian-Capabilities-Brochure.pdf",
+        "verified": "2026-12-11",
+        "quote": "up to 35MVA, 46kV Class: 60MVA, 145kV Class",
+        "scope_note": "group global product offering: liquid-filled transformers (supersedes 46 kV VPI-class figure)"
       },
-      "mva": null,
-      "plants": [],
+      "mva": {
+        "max": 60,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://documents.hammondpowersolutions.com/documents/Literature/Company_and_Capabilities_Brochures/Capabilities_Brochures/HPS-Asian-Capabilities-Brochure.pdf",
+        "verified": "2026-12-11",
+        "quote": "up to 35MVA, 46kV Class: 60MVA, 145kV Class",
+        "scope_note": "group global product offering: liquid-filled transformers"
+      },
+      "plants": [
+        {
+          "label": "HPS Guelph",
+          "city": "Guelph",
+          "country": "Canada",
+          "status": "operating",
+          "source_url": "https://americas.hammondpowersolutions.com/our-company",
+          "verified": "2026-12-11",
+          "quote": "operates out of seven facilities: Guelph, Ontario; Walkerton, Ontario; Baraboo, Wisconsin; Monterrey, Mexico; Compton, California; Granby, Quebec."
+        }
+      ],
       "iso": [],
       "parent": null,
       "products": [
@@ -600,6 +963,12 @@
           "source_url": "https://americas.hammondpowersolutions.com/",
           "verified": "2026-10-15",
           "quote": "Cast Resin – Up to 35kV Class"
+        }
+      ],
+      "datasheets": [
+        {
+          "title": "HPS Asian Capabilities",
+          "url": "https://documents.hammondpowersolutions.com/documents/Literature/Company_and_Capabilities_Brochures/Capabilities_Brochures/HPS-Asian-Capabilities-Brochure.pdf"
         }
       ]
     },
@@ -663,19 +1032,60 @@
       "slug": "vantran-industries",
       "name": "VanTran Industries",
       "country": "USA",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "value": 46,
+        "unit": "kV",
+        "scope": "company_product_line",
+        "source_url": "https://vantran.com/our-products/substation/",
+        "verified": "2026-12-11",
+        "quote": "With base ratings up to 10 MVA and primary voltages reaching 46 kV"
+      },
+      "mva": {
+        "min": null,
+        "max": 10,
+        "unit": "MVA",
+        "basis": "unit_rating",
+        "scope": "company_product_line",
+        "source_url": "https://vantran.com/our-products/substation/",
+        "verified": "2026-12-11",
+        "quote": "With base ratings up to 10 MVA and primary voltages reaching 46 kV"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
-      "products": []
+      "products": [
+        {
+          "code": "PT",
+          "source_url": "https://vantran.com/our-products/substation/",
+          "verified": "2026-12-11",
+          "quote": "VanTran substation transformers"
+        }
+      ]
     },
     {
       "slug": "gangheng-electric",
       "name": "Gangheng Electric",
       "country": "China",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "2500 | 35 | ±3×2.5% | 0.4 / 6.3 / 10.5 (table columns: Rated Power (kVA) | HV Voltage (kV))",
+        "scope": "company_product_line",
+        "scope_note": "HV voltage of SZ11 line.",
+        "source_url": "https://www.ghswitchcabinet.com/transformer/oil-transformer/sz11-35kv-oil-immersed-power-transformer.html",
+        "unit": "kV",
+        "value": 35,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "unit_rating",
+        "max": 2.5,
+        "min": null,
+        "quote": "2500 | 35 | ±3×2.5% | 0.4 / 6.3 / 10.5 (table columns: Rated Power (kVA) | HV Voltage (kV))",
+        "scope": "company_product_line",
+        "scope_note": "SZ11 35 kV oil-immersed product line, largest table row 2,500 kVA. Generic blog claim 31,500 kVA not used; annual ~5,000 MVA/yr excluded.",
+        "source_url": "https://www.ghswitchcabinet.com/transformer/oil-transformer/sz11-35kv-oil-immersed-power-transformer.html",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1070,12 +1480,35 @@
       "slug": "mitsubishi-electric-power-products-meppi",
       "name": "Mitsubishi Electric Power Products (MEPPI)",
       "country": "USA",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "value": 765,
+        "unit": "kV",
+        "scope": "subsidiary_product_line",
+        "source_url": "https://0aab1c21-cdn.agilitycms.cloud/AttachmentLists/File/Transformer_Brochure_web.pdf",
+        "verified": "2026-12-11",
+        "quote": "115 TO 765KV – UP TO 3000 MVA"
+      },
+      "mva": {
+        "min": null,
+        "max": 3000,
+        "unit": "MVA",
+        "basis": "bank_capacity",
+        "scope": "subsidiary_product_line",
+        "source_url": "https://0aab1c21-cdn.agilitycms.cloud/AttachmentLists/File/Transformer_Brochure_web.pdf",
+        "verified": "2026-12-11",
+        "quote": "115 TO 765KV – UP TO 3000 MVA"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
-      "products": []
+      "products": [
+        {
+          "code": "PT",
+          "source_url": "https://0aab1c21-cdn.agilitycms.cloud/AttachmentLists/File/Transformer_Brochure_web.pdf",
+          "verified": "2026-12-11",
+          "quote": "Power Transformers"
+        }
+      ]
     },
     {
       "slug": "national-industri-hitachi-energy",
@@ -1323,8 +1756,26 @@
       "slug": "alfa-transformers",
       "name": "Alfa Transformers",
       "country": "India",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "Capacity up to 10000 KVA / 36KV Class compatibility",
+        "scope": "company_product_line",
+        "scope_note": "Voltage CLASS, distribution line (up to 10,000 kVA); not rated voltage of the 20 MVA power line.",
+        "source_url": "https://alfa.in/products",
+        "unit": "kV",
+        "value": 36,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 20,
+        "min": null,
+        "quote": "each Power Transformer handles immense loads seamlessly and safely up to 20 MVA",
+        "scope": "company_product_line",
+        "scope_note": "Power transformer line. kV maximum is from distribution line; separate maxima, not a paired 20 MVA / 36 kV rating.",
+        "source_url": "https://alfa.in/products",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1345,8 +1796,26 @@
       "slug": "atlanta-electricals",
       "name": "Atlanta Electricals",
       "country": "India",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "5MVA /11 kV up to 200 MVA /220 kV",
+        "scope": "company_product_line",
+        "scope_note": "See mva scope_note; 400/765 kV in development, not current range.",
+        "source_url": "https://aetrafo.com/assets/images/investor-relation/corporate-announcement/intimation-of-investor-presentation-atlanta-electricals-17102025.pdf",
+        "unit": "kV",
+        "value": 220,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 200,
+        "min": 5,
+        "quote": "5MVA /11 kV up to 200 MVA /220 kV",
+        "scope": "company_product_line",
+        "scope_note": "Range as stated Oct 2025 investor presentation. Newer 500 MVA / 765 kV claims rejected: same-era documents describe first 315 MVA 400 kV-class manufacturing commencing Oct 2026 and 400/765 kV products in development. Installed capacity 63,060 MVA/yr excluded.",
+        "source_url": "https://aetrafo.com/assets/images/investor-relation/corporate-announcement/intimation-of-investor-presentation-atlanta-electricals-17102025.pdf",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1356,8 +1825,26 @@
       "slug": "baoding-tianwei-baobian-electric-btw",
       "name": "Baoding Tianwei Baobian Electric (BTW)",
       "country": "China",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "Main products are Power transformers up to 1,500MVA/ 1,000kV, Reactors up to 240 MVAR/ 1000kV, HVDC transformers up to ± 1100kV.",
+        "scope": "named_plant",
+        "scope_note": "AC power transformers, Qinhuangdao base; HVDC ±1,100 kV separate.",
+        "source_url": "https://www.btwelectric.com/",
+        "unit": "kV",
+        "value": 1000,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 1500,
+        "min": null,
+        "quote": "Main products are Power transformers up to 1,500MVA/ 1,000kV, Reactors up to 240 MVAR/ 1000kV, HVDC transformers up to ± 1100kV.",
+        "scope": "named_plant",
+        "scope_note": "Qinhuangdao base power transformers. Homepage 1,200 kV figure spans CT/reactors and was not used; HVDC ±1,100 kV excluded from AC kV.",
+        "source_url": "https://www.btwelectric.com/",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1378,19 +1865,60 @@
       "slug": "iljin-electric",
       "name": "Iljin Electric",
       "country": "South Korea",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "value": 765,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://m.iljinelectric.co.kr/assets/files/pdf/power_transformer_reactor_en.pdf",
+        "verified": "2026-12-11",
+        "quote": "Rated Voltage Up to 765kV"
+      },
+      "mva": {
+        "min": null,
+        "max": 1000,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://m.iljinelectric.co.kr/assets/files/pdf/power_transformer_reactor_en.pdf",
+        "verified": "2026-12-11",
+        "quote": "Capacity Up to 1,000MVA"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
-      "products": []
+      "products": [
+        {
+          "code": "PT",
+          "source_url": "https://m.iljinelectric.co.kr/assets/files/pdf/power_transformer_reactor_en.pdf",
+          "verified": "2026-12-11",
+          "quote": "Power Transformer & Shunt Reactor"
+        }
+      ]
     },
     {
       "slug": "indo-tech-transformers",
       "name": "Indo Tech Transformers",
       "country": "India",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "The range starting from 5 MVA/11KV up to 200 MVA / 230 KV",
+        "scope": "company_product_line",
+        "scope_note": "See mva scope_note re 400 kV class capability claims.",
+        "source_url": "https://www.indo-tech.com/large-power-transformers/",
+        "unit": "kV",
+        "value": 230,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 200,
+        "min": 5,
+        "quote": "The range starting from 5 MVA/11KV up to 200 MVA / 230 KV",
+        "scope": "company_product_line",
+        "scope_note": "Conservative current-website range. Official brochure and 2026 investor presentation claim capability up to 315 MVA / 400 kV class; not used pending reconciliation. Installed capacity 9,000 MVA/yr excluded.",
+        "source_url": "https://www.indo-tech.com/large-power-transformers/",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1400,8 +1928,24 @@
       "slug": "kolektor-etra",
       "name": "Kolektor ETRA",
       "country": "Slovenia",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "Power transformers and autotransformers of up to 500 MVA rated power and 420 kV rated voltage with on-load and off-load tap-changing.",
+        "scope": "company_product_line",
+        "source_url": "https://kolektor-etra.si/en/products/",
+        "unit": "kV",
+        "value": 420,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 500,
+        "min": null,
+        "quote": "Power transformers and autotransformers of up to 500 MVA rated power and 420 kV rated voltage with on-load and off-load tap-changing.",
+        "scope": "company_product_line",
+        "source_url": "https://kolektor-etra.si/en/products/",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1411,8 +1955,26 @@
       "slug": "koncar-group-power-distribution-and-special-transformers",
       "name": "KONČAR Group (Power + Distribution & Special Transformers)",
       "country": "Croatia",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "Our range includes medium power transformers and auto-transformers up to 160 MVA with a maximum voltage of 170 kV",
+        "scope": "subsidiary_product_line",
+        "scope_note": "D&ST maximum voltage; JV power-transformer range excluded, see mva scope_note.",
+        "source_url": "https://www.koncar.hr/en/koncar-distribution-and-special-transformers",
+        "unit": "kV",
+        "value": 170,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 160,
+        "min": null,
+        "quote": "Our range includes medium power transformers and auto-transformers up to 160 MVA with a maximum voltage of 170 kV",
+        "scope": "subsidiary_product_line",
+        "scope_note": "KONČAR – Distribution and Special Transformers (D&ST) range only; excludes KONČAR–Power Transformers JV with Siemens Energy (1000 MVA / 550 kV claims not used, JV entity). Annual capacity figures (22,000-45,000 MVA) excluded.",
+        "source_url": "https://www.koncar.hr/en/koncar-distribution-and-special-transformers",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1422,12 +1984,35 @@
       "slug": "ls-electric",
       "name": "LS Electric",
       "country": "South Korea",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "value": 550,
+        "unit": "kV",
+        "scope": "group_product_line",
+        "source_url": "https://www.lselectricamerica.com/product/1696/power-transformer",
+        "verified": "2026-12-11",
+        "quote": "Rated Voltage Up to 550 kV"
+      },
+      "mva": {
+        "min": null,
+        "max": 800,
+        "unit": "MVA",
+        "basis": "product_line_range",
+        "scope": "group_product_line",
+        "source_url": "https://www.lselectricamerica.com/product/1696/power-transformer",
+        "verified": "2026-12-11",
+        "quote": "Rated Power Capacity Up to 800 MVA"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
-      "products": []
+      "products": [
+        {
+          "code": "PT",
+          "source_url": "https://www.lselectricamerica.com/product/1696/power-transformer",
+          "verified": "2026-12-11",
+          "quote": "Power Transformer"
+        }
+      ]
     },
     {
       "slug": "marsons-ltd",
@@ -1587,8 +2172,25 @@
       "slug": "actom-power-and-distribution-transformers",
       "name": "ACTOM Power & Distribution Transformers",
       "country": "South Africa",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "ACTOM Power Transformers (APT) manufactures a full range of transformers from 2MVA to 315MVA with voltages up to 275kV.",
+        "scope": "subsidiary_product_line",
+        "source_url": "https://www.actom.co.za/actom/actom-power-transformers",
+        "unit": "kV",
+        "value": 275,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 315,
+        "min": 2,
+        "quote": "ACTOM Power Transformers (APT) manufactures a full range of transformers from 2MVA to 315MVA with voltages up to 275kV.",
+        "scope": "subsidiary_product_line",
+        "scope_note": "ACTOM Power Transformers range. A data-centres page typo (257 kV) ignored; newsletter 500 MVA Pretoria West manufacture/test claim not used.",
+        "source_url": "https://www.actom.co.za/actom/actom-power-transformers",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1642,8 +2244,26 @@
       "slug": "aktif-elektroteknik-transformator",
       "name": "Aktif Elektroteknik (Transformatör)",
       "country": "Türkiye",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "Rated highest voltage is up to 52 kV",
+        "scope": "company_product_line",
+        "scope_note": "Rated highest voltage (Um) as worded by source; spec table also lists 'Rated voltage up to 52 kV'. Label Um in UI.",
+        "source_url": "https://aktif.net/wp-content/uploads/2024/04/TPS-Traction-Power-System-Solutions.pdf",
+        "unit": "kV",
+        "value": 52,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 20,
+        "min": 0.1,
+        "quote": "Rated power is 100 kVA to 20 MVA",
+        "scope": "company_product_line",
+        "scope_note": "Dry-type traction transformers. Mobile substation 60-62.5 MVA / 245 kV rejected (substation assembly, transformer may be bought-in).",
+        "source_url": "https://aktif.net/wp-content/uploads/2024/04/TPS-Traction-Power-System-Solutions.pdf",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1653,8 +2273,26 @@
       "slug": "al-budoor-transformers",
       "name": "Al Budoor Transformers",
       "country": "UAE",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "Distribution up to 1000 KVA, power up to 3 MVA, up to 33 KV",
+        "scope": "company_product_line",
+        "scope_note": "Power/distribution lines; 42 kV instrument line excluded.",
+        "source_url": "https://www.albudoortransformers.com/facilities/",
+        "unit": "kV",
+        "value": 33,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 3,
+        "min": null,
+        "quote": "Distribution up to 1000 KVA, power up to 3 MVA, up to 33 KV",
+        "scope": "company_product_line",
+        "scope_note": "Power transformers; distribution up to 1,000 kVA. Instrument transformers up to 42 kV are a separate line and excluded.",
+        "source_url": "https://www.albudoortransformers.com/facilities/",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1774,8 +2412,26 @@
       "slug": "alageum-electric-group-kentau-uralsk-shymkent-aktau-plants",
       "name": "Alageum Electric Group (Kentau, Uralsk, Shymkent, Aktau plants)",
       "country": "Kazakhstan",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "The main products of the plant are power oil transformers and autotransformers of voltage class 110, 220, 500 kV with capacity up to 500 MVA, as well as reactors.",
+        "scope": "named_plant",
+        "scope_note": "Voltage CLASS as worded by source, Asia Trafo plant; label as class, not rated voltage.",
+        "source_url": "https://alageum.com/en/predpriyatiya/too-asia-trafo",
+        "unit": "kV",
+        "value": 500,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 500,
+        "min": null,
+        "quote": "The main products of the plant are power oil transformers and autotransformers of voltage class 110, 220, 500 kV with capacity up to 500 MVA, as well as reactors.",
+        "scope": "named_plant",
+        "scope_note": "Asia Trafo plant (Shymkent). Annual design capacity >12,000 MVA/year excluded.",
+        "source_url": "https://alageum.com/en/predpriyatiya/too-asia-trafo",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1785,8 +2441,26 @@
       "slug": "alba-power-pvt-ltd",
       "name": "Alba Power Pvt. Ltd.",
       "country": "India",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "Manufacturing of all types of transformers up to 10MVA 33 kV Class.",
+        "scope": "company_product_line",
+        "scope_note": "Voltage CLASS as worded by source; label as class.",
+        "source_url": "http://albapower.co.in/infrastructure/",
+        "unit": "kV",
+        "value": 33,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 10,
+        "min": null,
+        "quote": "Manufacturing of all types of transformers up to 10MVA 33 kV Class.",
+        "scope": "company_product_line",
+        "scope_note": "Manufacturing only. Repair 50 MVA / 132 kV and dehydration 100 MVA / 220 kV class excluded as service scope.",
+        "source_url": "http://albapower.co.in/infrastructure/",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1829,8 +2503,25 @@
       "slug": "allis-electric",
       "name": "Allis Electric",
       "country": "Taiwan",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "Range of Production / Up to 36kV, 25000kVA",
+        "scope": "company_product_line",
+        "source_url": "https://www.allis.com.tw/en/product-223880/Oil-Immersed-Transformer.html",
+        "unit": "kV",
+        "value": 36,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 25,
+        "min": null,
+        "quote": "Range of Production / Up to 36kV, 25000kVA",
+        "scope": "company_product_line",
+        "scope_note": "Oil-immersed transformer line, 25,000 kVA. Switchgear interrupting capacity (1,000 MVA) and BIL (150 kV) on other pages excluded.",
+        "source_url": "https://www.allis.com.tw/en/product-223880/Oil-Immersed-Transformer.html",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1867,7 +2558,8 @@
       "plants": [],
       "iso": [],
       "parent": null,
-      "products": []
+      "products": [],
+      "held_note": "Official page conflict 20 vs 25 MVA; held 2026-12-13"
     },
     {
       "slug": "altrafo-trasformatori",
@@ -1928,8 +2620,26 @@
       "slug": "ampcontrol-transformers",
       "name": "Ampcontrol Transformers",
       "country": "Australia",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "Our NSW facilities can handle the production and overhaul of transformers up to 50 MVA, 132kV, with weights up to 80 tonnes.",
+        "scope": "named_plant",
+        "scope_note": "NSW facility capability, see mva scope_note.",
+        "source_url": "https://ampcontrolgroup.com/solutions/transformers",
+        "unit": "kV",
+        "value": 132,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 50,
+        "min": null,
+        "quote": "Our NSW facilities can handle the production and overhaul of transformers up to 50 MVA, 132kV, with weights up to 80 tonnes.",
+        "scope": "named_plant",
+        "scope_note": "NSW facilities production AND overhaul capability; largest built units cited 40/50 MVA 132/11 kV. 1,000 kV impulse test generator excluded.",
+        "source_url": "https://ampcontrolgroup.com/solutions/transformers",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1972,8 +2682,26 @@
       "slug": "andrew-yule-and-co",
       "name": "Andrew Yule & Co.",
       "country": "India",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "Auto Transformers upto 100 MVA 220 kV Class",
+        "scope": "named_plant",
+        "scope_note": "Voltage CLASS as worded by source, Chennai operation; label as class.",
+        "source_url": "https://www.andrewyule.com/pdf/BRSR_2023-24.pdf",
+        "unit": "kV",
+        "value": 220,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 100,
+        "min": null,
+        "quote": "Electrical- Chennai Operation manufactures Power Transformers from 5MVA to 63 MVA in 33 kV to 132 kV, 20MVA in 220 kV Class, Auto Transformers upto 100 MVA 220 kV Class and Generator Transformer up to 40 MVA 132 kV Class.",
+        "scope": "named_plant",
+        "scope_note": "Electrical-Chennai operation, autotransformers; power transformers 5-63 MVA 33-132 kV plus 20 MVA 220 kV class, generator transformers to 40 MVA 132 kV class. FY2023-24 BRSR; export page cites lower 50 MVA / 132 kV, Kolkata operation closed 2021.",
+        "source_url": "https://www.andrewyule.com/pdf/BRSR_2023-24.pdf",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,
@@ -1994,8 +2722,26 @@
       "slug": "aq-group-ab-transformers-division",
       "name": "AQ Group AB (Transformers Division)",
       "country": "Sweden",
-      "max_voltage_kv": null,
-      "mva": null,
+      "max_voltage_kv": {
+        "quote": "System voltage of up to 22 kV",
+        "scope": "subsidiary_product_line",
+        "scope_note": "System voltage as worded by source.",
+        "source_url": "https://www.aqgroup.com/en/business-areas/inductive-components/about",
+        "unit": "kV",
+        "value": 22,
+        "verified": "2026-12-13"
+      },
+      "mva": {
+        "basis": "product_line_range",
+        "max": 12.5,
+        "min": null,
+        "quote": "Output of 1VA to 12.5MVA",
+        "scope": "subsidiary_product_line",
+        "scope_note": "Inductive-components division (transformers and inductors). Do not copy to aq-trafotek-oy slug.",
+        "source_url": "https://www.aqgroup.com/en/business-areas/inductive-components/about",
+        "unit": "MVA",
+        "verified": "2026-12-13"
+      },
       "plants": [],
       "iso": [],
       "parent": null,

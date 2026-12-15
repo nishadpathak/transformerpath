@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <style>
 /* ── Cinematic hero ── */
-.hero-cine { position:relative; overflow:hidden; background-image:url('brand/hero.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat; background-color:#0a1626; color:#fff; padding:78px 0 88px; }
+.hero-cine { position:relative; overflow:hidden; background-image:url('brand/hero-800.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat; background-color:#0a1626; color:#fff; padding:78px 0 88px; }
 .hero-cine .container { position:relative; z-index:3; }
 .hero-art { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; display:block; }
 .hero-cine::before { content:""; position:absolute; left:-12%; top:-35%; width:124%; height:170%; z-index:2; background:
@@ -47,6 +47,7 @@
 .hero-cine .trust { display:flex; gap:26px; margin-top:32px; color:#9fb0c4; font-size:.9rem; flex-wrap:wrap; }
 .hero-cine .trust span::before { content:"✓ "; color:var(--amber); font-weight:700; }
 @media (max-width:760px){ .hero-cine h1 { font-size:2.2rem; } .hero-cine::after { background:rgba(13,27,46,.55); } }
+@media (min-width: 1200px){ .hero-cine{ background-image:url('brand/hero.jpg'); } }
 /* Mobile banner: the wordmark is painted into hero.jpg. Cover-cropping a
    393px screen cuts the sides off ("RANSFORMER / ATH"). Show the whole file,
    then the market shortcuts underneath it, after the primary homepage tasks.
@@ -407,7 +408,7 @@
   </div>
 </aside>
 
-<img class="home-hero-banner" src="brand/hero-800.jpg" srcset="brand/hero-800.jpg 800w, brand/hero.jpg 1774w" sizes="(max-width: 768px) 100vw, 800px" width="1774" height="887" loading="lazy" alt="TransformerPath. Intelligence, Engineering, Manufacturers, Markets, Tools.">
+<img class="home-hero-banner" src="brand/hero-800.jpg" srcset="brand/hero-480.jpg 480w, brand/hero-800.jpg 800w, brand/hero.jpg 1774w" sizes="(max-width: 768px) 100vw, 800px" width="1774" height="887" loading="lazy" alt="TransformerPath. Intelligence, Engineering, Manufacturers, Markets, Tools.">
 <nav id="market-shortcuts" class="market-shortcuts" aria-label="Market resources">
   <a href="intel.html#latest">Latest sourced Intel</a>
   <a href="tenders.html?status=open">Open tenders</a>
@@ -880,8 +881,8 @@
             <div class="stat-card-top"><b data-stat="manufacturersPublicLabel">1,000+</b><span class="stat-card-arrow" aria-hidden="true">&rarr;</span></div>
             <span class="stat-label">Transformer Companies</span>
           </a>
-          <a href="/manufacturers.html?view=countries" class="stat-card" title="Explore manufacturing across 89 countries">
-            <div class="stat-card-top"><b data-stat="manufacturingCountries">89</b><span class="stat-card-arrow" aria-hidden="true">&rarr;</span></div>
+          <a href="/manufacturers.html?view=countries" class="stat-card" title="Explore manufacturing across 90 countries">
+            <div class="stat-card-top"><b data-stat="manufacturingCountries">90</b><span class="stat-card-arrow" aria-hidden="true">&rarr;</span></div>
             <span class="stat-label">Manufacturing Countries</span>
           </a>
           <a href="projects.html" class="stat-card" title="Track 305 global grid and substation projects">
@@ -917,7 +918,7 @@
             <span>Upcoming Events</span>
           </a>
         </div>
-        <p class="tp-data-as-of" style="color:#c4d2e4;font-size:.82rem;margin:8px 0 0">data as of <time data-stat="updated" datetime="2026-12-11">2026-12-11</time></p>
+        <p class="tp-data-as-of" style="color:#c4d2e4;font-size:.82rem;margin:8px 0 0">data as of <time data-stat="updated" datetime="2026-12-13">2026-12-13</time></p>
         <p class="panel-foot"><span>Interactive 3D engineering models &amp; daily market briefings.</span> <a href="explorer.html">Explore 3D Model &rarr;</a></p>
       </div>
     </div>
@@ -1014,7 +1015,7 @@ Latest sourced item <b>10 Dec 2026</b>. Dates are on the source, not this visit.
       <a class="card reveal" href="/intel.html"><span class="emoji" aria-hidden="true">📰</span><h3>Daily Intel →</h3><p>Daily global briefing — tenders, supplier moves, prices — ordered by your region.</p></a>
       <a class="card reveal" href="/grids.html"><span class="emoji" aria-hidden="true">🌐</span><h3>World Grids →</h3><p><span data-stat="countries">151</span> countries, <span data-stat="gridOperators">166</span> operators — voltages, frequencies and official links.</p></a>
       <a class="card reveal" href="/map.html"><span class="emoji" aria-hidden="true">🗺️</span><h3>Industry Map →</h3><p>Zoom a world map of manufacturers, utilities, suppliers and events. Pins are country-level unless a site coordinate exists.</p></a>
-      <a class="card reveal" href="/events.html"><span class="emoji" aria-hidden="true">📅</span><h3>Events →</h3><p id="home-next-events">Next confirmed editions: Saudi Arabia Smart Grid Conference 2026 (SASG 26, 14th edition) (14–16 Dec 2026); ENEX 2027 (Tokyo) — Global Environment & Energy Exhibition (16–18 Dec 2026); Weidmann year-end webinar: transformer insulation and the year ahead (16 Dec 2026); Saudi Elenex 2027 (1–4 Nov 2027). Official pages checked 2026-12-11.</p></a>
+      <a class="card reveal" href="/events.html"><span class="emoji" aria-hidden="true">📅</span><h3>Events →</h3><p id="home-next-events">Next confirmed editions: Saudi Arabia Smart Grid Conference 2026 (SASG 26, 14th edition) (14–16 Dec 2026); ENEX 2027 (Tokyo) — Global Environment & Energy Exhibition (16–18 Dec 2026); Weidmann year-end webinar: transformer insulation and the year ahead (16 Dec 2026); Saudi Elenex 2027 (1–4 Nov 2027). Official pages checked 2026-12-13.</p></a>
       <a class="card reveal" href="/manufacturers.html"><span class="emoji" aria-hidden="true">🏭</span><h3>Manufacturers →</h3><p>A growing sourced directory of <span data-stat="manufacturersPublicLabel">1,000+</span> transformer makers — power, distribution and dry-type — country by country.</p></a>
       <a class="card reveal" href="/rental-emergency.html"><span class="emoji" aria-hidden="true">⚡</span><h3>Rental &amp; emergency providers →</h3><p>21 companies that rent transformers or mobile substations, or do emergency replacement, listed by country and type.</p></a>
       <a class="card reveal" href="markets.html"><span class="emoji" aria-hidden="true">🌍</span><h3>Markets →</h3><p>Country intelligence hubs — grid operators, manufacturers, projects, events and technical context, market by market.</p></a>

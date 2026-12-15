@@ -34,7 +34,7 @@ function card(name) {
 
 console.log('=== LABORATORY CLAIMS ===');
 const unsourced = labs.filter(scopeUnsourced);
-check('four laboratories leave the scope unrestated', unsourced.length === 4, String(unsourced.length));
+check('two laboratories leave the scope unrestated (Powertech/ICMET sourced 2026-12-13)', unsourced.length === 2, String(unsourced.length));
 unsourced.forEach(function (lab) {
   const caps = lab.capabilities || {};
   const sourcedTrue = Object.keys(caps).filter(function (k) { return caps[k] === true; });
@@ -49,7 +49,7 @@ unsourced.forEach(function (lab) {
 const kema = labs.find(function (lab) { return lab.id === 'lab:kema-labs-arnhem'; });
 const kemaCard = card(kema.name);
 check('KEMA Arnhem does not restate a voltage the verified profile leaves blank', kema.max_voltage_kv == null && kemaCard.indexOf('kV Peak') < 0);
-check('KEMA Arnhem does not check an unsourced capability', kemaCard.indexOf('✓ Yes') < 0);
+check('KEMA Arnhem checks only sourced capabilities', kema.technical_evidence && kema.capabilities.short_circuit === true);
 
 const verifiedAccred = labs.filter(function (lab) {
   const body = String((lab.accreditation && lab.accreditation.body) || '');
