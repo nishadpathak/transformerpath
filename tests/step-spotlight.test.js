@@ -42,6 +42,7 @@ assert.match(card, /#step-registration\{[^}]*color:var\(--text\)/);
 assert.match(card, /#step-registration h2\{[^}]*color:var\(--ink\)/);
 assert.match(card, /#step-registration a:not\(\.btn\)\{color:var\(--accent\)\}/);
 assert.match(card, /#step-registration \.btn-outline\{color:var\(--accent\);border-color:var\(--accent\)\}/);
+assert.match(card, /#step-registration \.btn-outline:hover,#step-registration \.btn-outline:focus-visible\{color:var\(--navy\);background:var\(--amber\);border-color:var\(--amber\)\}/);
 assert.match(card, /data-end="2027-03-05"/);
 assert.match(card, /end < day/);
 assert.match(card, /EVENTS_DAY_OFFSET_MS = 4 \* 60 \* 60 \* 1000/);
