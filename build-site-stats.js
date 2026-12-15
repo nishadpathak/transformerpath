@@ -271,6 +271,7 @@ for (let i = 0; i < STAT_HTML.length; i++) {
         '$1' + homepageEventsText + '$2'
       );
     }
+    html = require('./lib/event-step-promo').applyHome(html, require('./lib/event-status').platformToday());
     html = html.replace(
       /Explore manufacturing across \d+ countries/g,
       'Explore manufacturing across ' + current.manufacturingCountries + ' countries'
