@@ -912,3 +912,9 @@ h1 a.event-badge, h2 a.event-badge, .kg-card-title + a.event-badge { font-size: 
 
 
 @media (max-width:640px){ .table-wrap>table.ic-table{min-width:0} .ic-table td{white-space:normal} }
+
+/* link-in-text-block (audit 2026-12-12): links in prose underlined, not colour-only */
+main p a, main li a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* manufacturers DOM/TBT (audit 2026-12-12): skip off-screen row rendering */
+.mk-row, .ctry-card { content-visibility: auto; contain-intrinsic-size: auto 120px; }

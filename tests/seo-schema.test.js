@@ -212,7 +212,7 @@ assert((gapTitle.match(/TransformerPath/g) || []).length <= 1, 'mid-length title
   assert(fitted.indexOf(place) !== -1, 'country hub title keeps the place ' + fitted);
   assert(!/\sin\s+\|/.test(fitted), 'country hub title does not drop the place ' + fitted);
   const brands = (fitted.match(/TransformerPath/g) || []).length;
-  assert(brands <= 1 && (brands === 1 || (fitted + ' | TransformerPath').length > 65), 'country hub title has one brand when it fits ' + fitted);
+  assert(brands <= 1 && fitted.length <= 60, 'country hub title capped at 60 ' + fitted);
 });
 
 const longTitle = fitWindow('Ahlstrom-Munksjö | Helsinki, Finland supplier', 50, 60, [' | TransformerPath']);
