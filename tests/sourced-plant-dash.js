@@ -30,7 +30,9 @@ check('no Saudi facility is a sourced plant', saudi.every(function (row) { retur
 check('Saudi company homepages are not stored as plant evidence', saudi.every(function (row) { return !row.evidence_quote; }));
 
 const page = fs.readFileSync('markets/saudi-arabia/index.html', 'utf8');
-check('Saudi page shows 11 manufacturers', page.indexOf('<b>11</b><span>manufacturers tracked</span>') >= 0);
+const saudiMakers = JSON.parse(fs.readFileSync('data/manufacturers.json', 'utf8'))
+  .find(function (group) { return group.country === 'Saudi Arabia'; }).makers.length;
+check('Saudi page shows the census manufacturers', page.indexOf('<b>' + saudiMakers + '</b><span>manufacturers tracked</span>') >= 0, String(saudiMakers));
 check('Saudi sourced plants are an em dash', page.indexOf('<b>' + DASH + '</b><span>sourced plants</span>') >= 0);
 check('Saudi sourced plants are not zero', page.indexOf('<b>0</b><span>sourced plants</span>') === -1);
 check('Saudi plant heading is an em dash', page.indexOf('Confirmed manufacturing plants &amp; facilities (' + DASH + ')') >= 0);

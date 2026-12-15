@@ -2,8 +2,8 @@
   "$schema": "https://transformerpath.com/facility-research-queue.schema.json",
   "purpose": "UAE and Saudi plant queue. SOURCED rows are company pages fetched on 2026-10-14. Every other row stays TO_RESEARCH.",
   "honesty": "Eight UAE plants were marked SOURCED from pages fetched on 2026-10-14. Al Budoor was fetched and left TO_RESEARCH because the page does not state a plant address. Saudi targets and the three retired UAE names were not fetched and stay TO_RESEARCH. No plant was invented.",
-  "updated": "2026-10-20",
-  "count": 24,
+  "updated": "2026-12-15",
+  "count": 26,
   "sourced_count": 8,
   "targets": [
     {
@@ -349,6 +349,32 @@
       "directory_source": "data/manufacturers.json",
       "website": "",
       "note": "WETEX 2025 lists Federal Transformers Company LLC with no city or website. Distinct from Federal Power Transformers LLC. Still TO_RESEARCH. Not a sourced plant."
+    },
+    {
+      "target_id": "rq:saudi-transformers-company:dammam",
+      "company_id": "cmp:saudi-transformers-company",
+      "facility_id": "fac:saudi-transformers-company:dammam",
+      "company_name": "Saudi Transformers Company Ltd.",
+      "site": "Dammam",
+      "city": "Dammam",
+      "country": "Saudi Arabia",
+      "status": "TO_RESEARCH",
+      "directory_source": "data/manufacturers.json",
+      "website": "https://sauditransformers.com/history",
+      "note": "Directory listing only. Status is TO_RESEARCH. Not a sourced plant; no official page was fetched for this queue."
+    },
+    {
+      "target_id": "rq:amps-transformers:ajman-jurf-industrial-2",
+      "company_id": "cmp:amps-transformers",
+      "facility_id": "fac:amps-transformers:ajman-jurf-industrial-2",
+      "company_name": "AMPS Transformers",
+      "site": "Ajman (Jurf Industrial 2)",
+      "city": "Ajman (Jurf Industrial 2)",
+      "country": "UAE",
+      "status": "TO_RESEARCH",
+      "directory_source": "data/manufacturers.json",
+      "website": "https://ampstransformers.com/",
+      "note": "Directory listing only. Status is TO_RESEARCH. Not a sourced plant; no official page was fetched for this queue."
     }
   ]
 }

@@ -63,8 +63,7 @@ const regionalCases = {
   'arabian-barq': ['Dammam', 'Saudi Arabia'],
   'interpole-arabia': ['Dammam', 'Saudi Arabia'],
   'al-huwais-arabian': ['Dammam', 'Saudi Arabia'],
-  'jeddah-maintenance-rewinding-center': ['Jeddah', 'Saudi Arabia'],
-  'saudi-transformers-company': ['Dammam', 'Saudi Arabia']
+  'jeddah-maintenance-rewinding-center': ['Jeddah', 'Saudi Arabia']
 };
 const outreach = require('../lib/directory-outreach');
 const servicesPayload = read('services.html').match(/window\.__TP_SERVICES__ = (.+);/);
@@ -81,6 +80,9 @@ Object.entries(regionalCases).forEach(function ([slug, location]) {
     page.includes('content="index,follow"') && !outreach.leaked(page) && row &&
     !outreach.INTERNAL.some(function (key) { return Object.hasOwn(row, key); }));
 });
+const stc = read('manufacturers/saudi-transformers-company/index.html');
+check('saudi-transformers-company is a Dammam manufacturer, not a service listing',
+  stc.includes('Dammam') && stc.includes('Saudi Arabia') && !exists('services/saudi-transformers-company/index.html'));
 const contactFixture = { country: 'UAE', city: 'Dubai', description: 'Dubai service. person@example.test +971 555 1234', do_not_contact: true };
 const legacyRow = outreach.publicCopy(contactFixture);
 const explicitRow = outreach.publicCopy(contactFixture, { keepSourceLocation: true });

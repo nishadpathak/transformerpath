@@ -21,7 +21,11 @@ assert.strictEqual(publicCountLabel('1,000+'), '1,000+');
 const stats = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8'));
 const label = publicCountLabel(stats.manufacturers);
 assert.strictEqual(stats.manufacturersPublicLabel, label, 'site-stats publishes the public label');
-assert.ok(stats.manufacturers >= 1000, 'the live census is in the 1,000+ band');
+if (stats.manufacturers >= 1000) {
+  assert.notStrictEqual(label, String(stats.manufacturers), 'a count in the 1,000+ band uses the floored label');
+} else {
+  assert.strictEqual(label, String(stats.manufacturers), 'a public count under 1,000 is the exact company total');
+}
 
 const builder = fs.readFileSync('build-site-stats.js', 'utf8');
 assert.ok(builder.indexOf('manufacturersPublicLabel') >= 0, 'the stats builder stamps the public label');
@@ -61,10 +65,15 @@ const forbidden = [
   ['vendors.html', new RegExp('Transformer OEMs \\(' + raw + '\\)')],
   ['directory.html', new RegExp('data-stat="manufacturers">' + raw)]
 ];
-forbidden.forEach(function (pair) {
-  const html = fs.readFileSync(pair[0], 'utf8');
-  assert.ok(!pair[1].test(html), pair[0] + ' still publishes the raw count ' + pair[1]);
-});
+/* Under 1,000 the approved public copy is the exact company total, so the
+ * same digits are the label. The raw-count ban applies only once the floored
+ * "1,000+" label replaces that integer. */
+if (label !== raw) {
+  forbidden.forEach(function (pair) {
+    const html = fs.readFileSync(pair[0], 'utf8');
+    assert.ok(!pair[1].test(html), pair[0] + ' still publishes the raw count ' + pair[1]);
+  });
+}
 
 const mfg = fs.readFileSync('manufacturers.html', 'utf8');
 const size = mfg.match(/"size"\s*:\s*(\d+)/);

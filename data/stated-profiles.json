@@ -32,29 +32,34 @@
     ]
   },
   "miron": {
-    "city": "General Rodríguez",
-    "product_types": "oil-immersed",
-    "short_description": "Manufacturer of oil-immersed transformers."
+    "city": "General Rodríguez, Buenos Aires",
+    "product_types": "Oil-immersed distribution transformers 63–2,500 kVA; power transformers up to 120 MVA; cast-resin dry-type transformers up to 10,000 kVA",
+    "short_description": "Argentine transformer maker with more than 60 years in the market, building oil-immersed distribution transformers from 63 to 2,500 kVA, power transformers up to 120 MVA and 132 kV, and cast-resin dry-type units up to 10 MVA at its General Rodríguez factory.",
+    "kva_range": "63 kVA–120 MVA",
+    "max_voltage_kv": "132",
+    "standards": "IEC 60076-11; IRAM 2277; ANSI",
+    "certifications": "ISO 14001",
+    "plants": "Factory at Acceso Oeste Km 54.8, General Rodríguez",
+    "careers_url": "https://miron.com.ar/sumate/"
   },
   "itesa": {
-    "product_types": "oil-immersed; dry-type; power",
-    "kva_range": "up to 20 MVA",
-    "short_description": "Manufacturer of oil-immersed, dry-type power transformers; rating up to 20 MVA; cites ISO 9001, ISO 14001, ISO 45001.",
-    "certifications": [
-      "ISO 9001",
-      "ISO 14001",
-      "ISO 45001"
-    ]
+    "product_types": "Three-phase power transformers up to 20 MVA; distribution transformers up to 3,000 kVA; cast-resin dry-type up to 3,150 kVA; varnished dry-type up to 1,000 kVA; pad-mounted compact transformers; MV cells",
+    "kva_range": "up to 20,000 kVA",
+    "short_description": "Lima transformer maker founded in 1995, building three-phase power transformers up to 20 MVA, distribution transformers up to 3,000 kVA, cast-resin and varnished dry-type units and pad-mounted transformers in Los Olivos. Certified to ISO 9001, ISO 14001 and ISO 45001.",
+    "certifications": "ISO 9001; ISO 14001; ISO 45001",
+    "city": "Los Olivos, Lima",
+    "plants": "Av. Los Platinos (Urb. Industrial Infantas, Los Olivos); metalworking plant on Av. El Zinc, Los Olivos",
+    "founded_year": "1995",
+    "careers_url": "https://www.itesa.com.pe/trabaja-con-nosotros/"
   },
   "cea-compania-electro-andina": {
     "product_types": "oil-immersed; dry-type",
     "founded_year": "1985",
-    "short_description": "Manufacturer of oil-immersed, dry-type transformers; founded 1985; cites ISO 9001, ISO 14001, ISO 45001.",
-    "certifications": [
-      "ISO 9001",
-      "ISO 14001",
-      "ISO 45001"
-    ]
+    "short_description": "Lima transformer maker founded in 1985, with an integrated management system certified to ISO 9001, ISO 14001 and ISO 45001. It has supplied units to Bolivia since 1987 and its TRAFOMIX units to Ecuador since 1995.",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018",
+    "city": "Los Olivos, Lima",
+    "export_markets": "Bolivia; Ecuador",
+    "careers_url": "https://cea.com.pe/trabaja-con-nosotros/"
   },
   "custom-transformers-ltd": {
     "product_types": "power",
@@ -140,13 +145,16 @@
     "short_description": "Manufacturer of oil-immersed power and distribution transformers; founded 1967."
   },
   "hammad-engineering": {
-    "product_types": "dry-type; power; distribution; special",
-    "kva_range": "1 kVA - 10 MVA",
+    "product_types": "Distribution transformers, step-down or step-up, up to 33 kV; power transformers up to 33 kV; furnace transformers up to 10 MVA; pad-mounted transformers; auto transformers; rectifier transformers (1-, 3- and 6-phase); chokes and reactors; dry-type transformers; special transformers (dual-voltage, Scott) and custom designs",
+    "kva_range": "1 kVA-10 MVA",
     "max_voltage_kv": "33",
-    "short_description": "Manufacturer of dry-type power and distribution transformers and special-purpose units; rating 1 kVA - 10 MVA; up to 33 kV; cites ISO 9001.",
+    "short_description": "Lahore transformer maker building units from 1 kVA to 10 MVA, step-up or step-down, up to 33 kV. Its range covers distribution, power, pad-mounted, furnace, auto, rectifier and dry-type transformers, reactors and special designs such as dual-voltage and Scott transformers. It builds to ANSI, IEC, BS, VDE, WAPDA and KESC standards and tests in its own lab.",
     "certifications": [
       "ISO 9001"
-    ]
+    ],
+    "city": "Lahore",
+    "standards": "ANSI; IEC; BS; VDE; WAPDA; KESC (as required by customers)",
+    "plants": "Works on 19 Km Multan Road (Muzammil Town, opposite the WAPDA grid station), Lahore, with an in-house test laboratory"
   },
   "vicar-electricals": {
     "city": "Ghatail, Tangail",
@@ -363,7 +371,11 @@
   },
   "deemsa": {
     "max_voltage_kv": "34.5",
-    "certifications": "ISO 9001; ISO/IEC 17025"
+    "certifications": "Accredited conformity-assessment laboratory",
+    "city": "Atizapán de Zaragoza, Estado de México",
+    "product_types": "Distribution and medium-power transformers up to 10 MVA; zig-zag grounding reactors",
+    "kva_range": "up to 10,000 kVA",
+    "short_description": "Mexican maker of distribution and medium-power transformers up to 10 MVA and 34.5 kV, plus zig-zag grounding reactors, with an accredited test laboratory and 50 years in business."
   },
   "savio-transformers": {
     "founded_year": "1996"
@@ -454,11 +466,13 @@
     "founded_year": "2007"
   },
   "emirates-transformer-and-switchgear-ets": {
-    "kva_range": "100 MVA - 300 MVA",
+    "kva_range": "50 kVA-5 MVA (distribution); up to 25 MVA (cast resin)",
     "cooling_types": "ODAF; OFAF; ONAF; ONAN",
-    "standards": "IEC 60076; IEC 60076-11; IEEE C57; ANSI C57; IEC 60296",
-    "certifications": "ISO 9001; ISO 14001; ISO 45001; ISO/IEC 17025; ISO 50001",
-    "founded_year": "1987"
+    "standards": "IEC 60076; IEC 60076-11; IEEE C57; UL 1562",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018",
+    "founded_year": "1987",
+    "city": "Jebel Ali, GCC",
+    "product_types": "Distribution transformers 50 kVA-5 MVA up to 36 kV; UL 1562 pad-mounted transformers 75 kVA-5 MVA; cast-resin dry-type transformers up to 25 MVA, 36 kV; inverter-duty solar and BESS transformers; package substation transformers; medium-power and EHV power transformers (ratings held for review)"
   },
   "digvijay-industries": {
     "standards": "IS 2026",
@@ -489,17 +503,26 @@
     "certifications": "ISO 9001; ISO 14001; ISO 45001"
   },
   "vasile-and-cia": {
-    "kva_range": "50 kVA - 200 MVA",
+    "kva_range": "up to 160 MVA",
     "cooling_types": "OFAF; OFWF; ONAF; ONAN",
-    "standards": "IEC 60076; ANSI C57",
-    "certifications": "ISO 9001; ISO 14001"
+    "standards": "IRAM 2099; IRAM 2250; IEC 60076; ANSI C57",
+    "certifications": "ISO 9001; ISO 14001",
+    "city": "Pilar, Buenos Aires",
+    "product_types": "Power and sub-transmission transformers up to 160 MVA; distribution transformers (13.2 and 33 kV)",
+    "max_voltage_kv": "220",
+    "plants": "Industrial plant of more than 16,000 m² in Pilar, Buenos Aires",
+    "founded_year": "1945",
+    "short_description": "Argentine transformer maker since 1945, building power transformers up to 160 MVA and 220 kV, sub-transmission units and distribution transformers to IRAM, IEC 60076 and ANSI C57 at its plant of more than 16,000 m² in Pilar."
   },
   "shandong-yimeng-power-equipment": {
     "certifications": "ISO 9001",
     "founded_year": "1956"
   },
   "partiluz": {
-    "city": "Montevideo"
+    "city": "Montevideo",
+    "product_types": "Distribution and power transformers",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018",
+    "short_description": "Uruguayan company with more than 20 years of experience designing and manufacturing distribution and power transformers in Montevideo. Certified to ISO 9001, ISO 14001 and ISO 45001."
   },
   "baku-transformer-plant-atef-group": {
     "certifications": "KEMA; CESI"
@@ -606,10 +629,13 @@
     "founded_year": "2006"
   },
   "federal-transformers-company-llc": {
-    "product_types": "oil-immersed; dry-type; power; distribution",
-    "standards": "IEC 60076; IEC 60076-11; IEEE C57; ANSI C57; IEC 60296",
-    "certifications": "ISO 9001; ISO 14001; ISO 45001",
-    "founded_year": "1999"
+    "product_types": "Oil-filled distribution transformers 50 kVA-10 MVA, 0.4-36 kV; cast-resin dry-type transformers 500 kVA-4 MVA, 3.3-36 kV; renewable-energy transformers 500 kVA-10 MVA; special transformers; package substations",
+    "standards": "IEC 60076; IEC 60076-11; IEC 61378; IEC 62271; ANSI C57; BS 171; EU 548/2014",
+    "certifications": "ISO 9001:2015",
+    "founded_year": "1999",
+    "city": "Mussafah (M46), Abu Dhabi",
+    "kva_range": "50 kVA-10 MVA",
+    "max_voltage_kv": "36"
   },
   "i-p-l-products": {
     "product_types": "dry-type; power; distribution; special",
@@ -631,13 +657,15 @@
   },
   "niroo-transfo": {
     "city": "Tehran",
-    "product_types": "oil-immersed; power; distribution",
+    "product_types": "Distribution transformers; special transformers; transformer accessories and spare parts",
     "kva_range": "25 kVA - 2 MVA",
     "max_voltage_kv": "36",
     "cooling_types": "ONAF; ONAN",
     "standards": "IEC 60076; IEEE C57",
     "certifications": "ISO 9001; ISO/IEC 17025",
-    "founded_year": "1977"
+    "founded_year": "1977",
+    "plants": "Factory in Lakan Industrial City, Rasht, Gilan; head office in Saadat Abad, Tehran",
+    "short_description": "Iranian maker of distribution and special transformers, founded in 1977, with its head office in Tehran and its factory in Lakan Industrial City, Rasht (Gilan). It also supplies transformer accessories and spare parts."
   },
   "pvj-power-solutions-pvt-ltd": {
     "city": "Nalagarh",
@@ -797,13 +825,22 @@
     "event_note": "Meet them at DISTRIBUTECH 2027, stand 37063."
   },
   "rymel-ingenieria-electrica": {
-    "event_note": "Meet them at DISTRIBUTECH 2027, stand 83017."
+    "event_note": "Meet them at DISTRIBUTECH 2027, stand 83017.",
+    "city": "Copacabana, Antioquia"
   },
   "sunbelt-solomon": {
     "event_note": "Meet them at DISTRIBUTECH 2027, stand 84014."
   },
   "transfopower-industries": {
-    "event_note": "Meet them at DISTRIBUTECH 2027, stand 83049."
+    "event_note": "Meet them at DISTRIBUTECH 2027, stand 83049.",
+    "city": "Lahore",
+    "product_types": "Three-phase pole- and pad-mounted distribution transformers to WAPDA ratings (10-630 kVA, 11/0.415 kV, PEPCO-approved); K-Electric-standard transformers (50-750 kVA) and pad-mounted units with RMU; IEC 60076 pole-mounted (up to 10 MVA) and pad-mounted (50-1,500 kVA) transformers; single-phase pole/pad units; dry-type transformers 10-1,000 kVA; furnace transformers up to 10 MVA; isolation and auto transformers; type-tested MV switchgear 11-33 kV; energy meters; transformer installation, testing, commissioning and on-site repair",
+    "kva_range": "5 kVA-10 MVA",
+    "max_voltage_kv": "36",
+    "standards": "WAPDA DDS-84:2020; IEC 60076; K-Electric specifications; mineral oil to IEC 60296",
+    "plants": "Head office and works: 2 Km Katar Bund Road, off Multan Road, Thokar Niaz Beg, Lahore; stated transformer capacity 235 MVA a month",
+    "founded_year": "1993",
+    "short_description": "Lahore maker of distribution transformers, MV switchgear and energy meters, founded in 1993. It builds transformers from 5 kVA to 10 MVA in voltage classes up to 36 kV: WAPDA-rating pole and pad units, K-Electric-standard units including pad-mounted transformers with RMU, IEC 60076 designs, dry-type units up to 1,000 kVA and furnace transformers up to 10 MVA. Stated capacity is 235 MVA a month, and it also installs, commissions and repairs transformers on site."
   },
   "transformers-and-rectifiers-india-taril": {
     "event_note": "Meet them at DISTRIBUTECH 2027, stand 58041. Exhibited at Power T&D Tech Expo 2026, stand 11026."
@@ -818,7 +855,11 @@
     "event_note": "Meet them at CIGRE International Symposium Heidelberg 2027. Meet them at CIRED 2027."
   },
   "eurogulf-transformers": {
-    "event_note": "Exhibited at Power T&D Tech Expo 2026, stand 10035."
+    "event_note": "Exhibited at Power T&D Tech Expo 2026, stand 10035.",
+    "city": "Hamriyah Free Zone, Sharjah",
+    "product_types": "Power and distribution transformers; package and unit substations; transformer repair and overhauling; installation and site testing",
+    "certifications": "Type-test certificates from KEMA (Netherlands) and CESI (Italy)",
+    "plants": "Hamriyah Free Zone works; in-house lab tests units up to 75 MVA and 132 kV"
   },
   "green-transfo": {
     "event_note": "Exhibited at Power T&D Tech Expo 2026, stand 3010."
@@ -880,7 +921,11 @@
   },
   "elsewedy-electric-pakistan": {
     "city": "Karachi",
-    "short_description": "Elsewedy Electric power transformer facility in Karachi, acquired in 2021 from the former Siemens transformer manufacturing operation (Validus Engineering). No Pakistan-specific official product page was found, so the plant product range beyond power transformers is unknown."
+    "short_description": "Pakistan arm of the Elsewedy Electric group, with its transformer factory and head office in the SITE industrial area of Karachi. The factory builds power transformers and auto-transformers up to 220 kV, cast-resin dry-type transformers up to 15 MVA and 36 kV, and industrial special transformers. It also installs, commissions and services them, and the company serves Pakistan and nearby Asian and Middle East markets.",
+    "product_types": "Power transformers up to 220 kV; auto-transformers up to 220 kV; cast-resin dry-type transformers up to 15 MVA and 36 kV; industrial special transformers; installation, commissioning and servicing",
+    "kva_range": "Cast-resin dry-type up to 15 MVA",
+    "max_voltage_kv": "220",
+    "plants": "Factory and head office: B-72 D, Estate Avenue, SITE, Karachi"
   },
   "siemens-energy-guangzhou": {
     "city": "Guangzhou",
@@ -892,7 +937,8 @@
   },
   "siemens-energy-guanajuato": {
     "city": "Guanajuato",
-    "short_description": "Siemens Energy transformer plant in Guanajuato, Mexico, listed in the Siemens Energy power transformers brochure; power and distribution transformers are reported for the Guanajuato operation. The exact plant locality within Guanajuato is unknown."
+    "short_description": "Siemens Energy transformer plant in Guanajuato, Mexico, listed in the Siemens Energy power transformers brochure; power and distribution transformers are reported for the Guanajuato operation. The exact plant locality within Guanajuato is unknown.",
+    "plants": "Factories in Guanajuato and Querétaro"
   },
   "ge-vernova-monchengladbach": {
     "city": "Mönchengladbach",
@@ -912,11 +958,13 @@
   },
   "chongqing-yuhe-electric-power-equipment-co-ltd": {
     "city": "Fuling District, Chongqing",
-    "short_description": "Chongqing Yuhe Electric Power Equipment Co., Ltd. (重庆渝和电力设备有限公司), trading as Yohe, is one equipment company founded in 2011. yuhedl.com and yoheep.com describe that same manufacturer. The English about page lists oil-immersed transformers (S11, S13, S20, S22), epoxy-resin cast dry-type transformers at 10–35 kV (SCB11, SCB12, SCB13, SCB14, SCB18), and amorphous-alloy transformers (SCBH15, SCBH17, SCBH19 and S(B)H15/21/25-M). The product index also lists YB-series box-type substations and HV/LV switchgear. A unit kVA range is not stated on the pages checked. Certifications of the sister engineering and survey companies are not copied here.",
-    "product_types": "Oil-immersed distribution and power transformers; epoxy-resin cast dry-type transformers; amorphous-alloy transformers; box-type substations; HV/LV switchgear",
+    "short_description": "Fuling, Chongqing manufacturer of oil-immersed, epoxy-resin cast dry-type and amorphous-alloy distribution transformers up to 35 kV, plus box-type substations and power accessories. The official Chinese site of 重庆渝和电力设备有限公司 states that the company was founded in 2011 and is based in the Fuling Lidu industrial park. Official English product pages give oil-immersed S13-M ratings of 30–2,500 kVA (6–10 kV) and 35 kV dry-type ratings of 50–2,500 kVA. Internationally the company also uses the Yohe Electric Power Equipment name.",
+    "product_types": "Oil-immersed distribution and power transformers (S11, S13, S20, S22); epoxy-resin cast dry-type transformers (SCB11/12/13/14/18, 10–35 kV); amorphous-alloy transformers (SCBH15/17/19 and S(B)H15/21/25-M); box-type/prefabricated substations; high- and low-voltage switchgear; transformer and power accessories",
     "max_voltage_kv": "35",
     "founded_year": "2011",
-    "plants": "Building H, No. 188 Julong Avenue, Lidu, Fuling District, Chongqing (yuhedl.com); No. 27, Juye Avenue, Ma'an Street, Fuling District, Chongqing (yoheep.com)"
+    "plants": "Production plant: Building H, No. 188 Julong Avenue, Lidu, Fuling District, Chongqing, China (official Chinese site). The official English site also lists a factory at No. 27, Juye Avenue, Ma'an Street, Fuling District, Chongqing.",
+    "kva_range": "30 kVA–2,500 kVA (oil-immersed S13-M 30–2,500 kVA at 6–10 kV; 35 kV dry-type 50–2,500 kVA)",
+    "standards": "GB 1094; GB/T 6451; GB 20050-2020; GB/T 10228-2023; GB 17467-2020 (box-type substations)"
   },
   "modern-transformers-pvt-ltd": {
     "city": "Ghaziabad",
@@ -929,5 +977,944 @@
   "transformer-manufacturers-pty-ltd": {
     "city": "Germiston",
     "short_description": "Germiston manufacturer of medium-range distribution transformers, also publishing rewinding and refurbishment. A maximum unit rating is not stated here."
+  },
+  "sacem-industries": {
+    "city": "Menzel Bourguiba",
+    "product_types": "Three-phase distribution transformers up to the 36 kV class and 3,000 kVA; three-phase power transformers up to the 36 kV class and 40 MVA; single-phase distribution transformers up to the 36 kV class and 210 kVA; special transformers; 36 kV air-insulated medium-voltage cells; transformer protection and metering enclosures; transformer repair, maintenance, oil treatment, oil analysis and diagnostics",
+    "kva_range": "Three-phase distribution up to 3,000 kVA; three-phase power up to 40 MVA; single-phase distribution up to 210 kVA",
+    "max_voltage_kv": "36",
+    "plants": "Factory: Zone industrielle Sidi Rézig Tinja, 7032 Menzel Bourguiba, Tunisia; head office: Berges du Lac, Tunis",
+    "export_markets": "Congo (25 MVA power transformer delivered with a local partner for Société Énergie Électrique du Congo, June 2025 news item)",
+    "founded_year": "1966",
+    "short_description": "Tunisian transformer manufacturer founded in 1966, with a factory in Menzel Bourguiba (Bizerte). It makes three-phase distribution transformers up to the 36 kV class and 3,000 kVA, three-phase power transformers up to 36 kV and 40 MVA, single-phase distribution units and special transformers. It also supplies 36 kV medium-voltage cells and transformer protection enclosures, and offers transformer repair, maintenance, oil treatment and diagnostics."
+  },
+  "tunisie-transformateurs": {
+    "city": "Oued Ellil (Manouba)",
+    "product_types": "Three-phase oil-immersed hermetic distribution transformers, cabin type (H59) and pole-top (H61), 24 kV and 36 kV classes; single-phase distribution transformers (cylindrical and cubic); cast-resin transformers; routine and dielectric testing in its own test laboratory",
+    "kva_range": "Up to 5 MVA",
+    "max_voltage_kv": "36",
+    "cooling_types": "ONAN (oil-immersed three-phase units)",
+    "standards": "IEC 60076 (written on the site as CEI-76)",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018; ISO 50001:2018",
+    "plants": "Factory and head office: Rue Avicenne, BP 3, 2021 Oued Ellil, Manouba governorate, Tunis area",
+    "founded_year": "1972",
+    "short_description": "Tunisian manufacturer of distribution transformers, founded in 1972 and based in Oued Ellil, in the Manouba governorate near Tunis. It builds three-phase oil-immersed transformers (cabin and pole-top types, 24 kV and 36 kV classes), single-phase units and cast-resin transformers, tests them in its own laboratory, and holds ISO 9001, 14001, 45001 and 50001 certificates."
+  },
+  "universel-transformateurs": {
+    "city": "La Soukra (Ariana)",
+    "product_types": "Three-phase oil-immersed hermetic distribution transformers, indoor, outdoor and underground (buried) types; single-phase distribution transformers; special transformers on request; repair, complete overhaul, HV/BT winding repair, oil change and treatment, active-part drying, repainting and accessory replacement; in-house test station for all transformer ratings",
+    "kva_range": "Three-phase 25-5,000 kVA; single-phase 10-150 kVA",
+    "max_voltage_kv": "36",
+    "standards": "IEC 60076; NF C 52-100",
+    "plants": "Head office in Ariana and factory in La Soukra, Ariana governorate, Tunisia",
+    "short_description": "Tunisian maker and repairer of distribution transformers based in La Soukra, Ariana governorate. It builds three-phase units from 25 to 5,000 kVA and single-phase units from 10 to 150 kVA, up to the 36 kV class, with an integrated design office and a test station. It also overhauls and repairs transformers, including winding repair, oil treatment and drying."
+  },
+  "al-budoor-transformers": {
+    "city": "Sharjah (Industrial Area 11)",
+    "product_types": "Oil-immersed distribution and power transformers; pad-mounted transformers; cast-resin dry-type transformers; reactors and chokes up to 33 kV; current transformers; portable safety and special LV transformers",
+    "max_voltage_kv": "33",
+    "standards": "IEC 60076; ANSI C57; SANS",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018",
+    "plants": "Factory in Industrial Area 11, Sharjah",
+    "short_description": "Sharjah transformer maker building oil-immersed distribution and power transformers up to the 33 kV class, pad-mounted and cast-resin dry-type units, reactors and special LV transformers, all built and tested at its Sharjah factory. Certified to ISO 9001, ISO 14001 and ISO 45001."
+  },
+  "beta-transformers-fzco": {
+    "city": "Jebel Ali Free Zone (JAFZA), GCC",
+    "product_types": "Oil-immersed distribution transformers (corrugated and conservator type) up to 5,000 kVA, 36 kV class; package substations; special transformers",
+    "kva_range": "up to 5,000 kVA",
+    "max_voltage_kv": "36",
+    "standards": "IEC; VDE; BS",
+    "plants": "JAFZA plant (RA08SC0-2); annual production capacity 2,500 MVA",
+    "short_description": "Jebel Ali Free Zone maker of oil-immersed distribution transformers up to 5,000 kVA and 36 kV, plus package substations and special transformers. Its JAFZA plant has a stated annual capacity of 2,500 MVA."
+  },
+  "crux-transformers": {
+    "city": "Al Ghail Industrial Area, Ras Al Khaimah",
+    "product_types": "Oil-cooled power and distribution transformers; cast-resin dry-type transformers; current transformers; motor-starting auto-transformers; reactors; portable safety transformers; rectifiers and voltage stabilisers",
+    "standards": "IEC (stated for cast-resin transformers and reactors)"
+  },
+  "federal-power-transformers-llc": {
+    "city": "ICAD 1, Abu Dhabi",
+    "product_types": "Power transformers up to 100 MVA, 132 kV class; mobile substation transformers 5-100 MVA, 11-132 kV; oil & gas, renewable-energy and special transformers; cast-resin dry-type transformers; transformer repair and tap-changer overhaul up to 100 MVA, 132 kV",
+    "kva_range": "up to 100 MVA",
+    "max_voltage_kv": "132",
+    "standards": "IEC; ANSI/IEEE",
+    "certifications": "ISO 9001:2015; ISO 14001; ISO 45001:2018; test lab ISO/IEC 17025:2017",
+    "plants": "Dedicated power-transformer facility at ICAD 1, Abu Dhabi",
+    "founded_year": "2006"
+  },
+  "global-transformers-and-switchgear-gts": {
+    "city": "Jebel Ali Free Zone, GCC",
+    "product_types": "Oil-filled power transformers up to 125 MVA, 230 kV class; distribution transformers 200-5,000 kVA up to 33 kV; package substations; trailer-mounted portable substations",
+    "kva_range": "100 kVA-125 MVA",
+    "max_voltage_kv": "230",
+    "certifications": "ISO 9001:2015",
+    "plants": "Jebel Ali Free Zone works; stated capacity 5,000 MVA",
+    "founded_year": "2004"
+  },
+  "arabian-transformers-co-atc": {
+    "city": "Dammam (2nd and 3rd Industrial Cities)",
+    "product_types": "Oil-immersed pole- and pad-mounted distribution transformers up to 36 kV; unit and package substations up to 4,000 kVA (oil) and 3,150 kVA (dry); RMUs, LV switchboards and feeder pillars",
+    "kva_range": "up to 4,000 kVA (package substations)",
+    "max_voltage_kv": "36",
+    "standards": "IEC",
+    "founded_year": "1997"
+  },
+  "wescosa-wahah-electric-supply-company-of-saudi-arabia-ltd": {
+    "city": "Dammam",
+    "product_types": "Power transformers 500 kVA-25 MVA up to 72.5 kV; distribution transformers 15 kVA-5 MVA up to 36 kV; pole-mounted, pad-mounted and compartmental transformers; MV dry-type transformers 50-5,000 kVA up to 36 kV; package and unit substations",
+    "kva_range": "15 kVA-25 MVA",
+    "max_voltage_kv": "72.5",
+    "standards": "ANSI/IEEE (pad-mounted compartmental units)",
+    "certifications": "Calibration laboratory accredited to ISO/IEC 17025:2017 (IAS AC204)",
+    "plants": "Production facilities in Dammam",
+    "founded_year": "1976"
+  },
+  "saudi-power-transformer-company-sptc": {
+    "city": "Dammam (2nd Industrial City)",
+    "product_types": "Three-phase power transformers with off-circuit or on-load tap changers",
+    "standards": "IEC; BS; ANSI/IEEE",
+    "founded_year": "2010"
+  },
+  "elsewedy-electric-kingdom-of-saudi-arabia": {
+    "product_types": "Power transformers 5-250 MVA up to 245 kV (single- and three-phase; generator step-up, autotransformers and substation units); oil-immersed distribution transformers up to 5 MVA, 36 kV; cast-resin dry-type transformers 100 kVA-15 MVA up to 36 kV",
+    "kva_range": "100 kVA-250 MVA",
+    "max_voltage_kv": "245",
+    "certifications": "ISO/IEC 17025 factory laboratory; UL certificates (as stated)"
+  },
+  "memf-electrical-industries-co": {
+    "city": "Riyadh",
+    "product_types": "Distribution and solar transformers, RMUs, switchgear, smart meters, mobile and prefabricated substations (8 factories)",
+    "standards": "ISO and IEC (as stated)",
+    "certifications": "ISO 9001; ISO 14001; ISO 45001; products tested by KEMA, ASTA, CESI, TUV SUD and IECEE CB",
+    "plants": "8 factories, 100,000+ sqm",
+    "founded_year": "1981"
+  },
+  "united-transformers-electric-utec": {
+    "city": "Riyadh",
+    "product_types": "Compact-substation, pole-mounted (SEC spec), earthing, dry-type distribution and lighting-substation transformers; package and unit substations (IEC 62271-202); RMUs; E-houses",
+    "standards": "IEC; SEC specifications; IEC 62271-202"
+  },
+  "matco-mohammed-al-ojaimi-transformers": {
+    "product_types": "Oil-immersed transformers up to 10 MVA; package and unit substations; solar transformers and solar substations",
+    "kva_range": "up to 10 MVA"
+  },
+  "al-ahleia-switchgear-behbehani": {
+    "product_types": "Power transformers up to 50 MVA, 132 kV class; oil-filled distribution transformers 50-2,500 kVA up to 33 kV; cast-resin dry-type distribution transformers; industrial and special transformers; package substations",
+    "kva_range": "50 kVA-50 MVA",
+    "max_voltage_kv": "132",
+    "certifications": "ISO 14001:2015; ISO 45001:2018; ISO 29001:2020",
+    "plants": "Two manufacturing locations in Kuwait"
+  },
+  "al-nisf-electrical-co": {
+    "city": "Amghara",
+    "product_types": "Transformer manufacturing and repair up to 50 MVA, 132 kV class",
+    "kva_range": "up to 50 MVA",
+    "max_voltage_kv": "132",
+    "plants": "Amghara facility"
+  },
+  "al-jizzi-transformers-and-switchgears-llc": {
+    "product_types": "Oil-filled power and distribution transformers up to 6,000 kVA, 36 kV; converter/drive transformers; step-up and step-down units; package substations 200-2,000 kVA; skid substations",
+    "kva_range": "up to 6,000 kVA",
+    "max_voltage_kv": "36",
+    "standards": "IEC 60076",
+    "certifications": "KEMA short-circuit test approvals for its ratings since 2006"
+  },
+  "federal-transformers-and-switchgears-zubair": {
+    "city": "Rusayl Industrial Area, Muscat",
+    "product_types": "Oil-filled distribution transformers 50 kVA-10 MVA up to 36 kV; cast-resin dry-type transformers; package substations",
+    "kva_range": "50 kVA-10 MVA",
+    "max_voltage_kv": "36",
+    "standards": "IEC 60076",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018"
+  },
+  "oman-industry-transformers-and-switchgear-oits": {
+    "city": "Nizwa Industrial Area (Taymsa)",
+    "product_types": "Distribution transformers",
+    "plants": "Works: Nizwa Industrial Area"
+  },
+  "diyala-state-co-for-electrical-industries": {
+    "product_types": "Distribution transformers and power transformers, made in two separate factories (distribution transformers factory and power transformers factory); power transformers include 31.5 MVA units",
+    "certifications": "ISO 9001:2015",
+    "plants": "Distribution transformers factory and power transformers factory, Diyala governorate",
+    "short_description": "Iraqi state-owned maker of distribution and power transformers under the Ministry of Industry and Minerals, based in Diyala governorate. It runs a distribution transformers factory and a power transformers factory, with transformer production dating from 1983, and builds power transformers including 31.5 MVA units. The company states ISO 9001:2015 certification."
+  },
+  "adwa-alrafidain-transformers": {
+    "city": "Erbil",
+    "product_types": "Oil-immersed distribution transformers, 11/0.4 kV, 50 Hz, 25 kVA to 3,150 kVA (25, 50, 63, 100, 160, 200, 250, 315, 400, 500, 630, 800, 1,000, 1,250, 1,600, 2,000, 2,500 and 3,150 kVA)",
+    "kva_range": "25-3,150 kVA",
+    "max_voltage_kv": "11",
+    "cooling_types": "ONAN",
+    "plants": "8,000 sq m factory in the Erbil Industrial Zone (Timar, Makhmour Street), Erbil, Kurdistan Region of Iraq",
+    "founded_year": "2019",
+    "short_description": "Distribution transformer manufacturer founded in 2019 in the Erbil Industrial Zone, Kurdistan Region of Iraq. Its 8,000 sq m factory builds ONAN distribution transformers rated 11/0.4 kV, 50 Hz, from 25 kVA to 3,150 kVA, for utilities, industrial plants and commercial projects across Iraq."
+  },
+  "general-company-for-communications-equipment-and-power": {
+    "product_types": "Distribution transformers (250, 400, 630 and 1,000 kVA) from a transformer assembly plant covering winding, mechanical work, oil filling, accessory fitting, painting and ovens, with initial and final testing at its own electronic test station",
+    "kva_range": "250-1,000 kVA",
+    "plants": "Distribution transformer assembly plant at the Salah al-Din factory (2,500 sq m building, capacity 3,000 transformers a year); other factories: Al-Kindi and Al-Hadhar",
+    "founded_year": "2015",
+    "short_description": "Iraqi state-owned company under the Ministry of Industry and Minerals, formed in 2015 by merging earlier companies. Its Salah al-Din factory has a distribution transformer assembly plant with a capacity of 3,000 units a year, building 250, 400, 630 and 1,000 kVA units with in-house winding, oil filling and testing. It also makes electricity poles, LED street lighting and smart meters."
+  },
+  "matelec-sal": {
+    "city": "Amchit, Jbeil",
+    "product_types": "Oil-immersed distribution transformers 50-3,150 kVA up to 36 kV; power transformers 5-125 MVA up to 245 kV; MV switchgear and LV switchboards; substation EPC",
+    "kva_range": "50 kVA-125 MVA",
+    "max_voltage_kv": "245",
+    "standards": "IEC 60076",
+    "certifications": "ISO 9001; ISO 14001; ISO 45001",
+    "plants": "Main factory and head office, Ghorfine Main Road, Amchit, Jbeil, Lebanon; group factories in Egypt (International Transformers Matelec, 10th of Ramadan City), Jordan (ELICO, Amman), Algeria (EDIEL) and France (Transfo Matelec, Redon); annual transformer capacity stated as 10,000 MVA",
+    "founded_year": "1974",
+    "short_description": "Lebanese maker of oil-immersed distribution transformers (50-3,150 kVA, up to 36 kV) and power transformers (5-125 MVA, up to 245 kV) built to IEC 60076, with its main factory in Amchit, Jbeil. Founded in 1974, the group also runs transformer plants in Egypt, Jordan, Algeria and France and states an annual capacity of 10,000 MVA."
+  },
+  "elico-matelec-group": {
+    "city": "Amman",
+    "product_types": "Distribution transformers and packaged distribution substations; in-house transformer core production line (opened July 2025)",
+    "plants": "Factory in Jordan with a transformer core production line inaugurated in July 2025",
+    "short_description": "Electrical Equipment Industries Company (ELICO), the Jordanian sister company of Matelec, based in Amman. It makes distribution transformers and in July 2025 opened an in-house transformer core production line, growing its team from 45 to 75 staff."
+  },
+  "matelec-egypt": {
+    "city": "10th of Ramadan City",
+    "plants": "Factory in 10th of Ramadan City, Sharqia",
+    "short_description": "Egyptian transformer plant of the Matelec group, trading as International Transformers Matelec (ITM) in 10th of Ramadan City."
+  },
+  "egytrafo-group": {
+    "product_types": "Oil-immersed transformers 25 kVA to 20 MVA; cast-resin dry-type transformers up to 8 MVA; isolation transformers; automatic voltage regulators with on-load tap changer (up to 500 A); in-house transformer test laboratory (EGLTT)",
+    "kva_range": "25 kVA-20 MVA",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; KEMA certifications (oil and dry type); EGAC accreditation to ISO/IEC 17025:2017 for its transformer test laboratory (some power transformer tests)",
+    "founded_year": "1979",
+    "short_description": "Egyptian maker of oil-immersed transformers from 25 kVA to 20 MVA and cast-resin dry-type transformers up to 8 MVA, plus isolation transformers and automatic voltage regulators. The group traces its business to 1979, holds ISO 9001:2015 and ISO 14001:2015, and runs a transformer test laboratory accredited by EGAC to ISO/IEC 17025:2017 for some power transformer tests."
+  },
+  "arab-transformers-co-arabtrans": {
+    "product_types": "Oil-immersed distribution transformers 100-4,000 kVA (10.5, 11 and 22 kV to 0.4 kV); dry-type transformers 500-3,000 kVA (11 and 22 kV); 22 kV auto transformers (voltage regulators) with on-load tap changer, 100-400 A",
+    "kva_range": "100-4,000 kVA",
+    "max_voltage_kv": "22",
+    "short_description": "Egyptian distribution transformer maker offering oil-immersed units from 100 kVA to 4,000 kVA at 10.5, 11 and 22 kV, dry-type units from 500 kVA to 3,000 kVA, and 22 kV auto transformers with on-load tap changers rated 100-400 A."
+  },
+  "elmaco-el-nasr-transformers": {
+    "product_types": "Power transformers up to 40 MVA and 66 kV; distribution transformers up to 5 MVA and 33 kV; MV load-break switches 200-630 A at 11 and 22 kV; welding transformers up to 400 A; dry-type transformers (new line); transformer repair",
+    "kva_range": "up to 40 MVA",
+    "max_voltage_kv": "66",
+    "plants": "Badr City factory",
+    "short_description": "Egyptian state-sector maker of power transformers up to 40 MVA and 66 kV and distribution transformers up to 5 MVA and 33 kV, with a factory in Badr City. It also builds MV load-break switches, welding transformers and a newer dry-type line, and repairs distribution and power transformers."
+  },
+  "elsewedy-electric-algeria": {
+    "city": "Ain Defla",
+    "product_types": "Distribution transformers; oil-immersed transformers; dry-type transformers; special transformers made to client specification",
+    "plants": "Algerian transformer factory operating since 2012, capacity 3,000 transformers a year; cable factory in Ain Defla since 2008",
+    "short_description": "Algerian subsidiary of the Elsewedy Electric group. Its Algerian transformer factory has operated since 2012 with a capacity of 3,000 transformers a year, making distribution, oil-immersed, dry-type and special transformers; the group also runs a cable plant in Ain Defla."
+  },
+  "iran-transfo-group-zanjan-rey-zangan-kooshkan": {
+    "product_types": "Power and distribution transformers"
+  },
+  "ardan-transformers": {
+    "city": "Nof HaGalil (Tziporit Industrial Zone)",
+    "product_types": "Oil-immersed distribution transformers; cast-resin dry-type transformers; small power transformers up to 15 MVA; special transformers (phase-shifting, earthing transformers, Petersen coils); transformer service",
+    "kva_range": "up to 15 MVA",
+    "max_voltage_kv": "36",
+    "short_description": "Israeli transformer maker in the Tziporit Industrial Zone, Nof HaGalil, part of the Nisko Ardan group. It builds distribution, cast-resin and small power transformers up to 15 MVA and 36 kV, plus special units such as phase-shifting and earthing transformers and Petersen coils."
+  },
+  "hitachi-energy-transformers-sae": {
+    "product_types": "Transformer manufacturing facility in Egypt (local production)",
+    "short_description": "Egyptian transformer manufacturing arm of Hitachi Energy, which has a local office in New Cairo and a transformer manufacturing facility in Egypt."
+  },
+  "met-maghreb-electro-technique": {
+    "city": "Casablanca",
+    "product_types": "Oil-immersed distribution transformers (pole-mounted 50-160 kVA; ground-mounted 50-3,150 kVA, hermetic or breathing); power transformers 5-25 MVA up to 90 kV; on-load tap-changer units 50-5,000 kVA; special transformers; MV switchgear and prefabricated substations",
+    "kva_range": "50 kVA-25 MVA",
+    "max_voltage_kv": "90",
+    "plants": "Two plants in the Ain Sebaa industrial zone, Casablanca: MET (MV switchgear and prefabricated substations) and its subsidiary BELTRANSFO (transformers, with in-house winding shop)",
+    "founded_year": "1976",
+    "short_description": "Moroccan maker of MV equipment founded in 1976 in Casablanca. Through its transformer subsidiary BELTRANSFO (set up in 1989) it builds distribution transformers from 50 kVA to 3,150 kVA and power transformers from 5 MVA to 25 MVA up to 90 kV, plus on-load tap-changer and special units, at two plants in the Ain Sebaa industrial zone."
+  },
+  "nexans-maroc": {
+    "product_types": "Oil-immersed distribution transformers 25-3,150 kVA up to 36 kV (pole-mounted and ground-mounted); NOVARE power transformers up to 55 MVA and 123 kV; cast-resin dry-type transformers; transformer repair on site and in factory",
+    "kva_range": "25 kVA-55 MVA",
+    "max_voltage_kv": "123",
+    "standards": "IEC 60076; NM 60076",
+    "certifications": "ISO 9001",
+    "plants": "Transformer plant of 5,200 sq m with 50-tonne lifting capacity and in-house test platform (temperature-rise and type tests to IEC 60076)",
+    "founded_year": "1956",
+    "short_description": "Moroccan arm of the Nexans group that has built transformers since 1956. It makes oil-immersed distribution transformers from 25 kVA to 3,150 kVA up to 36 kV, NOVARE power transformers up to 55 MVA and 123 kV and cast-resin units, in a 5,200 sq m plant with in-house type testing to IEC 60076."
+  },
+  "ars-transformer-manufacturing-company": {
+    "city": "Kabul",
+    "product_types": "Oil-immersed distribution and power transformers (conservator and hermetically sealed), 25-2,500 kVA, HV 6-36 kV, LV 400/231 V, 50 Hz, copper windings; transformer repair; oil treatment and filtration; routine tests in house",
+    "kva_range": "25-2,500 kVA",
+    "max_voltage_kv": "36",
+    "standards": "IEC; TS (Turkish standards)",
+    "certifications": "ISO 9001:2015; ISO 45001:2018 (as stated by the company)",
+    "plants": "About 3,500 sq m office and factory in the Industrial Town, Kabul",
+    "founded_year": "2016",
+    "short_description": "Afghan maker of oil-immersed distribution transformers from 25 kVA to 2,500 kVA with HV ratings of 6-36 kV, founded in 2016 and based in the Kabul industrial town. Its 3,500 sq m plant also repairs transformers and treats transformer oil, and carries out routine tests to IEC."
+  },
+  "pel-pak-elektron": {
+    "city": "Lahore",
+    "product_types": "Power transformers (division set up in 2005; built units of 31/40 MVA, 20/26 MVA and 10/13 MVA up to 132 kV, with motorised on-load tap changers); oil-immersed core-type distribution transformers (pole and pad mounted, corrugated, radiator or tubular tanks, foil winding); cast-resin dry-type transformers up to 36 kV and 5 MVA (with a Spanish technology partner); auto, furnace and welding transformers; instrument transformers; MV switchgear; energy meters; substation EPC",
+    "kva_range": "Power transformers up to 31/40 MVA; cast-resin dry-type up to 5 MVA",
+    "max_voltage_kv": "132",
+    "standards": "IEC (stated for distribution transformers and tap changers)",
+    "plants": "Unit I: 14-km Ferozepur Road, Lahore (main offices and factory); Unit II: 34-km Ferozepur Road, Lahore",
+    "founded_year": "1956",
+    "short_description": "Listed Pakistani electrical engineering group founded in 1956 in Lahore, with a power division alongside its home-appliance business. It builds power transformers up to 132 kV (units of 31/40, 20/26 and 10/13 MVA), oil-immersed distribution transformers up to 33 kV, cast-resin dry-type transformers up to 36 kV and 5 MVA, and auto, furnace and welding transformers. It also makes switchgear, energy meters and instrument transformers and builds substations as an EPC contractor."
+  },
+  "albario-engineering-grit": {
+    "city": "Lahore",
+    "product_types": "Oil-immersed distribution transformers, pole-mounted and pad-mounted, step-up and step-down, single- and three-phase; furnace, welding and power transformers; free-breathing (conservator) and hermetically sealed tanks; MV switchgear up to 17.5 kV, ring main units and LV panels",
+    "kva_range": "Up to 5,000 kVA",
+    "max_voltage_kv": "33",
+    "cooling_types": "ONAN",
+    "standards": "WAPDA DDS-84:2011; WAPDA DDS-71:2007; IEC 60076; K-Electric K/R&D/DT/28; VDE 532; BS 171",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; in-house transformer test laboratory accredited to ISO/IEC 17025:2017 by the Pakistan National Accreditation Council (PNAC)",
+    "plants": "Lahore factory: 32,000 sq ft covered area, annual capacity 300 MVA, with an in-house test laboratory",
+    "short_description": "Lahore maker of oil-immersed distribution transformers and part of the Albario engineering group. It builds pole- and pad-mounted units up to 5,000 kVA with 11 to 33 kV primaries, ONAN cooled, to WAPDA, K-Electric and IEC 60076 specifications, plus furnace and welding transformers and MV/LV switchgear. The factory has 300 MVA a year of capacity and a PNAC-accredited in-house test lab, and the company is a registered NTDC manufacturer."
+  },
+  "pan-power-international": {
+    "city": "Lahore",
+    "product_types": "Oil-immersed distribution transformers: pole-mounted, pad-mounted (100-1,000 kVA), conservator-type and sealed-tank; 33 kV transformers from 50 to 630 kVA; furnace and special transformers up to 5,000 kVA; air- and oil-cooled welding transformers; supplies WAPDA distribution companies, K-Electric, AJK and private buyers",
+    "kva_range": "10-7,000 kVA",
+    "max_voltage_kv": "33",
+    "plants": "Multan Road plant, 11-Km Syed Arshad Ali Road, Lahore: 4-acre site, 120,000 sq ft covered, four production lines, in-house test facilities; stated capacity 10,000 distribution transformers a year",
+    "founded_year": "2007",
+    "short_description": "Lahore transformer maker that went into operation in 2007 and is pre-qualified and registered with WAPDA. It builds pole-mounted, pad-mounted, conservator and sealed-tank distribution transformers from 10 to 7,000 kVA, 33 kV units from 50 to 630 kVA, and furnace, special and welding transformers. The 4-acre Multan Road plant has four production lines and a stated capacity of 10,000 distribution transformers a year."
+  },
+  "trafo-link": {
+    "city": "Lahore",
+    "product_types": "Oil-immersed and dry-type distribution transformers up to 2,500 kVA and 33 kV (pole- and pad-mounted); medium power transformers 2.5-25 MVA with on-load or off-load tap changers; furnace transformers for steel mills; MV switchgear 3.3-36 kV; LV switchgear; packaged substations; solar skids; transformer field and factory repair and maintenance",
+    "kva_range": "Distribution up to 2,500 kVA; medium power 2.5-25 MVA",
+    "max_voltage_kv": "33",
+    "standards": "IEC; IEEE; local standards (as stated)",
+    "plants": "Kahna Kacha Road, Industrial Area, Lahore",
+    "founded_year": "2003",
+    "short_description": "Lahore transformer maker established in 2003. It builds oil-immersed and dry-type distribution transformers up to 2,500 kVA and 33 kV, medium power transformers from 2.5 to 25 MVA, and furnace transformers for steel mills, along with MV and LV switchgear, packaged substations and solar skids. An engineering services division does field and factory transformer repair, condition assessment and maintenance."
+  },
+  "metelx-technologies": {
+    "city": "Lahore",
+    "product_types": "Medium-voltage current and potential (voltage) transformers up to 33 kV for metering, protection and special protection, indoor and outdoor; low-voltage current transformers; epoxy insulators and bushings; custom electrical components",
+    "max_voltage_kv": "33",
+    "standards": "WAPDA/NTDC; KE; BS; IEC; DIN",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018",
+    "plants": "Manufacturing facility: Rana Nisar Ahmad Road, 1-km Bhuptian Chowk, Defence Road, off Raiwind Road, Lahore",
+    "founded_year": "2006",
+    "short_description": "Lahore maker of instrument transformers, established in 2006. It builds medium-voltage current and potential transformers up to 33 kV for metering and protection, indoor and outdoor, low-voltage CTs, and epoxy insulators and bushings, to WAPDA/NTDC, KE, BS, IEC and DIN standards. The company holds ISO 9001, ISO 14001 and ISO 45001 certificates."
+  },
+  "mega-transformers-pvt-ltd": {
+    "city": "Lahore",
+    "product_types": "Oil-immersed distribution transformers 25-2,500 kVA up to 11/33 kV (pole- and pad-mounted); power transformers 10 kVA-20 MVA up to 33 kV; furnace, auto and special-purpose transformers",
+    "kva_range": "Distribution 25-2,500 kVA; power up to 20 MVA",
+    "max_voltage_kv": "33",
+    "certifications": "ISO 9001:2015; ISO 14001:2015",
+    "plants": "Factory: 4 km Main Manga Raiwind Road, Talab Sarai, Lahore; head office on New Airport Road, Lahore Cantt",
+    "short_description": "Lahore maker of oil-filled transformers in the 11-33 kV class. It builds pole- and pad-mounted distribution transformers from 25 to 2,500 kVA and power transformers up to 20 MVA and 33 kV, plus furnace, auto and special-purpose units, at a factory on Manga Raiwind Road. It holds ISO 9001:2015 and ISO 14001:2015 certificates and lists registrations with the national grid company (NGC) and the Lahore distribution company."
+  },
+  "zgl-private-limited": {
+    "city": "Faisalabad",
+    "product_types": "Distribution transformers (pole- and pad-mounted); power transformers; auto transformers; three- and single-phase AVRs; furnace transformers; dry-type transformers; special-purpose transformers; MV and LV switchgear; electrical inspection and testing services",
+    "standards": "WAPDA; IEC; customer specifications",
+    "plants": "15 km Sheikhupura Road, Faisalabad",
+    "founded_year": "1995",
+    "short_description": "Faisalabad maker of transformers and switchgear, in business since 1995. It builds pole- and pad-mounted distribution transformers, power, auto, furnace, dry-type and special-purpose transformers, and voltage regulators, to WAPDA, IEC or customer specifications. It also makes MV and LV switchgear and offers electrical installation, inspection and testing."
+  },
+  "skypower-pvt-ltd": {
+    "city": "Lahore",
+    "product_types": "Oil-immersed pole-mounted and pad-mounted distribution transformers (type tested and approved by the NTDC Standards & Specifications Department); dry-type transformers; isolation transformers; LV and MV current and potential transformers for metering and protection; switchgear and meter boxes",
+    "standards": "IEC 60076 and NTDC specifications (distribution transformers); IEC, BS, IS, NTDC/WAPDA and DIN (instrument transformers)",
+    "plants": "Factory: Plot 4536, Race Course Road, Halloki, Lahore",
+    "short_description": "Lahore maker of distribution and instrument transformers, part of Creative Group. It builds oil-immersed pole- and pad-mounted distribution transformers to IEC 60076 that the national transmission company has type tested and approved, plus dry-type and isolation transformers and LV and MV current and potential transformers. Its factory is in Halloki, Lahore."
+  },
+  "andina-t-c": {
+    "city": "Bogotá",
+    "product_types": "Oil-immersed and dry-type distribution transformers (11.4/13.2 kV); pad-mounted transformers; protection cells",
+    "kva_range": "up to 1,600 kVA",
+    "max_voltage_kv": "13.2",
+    "short_description": "Bogotá maker of oil-immersed and dry-type distribution transformers for 11.4 and 13.2 kV networks, plus pad-mounted units up to 1,000 kVA and medium-voltage protection cells."
+  },
+  "artrans": {
+    "city": "Mendoza (plants in Luján de Cuyo and Mayor Drummond)",
+    "product_types": "Power transformers up to 100 MVA with on-load tap changers; distribution transformers up to 2,500 kVA; neutral reactors",
+    "kva_range": "up to 100,000 kVA",
+    "max_voltage_kv": "138",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001",
+    "plants": "Luján de Cuyo (Acceso Sur, 10,000 m²); Mayor Drummond (5,000 m²)",
+    "export_markets": "Iraq; Egypt",
+    "founded_year": "1982",
+    "short_description": "Mendoza transformer maker, operating since 1982, building power transformers up to 100 MVA and 138 kV with on-load tap changers and distribution units up to 2,500 kVA. It runs two plants in Luján de Cuyo and Mayor Drummond and exports, including to Iraq and Egypt."
+  },
+  "blutrafos": {
+    "city": "Blumenau, SC",
+    "standards": "ABNT NBR 5356; IEC",
+    "short_description": "Blumenau transformer maker producing to ABNT and IEC standards, with an in-house high-voltage laboratory (applied voltage up to 400 kV, lightning impulse up to the 245 kV class) and a rental fleet.",
+    "careers_url": "https://blutrafos.com.br/carreira/"
+  },
+  "cadetra": {
+    "city": "Barcelona, Anzoátegui",
+    "product_types": "Oil-immersed distribution transformers up to 5 MVA (36 kV), including pad-mounted; power transformers up to 20 MVA (69 kV); reconstruction and maintenance",
+    "kva_range": "up to 20,000 kVA",
+    "max_voltage_kv": "69",
+    "founded_year": "2006",
+    "short_description": "Barcelona (Anzoátegui) transformer maker active since 2006, building oil-immersed distribution transformers up to 5 MVA and 36 kV, including pad-mounted units, and power transformers up to 20 MVA and 69 kV. It also rebuilds and maintains transformers."
+  },
+  "comtrafo": {
+    "city": "Cornélio Procópio, PR",
+    "certifications": "ISO 9001; ISO 14001; UL certification",
+    "plants": "Distribution and dry-type plant (Parque Industrial I, Cornélio Procópio); silicon-steel cutting plant (BR 369 Km 95, Cornélio Procópio)",
+    "founded_year": "1994",
+    "short_description": "Paraná transformer maker producing distribution and power transformers since 1994 for Brazilian and export markets, with plants in Cornélio Procópio. It also builds solar skids and mobile substations and refurbishes power transformers. Certified to ISO 9001 and ISO 14001.",
+    "careers_url": "https://www.comtrafo.com.br/vagas"
+  },
+  "corpoteca-teca": {
+    "city": "Ciudad Ojeda, Zulia",
+    "product_types": "Single- and three-phase pole-mounted and pad-mounted distribution transformers",
+    "plants": "Parque Industrial Ciudad Ojeda, Zulia",
+    "short_description": "Zulia maker of the TECA brand of single- and three-phase distribution transformers, including pole-mounted and pad-mounted units, built at its plant in the Ciudad Ojeda industrial park."
+  },
+  "ecuatran-s-a-transformadores-ecuatorianos": {
+    "city": "Ambato, Tungurahua",
+    "product_types": "Conventional, self-protected, dual-voltage, pad-mounted, submersible and dry-type distribution transformers",
+    "kva_range": "3–2,500 kVA",
+    "max_voltage_kv": "36",
+    "standards": "IEEE C57",
+    "certifications": "ISO/IEC 17025 (high-voltage laboratory)",
+    "short_description": "Ambato maker of single- and three-phase distribution transformers from 3 kVA up to 2,500 kVA in the 36 kV class (BIL up to 200 kV): conventional, self-protected, dual-voltage, pad-mounted, submersible and dry-type units built to IEEE C57. Its high-voltage laboratory is ISO/IEC 17025 accredited.",
+    "careers_url": "https://www.ecuatran.com/trabaja-con-nosotros/"
+  },
+  "eis-energy": {
+    "city": "Funza, Cundinamarca",
+    "product_types": "Oil-immersed distribution and medium-power transformers; class H dry-type transformers; pad-mounted transformers; industrial motor services",
+    "kva_range": "up to 10,000 kVA",
+    "max_voltage_kv": "34.5",
+    "standards": "NTC 818; NTC 819; NTC 3445; ANSI/IEEE C57",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018 (BVQI); RETIE",
+    "short_description": "Funza (Cundinamarca) maker of oil-immersed and class H dry-type distribution and medium-power transformers up to 10 MVA and 34.5 kV, built to NTC and ANSI/IEEE C57 standards. Certified to ISO 9001, ISO 14001, ISO 45001 and RETIE."
+  },
+  "faraday": {
+    "city": "Quilmes, Buenos Aires",
+    "product_types": "Power transformers for 132 kV (10–150 MVA), 220 kV (30–315 MVA) and 500 kV (150–900 MVA)",
+    "kva_range": "10–900 MVA",
+    "max_voltage_kv": "500",
+    "certifications": "ISO 9001:2015",
+    "plants": "Quilmes, Buenos Aires",
+    "founded_year": "1958",
+    "short_description": "Argentine power-transformer maker active since 1958, building high and extra-high-voltage units up to 500 kV and 900 MVA at its plant in Quilmes, Buenos Aires, with its own test laboratory. ISO 9001:2015 certified."
+  },
+  "fohama-electromecanica": {
+    "city": "Buenos Aires (CABA)",
+    "product_types": "Distribution transformers 63–2,500 kVA; power transformers 2.5–40 MVA; cast-resin dry-type transformers 100 kVA–5 MVA (36 kV); reactors; oil-field transformers",
+    "kva_range": "63 kVA–40 MVA",
+    "max_voltage_kv": "132",
+    "standards": "IEC 60076; IRAM 2250; IRAM 2276",
+    "certifications": "ISO 9001:2015; ISO 14001; ISO 45001",
+    "founded_year": "1970",
+    "short_description": "Buenos Aires transformer maker founded in 1970, building distribution transformers from 63 to 2,500 kVA, power transformers from 2.5 to 40 MVA up to 132 kV, cast-resin dry-type units up to 5 MVA, and reactors. Built to IEC 60076 and IRAM standards and certified to ISO 9001, ISO 14001 and ISO 45001.",
+    "careers_url": "https://fohama.com.ar/trabajar-en-fohama"
+  },
+  "imem-transformadores": {
+    "city": "Apaseo el Grande, Guanajuato",
+    "product_types": "Single- and three-phase distribution transformers (50/60 Hz)",
+    "kva_range": "up to 3,000 kVA",
+    "standards": "NMX-J-116-ANCE; NMX-J-285-ANCE; NMX-J-169-ANCE",
+    "certifications": "ISO 9001:2015",
+    "export_markets": "Middle East; USA; Panama; Guatemala; Honduras; Dominican Republic",
+    "short_description": "Guanajuato maker of single- and three-phase distribution transformers up to 3,000 kVA, built to NMX-J ANCE standards with more than 50 years of experience. ISO 9001:2015 certified, it exports to the Middle East, the United States and Central America and the Caribbean."
+  },
+  "inatra": {
+    "city": "Guayaquil (Km 10.5 vía a Daule)",
+    "product_types": "Conventional, semi-protected, self-protected (CSP) and dual-voltage single-phase distribution transformers; three-phase distribution, pad-mounted and medium-power transformers",
+    "kva_range": "3–333 kVA (single-phase)",
+    "max_voltage_kv": "34.5",
+    "standards": "NTE INEN 2120; IEC 60076; IEEE C57",
+    "plants": "Guayaquil plant, Km 10.5 vía a Daule",
+    "founded_year": "1974",
+    "short_description": "Guayaquil maker of distribution and medium-power transformers since 1974, including conventional, self-protected and pad-mounted units up to 34.5 kV built to NTE INEN 2120, IEC 60076 and IEEE C57.",
+    "careers_url": "https://inatra.com/bolsatrabajo/"
+  },
+  "inelpa-transformadores": {
+    "city": "Rafaela, Santa Fe",
+    "product_types": "Single-wire earth-return (MRT) rural transformers 5–40 kVA; oil-immersed distribution transformers (expansion-tank and hermetic); dry-type transformers in 17.5, 24 and 36 kV classes",
+    "max_voltage_kv": "36",
+    "standards": "IRAM 2269; IRAM 2250",
+    "short_description": "Rafaela (Santa Fe) transformer maker with more than 35 years of experience, building rural single-wire (MRT) transformers, oil-immersed distribution transformers and dry-type units in the 17.5, 24 and 36 kV classes to IRAM 2250 and 2269.",
+    "careers_url": "https://www.inelpa.com.ar/unite-equipo/"
+  },
+  "itaipu-transformadores": {
+    "city": "Itápolis, SP",
+    "certifications": "ISO 9001; ISO 14001; ISO 45001",
+    "founded_year": "1975",
+    "short_description": "Brazilian distribution and power transformer maker founded in 1975, now producing at its factory in Itápolis (SP) for major Brazilian utilities. Certified to ISO 9001, ISO 14001 and ISO 45001."
+  },
+  "itb-transformadores": {
+    "city": "Birigui, SP",
+    "product_types": "Oil-immersed distribution transformers; cast-resin dry-type transformers 150–3,000 kVA; voltage regulators",
+    "kva_range": "5–3,000 kVA",
+    "max_voltage_kv": "36.2",
+    "certifications": "ISO 9001; ISO 14001; ISO 45001",
+    "founded_year": "1974",
+    "short_description": "Birigui (SP) maker of distribution transformers from 5 to 3,000 kVA, cast-resin dry-type units up to 36.2 kV and voltage regulators. Founded in 1974, it is certified to ISO 9001, ISO 14001 and ISO 45001.",
+    "careers_url": "https://itb.ind.br/trabalhe-conosco"
+  },
+  "itel-transformadores": {
+    "city": "Uberlândia, MG",
+    "product_types": "Three-phase distribution transformers 75–300 kVA; medium-power transformers from 500 kVA; autotransformers",
+    "max_voltage_kv": "36.2",
+    "standards": "NBR 5356; NBR 5440; NBR 12454",
+    "short_description": "Uberlândia (MG) maker of three-phase distribution transformers, medium-power transformers and autotransformers with primary voltages of 15, 25 and 36.2 kV, built to ABNT NBR 5356 and NBR 5440."
+  },
+  "jund-trafo": {
+    "city": "Jundiaí, SP",
+    "product_types": "Single- and three-phase dry-type transformers, low and medium voltage",
+    "max_voltage_kv": "36.2",
+    "cooling_types": "AN",
+    "standards": "ABNT NBR 5356; IEC 60076",
+    "short_description": "Jundiaí (SP) maker of single- and three-phase dry-type transformers for low and medium voltage up to the 36.2 kV class, built to ABNT NBR 5356 and IEC."
+  },
+  "magnetron": {
+    "city": "Pereira, Risaralda",
+    "certifications": "ISO 9001; ISO 14001; ISO 45001",
+    "plants": "Assembly plant, Km 9 vía Pereira–Cartago; metalworking plant, Pereira",
+    "short_description": "Pereira transformer maker with more than 50 years of experience, operating an assembly plant on the Pereira–Cartago road and a separate metalworking plant. Certified to ISO 9001, ISO 14001 and ISO 45001."
+  },
+  "magnus-transformadores": {
+    "city": "Itupeva, SP",
+    "product_types": "Low-voltage dry-type transformers and autotransformers (0.6/1.2 kV insulation class)",
+    "kva_range": "0.1–1,000 kVA",
+    "max_voltage_kv": "1.2",
+    "standards": "ABNT NBR 5356",
+    "certifications": "ISO 9001",
+    "short_description": "Itupeva (SP) maker of low-voltage dry-type transformers and autotransformers from 100 VA to 1,000 kVA in the 0.6 and 1.2 kV classes, routine-tested to ABNT NBR 5356 with more than 20 years of experience."
+  },
+  "mf-transformadores": {
+    "city": "Buenos Aires",
+    "product_types": "Distribution transformers 25–2,500 kVA; oil-field transformers; rural transformers",
+    "kva_range": "25–2,500 kVA",
+    "max_voltage_kv": "33",
+    "standards": "IRAM 2250",
+    "short_description": "Argentine maker of distribution transformers from 25 to 2,500 kVA for 33 kV to 380 V networks, plus oil-field and small rural units, built to IRAM 2250."
+  },
+  "moretran": {
+    "city": "Guayaquil (Parque Industrial Pascuales)",
+    "product_types": "Single- and three-phase distribution transformers; pad-mounted and dry-type transformers; power transformers up to 20 MVA",
+    "kva_range": "5 kVA–20 MVA",
+    "max_voltage_kv": "69",
+    "standards": "NTE INEN 2120; NTE INEN 2683; NTE INEN 2684",
+    "certifications": "ISO 9001:2015",
+    "founded_year": "1973",
+    "short_description": "Guayaquil maker of distribution and power transformers since 1973, producing units from 5 kVA to 20 MVA up to 69 kV, including pad-mounted and dry-type designs, with INEN conformity marks and ISO 9001:2015 certification.",
+    "careers_url": "https://www.moretran.ec/trabaje-con-nosotros/"
+  },
+  "prominsa": {
+    "city": "Santo Domingo",
+    "product_types": "Single-phase pole-mounted (1–833 kVA), three-phase pole-mounted (30–150 kVA) and single-phase pad-mounted (10–250 kVA) distribution transformers; installation, maintenance and repair",
+    "kva_range": "1–833 kVA",
+    "founded_year": "1996",
+    "short_description": "Dominican company founded in 1996 that makes, imports, rebuilds and maintains transformers, including single- and three-phase distribution units (conventional, self-protected, step-up and step-down): pole-mounted up to 833 kVA and pad-mounted up to 250 kVA."
+  },
+  "rvr-transformadores": {
+    "city": "Quito",
+    "product_types": "Power transformers up to 15 MVA; industrial and generator step-up transformers; repair and field services",
+    "kva_range": "up to 15,000 kVA",
+    "max_voltage_kv": "69",
+    "standards": "IEEE C57; IEC 60076",
+    "certifications": "ISO 9001:2015; ISO 45001",
+    "short_description": "Quito transformer maker with more than 30 years of experience, building power transformers up to 15 MVA and 69 kV to IEEE C57 and IEC 60076, plus workshop repair and field services. Certified to ISO 9001:2015 and ISO 45001."
+  },
+  "servelec": {
+    "city": "Córdoba",
+    "product_types": "Oil-immersed rural and distribution transformers 5–1,000 kVA",
+    "kva_range": "5–1,000 kVA",
+    "standards": "IRAM; IEC",
+    "certifications": "ISO 9001",
+    "founded_year": "1983",
+    "short_description": "Córdoba transformer maker founded in 1983, building oil-immersed rural and distribution transformers from 5 to 1,000 kVA to IRAM and IEC standards, with ISO 9001 certification since 2001."
+  },
+  "tadeo-czerweny": {
+    "city": "Gálvez, Santa Fe",
+    "certifications": "ISO 14001",
+    "plants": "Industrial plant, Bv. Argentino 160, Gálvez, Santa Fe",
+    "short_description": "Argentine power and distribution transformer maker based in Gálvez, Santa Fe, where it runs its industrial plant. Its environmental management system is ISO 14001 certified.",
+    "careers_url": "https://www.tadeoczerweny.com/trabaja-con-nosotros"
+  },
+  "tecnoelectro": {
+    "city": "Carrodilla, Mendoza",
+    "product_types": "Distribution, rural, oil-field and special transformers; repair and maintenance",
+    "kva_range": "up to 10,000 kVA",
+    "standards": "IRAM 2250; IRAM 2269",
+    "short_description": "Argentine maker of distribution, rural, oil-field and custom transformers up to 10,000 kVA built to IRAM 2250 and IRAM 2269, also offering repair and maintenance in its factory and on site."
+  },
+  "trafomen": {
+    "city": "Maipú, Mendoza",
+    "product_types": "Manufacture and repair of distribution transformers",
+    "kva_range": "16–2,500 kVA",
+    "short_description": "Mendoza company that makes and repairs transformers from 16 to 2,500 kVA at its industrial site in Maipú, with dielectric testing equipment."
+  },
+  "transformadores-ch": {
+    "city": "Colina, Santiago Metropolitan Region",
+    "product_types": "Medium-voltage distribution transformers up to 33 kV; substations; transformer and autotransformer repair (up to 15,000 kVA, 36 kV)",
+    "max_voltage_kv": "33",
+    "certifications": "ISO 9001:2015; ISO 45001:2018",
+    "short_description": "Chilean maker of medium-voltage distribution transformers up to 33 kV and substations, with more than 45 years of experience. It also repairs transformers and autotransformers up to 15 MVA. Certified to ISO 9001 and ISO 45001.",
+    "careers_url": "https://www.transformadores.cl/trabaje-con-nosotros/"
+  },
+  "transformadores-rte": {
+    "city": "Zapopan, Jalisco",
+    "product_types": "Pole-mounted, pad-mounted, dry-type and submersible distribution transformers",
+    "kva_range": "3–3,000 kVA",
+    "max_voltage_kv": "34.5",
+    "standards": "NOM-002-SEDE; NMX-J-116-ANCE; NMX-J-123-ANCE; NMX-J-169-ANCE; NMX-J-285-ANCE",
+    "certifications": "ema-accredited test laboratory (since 2002, NMX-EC-17025)",
+    "short_description": "Zapopan (Jalisco) maker of pole-mounted, pad-mounted, dry-type and submersible distribution transformers from 3 to 3,000 kVA for 13.2, 23 and 34.5 kV, built to NOM and NMX-J standards. Its test laboratory has been ema-accredited since 2002."
+  },
+  "transformadores-tj": {
+    "city": "Tlajomulco de Zúñiga, Jalisco",
+    "product_types": "Pole-mounted, pad-mounted and substation-type distribution transformers",
+    "kva_range": "25–5,000 kVA",
+    "max_voltage_kv": "34.5",
+    "standards": "CFE K0000; NMX-J-285-ANCE; NMX-J-287-ANCE",
+    "certifications": "ISO 9001:2015",
+    "short_description": "Jalisco maker of distribution transformers from 25 to 5,000 kVA up to 34.5 kV, built to CFE K0000 and NMX-J standards, celebrating 50 years in business. ISO 9001:2015 certified."
+  },
+  "transformadores-tusan-cge": {
+    "city": "Estación Central, Santiago",
+    "product_types": "Distribution transformers up to 500 kVA (15 and 23 kV classes); power transformers and autotransformers (references up to 17,000 kVA, 66 kV); rectifier transformers; current transformers; in-plant repair and testing",
+    "max_voltage_kv": "66",
+    "short_description": "Chilean transformer maker building distribution transformers up to 500 kVA and 34.5 kV, with stock in the 15 and 23 kV classes, plus custom power, step-up and rectifier transformers (references up to 17 MVA and 66 kV). It also repairs and tests transformers in its plant."
+  },
+  "tte-tubos-trans-electric": {
+    "city": "Córdoba",
+    "product_types": "Step-up and step-down power transformers up to 250 MVA; autotransformers up to 200 MVA; distribution transformers; neutral grounding transformers and reactors",
+    "kva_range": "up to 250 MVA",
+    "max_voltage_kv": "245",
+    "standards": "IEC 60076; IEEE C57; IRAM 2099",
+    "short_description": "Córdoba maker of power and distribution transformers with more than 60 years of history, building step-up and step-down units up to 250 MVA and autotransformers up to 200 MVA, all up to 245 kV, to IEC 60076 and IEEE C57. It also supplies export markets."
+  },
+  "voltage-transformadores": {
+    "city": "Cajamar, SP",
+    "product_types": "Low-voltage dry-type transformers 3–1,000 kVA",
+    "kva_range": "3–1,000 kVA",
+    "max_voltage_kv": "1.2",
+    "standards": "ABNT NBR 5356-11",
+    "short_description": "Cajamar (SP) maker of low-voltage dry-type transformers from 3 to 1,000 kVA with 1.2 kV insulation, built to ABNT NBR 5356-11."
+  },
+  "wise-transformadores": {
+    "city": "Jaraguá do Sul, SC",
+    "product_types": "Low-voltage dry-type single- and three-phase transformers, autotransformers and reactors",
+    "kva_range": "20 VA–1,000 kVA",
+    "max_voltage_kv": "1.1",
+    "certifications": "ISO 9001 (Bureau Veritas)",
+    "founded_year": "1994",
+    "short_description": "Jaraguá do Sul (SC) maker of low-voltage dry-type transformers, autotransformers and reactors up to 1,000 kVA, supplying domestic and international markets since 1994. ISO 9001 certified by Bureau Veritas.",
+    "careers_url": "https://www.wisetransformadores.com.br/trabalhe-conosco/"
+  },
+  "zetrak": {
+    "city": "Polotitlán, Estado de México",
+    "product_types": "Power transformers up to 40 MVA; substation transformers 30–30,000 kVA; pole-mounted, cast-resin dry-type and compact substation units",
+    "kva_range": "30 kVA–40 MVA",
+    "max_voltage_kv": "115",
+    "standards": "NMX-J-116-ANCE; NMX-J-284-ANCE",
+    "short_description": "Mexican maker of distribution and power transformers: power units up to 40 MVA and 115 kV, substation transformers from 30 kVA to 30 MVA, plus pole-mounted, cast-resin dry-type and compact substation units, built to NMX-J-116 and NMX-J-284."
+  },
+  "itam-industria-de-transformadores-amazonas-ltda": {
+    "city": "Manaus, AM",
+    "product_types": "Dry-type transformers 112.5–2,000 kVA; LV dry-type 30–750 kVA; power transformers 4–50 MVA; three-phase distribution 15–300 kVA; single-phase distribution 5–100 kVA; medium-power 500–3,000 kVA",
+    "kva_range": "5 kVA–50 MVA",
+    "short_description": "Manaus transformer maker building single- and three-phase distribution transformers, medium-power units up to 3,000 kVA, dry-type transformers up to 2,000 kVA and power transformers from 4 to 50 MVA."
+  },
+  "romagnole": {
+    "city": "Mandaguari, PR",
+    "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018",
+    "founded_year": "1962",
+    "short_description": "Paraná manufacturer of distribution-network products, including distribution transformers, active since 1962 with facilities in Mandaguari. Certified to ISO 9001, ISO 14001 and ISO 45001.",
+    "careers_url": "https://www.romagnole.com.br/en/carreiras/"
+  },
+  "balteau": {
+    "city": "Itajubá, MG",
+    "product_types": "Instrument transformers (current and potential/voltage transformers) for low, medium and high voltage up to 550 kV; metering sets",
+    "max_voltage_kv": "550",
+    "certifications": "ISO 9001",
+    "plants": "Distrito Industrial, Itajubá, MG",
+    "founded_year": "1977",
+    "short_description": "Itajubá (MG) maker of instrument transformers founded in 1977, producing current and voltage transformers and metering sets from low voltage up to 550 kV. ISO 9001 certified since 1994."
+  },
+  "transformadores-uniao": {
+    "city": "São Paulo, SP",
+    "product_types": "Cast-resin dry-type MV transformers (Dry Plus 112.5 kVA–10 MVA; solar and utility versions); liquid-immersed transformers up to 3 MVA (mineral or biodegradable vegetable oil); LV dry-type transformers",
+    "kva_range": "112.5 kVA–10 MVA",
+    "max_voltage_kv": "36.2",
+    "standards": "ABNT NBR",
+    "certifications": "ISO 9001:2015",
+    "founded_year": "1992",
+    "short_description": "São Paulo transformer maker active since 1992, building cast-resin dry-type medium-voltage transformers from 112.5 kVA to 10 MVA, liquid-immersed units up to 3 MVA in mineral or vegetable oil, and low-voltage dry-type transformers, to ABNT standards. ISO 9001:2015 certified."
+  },
+  "delta-electric": {
+    "city": "Monterrey, Nuevo León",
+    "product_types": "Distribution transformers 5–5,000 kVA for industrial, commercial and utility use; electrical cabinets and switchboards",
+    "kva_range": "5–5,000 kVA",
+    "standards": "NMX-J-116",
+    "certifications": "ISO 9001 (processes)",
+    "short_description": "Monterrey maker of distribution transformers from 5 to 5,000 kVA for industrial, commercial and utility applications, plus switchboards and cabinets, built and tested under ISO 9001 processes to NMX-J-116."
+  },
+  "continental-electric": {
+    "city": "Naucalpan, Estado de México",
+    "product_types": "Distribution and power transformers",
+    "plants": "Three plants totalling more than 42,000 m² in the State of Mexico (two in Naucalpan, one in Toluca)",
+    "founded_year": "1961",
+    "short_description": "Mexican maker of distribution and power transformers since 1961, with three plants of more than 42,000 m² in the State of Mexico (Naucalpan and Toluca), supplying CFE, PEMEX and other public and private buyers."
+  },
+  "itesa-transformadores-mexico": {
+    "city": "Tecámac, Estado de México",
+    "product_types": "Cast-resin dry-type, medium-voltage and pad-mounted transformers 1–5,000 kVA (13.8, 23 and 34.5 kV)",
+    "kva_range": "1–5,000 kVA",
+    "max_voltage_kv": "34.5",
+    "standards": "NMX-J-351; NMX-J-285",
+    "founded_year": "1989",
+    "short_description": "Mexican transformer maker active since 1989, building cast-resin dry-type, medium-voltage and pad-mounted transformers from 1 to 5,000 kVA for 13.8, 23 and 34.5 kV, built to NMX-J standards.",
+    "careers_url": "https://www.itesa.com.pe/trabaja-con-nosotros/"
+  },
+  "los-conce-transformadores": {
+    "city": "Buenos Aires",
+    "product_types": "Power, distribution and special transformers and autotransformers; series, shunt and zig-zag reactors; transformer repair and maintenance up to 525 kV / 300 MVA",
+    "max_voltage_kv": "525",
+    "standards": "IEC; ANSI; IRAM; ABNT",
+    "certifications": "ISO 9001; ISO 14001; ISO 45001",
+    "short_description": "Argentine maker of power, distribution and special transformers and autotransformers, and of series, shunt and zig-zag reactors (first unit delivered in 1978), with more than 40 years in the market. It also repairs and maintains transformers and reactors up to 525 kV and 300 MVA. Certified to ISO 9001, ISO 14001 and ISO 45001."
+  },
+  "transformadores-reggio": {
+    "city": "El Bosque, Santiago",
+    "product_types": "Industrial dry-type transformers (LV, 4.16 and 7.2 kV); resin-encapsulated transformers; medical isolation transformers (IEC 61558-2-15); control transformers",
+    "kva_range": "15 kVA–1 MVA",
+    "standards": "IEC 60076-11; IEC 61558-2-15",
+    "founded_year": "1972",
+    "short_description": "Santiago maker of industrial dry-type transformers since 1972, building low-voltage units from 15 kVA to 1 MVA, 4.16 and 7.2 kV dry-type and resin-encapsulated units, medical isolation transformers to IEC 61558-2-15, and control transformers."
+  },
+  "ingeluz": {
+    "city": "Estación Central, Santiago (branch in Puerto Montt)",
+    "product_types": "Dry-type and oil-immersed transformers (manufacturing capacity up to 13 MVA and 35 kV); transformer repair",
+    "kva_range": "up to 13 MVA",
+    "max_voltage_kv": "35",
+    "short_description": "Chilean company with more than 18 years of experience making dry-type and oil-immersed transformers, with manufacturing capacity up to 13 MVA and 35 kV, and repairing transformers. It has branches in Santiago and Puerto Montt."
+  },
+  "transformadores-mcd": {
+    "product_types": "Oil-immersed and dry-type distribution transformers; unit substations",
+    "kva_range": "10–1,500 kVA",
+    "max_voltage_kv": "23",
+    "standards": "IEC 60076-1; IEC 60076-11",
+    "certifications": "ISO 9001; ISO 14001",
+    "short_description": "Chilean transformer maker building its own distribution transformers from 10 to 1,500 kVA for 13.2 and 23 kV networks, plus unit substations, to IEC 60076. Certified to ISO 9001 and ISO 14001."
+  },
+  "transfoval": {
+    "city": "El Bosque, Santiago",
+    "product_types": "Single-, two- and three-phase distribution transformers (1–1,500 kVA); compact metering units (15 and 25 kV); transformer repair and reconditioning (5–1,000 kVA)",
+    "kva_range": "1–1,500 kVA",
+    "max_voltage_kv": "25",
+    "short_description": "Santiago maker of single-, two- and three-phase distribution transformers up to 1,500 kVA and compact metering units, which also repairs and reconditions transformers from 5 to 1,000 kVA."
+  },
+  "siocorp": {
+    "city": "Los Olivos, Lima",
+    "product_types": "Power and distribution transformers (e.g. 3 MVA 13.8 kV/480 V); industrial voltage stabilizers; MV cells and substations; transformer maintenance and oil regeneration",
+    "short_description": "Lima maker of transformers and industrial voltage stabilizers, with 15 years in business, which also builds MV cells and substations and maintains transformers, including dielectric-oil regeneration."
+  },
+  "cadiem-transformadores": {
+    "city": "Barquisimeto, Lara",
+    "product_types": "Single- and three-phase dry-type and encapsulated transformers; control transformers; three-phase isolation transformers",
+    "kva_range": "up to 750 kVA",
+    "certifications": "ISO 9001",
+    "founded_year": "1980",
+    "short_description": "Barquisimeto (Lara) electromechanical company founded in 1980, making single- and three-phase dry-type, encapsulated, isolation and control transformers up to 750 kVA, with ISO 9001 certification from Bureau Veritas."
+  },
+  "iteca": {
+    "city": "El Ceibillo, Guatemala",
+    "product_types": "Distribution, power and special transformers; transformer repair, rewinding and reconstruction; preventive maintenance and dielectric-oil analysis",
+    "short_description": "Guatemalan company that designs and builds distribution, power and special transformers at its plant in El Ceibillo, and also repairs, rewinds and maintains transformers for Guatemala and Central America."
+  },
+  "grupo-eminsa": {
+    "city": "Santo Domingo (Parque Industrial Duarte)",
+    "product_types": "Overhead (pole-mounted) and pad-mounted distribution transformers 15–500 kVA, 1–3 phase; transformer services",
+    "kva_range": "15–500 kVA",
+    "max_voltage_kv": "34.5",
+    "standards": "IEEE C57; ANSI; DOE 2016",
+    "certifications": "ISO 9001:2015",
+    "short_description": "Dominican maker of pole-mounted and pad-mounted distribution transformers from 15 to 500 kVA up to 34.5 kV, built to IEEE C57, ANSI and DOE 2016, with transformer services and more than 50 years of experience. ISO 9001:2015 certified."
+  },
+  "sj-transformadores": {
+    "city": "San Rafael de Alajuela",
+    "product_types": "Manufacture, sale and reconstruction of distribution transformers (pole-mounted, self-protected)",
+    "founded_year": "2002",
+    "short_description": "Costa Rican company founded in 2002 in San Rafael de Alajuela that makes, sells and rebuilds distribution transformers, including pole-mounted and self-protected units."
+  },
+  "transformer-industries": {
+    "city": "Panamá Pacífico",
+    "product_types": "Oil-immersed distribution transformers (TRAIN brand)",
+    "plants": "Panamá Pacífico Special Economic Area",
+    "founded_year": "2012",
+    "short_description": "Panamanian maker of oil-immersed distribution transformers under the TRAIN brand, founded in 2012 as the first transformer factory in Panama and located in the Panamá Pacífico Special Economic Area."
+  },
+  "refortrafo": {
+    "city": "São Carlos, SP",
+    "product_types": "Manufacture, sale and rental of oil and dry-type transformers; transformer overhaul up to 30,000 kVA / 145 kV",
+    "kva_range": "up to 30,000 kVA (overhaul)",
+    "max_voltage_kv": "145",
+    "standards": "ABNT NBR 5356; ABNT NBR 5440",
+    "certifications": "INMETRO; PBE",
+    "short_description": "São Carlos (SP) transformer factory that develops, makes and supplies oil and dry-type transformers with INMETRO and PBE certification, and also sells, rents and maintains transformers; overhauls units up to 30 MVA and 145 kV."
+  },
+  "cda-ingenieros": {
+    "city": "Lima",
+    "plants": "Own manufacturing plant in Lima"
+  },
+  "fyr-ingenieros-s-a-c-transformadores": {
+    "city": "Bogotá D.C.",
+    "standards": "NTC 3445; NTC 3654; RETIE",
+    "certifications": "ISO 9001; ISO 14001; ISO 45001; ISO/IEC 17025 (ONAC accreditation 11-LAB-054)",
+    "plants": "Main plant and Fontibón branch, Bogotá D.C.",
+    "careers_url": "https://fyringenieros.com/trabaje-con-nosotros/"
+  },
+  "siemens-energy-brasil": {
+    "city": "Jundiaí, SP"
+  },
+  "prolec-ge": {
+    "plants": "Canoas, Rio Grande do Sul, Brazil (Prolec Brazil): power transformers 60–1,000 MVA up to 800 kV, and shunt reactors",
+    "short_description": "Transformer manufacturer wholly owned by GE Vernova since 2 February 2026, when GE Vernova completed the purchase of the remaining 50% stake from its former joint-venture partner Xignux; its Brazil plant in Canoas, Rio Grande do Sul, builds power transformers from 60 to 1,000 MVA up to 800 kV and shunt reactors."
+  },
+  "hitachi-energy-brasil": {
+    "plants": "Guarulhos, SP; Blumenau, SC (about 1,000 transformers a year); new factory under construction in Pindamonhangaba, SP"
+  },
+  "hitachi-energy-colombia": {
+    "plants": "Power and distribution transformer factory in Dosquebradas (Pereira area), Risaralda, built in 1963 and being expanded; protection and control panel assembly plant at La Estancia industrial park, Bogotá (opened Dec 2024); administrative office in Bogotá"
+  },
+  "weg-equipamentos-eletricos": {
+    "max_voltage_kv": "230",
+    "plants": "Gravataí, RS (power transformers up to 230 kV; expansion due Q4 2026); Betim, MG (power transformer factory; expansion due H2 2026); Jaraguá do Sul, SC"
+  },
+  "voltran-weg": {
+    "plants": "Tizayuca, Hidalgo; Huehuetoca, Estado de México"
+  },
+  "vale-transformadores": {
+    "city": "Blumenau, SC",
+    "product_types": "Low-voltage transformers",
+    "careers_url": "https://valetransformadores.com.br/trabalhe-conosco/"
+  },
+  "delcrosa": {
+    "product_types": "Power and distribution transformers",
+    "max_voltage_kv": "138"
+  },
+  "trafosur": {
+    "city": "Asunción",
+    "product_types": "Vegetable-oil (biodegradable) and dry-type transformers",
+    "certifications": "ISO 9001 (SGS)"
+  },
+  "tesla-transformadores": {
+    "city": "Funza, Cundinamarca"
+  },
+  "grupo-edmar": {
+    "city": "Irapuato, Guanajuato"
+  },
+  "mayo-transformadores": {
+    "city": "Rosario, Santa Fe",
+    "product_types": "Rural pole-mounted, distribution, power, sub-transmission, cast-resin dry-type and pit (submersible) transformers; copper or aluminium windings",
+    "kva_range": "25 kVA–20 MVA",
+    "max_voltage_kv": "132",
+    "cooling_types": "ONAN; ONAN/ONAF (power transformers)",
+    "standards": "IRAM 2269; IEC / IRAM",
+    "certifications": "ISO 9001; ISO 14001",
+    "plants": "Rosario, Santa Fe (main plant: manufacturing and assembly); Córdoba (tanks and accessories); Villa María, Córdoba (cores and transformer parts)",
+    "founded_year": "1970",
+    "short_description": "Argentine transformer maker founded in 1970 in Rosario (Santa Fe), building rural, distribution, power (1.25–20 MVA up to 132 kV), sub-transmission, dry-type and pit transformers, with ISO 9001 and ISO 14001 certification."
+  },
+  "laymon-transformadores": {
+    "city": "Monterrey, Nuevo León",
+    "product_types": "Low-voltage dry-type transformers: single-phase, three-phase, donut-type current transformers and autotransformers",
+    "kva_range": "50 VA–150 kVA",
+    "founded_year": "1997",
+    "short_description": "Monterrey (Nuevo León) maker of low-voltage dry-type transformers since 1997: single-phase units from 50 VA to 15 kVA, three-phase units from 500 VA to 150 kVA, donut current transformers and autotransformers."
+  },
+  "prodin-transformadores": {
+    "city": "Mérida, Yucatán",
+    "product_types": "Electrical transformers, pre-moulded accessories and pipe for underground power distribution",
+    "short_description": "Yucatán-based Mexican company that manufactures electrical transformers, pre-moulded accessories and pipe for underground power distribution, with its address in Mérida."
+  },
+  "quantum-electric": {
+    "city": "Celaya, Guanajuato",
+    "product_types": "Pad-mounted (single- and three-phase), pole-mounted (single- and three-phase) and station three-phase distribution transformers",
+    "kva_range": "10–2,500 kVA",
+    "max_voltage_kv": "34.5",
+    "standards": "NOM-002-SEDE; CFE K-0000-04",
+    "short_description": "Celaya (Guanajuato) maker of distribution transformers for commercial, residential and industrial use: pad-mounted, pole-mounted and station types from 10 kVA to 2,500 kVA, up to 34.5 kV, built to NOM-002-SEDE and CFE specification K-0000-04."
+  },
+  "tecksa": {
+    "city": "Celaya, Guanajuato",
+    "product_types": "Pad-mounted (single- and three-phase), pole-mounted (single- and three-phase), low-voltage dry-type, substation and submersible distribution transformers",
+    "max_voltage_kv": "34.5",
+    "standards": "NOM-002-SEDE; NMX-J-285-ANCE; NMX-J-116",
+    "short_description": "Celaya (Guanajuato) maker of pad-mounted, pole-mounted, low-voltage dry-type, substation and submersible distribution transformers in the 15, 25 and 34.5 kV classes, built to NOM-002-SEDE and NMX-J standards."
+  },
+  "raeza": {
+    "city": "Guadalajara, Jalisco",
+    "product_types": "Pad-mounted, pole-mounted and submersible single- and three-phase medium-voltage transformers",
+    "standards": "NMX-J-169-ANCE; NMX-J-116-ANCE; NMX-J-285-ANCE; NMX-J-287-ANCE",
+    "short_description": "Guadalajara (Jalisco) maker of pad-mounted, pole-mounted and submersible single- and three-phase transformers for industrial, commercial and residential use, built to NMX-J standards."
+  },
+  "transcord": {
+    "city": "Córdoba",
+    "product_types": "Made-to-order electrical transformers",
+    "short_description": "Córdoba (Argentina) transformer factory supplying transformers to customer requirements."
+  },
+  "zhejiang-ourili-electric-co-ltd": {
+    "city": "Cixi, Ningbo",
+    "product_types": "Oil-immersed power transformers S13-M and S20-M (10, 20, 35 kV); epoxy-resin cast dry-type transformers SCB13, SCB14 and SCB18 (10, 20, 35 kV); YB-12 and YB-24 prefabricated (box-type) substations; 12/24 kV ring main units and metal-clad switchgear; low-voltage switchgear and distribution boxes; busway",
+    "max_voltage_kv": "35",
+    "standards": "GB 20052-2020 (transformer energy efficiency); GB/T 17467-2010 (prefabricated substations)",
+    "plants": "Cixi Binhai Economic Development Zone, Ningbo, Zhejiang (about 25 mu site, about 20,000 m² building area)",
+    "founded_year": "2003",
+    "short_description": "Cixi (Ningbo), Zhejiang maker of medium-voltage (12 and 24 kV) and low-voltage switchgear and busway, founded in 2003. Its official product centre lists S13-M and S20-M oil-immersed power transformers and SCB13, SCB14 and SCB18 epoxy-resin cast dry-type transformers at 10, 20 and 35 kV, plus YB-12 and YB-24 prefabricated substations."
+  },
+  "hunan-electric-power-insulator-and-apparatus-co-ltd": {
+    "city": "Liling",
+    "product_types": "Instrument transformers: oil-immersed and gas-insulated current transformers; oil-immersed and gas-insulated inductive voltage transformers; capacitive and coupling capacitive voltage transformers (CVT/CCVT, 24-550 kV); combined CT/VT units; station service voltage transformers (SSVT) and power voltage transformers (oil-immersed 36-362 kV, gas-insulated 36-550 kV); epoxy-resin cast LV/MV current and voltage transformers (0.66-72.5 kV)",
+    "max_voltage_kv": "550",
+    "standards": "IEC; IEEE/ANSI; CSA; BS; AS; NEMA; GOST",
+    "certifications": "ISO 9001:2015",
+    "plants": "SANDIAN Industry Park, Liling, Hunan; Phase II expansion (15,000 m², three workshops) started August 2026, delivery scheduled April 2027",
+    "export_markets": "Vietnam; Belarus; Ecuador; South Africa; Chile; USA",
+    "short_description": "Liling, Hunan manufacturer of high-voltage instrument transformers: current, inductive and capacitive voltage transformers, combined CT/VT units and station service voltage transformers up to 550 kV, plus epoxy-cast LV/MV units from 0.66 to 72.5 kV. Holds ISO 9001:2015, cites reference installations in Vietnam, Belarus, Ecuador, South Africa, Chile and the USA, and started a 15,000 m² Phase II factory expansion in August 2026."
+  },
+  "jiangsu-dingmao-amorphous-technology-inc": {
+    "city": "Jiangyan District, Taizhou",
+    "product_types": "Transformer cores: amorphous cores for oil-immersed transformers, amorphous dry-type cores, Unicore-type cores and stacked cores; active parts (core-coil assemblies) for oil-immersed and dry-type transformers; single-phase pole-top transformers (5-500 kVA, 35 kV); liquid-immersed transformers 5 kVA-10 MVA, 35 kV (distribution, pad-mount, pole-top, solar and wind power, rectifier, auto and starting transformers, specialty transformers, reactors, arc suppression coils, earthing transformers); cast-resin transformers 5 kVA-10 MVA, 35 kV (including amorphous cast-resin distribution transformers, solar and wind power, rectifier, auto and starting transformers, arc suppression coils, earthing transformers, reactors); dry-type transformers 1 kVA-7.5 MVA (rectifier, single- and three-phase distribution, high-current, auto and starting transformers, reactors); transformer rectifiers (T/R) for electrostatic precipitators; custom transformers up to 10 MVA",
+    "max_voltage_kv": "35",
+    "standards": "IEC; ANSI; BS; IN (India Standards); EN; DIN; JIS; RUS (Rural Utility Service Design Standards); CSA; NEMA TP-1 compliant designs",
+    "certifications": "ISO 9001:2015 (GB/T 19001-2016); ISO 14001:2015 (GB/T 24001-2016); ISO 45001:2018 (GB/T 45001-2020)",
+    "plants": "Jiangyan Economic Development Zone, Xing Ye Rd. 18, Jiangyan District, Taizhou City, Jiangsu Province, China (approximately 33,000 m²)",
+    "export_markets": "More than 35 countries, including North America, South America, Europe, Southeast Asia, Africa and India",
+    "founded_year": "2006",
+    "short_description": "Jiangsu Dingmao Amorphous Technology Inc. (Dingmao, DM) is a manufacturer in Jiangyan, Taizhou, Jiangsu, China, founded in 2006, with roots in Taiwan dating back to 1970. It makes transformer cores (amorphous and stacked), active parts and complete transformers, including single-phase pole-top, liquid-immersed, cast-resin and dry-type distribution transformers, reactors and transformer rectifiers for electrostatic precipitators, from 1 kVA to 10 MVA and up to 35 kV. Its Taizhou site covers approximately 33,000 square metres, and its design team works to IEC, ANSI, BS, EN, DIN, JIS and CSA standards. It holds ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 certificates, and its products are exported to more than 35 countries, including North America, South America, Europe, Southeast Asia, Africa and India."
+  },
+  "intact-controls-transformer-industries-llc": {
+    "city": "Sharjah (Sajaa Industrial Area)",
+    "product_types": "Oil-immersed (ONAN) power and distribution transformers; dry-type and cast-resin encapsulated transformers; package substations with HV ring-main unit; current transformers, auto transformers, safety transformers and reactors",
+    "kva_range": "up to 5,000 kVA (power); up to 2,000 kVA (distribution)",
+    "max_voltage_kv": "36",
+    "cooling_types": "ONAN (oil-immersed); dry-type",
+    "standards": "EN 50464-1 (oil-immersed distribution transformer losses)",
+    "short_description": "Sharjah (Sajaa Industrial Area) manufacturer of power transformers up to 5 MVA and distribution transformers up to 2,000 kVA, both up to 36 kV, per its About page. The product pages also list oil-immersed ONAN, dry-type and cast-resin transformers and package substations with an HV ring-main unit."
+  },
+  "amps-transformers": {
+    "city": "Ajman (Jurf Industrial 2)",
+    "product_types": "General-purpose dry-type / epoxy-resin cast transformers (230-600 V, 1-1,500 kVA); isolation, auto, voltage, control and safety transformers; DC power supplies and voltage stabilizers",
+    "kva_range": "1-1,500 kVA (general-purpose dry-type)",
+    "cooling_types": "Dry-type / epoxy resin cast",
+    "short_description": "Ajman (Jurf Industrial 2) maker of dry-type and epoxy-resin cast general-purpose transformers rated 1 to 1,500 kVA at 230 to 600 V, plus isolation, auto, control, voltage and safety transformers. The About page calls AMPS a new player in the market."
+  },
+  "saudi-transformers-company": {
+    "city": "Dammam",
+    "product_types": "Distribution transformers",
+    "plants": "First Industrial City, Dammam, Saudi Arabia",
+    "founded_year": "1982",
+    "short_description": "Saudi distribution transformer manufacturer established in 1982 in First Industrial City, Dammam (EIC subsidiary)."
+  },
+  "les-transformers": {
+    "city": "Aramoun, Aley",
+    "product_types": "Three-phase oil-filled distribution transformers 50-1,000 kVA, 24 kV; transformer repair",
+    "kva_range": "50-1,000 kVA",
+    "max_voltage_kv": "24",
+    "standards": "IEC",
+    "short_description": "Lebanese manufacturer and repairer of three-phase oil-filled distribution transformers from 50 kVA to 1,000 kVA at 24 kV, built to IEC standards, based in Aramoun, Aley."
   }
 }
