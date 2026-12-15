@@ -1,5 +1,24 @@
 [
   {
+    "title": "Egypt: FY2025/26 plan targets EGP 136.3bn electricity and renewables investment, renewables near 20%",
+    "snippet": "Egypt's Ministry of Planning, Economic Development and International Cooperation said on 1 September 2025 that the FY2025/2026 plan targets EGP 136.3 billion of investment in electricity and renewable energy, compared with EGP 72.6 billion targeted for FY2024/2025 and EGP 95.8 billion actual in FY2023/2024, about 73% public and 27% private. Targets include renewable share near 20% (from about 12% in FY2023/2024), 6,470 MW combined solar and wind capacity, 1,200 MW added thermal generation, 99.8% electricity coverage, 235 billion kWh generated, losses cut to 16.5%, and interconnection capacity rising toward 3,900 MW. These are plan targets, not awarded contracts, and no transformer quantity, voltage level or manufacturer is stated. Inference (TransformerPath): generation, renewables and interconnection at this scale normally require step-up, grid and distribution transformers and substation equipment, so Egyptian and export suppliers should watch EETC and distribution-company tenders; that demand link is inference, not a sourced order.",
+    "value": "EGP 136.3bn FY2025/26 target (vs EGP 72.6bn prior target) · renewables ~20% · 6,470 MW solar+wind · 1,200 MW thermal · interconnection toward 3,900 MW",
+    "src": "Egypt Ministry of Planning, Economic Development and International Cooperation · 1 Sep 2025 [en]",
+    "url": "https://mped.gov.eg/singlenews?id=6507&lang=en&Ministry-of-Planning,-Economic-Development-and-International-Cooperation-Reviews-Targets-for-the-Electricity-and-Renewable-Energy-Sector-in-the-FY-2025/2026-Plan",
+    "lang": "en",
+    "region": "Africa",
+    "country": "Egypt",
+    "buyer": "Egyptian Electricity Transmission Company (EETC) and distribution companies (inferred buyers; not named as buyers in the plan release)",
+    "publication_date": "2025-09-01",
+    "date_iso": "2025-09-01",
+    "cls": "PIPELINE",
+    "evidence_grade": "CONFIRMED",
+    "evidence_note": "Evidence: CONFIRMED for the plan figures and targets (official Ministry of Planning release, 1 Sep 2025, read directly; corroborated by IEA policy record and Ahram Online). Plan targets only: not tenders, awards or transformer orders. Transformer demand implications are labelled inference in the snippet.",
+    "equipment_scope": "general-substation",
+    "transformer_scope_confirmed": false,
+    "tender_watch": true
+  },
+  {
     "title": "中国西电 China XD Electric: 14 subsidiaries win CNY 1.447bn of State Grid procurement (transformers, switchgear, UHV equipment)",
     "snippet": "China XD Electric (中国西电) announced that 14 of its subsidiaries jointly won State Grid (国家电网) procurement tenders totaling CNY 1.447bn. The award covers power-grid equipment including transformers and switchgear, underscoring continued State Grid purchasing of high-voltage apparatus from domestic manufacturers.",
     "value": "CNY 1.447bn",
@@ -1922,8 +1941,8 @@
   },
   {
     "title": "Saudi Arabia: Siemens Energy signs seven-year transformer and reactor framework",
-    "snippet": "Siemens Energy announced a seven-year, approximately €1.4 billion framework for high- and extra-high-voltage transformers and reactors. It also announced approximately €140 million to expand its existing Dammam factory. Saudi Press Agency separately reported three transformer and reactor purchase and localization agreements above SAR 17 billion in aggregate, including Siemens Energy, Saudi Power Transformers and TBEA Xinjiang; the Siemens framework is not additive to that aggregate. The framework is not a single booked equipment order.",
-    "value": "€1.4bn framework · separate €140m factory investment",
+    "snippet": "Siemens Energy said on 30 November 2026 it signed a long-term framework agreement with Saudi Energy valued at €1.4 billion (around SAR 6 billion) to supply high- and extra-high-voltage power transformers and reactors for transmission projects across Saudi Arabia over seven years. The company states the €1.4 billion reflects anticipated cumulative volume over the full term, rather than an order received in the current year — it is not a single booked order. Separately, Siemens Energy is investing approximately €140 million (around SAR 600 million) in the ongoing expansion of its Dammam factory, adding transformer production capacity and related services over an additional 60,000 square metres, expected to create 130 new jobs on top of approximately 850 people already employed there. No unit quantity, MVA rating or kV level is stated in the release. Saudi Press Agency separately reported three transformer and reactor purchase and localization agreements above SAR 17 billion in aggregate including Siemens Energy, Saudi Power Transformers and TBEA Xinjiang; the Siemens framework is not additive to that aggregate.",
+    "value": "€1.4bn (~SAR 6bn) anticipated cumulative over 7 years, not a single order · separate ~€140m (~SAR 600m) Dammam expansion · +60,000 m² · 130 jobs · ~850 existing employees",
     "src": "Siemens Energy · 30 Nov 2026; Saudi Press Agency · 1 Dec [en/ar]",
     "url": "https://www.omterra.com/global/en/home/press-releases/siemens-energy-strengthens-saudi-arabia-s-grid-with--1-4-billion.html",
     "lang": "en",
@@ -1935,7 +1954,9 @@
     "evidence_grade": "CONFIRMED",
     "equipment_scope": "transformer",
     "transformer_scope_confirmed": true,
-    "tender_watch": false
+    "tender_watch": false,
+    "buyer": "Saudi Energy",
+    "evidence_note": "Evidence: CONFIRMED from Siemens Energy primary press release dated 30 Nov 2026 (read directly 14 Dec 2026; now hosted on omterra.com after rebrand). Framework value is anticipated cumulative volume, explicitly not a current-year order. Dammam figures are company-stated investment/expansion expectations. No MVA, kV or unit count stated — none inferred. SPA aggregate retained from prior item and flagged non-additive."
   },
   {
     "title": "Vietnam: Construction starts on Nam Định’s 1,800 MVA substation",
