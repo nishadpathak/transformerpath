@@ -31,8 +31,8 @@ const lessonUrl = '/learn/design/module-1/';
 check('Learn primary action opens the public first lesson, not Learn again',
   learnHero.includes('href="' + lessonUrl + '">Start free lesson:') && learnHero.includes('No sign-in required'));
 const jumpTo = [...learnHero.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
-check('Learn section links point to four unique static targets',
-  jumpTo.join(',') === 'free-modules,design-curriculum,learning-tools,learning-plans' &&
+check('Learn section links point to unique static targets',
+  jumpTo.join(',') === 'design-path,free-modules,design-curriculum,learning-tools,learning-plans,access-help' &&
   jumpTo.every((id) => learn.split('id="' + id + '"').length === 2));
 check('Learn shows the curriculum before its first paid plan', learn.indexOf('id="design-curriculum"') < learn.indexOf('id="learning-plans"'));
 check('Learn lays out low-width link groups without fixed-size columns',

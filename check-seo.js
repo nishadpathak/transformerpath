@@ -386,7 +386,9 @@ files.forEach(function (file) {
   if (source.indexOf('fonts.googleapis.com/css2') !== -1 && source.indexOf('rel="preload" as="style"') === -1) {
     fail(rel + ': Google font stylesheet is not preloaded');
   }
-  if (/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/.test(source) &&
+  // Only a static <script src=...adsbygoogle.js> tag counts: the consent-gated
+  // slot creates the loader dynamically (async) after Accept, which is deferred.
+  if (/<script\b[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/.test(source) &&
       !/defer[^>]*adsbygoogle|adsbygoogle\.js[^>]*defer/.test(source)) {
     fail(rel + ': AdSense loader is not deferred');
   }

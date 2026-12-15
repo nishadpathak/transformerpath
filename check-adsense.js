@@ -78,8 +78,11 @@ for (const file of files) {
     continue;
   }
 
-  if (loaderCount !== 1 || headCount !== 1) {
-    problems.push(rel + ' :: loader count ' + loaderCount + ' (in <head> ' + headCount + '), expected 1');
+  if (loaderCount !== 0 || headCount !== 0) {
+    problems.push(rel + ' :: AdSense loader must not load before consent (count ' + loaderCount + ')');
+  }
+  if (html.indexOf('tp-cookie-consent') === -1) {
+    problems.push(rel + ' :: ad slot is not consent-gated');
   } else {
     loaders++;
   }
