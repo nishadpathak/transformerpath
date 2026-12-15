@@ -1,0 +1,16 @@
+name: repair and quote evidence
+on:
+  pull_request:
+  push:
+    branches: [main, "cursor/**"]
+jobs:
+  repair-evidence:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - run: node build-knowledge.js
+    - run: node tests/tank-claim-evidence.test.js
+    - run: node tests/used-transformer-handover.test.js
