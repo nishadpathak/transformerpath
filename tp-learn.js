@@ -63,6 +63,86 @@
     { n: 26, id: 'ch-26', label: 'Engineering Data Appendix', href: '/learn/design/chapter-26/' },
   ];
 
+  /* Three further parts after each chapter page, in reading order.
+   * Chapter 1 stays the single free lesson. */
+  var PART_ROWS = [
+    '2|decisions|ch-2-decisions|Specification decisions',
+    '2|practice|ch-2-practice|Specification arithmetic',
+    '2|review|ch-2-review|Specification review',
+    '3|decisions|ch-3-decisions|Core flux decisions',
+    '3|practice|ch-3-practice|Core area arithmetic',
+    '3|review|ch-3-review|Core review',
+    '4|decisions|ch-4-decisions|Current-density decisions',
+    '4|practice|ch-4-practice|Conductor arithmetic',
+    '4|review|ch-4-review|Winding review',
+    '5|decisions|ch-5-decisions|Insulation decisions',
+    '5|practice|ch-5-practice|Stress arithmetic',
+    '5|review|ch-5-review|Insulation review',
+    '6|decisions|ch-6-decisions|Cooling-stage decisions',
+    '6|practice|ch-6-practice|Heat arithmetic',
+    '6|review|ch-6-review|Cooling review',
+    '7|decisions|ch-7-decisions|Tank decisions',
+    '7|practice|ch-7-practice|Oil-volume arithmetic',
+    '7|review|ch-7-review|Tank review',
+    '8|decisions|ch-8-decisions|Dry-type decisions',
+    '8|practice|ch-8-practice|Dry-type arithmetic',
+    '8|review|ch-8-review|Dry-type review',
+    '9|decisions|ch-9-decisions|Design-sheet decisions',
+    '9|practice|ch-9-practice|1000 kVA arithmetic',
+    '9|review|ch-9-review|Design-sheet review',
+    '10|decisions|ch-10-decisions|Loss-split decisions',
+    '10|practice|ch-10-practice|Regulation arithmetic',
+    '10|review|ch-10-review|Loss review',
+    '11|decisions|ch-11-decisions|Test-list decisions',
+    '11|practice|ch-11-practice|Reading arithmetic',
+    '11|review|ch-11-review|Test review',
+    '12|decisions|ch-12-decisions|Standard-family decisions',
+    '12|practice|ch-12-practice|Edition arithmetic',
+    '12|review|ch-12-review|Standards review',
+    '13|decisions|ch-13-decisions|Vector-group decisions',
+    '13|practice|ch-13-practice|Phasor arithmetic',
+    '13|review|ch-13-review|Vector review',
+    '14|decisions|ch-14-decisions|Inrush decisions',
+    '14|practice|ch-14-practice|Inrush arithmetic',
+    '14|review|ch-14-review|Inrush review',
+    '15|decisions|ch-15-decisions|Special-type decisions',
+    '15|practice|ch-15-practice|Special-type arithmetic',
+    '15|review|ch-15-review|Special-type review',
+    '16|decisions|ch-16-decisions|Site decisions',
+    '16|practice|ch-16-practice|Life arithmetic',
+    '16|review|ch-16-review|Site review',
+    '17|decisions|ch-17-decisions|Protection decisions',
+    '17|practice|ch-17-practice|Current-transformer arithmetic',
+    '17|review|ch-17-review|Protection review',
+    '18|decisions|ch-18-decisions|Tender decisions',
+    '18|practice|ch-18-practice|Loss-evaluation arithmetic',
+    '18|review|ch-18-review|Tender review',
+    '19|decisions|ch-19-decisions|Glossary decisions',
+    '19|practice|ch-19-practice|Self-check arithmetic',
+    '19|review|ch-19-review|Glossary review',
+    '20|decisions|ch-20-decisions|Service decisions',
+    '20|practice|ch-20-practice|Oil-sample arithmetic',
+    '20|review|ch-20-review|Service review',
+    '21|decisions|ch-21-decisions|Bushing-grading decisions',
+    '21|practice|ch-21-practice|Layer-voltage arithmetic',
+    '21|review|ch-21-review|Bushing review',
+    '22|decisions|ch-22-decisions|Tap-changer decisions',
+    '22|practice|ch-22-practice|Tap-step arithmetic',
+    '22|review|ch-22-review|Tap-changer review',
+    '23|decisions|ch-23-decisions|Impulse decisions',
+    '23|practice|ch-23-practice|Alpha arithmetic',
+    '23|review|ch-23-review|Impulse review',
+    '24|decisions|ch-24-decisions|Containment decisions',
+    '24|practice|ch-24-practice|Clearance arithmetic',
+    '24|review|ch-24-review|Fire review',
+    '25|decisions|ch-25-decisions|500 MVA decisions',
+    '25|practice|ch-25-practice|500 MVA arithmetic',
+    '25|review|ch-25-review|500 MVA review',
+    '26|decisions|ch-26-decisions|Appendix decisions',
+    '26|practice|ch-26-practice|Omitted-data arithmetic',
+    '26|review|ch-26-review|Appendix review'
+  ];
+
   var PAID_CURRICULUM_LEAD = 'All 26 chapters are open in this browser. Open a lesson from its card. Chapter 1 is also free without a plan.';
 
   /* ── pure helpers (unit-tested in Node) ─────────────────────────── */
@@ -205,11 +285,45 @@
     if (a.length > 1 && a.charAt(a.length - 1) === '/') a = a.slice(0, -1);
     return a;
   }
-  function chapterForLocation(pathname) {
-    var path = stripSlash(normalizePathname(pathname));
-    for (var i = 0; i < DESIGN_CHAPTERS.length; i++) {
-      if (stripSlash(normalizePathname(DESIGN_CHAPTERS[i].href)) === path) return DESIGN_CHAPTERS[i];
+  function lessonList() {
+    var list = [];
+    var parts = PART_ROWS.map(function (row) {
+      var bits = row.split('|');
+      return { n: Number(bits[0]), slug: bits[1], id: bits[2], label: bits[3] };
+    });
+    for (var c = 0; c < DESIGN_CHAPTERS.length; c++) {
+      var ch = DESIGN_CHAPTERS[c];
+      list.push({ n: ch.n, slug: '', id: ch.id, label: ch.label, href: ch.href, part: 1 });
+      var partNo = 2;
+      for (var p = 0; p < parts.length; p++) {
+        if (parts[p].n !== ch.n) continue;
+        list.push({
+          n: ch.n,
+          slug: parts[p].slug,
+          id: parts[p].id,
+          label: parts[p].label,
+          href: '/learn/design/chapter-' + ch.n + '/' + parts[p].slug + '/',
+          part: partNo
+        });
+        partNo += 1;
+      }
     }
+    return list;
+  }
+  function lessonIndex(pathname) {
+    var path = stripSlash(normalizePathname(pathname));
+    var list = lessonList();
+    for (var i = 0; i < list.length; i++) {
+      if (stripSlash(normalizePathname(list[i].href)) === path) return i;
+    }
+    return -1;
+  }
+  function lessonDest(lesson) {
+    return lesson ? { id: lesson.id, label: lesson.label, href: lesson.href, n: lesson.n, slug: lesson.slug, part: lesson.part } : null;
+  }
+  function chapterForLocation(pathname) {
+    var idx = lessonIndex(pathname);
+    if (idx >= 0) return DESIGN_CHAPTERS[lessonList()[idx].n - 1];
     return null;
   }
   function chapterDest(ch) {
@@ -225,29 +339,35 @@
     return !(chapterNeedsGate(pathname) && !paid);
   }
   function chapterOpened(progress, n) {
-    var ch = DESIGN_CHAPTERS[n - 1];
-    if (!ch) return false;
     var visited = (progress && progress.visited) || {};
-    var key = normalizePathname(ch.href);
-    return !!(visited[key] || visited[stripSlash(key)]);
+    var list = lessonList();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].n !== n) continue;
+      var key = normalizePathname(list[i].href);
+      if (visited[key] || visited[stripSlash(key)]) return true;
+    }
+    return false;
   }
   function nextUnreadChapter(progress) {
     var visited = (progress && progress.visited) || {};
-    for (var i = 0; i < DESIGN_CHAPTERS.length; i++) {
-      var key = normalizePathname(DESIGN_CHAPTERS[i].href);
-      if (!visited[key] && !visited[stripSlash(key)]) return chapterDest(DESIGN_CHAPTERS[i]);
+    var list = lessonList();
+    for (var i = 0; i < list.length; i++) {
+      var key = normalizePathname(list[i].href);
+      if (!visited[key] && !visited[stripSlash(key)]) return lessonDest(list[i]);
     }
     return null;
   }
   function previousLesson(pathname) {
-    var ch = chapterForLocation(pathname);
-    if (!ch || ch.n <= 1) return null;
-    return chapterDest(DESIGN_CHAPTERS[ch.n - 2]);
+    var list = lessonList();
+    var idx = lessonIndex(pathname);
+    if (idx > 0) return lessonDest(list[idx - 1]);
+    return null;
   }
   function nextLesson(pathname, hash, progress) {
-    var ch = chapterForLocation(pathname);
-    if (ch) {
-      if (ch.n < DESIGN_CHAPTERS.length) return chapterDest(DESIGN_CHAPTERS[ch.n]);
+    var list = lessonList();
+    var idx = lessonIndex(pathname);
+    if (idx >= 0) {
+      if (idx < list.length - 1) return lessonDest(list[idx + 1]);
       return null;
     }
     var id = stepForLocation(pathname || '', hash || '');
@@ -297,7 +417,7 @@
       applyVisit: applyVisit, nextLesson: nextLesson, previousLesson: previousLesson,
       chapterForLocation: chapterForLocation, chapterNeedsGate: chapterNeedsGate,
       shouldRecordVisit: shouldRecordVisit, chapterOpened: chapterOpened,
-      nextUnreadChapter: nextUnreadChapter,
+      nextUnreadChapter: nextUnreadChapter, lessonList: lessonList,
     };
   }
   if (typeof window === 'undefined' || typeof document === 'undefined') return;

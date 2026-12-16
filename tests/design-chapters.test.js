@@ -19,18 +19,23 @@ assert.equal(learn.DESIGN_CHAPTERS[25].href, '/learn/design/chapter-26/');
 assert.equal(learn.PAID_CURRICULUM_LEAD.includes('topic summaries'), false);
 assert.equal(learn.DESIGN_PATH.map((s) => s.id).join(','), 'flux,sizing,losses,cooling,short-circuit');
 
-for (let n = 1; n <= 25; n++) {
-  const here = learn.DESIGN_CHAPTERS[n - 1].href;
-  const next = learn.nextLesson(here, '', { steps: {}, visited: {}, last: null });
-  assert.equal(next.n, n + 1, 'next after chapter ' + n);
-  assert.equal(next.href, learn.DESIGN_CHAPTERS[n].href);
+const lessonList = learn.lessonList();
+assert.equal(lessonList.length, 101);
+for (let i = 0; i < lessonList.length - 1; i++) {
+  const next = learn.nextLesson(lessonList[i].href, '', { steps: {}, visited: {}, last: null });
+  assert.equal(next.href, lessonList[i + 1].href, 'next after ' + lessonList[i].href);
+  assert.equal(learn.previousLesson(lessonList[i + 1].href).href, lessonList[i].href);
 }
-assert.equal(learn.nextLesson('/learn/design/chapter-26/', '', {}), null);
+assert.equal(learn.nextLesson('/learn/design/chapter-26/review/', '', {}), null);
 assert.equal(learn.previousLesson('/learn/design/module-1/'), null);
 assert.equal(learn.previousLesson('/learn/design/chapter-2/').href, '/learn/design/module-1/');
-assert.equal(learn.previousLesson('/learn/design/chapter-26/').href, '/learn/design/chapter-25/');
+assert.equal(learn.nextLesson('/learn/design/chapter-2/', '', {}).href, '/learn/design/chapter-2/decisions/');
+assert.equal(learn.previousLesson('/learn/design/chapter-26/').href, '/learn/design/chapter-25/review/');
 assert.equal(learn.chapterNeedsGate('/learn/design/module-1/'), false);
 assert.equal(learn.chapterNeedsGate('/learn/design/chapter-2/'), true);
+assert.equal(learn.chapterNeedsGate('/learn/design/chapter-2/decisions/'), true);
+assert.equal(learn.shouldRecordVisit('/learn/design/chapter-2/decisions/', false), false);
+assert.equal(learn.shouldRecordVisit('/learn/design/chapter-26/review/', true), true);
 assert.equal(learn.shouldRecordVisit('/learn/design/chapter-2/', false), false);
 assert.equal(learn.shouldRecordVisit('/learn/design/chapter-26/', false), false);
 assert.equal(learn.shouldRecordVisit('/learn/design/chapter-2/', true), true);
@@ -53,7 +58,7 @@ assert.equal(learn.resumeTarget(afterChapter1).href, '/learn/design/module-1/');
 assert.equal(learn.nextLesson('/learn.html', '', afterChapter1).href, '/learn/design/chapter-2/');
 const onChapter7 = learn.applyVisit(afterChapter1, '/learn/design/chapter-7/', '', 'Tank', 3);
 assert.equal(learn.resumeTarget(onChapter7).href, '/learn/design/chapter-7/');
-assert.equal(learn.nextLesson('/learn/design/chapter-7/', '', onChapter7).href, '/learn/design/chapter-8/');
+assert.equal(learn.nextLesson('/learn/design/chapter-7/', '', onChapter7).href, '/learn/design/chapter-7/decisions/');
 
 assert.equal(learn.tokenFromHash('#access=abc.DEF-123'), 'abc.DEF-123');
 assert.equal(learn.isPaidRecord({ expiry: Date.now() + 1000 }), true);
@@ -92,9 +97,9 @@ for (let n = 2; n <= 26; n++) {
   assert.doesNotMatch(html, /data-free-module/);
   assert.doesNotMatch(main, banned, rel);
   assert.doesNotMatch(main, /\bverified\b/i, rel);
-  if (n < 26) assert.match(html, new RegExp('href="/learn/design/chapter-' + (n + 1) + '/"'));
+  assert.match(html, new RegExp('href="/learn/design/chapter-' + n + '/decisions/"'));
   if (n === 2) assert.match(html, /href="\/learn\/design\/module-1\/"/);
-  if (n === 26) assert.doesNotMatch(html, /data-tp-next-lesson=/);
+  if (n === 26) assert.match(html, /data-tp-next-lesson="ch-26-decisions"/);
 }
 assert.match(read('learn/design/chapter-3/index.html'), /calculator\.html/);
 assert.match(read('learn/design/chapter-10/index.html'), /7\.39%/);

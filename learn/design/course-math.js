@@ -110,7 +110,12 @@ var N = {
   topShare: r(300 / 500 * 100, 0),
   heatHalf: r(1.4 + 10.5 * 0.25, 3),
   etaHalf: r(500 / (500 + 1.4 + 10.5 * 0.25), 5),
-  linearB: r(2.7 * 1.65, 3)
+  linearB: r(2.7 * 1.65, 3),
+  kvaPh: r(1000 / 3, 3),
+  regLead: r(pctR * 0.8 - pctX * 0.6, 3),
+  scMult: r(100 / pctX, 2),
+  vpt: r(231 / 21, 3),
+  exp1: r(1 - Math.exp(-1), 3)
 };
 
 function closes() {
@@ -152,6 +157,12 @@ function closes() {
   near('heatHalf', 1.4 + 2.625, Number(N.heatHalf), 0.001);
   near('etaHalf', 500 / (500 + 4.025), Number(N.etaHalf), 0.00001);
   near('linearB', 4.455, Number(N.linearB), 0.001);
+  near('kvaPh', 1000 / 3, Number(N.kvaPh), 0.001);
+  near('regLead', 1.05 * 0.8 - 7.39 * 0.6, Number(N.regLead), 0.001);
+  near('scMult', 100 / 7.39, Number(N.scMult), 0.01);
+  near('vpt', 231 / 21, Number(N.vpt), 0.001);
+  near('exp1', 1 - Math.exp(-1), Number(N.exp1), 0.001);
+  if (Number(N.regLead) >= 0) problems.push('leading regulation should be negative for these inputs');
   if (problems.length) throw new Error(problems.join('; '));
   return true;
 }

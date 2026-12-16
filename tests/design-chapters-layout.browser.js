@@ -73,6 +73,10 @@ async function runWidth(browser, base, width) {
   const freePage = await free.newPage();
   const errors = [];
   freePage.on('pageerror', function (err) { errors.push(String(err)); });
+  await freePage.goto(base + '/learn/design/chapter-2/decisions/', { waitUntil: 'domcontentloaded' });
+  await freePage.waitForSelector('#tp-chapter-gate');
+  assert.equal(await freePage.locator('#tp-chapter-gate').isVisible(), true, 'free sub-lesson stays gated at ' + label);
+  assert.ok(await overflow(freePage) <= 1, 'free sub-lesson does not overflow at ' + label);
   await freePage.goto(base + '/learn/design/chapter-2/', { waitUntil: 'domcontentloaded' });
   await freePage.waitForSelector('#tp-chapter-gate');
   const gateBox = await freePage.locator('#tp-chapter-gate').boundingBox();
@@ -108,21 +112,21 @@ async function runWidth(browser, base, width) {
   assert.match(await page.locator('h1').innerText(), /Chapter 2/);
   assert.match(await page.locator('main').innerText(), /What you will learn/);
   assert.ok(await overflow(page) <= 1, 'paid chapter 2 does not overflow at ' + label);
-  const next = page.locator('main a[data-tp-next-lesson="ch-3"]');
+  const next = page.locator('main a[data-tp-next-lesson="ch-2-decisions"]');
   await next.scrollIntoViewIfNeeded();
   const nextBox = await next.boundingBox();
   assert.ok(nextBox && nextBox.height >= 40, 'next lesson is tappable at ' + label);
   if (mobile) await page.screenshot({ path: path.join(shots, 'chapter-2-paid-390.png') });
   else await page.screenshot({ path: path.join(shots, 'chapter-2-paid-1280.png') });
 
-  await page.goto(base + '/learn/design/module-1/', { waitUntil: 'domcontentloaded' });
-  for (let n = 2; n <= 26; n++) {
-    const href = '/learn/design/chapter-' + n + '/';
-    await page.locator('a[data-tp-next-lesson="ch-' + n + '"]').first().click();
+  const lessons = require('../tp-learn').lessonList();
+  await page.goto(base + lessons[0].href, { waitUntil: 'domcontentloaded' });
+  for (let i = 1; i < lessons.length; i++) {
+    const href = lessons[i].href;
+    await page.locator('main a[data-tp-next-lesson="' + lessons[i].id + '"]').first().click();
     await page.waitForURL(function (url) { return url.pathname === href; });
-    assert.match(await page.locator('h1').innerText(), new RegExp('Chapter ' + n));
-    assert.equal(await page.locator('#tp-chapter-gate').isVisible(), false, 'paid chapter ' + n + ' is open');
-    assert.ok(await overflow(page) <= 1, 'chapter ' + n + ' fits ' + label);
+    assert.equal(await page.locator('#tp-chapter-gate').isVisible(), false, 'paid ' + href + ' is open');
+    assert.ok(await overflow(page) <= 1, href + ' fits ' + label);
   }
   assert.equal(await page.locator('main a[data-tp-next-lesson]').count(), 0);
 
