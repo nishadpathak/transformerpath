@@ -113,7 +113,7 @@ var BLOCKS = {
     'aging',
     'Heat and moisture together raise aging stress. No life in years is calculated.',
     'Both heat and moisture are site and duty inputs. The picture only shows that stress rises when both are present. It does not print a life, a moisture limit, or a transport figure.',
-    '<rect data-heat="1" x="40" y="70" width="24" height="40" fill="#f5a623"/><text x="74" y="96" fill="#e8edf4" font-size="14">Heat</text><rect data-moist="1" x="160" y="70" width="24" height="40" fill="#7eb6ff"/><text x="194" y="96" fill="#e8edf4" font-size="14">Moisture</text><rect data-stress="1" x="40" y="140" width="40" height="16" fill="#e8edf4"/><text x="90" y="154" fill="#9fb0c4" font-size="14">Aging stress, no years</text>'
+    '<rect data-heat="1" x="40" y="70" width="24" height="40" fill="#f5a623"/><text x="74" y="96" fill="#e8edf4" font-size="14">Heat</text><rect data-moist="1" x="160" y="70" width="24" height="40" fill="#7eb6ff"/><text x="194" y="96" fill="#e8edf4" font-size="14">Moisture</text><text x="40" y="132" fill="#e8edf4" font-size="14">Aging stress, no years</text><rect data-stress="1" x="40" y="140" width="40" height="16" fill="#f5a623"/>'
   ),
   17: frame(
     'buchholz',
@@ -123,9 +123,9 @@ var BLOCKS = {
   ),
   18: frame(
     'loss-rate',
-    'Loss evaluation with the buyer’s rate left blank.',
-    'The stated losses are 1.4 kW no-load and 10.5 kW load. The money rate per kilowatt is the buyer’s enquiry. This picture does not print a currency amount.',
-    '<text x="24" y="64" fill="#e8edf4" font-size="16">1.4 kW × rate</text><text x="24" y="104" fill="#e8edf4" font-size="16">10.5 kW × rate</text><text data-blank="1" x="24" y="154" fill="#f5a623" font-size="16">rate: not stated</text>'
+    'Loss evaluation with separate no-load and load weights.',
+    'This example enquiry uses 6 units per kilowatt of no-load loss and 2 units per kilowatt of load loss. Those weights are the buyer’s, not a market price. 1.4 × 6 + 10.5 × 2 = 29.4 units. A different enquiry can name different weights.',
+    '<text data-weight="nl" x="24" y="64" fill="#e8edf4" font-size="16">1.4 kW × 6 no-load units</text><text data-weight="ll" x="24" y="108" fill="#9fb0c4" font-size="16">10.5 kW × 2 load units</text><text x="24" y="158" fill="#f5a623" font-size="16">29.4 units, not a price</text>'
   ),
   19: frame(
     'term-link',
@@ -366,10 +366,12 @@ function paint(fig, kind, phase) {
     var heat = fig.querySelector('[data-heat="1"]');
     var moist = fig.querySelector('[data-moist="1"]');
     var stress = fig.querySelector('[data-stress="1"]');
-    if (heat) heat.setAttribute('height', String(20 + phase * 50));
-    if (heat) heat.setAttribute('y', String(110 - phase * 50));
-    if (moist) moist.setAttribute('height', String(16 + phase * 54));
-    if (moist) moist.setAttribute('y', String(110 - phase * 54));
+    var heatH = 40 + phase * 36;
+    var moistH = 40 + phase * 36;
+    if (heat) heat.setAttribute('height', String(heatH));
+    if (heat) heat.setAttribute('y', String(110 - heatH));
+    if (moist) moist.setAttribute('height', String(moistH));
+    if (moist) moist.setAttribute('y', String(110 - moistH));
     if (stress) stress.setAttribute('width', String(40 + phase * 180));
   }
   if (kind === 'buchholz') {
@@ -377,8 +379,10 @@ function paint(fig, kind, phase) {
     if (bubble) bubble.setAttribute('cy', String(140 - phase * 100));
   }
   if (kind === 'loss-rate') {
-    var blank = fig.querySelector('[data-blank="1"]');
-    if (blank) blank.setAttribute('opacity', String(0.45 + 0.55 * Math.abs(s)));
+    var nl = fig.querySelector('[data-weight="nl"]');
+    var ll = fig.querySelector('[data-weight="ll"]');
+    if (nl) nl.setAttribute('fill', phase < 0.5 ? '#f5a623' : '#e8edf4');
+    if (ll) ll.setAttribute('fill', phase < 0.5 ? '#9fb0c4' : '#f5a623');
   }
   if (kind === 'term-link') {
     var which = phase < 0.34 ? 'flux' : (phase < 0.67 ? 'group' : 'loss');
