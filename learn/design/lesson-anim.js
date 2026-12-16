@@ -132,6 +132,48 @@ var BLOCKS = {
     'Three course terms, each tied to the quantity already defined.',
     'Flux is the core quantity. Dyn11 is the 11-mark group, not Dyn1. No-load loss on the teaching unit is the stated 1.4 kW, not a curve result. The highlight moves. It does not add a new number.',
     '<text data-term="flux" x="24" y="56" fill="#e8edf4" font-size="16">Flux: core, webers</text><text data-term="group" x="24" y="100" fill="#9fb0c4" font-size="16">Dyn11: the 11 mark</text><text data-term="loss" x="24" y="144" fill="#9fb0c4" font-size="16">No-load: stated 1.4 kW</text>'
+  ),
+  20: frame(
+    'water-mass',
+    'Oil-sample water as kilograms first, then grams.',
+    '696 kg of oil at a stated 20 mg/kg holds 696 × 20 / 1 000 000 = 0.01392 kg of water. That is 13.92 g. The quotient of the million is kilograms. 20 mg/kg is an assumed sample, not a pass limit.',
+    '<text data-unit="kg" x="24" y="70" fill="#f5a623" font-size="16">0.01392 kg of water</text><text data-unit="g" x="24" y="114" fill="#9fb0c4" font-size="16">13.92 g</text><text x="24" y="164" fill="#9fb0c4" font-size="13">20 mg/kg is an assumed sample</text>'
+  ),
+  21: frame(
+    'grading',
+    'Series layers in a condenser bushing. The smaller capacitance takes more voltage.',
+    'Five layers, four of relative capacitance 1 and one of 0.5, at a teaching 110 kV. Each unit layer has 18.33 kV. The half-capacitance layer has 36.67 kV. A shorter foil takes more voltage. A thinner dielectric takes less.',
+    '<rect data-layer="u" x="40" y="70" width="70" height="18" fill="#7eb6ff"/><text x="120" y="84" fill="#e8edf4" font-size="14">18.33 kV, C = 1</text><rect data-layer="h" x="40" y="110" width="140" height="18" fill="#f5a623"/><text x="190" y="124" fill="#e8edf4" font-size="14">36.67 kV, C = 0.5</text><text x="24" y="170" fill="#9fb0c4" font-size="13">110 kV is a teaching total, not a test level</text>'
+  ),
+  22: frame(
+    'oltc',
+    'On-load tap change through the transition resistor. No bridging time is shown.',
+    'The selector prepares the next tap. The diverter then carries the current through the example 5 ohm resistor. Step voltage 137.5 V gives 27.5 A while the taps are bridged. The 5 ohm value is an example choice. The bridging time belongs to the mechanism.',
+    '<text data-step="1" x="24" y="56" fill="#f5a623" font-size="16">1. On the first tap</text><text data-step="2" x="24" y="100" fill="#9fb0c4" font-size="16">2. Through 5 ohm, 27.5 A</text><text data-step="3" x="24" y="144" fill="#9fb0c4" font-size="16">3. On the next tap</text><text x="24" y="184" fill="#9fb0c4" font-size="13">Bridging time is not shown</text>'
+  ),
+  23: frame(
+    'alpha-share',
+    'Line-end share of a surge, before and after series capacitance doubles.',
+    'At alpha 10 the sinh ratio at x = 0.1 is the voltage still remaining, 0.368. The first 10 percent of the turns holds 1 minus that remainder, 0.632. After series capacitance doubles the share is 0.507. The sinh ratio is not the share.',
+    '<text data-share="a" x="24" y="70" fill="#f5a623" font-size="16">First 10% holds 0.632</text><text data-share="b" x="24" y="114" fill="#9fb0c4" font-size="16">After doubling, holds 0.507</text><text x="24" y="164" fill="#9fb0c4" font-size="13">Remainder is 0.368, then 0.493</text>'
+  ),
+  24: frame(
+    'bund',
+    'Oil leaving the tank toward a sump, with a fire wall beside the unit.',
+    'The wall separates the unit from the yard. Spilled oil is led to a sump. The picture does not rank causes of fire and it does not give a probability.',
+    '<rect x="40" y="40" width="80" height="70" fill="#16324f"/><rect x="150" y="30" width="12" height="110" fill="#9fb0c4"/><path data-spill="1" d="M80 110 L80 160 L200 160" fill="none" stroke="#f5a623" stroke-width="3"/><text x="220" y="70" fill="#e8edf4" font-size="14">Wall</text><text x="180" y="184" fill="#9fb0c4" font-size="13">Sump</text>'
+  ),
+  25: frame(
+    'two-currents',
+    'The two line currents of the 500 MVA teaching unit, kept apart.',
+    '400 kV carries 721.69 A and 220 kV carries 1312.16 A on this sheet. They are terminal currents of one power unit. They are not added, and they are not the 1000 kVA distribution currents.',
+    '<text data-i="hv" x="24" y="70" fill="#e8edf4" font-size="16">400 kV: 721.69 A</text><text data-i="lv" x="24" y="114" fill="#f5a623" font-size="16">220 kV: 1312.16 A</text><text x="24" y="164" fill="#9fb0c4" font-size="14">Do not add these currents</text>'
+  ),
+  26: frame(
+    'omitted',
+    'Lines this course leaves blank because they depend on the edition or the enquiry.',
+    'Temperature-rise limits, insulation levels, impedance tolerances and prices stay blank. Each one is real, and each one is named by an edition, a manufacturer or an enquiry. This picture does not invent them.',
+    '<text x="24" y="52" fill="#9fb0c4" font-size="15">Rise limit: blank</text><text x="24" y="88" fill="#9fb0c4" font-size="15">Insulation level: blank</text><text x="24" y="124" fill="#9fb0c4" font-size="15">Tolerance: blank</text><text data-blank="page" x="24" y="164" fill="#f5a623" font-size="15">Not invented here</text>'
   )
 };
 
@@ -390,6 +432,48 @@ function paint(fig, kind, phase) {
       var node = fig.querySelector('[data-term="' + name + '"]');
       if (node) node.setAttribute('fill', name === which ? '#f5a623' : '#9fb0c4');
     });
+  }
+  if (kind === 'water-mass') {
+    var kg = fig.querySelector('[data-unit="kg"]');
+    var grams = fig.querySelector('[data-unit="g"]');
+    if (kg) kg.setAttribute('fill', phase < 0.5 ? '#f5a623' : '#e8edf4');
+    if (grams) grams.setAttribute('fill', phase < 0.5 ? '#9fb0c4' : '#f5a623');
+  }
+  if (kind === 'grading') {
+    var unit = fig.querySelector('[data-layer="u"]');
+    var half = fig.querySelector('[data-layer="h"]');
+    if (unit) unit.setAttribute('width', String(40 + phase * 30));
+    if (half) half.setAttribute('width', String(80 + phase * 60));
+  }
+  if (kind === 'oltc') {
+    var stepN = phase < 0.34 ? '1' : (phase < 0.67 ? '2' : '3');
+    ['1', '2', '3'].forEach(function (id) {
+      var node = fig.querySelector('[data-step="' + id + '"]');
+      if (node) node.setAttribute('fill', id === stepN ? '#f5a623' : '#9fb0c4');
+    });
+  }
+  if (kind === 'alpha-share') {
+    var first = fig.querySelector('[data-share="a"]');
+    var second = fig.querySelector('[data-share="b"]');
+    if (first) first.setAttribute('fill', phase < 0.5 ? '#f5a623' : '#9fb0c4');
+    if (second) second.setAttribute('fill', phase < 0.5 ? '#9fb0c4' : '#f5a623');
+  }
+  if (kind === 'bund') {
+    var spill = fig.querySelector('[data-spill="1"]');
+    if (spill) {
+      spill.setAttribute('stroke-dasharray', '8 6');
+      spill.setAttribute('stroke-dashoffset', String(-Math.round(phase * 40)));
+    }
+  }
+  if (kind === 'two-currents') {
+    var ih = fig.querySelector('[data-i="hv"]');
+    var il = fig.querySelector('[data-i="lv"]');
+    if (ih) ih.setAttribute('fill', phase < 0.5 ? '#f5a623' : '#e8edf4');
+    if (il) il.setAttribute('fill', phase < 0.5 ? '#9fb0c4' : '#f5a623');
+  }
+  if (kind === 'omitted') {
+    var mark = fig.querySelector('[data-blank="page"]');
+    if (mark) mark.setAttribute('opacity', String(0.4 + 0.6 * Math.abs(s)));
   }
 }
 

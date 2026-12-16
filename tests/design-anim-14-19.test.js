@@ -36,7 +36,5 @@ assert.match(ch18, /load units/);
 assert.match(ch18, /29\.4 units, not a price/);
 assert.equal((1.4 * 6 + 10.5 * 2).toFixed(1), math.N.capA);
 assert.doesNotMatch(ch18.slice(ch18.indexOf('data-tp-anim'), ch18.indexOf('</figure>')), /\$/);
-const ch20 = fs.readFileSync(path.join(root, 'learn/design/chapter-20/index.html'), 'utf8');
-assert.doesNotMatch(ch20, /data-tp-anim=/);
 
 console.log('design-anim 14-19: inrush, autotransformer, and blank rate passed');
