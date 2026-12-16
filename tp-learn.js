@@ -219,6 +219,11 @@
     var ch = chapterForLocation(pathname);
     return !!(ch && ch.n >= 2 && ch.n <= 26);
   }
+  /* A locked chapter is not a lesson the reader finished. Recording it
+   * would make Next skip a chapter they only saw the gate for. */
+  function shouldRecordVisit(pathname, paid) {
+    return !(chapterNeedsGate(pathname) && !paid);
+  }
   function nextUnreadChapter(progress) {
     var visited = (progress && progress.visited) || {};
     for (var i = 0; i < DESIGN_CHAPTERS.length; i++) {
@@ -284,6 +289,7 @@
       shouldSaveResume: shouldSaveResume, resumePath: resumePath,
       applyVisit: applyVisit, nextLesson: nextLesson, previousLesson: previousLesson,
       chapterForLocation: chapterForLocation, chapterNeedsGate: chapterNeedsGate,
+      shouldRecordVisit: shouldRecordVisit,
       nextUnreadChapter: nextUnreadChapter,
     };
   }
@@ -332,6 +338,7 @@
   /* ── progress + resume ──────────────────────────────────────────── */
   function recordVisit() {
     if (!isCoursePage()) return;
+    if (!shouldRecordVisit(location.pathname, isPaid())) return;
     var title = (document.title || '').replace(/\s*\|\s*TransformerPath\s*$/, '');
     saveProgress(applyVisit(readProgress(), location.pathname, location.hash, title, Date.now()));
   }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-chapter-locked="1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,6 +34,7 @@
 <style>
 html[data-chapter-locked="1"]{overflow:hidden}
 html[data-chapter-locked="1"] #tp-chapter-gate{display:flex !important}
+html[data-chapter-locked="1"] body > *:not(#tp-chapter-gate){display:none !important}
 #tp-chapter-gate{display:none;position:fixed;inset:0;z-index:99999;background:#0d1b2e;color:#fff;
 align-items:flex-start;justify-content:center;padding:24px 16px;text-align:center;overflow:auto;
 font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
@@ -52,7 +53,7 @@ text-align:center;padding:12px 14px;border-radius:10px;text-decoration:none;font
 (function(){function paid(){try{var record=JSON.parse(localStorage.getItem("tp-course-access")||"null");
 if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
 return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
-if(!paid())document.documentElement.setAttribute("data-chapter-locked","1");})();
+if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </script>
 </head>
 <body>
