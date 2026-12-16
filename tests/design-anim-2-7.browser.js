@@ -76,6 +76,11 @@ async function overflow(page) {
         await page.waitForTimeout(250);
         assert.equal(await page.locator('figure.tp-anim').getAttribute('data-phase'), paused, 'pause holds chapter ' + n);
         assert.equal(await page.locator('figure.tp-anim').getAttribute('data-running'), '0');
+        if (n === 6) {
+          await page.locator('[data-anim="scrub"]').fill('100');
+          assert.equal(await page.locator('figure.tp-anim').getAttribute('data-phase'), '1.000');
+          assert.equal(await page.locator('[data-mode="1"]').textContent(), 'OFAF');
+        }
         if (n === 3 && width === 1280) await page.locator('figure.tp-anim').screenshot({ path: path.join(shots, 'anim-ch3-flux-1280.png') });
         if (n === 6 && width === 390) await page.locator('figure.tp-anim').screenshot({ path: path.join(shots, 'anim-ch6-oil-390.png') });
       }

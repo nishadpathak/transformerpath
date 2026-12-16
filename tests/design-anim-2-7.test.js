@@ -35,5 +35,8 @@ const ch8 = fs.readFileSync(path.join(root, 'learn/design/chapter-8/index.html')
 assert.doesNotMatch(ch8, /data-tp-anim=/);
 assert.equal(anim.block(8), '');
 assert.equal((800 * 0.0007 * 40).toFixed(1), '22.4');
+assert.equal(anim.phaseOf(1, true), 1);
+assert.ok(Math.abs(anim.phaseOf(1.2, false) - 0.2) < 1e-9);
+assert.match(js, /data-oil="down"[\s\S]*stroke-dashoffset', String\(-shift\)\)/);
 
 console.log('design-anim 2-7: six scenes, controls, and reduced-motion hook passed');

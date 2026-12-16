@@ -86,9 +86,9 @@ function mount(fig, reduced) {
   var speedInput = fig.querySelector('[data-anim="speed"]');
   if (reduced) fig.setAttribute('data-reduced', '1');
   fig.setAttribute('data-running', '0');
-  function apply(t) {
-    phase = t - Math.floor(t);
+  function apply(t, holdEnd) {
     if (kind === 'oil-expand') phase = Math.max(0, Math.min(1, t));
+    else phase = phaseOf(t, holdEnd);
     fig.setAttribute('data-phase', phase.toFixed(3));
     paint(fig, kind, phase);
     if (scrub && document.activeElement !== scrub) scrub.value = String(Math.round(phase * 100));
@@ -127,7 +127,7 @@ function mount(fig, reduced) {
   if (speedInput) speedInput.addEventListener('input', function () { speed = Number(speedInput.value) / 100; });
   if (scrub) scrub.addEventListener('input', function () {
     stop();
-    apply(Number(scrub.value) / 100);
+    apply(Number(scrub.value) / 100, true);
   });
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {
@@ -193,7 +193,7 @@ function paint(fig, kind, phase) {
     if (up) up.setAttribute('stroke-dasharray', '8 6');
     if (up) up.setAttribute('stroke-dashoffset', String(-shift));
     if (down) down.setAttribute('stroke-dasharray', '8 6');
-    if (down) down.setAttribute('stroke-dashoffset', String(shift));
+    if (down) down.setAttribute('stroke-dashoffset', String(-shift));
     var mode = fig.querySelector('[data-mode="1"]');
     var fanMark = fig.querySelector('[data-fan="1"]');
     var name = phase < 0.34 ? 'ONAN' : (phase < 0.67 ? 'ONAF' : 'OFAF');
@@ -230,7 +230,13 @@ function setPath(fig, name, signed) {
   node.setAttribute('stroke', signed >= 0 ? '#f5a623' : '#7eb6ff');
 }
 
-var api = { block: block, BLOCKS: BLOCKS };
+function phaseOf(t, holdEnd) {
+  if (holdEnd && t >= 1) return 1;
+  var p = t - Math.floor(t);
+  return p < 0 ? p + 1 : p;
+}
+
+var api = { block: block, BLOCKS: BLOCKS, phaseOf: phaseOf };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAll);
