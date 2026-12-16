@@ -9,13 +9,20 @@ const event = {
   id: guide.ID, start: '2027-03-03', end: '2027-03-05',
   venue: 'Hotel InterContinental Medellín', city: 'Medellín', country: 'Colombia'
 };
-const base = guide.renderGuide({ event, sponsorLinked: true });
+const base = guide.renderGuide({ event, sponsorLinked: true, calendar: true });
 assert.match(base, /<html lang="es"/);
 assert.match(base, /<meta name="robots" content="index,follow"/);
 assert.strictEqual((base.match(/<h1>/g) || []).length, 1);
 assert.match(base, /<time datetime="2027-03-03">3 de marzo de 2027/);
 assert.match(base, /<time datetime="2027-03-05">5 de marzo de 2027/);
 assert.match(base, /600 USD/);
+assert.match(base, /\.\.\/\.\.\/ics\/step-power-transformers-2027\.ics/);
+assert.match(base, /data-track-placement="edition_es"/);
+assert.match(base, /Viaje a Medellín para STEP 2027/);
+assert(base.includes(guide.ROOT + '#tp-travel'));
+assert.match(base, /Cómo llegar al hotel sede/);
+const archived = guide.renderGuide({ event, upcoming: false, calendar: true });
+assert.doesNotMatch(archived, /600 USD|Viaje a Medellín|data-track-placement="edition_es"|href="\.\.\/\.\.\/ics\//);
 assert.match(base, /href="https:\/\/www\.step-latam\.com\/registro\/"/);
 assert.match(base, /href="\/services\/reinhausen-brasil\/"/);
 assert(!/utm_|affiliate|checkout/.test(base), 'editorial guide has no paid registration links');
@@ -30,7 +37,7 @@ if (process.argv[2]) {
   const es = fs.readFileSync(path.join(dir, guide.ES_FILE), 'utf8');
   const country = fs.readFileSync(path.join(dir, 'markets/colombia/index.html'), 'utf8');
   const region = fs.readFileSync(path.join(dir, 'directory/region/latin-america/index.html'), 'utf8');
-  const sitemap = fs.readdirSync(dir).filter((name) => /^sitemap(?:-\d+)?\.xml$/.test(name))
+  const sitemap = fs.readdirSync(dir).filter((name) => /^sitemap(?:-[a-z0-9]+)?\.xml$/.test(name))
     .map((name) => fs.readFileSync(path.join(dir, name), 'utf8')).join('\n');
   for (const [language, page] of [['en', en], ['es', es]]) {
     assert(page.includes('<link rel="canonical" href="' + guide.LANGUAGES[language] + '">'));

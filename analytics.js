@@ -181,6 +181,25 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
             !/\d{5}/.test(props.sub_id)) p.sub_id = props.sub_id;
         if (/^(?:hotel|flight|insurance|esim|learn|academy|jobs|for_manufacturers|transfer|car|kkday|activities)$/.test(props.placement || '')) p.placement = props.placement;
       }
+      // STEP click attribution only: exact public routes and fixed placement IDs.
+      if (name === 'event_registration_click' && props && props.event_id === 'step-power-transformers-2027') {
+        var stepPath = cleanPath(location.pathname);
+        var stepPlacements = {
+          '/events.html': 'events_hub',
+          '/events/step-power-transformers-2027/': 'edition',
+          '/events/step-power-transformers-2027/es/': 'edition_es',
+          '/directory/latin-america/': 'latam',
+          '/directory/region/latin-america/': 'latam',
+          '/directory/region/latin-america/es/': 'latam_es',
+          '/directory/region/latin-america/pt-br/': 'latam_pt'
+        };
+        if (stepPlacements[stepPath] === props.placement && props.registration_type === 'organiser') {
+          p.event_id = 'step-power-transformers-2027';
+          p.placement = stepPlacements[stepPath];
+          p.registration_type = 'organiser';
+          p.event_path = stepPath;
+        }
+      }
       if (provider === 'plausible') {
         window.plausible(name, { props: p, u: baseLocation() });
       } else if (provider === 'ga4') {
@@ -368,6 +387,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
     if (profileSection) track('directory_profile_view', { section: profileSection[1], source: profileSection[2] });
     var eventPage = /^\/events\/([a-z0-9_-]+)\/?$/.exec(path);
     if (eventPage) track('event_view', { event: eventPage[1] });
+    else if (path === "/events/step-power-transformers-2027/es/") track("event_view", { event: "step-power-transformers-2027" });
     var tenderPage = /^\/tenders\/([a-z0-9_-]+)\/?$/.exec(path);
     if (tenderPage) track('tender_view', { tender: tenderPage[1] });
     // Learn engagement starts with the view; learn_engaged (75% scroll)

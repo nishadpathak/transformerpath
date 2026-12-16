@@ -99,6 +99,26 @@ assert.ok(!JSON.stringify(events.events()).includes('secret'), 'destination URL/
 events.fire('d:click', { target: el({ tagName: 'A', getAttribute: k => (k === 'href' ? 'https://example.org/' : k === 'data-track' ? 'event_registration_click' : null), getAttributeNames: () => ['data-track'] }) });
 assert.deepEqual(events.names(), ['event_view', 'outbound_click', 'event_registration_click']);
 
+const stepPath = '/events/step-power-transformers-2027/es/';
+const attrs = {
+  'data-track': 'event_registration_click', 'data-track-event_id': 'step-power-transformers-2027',
+  'data-track-placement': 'edition_es', 'data-track-registration_type': 'organiser',
+  href: 'https://www.step-latam.com/registro/?ref=secret'
+};
+const stepClick = el({ tagName: 'A', getAttribute: k => attrs[k] || null, getAttributeNames: () => Object.keys(attrs) });
+const stepPage = page('https://transformerpath.com' + stepPath + '?private=secret', 'accepted');
+stepPage.fire('d:click', { target: stepClick });
+assert.deepEqual(stepPage.names(), ['event_view', 'event_registration_click']);
+assert.deepEqual(JSON.parse(JSON.stringify(stepPage.events()[1][2])), {
+  event_id: 'step-power-transformers-2027', placement: 'edition_es', registration_type: 'organiser', event_path: stepPath
+});
+const deniedStep = page('https://transformerpath.com' + stepPath, 'denied');
+deniedStep.fire('d:click', { target: stepClick });
+assert.deepEqual(deniedStep.names(), []);
+const wrongStepRoute = page('https://transformerpath.com/events.html', 'accepted');
+wrongStepRoute.fire('d:click', { target: stepClick });
+assert.deepEqual(JSON.parse(JSON.stringify(wrongStepRoute.events().find(r => r[1] === 'event_registration_click')[2])), {});
+
 const dir = page('https://transformerpath.com/manufacturers.html', 'accepted');
 const search = el({ tagName: 'INPUT', id: 'tpSearch', type: 'search', value: 'someone@example.com' });
 dir.fire('d:input', { target: search });

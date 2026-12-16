@@ -19,9 +19,9 @@ const list = fs.readFileSync('events.html', 'utf8');
 const stepBlock = list.slice(list.indexOf('<!-- TP_STEP_SPOTLIGHT_START -->'), list.indexOf('<!-- TP_STEP_SPOTLIGHT_END -->'));
 const enlitBlock = list.slice(list.indexOf('<!-- TP_ENLIT_EUROPE_START -->'), list.indexOf('<!-- TP_ENLIT_EUROPE_END -->'));
 
-assert.equal(step.STEP_REGISTRATION_URL, 'https://step-latam.com/en/');
-assert.equal((src.match(/https:\/\/step-latam\.com\/en\//g) || []).length, 1, 'registration URL lives on one swappable line');
-assert.match(src, /STEP_REGISTRATION_URL = 'https:\/\/step-latam\.com\/en\/'/);
+assert.equal(step.STEP_REGISTRATION_URL, 'https://step-latam.com/en/registro/');
+assert.equal((src.match(/https:\/\/step-latam\.com\/en\/registro\//g) || []).length, 1, 'registration URL lives on one swappable line');
+assert.match(src, /STEP_REGISTRATION_URL = 'https:\/\/step-latam\.com\/en\/registro\/'/);
 assert.doesNotMatch(src + organicSrc, /require\(['\"][^'\"]*paid-listings/);
 assert.doesNotMatch(src + organicSrc, /featuredEventHtml\(/);
 assert.equal(card.includes(step.STEP_REGISTRATION_URL), true);
@@ -39,7 +39,7 @@ assert.match(card, /Hotel InterContinental Medellín, Medellín, Colombia/);
 assert.match(card, /Power transformer seminar in Latin America for transformer engineers, suppliers and manufacturers/);
 assert.match(card, /lang="es"/);
 assert.match(card, /Seminario de transformadores de potencia en Medellín, 3-5 de marzo de 2027/);
-assert.match(card, /Register \/ event details/);
+assert.match(card, /Register on STEP’s website/);
 assert.match(card, /rel="noopener noreferrer"/);
 assert.match(card, /data-track="event_registration_click"/);
 assert.match(card, /data-track-event_id="step-power-transformers-2027"/);
@@ -54,6 +54,7 @@ assert.match(card, /#step-registration \.btn-outline:hover,#step-registration \.
 assert.match(card, /data-end="2027-03-05"/);
 assert.match(card, /end < day/);
 assert.match(card, /EVENTS_DAY_OFFSET_MS = 4 \* 60 \* 60 \* 1000/);
+assert.match(card, /<summary[^>]*>Plan travel to Medellín/);
 assert.match(card, /Flights to Medellín \(MDE, José María Córdova\)/);
 assert.match(card, /data-tp-dest="MDE"/);
 assert.match(card, /data-tp-marker="736890"/);
@@ -72,7 +73,7 @@ assert.doesNotMatch(card, /Portillo|Briotto|Branco/);
 const visible = card.replace(/<[^>]+>/g, ' ');
 assert.doesNotMatch(visible, /\bsponsored\b|\bpaid\b|\bpartner\b/i);
 const register = card.match(/<a class="btn btn-amber[\s\S]*?<\/a>/)[0];
-assert.match(register, /Register \/ event details/);
+assert.match(register, /Register on STEP’s website/);
 assert.equal(register.includes('sponsored'), false);
 assert.match(register, /target="_blank"/);
 assert.match(register, /rel="noopener noreferrer"/);
@@ -128,7 +129,7 @@ for (const [name, html, label, placement] of [
   assert.match(block, /data-feature="editorial"/);
   assert.match(block, /class="card tp-editorial-feature"/);
   assert.match(block, new RegExp('data-track-placement="' + placement + '"'));
-  assert.match(block, /href="https:\/\/step-latam\.com\/en\/"/);
+  assert.ok(block.includes('href="' + step.registrationUrl(placement === 'latam_es' ? 'es' : 'en') + '"'));
   assert.match(block, /rel="noopener noreferrer"/);
   assert.match(block, /data-track="event_registration_click"/);
   assert.doesNotMatch(block, /utm_|data-paid-badge|>FEATURED</);
@@ -147,7 +148,7 @@ for (const [file, label] of [
   const block = editorial(page);
   assert(page.indexOf('id="step-registration"') < page.indexOf('id="markets"'), file);
   assert.match(block, new RegExp('>' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '<'));
-  assert.match(block, /href="https:\/\/step-latam\.com\/en\/"/);
+  assert.ok(block.includes('href="' + step.registrationUrl(file.includes('/es/') ? 'es' : 'en') + '"'));
   assert.match(block, /data-feature="editorial"/);
   assert.doesNotMatch(block, /utm_|data-paid-badge|>FEATURED</);
 }
