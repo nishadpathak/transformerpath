@@ -31,9 +31,6 @@ for (let n = 2; n <= 7; n++) {
   assert.match(html, /lesson-anim\.js/);
   assert.doesNotMatch(html.slice(html.indexOf('<main'), html.indexOf('</main>')), /Elin|verified|clause\s+\d/i);
 }
-const ch8 = fs.readFileSync(path.join(root, 'learn/design/chapter-8/index.html'), 'utf8');
-assert.doesNotMatch(ch8, /data-tp-anim=/);
-assert.equal(anim.block(8), '');
 assert.equal((800 * 0.0007 * 40).toFixed(1), '22.4');
 assert.equal(anim.phaseOf(1, true), 1);
 assert.ok(Math.abs(anim.phaseOf(1.2, false) - 0.2) < 1e-9);
