@@ -32,8 +32,6 @@ for (let n = 8; n <= 13; n++) {
   assert.match(main, /<figcaption/);
   assert.doesNotMatch(main, /Elin|verified|clause\s+\d/i);
 }
-const ch14 = fs.readFileSync(path.join(root, 'learn/design/chapter-14/index.html'), 'utf8');
-assert.doesNotMatch(ch14, /data-tp-anim=/);
 assert.match(fs.readFileSync(path.join(root, 'learn/design/chapter-11/index.html'), 'utf8'), /27\.5/);
 assert.match(fs.readFileSync(path.join(root, 'learn/design/chapter-11/index.html'), 'utf8'), /27\.493/);
 assert.match(fs.readFileSync(path.join(root, 'learn/design/chapter-13/index.html'), 'utf8'), /11 mark/);

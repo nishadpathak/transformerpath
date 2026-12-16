@@ -96,6 +96,42 @@ var BLOCKS = {
     '<circle cx="180" cy="108" r="62" fill="none" stroke="#1e3a5c" stroke-width="2"/><text x="168" y="38" fill="#9fb0c4" font-size="13">12</text><text x="108" y="58" fill="#9fb0c4" font-size="13">11</text><text x="232" y="58" fill="#9fb0c4" font-size="13">1</text><line data-phasor="hv" x1="180" y1="108" x2="180" y2="52" stroke="#e8edf4" stroke-width="3"/><line data-phasor="lv" x1="180" y1="108" x2="150" y2="62" stroke="#f5a623" stroke-width="3"/><text x="24" y="190" fill="#9fb0c4" font-size="13">Orange is the low-voltage vector</text>',
     '',
     '0'
+  ),
+  14: frame(
+    'inrush',
+    'A flux demand that the steel cannot follow, and current peaks that decay. No ampere value is calculated.',
+    'With this illustration’s residual, the linear target is 4.455 T. Grain-oriented steel saturates near 2 T, so the core does not reach 4.455 T. The peaks get smaller over successive cycles. Their ampere value needs the saturated inductance and the source, which this picture does not calculate.',
+    '<line x1="40" y1="36" x2="320" y2="36" stroke="#9fb0c4" stroke-dasharray="4 4"/><text x="44" y="30" fill="#9fb0c4" font-size="12">Linear target 4.455 T</text><line x1="40" y1="78" x2="320" y2="78" stroke="#f5a623"/><text x="44" y="72" fill="#f5a623" font-size="12">Saturation neighbourhood, near 2 T</text><rect data-spike="0" x="50" y="90" width="28" height="60" fill="#7eb6ff"/><rect data-spike="1" x="110" y="110" width="28" height="40" fill="#7eb6ff"/><rect data-spike="2" x="170" y="124" width="28" height="26" fill="#7eb6ff"/><rect data-spike="3" x="230" y="134" width="28" height="16" fill="#7eb6ff"/><text x="40" y="186" fill="#9fb0c4" font-size="13">Peaks decay. Amperes are not calculated.</text>'
+  ),
+  15: frame(
+    'auto-power',
+    'Terminal throughput and transformed power on the 500 MVA autotransformer teaching sheet.',
+    'The terminal rating is 500 MVA. The power transformed through the magnetic circuit is 500 × (400 − 220) / 400 = 225 MVA. The terminal currents are not added to make that figure.',
+    '<path data-flow="through" d="M30 90 L330 90" stroke="#e8edf4" stroke-width="4"/><path data-flow="mag" d="M150 90 L150 40 L230 40 L230 90" fill="none" stroke="#f5a623" stroke-width="3"/><text x="30" y="130" fill="#e8edf4" font-size="15">500 MVA at the terminals</text><text x="30" y="160" fill="#f5a623" font-size="15">225 MVA transformed</text>'
+  ),
+  16: frame(
+    'aging',
+    'Heat and moisture together raise aging stress. No life in years is calculated.',
+    'Both heat and moisture are site and duty inputs. The picture only shows that stress rises when both are present. It does not print a life, a moisture limit, or a transport figure.',
+    '<rect data-heat="1" x="40" y="70" width="24" height="40" fill="#f5a623"/><text x="74" y="96" fill="#e8edf4" font-size="14">Heat</text><rect data-moist="1" x="160" y="70" width="24" height="40" fill="#7eb6ff"/><text x="194" y="96" fill="#e8edf4" font-size="14">Moisture</text><rect data-stress="1" x="40" y="140" width="40" height="16" fill="#e8edf4"/><text x="90" y="154" fill="#9fb0c4" font-size="14">Aging stress, no years</text>'
+  ),
+  17: frame(
+    'buchholz',
+    'A gas bubble rising from the tank toward the gas relay.',
+    'Gas in the oil rises into the relay. That is the Buchholz signal. The picture does not set a slope, a pickup, or a gas limit.',
+    '<rect x="40" y="90" width="180" height="70" fill="#16324f"/><rect x="150" y="30" width="16" height="70" fill="#1e3a5c"/><circle data-bubble="1" cx="158" cy="140" r="7" fill="#e8edf4"/><text x="180" y="50" fill="#9fb0c4" font-size="14">Relay</text><text x="40" y="184" fill="#9fb0c4" font-size="13">No slope and no gas limit</text>'
+  ),
+  18: frame(
+    'loss-rate',
+    'Loss evaluation with the buyer’s rate left blank.',
+    'The stated losses are 1.4 kW no-load and 10.5 kW load. The money rate per kilowatt is the buyer’s enquiry. This picture does not print a currency amount.',
+    '<text x="24" y="64" fill="#e8edf4" font-size="16">1.4 kW × rate</text><text x="24" y="104" fill="#e8edf4" font-size="16">10.5 kW × rate</text><text data-blank="1" x="24" y="154" fill="#f5a623" font-size="16">rate: not stated</text>'
+  ),
+  19: frame(
+    'term-link',
+    'Three course terms, each tied to the quantity already defined.',
+    'Flux is the core quantity. Dyn11 is the 11-mark group, not Dyn1. No-load loss on the teaching unit is the stated 1.4 kW, not a curve result. The highlight moves. It does not add a new number.',
+    '<text data-term="flux" x="24" y="56" fill="#e8edf4" font-size="16">Flux: core, webers</text><text data-term="group" x="24" y="100" fill="#9fb0c4" font-size="16">Dyn11: the 11 mark</text><text data-term="loss" x="24" y="144" fill="#9fb0c4" font-size="16">No-load: stated 1.4 kW</text>'
   )
 };
 
@@ -304,6 +340,52 @@ function paint(fig, kind, phase) {
     var lag = Math.PI / 6;
     setPhasor(fig, 'hv', ang, 56);
     setPhasor(fig, 'lv', ang - lag, 48);
+  }
+  if (kind === 'inrush') {
+    var shown = Math.min(3, Math.floor(phase * 4));
+    for (var i = 0; i < 4; i++) {
+      var bar = fig.querySelector('[data-spike="' + i + '"]');
+      if (!bar) continue;
+      bar.setAttribute('opacity', i <= shown ? '1' : '0.2');
+    }
+  }
+  if (kind === 'auto-power') {
+    var shiftP = Math.round(phase * 36);
+    var through = fig.querySelector('[data-flow="through"]');
+    var mag = fig.querySelector('[data-flow="mag"]');
+    if (through) {
+      through.setAttribute('stroke-dasharray', '8 6');
+      through.setAttribute('stroke-dashoffset', String(-shiftP));
+    }
+    if (mag) {
+      mag.setAttribute('stroke-dasharray', '6 5');
+      mag.setAttribute('stroke-dashoffset', String(-shiftP));
+    }
+  }
+  if (kind === 'aging') {
+    var heat = fig.querySelector('[data-heat="1"]');
+    var moist = fig.querySelector('[data-moist="1"]');
+    var stress = fig.querySelector('[data-stress="1"]');
+    if (heat) heat.setAttribute('height', String(20 + phase * 50));
+    if (heat) heat.setAttribute('y', String(110 - phase * 50));
+    if (moist) moist.setAttribute('height', String(16 + phase * 54));
+    if (moist) moist.setAttribute('y', String(110 - phase * 54));
+    if (stress) stress.setAttribute('width', String(40 + phase * 180));
+  }
+  if (kind === 'buchholz') {
+    var bubble = fig.querySelector('[data-bubble="1"]');
+    if (bubble) bubble.setAttribute('cy', String(140 - phase * 100));
+  }
+  if (kind === 'loss-rate') {
+    var blank = fig.querySelector('[data-blank="1"]');
+    if (blank) blank.setAttribute('opacity', String(0.45 + 0.55 * Math.abs(s)));
+  }
+  if (kind === 'term-link') {
+    var which = phase < 0.34 ? 'flux' : (phase < 0.67 ? 'group' : 'loss');
+    ['flux', 'group', 'loss'].forEach(function (name) {
+      var node = fig.querySelector('[data-term="' + name + '"]');
+      if (node) node.setAttribute('fill', name === which ? '#f5a623' : '#9fb0c4');
+    });
   }
 }
 
