@@ -330,6 +330,8 @@
     return ch ? { id: ch.id, label: ch.label, href: ch.href, n: ch.n } : null;
   }
   function chapterNeedsGate(pathname) {
+    var path = stripSlash(normalizePathname(pathname));
+    if (path === '/learn/design/sheet') return true;
     var ch = chapterForLocation(pathname);
     return !!(ch && ch.n >= 2 && ch.n <= 26);
   }
@@ -370,6 +372,7 @@
       if (idx < list.length - 1) return lessonDest(list[idx + 1]);
       return null;
     }
+    if (stripSlash(normalizePathname(pathname)) === '/learn/design/sheet') return null;
     var id = stepForLocation(pathname || '', hash || '');
     var onStep = !!id;
     if (!id && hasSavedLesson(progress)) id = stepFromHref(resumeTarget(progress).href);

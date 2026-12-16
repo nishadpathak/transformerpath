@@ -119,10 +119,12 @@ function page(ch, part) {
     '<p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#8a6a12;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Learning plan</span></p>' +
     '<h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">' + esc(h1) + '</h1>' +
     '<p>Chapter ' + n + ' of 26. ' + esc(description) + '</p></div></section>\n';
+  var sheet = require('../learn/design/design-sheet');
   var main = '<main id="main" class="guide-wrap" tabindex="-1" data-design-chapter="' + n + '">\n' +
     '<p class="guide-note"><strong>Learning plan lesson.</strong> Chapter 1 is free. This chapter opens when Learning access is already on this browser. It does not offer a class or a call. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>\n' +
     partsNav(n, href) +
     body + '\n' +
+    (part ? '' : sheet.added(n)) +
     nav(href) +
     '<h2>Continue</h2>\n<ul>\n<li><a href="/learn.html#design-curriculum">Design curriculum</a></li>\n<li><a href="/pricing.html">Plans</a></li>\n</ul>\n</main>\n';
   return head + '\n' + hero + main + footer;
@@ -170,6 +172,37 @@ learnApi.lessonList().forEach(function (lesson) {
   process.stdout.write('wrote ' + rel + '\n');
 });
 
+var sheet = require('../learn/design/design-sheet');
+var sheetTitle = 'Design sheet: two teaching units | TransformerPath';
+var sheetDesc = 'The running 1000 kVA distribution example and the separate 500 MVA power example, with every calculated cell taken from the course arithmetic.';
+if (sheetTitle.length > 65) throw new Error('sheet title ' + sheetTitle.length);
+if (sheetDesc.length < 140 || sheetDesc.length > 160) throw new Error('sheet description ' + sheetDesc.length);
+var sheetCanonical = 'https://transformerpath.com/learn/design/sheet/';
+var sheetHead = header
+  .replace('<html lang="en" data-theme="dark">', '<html lang="en" data-theme="dark" data-chapter-locked="1">')
+  .replace(/<title>[^<]*<\/title>/, '<title>' + esc(sheetTitle) + '</title>')
+  .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(sheetDesc) + '">')
+  .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + sheetCanonical + '">')
+  .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Design sheet: two teaching units">')
+  .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(sheetDesc) + '">')
+  .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + sheetCanonical + '">')
+  .replace('</head>', GATE_HEAD + '\n</head>')
+  .replace('<body>', '<body>\n' + gateDiv(0)
+    .replace('Chapter 0 is part of the Learning plan', 'The design sheet is part of the Learning plan')
+    .replace('href="/learn.html#design-chapter-0"', 'href="/learn.html#design-curriculum"')
+    .replace('Back to the chapter card', 'Back to the curriculum'));
+var sheetHtml = sheetHead + '\n' +
+  '<section class="hero" style="padding:48px 0 28px"><div class="container">' +
+  '<p style="margin:0 0 8px"><a href="/learn.html#design-curriculum" style="color:var(--accent);font-weight:700">Design curriculum</a></p>' +
+  '<h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">Design sheet: two teaching units</h1>' +
+  '<p>' + esc(sheetDesc) + '</p></div></section>\n' +
+  '<main id="main" class="guide-wrap" tabindex="-1">\n' + sheet.pageBody() +
+  '<p><a href="/learn.html#design-curriculum">Design curriculum</a></p>\n</main>\n' + footer;
+var sheetRel = path.join('learn', 'design', 'sheet', 'index.html');
+fs.mkdirSync(path.dirname(path.join(ROOT, sheetRel)), { recursive: true });
+fs.writeFileSync(path.join(ROOT, sheetRel), sheetHtml);
+process.stdout.write('wrote ' + sheetRel + '\n');
+
 var hubPath = path.join(ROOT, 'learn.html');
 var hub = fs.readFileSync(hubPath, 'utf8');
 hub = hub.replace(
@@ -197,6 +230,7 @@ lessons.chapters.forEach(function (ch) {
   var rel = 'learn/design/chapter-' + ch.n + '/index.html';
   if (!doc.pages[rel]) doc.pages[rel] = '2026-12-16';
 });
+if (!doc.pages['learn/design/sheet/index.html']) doc.pages['learn/design/sheet/index.html'] = '2026-12-16';
 learnApi.lessonList().forEach(function (lesson) {
   if (!lesson.slug) return;
   var rel = 'learn/design/chapter-' + lesson.n + '/' + lesson.slug + '/index.html';
