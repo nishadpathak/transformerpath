@@ -231,6 +231,17 @@ async function completedPath(browser, base) {
     var next = document.getElementById('tp-next-lesson');
     return next && next.hidden === true && getComputedStyle(next).display === 'none';
   });
+  await page.evaluate(function () { location.hash = '#design-chapter-3'; });
+  await page.waitForFunction(function () {
+    var quiz = document.querySelector('#quizContainer + p a[data-tp-next-lesson]');
+    var hub = document.getElementById('tp-next-lesson');
+    var nav = document.getElementById('tp-nav-next');
+    return quiz && hub && nav
+      && quiz.getAttribute('href') === '/learn.html#design-chapter-4'
+      && hub.getAttribute('href') === '/learn.html#design-chapter-4'
+      && nav.getAttribute('href') === '/learn.html#design-chapter-4'
+      && getComputedStyle(quiz).display !== 'none';
+  });
   await context.close();
 }
 

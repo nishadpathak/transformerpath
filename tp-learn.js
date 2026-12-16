@@ -36,10 +36,29 @@
     return !!(record && Number(record.expiry) > (now || Date.now()));
   }
   function stepForLocation(pathname, hash) {
-    var here = pathname + (hash || '');
+    var path = String(pathname || '').split('?')[0].split('#')[0];
+    var here = path + (hash || '');
+    function bare(href) {
+      var value = String(href || '');
+      var cut = value.indexOf('#');
+      return { path: cut < 0 ? value : value.slice(0, cut), hash: cut < 0 ? '' : value.slice(cut) };
+    }
+    function same(a, b) {
+      if (a === b) return true;
+      if (!a || !b) return false;
+      if (a.charAt(a.length - 1) === '/') a = a.slice(0, -1);
+      if (b.charAt(b.length - 1) === '/') b = b.slice(0, -1);
+      return a === b && a !== '';
+    }
     for (var i = 0; i < DESIGN_PATH.length; i++) {
       var s = DESIGN_PATH[i];
-      if (s.href === here || s.also.indexOf(pathname) !== -1) return s.id;
+      if (s.href === here) return s.id;
+      var target = bare(s.href);
+      if (!target.hash && same(target.path, path)) return s.id;
+      var also = s.also || [];
+      for (var j = 0; j < also.length; j++) {
+        if (same(bare(also[j]).path, path)) return s.id;
+      }
     }
     return null;
   }
@@ -270,10 +289,27 @@
   }
   function refreshAfterMove() {
     recordVisit();
-    var nav = document.getElementById('tp-course-nav');
-    if (nav) nav.remove();
-    courseNav();
+    var stored = readProgress();
+    var resume = resumeTarget(stored);
+    var upcoming = nextLesson(location.pathname, location.hash, stored);
+    var prog = computeProgress(stored);
+    var resumeLink = document.getElementById('tp-nav-resume');
+    if (resumeLink) {
+      resumeLink.href = resume.href;
+      resumeLink.textContent = 'Resume: ' + resume.label;
+    }
+    var navNext = document.getElementById('tp-nav-next');
+    if (upcoming && !navNext && resumeLink && resumeLink.parentNode) {
+      navNext = document.createElement('a');
+      navNext.id = 'tp-nav-next';
+      navNext.style.cssText = 'color:#f5a623;font-weight:700;text-decoration:none';
+      resumeLink.parentNode.insertBefore(navNext, resumeLink.nextSibling);
+    }
+    showNextAnchor(navNext, upcoming, false);
+    var status = document.getElementById('tp-nav-progress');
+    if (status) status.textContent = 'Design path ' + prog.done + '/' + prog.total + ' (' + prog.pct + '%)';
     renderPath();
+    placeNextLessons();
     paintNextLessons();
   }
 
@@ -305,7 +341,7 @@
       + '<a href="/engineer-track.html" style="color:#e8edf4;text-decoration:none">Engineer Track</a>'
       + '<a href="/academy.html" style="color:#e8edf4;text-decoration:none">Tools</a>'
       + '<a href="/learn.html#access-help" style="color:#e8edf4;text-decoration:none">Access help</a>'
-      + '<span role="status" style="margin-left:auto;color:#9fb0c4">Design path ' + prog.done + '/' + prog.total
+      + '<span id="tp-nav-progress" role="status" style="margin-left:auto;color:#9fb0c4">Design path ' + prog.done + '/' + prog.total
       + ' (' + prog.pct + '%)</span>';
     document.body.insertBefore(nav, document.body.firstChild);
   }
@@ -455,17 +491,27 @@
   }
   function placeNextLessons() {
     var step = nextLesson(location.pathname, location.hash, readProgress());
-    if (!step) return;
     var blocks = document.querySelectorAll('[data-self-check], #design-module-1-quiz, #quizContainer');
     Array.prototype.forEach.call(blocks, function (node) {
-      var holder = node.id === 'quizContainer' || node.id === 'design-module-1-quiz' ? node : node;
-      if (holder.nextElementSibling && holder.nextElementSibling.querySelector && holder.nextElementSibling.querySelector('[data-tp-next-lesson]')) return;
-      var p = document.createElement('p');
-      p.style.margin = '14px 0 0';
-      p.appendChild(nextLessonAnchor(step));
-      if (holder.parentNode) holder.parentNode.insertBefore(p, holder.nextSibling);
+      var sib = node.nextElementSibling;
+      var existing = sib && sib.querySelector && sib.querySelector('[data-tp-next-lesson]');
+      if (existing) {
+        showNextAnchor(existing, step, true);
+        return;
+      }
+      if (!step || !node.parentNode) return;
+      var wrap = document.createElement('p');
+      wrap.style.margin = '14px 0 0';
+      wrap.appendChild(nextLessonAnchor(step));
+      node.parentNode.insertBefore(wrap, node.nextSibling);
     });
-    if (!isLessonPage(location.pathname) || document.querySelector('main [data-tp-next-lesson]')) return;
+    if (!isLessonPage(location.pathname)) return;
+    var inMain = document.querySelector('main [data-tp-next-lesson]');
+    if (inMain) {
+      showNextAnchor(inMain, step, true);
+      return;
+    }
+    if (!step) return;
     var main = document.querySelector('main');
     if (!main) return;
     var end = document.createElement('p');

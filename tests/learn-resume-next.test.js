@@ -81,6 +81,8 @@ assert.equal(learn.nextLesson('/learn.html', '#design-chapter-3', {}).id, 'sizin
 assert.equal(learn.nextLesson('/learn.html', '#design-chapter-4', {}).href, '/learn/volume-9/module-1/');
 assert.equal(learn.nextLesson('/learn/volume-9/module-1/', '', {}).href, '/learn/volume-8/module-1/');
 assert.equal(learn.nextLesson('/learn/volume-8/module-1/', '#hot-spot', {}).href, '/learn/volume-10/module-1/');
+assert.equal(learn.stepForLocation('/learn/volume-10/module-1/', '#radial-forces'), 'short-circuit');
+assert.equal(learn.nextLesson('/learn/volume-10/module-1/', '#radial-forces', { steps: { flux: 1 }, last: null, visited: {} }), null);
 assert.equal(learn.nextLesson('/learn/volume-10/module-1/', '', {}), null);
 
 assert.equal(
