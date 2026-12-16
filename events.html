@@ -3943,7 +3943,7 @@ Showing 149 upcoming events. 112 upcoming confirmed · 37 projected · 45 countr
       <div class="dates">3 Mar 2027 → 5 Mar 2027</div>
       <div class="venue">📍 Hotel InterContinental Medellín — Medellín, Colombia · Latin America</div>
       <p style="color:var(--muted); font-size:.92rem; margin-bottom:10px">Power-transformer seminar in Medellín with organiser-confirmed dates of 3–5 March 2027. The organiser says existing registrations remain valid.</p>
-      <p class="step-code" lang="en" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 8px">Use code <span class="step-code-chip" style="display:inline-flex;align-items:center;gap:6px;padding:2px 2px 2px 10px;border:1px solid var(--accent);border-radius:999px;background:rgba(245,166,35,.12)"><code style="font-weight:800;letter-spacing:.04em">TRANSFORMERPATH</code><button type="button" class="step-code-copy" data-step-code="TRANSFORMERPATH" data-copied="Copied" data-track="step_promo_code_copy" data-track-event_id="step-power-transformers-2027" data-track-code="TRANSFORMERPATH" aria-label="Copy code TRANSFORMERPATH" style="min-height:44px;padding:4px 12px;border:0;border-radius:999px;background:var(--accent);color:var(--navy);font:inherit;font-weight:700;cursor:pointer">Copy</button></span>  at registration for 5% off (not combinable with other offers).</p>
+      <div data-step-promo data-end="2027-03-05"><p class="step-code" lang="en" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 8px">Use code <span class="step-code-chip" style="display:inline-flex;align-items:center;gap:6px;padding:2px 2px 2px 10px;border:1px solid var(--accent);border-radius:999px;background:rgba(245,166,35,.12)"><code style="font-weight:800;letter-spacing:.04em">TRANSFORMERPATH</code><button type="button" class="step-code-copy" data-step-code="TRANSFORMERPATH" data-copied="Copied" data-track="step_promo_code_copy" data-track-event_id="step-power-transformers-2027" data-track-code="TRANSFORMERPATH" aria-label="Copy code TRANSFORMERPATH" style="min-height:44px;padding:4px 12px;border:0;border-radius:999px;background:var(--accent);color:var(--navy);font:inherit;font-weight:700;cursor:pointer">Copy</button></span>  at registration for 5% off (not combinable with other offers).</p></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap">
         <a class="btn btn-amber btn-sm" href="https://step-latam.com/en/" target="_blank" rel="noopener">Official site →</a>
         <a class="btn btn-outline btn-sm" href="/events/step-power-transformers-2027/">Event page →</a>
@@ -5746,7 +5746,7 @@ function render() {
   function eventVenue(ev) {
     return cards.venueLabel(ev).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  const STEP_LISTING_NOTE = "<p class=\"step-code\" lang=\"en\" style=\"display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 8px\">Use code <span class=\"step-code-chip\" style=\"display:inline-flex;align-items:center;gap:6px;padding:2px 2px 2px 10px;border:1px solid var(--accent);border-radius:999px;background:rgba(245,166,35,.12)\"><code style=\"font-weight:800;letter-spacing:.04em\">TRANSFORMERPATH</code><button type=\"button\" class=\"step-code-copy\" data-step-code=\"TRANSFORMERPATH\" data-copied=\"Copied\" data-track=\"step_promo_code_copy\" data-track-event_id=\"step-power-transformers-2027\" data-track-code=\"TRANSFORMERPATH\" aria-label=\"Copy code TRANSFORMERPATH\" style=\"min-height:44px;padding:4px 12px;border:0;border-radius:999px;background:var(--accent);color:var(--navy);font:inherit;font-weight:700;cursor:pointer\">Copy</button></span>  at registration for 5% off (not combinable with other offers).</p>";
+  const STEP_LISTING_NOTE = "<div data-step-promo data-end=\"2027-03-05\"><p class=\"step-code\" lang=\"en\" style=\"display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 8px\">Use code <span class=\"step-code-chip\" style=\"display:inline-flex;align-items:center;gap:6px;padding:2px 2px 2px 10px;border:1px solid var(--accent);border-radius:999px;background:rgba(245,166,35,.12)\"><code style=\"font-weight:800;letter-spacing:.04em\">TRANSFORMERPATH</code><button type=\"button\" class=\"step-code-copy\" data-step-code=\"TRANSFORMERPATH\" data-copied=\"Copied\" data-track=\"step_promo_code_copy\" data-track-event_id=\"step-power-transformers-2027\" data-track-code=\"TRANSFORMERPATH\" aria-label=\"Copy code TRANSFORMERPATH\" style=\"min-height:44px;padding:4px 12px;border:0;border-radius:999px;background:var(--accent);color:var(--navy);font:inherit;font-weight:700;cursor:pointer\">Copy</button></span>  at registration for 5% off (not combinable with other offers).</p></div>";
   function eventCard(ev) {
     const open = !datesNotConfirmed(ev);
     const soon = open && !isLiveNow(ev) && relDays(ev.s) > 0 && relDays(ev.s) <= 31;
@@ -5885,6 +5885,10 @@ else render();
     document.querySelectorAll('#grid .event-card[data-end]').forEach(function(card){
       var de = card.getAttribute('data-end');
       if (de && de < day) card.remove();
+    });
+    document.querySelectorAll('[data-step-promo]').forEach(function(node){
+      var promoEnd = node.getAttribute('data-end') || '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(promoEnd) && promoEnd < day) node.remove();
     });
     document.querySelectorAll('#upNext .up-next-card').forEach(function(c){
       var rel = c.querySelector('[data-rel-end]');

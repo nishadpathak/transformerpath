@@ -299,7 +299,7 @@ function renderEvents(html) {
       <div class="dates">${dateLbl}${relLabel(ev)}</div>
       <div class="venue">📍 ${venueLbl}${esc(ev.r) ? ' · ' + esc(ev.r) : ''}</div>
       <p style="color:var(--muted); font-size:.92rem; margin-bottom:10px">${esc(ev.d)}</p>
-      ${ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-spotlight').codeOffer('en') : ''}
+      ${ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-promo').listingNote() : ''}
       <div style="display:flex; gap:8px; flex-wrap:wrap">
         ${ev.u ? `<a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">Official site →</a>` : '<span>Official site: Not yet published by organiser</span>'}
         ${eventHref(ev, { fallbackListing: false, preferDated: true }) ? `<a class="btn btn-outline btn-sm" href="${esc(eventHref(ev, { fallbackListing: false, preferDated: true }))}">Event page →</a>` : ''}
@@ -368,7 +368,7 @@ function renderEvents(html) {
     if (row) travelRows[ev.id] = row;
   });
   html = html.replace('const TP_TRAVEL_ROWS = {};', 'const TP_TRAVEL_ROWS = ' + JSON.stringify(travelRows) + ';');
-  const stepNote = require('./lib/event-step-spotlight').codeOffer('en');
+  const stepNote = require('./lib/event-step-promo').listingNote();
   if (html.indexOf('const STEP_LISTING_NOTE = ') >= 0) {
     html = html.replace(/const STEP_LISTING_NOTE = [\s\S]*?;\n/, 'const STEP_LISTING_NOTE = ' + JSON.stringify(stepNote) + ';\n');
   }
