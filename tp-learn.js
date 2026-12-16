@@ -14,6 +14,8 @@
  * Progress is local to this browser (localStorage 'tp-learn-progress-v1'):
  * visited course pages, design-path steps opened, and the last lesson, so
  * "Resume" returns to where the learner left off instead of page one.
+ * Track, academy, and hub landing pages never overwrite that saved lesson.
+ * Only a real lesson or module page (including a section anchor on it) does.
  */
 (function () {
   'use strict';
@@ -51,12 +53,127 @@
     for (var i = 0; i < DESIGN_PATH.length; i++) if (!done[DESIGN_PATH[i].id]) return DESIGN_PATH[i];
     return null;
   }
+  function normalizePathname(pathname) {
+    var p = String(pathname || '').split('?')[0].split('#')[0];
+    if (!p) return '';
+    if (p.charAt(0) !== '/') p = '/' + p;
+    if (p.length > 11 && p.slice(-11) === '/index.html') p = p.slice(0, -10);
+    return p;
+  }
+  function isLandingPage(pathname) {
+    var p = normalizePathname(pathname);
+    return p === '/learn.html' || p === '/learn' || p === '/learn/'
+      || p === '/engineer-track.html' || p === '/engineer-track' || p === '/engineer-track/'
+      || p === '/academy.html' || p === '/academy' || p === '/academy/';
+  }
+  function isLessonPage(pathname) {
+    var p = normalizePathname(pathname);
+    if (!p || isLandingPage(p)) return false;
+    return p.indexOf('/learn/') === 0 || p.indexOf('/engineer-track/') === 0;
+  }
+  function sectionHash(hash) {
+    var h = String(hash || '');
+    if (!h || h === '#') return '';
+    if (h.charAt(0) !== '#') h = '#' + h;
+    if (h === '#access-help' || h.indexOf('#access=') === 0) return '';
+    return h;
+  }
+  function resumePath(pathname, hash) {
+    var p = normalizePathname(pathname);
+    if (!isLessonPage(p)) return '';
+    return p + sectionHash(hash);
+  }
+  function shouldSaveResume(pathname, hash) {
+    return !!resumePath(pathname, hash);
+  }
+  function splitHref(href) {
+    var value = String(href || '');
+    var cut = value.indexOf('#');
+    if (cut < 0) return { pathname: normalizePathname(value), hash: '' };
+    return { pathname: normalizePathname(value.slice(0, cut)), hash: value.slice(cut) };
+  }
+  function lessonRecord(path, title) {
+    var parts = splitHref(path);
+    var saved = resumePath(parts.pathname, parts.hash);
+    if (!saved) return null;
+    return { href: saved, label: title || 'your last lesson' };
+  }
+  function mostRecentLesson(progress) {
+    var visited = (progress && progress.visited) || {};
+    var best = null;
+    Object.keys(visited).forEach(function (key) {
+      var item = visited[key] || {};
+      var candidate = lessonRecord(item.path || key, item.title);
+      if (!candidate) return;
+      var at = Number(item.at) || 0;
+      if (!best || at >= best.at) best = { href: candidate.href, label: candidate.label, at: at };
+    });
+    return best;
+  }
+  function hasSavedLesson(progress) {
+    var last = progress && progress.last;
+    if (last && lessonRecord(last.path, last.title)) return true;
+    return !!mostRecentLesson(progress);
+  }
   function resumeTarget(progress) {
-    if (progress && progress.last && progress.last.path && progress.last.path !== '/learn.html') {
-      return { href: progress.last.path, label: progress.last.title || 'your last lesson' };
+    var last = progress && progress.last;
+    if (last && last.path) {
+      var direct = lessonRecord(last.path, last.title);
+      if (direct) return { href: direct.href, label: direct.label };
     }
+    var recent = mostRecentLesson(progress);
+    if (recent) return { href: recent.href, label: recent.label };
     var n = nextStep(progress);
     return n ? { href: n.href, label: n.label } : { href: '/learn/design/module-1/', label: 'How a transformer works' };
+  }
+  function destinationForStep(step) {
+    if (!step) return null;
+    var href = step.href;
+    var direct = splitHref(href);
+    if (!isLessonPage(direct.pathname)) {
+      var also = step.also || [];
+      for (var i = 0; i < also.length; i++) {
+        var parts = splitHref(also[i]);
+        if (isLessonPage(parts.pathname)) { href = also[i]; break; }
+      }
+    }
+    return { id: step.id, label: step.label, href: href };
+  }
+  function stepIndex(id) {
+    for (var i = 0; i < DESIGN_PATH.length; i++) if (DESIGN_PATH[i].id === id) return i;
+    return -1;
+  }
+  function stepFromHref(href) {
+    var parts = splitHref(href);
+    return stepForLocation(parts.pathname, parts.hash);
+  }
+  function nextLesson(pathname, hash, progress) {
+    var id = stepForLocation(pathname || '', hash || '');
+    var onStep = !!id;
+    if (!id && hasSavedLesson(progress)) id = stepFromHref(resumeTarget(progress).href);
+    var idx = stepIndex(id);
+    if (idx >= 0 && idx < DESIGN_PATH.length - 1) return destinationForStep(DESIGN_PATH[idx + 1]);
+    if (idx === DESIGN_PATH.length - 1 || onStep) return null;
+    var fresh = nextStep(progress);
+    return fresh ? destinationForStep(fresh) : null;
+  }
+  function applyVisit(progress, pathname, hash, title, now) {
+    var p = {
+      steps: Object.assign({}, (progress && progress.steps) || {}),
+      visited: Object.assign({}, (progress && progress.visited) || {}),
+      last: (progress && progress.last) ? Object.assign({}, progress.last) : null,
+    };
+    var path = normalizePathname(pathname);
+    var at = now || Date.now();
+    var saved = resumePath(path, hash);
+    p.visited[path] = { title: title || '', at: at };
+    if (saved) {
+      p.visited[path].path = saved;
+      p.last = { path: saved, title: title || '', at: at };
+    }
+    var step = stepForLocation(path, hash || '');
+    if (step) p.steps[step] = at;
+    return p;
   }
   function tokenFromHash(hash) {
     var m = /(?:^#|&)access=([A-Za-z0-9._-]+)/.exec(hash || '');
@@ -68,6 +185,9 @@
       DESIGN_PATH: DESIGN_PATH, isPaidRecord: isPaidRecord,
       stepForLocation: stepForLocation, computeProgress: computeProgress,
       nextStep: nextStep, resumeTarget: resumeTarget, tokenFromHash: tokenFromHash,
+      isLandingPage: isLandingPage, isLessonPage: isLessonPage,
+      shouldSaveResume: shouldSaveResume, resumePath: resumePath,
+      applyVisit: applyVisit, nextLesson: nextLesson,
     };
   }
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -115,13 +235,8 @@
   /* ── progress + resume ──────────────────────────────────────────── */
   function recordVisit() {
     if (!isCoursePage()) return;
-    var p = readProgress();
     var title = (document.title || '').replace(/\s*\|\s*TransformerPath\s*$/, '');
-    p.visited[location.pathname] = { title: title, at: Date.now() };
-    if (location.pathname !== '/learn.html') p.last = { path: location.pathname, title: title, at: Date.now() };
-    var step = stepForLocation(location.pathname, location.hash);
-    if (step) p.steps[step] = Date.now();
-    saveProgress(p);
+    saveProgress(applyVisit(readProgress(), location.pathname, location.hash, title, Date.now()));
   }
   function recordStepClicks() {
     document.addEventListener('click', function (e) {
@@ -137,8 +252,10 @@
   /* ── slim course navigation + progress, on every course page ────── */
   function courseNav() {
     if (!isCoursePage() || document.getElementById('tp-course-nav')) return;
-    var prog = computeProgress(readProgress());
-    var resume = resumeTarget(readProgress());
+    var stored = readProgress();
+    var prog = computeProgress(stored);
+    var resume = resumeTarget(stored);
+    var upcoming = nextLesson(location.pathname, location.hash, stored);
     var nav = document.createElement('nav');
     nav.id = 'tp-course-nav';
     nav.setAttribute('aria-label', 'Course');
@@ -146,9 +263,17 @@
       'position:sticky;top:0;z-index:8000;background:#0d1b2e;color:#e8edf4;border-bottom:1px solid #1e3a5c;'
       + 'padding:8px 14px;font-size:.86rem;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;'
       + 'font-family:"Segoe UI",system-ui,-apple-system,sans-serif');
+    function esc(value) {
+      return String(value || '').replace(/[&<>"]/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+      });
+    }
     nav.innerHTML =
       '<a href="/learn.html#design-path" style="color:#f5a623;font-weight:700;text-decoration:none">Design path</a>'
-      + '<a href="' + resume.href + '" style="color:#e8edf4;text-decoration:none">Resume: ' + resume.label + '</a>'
+      + '<a id="tp-nav-resume" href="' + esc(resume.href) + '" style="color:#e8edf4;text-decoration:none">Resume: ' + esc(resume.label) + '</a>'
+      + (upcoming
+        ? '<a id="tp-nav-next" data-tp-next-lesson="' + esc(upcoming.id) + '" href="' + esc(upcoming.href) + '" style="color:#f5a623;font-weight:700;text-decoration:none">Next lesson: ' + esc(upcoming.label) + '</a>'
+        : '')
       + '<a href="/engineer-track.html" style="color:#e8edf4;text-decoration:none">Engineer Track</a>'
       + '<a href="/academy.html" style="color:#e8edf4;text-decoration:none">Tools</a>'
       + '<a href="/learn.html#access-help" style="color:#e8edf4;text-decoration:none">Access help</a>'
@@ -221,7 +346,18 @@
     var r = document.getElementById('tp-resume');
     if (r) {
       r.href = resume.href;
-      r.textContent = (p.last ? 'Resume where you left off: ' : 'Continue the design path: ') + resume.label + ' →';
+      r.textContent = (hasSavedLesson(p) ? 'Resume where you left off: ' : 'Continue the design path: ') + resume.label + ' →';
+    }
+    var upcoming = nextLesson(location.pathname, location.hash, p);
+    var next = document.getElementById('tp-next-lesson');
+    if (next) {
+      if (!upcoming) next.hidden = true;
+      else {
+        next.hidden = false;
+        next.href = upcoming.href;
+        next.setAttribute('data-tp-next-lesson', upcoming.id);
+        next.textContent = 'Next lesson: ' + upcoming.label + ' →';
+      }
     }
     var paidNote = document.getElementById('tp-paid-note');
     if (paidNote && isPaid()) {
@@ -290,6 +426,36 @@
     });
   }
 
+  function nextLessonAnchor(step) {
+    var a = document.createElement('a');
+    a.className = 'btn btn-amber';
+    a.href = step.href;
+    a.setAttribute('data-tp-next-lesson', step.id);
+    a.textContent = 'Next lesson: ' + step.label + ' →';
+    a.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;max-width:100%;margin-top:14px;background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;min-height:44px;white-space:normal;text-align:center;scroll-margin-top:72px';
+    return a;
+  }
+  function placeNextLessons() {
+    var step = nextLesson(location.pathname, location.hash, readProgress());
+    if (!step) return;
+    var blocks = document.querySelectorAll('[data-self-check], #design-module-1-quiz, #quizContainer');
+    Array.prototype.forEach.call(blocks, function (node) {
+      var holder = node.id === 'quizContainer' || node.id === 'design-module-1-quiz' ? node : node;
+      if (holder.nextElementSibling && holder.nextElementSibling.querySelector && holder.nextElementSibling.querySelector('[data-tp-next-lesson]')) return;
+      var p = document.createElement('p');
+      p.style.margin = '14px 0 0';
+      p.appendChild(nextLessonAnchor(step));
+      if (holder.parentNode) holder.parentNode.insertBefore(p, holder.nextSibling);
+    });
+    if (!isLessonPage(location.pathname) || document.querySelector('main [data-tp-next-lesson]')) return;
+    var main = document.querySelector('main');
+    if (!main) return;
+    var end = document.createElement('p');
+    end.style.margin = '22px 0 0';
+    end.appendChild(nextLessonAnchor(step));
+    main.appendChild(end);
+  }
+
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
@@ -302,6 +468,7 @@
     courseNav();
     installCard();
     renderPath();
+    placeNextLessons();
     redeemForm();
   });
 })();
