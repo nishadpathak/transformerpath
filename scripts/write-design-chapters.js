@@ -120,9 +120,11 @@ function page(ch, part) {
     '<h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">' + esc(h1) + '</h1>' +
     '<p>Chapter ' + n + ' of 26. ' + esc(description) + '</p></div></section>\n';
   var sheet = require('../learn/design/design-sheet');
+  var anim = require('../learn/design/lesson-anim');
   var main = '<main id="main" class="guide-wrap" tabindex="-1" data-design-chapter="' + n + '">\n' +
     '<p class="guide-note"><strong>Learning plan lesson.</strong> Chapter 1 is free. This chapter opens when Learning access is already on this browser. It does not offer a class or a call. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>\n' +
     partsNav(n, href) +
+    (part ? '' : anim.block(n)) +
     body + '\n' +
     (part ? '' : sheet.added(n)) +
     nav(href) +
