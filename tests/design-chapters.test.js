@@ -35,6 +35,9 @@ assert.equal(learn.shouldRecordVisit('/learn/design/chapter-2/', false), false);
 assert.equal(learn.shouldRecordVisit('/learn/design/chapter-26/', false), false);
 assert.equal(learn.shouldRecordVisit('/learn/design/chapter-2/', true), true);
 assert.equal(learn.shouldRecordVisit('/learn/design/module-1/', false), true);
+const opened = learn.applyVisit({ steps: {}, visited: {}, last: null }, '/learn/design/chapter-3/', '', 'Core', 5);
+assert.equal(learn.chapterOpened(opened, 3), true);
+assert.equal(learn.chapterOpened(opened, 4), false);
 assert.equal(learn.chapterNeedsGate('/learn/design/chapter-26/'), true);
 assert.equal(learn.chapterNeedsGate('/learn/volume-10/module-1/'), false);
 

@@ -224,6 +224,13 @@
   function shouldRecordVisit(pathname, paid) {
     return !(chapterNeedsGate(pathname) && !paid);
   }
+  function chapterOpened(progress, n) {
+    var ch = DESIGN_CHAPTERS[n - 1];
+    if (!ch) return false;
+    var visited = (progress && progress.visited) || {};
+    var key = normalizePathname(ch.href);
+    return !!(visited[key] || visited[stripSlash(key)]);
+  }
   function nextUnreadChapter(progress) {
     var visited = (progress && progress.visited) || {};
     for (var i = 0; i < DESIGN_CHAPTERS.length; i++) {
@@ -289,7 +296,7 @@
       shouldSaveResume: shouldSaveResume, resumePath: resumePath,
       applyVisit: applyVisit, nextLesson: nextLesson, previousLesson: previousLesson,
       chapterForLocation: chapterForLocation, chapterNeedsGate: chapterNeedsGate,
-      shouldRecordVisit: shouldRecordVisit,
+      shouldRecordVisit: shouldRecordVisit, chapterOpened: chapterOpened,
       nextUnreadChapter: nextUnreadChapter,
     };
   }
@@ -378,7 +385,26 @@
     anchor.setAttribute('data-tp-next-lesson', step.id);
     anchor.textContent = 'Next lesson: ' + step.label + (withArrow ? ' →' : '');
   }
+  function paintChapterTicks() {
+    var progress = readProgress();
+    for (var i = 0; i < DESIGN_CHAPTERS.length; i++) {
+      var ch = DESIGN_CHAPTERS[i];
+      var card = document.getElementById('design-chapter-' + ch.n);
+      if (!card) continue;
+      var tick = card.querySelector('[data-chapter-state]');
+      if (!tick) {
+        var heading = card.querySelector('h3');
+        if (!heading) continue;
+        tick = document.createElement('span');
+        tick.setAttribute('data-chapter-state', '');
+        tick.style.cssText = 'display:block;margin-top:4px;color:#1e9e5a;font-size:.75rem;font-weight:800';
+        heading.appendChild(tick);
+      }
+      tick.textContent = chapterOpened(progress, ch.n) ? 'Opened on this device' : '';
+    }
+  }
   function paintCurriculum() {
+    paintChapterTicks();
     var lead = document.getElementById('design-curriculum-lead');
     if (!lead || !isPaid()) return;
     lead.textContent = PAID_CURRICULUM_LEAD;

@@ -181,11 +181,37 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>What does the conservator do that the main tank does not?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>It takes the change in oil volume with temperature so the main tank stays full. In this example a 40 K rise on 800 L at 0.0007/K is 22.4 L.</p></details></li>
 <li><p>A Buchholz alarm and a differential trip are the same event. True or false?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>False. Buchholz responds to gas or oil surge in the pipe to the conservator. Differential protection compares currents. Chapter 17 is the current comparison. Both can be on the same unit.</p></details></li>
 <li><p>The breather gel has changed colour. What do you know?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>The breather charge has taken up moisture. You do not yet know the moisture in the oil. That takes a sample and the limit in the specification.</p></details></li>
+<li><p>800 L of oil, β = 0.0007 /K, and a 50 K rise. What volume must the conservator accept for that swing?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>800 × 0.0007 × 50 = 28.0 L. The 40 K example in the chapter was 22.4 L. Change the rise and the volume changes in proportion.</p></details></li>
+<li><p>The oil specification gives β = 0.0008 /K instead of 0.0007. What is the expansion over 40 K for 800 L?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>800 × 0.0008 × 40 = 25.6 L. Use the coefficient of the oil that is filled, not the textbook figure, once the specification is in hand.</p></details></li>
+<li><p>A Buchholz alarm and a differential trip are the same signal. True or false?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>False. Buchholz responds to gas or an oil surge in the pipe to the conservator. Differential protection compares currents. Chapter 17 is the current comparison.</p></details></li>
+<li><p>The breather gel has changed colour. What do you know about the oil?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>The breather charge has taken up moisture. You do not yet know the moisture in the oil. That takes a sample and the limit in the specification.</p></details></li>
+<li><p>A sealed tank has no conservator. What design question replaces the 22.4 L?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>The pressure that the same expansion produces in the sealed volume. That is a mechanical design, not a missing level glass.</p></details></li>
+<li><p>Why is the tap-changer oil often kept out of the main tank?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>So a switching fault in the diverter is not read as a fault in the main-winding oil. The volumes are separate on many on-load designs. Chapter 22 is the tap-changer.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/explorer.html">3D model</a></li>
 <li><a href="/learn/volume-8/module-1/">Free module: bushings, taps and cooling</a></li>
+</ul>
+<h2>Expansion is linear in the rise you state</h2>
+<p>ΔV = V β ΔT. V is the oil volume you are tracking, β is the volumetric expansion coefficient of that oil, and ΔT is the temperature swing you are designing for. The coefficient often used in textbooks for mineral oil is about 7×10⁻⁴ per kelvin. The oil specification replaces it. A conservator sized for one swing is not automatically sized for a larger swing or for a different liquid.</p>
+<p>A reviewer traces the pipe from the cover to the conservator and asks whether a Buchholz relay is in it, whether the breather or the bag is the air barrier, and whether the tap-changer compartment shares oil with the main tank. Pressure relief is a pressure device. It does not measure gas. Chapter 17 does not replace it, and it does not replace Chapter 17.</p>
+<h2>Worked example: a larger rise, and a different coefficient</h2>
+<p>800 × 0.0007 × 50 = 28.0 L. The 40 K case was 22.4 L. If β is 0.0008 per kelvin instead, 800 × 0.0008 × 40 = 25.6 L. Both products use the stated 800 L. Neither is a standard conservator size.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 168" width="100%" role="img" aria-label="Main tank, pipe, Buchholz relay and conservator" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><rect x="36" y="56" width="120" height="80" fill="none" stroke="#e8edf4" stroke-width="2"/><text x="96" y="100" fill="#e8edf4" font-size="13" text-anchor="middle">Tank</text><path d="M156 78 H210" stroke="#9fb0c4" stroke-width="3"/><circle cx="230" cy="78" r="10" fill="none" stroke="#f5a623" stroke-width="2"/><text x="230" y="64" fill="#f5a623" font-size="11" text-anchor="middle">Buchholz</text><rect x="260" y="36" width="70" height="36" fill="none" stroke="#7dcea0" stroke-width="2"/><text x="295" y="58" fill="#7dcea0" font-size="12" text-anchor="middle">Conservator</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The conservator takes the change in oil volume. Buchholz sits in the pipe on units that have that pipe. It is not the differential relay.</figcaption></figure>
+<div class="guide-card" data-lesson-calc="expand"><p><label>Temperature rise <output data-t>40</output> K <input data-t-in type="range" min="10" max="60" value="40" aria-label="Temperature rise"></label></p><p>ΔV = 800 × 0.0007 × ΔT = <strong data-v></strong> L. Replace 0.0007 when the oil specification gives another coefficient.</p></div>
+<script>(function(){var root=document.querySelector("[data-lesson-calc=expand]");if(!root)return;var input=root.querySelector("[data-t-in]");function paint(){var t=Number(input.value);root.querySelector("[data-t]").textContent=String(t);root.querySelector("[data-v]").textContent=(800*0.0007*t).toFixed(1);}input.addEventListener("input",paint);paint();})();</script>
+<h2>Chapter summary</h2>
+<ul>
+<li>The conservator takes expansion. The tank stays full.</li>
+<li>Buchholz, the breather and pressure relief answer different events.</li>
+<li>ΔV = V β ΔT. β comes from the oil you fill, once that specification is named.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>ΔV = V β ΔT.</li>
+<li>800 × 0.0007 × 40 = 22.4 L.</li>
+<li>800 × 0.0007 × 50 = 28.0 L. 800 × 0.0008 × 40 = 25.6 L.</li>
 </ul>
 
 <p class="chapter-move">

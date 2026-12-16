@@ -99,7 +99,15 @@ var N = {
   lineFromTurns: r((1000 / 21) / SQRT3, 3),
   lineName: '27.5',
   autoMVA: '225',
-  heatArea: '29.75'
+  heatArea: '29.75',
+  area155: r(11 / (4.44 * 50 * 1.55), 5),
+  area170: r(11 / (4.44 * 50 * 1.70), 5),
+  lvAt25: r(Number(r(IlvLine, 3)) / 2.5, 3),
+  heat08: r(1.4 + 10.5 * 0.64, 2),
+  expand50: r(800 * 0.0007 * 50, 1),
+  expandBeta: r(800 * 0.0008 * 40, 1),
+  onanGap: '5',
+  topShare: r(300 / 500 * 100, 0)
 };
 
 function closes() {
@@ -131,6 +139,13 @@ function closes() {
   near('stage2', 150 + 800 * 0.64, 662, 0);
   near('A500', Number(N.et500) / (4.44 * 50 * 1.7), Number(N.a500), 0.00001);
   near('line ratio', 11000 / 400, 27.5, 0);
+  near('area155', 11 / (4.44 * 50 * 1.55), Number(N.area155), 0.00001);
+  near('area170', 11 / (4.44 * 50 * 1.70), Number(N.area170), 0.00001);
+  near('lv25', Number(N.ilvLine) / 2.5, Number(N.lvAt25), 0.01);
+  near('heat08', 1.4 + 10.5 * 0.64, Number(N.heat08), 0.01);
+  near('expand50', 800 * 0.0007 * 50, Number(N.expand50), 0.05);
+  near('expandBeta', 800 * 0.0008 * 40, Number(N.expandBeta), 0.05);
+  near('topShare', 60, Number(N.topShare), 0);
   if (problems.length) throw new Error(problems.join('; '));
   return true;
 }

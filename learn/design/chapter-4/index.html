@@ -187,12 +187,38 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Why is the high-voltage winding current 30.303 A and not 52.486 A?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>The high-voltage winding is delta. Winding current is line current divided by √3, which is the same as S / (3 × V). The low-voltage star winding carries the full line current.</p></details></li>
 <li><p>Who sets 3.0 A/mm²?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>This example does. It is not an IEC or IEEE limit. A different density changes the conductor area and the load loss.</p></details></li>
 <li><p>The copper does not fit the window. Which Chapter 3 result has to be reopened?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>Volts per turn. Area of the core is E<sub>t</sub> / (4.44 f B). Changing turns changes E<sub>t</sub> and the core area, and it changes how much copper the window must hold.</p></details></li>
+<li><p>The low-voltage current is 1443.376 A. What conductor area does 2.5 A/mm² need, compared with 3.0 A/mm²?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>At 2.5 A/mm² the area is 1443.376 / 2.5 = 577.350 mm². At 3.0 A/mm² it is 481.125 mm². The lower density uses more copper.</p></details></li>
+<li><p>Show the high-voltage winding current from the line current.</p><details class="guide-card"><summary>Show answer to question 5</summary><p>The winding is delta, so I<sub>winding</sub> = I<sub>line</sub> / √3 = 52.486 / √3 = 30.303 A. The same result is 1 000 000 / (3 × 11 000).</p></details></li>
+<li><p>Copper per limb is 20926.625 mm² and the exercise window is 0.08 m². What fraction is copper?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>20926.625 mm² is 0.020927 m². Divided by 0.08 m² that is 26.2%. That is not a fill-factor limit.</p></details></li>
+<li><p>Why does a helical winding transpose strands?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>So each strand changes places in the leakage field and circulating current between strands is limited. Transposition does not change the line current.</p></details></li>
+<li><p>The copper does not fit. Which Chapter 3 number moves first?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>Volts per turn. It sets both the core area and the number of turns, and therefore how much copper the window must hold.</p></details></li>
+<li><p>Who chose 3.0 A/mm² and 2.8 A/mm²?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>This example. They are not IEC or IEEE limits. A different density changes area and load loss.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/calculator.html">Design calculator</a></li>
 <li><a href="/coilassembly.html">Coil assembly model</a></li>
 <li><a href="/explorer.html">3D model</a></li>
+</ul>
+<h2>Why density is a trade</h2>
+<p>Conductor area is winding current divided by the current density you choose. A higher density uses less copper and a smaller window, and it raises the I²R part of the load loss and the temperature the cooling must remove. A lower density does the reverse. Nothing in IEC 60076 assigns the density. The fit in the window and the loss guarantee decide it together.</p>
+<p>A reviewer checks line current against winding current for the connection, checks that the density was stated rather than implied, and checks that the window still holds ducts and major insulation after the copper is drawn. A helical winding’s transposition is part of that drawing. It is not optional decoration on a heavy-current winding.</p>
+<h2>Worked example: the same low-voltage current at 2.5 A/mm²</h2>
+<p>1443.376 / 2.5 = 577.350 mm². The Chapter 4 choice of 3.0 A/mm² gave 481.125 mm². The difference is more copper, not a different current. The high-voltage winding current stays 30.303 A because the delta connection has not changed.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 168" width="100%" role="img" aria-label="Low-voltage winding on the core, high-voltage winding outside it" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><rect x="40" y="36" width="36" height="96" fill="#8aa0b8"/><rect x="84" y="48" width="28" height="72" fill="none" stroke="#7dcea0" stroke-width="6"/><rect x="122" y="40" width="34" height="88" fill="none" stroke="#f5a623" stroke-width="6"/><text x="190" y="70" fill="#8aa0b8" font-size="14">Core</text><text x="190" y="96" fill="#7dcea0" font-size="14">LV</text><text x="190" y="122" fill="#f5a623" font-size="14">HV</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">One limb of a core-type arrangement. The gap between LV and HV is major insulation and the leakage path. No radial build is claimed as a standard clearance.</figcaption></figure>
+<div class="guide-card" data-lesson-calc="density"><p><label>Low-voltage current density <output data-j>3.0</output> A/mm² <input data-j-in type="range" min="20" max="35" value="30" aria-label="Current density"></label></p><p>Area = 1443.376 / J = <strong data-area></strong> mm². The current is the star winding current of the 1000 kVA example.</p></div>
+<script>(function(){var root=document.querySelector("[data-lesson-calc=density]");if(!root)return;var input=root.querySelector("[data-j-in]");function paint(){var J=Number(input.value)/10;root.querySelector("[data-j]").textContent=J.toFixed(1);root.querySelector("[data-area]").textContent=(1443.376/J).toFixed(3);}input.addEventListener("input",paint);paint();})();</script>
+<h2>Chapter summary</h2>
+<ul>
+<li>Line current is S / (√3 V). Delta winding current divides by √3 again.</li>
+<li>Area = winding current / chosen density.</li>
+<li>The window check includes ducts and insulation. A copper percentage is not a limit.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>I<sub>line</sub> = S / (√3 V<sub>line</sub>).</li>
+<li>Delta winding current = I<sub>line</sub> / √3.</li>
+<li>Conductor area = I<sub>winding</sub> / J.</li>
 </ul>
 
 <p class="chapter-move">
