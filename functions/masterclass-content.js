@@ -15,9 +15,13 @@
 const ent = require('./lib/entitlement');
 const studentBadge = require('./lib/student-badge');
 const CH = require('./lib/masterclass-chapters'); // { [id]: { title, preview, objectives[], teaser, html } }
+const { withSupplement } = require('./lib/masterclass-supplements'); // original quiz/exercise + weekly additions, entitled delivery only
 
 // Free chapters (always returned, indexable). Everything else is gated.
-const FREE = new Set(['fundamentals', 'classification', 'sample-lesson']);
+// Ch.2 classification and Ch.3 core are paid chapters: their full text
+// lives in the gated payload (added 2026-12-16) and must not be served
+// without entitlement, so they are deliberately NOT in this set.
+const FREE = new Set(['fundamentals', 'sample-lesson']);
 
 exports.handler = async (event) => {
   const req = event.httpMethod === 'GET' ? event : (event.body ? (function () { try { return JSON.parse(event.body); } catch (e) { return {}; } })() : {});
@@ -28,7 +32,7 @@ exports.handler = async (event) => {
     return { statusCode: 404, body: JSON.stringify({ ok: false, error: 'unknown_chapter' }) };
   }
   if (FREE.has(id)) {
-    return { statusCode: 200, body: JSON.stringify({ ok: true, free: true, chapter: id, title: CH[id] ? CH[id].title : id, html: CH[id] ? CH[id].html : '' }) };
+    return { statusCode: 200, body: JSON.stringify({ ok: true, free: true, chapter: id, title: CH[id] ? CH[id].title : id, html: CH[id] ? withSupplement(id, CH[id].html) : '' }) };
   }
 
   const token = ent.extractToken(event);
@@ -36,7 +40,7 @@ exports.handler = async (event) => {
   const student = v.valid ? false : await studentBadge.studentBadge(event);
   if (v.valid || student) {
     const ch = CH[id];
-    return { statusCode: 200, body: JSON.stringify({ ok: true, plan: v.valid ? v.plan : 'student', chapter: id, title: ch.title, html: ch.html }) };
+    return { statusCode: 200, body: JSON.stringify({ ok: true, plan: v.valid ? v.plan : 'student', chapter: id, title: ch.title, html: withSupplement(id, ch.html) }) };
   }
   // Fail-closed: locked preview with no full content.
   const ch = CH[id];

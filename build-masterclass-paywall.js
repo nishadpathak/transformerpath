@@ -8,7 +8,7 @@
  * masterclass.html to a PUBLIC PREVIEW (free chapters + locked placeholders +
  * a client that fetches paid chapters with an entitlement token).
  *
- * FREE = fundamentals, classification. Everything else is gated (Learning-or-
+ * FREE = fundamentals. Everything else is gated (Learning-or-
  * higher). The full paid text is removed from the served HTML; no CSS/DOM
  * hiding. Run: node build-masterclass-paywall.js
  */
@@ -26,7 +26,7 @@ if (!fs.existsSync(SRC_PATH)) {
 }
 const src = fs.readFileSync(SRC_PATH, 'utf8');
 
-const FREE = new Set(['fundamentals', 'classification', 'core']);
+const FREE = new Set(['fundamentals']); // Ch.2 classification + Ch.3 core are paid (2026-12-16)
 const ALL_IDS = [...src.matchAll(/<section id="([^"]+)"[^>]*>/g)].map((m) => m[1]);
 console.log('chapters found:', ALL_IDS.length, '| free:', [...FREE].join(','));
 

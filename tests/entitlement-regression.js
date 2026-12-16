@@ -58,11 +58,27 @@ check('extractToken none -> null', ent.extractToken({ headers: {} }) === null);
 // 8. Fail-closed when the server secret is not configured.
 const savedSecret = process.env.ENTITLEMENT_SECRET;
 const savedStripe = process.env.STRIPE_SECRET_KEY;
+const savedPersonal = process.env.TP_PERSONAL_ACCESS_SECRET;
 delete process.env.ENTITLEMENT_SECRET; delete process.env.STRIPE_SECRET_KEY;
+delete process.env.TP_PERSONAL_ACCESS_SECRET;
 check('no secret -> not entitled (fail closed)', ent.verify(good).valid === false);
 check('no secret -> issue returns null', ent.issue('team', 3600) === null);
 process.env.ENTITLEMENT_SECRET = savedSecret;
 if (savedStripe !== undefined) process.env.STRIPE_SECRET_KEY = savedStripe;
+
+// 9. TP_PERSONAL_ACCESS_SECRET fallback: on deployments where only the
+// personal-access secret is configured, entitlement issue/verify still work
+// (a redeemed personal link must be able to unlock gated chapters).
+delete process.env.ENTITLEMENT_SECRET; delete process.env.STRIPE_SECRET_KEY;
+process.env.TP_PERSONAL_ACCESS_SECRET = 'personal-test-secret';
+const personalTok = ent.issue('learning', 3600);
+check('personal-secret fallback issues a token', !!personalTok);
+check('personal-secret fallback verifies it', ent.verify(personalTok).valid === true);
+delete process.env.TP_PERSONAL_ACCESS_SECRET;
+check('token fails closed once personal secret removed', ent.verify(personalTok).valid === false);
+if (savedSecret !== undefined) process.env.ENTITLEMENT_SECRET = savedSecret;
+if (savedStripe !== undefined) process.env.STRIPE_SECRET_KEY = savedStripe;
+if (savedPersonal !== undefined) process.env.TP_PERSONAL_ACCESS_SECRET = savedPersonal;
 
 console.log('\nENTITLEMENT REGRESSION: ' + (fail ? 'FAIL' : 'PASS') + ' (' + pass + ' passed, ' + fail + ' failed)');
 process.exit(fail ? 1 : 0);

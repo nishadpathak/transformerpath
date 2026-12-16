@@ -131,9 +131,12 @@
     if (h === '#access-help' || h.indexOf('#access=') === 0) return '';
     return h;
   }
-  function resumePath(pathname, hash) {
+  function resumePath(pathname, hash, search) {
     var p = normalizePathname(pathname);
     if (!isLessonPage(p)) return '';
+    if (p === '/learn/design/chapter.html' && /[?&]chapter=[a-z-]+/.test(search || '')) {
+      return p + search;
+    }
     return p + sectionHash(hash);
   }
   function shouldSaveResume(pathname, hash) {
@@ -147,7 +150,9 @@
   }
   function lessonRecord(path, title) {
     var parts = splitHref(path);
-    var saved = resumePath(parts.pathname, parts.hash);
+    var q = String(path || '').indexOf('?');
+    var search = q < 0 ? '' : String(path).slice(q).split('#')[0];
+    var saved = resumePath(parts.pathname, parts.hash, search);
     if (!saved) return null;
     return { href: saved, label: title || 'your last lesson' };
   }
@@ -168,6 +173,50 @@
     if (last && lessonRecord(last.path, last.title)) return true;
     return !!mostRecentLesson(progress);
   }
+  /* Design-curriculum chapters 2-6 are read in the chapter reader;
+   * chapter 1 is the free module page. Progress key is shared with
+   * learn/design/chapter.html ('tp-chapter-progress-v1'). */
+  var CHAPTERS = [
+    { n: 2, id: 'classification', label: 'Classification & Specification' },
+    { n: 3, id: 'core', label: 'Core Design & CRGO' },
+    { n: 4, id: 'windings', label: 'Windings & Current Density' },
+    { n: 5, id: 'insulation', label: 'Insulation System' },
+    { n: 6, id: 'cooling', label: 'Thermal & Cooling Design' },
+  ];
+  function chapterHref(ch) { return '/learn/design/chapter.html?chapter=' + ch.id; }
+  function chapterContinueTarget(progress) {
+    var done = (progress && progress.done) || {};
+    var last = progress && progress.last;
+    var i, ch;
+    if (last && !done[last]) {
+      for (i = 0; i < CHAPTERS.length; i++) {
+        if (CHAPTERS[i].id === last) {
+          ch = CHAPTERS[i];
+          return { href: chapterHref(ch), label: 'Resume Chapter ' + ch.n + ': ' + ch.label };
+        }
+      }
+    }
+    for (i = 0; i < CHAPTERS.length; i++) {
+      if (!done[CHAPTERS[i].id]) {
+        ch = CHAPTERS[i];
+        return { href: chapterHref(ch), label: 'Continue: Chapter ' + ch.n + ': ' + ch.label };
+      }
+    }
+    return { href: '/learn/design/chapter-7/', label: 'Continue: Chapter 7: Tank & Accessories' };
+  }
+  function resumePathForLocation(pathname, search, hash) {
+    if (pathname === '/learn/design/chapter.html' && /[?&]chapter=[a-z-]+/.test(search || '')) {
+      return pathname + search;
+    }
+    var h = /^#(flux|sizing|losses|cooling|short-circuit|exercises)$/.test(hash || '') ? hash : '';
+    return pathname + h;
+  }
+  var LANDING_PATHS = ['/learn.html', '/engineer-track.html', '/academy.html'];
+  function isLandingPath(path) {
+    var clean = String(path || '').split('#')[0];
+    return LANDING_PATHS.indexOf(clean) !== -1;
+  }
+  function scrollKey(pathname) { return 'tp-learn-scroll:' + pathname; }
   function resumeTarget(progress) {
     var last = progress && progress.last;
     if (last && last.path) {
@@ -262,7 +311,7 @@
     if (!onStep) return nextUnreadChapter(progress);
     return null;
   }
-  function applyVisit(progress, pathname, hash, title, now) {
+  function applyVisit(progress, pathname, hash, title, now, search) {
     var p = {
       steps: Object.assign({}, (progress && progress.steps) || {}),
       visited: Object.assign({}, (progress && progress.visited) || {}),
@@ -270,7 +319,7 @@
     };
     var path = normalizePathname(pathname);
     var at = now || Date.now();
-    var saved = resumePath(path, hash);
+    var saved = resumePath(path, hash, search);
     p.visited[path] = { title: title || '', at: at };
     if (saved) {
       p.visited[path].path = saved;
@@ -298,6 +347,9 @@
       chapterForLocation: chapterForLocation, chapterNeedsGate: chapterNeedsGate,
       shouldRecordVisit: shouldRecordVisit, chapterOpened: chapterOpened,
       nextUnreadChapter: nextUnreadChapter,
+      isLandingPath: isLandingPath, scrollKey: scrollKey,
+      CHAPTERS: CHAPTERS, chapterHref: chapterHref, chapterContinueTarget: chapterContinueTarget,
+      resumePathForLocation: resumePathForLocation,
     };
   }
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -347,7 +399,7 @@
     if (!isCoursePage()) return;
     if (!shouldRecordVisit(location.pathname, isPaid())) return;
     var title = (document.title || '').replace(/\s*\|\s*TransformerPath\s*$/, '');
-    saveProgress(applyVisit(readProgress(), location.pathname, location.hash, title, Date.now()));
+    saveProgress(applyVisit(readProgress(), location.pathname, location.hash, title, Date.now(), location.search));
   }
   function recordStepClicks() {
     document.addEventListener('click', function (e) {
@@ -576,6 +628,15 @@
     }
   }
 
+  /* ── curriculum Continue button (chapters 2-6 reader) ───────────── */
+  function renderChapterContinue() {
+    var btn = document.getElementById('tp-chapter-continue');
+    if (!btn) return;
+    var target = chapterContinueTarget(readJSON('tp-chapter-progress-v1'));
+    btn.href = target.href;
+    btn.textContent = target.label + ' \u2192';
+  }
+
   /* ── personal access-link redemption ────────────────────────────── */
   var pendingToken = tokenFromHash(location.hash);
   if (pendingToken) {
@@ -695,6 +756,7 @@
     installCard();
     renderPath();
     placeNextLessons();
+    renderChapterContinue();
     redeemForm();
   });
 })();

@@ -1,0 +1,174 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Curriculum chapter reader | TransformerPath</title>
+<meta name="description" content="Read Chapters 2–6 of the TransformerPath design curriculum — classification, core design, windings, insulation and cooling — with quizzes, exercises and progress saved on this device.">
+<link rel="canonical" href="https://transformerpath.com/learn/design/chapter.html">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/learn/on-demand/module.css"><script src="/tp-learn.js" defer></script>
+<style>
+table{width:100%;border-collapse:collapse;margin:12px 0;display:block;overflow-x:auto}th,td{border:1px solid var(--border);padding:8px;text-align:left}th{background:#18314d}
+details{border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 0}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.keypoint{border-inline-start:3px solid var(--amber);background:#102039;padding:12px 15px;margin:1.25rem 0}
+.mc-go-deeper{border:1px solid var(--border);border-radius:10px;padding:12px 15px;margin:1.25rem 0}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chapter-nav a,.chapter-nav span{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid #647b99;border-radius:8px;text-decoration:none;font-weight:700}
+.chapter-nav a.primary{color:#182134;background:var(--amber);border-color:var(--amber)}
+.chapter-nav span{opacity:.55}
+.locked{border:2px solid var(--amber);border-radius:12px;padding:20px 22px;margin:20px 0}
+.locked .actions a{min-height:44px}
+#chapter-status{color:var(--muted)}
+</style></head>
+<body data-resume-scroll><a class="skip-link" href="#main">Skip to content</a>
+<header class="top"><div class="shell top-inner"><a class="brand" href="/">Transformer<span>Path</span></a><nav class="path-links" aria-label="Learning navigation"><a href="/learn.html#design-curriculum">← Design curriculum</a><a href="/learn/design/module-1/">Chapter 1 (free)</a><a href="/learn.html#access-help">Access help</a></nav></div></header>
+<main class="shell" id="main" tabindex="-1">
+<article class="intro"><p class="eyebrow">TP Learn / Design curriculum</p>
+<h1 id="chapter-title">Chapter reader</h1>
+<p id="chapter-status" role="status">Loading chapter…</p>
+<nav class="chapter-nav" id="chapter-nav-top" aria-label="Chapter navigation"></nav>
+</article>
+<article id="chapter-body" aria-live="polite">
+<p>Chapters 2–6 are Learning content. If access is active in this browser the full chapter, quiz and exercises load here; otherwise you will see a preview with the unlock options. Progress and reading position are saved on this device, so you can stop on your phone and resume where you left off.</p>
+<noscript><p><strong>JavaScript is needed to load the chapter text.</strong> The curriculum overview is on <a href="/learn.html#design-curriculum">the Learn page</a>, and access help is at <a href="/learn.html#access-help">Sign-in &amp; access recovery</a>.</p></noscript>
+</article>
+<nav class="chapter-nav" id="chapter-nav-bottom" aria-label="Chapter navigation"></nav>
+<p style="color:var(--muted)">Paid access active in this browser means Learn pages are ad-free here. Access and progress are stored per browser — on a new phone, open your personal access link from your purchase email and confirm that email, as explained in <a href="/learn.html#access-help">access help</a>.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var CHAPTERS = [
+    { n: 1, id: 'fundamentals', label: 'Fundamentals', href: '/learn/design/module-1/' },
+    { n: 2, id: 'classification', label: 'Classification & Specification' },
+    { n: 3, id: 'core', label: 'Core Design & CRGO' },
+    { n: 4, id: 'windings', label: 'Windings & Current Density' },
+    { n: 5, id: 'insulation', label: 'Insulation System' },
+    { n: 6, id: 'cooling', label: 'Thermal & Cooling Design' }
+  ];
+  var PROGRESS_KEY = 'tp-chapter-progress-v1';
+  function hrefFor(ch) { return ch.href || ('/learn/design/chapter.html?chapter=' + ch.id); }
+  function readProgress() {
+    try {
+      var p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null');
+      if (p && typeof p === 'object') { p.read = p.read || {}; p.done = p.done || {}; p.scroll = p.scroll || {}; return p; }
+    } catch (e) {}
+    return { read: {}, done: {}, scroll: {}, last: null };
+  }
+  function saveProgress(p) { try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) {} }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  var params = new URLSearchParams(location.search);
+  var id = String(params.get('chapter') || '').toLowerCase();
+  var idx = -1;
+  CHAPTERS.forEach(function (c, i) { if (c.id === id && c.n >= 2) idx = i; });
+  var titleEl = document.getElementById('chapter-title');
+  var statusEl = document.getElementById('chapter-status');
+  var bodyEl = document.getElementById('chapter-body');
+
+  function renderNav() {
+    var prev = idx > 0 ? CHAPTERS[idx - 1] : null;
+    var next = idx >= 0 && idx < CHAPTERS.length - 1 ? CHAPTERS[idx + 1] : null;
+    var html = '';
+    html += prev
+      ? '<a href="' + hrefFor(prev) + '">← Chapter ' + prev.n + ': ' + esc(prev.label) + '</a>'
+      : '<span aria-disabled="true">← Previous chapter</span>';
+    if (next) {
+      html += '<a class="primary" data-chapter-continue href="' + hrefFor(next) + '">Continue: Chapter ' + next.n + ': ' + esc(next.label) + ' →</a>';
+    } else if (idx === CHAPTERS.length - 1) {
+      html += '<a class="primary" data-chapter-continue href="/learn/design/chapter-7/">Continue: Chapter 7: Tank &amp; Accessories →</a>';
+    }
+    html += '<a href="/learn.html#design-curriculum">All chapters</a>';
+    document.getElementById('chapter-nav-top').innerHTML = html;
+    document.getElementById('chapter-nav-bottom').innerHTML = html;
+    document.querySelectorAll('[data-chapter-continue]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var p = readProgress();
+        if (idx >= 0) { p.done[CHAPTERS[idx].id] = Date.now(); p.last = next ? next.id : CHAPTERS[idx].id; }
+        saveProgress(p);
+      });
+    });
+  }
+
+  if (idx < 0) {
+    titleEl.textContent = 'Choose a chapter';
+    statusEl.textContent = 'Chapters 2–6 of the design curriculum are read here.';
+    bodyEl.innerHTML = '<ol>' + CHAPTERS.slice(1).map(function (c) {
+      return '<li><a href="' + hrefFor(c) + '">Chapter ' + c.n + ': ' + esc(c.label) + '</a></li>';
+    }).join('') + '</ol><p>Chapter 1 is free: <a href="/learn/design/module-1/">How a transformer works</a>.</p>';
+    renderNav();
+    return;
+  }
+
+  var ch = CHAPTERS[idx];
+  titleEl.textContent = 'Chapter ' + ch.n + ': ' + ch.label;
+  document.title = 'Chapter ' + ch.n + ' — ' + ch.label + ' | TransformerPath Learn';
+  renderNav();
+
+  function progressNote(p) {
+    var opened = CHAPTERS.slice(1).filter(function (c) { return p.read[c.id]; }).length;
+    return 'Chapter ' + ch.n + ' of 6 · ' + opened + ' of 5 paid chapters opened on this device. Progress is saved here — reopen this page to resume.';
+  }
+
+  function showLocked(res) {
+    statusEl.textContent = progressNote(readProgress());
+    var objectives = (res.objectives || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('');
+    var plan = res.plan || {};
+    bodyEl.innerHTML =
+      '<section class="locked" aria-label="Locked chapter preview">' +
+      '<p class="eyebrow">Learning content — preview</p>' +
+      '<h2>' + esc(res.title || ('Chapter ' + ch.n + ': ' + ch.label)) + '</h2>' +
+      (res.preview ? '<p>' + esc(res.preview) + '</p>' : '') +
+      (objectives ? '<p><strong>In this chapter:</strong></p><ul>' + objectives + '</ul>' : '') +
+      (res.teaser ? '<p>' + esc(res.teaser) + '</p>' : '') +
+      '<p><strong>Unlock the full chapter, quiz and exercises</strong> with ' + esc(plan.name || 'Learning') +
+      (plan.price ? ' · ' + esc(plan.price) : '') + '. ' + esc(plan.note || '') + '</p>' +
+      '<p class="actions"><a class="button primary" href="/pricing.html">View access plans</a> ' +
+      '<a class="button" href="/learn.html#access-help">I already paid — access help</a></p>' +
+      '<p>Paid on another device? Open your personal access link (sent to your purchase email) on this phone and confirm the same email in <a href="/learn.html#access-help">access help</a>, then return to this chapter. ' +
+      'If the link has expired or was forwarded, email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a> from your purchase email and ask for a new personal link.</p>' +
+      '</section>';
+  }
+
+  function showChapter(res) {
+    var p = readProgress();
+    p.read[ch.id] = Date.now();
+    p.last = ch.id;
+    saveProgress(p);
+    statusEl.textContent = progressNote(p);
+    bodyEl.innerHTML = res.html;
+    var y = Number(p.scroll[ch.id] || 0);
+    if (y > 0 && !location.hash) setTimeout(function () { window.scrollTo(0, y); }, 50);
+    var t = null;
+    window.addEventListener('scroll', function () {
+      if (t) return;
+      t = setTimeout(function () {
+        t = null;
+        var q = readProgress();
+        q.scroll[ch.id] = Math.round(window.scrollY);
+        q.last = ch.id;
+        saveProgress(q);
+      }, 250);
+    }, { passive: true });
+  }
+
+  // The tp_ent cookie (set when access was unlocked in this browser) is
+  // sent same-origin; the server verifies it and only then returns the
+  // full chapter. Without it the function returns a locked preview.
+  fetch('/.netlify/functions/masterclass-content?chapter=' + encodeURIComponent(ch.id), {
+    credentials: 'include',
+    headers: { Accept: 'application/json' }
+  }).then(function (r) { return r.json(); }).then(function (res) {
+    if (res && res.ok && res.html) showChapter(res);
+    else if (res && res.locked) showLocked(res);
+    else showLocked({});
+  }).catch(function () {
+    statusEl.textContent = 'Could not load the chapter just now.';
+    bodyEl.innerHTML = '<section class="locked"><h2>Chapter did not load</h2>' +
+      '<p>Check your connection and reload this page. If you have paid and it still does not load, see ' +
+      '<a href="/learn.html#access-help">access help</a> or email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a> from your purchase email.</p>' +
+      '<p class="actions"><a class="button primary" href="' + hrefFor(ch) + '">Reload chapter</a></p></section>';
+  });
+})();
+</script>
+</body></html>

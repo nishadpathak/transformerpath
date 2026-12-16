@@ -9,7 +9,10 @@
  * Token = base64url(payload).base64url(hmac), payload = { plan, exp }.
  *    - plan: 'learning' | 'professional' | 'enterprise' (Learning-or-higher unlocks)
  *    - exp : epoch seconds
- * Verified with ENV: ENTITLEMENT_SECRET (or STRIPE_SECRET_KEY fallback).
+ * Verified with ENV: ENTITLEMENT_SECRET (or STRIPE_SECRET_KEY fallback,
+ * or TP_PERSONAL_ACCESS_SECRET — the secret configured for personal
+ * access links, so a redeemed link can issue/verify entitlement tokens
+ * on deployments where it is the only secret set).
  * Fail-closed: no/invalid/expired token => not entitled.
  */
 'use strict';
@@ -18,7 +21,7 @@ const crypto = require('crypto');
 // Learning/Professional/Team all unlock the course. 'enterprise' == Team.
 const PLAN_RANK = { learning: 1, learner: 1, professional: 2, enterprise: 3, team: 3 };
 
-function secret() { return (process.env.ENTITLEMENT_SECRET || process.env.STRIPE_SECRET_KEY || '').trim(); }
+function secret() { return (process.env.ENTITLEMENT_SECRET || process.env.STRIPE_SECRET_KEY || process.env.TP_PERSONAL_ACCESS_SECRET || '').trim(); }
 function b64u(buf) { return Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function b64uDecode(s) { return Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'); }
 
