@@ -846,7 +846,7 @@ var chapters = [
   }
 ];
 
-[require('./depth-2-7'), require('./depth-8-13'), require('./depth-14-19')].forEach(function (depth) {
+[require('./depth-2-7'), require('./depth-8-13'), require('./depth-14-19'), require('./depth-20-26')].forEach(function (depth) {
   chapters.forEach(function (ch) {
     if (!depth.sections[ch.n]) return;
     ch.body = ch.body.replace('</ol>\n', depth.questions[ch.n] + '</ol>\n');

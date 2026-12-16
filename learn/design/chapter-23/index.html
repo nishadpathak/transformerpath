@@ -182,11 +182,34 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>At α = 10, what fraction of U remains at x = 0.1?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>sinh(9)/sinh(10) = 0.368. The first tenth of the winding holds 0.632 of the surge at that first instant.</p></details></li>
 <li><p>What does doubling C<sub>s</sub> do to α?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>Divides α by √2. 10 / √2 = 7.071. The line-end share falls from 0.632 to 0.507 in this model.</p></details></li>
 <li><p>Does the formula set the impulse test voltage?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>No. It distributes a voltage U that the standard assigns to Um. This lesson does not choose U.</p></details></li>
+<li><p>At α = 10, what fraction of U remains at 10% of the winding from the line?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>sinh(9) / sinh(10) = 0.368. The first 10% of the turns therefore holds 0.632 of the surge at that first instant.</p></details></li>
+<li><p>Doubling series capacitance does what to α?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>Divides α by √2. 10 / √2 = 7.071. The line-end share falls from 0.632 to 0.507 in this model.</p></details></li>
+<li><p>Does the formula set the impulse test voltage?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>No. It distributes a voltage U that the edition assigns to Um. This lesson does not choose U.</p></details></li>
+<li><p>What is α?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>√(C<sub>g</sub> / C<sub>s</sub>), ground capacitance over series capacitance. A large α concentrates the first instant of the surge at the line end.</p></details></li>
+<li><p>Final distribution of a grounded-neutral winding is what shape?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>Linear. Each fraction of the turns holds that fraction of the voltage after the transient dies.</p></details></li>
+<li><p>Interleaving cancels the impulse. True or false?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>False. It moves the initial distribution closer to the final one by raising series capacitance. The line-end turns are still designed for the test.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/explorer.html">3D model</a></li>
 <li><a href="/learn/volume-7/module-1/">Free module: insulation and materials</a></li>
+</ul>
+<h2>The first instant is capacitive</h2>
+<p>α = √(C<sub>g</sub> / C<sub>s</sub>). For a grounded neutral, the teaching distribution is u/U = sinh(α(1−x)) / sinh(α), with x measured from the line end. It is a lumped model of a uniform winding. A real winding is computed by the design office. The model is here because it makes the line-end share visible without inventing a test voltage.</p>
+<h2>Worked example: α = 10, then α / √2</h2>
+<p>sinh(9)/sinh(10) = 0.368, so the first tenth holds 0.632. After series capacitance doubles, α = 7.071 and the same tenth holds 0.507. The drop is why interleaving is used. It does not choose U.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Line-end share before and after series capacitance doubles" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="48" fill="#e8edf4" font-size="15">α = 10 → first 10% holds 0.632</text><text x="24" y="88" fill="#f5a623" font-size="15">α = 7.071 → holds 0.507</text><text x="24" y="122" fill="#9fb0c4" font-size="14">U itself is not chosen here</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The fractions come from sinh(α(1−x))/sinh(α) at x = 0.1.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>Initial distribution is capacitive. Final distribution of a grounded neutral is linear.</li>
+<li>Large α concentrates voltage on the line-end turns.</li>
+<li>Interleaving lowers α. It does not cancel the impulse.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>α = √(C<sub>g</sub> / C<sub>s</sub>).</li>
+<li>u/U = sinh(α(1−x)) / sinh(α).</li>
+<li>At α = 10 and x = 0.1, the remainder is 0.368.</li>
 </ul>
 
 <p class="chapter-move">
