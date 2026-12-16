@@ -229,7 +229,9 @@ async function completedPath(browser, base) {
   await page.goto(base + '/learn.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(function () {
     var next = document.getElementById('tp-next-lesson');
-    return next && next.hidden === true && getComputedStyle(next).display === 'none';
+    return next && next.hidden === false
+      && next.getAttribute('href') === '/learn/design/module-1/'
+      && /Fundamentals/.test(next.textContent || '');
   });
   await page.evaluate(function () { location.hash = '#design-chapter-3'; });
   await page.waitForFunction(function () {

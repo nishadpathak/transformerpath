@@ -585,7 +585,7 @@ const COURSES = [
 
 const DESIGN_CONTINUE = '<section class="guide-card" aria-labelledby="design-continue-title">\n' +
   '<h2 id="design-continue-title" style="margin-top:0">Next in the design course</h2>\n' +
-  '<p><a href="/learn.html#design-chapter-2">Preview Chapter 2: Classification &amp; Specification</a>. It moves from voltage and flux to the transformer type, cooling class and specification. The preview is free; the full course remains on the Learning plan.</p>\n' +
+  '<p><a href="/learn/design/chapter-2/" data-tp-next-lesson="ch-2">Next lesson: Classification &amp; Specification</a>. Chapter 1 is free. Chapter 2 opens on the Learning plan.</p>\n' +
   '<p>For more free practice first, read <a href="/learn/volume-0/module-1/">Magnetic circuit basics</a>, or see the full <a href="/learn.html#design-curriculum">design curriculum</a>.</p>\n' +
   '</section>\n';
 

@@ -27,7 +27,7 @@ assert.match(modulePage, /106\.6 V RMS/);
 assert.match(modulePage, /26\.6 V RMS/);
 assert.match(modulePage, /53\.3 V RMS/);
 assert.equal([...modulePage.matchAll(/<summary>Show answer to question [123]<\/summary>/g)].length, 3);
-assert.match(modulePage, /href="\/learn\.html#design-chapter-2">Preview Chapter 2/);
+assert.match(modulePage, /href="\/learn\/design\/chapter-2\/" data-tp-next-lesson="ch-2">Next lesson: Classification &amp; Specification/);
 assert.match(hub, /id="design-chapter-2"><h3>.*Classification &amp; Specification/);
 assert.match(modulePage, /href="\/checkout\/\?product=learning" data-upgrade="learning"/);
 console.log('Learn Module 1: reproducible derivation, example, quiz, chapter link, and access checks passed');

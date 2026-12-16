@@ -31,6 +31,40 @@
     { id: 'short-circuit', label: 'Short-circuit strength', href: '/learn/volume-10/module-1/', also: [] },
   ];
 
+  /* Full design course, chapter order. Chapter 1 is the free module.
+   * Chapters 2–26 are Learning-plan lessons. The five-step design path
+   * above stays a separate practice route. */
+  var DESIGN_CHAPTERS = [
+    { n: 1, id: 'ch-1', label: 'Fundamentals', href: '/learn/design/module-1/' },
+    { n: 2, id: 'ch-2', label: 'Classification & Specification', href: '/learn/design/chapter-2/' },
+    { n: 3, id: 'ch-3', label: 'Core Design & CRGO', href: '/learn/design/chapter-3/' },
+    { n: 4, id: 'ch-4', label: 'Windings & Current Density', href: '/learn/design/chapter-4/' },
+    { n: 5, id: 'ch-5', label: 'Insulation System', href: '/learn/design/chapter-5/' },
+    { n: 6, id: 'ch-6', label: 'Thermal & Cooling Design', href: '/learn/design/chapter-6/' },
+    { n: 7, id: 'ch-7', label: 'Tank & Accessories', href: '/learn/design/chapter-7/' },
+    { n: 8, id: 'ch-8', label: 'Dry-Type & Cast Resin', href: '/learn/design/chapter-8/' },
+    { n: 9, id: 'ch-9', label: 'Worked Design Example', href: '/learn/design/chapter-9/' },
+    { n: 10, id: 'ch-10', label: 'Losses, Impedance & Efficiency', href: '/learn/design/chapter-10/' },
+    { n: 11, id: 'ch-11', label: 'Testing & Type Tests', href: '/learn/design/chapter-11/' },
+    { n: 12, id: 'ch-12', label: 'Standards', href: '/learn/design/chapter-12/' },
+    { n: 13, id: 'ch-13', label: 'Vector Groups', href: '/learn/design/chapter-13/' },
+    { n: 14, id: 'ch-14', label: 'Inrush', href: '/learn/design/chapter-14/' },
+    { n: 15, id: 'ch-15', label: 'Special Types', href: '/learn/design/chapter-15/' },
+    { n: 16, id: 'ch-16', label: 'Site & Life', href: '/learn/design/chapter-16/' },
+    { n: 17, id: 'ch-17', label: 'Protection', href: '/learn/design/chapter-17/' },
+    { n: 18, id: 'ch-18', label: 'Procurement & Tendering', href: '/learn/design/chapter-18/' },
+    { n: 19, id: 'ch-19', label: 'Glossary & Self-Test', href: '/learn/design/chapter-19/' },
+    { n: 20, id: 'ch-20', label: 'After-Sales & Service', href: '/learn/design/chapter-20/' },
+    { n: 21, id: 'ch-21', label: 'Bushings', href: '/learn/design/chapter-21/' },
+    { n: 22, id: 'ch-22', label: 'Tap-Changers', href: '/learn/design/chapter-22/' },
+    { n: 23, id: 'ch-23', label: 'Impulse & Stress Control', href: '/learn/design/chapter-23/' },
+    { n: 24, id: 'ch-24', label: 'Fire, Containment & Environment', href: '/learn/design/chapter-24/' },
+    { n: 25, id: 'ch-25', label: 'Worked 500 MVA Design', href: '/learn/design/chapter-25/' },
+    { n: 26, id: 'ch-26', label: 'Engineering Data Appendix', href: '/learn/design/chapter-26/' },
+  ];
+
+  var PAID_CURRICULUM_LEAD = 'All 26 chapters are open in this browser. Open a lesson from its card. Chapter 1 is also free without a plan.';
+
   /* ── pure helpers (unit-tested in Node) ─────────────────────────── */
   function isPaidRecord(record, now) {
     return !!(record && Number(record.expiry) > (now || Date.now()));
@@ -166,15 +200,55 @@
     var parts = splitHref(href);
     return stepForLocation(parts.pathname, parts.hash);
   }
+  function stripSlash(p) {
+    var a = String(p || '');
+    if (a.length > 1 && a.charAt(a.length - 1) === '/') a = a.slice(0, -1);
+    return a;
+  }
+  function chapterForLocation(pathname) {
+    var path = stripSlash(normalizePathname(pathname));
+    for (var i = 0; i < DESIGN_CHAPTERS.length; i++) {
+      if (stripSlash(normalizePathname(DESIGN_CHAPTERS[i].href)) === path) return DESIGN_CHAPTERS[i];
+    }
+    return null;
+  }
+  function chapterDest(ch) {
+    return ch ? { id: ch.id, label: ch.label, href: ch.href, n: ch.n } : null;
+  }
+  function chapterNeedsGate(pathname) {
+    var ch = chapterForLocation(pathname);
+    return !!(ch && ch.n >= 2 && ch.n <= 26);
+  }
+  function nextUnreadChapter(progress) {
+    var visited = (progress && progress.visited) || {};
+    for (var i = 0; i < DESIGN_CHAPTERS.length; i++) {
+      var key = normalizePathname(DESIGN_CHAPTERS[i].href);
+      if (!visited[key] && !visited[stripSlash(key)]) return chapterDest(DESIGN_CHAPTERS[i]);
+    }
+    return null;
+  }
+  function previousLesson(pathname) {
+    var ch = chapterForLocation(pathname);
+    if (!ch || ch.n <= 1) return null;
+    return chapterDest(DESIGN_CHAPTERS[ch.n - 2]);
+  }
   function nextLesson(pathname, hash, progress) {
+    var ch = chapterForLocation(pathname);
+    if (ch) {
+      if (ch.n < DESIGN_CHAPTERS.length) return chapterDest(DESIGN_CHAPTERS[ch.n]);
+      return null;
+    }
     var id = stepForLocation(pathname || '', hash || '');
     var onStep = !!id;
     if (!id && hasSavedLesson(progress)) id = stepFromHref(resumeTarget(progress).href);
     var idx = stepIndex(id);
     if (idx >= 0 && idx < DESIGN_PATH.length - 1) return destinationForStep(DESIGN_PATH[idx + 1]);
-    if (idx === DESIGN_PATH.length - 1 || onStep) return null;
+    if (onStep && idx === DESIGN_PATH.length - 1) return null;
+    if (idx === DESIGN_PATH.length - 1) return nextUnreadChapter(progress);
     var fresh = nextStep(progress);
-    return fresh ? destinationForStep(fresh) : null;
+    if (fresh) return destinationForStep(fresh);
+    if (!onStep) return nextUnreadChapter(progress);
+    return null;
   }
   function applyVisit(progress, pathname, hash, title, now) {
     var p = {
@@ -201,12 +275,16 @@
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-      DESIGN_PATH: DESIGN_PATH, isPaidRecord: isPaidRecord,
+      DESIGN_PATH: DESIGN_PATH, DESIGN_CHAPTERS: DESIGN_CHAPTERS,
+      PAID_CURRICULUM_LEAD: PAID_CURRICULUM_LEAD,
+      isPaidRecord: isPaidRecord,
       stepForLocation: stepForLocation, computeProgress: computeProgress,
       nextStep: nextStep, resumeTarget: resumeTarget, tokenFromHash: tokenFromHash,
       isLandingPage: isLandingPage, isLessonPage: isLessonPage,
       shouldSaveResume: shouldSaveResume, resumePath: resumePath,
-      applyVisit: applyVisit, nextLesson: nextLesson,
+      applyVisit: applyVisit, nextLesson: nextLesson, previousLesson: previousLesson,
+      chapterForLocation: chapterForLocation, chapterNeedsGate: chapterNeedsGate,
+      nextUnreadChapter: nextUnreadChapter,
     };
   }
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -267,6 +345,19 @@
     });
     window.addEventListener('hashchange', refreshAfterMove);
   }
+  function showPrevAnchor(anchor, step) {
+    if (!anchor) return;
+    if (!step) {
+      anchor.hidden = true;
+      anchor.style.setProperty('display', 'none', 'important');
+      return;
+    }
+    anchor.hidden = false;
+    anchor.style.removeProperty('display');
+    anchor.href = step.href;
+    anchor.setAttribute('data-tp-prev-lesson', step.id);
+    anchor.textContent = 'Previous lesson: ' + step.label;
+  }
   function showNextAnchor(anchor, step, withArrow) {
     if (!anchor) return;
     if (!step) {
@@ -279,6 +370,33 @@
     anchor.href = step.href;
     anchor.setAttribute('data-tp-next-lesson', step.id);
     anchor.textContent = 'Next lesson: ' + step.label + (withArrow ? ' →' : '');
+  }
+  function paintCurriculum() {
+    var lead = document.getElementById('design-curriculum-lead');
+    if (!lead || !isPaid()) return;
+    lead.textContent = PAID_CURRICULUM_LEAD;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-chapter-lock]'), function (el) {
+      el.hidden = true;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-chapter-lesson]'), function (el) {
+      el.hidden = false;
+    });
+    var feat = document.querySelector('#featured a.btn');
+    if (!feat) return;
+    var match = /#design-chapter-(\d+)/.exec(feat.getAttribute('href') || '');
+    if (!match) return;
+    var ch = DESIGN_CHAPTERS[Number(match[1]) - 1];
+    if (!ch) return;
+    feat.href = ch.href;
+    feat.textContent = 'Open chapter ' + ch.n + ' →';
+  }
+  function syncChapterGate() {
+    if (!chapterNeedsGate(location.pathname)) return;
+    var locked = !isPaid();
+    if (locked) document.documentElement.setAttribute('data-chapter-locked', '1');
+    else document.documentElement.removeAttribute('data-chapter-locked');
+    var gate = document.getElementById('tp-chapter-gate');
+    if (gate) gate.hidden = !locked;
   }
   function paintNextLessons() {
     var step = nextLesson(location.pathname, location.hash, readProgress());
@@ -306,6 +424,7 @@
       resumeLink.parentNode.insertBefore(navNext, resumeLink.nextSibling);
     }
     showNextAnchor(navNext, upcoming, false);
+    showPrevAnchor(document.getElementById('tp-nav-prev'), previousLesson(location.pathname));
     var status = document.getElementById('tp-nav-progress');
     if (status) status.textContent = 'Design path ' + prog.done + '/' + prog.total + ' (' + prog.pct + '%)';
     renderPath();
@@ -338,6 +457,9 @@
       + (upcoming
         ? '<a id="tp-nav-next" data-tp-next-lesson="' + esc(upcoming.id) + '" href="' + esc(upcoming.href) + '" style="color:#f5a623;font-weight:700;text-decoration:none">Next lesson: ' + esc(upcoming.label) + '</a>'
         : '')
+      + (previousLesson(location.pathname)
+        ? '<a id="tp-nav-prev" data-tp-prev-lesson="' + esc(previousLesson(location.pathname).id) + '" href="' + esc(previousLesson(location.pathname).href) + '" style="color:#e8edf4;text-decoration:none">Previous lesson: ' + esc(previousLesson(location.pathname).label) + '</a>'
+        : '<a id="tp-nav-prev" hidden style="color:#e8edf4;text-decoration:none"></a>')
       + '<a href="/engineer-track.html" style="color:#e8edf4;text-decoration:none">Engineer Track</a>'
       + '<a href="/academy.html" style="color:#e8edf4;text-decoration:none">Tools</a>'
       + '<a href="/learn.html#access-help" style="color:#e8edf4;text-decoration:none">Access help</a>'
@@ -413,6 +535,7 @@
       r.textContent = (hasSavedLesson(p) ? 'Resume where you left off: ' : 'Continue the design path: ') + resume.label + ' →';
     }
     showNextAnchor(document.getElementById('tp-next-lesson'), nextLesson(location.pathname, location.hash, p), true);
+    paintCurriculum();
     var paidNote = document.getElementById('tp-paid-note');
     if (paidNote && isPaid()) {
       paidNote.hidden = false;
@@ -509,6 +632,9 @@
     var inMain = document.querySelector('main [data-tp-next-lesson]');
     if (inMain) {
       showNextAnchor(inMain, step, true);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-tp-prev-lesson]'), function (anchor) {
+        showPrevAnchor(anchor, previousLesson(location.pathname));
+      });
       return;
     }
     if (!step) return;
@@ -524,8 +650,10 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
   }
+  syncChapterGate();
   paidAdFree();
   ready(function () {
+    syncChapterGate();
     paidAdFree();
     recordVisit();
     recordStepClicks();
