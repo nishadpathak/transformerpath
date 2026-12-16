@@ -300,10 +300,10 @@ function shell(title, desc, canonical, body, ld, eventId, flags) {
     '<style>.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 90px}.c-wrap h1{font-size:1.8rem;color:var(--ink)}.c-wrap .lead{color:var(--muted)}.c-wrap h2{font-size:1.2rem;margin-top:22px}.c-wrap p{overflow-wrap:anywhere}.evmeta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.92rem}.event-visit{margin:16px 0 20px;padding:16px 18px;border-inline-start:3px solid var(--accent);scroll-margin-top:6rem}.c-wrap .event-visit h2{margin:0 0 8px}.event-visit p{margin:0 0 12px}.event-visit-actions{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}.event-visit-actions a,.event-visit summary{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;line-height:1.3}.event-visit summary{display:list-item;padding-top:13px;cursor:pointer;color:var(--accent);font-weight:700}.event-visit [hidden]{display:none}.event-visit a:focus-visible,.event-visit summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#ep-shanghai-exhibitors{scroll-margin-top:6rem}@media(max-width:500px){.event-visit-actions{align-items:stretch;flex-direction:column}.event-visit-actions a{justify-content:center;text-align:center}}</style>' +
     (ld || '') +
     '</head>\n<body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap"' + role + eid + '>' + withBadge +
-    '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px">' +
+    (flags.hideListingOffer ? '' : '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px">' +
     '<div style="font-size:.8rem;color:var(--muted);margin-bottom:12px">' + offerLine + '</div>' +
     pay +
-    exhibitorInquiry + '</div>' +
+    exhibitorInquiry + '</div>') +
     '<p style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:12px"><a href="../../events.html">Events</a> · <a href="../../exhibitions.html">Exhibitions</a></p>' +
     '</main>\n' + FOOT + '\n<script src="../../analytics.js?v=2" defer></script>\n</body>\n</html>';
 }
@@ -371,17 +371,22 @@ Object.keys(groups).forEach((slug) => {
       ? '<h2>Other years</h2><ul>' + siblings.map((other) => '<li><a href="../' + esc(other.id) + '/">' + esc(other.name) + '</a></li>').join('') + '</ul>'
       : '';
     const edUrl = 'https://transformerpath.com/events/' + ev.id + '/';
-    const stepGuide = ev.id === stepLocale.ID && !eventSeo.shouldNoindexEdition(ev, TODAY);
+    const stepEdition = ev.id === stepLocale.ID;
+    const stepGuide = stepEdition && !eventSeo.shouldNoindexEdition(ev, TODAY);
+    const stepUpcoming = require('./lib/event-step-spotlight').active(ev, TODAY);
+    const stepTitle = stepGuide && ev.city === 'Medellín' ? stepLocale.EN_TITLE : eventSeo.eventProfileTitle(ev);
+    const stepDescription = stepGuide && ev.start === '2027-03-03' && ev.end === '2027-03-05'
+      ? stepLocale.EN_DESCRIPTION : eventSeo.editionMetaDescription(ev);
     const edBody = '<nav style="font-size:.8rem"><a href="../../events.html">Events</a> › <a href="../' + esc(slug) + '/">' + esc(seriesName) + '</a> › ' + esc(ev.name) + '</nav>' +
-      '<h1>' + esc(ev.name) + '</h1>' + (stepGuide ? stepLocale.handoffLink('en') : '') +
-      (ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-promo').editionPromo(TODAY) : '') +
+      '<h1>' + esc(stepGuide ? ev.name + ' in ' + ev.city : ev.name) + '</h1>' + (stepGuide ? stepLocale.handoffLink('en') : '') +
+      (stepUpcoming ? require('./lib/event-step-promo').editionPromo(TODAY) : '') +
       '<p>' + (badge || '') + '</p>' +
       '<p class="lead">' + esc(dateLine(ev)) + '</p>' +
       deadlineCallout(ev) + visitorCtaHtml(ev) + epFloor.editionBlock(ev.id) + enlit.registration(ev, TODAY, 'edition') +
       '<p>This page is the ' + esc(ev.name) + ' edition. <a href="../' + esc(slug) + '/">All ' + esc(seriesName) + ' editions</a> are listed on the series hub.</p>' +
       '<div class="evmeta"><span><b>Venue</b> ' + esc(ev.venue || nullText()) + '</span>' +
       '<span><b>City</b> ' + esc(ev.city || nullText()) + '</span>' +
-      '<span><b>Organiser</b> ' + esc(ev.organiser || nullText()) + '</span>' +
+      '<span><b>Organiser</b> ' + esc(stepGuide ? stepLocale.ORGANISER : (ev.organiser || nullText())) + '</span>' +
       hoursHtml(ev) + attendanceHtml(ev) + '</div>' +
       (ev.official_url ? '<p><a href="' + esc(ev.official_url) + '">Official site</a></p>' : '<p>Official site: ' + esc(nullText()) + '</p>') +
       (allowsCalendar(ev) && ev.end >= TODAY ? '<p><a href="../../events/ics/' + esc(ev.id) + '.ics" download="' + esc(ev.id) + '.ics">Add to calendar</a></p>' : '') +
@@ -393,11 +398,11 @@ Object.keys(groups).forEach((slug) => {
         : '') +
       (ev.relevance_reason ? '<p>' + esc(ev.relevance_reason) + '</p>' : '') +
       sectionHtml(ev, 'Deadlines', deadlineHtml(ev), !(ev.deadlines && ev.deadlines.length)) +
-      sectionHtml(ev, 'Programme', programmeHtml(ev), !(ev.programme && ev.programme.length)) +
+      (stepUpcoming && !(ev.programme && ev.programme.length) ? '' : sectionHtml(ev, 'Programme', programmeHtml(ev), !(ev.programme && ev.programme.length))) +
       postShowHtml(ev) +
       directorySection(ev) +
-      sectionHtml(ev, 'Key exhibitors', exhibitorHtml(ev), !(ev.key_exhibitors && ev.key_exhibitors.length)) +
-      (ev.stats == null ? '' : '<h2>Stats</h2>' + statsHtml(ev)) +
+      (stepGuide && !(ev.key_exhibitors && ev.key_exhibitors.length) ? '' : sectionHtml(ev, 'Key exhibitors', exhibitorHtml(ev), !(ev.key_exhibitors && ev.key_exhibitors.length))) +
+      (ev.stats == null || (stepGuide && !Object.values(ev.stats).some(v => v != null)) ? '' : '<h2>Stats</h2>' + statsHtml(ev)) +
       (!ev.post_show && (ev.intel_links || []).length ? '<h2>Post-event summary</h2><ul>' + ev.intel_links.map((id) => '<li><a href="../' + esc(id) + '/summary/">' + esc(id) + '</a></li>').join('') + '</ul>' : '') +
       relatedHtml(ev) +
       siblingHtml +
@@ -410,23 +415,34 @@ Object.keys(groups).forEach((slug) => {
     ];
     const noindex = eventSeo.shouldNoindexEdition(ev, TODAY);
     const eventInput = eventSeo.editionInput(ev);
-    if (ev.id === 'step-power-transformers-2027') eventInput.organizer = 'STEP';
+    if (stepGuide) {
+      eventInput.organizer = stepLocale.ORGANISER;
+      eventInput.description = stepDescription;
+      if (ev.venue === 'Hotel InterContinental Medellín' && ev.city === 'Medellín' && ev.country === 'Colombia') {
+        eventInput.street = 'Calle 16 # 28-51, Variante Las Palmas';
+        eventInput.countryCode = 'CO';
+      }
+      if (stepUpcoming) {
+        eventInput.offer = { name: 'General admission', price: '600', priceCurrency: 'USD',
+          url: require('./lib/event-step-spotlight').registrationUrl('en') };
+      }
+    }
     if (ev.id === 'ep-shanghai-2026' && ev.visitor_cta && httpHref(ev.visitor_cta.href_after)) {
       eventInput.offer = { name: ev.visitor_cta.label, price: '0', priceCurrency: 'CNY', url: ev.visitor_cta.href_after };
     }
     writePage('events/' + ev.id + '/index.html', shell(
-      eventSeo.eventProfileTitle(ev),
-      eventSeo.editionMetaDescription(ev),
+      stepTitle,
+      stepDescription,
       edUrl,
       edBody,
       ldScript(edUrl, edCrumbs, eventInput),
       ev.id,
       { role: 'edition', eventId: ev.id, noindex: noindex, online: schema.isOnlineEvent(ev),
-        alternates: stepGuide ? stepLocale.alternateTags() : '',
-        ogDescription: ev.id === 'step-power-transformers-2027' ? eventSeo.editionMetaDescription(ev) : '' }
+        alternates: stepGuide ? stepLocale.alternateTags() : '', hideListingOffer: stepEdition,
+        ogDescription: stepGuide ? stepDescription : '' }
     ));
     if (stepGuide) {
-      writePage(stepLocale.ES_FILE, stepLocale.renderGuide({ event: ev, sponsorLinked: Boolean(publishedHref('/services/reinhausen-brasil/')) }));
+      writePage(stepLocale.ES_FILE, stepLocale.renderGuide({ event: ev, upcoming: stepUpcoming, calendar: allowsCalendar(ev), sponsorLinked: Boolean(publishedHref('/services/reinhausen-brasil/')) }));
     } else if (ev.id === stepLocale.ID) {
       fs.rmSync(path.dirname(stepLocale.ES_FILE), { recursive: true, force: true });
     }
