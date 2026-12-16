@@ -183,11 +183,34 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>How many positions does ±10% in 1.25% steps give?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>17. Eight steps each side is 10/1.25, plus the principal tap.</p></details></li>
 <li><p>What current circulates through 5 Ω at 137.5 V?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>27.5 A. The energy also needs the bridging time from the mechanism. This page does not have that time.</p></details></li>
 <li><p>Can main-tank gas guidance be used unchanged on the OLTC compartment?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>No. The diverter generates gas in normal switching. The interpretation has to be the one for that tap-changer design.</p></details></li>
+<li><p>±10% in 1.25% steps. How many positions?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>10 / 1.25 = 8 steps each side, plus the principal tap: 17 positions.</p></details></li>
+<li><p>Step voltage on the 11 kV winding, and the current in a 5 Ω transition resistor.</p><details class="guide-card"><summary>Show answer to question 5</summary><p>0.0125 × 11000 = 137.5 V. 137.5 / 5 = 27.5 A. The bridging time, which sets the energy, is the mechanism’s. This page does not invent it.</p></details></li>
+<li><p>What does a de-energised tap-changer require that an on-load changer does not?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>The transformer isolated. An on-load changer transfers current while the unit carries load, through a selector and a diverter.</p></details></li>
+<li><p>Can main-tank gas guidance be used unchanged on the diverter compartment?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>No. The diverter generates gas in normal switching. The interpretation has to be the one for that tap-changer design.</p></details></li>
+<li><p>Voltage at +10% and at −10% of 11 kV.</p><details class="guide-card"><summary>Show answer to question 8</summary><p>12100 V and 9900 V. 11000 × 1.10 and 11000 × 0.90.</p></details></li>
+<li><p>27.5 A happened to be near the high-voltage winding current. Is that a design rule?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>No. It is a coincidence of the 5 Ω and the 137.5 V chosen for the example.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/oltc.html">3D on-load tap-changer</a></li>
 <li><a href="/tools/dga/">DGA interpreter</a></li>
+</ul>
+<h2>The resistor current is real for the bridging time</h2>
+<p>27.5 A through 5 Ω at 137.5 V is the circulating current while two taps are bridged. The energy is that current, the resistance, and the time the mechanism actually bridges. A reviewer asks for the mechanism time from the maker. A lesson that invents the milliseconds has left textbook arithmetic and started fiction.</p>
+<h2>Worked example: 17 positions and 27.5 amperes</h2>
+<p>10/1.25 = 8 steps each side. 8+8+1 = 17 positions. 11000 × 0.0125 = 137.5 V. 137.5/5 = 27.5 A. +10% is 12100 V and −10% is 9900 V.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Tap range around the principal tap" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="48" fill="#e8edf4" font-size="15">8 steps above, 8 below</text><text x="24" y="84" fill="#f5a623" font-size="15">17 positions</text><text x="24" y="118" fill="#9fb0c4" font-size="14">137.5 V / 5 Ω = 27.5 A</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The range, the step and the 5 Ω resistor are choices for this example.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>DETC moves only when the unit is isolated. OLTC moves on load.</li>
+<li>Positions = steps above + steps below + the principal tap.</li>
+<li>Diverter gas is not read with the main-tank guide.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>Steps each side = range percent / step percent.</li>
+<li>Step voltage = step fraction × winding voltage.</li>
+<li>Circulating current = step voltage / transition resistance.</li>
 </ul>
 
 <p class="chapter-move">

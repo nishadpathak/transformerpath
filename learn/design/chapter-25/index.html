@@ -185,12 +185,35 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>What is the 400 kV line current at 500 MVA?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>721.69 A. 500×10⁶ / (√3 × 400×10³). The low-voltage line current is 1312.16 A.</p></details></li>
 <li><p>Why is the heat at 300 MVA not 0.6 × 950 kW?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>Because only the load loss scales with current squared. 800 × 0.36 + 150 = 438 kW, not 570 kW.</p></details></li>
 <li><p>Is 225 MVA the winding power of this chapter’s unit?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>Only if it is the autotransformer of Chapter 15. This chapter’s currents are the two-winding terminal currents. Do not add the two interpretations.</p></details></li>
+<li><p>500 MVA at 400 kV. What is the line current?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>721.69 A. 500×10⁶ / (√3 × 400×10³). The low-voltage line current is 1312.16 A.</p></details></li>
+<li><p>Why is the heat at 300 MVA not 0.6 × 950 kW?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>Only the load loss scales with current squared. 800 × 0.36 + 150 = 438 kW, not 570 kW.</p></details></li>
+<li><p>Volts per turn with 1155 high-voltage turns.</p><details class="guide-card"><summary>Show answer to question 6</summary><p>Phase voltage is 400 kV / √3. Divided by 1155 turns that is 199.95 V.</p></details></li>
+<li><p>Net area of a wound limb at 1.7 T.</p><details class="guide-card"><summary>Show answer to question 7</summary><p>199.95 / (4.44 × 50 × 1.7) = 0.52981 m². Half of that, 0.26490 m², is this example’s return-limb choice, not a required split.</p></details></li>
+<li><p>Is 225 MVA the winding power of this chapter’s unit?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>Only if it is the autotransformer of Chapter 15. This chapter’s currents are the two-winding terminal currents.</p></details></li>
+<li><p>150 kW and 800 kW are a published guarantee. True or false?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>False. They are stated targets for the arithmetic. The cooling stages 300/400/500 MVA are this example’s nameplate, not a required split.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/power500.html">500 MVA 3D model</a></li>
 <li><a href="/calculator.html">Design calculator</a></li>
 <li><a href="/learn/design/chapter-15/">Chapter 15 — the autotransformer reading</a></li>
+</ul>
+<h2>Three cooling stages do not share heat in proportion to power</h2>
+<p>At 0.6 of rated current, load loss is 0.36 of the full-load load loss. No-load loss stays. So 300 MVA on this example’s plate is not 60% of the 950 kW full-load heat. A reviewer who scales total heat with MVA has forgotten the constant term. The 150 kW and 800 kW are stated targets. The 300/400/500 MVA split is this nameplate, not a standard.</p>
+<h2>Worked example: 438, 662 and 950 kilowatts</h2>
+<p>800 × 0.36 + 150 = 438 kW at 300 MVA. 800 × 0.64 + 150 = 662 kW at 400 MVA. 800 + 150 = 950 kW at 500 MVA. The line current at 400 kV is 721.69 A. Volts per turn at 1155 turns is 199.95 V. Limb area at 1.7 T is 0.52981 m².</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Heat at three stated cooling stages" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="44" fill="#e8edf4" font-size="15">300 MVA → 438 kW</text><text x="24" y="78" fill="#f5a623" font-size="15">400 MVA → 662 kW</text><text x="24" y="112" fill="#9fb0c4" font-size="15">500 MVA → 950 kW</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">No-load loss is 150 kW in every line. Only the 800 kW load loss scales with current squared.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>Terminal currents use S / (√3 V).</li>
+<li>A five-limb return area of half the wound limb is this example’s choice.</li>
+<li>Do not add Chapter 15’s 225 MVA to these currents.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>I<sub>400</sub> = 721.69 A. I<sub>220</sub> = 1312.16 A.</li>
+<li>E<sub>t</sub> = 199.95 V. A = 0.52981 m² at 1.7 T.</li>
+<li>Heat = 150 + 800 × (MVA/500)² kilowatts, for these stated losses.</li>
 </ul>
 
 <p class="chapter-move">
