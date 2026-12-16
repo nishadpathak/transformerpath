@@ -186,6 +186,12 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Which area goes into E<sub>t</sub> = 4.44 f B A?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>The net steel area, in square metres, with B the peak flux density in teslas. Gross area is net divided by the stacking factor.</p></details></li>
 <li><p>Is 1.65 T a limit in IEC 60076?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>No. It is inside the 1.55–1.70 T band this course uses for teaching. The grade datasheet gives saturation, near 2 T for grain-oriented silicon steel, and the specific-loss curve.</p></details></li>
 <li><p>The stacking factor on a new datasheet is 0.96 instead of 0.97. What changes?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>Gross area. Net area is still set by volts per turn, frequency and B. Gross = net / 0.96, which is larger than 0.03096 m².</p></details></li>
+<li><p>At 11 V per turn and 50 Hz, what net area does 1.55 T need, and what does 1.70 T need?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>A = 11 / (4.44 × 50 × B). At 1.55 T, A = 0.03197 m². At 1.70 T, A = 0.02915 m². Lower density needs more steel.</p></details></li>
+<li><p>Why does lowering B increase the core area?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>Flux per turn is fixed by volts, frequency and turns. Φ = E<sub>t</sub> / (4.44 f). Area is Φ / B, so a lower B spreads the same flux over more steel.</p></details></li>
+<li><p>Net area is 0.03003 m² and the datasheet stacking factor is 0.97. What is the gross area?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>0.03003 / 0.97 = 0.03096 m². If the datasheet says 0.96, recompute. 0.97 is only this example’s assumption.</p></details></li>
+<li><p>Is 1.65 T the saturation of grain-oriented silicon steel?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>No. Saturation of that steel is near 2 T, and the grade datasheet gives the value. 1.65 T is inside this course’s teaching band of 1.55–1.70 T.</p></details></li>
+<li><p>The low-voltage winding has 21 turns at 11 V per turn. What voltage does it induce, and what is the phase voltage of a 400 V star winding?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>21 × 11 = 231 V. The star phase voltage is 400 / √3 = 230.940 V. The difference is 0.060 V, from using an integer turn count.</p></details></li>
+<li><p>A reviewer asks for the specific loss in watts per kilogram. Where does that number live?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>On the steel grade’s datasheet, at the flux density and frequency used. This chapter does not print a watts-per-kilogram figure.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
@@ -193,6 +199,26 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><a href="/coretopology.html">Core topology model</a></li>
 <li><a href="/learn/volume-0/module-1/">Free module: magnetic circuit basics</a></li>
 <li><a href="/explorer.html">3D model</a></li>
+</ul>
+<h2>Where the 4.44 comes back</h2>
+<p>Chapter 1 showed that a sinusoidal flux gives E = 4.44 f N Φ, with Φ the peak flux. For one turn, E<sub>t</sub> = 4.44 f B A, so A = E<sub>t</sub> / (4.44 f B). Frequency and volts per turn fix the flux. Flux density is the choice that turns that flux into an area. Raising B shrinks the core and pushes the steel closer to saturation, which raises magnetising current and no-load loss. Lowering B does the opposite and costs steel and tank size.</p>
+<p>A reviewer checks that the area in the equation is net steel, that the stacking factor came from the datasheet rather than from this course, and that the design flux is inside the band the specification allows. This course’s 1.55–1.70 T band is a teaching choice. A contract can demand something else.</p>
+<h2>Worked example: the same 11 V per turn at two densities</h2>
+<p>A = 11 / (4.44 × 50 × B) = 11 / (222 × B). At 1.55 T, 222 × 1.55 = 344.1 and A = 11 / 344.1 = 0.03197 m². At 1.70 T, 222 × 1.70 = 377.4 and A = 11 / 377.4 = 0.02915 m². The 1.65 T area from the first example is 0.03003 m², between them. Specific loss in watts per kilogram is still the datasheet curve, not a number derived here.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 168" width="100%" role="img" aria-label="Net steel inside a gross stack" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><rect x="70" y="28" width="90" height="112" fill="none" stroke="#9fb0c4" stroke-width="2"/><rect x="82" y="40" width="66" height="88" fill="#8aa0b8"/><text x="200" y="70" fill="#e8edf4" font-size="14">Gross stack</text><text x="200" y="96" fill="#f5a623" font-size="14">Net steel</text><text x="200" y="124" fill="#9fb0c4" font-size="12">Net = gross × factor</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The volts-per-turn formula uses the net area. The stacking factor that turns net into gross is on the steel datasheet. This picture has no millimetre scale.</figcaption></figure>
+<div class="guide-card" data-lesson-calc="area"><p><label>Peak flux density <output data-b>1.65</output> T <input data-b-in type="range" min="155" max="170" value="165" aria-label="Peak flux density"></label></p><p>A = 11 / (4.44 × 50 × B) = <strong data-a></strong> m² of net steel, at 11 V per turn and 50 Hz.</p></div>
+<script>(function(){var root=document.querySelector("[data-lesson-calc=area]");if(!root)return;var input=root.querySelector("[data-b-in]");function paint(){var B=Number(input.value)/100;root.querySelector("[data-b]").textContent=B.toFixed(2);root.querySelector("[data-a]").textContent=(11/(4.44*50*B)).toFixed(5);}input.addEventListener("input",paint);paint();})();</script>
+<h2>Chapter summary</h2>
+<ul>
+<li>Volts per turn and frequency set the flux. Density sets the area.</li>
+<li>Net area is the steel. Gross area is net divided by the stacking factor.</li>
+<li>Saturation near 2 T is a property of the grade. The teaching band is not a standard limit.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>E<sub>t</sub> = 4.44 f B A, sinusoidal peak flux density.</li>
+<li>A = E<sub>t</sub> / (4.44 f B).</li>
+<li>Gross area = net area / stacking factor.</li>
 </ul>
 
 <p class="chapter-move">

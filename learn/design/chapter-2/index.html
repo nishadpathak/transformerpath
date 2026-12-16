@@ -187,12 +187,36 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Does a standard kilovolt-ampere value, by itself, decide power versus distribution?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>No. The split is a duty. The contract names it. Neither IEC 60076 nor IEEE C57 gives one kilovolt-ampere line that applies in every practice.</p></details></li>
 <li><p>On a 20/25 MVA ONAN/ONAF plate, what does 25 MVA require that 20 MVA does not?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>The fans in service. 25 − 20 = 5 MVA. The second number is a second cooling stage, not a tolerance on the first.</p></details></li>
 <li><p>An enquiry says “meet IEC 60076” and stops. What has it not chosen?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>The edition, and therefore the temperature-rise rule, the insulation levels and the test list that edition prints. Name the edition.</p></details></li>
+<li><p>A plate reads 20/25 MVA ONAN/ONAF. How many megavolt-amperes do the fans add, and what fraction of the ONAN rating is that?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>25 − 20 = 5 MVA. 5/20 = 0.25, so 25% of the ONAN rating. That ratio belongs to this plate, not to the letters ONAN/ONAF.</p></details></li>
+<li><p>In OFAF, which letter says the oil is forced?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>The second letter, F. The fourth letter, also F, says the air is forced. O is the oil and A is the air.</p></details></li>
+<li><p>A nameplate says 300/500 MVA for the bottom and top cooling stages. What fraction of the top rating is the bottom stage?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>300/500 = 0.60, or 60%. The split is whatever the plate prints. It is not a required ratio.</p></details></li>
+<li><p>Why can two units with the same kilovolt-amperes still be different designs?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>Duty, core form, cooling class, vector group, impedance and tap range are separate lines. Matching one number does not match the others.</p></details></li>
+<li><p>Core-type and shell-type use the same induced-voltage equation. What is different?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>Where the steel sits relative to the windings, and therefore the leakage path, the bracing and the tank. Chapter 1’s equation does not choose the form.</p></details></li>
+<li><p>A reviewer sees “per IEC 60076 / IEEE C57” and no edition. What do they send back?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>The edition, and which family governs if the two differ. Without that, temperature rise, insulation level and the test list are not chosen.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/explorer.html">3D model — core, windings and tank</a></li>
 <li><a href="/standards.html">Standards map</a></li>
 <li><a href="/learn.html#design-chapter-2">Chapter card on the curriculum</a></li>
+</ul>
+<h2>What a reviewer checks first</h2>
+<p>A design review starts from the enquiry, not from a core drawing. The reviewer looks for a duty, a cooling class with a power on each stage, a vector group, an impedance, a tap range, and the edition of IEC 60076 or IEEE C57 that will judge the tests. A missing edition is sent back before anyone argues about steel.</p>
+<p>Common mistakes are treating the two numbers of an ONAN/ONAF plate as a tolerance, copying a distribution cooling class onto a generator step-up unit because the kilovolt-amperes looked familiar, and writing “meet both IEC and IEEE” without saying which document wins when they differ.</p>
+<h2>Worked example: the fan stage is not a tolerance</h2>
+<p>On the 20/25 MVA plate, 25 − 20 = 5 MVA and 5/20 = 0.25. If a second plate says 300/500 MVA, the same reading is 300/500 = 0.60. Both quotients are arithmetic on the plate in front of you. Neither is the step the standard requires.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 168" width="100%" role="img" aria-label="Core-type limbs inside the windings, and a shell-type core outside them" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><rect x="28" y="36" width="18" height="96" fill="#8aa0b8"/><rect x="118" y="36" width="18" height="96" fill="#8aa0b8"/><rect x="46" y="36" width="72" height="22" fill="none" stroke="#f5a623" stroke-width="3"/><rect x="46" y="110" width="72" height="22" fill="none" stroke="#f5a623" stroke-width="3"/><text x="70" y="28" fill="#e8edf4" font-size="13" text-anchor="middle">Core-type</text><text x="82" y="158" fill="#9fb0c4" font-size="11" text-anchor="middle">steel limbs, winding around</text><rect x="210" y="28" width="120" height="112" fill="#8aa0b8"/><rect x="236" y="54" width="68" height="60" fill="#0d1b2e"/><rect x="248" y="66" width="44" height="36" fill="none" stroke="#f5a623" stroke-width="3"/><text x="270" y="22" fill="#e8edf4" font-size="13" text-anchor="middle">Shell-type</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">Both forms use the same induced-voltage equation. The drawing only shows where the steel sits relative to the winding. It is not a dimensioned core.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>Duty, core form and cooling class are three specification lines.</li>
+<li>ONAN/ONAF names two continuous ratings. The fans belong to the second.</li>
+<li>The edition of IEC 60076 or IEEE C57 has to be named before a review can use a table.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>Stage difference: P<sub>2</sub> − P<sub>1</sub>, in the same unit as the plate.</li>
+<li>Fraction: (P<sub>2</sub> − P<sub>1</sub>) / P<sub>1</sub>. For 25 and 20, that is 0.25.</li>
+<li>Cooling letters, in the order used for ONAN and OFAF: internal medium, its circulation, external medium, its circulation.</li>
 </ul>
 
 <p class="chapter-move">

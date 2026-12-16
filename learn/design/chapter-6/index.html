@@ -182,12 +182,38 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>At no load, what heat is the cooling still removing in this example?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>The 1.4 kW no-load loss. Load loss is zero only when the current is zero. The unit is still warm if it is excited.</p></details></li>
 <li><p>What does ONAF add that ONAN does not have?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>Forced air, the fans. The oil circulation in the name ONAF is still natural. OFAF is the class in which the oil is pumped as well.</p></details></li>
 <li><p>Why is 29.75 m² not a radiator order?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>It uses an assumed 10 W/(m²·K) and an assumed 40 K. The radiator is ordered from the maker’s tested dissipation at the rises in the contract.</p></details></li>
+<li><p>No-load loss is 1.4 kW and load loss is 10.5 kW at rated current. What heat leaves at 0.8 of rated current?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>Load loss scales with current squared: 10.5 × 0.64 = 6.72 kW. Add the no-load loss: 1.4 + 6.72 = 8.12 kW. The no-load term does not fall with the load.</p></details></li>
+<li><p>Using P = h A ΔT with h = 10 W/(m²·K) and ΔT = 40 K, what area rejects 11 900 W?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>A = 11900 / (10 × 40) = 29.75 m². The 10 W/(m²·K) and the 40 K are assumptions of the example. A radiator is ordered from the maker’s curve.</p></details></li>
+<li><p>What does ONAF add that ONAN does not?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>Fans. The oil flow in the name ONAF is still natural. OFAF is the class in which the oil is pumped as well.</p></details></li>
+<li><p>At half current, what is the load loss in this example?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>10.5 × (0.5)² = 10.5 × 0.25 = 2.625 kW. Total heat is 1.4 + 2.625 = 4.025 kW.</p></details></li>
+<li><p>Where is the hot-spot ageing rate?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>In the edition of the loading guide, IEC 60076-7 or IEEE C57.91. This lesson does not copy the rate.</p></details></li>
+<li><p>Why is 29.75 m² not a radiator order?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>It uses an assumed coefficient and an assumed temperature difference. The maker’s tested dissipation replaces both.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/calculator.html">Design calculator</a></li>
 <li><a href="/explorer.html">3D model</a></li>
 <li><a href="/learn/volume-8/module-1/">Free module: components, including cooling</a></li>
+</ul>
+<h2>The square on the load</h2>
+<p>No-load loss is present whenever the core is excited at rated voltage and frequency. Load loss at a fraction k of rated current is the rated-current load loss times k², if the stray loss is being treated as scaling the same way for this estimate. A cooling stage has to remove the sum at the current that belongs to that stage. Sizing the radiators for a fraction of the full-load total, as if no-load loss also fell, under-cools the unit at light load and mis-states the heat at full load.</p>
+<p>A reviewer asks which cooling stage owns which power, whether the fans are required for the higher power, and whether the temperature rises were taken from the edition of IEC 60076-2 or the IEEE rule in the contract. The hot-spot allowance and the ageing rate stay in the loading guide. They are not reproduced here.</p>
+<h2>Worked example: 0.8 of rated current</h2>
+<p>10.5 × 0.8² = 10.5 × 0.64 = 6.72 kW of load loss. Add 1.4 kW of no-load loss: 8.12 kW. At rated current the sum is 11.9 kW, which the first example turned into 29.75 m² only after assuming 10 W/(m²·K) and 40 K. Those two assumptions are not a radiator catalogue.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 168" width="100%" role="img" aria-label="Heat leaves from the core and windings into the oil and then the air" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><rect x="40" y="40" width="120" height="88" fill="none" stroke="#f5a623" stroke-width="2"/><text x="100" y="88" fill="#e8edf4" font-size="13" text-anchor="middle">Losses</text><path d="M170 84 H230" stroke="#9fb0c4" stroke-width="2"/><text x="188" y="74" fill="#9fb0c4" font-size="12">oil</text><rect x="240" y="36" width="80" height="96" fill="none" stroke="#7dcea0" stroke-width="2"/><text x="280" y="90" fill="#e8edf4" font-size="13" text-anchor="middle">Air</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">At steady state the heat leaving equals the losses inside. No-load loss is always there when the unit is excited. Load loss follows the square of the current. The drawing has no temperature scale.</figcaption></figure>
+<div class="guide-card" data-lesson-calc="heat"><p><label>Fraction of rated current <output data-k>1.00</output> <input data-k-in type="range" min="0" max="100" value="100" aria-label="Fraction of rated current"></label></p><p>Heat = 1.4 + 10.5 × k² = <strong data-p></strong> kW. The 1.4 kW and 10.5 kW are the example’s stated losses.</p></div>
+<script>(function(){var root=document.querySelector("[data-lesson-calc=heat]");if(!root)return;var input=root.querySelector("[data-k-in]");function paint(){var k=Number(input.value)/100;root.querySelector("[data-k]").textContent=k.toFixed(2);root.querySelector("[data-p]").textContent=(1.4+10.5*k*k).toFixed(2);}input.addEventListener("input",paint);paint();})();</script>
+<h2>Chapter summary</h2>
+<ul>
+<li>Heat at a load is no-load loss plus load loss times the square of the current fraction.</li>
+<li>ONAN, ONAF and OFAF name how the oil and the air move. Each stage has its own power.</li>
+<li>A surface calculated from an assumed coefficient is a units check, not an order.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>P = P<sub>0</sub> + P<sub>k</sub> k², with k the fraction of rated current.</li>
+<li>At k = 0.8 and these stated losses, P = 8.12 kW.</li>
+<li>A = P / (h ΔT) only after h and ΔT are stated.</li>
 </ul>
 
 <p class="chapter-move">
