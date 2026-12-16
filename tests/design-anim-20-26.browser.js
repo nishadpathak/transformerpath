@@ -64,6 +64,13 @@ function startServer() {
           return document.documentElement.scrollWidth - document.documentElement.clientWidth;
         });
         assert.ok(wide <= 1, 'chapter ' + n + ' fits ' + width);
+        if (n === 25 && width === 1280) {
+          await page.locator('[data-anim="scrub"]').fill('0');
+          const early = await page.locator('[data-i="hv"]').getAttribute('fill');
+          await page.locator('[data-anim="scrub"]').fill('100');
+          const late = await page.locator('[data-i="hv"]').getAttribute('fill');
+          assert.notEqual(early, late, 'the two currents take turns in the highlight');
+        }
         if (n === 22 && width === 1280) await page.locator('figure.tp-anim').screenshot({ path: path.join(shots, 'anim-ch22-oltc-1280.png') });
         if (n === 21 && width === 390) await page.locator('figure.tp-anim').screenshot({ path: path.join(shots, 'anim-ch21-grading-390.png') });
       }

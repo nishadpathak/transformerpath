@@ -468,8 +468,8 @@ function paint(fig, kind, phase) {
   if (kind === 'two-currents') {
     var ih = fig.querySelector('[data-i="hv"]');
     var il = fig.querySelector('[data-i="lv"]');
-    if (ih) ih.setAttribute('fill', '#e8edf4');
-    if (il) il.setAttribute('fill', '#f5a623');
+    if (ih) ih.setAttribute('fill', phase < 0.5 ? '#f5a623' : '#e8edf4');
+    if (il) il.setAttribute('fill', phase < 0.5 ? '#9fb0c4' : '#f5a623');
   }
   if (kind === 'omitted') {
     var mark = fig.querySelector('[data-blank="page"]');
