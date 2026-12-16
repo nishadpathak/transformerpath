@@ -20,6 +20,8 @@ const stepBlock = list.slice(list.indexOf('<!-- TP_STEP_SPOTLIGHT_START -->'), l
 const enlitBlock = list.slice(list.indexOf('<!-- TP_ENLIT_EUROPE_START -->'), list.indexOf('<!-- TP_ENLIT_EUROPE_END -->'));
 
 assert.equal(step.STEP_REGISTRATION_URL, 'https://step-latam.com/en/');
+assert.equal(step.STEP_PROMO_CODE, 'TRANSFORMERPATH');
+assert.equal((src.match(/TRANSFORMERPATH/g) || []).length, 1, 'promo code lives on one line next to the register URL');
 assert.equal((src.match(/https:\/\/step-latam\.com\/en\//g) || []).length, 1, 'registration URL lives on one swappable line');
 assert.match(src, /STEP_REGISTRATION_URL = 'https:\/\/step-latam\.com\/en\/'/);
 assert.doesNotMatch(src + organicSrc, /require\(['\"][^'\"]*paid-listings/);
@@ -39,6 +41,10 @@ assert.match(card, /Hotel InterContinental Medellín, Medellín, Colombia/);
 assert.match(card, /Power transformer seminar in Latin America for transformer engineers, suppliers and manufacturers/);
 assert.match(card, /lang="es"/);
 assert.match(card, /Seminario de transformadores de potencia en Medellín, 3-5 de marzo de 2027/);
+assert.match(card, /Use code/);
+assert.match(card, /not combinable with other offers/);
+assert.match(card, /data-track="step_promo_code_copy"/);
+assert.match(card, /data-step-code="TRANSFORMERPATH"/);
 assert.match(card, /Register \/ event details/);
 assert.match(card, /rel="noopener noreferrer"/);
 assert.match(card, /data-track="event_registration_click"/);
