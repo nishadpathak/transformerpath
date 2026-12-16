@@ -63,10 +63,10 @@ function gateDiv(n) {
   ].join('\n');
 }
 
-function nav(n, label) {
+function nav(href) {
   var learn = require('../tp-learn');
-  var prev = learn.previousLesson('/learn/design/chapter-' + n + '/');
-  var next = learn.nextLesson('/learn/design/chapter-' + n + '/', '', { steps: {}, visited: {}, last: null });
+  var prev = learn.previousLesson(href);
+  var next = learn.nextLesson(href, '', { steps: {}, visited: {}, last: null });
   var parts = ['<p class="chapter-move">'];
   if (prev) {
     parts.push('<a class="btn-ghost" data-tp-prev-lesson="' + prev.id + '" href="' + prev.href + '">Previous lesson: ' + esc(prev.label) + '</a>');
@@ -78,33 +78,52 @@ function nav(n, label) {
   return parts.join('\n');
 }
 
-function page(ch) {
-  var title = ch.h1 + ' | TransformerPath';
-  var canonical = 'https://transformerpath.com/learn/design/chapter-' + ch.n + '/';
+function partsNav(n, href) {
+  var learn = require('../tp-learn');
+  var items = learn.lessonList().filter(function (lesson) { return lesson.n === n; });
+  if (items.length < 2) return '';
+  return '<nav aria-label="Parts of chapter ' + n + '" style="margin:0 0 18px">\n<p style="margin:0 0 6px;font-weight:800">Parts of this chapter</p>\n<ol>\n' +
+    items.map(function (lesson) {
+      var here = lesson.href === href;
+      var label = 'Part ' + lesson.part + '. ' + esc(lesson.label);
+      if (here) return '<li><a href="' + lesson.href + '" aria-current="page">' + label + '</a></li>\n';
+      return '<li><a href="' + lesson.href + '">' + label + '</a></li>\n';
+    }).join('') + '</ol>\n</nav>\n';
+}
+
+function page(ch, part) {
+  var n = ch.n;
+  var href = part ? part.href : '/learn/design/chapter-' + n + '/';
+  var h1 = part ? part.h1 : ch.h1;
+  var description = part ? part.description : ch.description;
+  var title = part ? part.title : (ch.h1 + ' | TransformerPath');
+  var body = part ? part.body : ch.body;
+  var canonical = 'https://transformerpath.com' + href;
   if (title.length < 12 || title.length > 65) throw new Error('title length ' + title.length + ' ' + title);
-  if (ch.description.length < 140 || ch.description.length > 160) {
-    throw new Error('description length ' + ch.description.length + ' ch ' + ch.n + ': ' + ch.description);
+  if (description.length < 140 || description.length > 160) {
+    throw new Error('description length ' + description.length + ' ch ' + n + ': ' + description);
   }
   var head = header
     .replace('<html lang="en" data-theme="dark">', '<html lang="en" data-theme="dark" data-chapter-locked="1">')
     .replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + '</title>')
-    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(ch.description) + '">')
+    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(description) + '">')
     .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + canonical + '">')
-    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(ch.h1) + '">')
-    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(ch.description) + '">')
+    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(h1) + '">')
+    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(description) + '">')
     .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + canonical + '">')
     .replace('</head>', GATE_HEAD + '\n</head>');
   if (head.indexOf('<body>') < 0) throw new Error('body missing');
-  head = head.replace('<body>', '<body>\n' + gateDiv(ch.n));
+  head = head.replace('<body>', '<body>\n' + gateDiv(n));
   var hero = '<section class="hero" style="padding:48px 0 28px"><div class="container">' +
     '<p style="margin:0 0 8px"><a href="/learn.html#design-curriculum" style="color:var(--accent);font-weight:700">Design curriculum</a></p>' +
     '<p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#8a6a12;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Learning plan</span></p>' +
-    '<h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">' + esc(ch.h1) + '</h1>' +
-    '<p>Chapter ' + ch.n + ' of 26. ' + esc(ch.description) + '</p></div></section>\n';
-  var main = '<main id="main" class="guide-wrap" tabindex="-1" data-design-chapter="' + ch.n + '">\n' +
+    '<h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">' + esc(h1) + '</h1>' +
+    '<p>Chapter ' + n + ' of 26. ' + esc(description) + '</p></div></section>\n';
+  var main = '<main id="main" class="guide-wrap" tabindex="-1" data-design-chapter="' + n + '">\n' +
     '<p class="guide-note"><strong>Learning plan lesson.</strong> Chapter 1 is free. This chapter opens when Learning access is already on this browser. It does not offer a class or a call. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>\n' +
-    ch.body + '\n' +
-    nav(ch.n) +
+    partsNav(n, href) +
+    body + '\n' +
+    nav(href) +
     '<h2>Continue</h2>\n<ul>\n<li><a href="/learn.html#design-curriculum">Design curriculum</a></li>\n<li><a href="/pricing.html">Plans</a></li>\n</ul>\n</main>\n';
   return head + '\n' + hero + main + footer;
 }
@@ -121,6 +140,35 @@ lessons.chapters.forEach(function (ch) {
   process.stdout.write('wrote ' + rel + '\n');
 });
 if (lessons.chapters.length !== 25) throw new Error('expected 25 lessons, got ' + lessons.chapters.length);
+
+var subParts = []
+  .concat(require('../learn/design/sublesson-a'))
+  .concat(require('../learn/design/sublesson-b'))
+  .concat(require('../learn/design/sublesson-b4'))
+  .concat(require('../learn/design/sublesson-b67'))
+  .concat(require('../learn/design/sublesson-c'))
+  .concat(require('../learn/design/sublesson-d'))
+  .concat(require('../learn/design/sublesson-e'));
+var byKey = {};
+subParts.forEach(function (part) {
+  var key = part.n + '/' + part.slug;
+  if (byKey[key]) throw new Error('duplicate part ' + key);
+  byKey[key] = part;
+  if (seen[part.description]) throw new Error('duplicate description ' + key);
+  seen[part.description] = key;
+});
+var learnApi = require('../tp-learn');
+learnApi.lessonList().forEach(function (lesson) {
+  if (!lesson.slug) return;
+  var part = byKey[lesson.n + '/' + lesson.slug];
+  if (!part) throw new Error('missing sub-lesson ' + lesson.n + '/' + lesson.slug);
+  part.href = lesson.href;
+  var ch = lessons.chapters.filter(function (item) { return item.n === lesson.n; })[0];
+  var rel = path.join('learn', 'design', 'chapter-' + lesson.n, lesson.slug, 'index.html');
+  fs.mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, rel), page(ch, part));
+  process.stdout.write('wrote ' + rel + '\n');
+});
 
 var hubPath = path.join(ROOT, 'learn.html');
 var hub = fs.readFileSync(hubPath, 'utf8');
@@ -147,6 +195,11 @@ var cachePath = path.join(ROOT, 'data', 'sitemap-content-dates.json');
 var doc = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
 lessons.chapters.forEach(function (ch) {
   var rel = 'learn/design/chapter-' + ch.n + '/index.html';
+  if (!doc.pages[rel]) doc.pages[rel] = '2026-12-16';
+});
+learnApi.lessonList().forEach(function (lesson) {
+  if (!lesson.slug) return;
+  var rel = 'learn/design/chapter-' + lesson.n + '/' + lesson.slug + '/index.html';
   if (!doc.pages[rel]) doc.pages[rel] = '2026-12-16';
 });
 fs.writeFileSync(cachePath, JSON.stringify(doc, null, 2) + '\n');
