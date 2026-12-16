@@ -180,11 +180,34 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Why do the two secondary currents differ in the example?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>Because 52.486 A through 100/5 is 2.624 A, and 1443.376 A through 2000/5 is 3.608 A. The relay compensates. The currents are not left like that.</p></details></li>
 <li><p>Which device sees a slow accumulation of gas?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>The Buchholz relay, as an alarm. Differential protection does not see gas. It sees a current difference.</p></details></li>
 <li><p>Does Chapter 14’s inrush require the differential to be switched off?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>No. The restraint uses the second harmonic, or a setting the study supports. Switching the relay off for every energisation is not the design.</p></details></li>
+<li><p>High-voltage line current 52.486 A on a 100/5 current transformer. What is the secondary?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>52.486 × 5 / 100 = 2.624 A.</p></details></li>
+<li><p>Low-voltage line current 1443.376 A on a 2000/5 current transformer. What is the secondary?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>1443.376 × 5 / 2000 = 3.608 A. The relay compensates. The two secondaries are not left unmatched.</p></details></li>
+<li><p>Which device sees a slow accumulation of gas?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>The Buchholz relay, as an alarm. Differential protection sees a current difference, not gas.</p></details></li>
+<li><p>Does inrush require the differential to be switched off?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>No. The restraint uses the second harmonic, or a setting the study supports.</p></details></li>
+<li><p>Restricted earth fault and a biased differential see the same faults equally. True or false?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>False. Restricted earth fault is there for earth faults near the neutral that a biased differential may be too coarse to see.</p></details></li>
+<li><p>Where does the bias slope come from?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>The study, set above the spill that remains after ratio and vector-group compensation. This page does not give a slope.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/learn/volume-11/module-1/">Free module: protection and the network</a></li>
 <li><a href="/explorer.html">3D model</a></li>
+</ul>
+<h2>Compensation first, slope second</h2>
+<p>The two secondary currents in the example differ because the current-transformer ratios were chosen for the example, not because the transformer is faulty. Ratio compensation and the Dyn11 shift remove that difference. What remains is spill from ratio error, tap position and magnetising current. The slope sits above that spill. A page that prints a slope without the study is inventing a setting.</p>
+<h2>Worked example: the two secondaries</h2>
+<p>52.486 × 5 / 100 = 2.624 A. 1443.376 × 5 / 2000 = 3.608 A. Those are the currents before compensation. They are not a restraint setting.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Two current-transformer secondaries before compensation" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="50" fill="#e8edf4" font-size="15">HV 100/5 → 2.624 A</text><text x="24" y="86" fill="#f5a623" font-size="15">LV 2000/5 → 3.608 A</text><text x="24" y="120" fill="#9fb0c4" font-size="14">Compensation removes the difference</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The ratios 100/5 and 2000/5 are example choices, not a recommended pair.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>Differential, restricted earth fault, overcurrent, Buchholz and pressure relief see different signals.</li>
+<li>Inrush restraint is not an instruction to switch the relay off.</li>
+<li>The slope is a study output.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>Secondary = primary × (secondary rating / primary rating).</li>
+<li>52.486 A on 100/5 → 2.624 A.</li>
+<li>1443.376 A on 2000/5 → 3.608 A.</li>
 </ul>
 
 <p class="chapter-move">

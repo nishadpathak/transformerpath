@@ -181,11 +181,34 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Why is voltage zero the severe closing angle?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>The flux is the integral of voltage. Starting at a voltage zero, one half-cycle of one polarity drives about twice the normal flux change before the voltage reverses.</p></details></li>
 <li><p>Does the core reach 4.455 T?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>No. That is the linear extrapolation. Saturation is near 2 T for this steel. The excess flux is in air, and the current is set by that air path and the source.</p></details></li>
 <li><p>What may a differential relay use so inrush does not trip it?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>The second harmonic, as a restraint, plus a time or a setting the study supports. The harmonic is a property of the offset wave. The setting is not a number from this page.</p></details></li>
+<li><p>Normal peak density is 1.65 T. With a close at voltage zero and residual of 0.7 of peak, what density would a linear core be asked for?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>2 + 0.7 = 2.7 times normal peak. 2.7 × 1.65 = 4.455 T. The steel saturates near 2 T, so that density does not appear in the iron.</p></details></li>
+<li><p>Why is a close near voltage zero the severe case?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>Flux is the integral of voltage. Starting at a voltage zero, one half-cycle of one polarity drives about twice the normal flux change before the voltage reverses.</p></details></li>
+<li><p>Does the core reach 4.455 T?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>No. That is the linear extrapolation. The excess flux is in air. The current needs the saturated inductance and the source impedance.</p></details></li>
+<li><p>What may a differential relay use so inrush does not trip it?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>The second harmonic, as a restraint, plus a setting the study supports. This page does not give the setting.</p></details></li>
+<li><p>Is there a universal multiple of the 52.486 A rated current for the first peak?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>No. The multiple depends on residual flux, closing angle, source impedance and winding resistance.</p></details></li>
+<li><p>A reviewer asks for the inrush setting from this lesson. What do you hand them?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>The study of this unit on this bus.  4.455 T is only the linear target that shows why the core saturates.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/explorer.html">3D model</a></li>
 <li><a href="/learn/volume-11/module-1/">Free module: protection and the network</a></li>
+</ul>
+<h2>The linear target is a warning, not a waveform</h2>
+<p>A study of inrush needs residual flux, the closing angle, and the source impedance. This lesson only shows why a linear reading of the flux is impossible. 2.7 × 1.65 T = 4.455 T. Grain-oriented steel saturates near 2 T. The difference is flux in air and a large current whose peak this page does not calculate.</p>
+<h2>Worked example: 2.7 times the Chapter 3 peak</h2>
+<p>Normal peak is 1.65 T on 0.03003 m². A voltage-zero close with no residual aims at about twice that flux. Residual of 0.7 of peak, stated only for this illustration, makes the linear target 2.7 times, which is 4.455 T. Hand the relay engineer the study, not this product.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="A linear flux target far above saturation" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="50" fill="#e8edf4" font-size="16">1.65 T normal peak</text><text x="24" y="82" fill="#f5a623" font-size="16">× 2.7 → 4.455 T</text><text x="24" y="114" fill="#9fb0c4" font-size="14">Steel saturates near 2 T</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The 4.455 T figure is the extrapolation. It is not a flux density the core reaches.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>Inrush is residual flux plus the point on the voltage wave.</li>
+<li>The linear target shows saturation. It is not the current.</li>
+<li>Protection uses a study, not a fixed multiple of rated current.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>Linear target with this residual assumption: (2 + 0.7) × 1.65 T = 4.455 T.</li>
+<li>The 0.7 is stated for the illustration. It is not a measured residual.</li>
+<li>There is no inrush-current formula on this page.</li>
 </ul>
 
 <p class="chapter-move">

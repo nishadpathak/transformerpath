@@ -182,12 +182,35 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>A 500 MVA, 400/220 kV autotransformer transforms how many megavolt-amperes?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>225 MVA. 220/400 = 0.55 and 500 × (1 − 0.55) = 225. The system rating remains 500 MVA through.</p></details></li>
 <li><p>Why is a furnace transformer not “a distribution unit with a low voltage”?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>The secondary current, the tap range and the repeated mechanical duty are part of the specification. The voltage equation is the same. The duty is not.</p></details></li>
 <li><p>What is an earthing transformer sized for?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>A short-time neutral current. It is not sized as a continuous throughput transformer unless the contract also asks it to carry load.</p></details></li>
+<li><p>A 500 MVA, 400/220 kV autotransformer. What power do the windings transform?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>220/400 = 0.55. 1 − 0.55 = 0.45. 500 × 0.45 = 225 MVA. The through rating stays 500 MVA.</p></details></li>
+<li><p>What is the 400 kV line current at 500 MVA through?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>721.69 A. 500×10⁶ / (√3 × 400×10³). That is the terminal current. It is not the transformed-power current.</p></details></li>
+<li><p>Why must Chapter 25’s two-winding currents not be added to the 225 MVA?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>They are a different reading of the same voltages. One is an autotransformer. The other is two windings. Adding them double-counts the unit.</p></details></li>
+<li><p>What is a furnace transformer sized for, beyond a low secondary voltage?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>A very high secondary current, a wide tap range, and bracing for repeated mechanical duty.</p></details></li>
+<li><p>What extra duty does a converter transformer see?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>Harmonics, and a possible DC component in the current, which is a flux problem an ordinary power specification does not ask about.</p></details></li>
+<li><p>An earthing transformer is sized for continuous throughput. True or false?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>False, unless the contract also asks it to carry load. It is sized for a short-time neutral current.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/coretopology.html">Core topology model</a></li>
 <li><a href="/explorer.html">3D model</a></li>
 <li><a href="/learn/volume-12/module-1/">Free module: special transformers</a></li>
+</ul>
+<h2>Through power and winding power</h2>
+<p>The terminals of a step-down autotransformer carry the through power. The series and common windings transform S × (1 − V<sub>L</sub> / V<sub>H</sub>) when both voltages are the rated line voltages of a common star. Using the through power to buy copper overbuilds the windings. Using the transformed power as the system rating understates the current at the terminals.</p>
+<h2>Worked example: 225 MVA beside the terminal current</h2>
+<p>500 × (1 − 220/400) = 225 MVA transformed. The 400 kV line current at 500 MVA through is 721.69 A. Write both, with their names. Chapter 25’s two-winding currents are a different machine. Do not add them.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Through power and transformed power" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="48" fill="#e8edf4" font-size="16">Through 500 MVA</text><text x="24" y="80" fill="#f5a623" font-size="16">Transformed 225 MVA</text><text x="24" y="112" fill="#9fb0c4" font-size="14">400 kV current 721.69 A</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">225 MVA sizes the windings of this autotransformer example. 721.69 A is the high-voltage terminal current.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>Transformed power is through power times (1 − low voltage / high voltage).</li>
+<li>Furnace, converter and earthing units add a duty the ordinary specification does not have.</li>
+<li>The induced-voltage equation still holds.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>S<sub>transformed</sub> = S<sub>through</sub> × (1 − V<sub>L</sub> / V<sub>H</sub>).</li>
+<li>500 × 0.45 = 225 MVA.</li>
+<li>I<sub>line</sub> = S<sub>through</sub> / (√3 V<sub>line</sub>).</li>
 </ul>
 
 <p class="chapter-move">

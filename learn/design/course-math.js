@@ -109,7 +109,8 @@ var N = {
   onanGap: '5',
   topShare: r(300 / 500 * 100, 0),
   heatHalf: r(1.4 + 10.5 * 0.25, 3),
-  etaHalf: r(500 / (500 + 1.4 + 10.5 * 0.25), 5)
+  etaHalf: r(500 / (500 + 1.4 + 10.5 * 0.25), 5),
+  linearB: r(2.7 * 1.65, 3)
 };
 
 function closes() {
@@ -150,6 +151,7 @@ function closes() {
   near('topShare', 60, Number(N.topShare), 0);
   near('heatHalf', 1.4 + 2.625, Number(N.heatHalf), 0.001);
   near('etaHalf', 500 / (500 + 4.025), Number(N.etaHalf), 0.00001);
+  near('linearB', 4.455, Number(N.linearB), 0.001);
   if (problems.length) throw new Error(problems.join('; '));
   return true;
 }
