@@ -1,0 +1,145 @@
+#!/usr/bin/env node
+/* Write learn/design/chapter-2 … chapter-26 from chapter-lessons.js
+ * and add unlock links to the static curriculum cards in learn.html.
+ */
+'use strict';
+
+var fs = require('fs');
+var path = require('path');
+var lessons = require('../learn/design/chapter-lessons');
+
+var ROOT = path.join(__dirname, '..');
+var shell = fs.readFileSync(path.join(ROOT, 'learn/design/module-1/index.html'), 'utf8');
+var headerEnd = shell.indexOf('</header>');
+var footerStart = shell.indexOf('<footer>');
+if (headerEnd < 0 || footerStart < 0) throw new Error('shell markers missing');
+var header = shell.slice(0, headerEnd + '</header>'.length);
+var footer = shell.slice(footerStart);
+if (!footer.includes('</body>')) throw new Error('footer has no body close');
+footer = footer.replace('</body>', '<script src="/tp-learn.js" defer></script>\n</body>');
+
+var GATE_HEAD = [
+  '<style>',
+  'html[data-chapter-locked="1"]{overflow:hidden}',
+  'html[data-chapter-locked="1"] #tp-chapter-gate{display:flex !important}',
+  '#tp-chapter-gate{display:none;position:fixed;inset:0;z-index:99999;background:#0d1b2e;color:#fff;',
+  'align-items:flex-start;justify-content:center;padding:24px 16px;text-align:center;overflow:auto;',
+  'font-family:"Segoe UI",system-ui,-apple-system,sans-serif}',
+  '#tp-chapter-gate .gate-card{max-width:34rem;width:100%;margin:auto}',
+  '#tp-chapter-gate a.gate-buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;',
+  'background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;',
+  'max-width:100%}',
+  '#tp-chapter-gate p{line-height:1.5}',
+  '.chapter-move{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}',
+  '.chapter-move a{flex:1 1 16rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;',
+  'text-align:center;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:800}',
+  '.chapter-move a.btn-amber{background:#f5a623;color:#0d1b2e}',
+  '.chapter-move a.btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--border)}',
+  '</style>',
+  '<script>',
+  '(function(){function paid(){try{var record=JSON.parse(localStorage.getItem("tp-course-access")||"null");',
+  'if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}',
+  'return /(?:^|;\\s*)tp_ent=[^;]+/.test(document.cookie||"");} ',
+  'if(!paid())document.documentElement.setAttribute("data-chapter-locked","1");})();',
+  '</script>'
+].join('\n');
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function gateDiv(n) {
+  return [
+    '<div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>',
+    '<div class="gate-card">',
+    '<p style="font-size:1.4rem;margin:0 0 8px">Learning plan lesson</p>',
+    '<p id="tp-chapter-gate-title" style="font-size:1.35rem;font-weight:800;line-height:1.3;margin:0 0 12px">Chapter ' + n + ' is part of the Learning plan</p>',
+    '<p style="color:#b8c4d4">Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>',
+    '<p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>',
+    '<p style="color:#b8c4d4">Already paid? Open the personal access link from your purchase email on this device. <a href="/learn.html#access-help" style="color:#f5a623">Access help</a>.</p>',
+    '<p><a href="/learn.html#design-chapter-' + n + '" style="color:#f5a623">Back to the chapter card</a></p>',
+    '</div></div>'
+  ].join('\n');
+}
+
+function nav(n, label) {
+  var learn = require('../tp-learn');
+  var prev = learn.previousLesson('/learn/design/chapter-' + n + '/');
+  var next = learn.nextLesson('/learn/design/chapter-' + n + '/', '', { steps: {}, visited: {}, last: null });
+  var parts = ['<p class="chapter-move">'];
+  if (prev) {
+    parts.push('<a class="btn-ghost" data-tp-prev-lesson="' + prev.id + '" href="' + prev.href + '">Previous lesson: ' + esc(prev.label) + '</a>');
+  }
+  if (next) {
+    parts.push('<a class="btn-amber" data-tp-next-lesson="' + next.id + '" href="' + next.href + '">Next lesson: ' + esc(next.label) + '</a>');
+  }
+  parts.push('</p>');
+  return parts.join('\n');
+}
+
+function page(ch) {
+  var title = ch.h1 + ' | TransformerPath';
+  var canonical = 'https://transformerpath.com/learn/design/chapter-' + ch.n + '/';
+  if (title.length < 12 || title.length > 65) throw new Error('title length ' + title.length + ' ' + title);
+  if (ch.description.length < 140 || ch.description.length > 160) {
+    throw new Error('description length ' + ch.description.length + ' ch ' + ch.n + ': ' + ch.description);
+  }
+  var head = header
+    .replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + '</title>')
+    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(ch.description) + '">')
+    .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + canonical + '">')
+    .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(ch.h1) + '">')
+    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(ch.description) + '">')
+    .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + canonical + '">')
+    .replace('</head>', GATE_HEAD + '\n</head>');
+  if (head.indexOf('<body>') < 0) throw new Error('body missing');
+  head = head.replace('<body>', '<body>\n' + gateDiv(ch.n));
+  var hero = '<section class="hero" style="padding:48px 0 28px"><div class="container">' +
+    '<p style="margin:0 0 8px"><a href="/learn.html#design-curriculum" style="color:var(--accent);font-weight:700">Design curriculum</a></p>' +
+    '<p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#8a6a12;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Learning plan</span></p>' +
+    '<h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">' + esc(ch.h1) + '</h1>' +
+    '<p>Chapter ' + ch.n + ' of 26. ' + esc(ch.description) + '</p></div></section>\n';
+  var main = '<main id="main" class="guide-wrap" tabindex="-1" data-design-chapter="' + ch.n + '">\n' +
+    '<p class="guide-note"><strong>Learning plan lesson.</strong> Chapter 1 is free. This chapter opens when Learning access is already on this browser. It does not offer a class or a call. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>\n' +
+    ch.body + '\n' +
+    nav(ch.n) +
+    '<h2>Continue</h2>\n<ul>\n<li><a href="/learn.html#design-curriculum">Design curriculum</a></li>\n<li><a href="/pricing.html">Plans</a></li>\n</ul>\n</main>\n';
+  return head + '\n' + hero + main + footer;
+}
+
+var seen = {};
+lessons.chapters.forEach(function (ch) {
+  if (seen[ch.description]) throw new Error('duplicate description ' + ch.n);
+  seen[ch.description] = ch.n;
+  if (ch.n < 2 || ch.n > 26) throw new Error('chapter number ' + ch.n);
+  var rel = path.join('learn', 'design', 'chapter-' + ch.n, 'index.html');
+  var dest = path.join(ROOT, rel);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, page(ch));
+  process.stdout.write('wrote ' + rel + '\n');
+});
+if (lessons.chapters.length !== 25) throw new Error('expected 25 lessons, got ' + lessons.chapters.length);
+
+var hubPath = path.join(ROOT, 'learn.html');
+var hub = fs.readFileSync(hubPath, 'utf8');
+hub = hub.replace(
+  /(<div class="module learn-chapter" id="design-chapter-(\d+)">[\s\S]*?<div class="links">)/g,
+  function (lead, _all, num) {
+    var n = Number(num);
+    if (n < 2) return lead;
+    if (lead.indexOf('data-chapter-lock') !== -1) return lead;
+    return lead +
+      '<a href="/learn/design/chapter-' + n + '/" data-chapter-lesson="' + n + '" hidden>Read the lesson</a>' +
+      '<a href="/checkout/?product=learning" data-chapter-lock="' + n + '" data-upgrade="learning">Unlock this lesson</a>';
+  }
+);
+fs.writeFileSync(hubPath, hub);
+
+var cachePath = path.join(ROOT, 'data', 'sitemap-content-dates.json');
+var doc = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+lessons.chapters.forEach(function (ch) {
+  var rel = 'learn/design/chapter-' + ch.n + '/index.html';
+  if (!doc.pages[rel]) doc.pages[rel] = '2026-12-16';
+});
+fs.writeFileSync(cachePath, JSON.stringify(doc, null, 2) + '\n');
+console.log('chapters written: ' + lessons.chapters.length);
