@@ -119,6 +119,15 @@ async function runWidth(browser, base, width) {
   await page.waitForFunction(function () { return location.hash === '#design-chapter-4'; });
   assert.equal(new URL(page.url()).hash, '#design-chapter-4');
   assert.ok(await page.locator('#design-chapter-4').count(), 'step 2 chapter is on the page');
+  await page.waitForFunction(function () {
+    var hub = document.getElementById('tp-next-lesson');
+    var quiz = document.querySelector('#quizContainer + p a[data-tp-next-lesson]');
+    var nav = document.getElementById('tp-nav-next');
+    return hub && quiz && nav
+      && hub.getAttribute('href') === '/learn/volume-9/module-1/'
+      && quiz.getAttribute('href') === '/learn/volume-9/module-1/'
+      && nav.getAttribute('href') === '/learn/volume-9/module-1/';
+  });
 
   await context.close();
 
@@ -202,6 +211,29 @@ async function runWidth(browser, base, width) {
   assert.deepEqual(errors, []);
 }
 
+async function completedPath(browser, base) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await context.addInitScript(function () {
+    localStorage.setItem('tp-learn-progress-v1', JSON.stringify({
+      steps: { flux: 1, sizing: 1, losses: 1, cooling: 1, 'short-circuit': 1 },
+      last: { path: '/learn/volume-10/module-1/', title: 'Short-circuit strength', at: 5 },
+      visited: { '/learn/volume-10/module-1/': { title: 'Short-circuit strength', path: '/learn/volume-10/module-1/', at: 5 } },
+    }));
+  });
+  const page = await context.newPage();
+  await page.route('**/*', function (route) {
+    const host = new URL(route.request().url()).hostname;
+    if (host === '127.0.0.1') return route.continue();
+    return route.abort();
+  });
+  await page.goto(base + '/learn.html', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(function () {
+    var next = document.getElementById('tp-next-lesson');
+    return next && next.hidden === true && getComputedStyle(next).display === 'none';
+  });
+  await context.close();
+}
+
 async function poisoned(browser, base) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await context.addInitScript(function () {
@@ -241,6 +273,7 @@ async function poisoned(browser, base) {
   try {
     await runWidth(browser, base, 390);
     await runWidth(browser, base, 1280);
+    await completedPath(browser, base);
     await poisoned(browser, base);
   } finally {
     await browser.close();

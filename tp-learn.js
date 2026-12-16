@@ -246,7 +246,35 @@
       p.steps[a.getAttribute('data-tp-step')] = Date.now();
       saveProgress(p);
     });
-    window.addEventListener('hashchange', recordVisit);
+    window.addEventListener('hashchange', refreshAfterMove);
+  }
+  function showNextAnchor(anchor, step, withArrow) {
+    if (!anchor) return;
+    if (!step) {
+      anchor.hidden = true;
+      anchor.style.setProperty('display', 'none', 'important');
+      return;
+    }
+    anchor.hidden = false;
+    anchor.style.removeProperty('display');
+    anchor.href = step.href;
+    anchor.setAttribute('data-tp-next-lesson', step.id);
+    anchor.textContent = 'Next lesson: ' + step.label + (withArrow ? ' →' : '');
+  }
+  function paintNextLessons() {
+    var step = nextLesson(location.pathname, location.hash, readProgress());
+    var nodes = document.querySelectorAll('[data-tp-next-lesson]');
+    Array.prototype.forEach.call(nodes, function (anchor) {
+      showNextAnchor(anchor, step, anchor.id !== 'tp-nav-next');
+    });
+  }
+  function refreshAfterMove() {
+    recordVisit();
+    var nav = document.getElementById('tp-course-nav');
+    if (nav) nav.remove();
+    courseNav();
+    renderPath();
+    paintNextLessons();
   }
 
   /* ── slim course navigation + progress, on every course page ────── */
@@ -348,17 +376,7 @@
       r.href = resume.href;
       r.textContent = (hasSavedLesson(p) ? 'Resume where you left off: ' : 'Continue the design path: ') + resume.label + ' →';
     }
-    var upcoming = nextLesson(location.pathname, location.hash, p);
-    var next = document.getElementById('tp-next-lesson');
-    if (next) {
-      if (!upcoming) next.hidden = true;
-      else {
-        next.hidden = false;
-        next.href = upcoming.href;
-        next.setAttribute('data-tp-next-lesson', upcoming.id);
-        next.textContent = 'Next lesson: ' + upcoming.label + ' →';
-      }
-    }
+    showNextAnchor(document.getElementById('tp-next-lesson'), nextLesson(location.pathname, location.hash, p), true);
     var paidNote = document.getElementById('tp-paid-note');
     if (paidNote && isPaid()) {
       paidNote.hidden = false;
