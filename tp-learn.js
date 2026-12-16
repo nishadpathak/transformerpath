@@ -335,6 +335,27 @@
     var ch = chapterForLocation(pathname);
     return !!(ch && ch.n >= 2 && ch.n <= 26);
   }
+  // Return only to known Learn lessons. The query contains a public lesson
+  // path; no email, checkout reference or access token is placed in it.
+  function recoveryLesson(value) {
+    if (value === '/learn/design/sheet/') return value;
+    var list = lessonList();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].href === value && list[i].n >= 2) return value;
+    }
+    return '';
+  }
+  function recoveryHref(pathname) {
+    var path = recoveryLesson(pathname);
+    return '/learn.html' + (path ? '?lesson=' + encodeURIComponent(path) : '') + '#access-help';
+  }
+  function recoveryStatus(res, httpStatus) {
+    if (httpStatus === 429) return 'Too many attempts. Wait a moment and try again. Do not buy another plan.';
+    if (httpStatus >= 500 || (res && res.configured === false)) {
+      return 'Online recovery is temporarily unavailable. Email hello@transformerpath.com from your purchase email. Do not buy again.';
+    }
+    return 'This link could not be used. Check that you entered the email from your purchase. If the link expired or you never received one, contact Learning support below. Do not buy again.';
+  }
   /* A locked chapter is not a lesson the reader finished. Recording it
    * would make Next skip a chapter they only saw the gate for. */
   function shouldRecordVisit(pathname, paid) {
@@ -421,6 +442,7 @@
       chapterForLocation: chapterForLocation, chapterNeedsGate: chapterNeedsGate,
       shouldRecordVisit: shouldRecordVisit, chapterOpened: chapterOpened,
       nextUnreadChapter: nextUnreadChapter, lessonList: lessonList,
+      recoveryLesson: recoveryLesson, recoveryHref: recoveryHref, recoveryStatus: recoveryStatus,
     };
   }
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -553,6 +575,25 @@
     else document.documentElement.removeAttribute('data-chapter-locked');
     var gate = document.getElementById('tp-chapter-gate');
     if (gate) gate.hidden = !locked;
+    if (!gate || !locked) return;
+    var card = gate.querySelector('.gate-card');
+    if (!card || card.querySelector('[data-tp-restore]')) return;
+    var purchase = card.querySelector('.gate-buy');
+    var newBuyer = purchase && purchase.closest('p');
+    if (!newBuyer) return;
+    var oldHelp = card.querySelector('a[href="/learn.html#access-help"]');
+    if (oldHelp && oldHelp.closest('p')) oldHelp.closest('p').remove();
+    var restore = document.createElement('p');
+    var link = document.createElement('a');
+    link.setAttribute('data-tp-restore', '');
+    link.className = 'gate-buy';
+    link.href = recoveryHref(location.pathname);
+    link.textContent = 'Already paid? Restore access';
+    restore.appendChild(link);
+    newBuyer.before(restore);
+    purchase.textContent = 'New to Learning? See the $199 plan';
+    purchase.classList.remove('gate-buy');
+    purchase.style.color = '#f5a623';
   }
   function paintNextLessons() {
     var step = nextLesson(location.pathname, location.hash, readProgress());
@@ -727,9 +768,28 @@
     if (!form) return;
     var status = document.getElementById('tp-access-status');
     var tokenInput = form.querySelector('[name="token"]');
+    var submit = form.querySelector('[type="submit"]');
+    var next = document.getElementById('tp-access-next');
+    var target = recoveryLesson(new URLSearchParams(location.search).get('lesson'));
+    function showContinue() {
+      if (!next) return;
+      next.href = target || resumeTarget(readProgress()).href;
+      next.textContent = target ? 'Return to your lesson' : 'Continue learning';
+      next.hidden = false;
+      next.style.removeProperty('display');
+    }
+    function showTokenField() {
+      var label = tokenInput && tokenInput.closest('label');
+      if (label) { label.hidden = false; label.style.display = 'block'; }
+    }
+    if (isPaid()) {
+      if (status) status.textContent = 'Learning access is already active in this browser.';
+      showContinue();
+    }
     if (pendingToken && tokenInput) {
       tokenInput.value = pendingToken;
-      tokenInput.closest('label').hidden = true;
+      var tokenLabel = tokenInput.closest('label');
+      if (tokenLabel) { tokenLabel.hidden = true; tokenLabel.style.display = 'none'; }
       if (status) status.textContent = 'Personal access link detected. Enter the email it was sent to, then tap Unlock.';
       var help = document.getElementById('access-help');
       if (help) help.scrollIntoView();
@@ -739,22 +799,42 @@
       var email = form.querySelector('[name="email"]').value.trim();
       var raw = (tokenInput && tokenInput.value.trim()) || '';
       var token = tokenFromHash(raw.indexOf('#') >= 0 ? raw.slice(raw.indexOf('#')) : '#' + raw) || raw;
+      if (!token || (submit && submit.disabled)) return;
+      if (submit) submit.disabled = true;
+      if (next) { next.hidden = true; next.style.display = 'none'; }
       if (status) status.textContent = 'Checking your link…';
       fetch('/.netlify/functions/personal-access', {
         method: 'POST',
+        cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token: token, email: email }),
-      }).then(function (r) { return r.json(); }).then(function (res) {
-        if (res && res.valid) {
-          grantAccess(res);
-          pendingToken = null;
-          if (status) status.textContent = 'Access unlocked on this device. Learn is now ad-free here — reloading…';
-          setTimeout(function () { location.reload(); }, 600);
-        } else if (status) {
-          status.textContent = 'That link and email did not match, or the link has expired. Check the email it was sent to, or email hello@transformerpath.com from your purchase email and we will re-issue it.';
+      }).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (res) {
+          return { code: r.status, data: res };
+        });
+      }).then(function (reply) {
+        var res = reply.data;
+        if (!res || !res.valid || !(reply.code >= 200 && reply.code < 300)) {
+          showTokenField();
+          if (status) status.textContent = recoveryStatus(res, reply.code);
+          return;
         }
+        grantAccess(res);
+        if (!isPaid()) {
+          if (status) status.textContent = 'Access was verified, but this browser could not save it. Try your usual browser or check that it allows site storage. Do not buy again.';
+          return;
+        }
+        pendingToken = null;
+        if (tokenInput) tokenInput.value = '';
+        if (status) status.textContent = 'Learning access is active in this browser. Progress stays on the device where you earned it.';
+        showContinue();
+        paidAdFree();
+        renderPath();
       }).catch(function () {
-        if (status) status.textContent = 'Could not check the link just now. Try again, or email hello@transformerpath.com from your purchase email.';
+        showTokenField();
+        if (status) status.textContent = 'Could not check the link just now. Try again or contact Learning support. Do not buy again.';
+      }).finally(function () {
+        if (submit) submit.disabled = false;
       });
     });
   }
