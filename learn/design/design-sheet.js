@@ -34,10 +34,10 @@ var rows = [
   { n: 13, unit: '1000 kVA', item: 'Line ratio and turns check', value: N.lineName + ' and ' + N.lineFromTurns, basis: '11 kV / 0.4 kV is 27.5. Turns over √3 differ because the connection is delta-star and the induced voltage is 231 V.' },
   { n: 14, unit: '1000 kVA', item: 'Linear inrush target', value: N.linearB + ' T', basis: '(2 + 0.7) × 1.65 T. The 0.7 residual is stated for the illustration. The steel does not reach this density.' },
   { n: 17, unit: '1000 kVA', item: 'Teaching CT secondaries', value: 'HV ' + N.ctHv + ' A, LV ' + N.ctLv + ' A', basis: 'Line current × 5/100 and × 5/2000. Not a relay slope or a pickup.' },
+  { n: 15, unit: '500 MVA', item: 'Autotransformer throughput', value: N.autoMVA + ' MVA', basis: '500 × (400 − 220) / 400. Transformed power, not the sum of the terminal currents.' },
   { n: 25, unit: '500 MVA', item: 'Rating and voltages', value: '500 MVA, 400 / 220 kV, 50 Hz', basis: 'A separate teaching power unit. Not the 1000 kVA distribution example.' },
   { n: 25, unit: '500 MVA', item: 'Line currents', value: '400 kV ' + N.i400 + ' A, 220 kV ' + N.i220 + ' A', basis: 'S / (√3 U) on each line. Do not add these currents.' },
-  { n: 25, unit: '500 MVA', item: 'Volts per turn and area', value: N.et500 + ' V, ' + N.a500 + ' m²', basis: 'Phase voltage / 1155 turns, then area at 1.7 T. The turns and the density are teaching choices.' },
-  { n: 15, unit: '500 MVA', item: 'Autotransformer throughput', value: N.autoMVA + ' MVA', basis: '500 × (400 − 220) / 400. Transformed power, not the sum of the terminal currents.' }
+  { n: 25, unit: '500 MVA', item: 'Volts per turn and area', value: N.et500 + ' V, ' + N.a500 + ' m²', basis: 'Phase voltage / 1155 turns, then area at 1.7 T. The turns and the density are teaching choices.' }
 ];
 
 function table(unit) {
