@@ -100,6 +100,8 @@ assert.match(read('learn/design/chapter-3/index.html'), /calculator\.html/);
 assert.match(read('learn/design/chapter-10/index.html'), /7\.39%/);
 assert.match(read('learn/design/chapter-10/index.html'), /5\.274%/);
 assert.match(read('learn/design/chapter-21/index.html'), /bushing\.html/);
+assert.match(read('learn/design/chapter-21/index.html'), /thinner than the drawing has higher capacitance/);
+assert.doesNotMatch(read('learn/design/chapter-21/index.html'), /thinner, or shorter/);
 assert.match(read('learn/design/chapter-22/index.html'), /oltc\.html/);
 assert.match(read('learn/design/chapter-25/index.html'), /power500\.html/);
 assert.match(read('learn/design/chapter-26/index.html'), /does not contain/);

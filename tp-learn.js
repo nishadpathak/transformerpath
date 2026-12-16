@@ -685,6 +685,7 @@
   }
   syncChapterGate();
   paidAdFree();
+  window.addEventListener('pageshow', function () { paintCurriculum(); });
   ready(function () {
     syncChapterGate();
     paidAdFree();

@@ -84,11 +84,11 @@ var sections = {
     h2('Chapter summary'),
     ul(['Warranty is a contract. It is not the loading-guide life.', 'A spares list names parts.', 'Water mass and dissolved gas do not decide a failure by themselves.']),
     h2('Key formulas'),
-    ul(['Mass = volume × density.', 'Water mass = oil mass × (mg/kg) / 1 000 000.', '696 kg × 20 mg/kg = 13.92 g.'])
+    ul(['Mass = volume × density.', 'Water in kilograms = oil mass in kilograms × (mg/kg) / 1 000 000.', '696 × 20 / 1 000 000 = 0.01392 kg = 13.92 g.'])
   ].join(''),
   21: [
     h2('Grading is choosing the capacitances'),
-    p('In a series string the charge is common, so voltage shares inversely with capacitance. A foil that is shorter or a layer that is thinner than the drawing takes more than its share. The 3D bushing shows the foils. It does not replace this division. Creepage is still a site and pollution choice. This page still does not rank causes of fire.'),
+    p('In a series string the charge is common, so voltage shares inversely with capacitance. A shorter foil has less area and therefore less capacitance, so it takes more than its share of the voltage. A thinner dielectric raises that layer’s capacitance, so the thinner layer takes less of the series voltage, not more. The 3D bushing shows the foils. It does not replace this division. Creepage is still a site and pollution choice. This page still does not rank causes of fire.'),
     h2('Worked example: the half-capacitance layer'),
     p('Reciprocals: 1+1+1+1+2 = 6. At 110 kV, a unit layer has 18.33 kV and the half-capacitance layer has 36.67 kV. 4 × 18.33 + 36.67 = 109.99 kV. The 0.01 kV is rounding of 18.33 and 36.67, not a measurement error.'),
     fig('Series layers: the small capacitance takes more voltage', '<text x="24" y="48" fill="#e8edf4" font-size="15">Four layers 18.33 kV</text><text x="24" y="84" fill="#f5a623" font-size="15">One layer 36.67 kV</text><text x="24" y="118" fill="#9fb0c4" font-size="14">Sum rounds to 110 kV</text>', 'Relative capacitances 1, 1, 1, 1 and 0.5. The 110 kV is a teaching total, not a test level.'),
@@ -113,7 +113,7 @@ var sections = {
     p('α = √(C<sub>g</sub> / C<sub>s</sub>). For a grounded neutral, the teaching distribution is u/U = sinh(α(1−x)) / sinh(α), with x measured from the line end. It is a lumped model of a uniform winding. A real winding is computed by the design office. The model is here because it makes the line-end share visible without inventing a test voltage.'),
     h2('Worked example: α = 10, then α / √2'),
     p('sinh(9)/sinh(10) = ' + N.u10 + ', so the first tenth holds ' + N.hold10 + '. After series capacitance doubles, α = ' + N.alpha2 + ' and the same tenth holds ' + N.hold10b + '. The drop is why interleaving is used. It does not choose U.'),
-    fig('Line-end share before and after series capacitance doubles', '<text x="24" y="48" fill="#e8edf4" font-size="15">α = 10 → first 10% holds ' + N.hold10 + '</text><text x="24" y="88" fill="#f5a623" font-size="15">α = ' + N.alpha2 + ' → holds ' + N.hold10b + '</text><text x="24" y="122" fill="#9fb0c4" font-size="14">U itself is not chosen here</text>', 'The fractions come from sinh(α(1−x))/sinh(α) at x = 0.1.'),
+    fig('Line-end share before and after series capacitance doubles', '<text x="24" y="48" fill="#e8edf4" font-size="15">α = 10 → first 10% holds ' + N.hold10 + '</text><text x="24" y="88" fill="#f5a623" font-size="15">α = ' + N.alpha2 + ' → holds ' + N.hold10b + '</text><text x="24" y="122" fill="#9fb0c4" font-size="14">U itself is not chosen here</text>', 'The labels are the share held by the first 10% of the turns: 1 minus sinh(α(1−x))/sinh(α) at x = 0.1. The sinh ratio itself is the voltage still remaining there, ' + N.u10 + ' and ' + N.u10b + '.'),
     h2('Chapter summary'),
     ul(['Initial distribution is capacitive. Final distribution of a grounded neutral is linear.', 'Large α concentrates voltage on the line-end turns.', 'Interleaving lowers α. It does not cancel the impulse.']),
     h2('Key formulas'),
