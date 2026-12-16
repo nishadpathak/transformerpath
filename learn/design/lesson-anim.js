@@ -4,15 +4,16 @@
 
 var ANIM_CSS = '<style>.tp-anim-ui{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.tp-anim-ui button,.tp-anim-ui label{min-height:44px;display:inline-flex;align-items:center;gap:6px}.tp-anim-ui button{background:#f5a623;color:#0d1b2e;font-weight:800;border:0;border-radius:10px;padding:8px 14px}.tp-anim-ui input[type=range]{width:7.5rem;max-width:36vw}.tp-anim svg{display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px}</style>';
 
-function ui(extra) {
-  return '<div class="tp-anim-ui"><button type="button" data-anim="play">Play</button><button type="button" data-anim="pause">Pause</button><label>Speed <input data-anim="speed" type="range" min="50" max="200" value="100" aria-label="Animation speed"></label><label>' + (extra || 'Position') + ' <input data-anim="scrub" type="range" min="0" max="100" value="25" aria-label="Animation position"></label></div>';
+function ui(extra, phase) {
+  var pos = String(Math.round(Number(phase == null || phase === '' ? 0.25 : phase) * 100));
+  return '<div class="tp-anim-ui"><button type="button" data-anim="play">Play</button><button type="button" data-anim="pause">Pause</button><label>Speed <input data-anim="speed" type="range" min="50" max="200" value="100" aria-label="Animation speed"></label><label>' + (extra || 'Position') + ' <input data-anim="scrub" type="range" min="0" max="100" value="' + pos + '" aria-label="Animation position"></label></div>';
 }
 
 function frame(id, label, caption, inner, extras, phase) {
   return ANIM_CSS + '<figure class="tp-anim" data-tp-anim="' + id + '" data-static-phase="' + (phase || '0.25') + '"' + (extras || '') + '>' +
     '<svg viewBox="0 0 360 200" role="img" aria-label="' + label + '">' + inner + '</svg>' +
     '<figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">' + caption + '</figcaption>' +
-    ui() + '</figure>';
+    ui(null, phase) + '</figure>';
 }
 
 var BLOCKS = {
@@ -57,6 +58,44 @@ var BLOCKS = {
     '<rect x="40" y="40" width="200" height="90" fill="#16324f"/><rect data-level="1" x="44" y="90" width="192" height="36" fill="#1d4e89"/><text data-litres="1" x="40" y="160" fill="#e8edf4" font-size="16">22.4 L at 40 K</text><text x="40" y="186" fill="#9fb0c4" font-size="13">Coefficient 0.0007 /K is assumed</text>',
     ' data-litres="800" data-beta="0.0007"',
     '0.6'
+  ),
+  8: frame(
+    'dry-air',
+    'Air rising through ducts in a dry-type winding. There is no oil loop.',
+    'Dry-type heat leaves in air through the ducts. This is not the oil thermosiphon of the cooling chapter. No temperature class is chosen here. The contract names the insulation system.',
+    '<rect x="70" y="28" width="24" height="130" fill="#16324f"/><rect x="130" y="28" width="24" height="130" fill="#16324f"/><rect x="190" y="28" width="24" height="130" fill="#16324f"/><path data-air="1" d="M82 150 L82 40" stroke="#7eb6ff" stroke-width="3"/><path data-air="2" d="M142 150 L142 40" stroke="#7eb6ff" stroke-width="3"/><path data-air="3" d="M202 150 L202 40" stroke="#7eb6ff" stroke-width="3"/><text x="230" y="90" fill="#e8edf4" font-size="15">Air rises</text><text x="230" y="116" fill="#9fb0c4" font-size="13">No oil</text>'
+  ),
+  9: frame(
+    'shared-flux',
+    'Both windings of the teaching unit at 11 volts per turn on one flux.',
+    '11 000 V across 1000 turns and 231 V across 21 turns are both 11 V per turn. They share one flux. 231 V is the turn choice, not the nominal phase voltage.',
+    '<text x="24" y="56" fill="#e8edf4" font-size="16">HV 11000 / 1000 = 11 V</text><text x="24" y="96" fill="#e8edf4" font-size="16">LV 231 / 21 = 11 V</text><path data-flux="shared" d="M24 140 L300 140" stroke="#f5a623" stroke-width="8"/><text x="24" y="176" fill="#9fb0c4" font-size="13">One flux, both windings</text>'
+  ),
+  10: frame(
+    'efficiency',
+    'Efficiency of the 1000 kVA example as load changes, from the stated losses.',
+    'No-load loss stays 1.4 kW. Load loss is 10.5 k² kW. Both are stated inputs. The dot is unity-power-factor efficiency. It is not a guaranteed efficiency. The highest point of this curve is near the load where the two loss terms are equal, not automatically at full load.',
+    '<polyline data-eta="curve" fill="none" stroke="#9fb0c4" stroke-width="2" points=""/><circle data-eta="dot" cx="40" cy="120" r="5" fill="#f5a623"/><text data-eta="label" x="24" y="28" fill="#e8edf4" font-size="15">k = 1.00</text><text x="24" y="188" fill="#9fb0c4" font-size="13">Horizontal axis: fraction of rated current</text>'
+  ),
+  11: frame(
+    'ratio-pair',
+    'Nameplate line ratio beside the turns check for the Dyn11 teaching unit.',
+    '11 kV / 0.4 kV is 27.5. The turns check is 27.493. They differ because the connection is delta-star and the induced voltage is 231 V. Neither number is a pass band.',
+    '<text x="24" y="64" fill="#e8edf4" font-size="16">Line ratio 27.5</text><text x="24" y="108" fill="#f5a623" font-size="16">Turns check 27.493</text><text data-gap="1" x="24" y="156" fill="#9fb0c4" font-size="14">Not the same number</text>'
+  ),
+  12: frame(
+    'edition-choice',
+    'Two standard families side by side, with the edition still unnamed.',
+    'IEC 60076 and IEEE C57 are families. Naming both does not choose which document wins. The edition stays blank until the contract names it. No clause number is shown.',
+    '<text data-doc="iec" x="24" y="64" fill="#e8edf4" font-size="18">IEC 60076</text><text data-doc="ieee" x="190" y="64" fill="#e8edf4" font-size="18">IEEE C57</text><text x="24" y="120" fill="#f5a623" font-size="16">Edition: not named</text><text data-conflict="1" x="24" y="164" fill="#9fb0c4" font-size="14" opacity="0">No winner chosen</text>'
+  ),
+  13: frame(
+    'dyn11',
+    'Rotating phasors for Dyn11. The low-voltage vector sits on the 11 mark.',
+    'Twelve is the high-voltage reference. Dyn11 puts the low-voltage vector on the 11 mark, 30 degrees from 12 the short way. That is not the one-step lag of Dyn1, which sits on the 1 mark. The lag convention reaches the same 11 mark in eleven steps, 330 degrees.',
+    '<circle cx="180" cy="108" r="62" fill="none" stroke="#1e3a5c" stroke-width="2"/><text x="168" y="38" fill="#9fb0c4" font-size="13">12</text><text x="108" y="58" fill="#9fb0c4" font-size="13">11</text><text x="232" y="58" fill="#9fb0c4" font-size="13">1</text><line data-phasor="hv" x1="180" y1="108" x2="180" y2="52" stroke="#e8edf4" stroke-width="3"/><line data-phasor="lv" x1="180" y1="108" x2="150" y2="62" stroke="#f5a623" stroke-width="3"/><text x="24" y="190" fill="#9fb0c4" font-size="13">Orange is the low-voltage vector</text>',
+    '',
+    '0'
   )
 };
 
@@ -221,6 +260,51 @@ function paint(fig, kind, phase) {
     }
     if (label) label.textContent = dV.toFixed(1) + ' L at ' + rise.toFixed(0) + ' K';
   }
+  if (kind === 'dry-air') {
+    var shiftAir = Math.round(phase * 40);
+    ['1', '2', '3'].forEach(function (id) {
+      var air = fig.querySelector('[data-air="' + id + '"]');
+      if (!air) return;
+      air.setAttribute('stroke-dasharray', '8 6');
+      air.setAttribute('stroke-dashoffset', String(-shiftAir));
+    });
+  }
+  if (kind === 'shared-flux') {
+    var shared = fig.querySelector('[data-flux="shared"]');
+    if (shared) shared.setAttribute('opacity', String(0.35 + 0.65 * Math.abs(s)));
+  }
+  if (kind === 'efficiency') {
+    var point = etaPoint(phase);
+    var pos = etaPos(point.k, point.eta);
+    var curveNode = fig.querySelector('[data-eta="curve"]');
+    if (curveNode) curveNode.setAttribute('points', curve.join(' '));
+    var dot = fig.querySelector('[data-eta="dot"]');
+    var labelEta = fig.querySelector('[data-eta="label"]');
+    if (dot) {
+      dot.setAttribute('cx', String(pos.x));
+      dot.setAttribute('cy', String(pos.y));
+    }
+    if (labelEta) labelEta.textContent = 'k = ' + point.k.toFixed(2) + '  η = ' + point.eta.toFixed(5);
+  }
+  if (kind === 'ratio-pair') {
+    var gap = fig.querySelector('[data-gap="1"]');
+    if (gap) gap.setAttribute('opacity', String(0.35 + 0.65 * phase));
+  }
+  if (kind === 'edition-choice') {
+    var both = phase >= 0.5;
+    var iec = fig.querySelector('[data-doc="iec"]');
+    var ieee = fig.querySelector('[data-doc="ieee"]');
+    var conflict = fig.querySelector('[data-conflict="1"]');
+    if (iec) iec.setAttribute('fill', both || phase < 0.5 ? '#f5a623' : '#e8edf4');
+    if (ieee) ieee.setAttribute('fill', both ? '#f5a623' : '#9fb0c4');
+    if (conflict) conflict.setAttribute('opacity', both ? '1' : '0');
+  }
+  if (kind === 'dyn11') {
+    var ang = phase * Math.PI * 2;
+    var lag = Math.PI / 6;
+    setPhasor(fig, 'hv', ang, 56);
+    setPhasor(fig, 'lv', ang - lag, 48);
+  }
 }
 
 function setPath(fig, name, signed) {
@@ -230,13 +314,44 @@ function setPath(fig, name, signed) {
   node.setAttribute('stroke', signed >= 0 ? '#f5a623' : '#7eb6ff');
 }
 
+function efficiencyAt(k) {
+  var out = 1000 * k;
+  var loss = 1.4 + 10.5 * k * k;
+  return out / (out + loss);
+}
+
+function etaPoint(phase) {
+  var k = 0.2 + 0.8 * phase;
+  return { k: k, eta: efficiencyAt(k) };
+}
+
+function etaPos(k, eta) {
+  return {
+    x: 40 + ((k - 0.2) / 0.8) * 280,
+    y: 160 - ((eta - 0.985) / 0.01) * 110
+  };
+}
+
+function setPhasor(fig, name, angle, length) {
+  var node = fig.querySelector('[data-phasor="' + name + '"]');
+  if (!node) return;
+  node.setAttribute('x2', String(180 + length * Math.sin(angle)));
+  node.setAttribute('y2', String(108 - length * Math.cos(angle)));
+}
+
 function phaseOf(t, holdEnd) {
   if (holdEnd && t >= 1) return 1;
   var p = t - Math.floor(t);
   return p < 0 ? p + 1 : p;
 }
 
-var api = { block: block, BLOCKS: BLOCKS, phaseOf: phaseOf };
+var curve = [];
+for (var step = 0; step <= 16; step++) {
+  var kk = 0.2 + 0.8 * (step / 16);
+  var pos = etaPos(kk, efficiencyAt(kk));
+  curve.push(pos.x.toFixed(1) + ',' + pos.y.toFixed(1));
+}
+var api = { block: block, BLOCKS: BLOCKS, phaseOf: phaseOf, efficiencyAt: efficiencyAt, etaPoint: etaPoint };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAll);
