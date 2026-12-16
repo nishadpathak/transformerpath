@@ -84,6 +84,23 @@ function startServer() {
       assert.deepEqual(errors, []);
       await context.close();
     }
+    const reduced = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', isMobile: true });
+    await reduced.addInitScript(function () {
+      localStorage.setItem('tp-course-access', JSON.stringify({
+        expiry: Date.now() + 86400000 * 30, tier: 'learner', paid_at: new Date().toISOString(),
+      }));
+    });
+    const still = await reduced.newPage();
+    await still.goto(base + '/learn/design/chapter-13/', { waitUntil: 'domcontentloaded' });
+    await still.waitForSelector('figure.tp-anim[data-reduced="1"]');
+    assert.equal(await still.locator('figure.tp-anim').getAttribute('data-phase'), '0.000');
+    const rest = await still.evaluate(function () {
+      function x(name) { return Number(document.querySelector('[data-phasor="' + name + '"]').getAttribute('x2')); }
+      return { hv: x('hv'), lv: x('lv') };
+    });
+    assert.equal(rest.hv, 180);
+    assert.ok(rest.lv < rest.hv);
+    await reduced.close();
   } finally {
     await browser.close();
     server.close();

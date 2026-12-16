@@ -37,6 +37,8 @@ assert.doesNotMatch(ch14, /data-tp-anim=/);
 assert.match(fs.readFileSync(path.join(root, 'learn/design/chapter-11/index.html'), 'utf8'), /27\.5/);
 assert.match(fs.readFileSync(path.join(root, 'learn/design/chapter-11/index.html'), 'utf8'), /27\.493/);
 assert.match(fs.readFileSync(path.join(root, 'learn/design/chapter-13/index.html'), 'utf8'), /11 mark/);
+assert.match(fs.readFileSync(path.join(root, 'learn/design/chapter-13/index.html'), 'utf8'), /data-static-phase="0"/);
+assert.match(fs.readFileSync(path.join(root, 'learn/design/chapter-13/index.html'), 'utf8'), /data-anim="scrub"[^>]*value="0"/);
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'learn/design/chapter-13/index.html'), 'utf8'), /one-step lag of Dyn11/);
 
 console.log('design-anim 8-13: scenes, efficiency, and Dyn11 direction passed');
