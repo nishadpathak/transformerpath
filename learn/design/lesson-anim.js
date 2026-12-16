@@ -1,0 +1,238 @@
+/* Lightweight chapter animations. Qualitative motion unless a data attribute
+ * names a course formula. No library. The static SVG is the reduced-motion frame. */
+'use strict';
+
+var ANIM_CSS = '<style>.tp-anim-ui{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.tp-anim-ui button,.tp-anim-ui label{min-height:44px;display:inline-flex;align-items:center;gap:6px}.tp-anim-ui button{background:#f5a623;color:#0d1b2e;font-weight:800;border:0;border-radius:10px;padding:8px 14px}.tp-anim-ui input[type=range]{width:7.5rem;max-width:36vw}.tp-anim svg{display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px}</style>';
+
+function ui(extra) {
+  return '<div class="tp-anim-ui"><button type="button" data-anim="play">Play</button><button type="button" data-anim="pause">Pause</button><label>Speed <input data-anim="speed" type="range" min="50" max="200" value="100" aria-label="Animation speed"></label><label>' + (extra || 'Position') + ' <input data-anim="scrub" type="range" min="0" max="100" value="25" aria-label="Animation position"></label></div>';
+}
+
+function frame(id, label, caption, inner, extras, phase) {
+  return ANIM_CSS + '<figure class="tp-anim" data-tp-anim="' + id + '" data-static-phase="' + (phase || '0.25') + '"' + (extras || '') + '>' +
+    '<svg viewBox="0 0 360 200" role="img" aria-label="' + label + '">' + inner + '</svg>' +
+    '<figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">' + caption + '</figcaption>' +
+    ui() + '</figure>';
+}
+
+var BLOCKS = {
+  2: frame(
+    'spec-stages',
+    'Two cooling stages on one teaching plate. Fans belong to the second rating.',
+    'The 20/25 MVA plate is a teaching example, not a rule for the 1000 kVA unit. The first rating is natural cooling. The second rating exists only while the fans of that stage run.',
+    '<text data-stage="onan" x="24" y="48" fill="#e8edf4" font-size="16">ONAN 20 MVA</text><text data-stage="onaf" x="24" y="84" fill="#9fb0c4" font-size="16">ONAF 25 MVA</text><g data-fans="1"><circle cx="250" cy="78" r="18" fill="none" stroke="#f5a623" stroke-width="3"/><path data-fan="blade" d="M250 78 L250 62" stroke="#f5a623" stroke-width="3"/></g><text x="24" y="140" fill="#9fb0c4" font-size="14">Fans are the second stage, not a tolerance.</text>'
+  ),
+  3: frame(
+    'core-flux',
+    'Sinusoidal flux in a three-limb core, with eddy loops in one lamination.',
+    'Centre-limb flux returns through the yokes and the two outer limbs. The eddy loops follow the change of flux, not the flux itself. The loop is qualitative. The teaching peak for this course is 1.65 T, which is a choice, not a point read from a grade curve.',
+    '<rect x="40" y="36" width="28" height="120" fill="#1e3a5c"/><rect x="166" y="36" width="28" height="120" fill="#1e3a5c"/><rect x="292" y="36" width="28" height="120" fill="#1e3a5c"/><rect x="40" y="36" width="280" height="18" fill="#1e3a5c"/><rect x="40" y="138" width="280" height="18" fill="#1e3a5c"/><path data-flux="centre" d="M180 150 L180 46" stroke="#f5a623" stroke-width="4"/><path data-flux="left" d="M54 46 L54 150" stroke="#7eb6ff" stroke-width="3"/><path data-flux="right" d="M306 46 L306 150" stroke="#7eb6ff" stroke-width="3"/><circle data-eddy="a" cx="70" cy="170" r="6" fill="none" stroke="#f5a623" stroke-width="2"/><text x="84" y="174" fill="#9fb0c4" font-size="12">Eddy loop in one lamination</text>'
+  ),
+  4: frame(
+    'ampere-turn',
+    'Currents in the high-voltage and low-voltage windings, and leakage flux in the duct.',
+    'The winding currents oppose, so their ampere-turns balance in the core and the leakage flux is mainly in the duct between them. No ampere-turn number is calculated in this picture.',
+    '<rect x="70" y="30" width="36" height="140" fill="#16324f"/><rect x="150" y="30" width="22" height="140" fill="#0d1b2e" stroke="#f5a623"/><rect x="190" y="30" width="36" height="140" fill="#16324f"/><circle data-dot="lv" cx="88" cy="100" r="5" fill="#7eb6ff"/><circle data-dot="hv" cx="208" cy="100" r="5" fill="#f5a623"/><path data-leak="1" d="M150 70 C170 70 170 90 190 90" fill="none" stroke="#e8edf4" stroke-width="2"/><text x="240" y="80" fill="#9fb0c4" font-size="13">Leakage in the duct</text><text x="70" y="188" fill="#7eb6ff" font-size="13">LV</text><text x="190" y="188" fill="#f5a623" font-size="13">HV</text>'
+  ),
+  5: frame(
+    'impulse-front',
+    'A steep front entering a winding. Initial voltage crowds the line end. The later distribution is flatter.',
+    'Qualitative only. No test voltage and no alpha. The numbered initial distribution is in the impulse chapter. Here the line end is at the top.',
+    '<text x="20" y="24" fill="#9fb0c4" font-size="13">Line end</text>' +
+      [0, 1, 2, 3, 4, 5].map(function (i) {
+        return '<rect data-disc="' + i + '" x="40" y="' + (36 + i * 24) + '" height="14" width="40" fill="#f5a623"/>';
+      }).join('')
+  ),
+  6: frame(
+    'thermosiphon',
+    'Oil rising along the winding and falling in the radiator, and the textbook rise toward a steady value.',
+    'Natural circulation is thermosiphon. Fans or pumps are further stages, not a change to the shape of the curve. The horizontal axis is time constants, not minutes. At one time constant the fraction of the ultimate rise is the course value, about 0.632. The ultimate rise itself is not chosen here.',
+    '<rect x="30" y="40" width="40" height="110" fill="#16324f"/><rect x="150" y="40" width="16" height="110" fill="#1e3a5c"/><path data-oil="up" d="M50 140 L50 50" stroke="#f5a623" stroke-width="3"/><path data-oil="down" d="M158 50 L158 140" stroke="#7eb6ff" stroke-width="3"/><circle data-fan="1" cx="200" cy="70" r="10" fill="none" stroke="#9fb0c4" stroke-width="2"/><text data-mode="1" x="220" y="74" fill="#e8edf4" font-size="14">ONAN</text><polyline points="30,180 120,150 210,130 300,124" fill="none" stroke="#9fb0c4" stroke-width="2"/><circle data-rise="dot" cx="30" cy="180" r="5" fill="#f5a623"/>',
+    ' data-exp1="0.632"'
+  ),
+  7: frame(
+    'oil-expand',
+    'Oil level in a conservator as the oil temperature rises. The volume change uses the stated coefficient.',
+    'Fill 800 L and coefficient 0.0007 per kelvin are assumed inputs. The picture shows ΔV = 800 × 0.0007 × ΔT. It is not a temperature-rise limit and it does not size a radiator.',
+    '<rect x="40" y="40" width="200" height="90" fill="#16324f"/><rect data-level="1" x="44" y="90" width="192" height="36" fill="#1d4e89"/><text data-litres="1" x="40" y="160" fill="#e8edf4" font-size="16">22.4 L at 40 K</text><text x="40" y="186" fill="#9fb0c4" font-size="13">Coefficient 0.0007 /K is assumed</text>',
+    ' data-litres="800" data-beta="0.0007"',
+    '0.6'
+  )
+};
+
+function block(n) {
+  var html = BLOCKS[n];
+  if (!html) return '';
+  return '<h2>Animation</h2>\n' + html + '\n<script src="/learn/design/lesson-anim.js" defer></script>\n';
+}
+
+function mountAll() {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var figures = document.querySelectorAll('figure.tp-anim');
+  Array.prototype.forEach.call(figures, function (fig) { mount(fig, reduced); });
+}
+
+function mount(fig, reduced) {
+  var kind = fig.getAttribute('data-tp-anim');
+  var phase = Number(fig.getAttribute('data-static-phase')) || 0;
+  var playing = false;
+  var speed = 1;
+  var visible = false;
+  var raf = 0;
+  var last = 0;
+  var scrub = fig.querySelector('[data-anim="scrub"]');
+  var play = fig.querySelector('[data-anim="play"]');
+  var pause = fig.querySelector('[data-anim="pause"]');
+  var speedInput = fig.querySelector('[data-anim="speed"]');
+  if (reduced) fig.setAttribute('data-reduced', '1');
+  fig.setAttribute('data-running', '0');
+  function apply(t) {
+    phase = t - Math.floor(t);
+    if (kind === 'oil-expand') phase = Math.max(0, Math.min(1, t));
+    fig.setAttribute('data-phase', phase.toFixed(3));
+    paint(fig, kind, phase);
+    if (scrub && document.activeElement !== scrub) scrub.value = String(Math.round(phase * 100));
+  }
+  function tick(now) {
+    if (!playing || !visible) { raf = 0; fig.setAttribute('data-running', '0'); return; }
+    fig.setAttribute('data-running', '1');
+    var dt = last ? (now - last) / 1000 : 0;
+    last = now;
+    var next = phase + dt * 0.15 * speed;
+    if (kind === 'oil-expand') {
+      next = phase + dt * 0.08 * speed;
+      if (next > 1) next = 0;
+    }
+    apply(next);
+    raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    if (raf || !playing || !visible) return;
+    last = 0;
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() {
+    playing = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    fig.setAttribute('data-running', '0');
+    if (play) play.setAttribute('aria-pressed', 'false');
+  }
+  if (play) play.addEventListener('click', function () {
+    playing = true;
+    play.setAttribute('aria-pressed', 'true');
+    start();
+  });
+  if (pause) pause.addEventListener('click', stop);
+  if (speedInput) speedInput.addEventListener('input', function () { speed = Number(speedInput.value) / 100; });
+  if (scrub) scrub.addEventListener('input', function () {
+    stop();
+    apply(Number(scrub.value) / 100);
+  });
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      visible = entries.some(function (entry) { return entry.isIntersecting; });
+      if (visible && playing) start();
+      if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; fig.setAttribute('data-running', '0'); }
+    }, { rootMargin: '40px' });
+    observer.observe(fig);
+  } else {
+    visible = true;
+  }
+  apply(phase);
+}
+
+function paint(fig, kind, phase) {
+  var s = Math.sin(phase * Math.PI * 2);
+  var c = Math.cos(phase * Math.PI * 2);
+  if (kind === 'spec-stages') {
+    var fans = phase >= 0.5;
+    var onan = fig.querySelector('[data-stage="onan"]');
+    var onaf = fig.querySelector('[data-stage="onaf"]');
+    var fan = fig.querySelector('[data-fans="1"]');
+    if (onan) onan.setAttribute('fill', fans ? '#9fb0c4' : '#f5a623');
+    if (onaf) onaf.setAttribute('fill', fans ? '#f5a623' : '#9fb0c4');
+    if (fan) fan.setAttribute('opacity', fans ? '1' : '0.25');
+    var blade = fig.querySelector('[data-fan="blade"]');
+    if (blade && fans) blade.setAttribute('transform', 'rotate(' + (phase * 720) + ' 250 78)');
+  }
+  if (kind === 'core-flux') {
+    setPath(fig, 'centre', s);
+    setPath(fig, 'left', -s / 2);
+    setPath(fig, 'right', -s / 2);
+    var eddy = fig.querySelector('[data-eddy="a"]');
+    if (eddy) {
+      eddy.setAttribute('stroke', c >= 0 ? '#f5a623' : '#7eb6ff');
+      eddy.setAttribute('opacity', String(0.3 + 0.7 * Math.abs(c)));
+    }
+  }
+  if (kind === 'ampere-turn') {
+    var lv = fig.querySelector('[data-dot="lv"]');
+    var hv = fig.querySelector('[data-dot="hv"]');
+    var y = 50 + (0.5 + 0.5 * s) * 100;
+    if (lv) lv.setAttribute('cy', String(y));
+    if (hv) hv.setAttribute('cy', String(170 - (y - 50)));
+    var leak = fig.querySelector('[data-leak="1"]');
+    if (leak) leak.setAttribute('opacity', String(0.2 + 0.8 * Math.abs(s)));
+  }
+  if (kind === 'impulse-front') {
+    for (var i = 0; i < 6; i++) {
+      var disc = fig.querySelector('[data-disc="' + i + '"]');
+      if (!disc) continue;
+      var initial = Math.exp(-2.2 * i);
+      var finalShare = 1;
+      var mix = (1 - phase) * initial + phase * finalShare * 0.35;
+      var width = 36 + mix * 180;
+      disc.setAttribute('width', String(Math.max(24, Math.min(260, width))));
+    }
+  }
+  if (kind === 'thermosiphon') {
+    var up = fig.querySelector('[data-oil="up"]');
+    var down = fig.querySelector('[data-oil="down"]');
+    var shift = Math.round(phase * 40);
+    if (up) up.setAttribute('stroke-dasharray', '8 6');
+    if (up) up.setAttribute('stroke-dashoffset', String(-shift));
+    if (down) down.setAttribute('stroke-dasharray', '8 6');
+    if (down) down.setAttribute('stroke-dashoffset', String(shift));
+    var mode = fig.querySelector('[data-mode="1"]');
+    var fanMark = fig.querySelector('[data-fan="1"]');
+    var name = phase < 0.34 ? 'ONAN' : (phase < 0.67 ? 'ONAF' : 'OFAF');
+    if (mode) mode.textContent = name;
+    if (fanMark) fanMark.setAttribute('opacity', name === 'ONAN' ? '0.25' : '1');
+    var dot = fig.querySelector('[data-rise="dot"]');
+    if (dot) {
+      var x = 30 + phase * 270;
+      var yRise = 180 - (1 - Math.exp(-3 * phase)) * 56;
+      dot.setAttribute('cx', String(x));
+      dot.setAttribute('cy', String(yRise));
+    }
+  }
+  if (kind === 'oil-expand') {
+    var litres = Number(fig.getAttribute('data-litres')) || 800;
+    var beta = Number(fig.getAttribute('data-beta')) || 0.0007;
+    var rise = 10 + phase * 50;
+    var dV = litres * beta * rise;
+    var level = fig.querySelector('[data-level="1"]');
+    var label = fig.querySelector('[data-litres="1"]');
+    var h = 16 + phase * 50;
+    if (level) {
+      level.setAttribute('y', String(126 - h));
+      level.setAttribute('height', String(h));
+    }
+    if (label) label.textContent = dV.toFixed(1) + ' L at ' + rise.toFixed(0) + ' K';
+  }
+}
+
+function setPath(fig, name, signed) {
+  var node = fig.querySelector('[data-flux="' + name + '"]');
+  if (!node) return;
+  node.setAttribute('opacity', String(0.25 + 0.75 * Math.abs(signed)));
+  node.setAttribute('stroke', signed >= 0 ? '#f5a623' : '#7eb6ff');
+}
+
+var api = { block: block, BLOCKS: BLOCKS };
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAll);
+  else mountAll();
+}
