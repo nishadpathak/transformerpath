@@ -665,7 +665,7 @@ var chapters = [
         'The half-capacitance layer has (110 / 6) / 0.5 = 36.67 kV.',
         'Check: 4 × 18.33 + 36.67 = 73.32 + 36.67 = 109.99 kV, which rounds to the 110 kV applied.'
       ]),
-      p('Grading is the job of choosing the foil lengths so the capacitances, and therefore the voltages, are what the designer intended. A layer that is thinner, or shorter, than the drawing takes more than its share. The 3D bushing model shows the foils. It does not replace the capacitance calculation.'),
+      p('Grading is the job of choosing the foil lengths so the capacitances, and therefore the voltages, are what the designer intended. A foil shorter than the drawing has less area and less capacitance, so it takes more than its share of the voltage. A dielectric thinner than the drawing has higher capacitance, so that layer takes a smaller share of the series voltage. The 3D bushing model shows the foils. It does not replace the capacitance calculation.'),
       quiz([
         { q: 'Which layer takes 36.67 kV, and why?', a: 'The one with relative capacitance 0.5. Series charge is common. Voltage is inversely proportional to capacitance. (110/6)/0.5 = 36.67 kV.' },
         { q: 'What is a test tap for?', a: 'Measuring capacitance and dissipation factor of the bushing. The limit on the result is in the bushing standard’s edition or the maker’s instruction.' },
