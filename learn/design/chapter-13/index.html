@@ -181,11 +181,34 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>What lag is clock 11?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>11 × 30° = 330°. That is the angle by which the low-voltage vector lags the high-voltage vector in the IEC clock convention.</p></details></li>
 <li><p>Can Dyn11 and Dyn1 share a bus?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>Not in parallel. The lags differ by 300°. The voltages do not coincide.</p></details></li>
 <li><p>Both units are Dyn11. What is still unchecked?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>Voltage ratio, tap positions, percent impedance for load sharing, and phase sequence. The clock match is only the displacement.</p></details></li>
+<li><p>What lag is clock 11, and what lag is clock 1?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>11 × 30° = 330°. 1 × 30° = 30°. The difference is 300°. They do not parallel.</p></details></li>
+<li><p>Dyn11 and Yd11 share a clock number. What is still unchecked?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>Voltage ratio, tap position, percent impedance for load sharing, phase sequence, and whether the neutral is the one the system needs.</p></details></li>
+<li><p>State the IEC clock convention in one sentence.</p><details class="guide-card"><summary>Show answer to question 6</summary><p>The clock number times 30° is the angle by which the low-voltage line-to-neutral vector lags the high-voltage line-to-neutral vector.</p></details></li>
+<li><p>Why is the delta often put on the high-voltage side of a distribution unit?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>It gives a path for third-harmonic magnetising current, and the star low-voltage winding gives a neutral for a four-wire load. That is a reason Dyn11 is common. It is not a rule that every unit is Dyn11.</p></details></li>
+<li><p>Two units are both Dyn11 and both 11 kV / 0.4 kV. Is the clock match enough to close the second breaker?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>No. The ratios have to match at the taps in use, the impedances decide sharing, and the phase sequence has to be the same.</p></details></li>
+<li><p>Clock 12 means what lag?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>12 × 30° = 360°, which is the same position as zero lag. The vectors are in phase.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/explorer.html">3D model</a></li>
 <li><a href="/learn/volume-1/module-1/">Free module: distribution design, first module</a></li>
+</ul>
+<h2>A shared bus fails in degrees before it fails in percent</h2>
+<p>A 300° displacement circulates current through the small impedance between two units as soon as the second breaker closes. The clock check is cheap and it comes first. After the clocks match, ratio, taps, impedance and phase sequence still have to match. A reviewer who only ticks “Dyn11” has not finished.</p>
+<h2>Worked example: clock 11 against clock 1, and clock 12</h2>
+<p>11 × 30 = 330. 1 × 30 = 30. 330 − 30 = 300. Clock 12 is 12 × 30 = 360, which is the same place as 0. Dyn11 and Dyn1 are not in that set. Dyn11 and Yd11 are both 330° and still need the rest of the checks for a shared bus.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Clock 11 lags by 330 degrees; clock 1 lags by 30 degrees" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><circle cx="90" cy="78" r="40" fill="none" stroke="#9fb0c4"/><text x="90" y="74" fill="#f5a623" font-size="14" text-anchor="middle">11</text><text x="90" y="92" fill="#e8edf4" font-size="12" text-anchor="middle">330°</text><circle cx="250" cy="78" r="40" fill="none" stroke="#9fb0c4"/><text x="250" y="74" fill="#f5a623" font-size="14" text-anchor="middle">1</text><text x="250" y="92" fill="#e8edf4" font-size="12" text-anchor="middle">30°</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The difference is 300°. That is not zero, so the units do not parallel.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>Clock number × 30° is the low-voltage lag.</li>
+<li>Same clock is necessary and not sufficient.</li>
+<li>Dyn11 and Dyn1 differ by 300° and must not be paralleled.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>Lag = clock × 30°.</li>
+<li>Clock 11 → 330°. Clock 1 → 30°. Difference 300°.</li>
+<li>Clock 12 → 360°, which is in phase.</li>
 </ul>
 
 <p class="chapter-move">

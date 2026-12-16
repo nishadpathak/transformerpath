@@ -846,11 +846,12 @@ var chapters = [
   }
 ];
 
-var depth = require('./depth-2-7');
-chapters.forEach(function (ch) {
-  if (!depth.sections[ch.n]) return;
-  ch.body = ch.body.replace('</ol>\n', depth.questions[ch.n] + '</ol>\n');
-  ch.body += depth.sections[ch.n];
+[require('./depth-2-7'), require('./depth-8-13')].forEach(function (depth) {
+  chapters.forEach(function (ch) {
+    if (!depth.sections[ch.n]) return;
+    ch.body = ch.body.replace('</ol>\n', depth.questions[ch.n] + '</ol>\n');
+    ch.body += depth.sections[ch.n];
+  });
 });
 
 module.exports = { chapters: chapters, note: SHARED };

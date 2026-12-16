@@ -182,11 +182,34 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Name cast resin and VPI in one sentence each.</p><details class="guide-card"><summary>Show answer to question 1</summary><p>Cast resin encapsulates the winding in a solid resin. VPI impregnates the winding with varnish under vacuum and pressure. Both are dry-type constructions. They are not the same process.</p></details></li>
 <li><p>Does the 1000 kVA line current change because the unit is cast resin?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>No. I = S / (√3 V) is still 52.486 A at 11 kV and 1443.376 A at 0.4 kV. The cooling and the insulation change. The rating equation does not.</p></details></li>
 <li><p>Where is the temperature rise for a thermal class on a dry-type unit?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>In the edition of the dry-type standard named in the contract, such as IEC 60076-11 in IEC practice. IEC 60085 designates the class. It is not a licence to invent the rise.</p></details></li>
+<li><p>The 1000 kVA cast-resin unit uses the same voltages as the oil example. What are the two line currents?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>High voltage 52.486 A. Low voltage 1443.376 A. I = S / (√3 V). The insulation does not appear in that equation.</p></details></li>
+<li><p>Why must the 3.0 A/mm² chosen for the oil winding not be copied onto the cast-resin winding?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>The thermal path changed. Density is set by the resin or varnish, the air ducts and the temperature class. Chapter 4’s density was an oil-example choice.</p></details></li>
+<li><p>IEC 60085 and IEC 60076-11 do different jobs. What is each?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>IEC 60085 designates the thermal class. IEC 60076-11 is the dry-type power-transformer part. The rise that belongs to a class is in the dry-type edition, not a number this lesson prints.</p></details></li>
+<li><p>Cast resin and VPI are the same process. True or false?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>False. Cast resin encapsulates the winding in a solid resin. VPI impregnates with varnish under vacuum and pressure and then cures it.</p></details></li>
+<li><p>Does removing the oil remove the fire line from the specification?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>No. It removes the liquid spill. Fire behaviour, clearances and partial discharge remain specification lines. The site rule still has to be quoted.</p></details></li>
+<li><p>A reviewer sees an oil temperature-rise table used for a dry-type offer. What do they do?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>Reject the table. The rise comes from the dry-type standard’s edition, or the IEEE dry-type document the contract names.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/explorer.html">3D model — cast-resin and dry VPI views</a></li>
 <li><a href="/learn/volume-12/module-1/">Free module: special transformers</a></li>
+</ul>
+<h2>What the reviewer refuses to carry across</h2>
+<p>The current equation does not know whether the winding is in oil or in resin. The thermal equation does. A reviewer who sees an oil current density, an oil temperature-rise table, or an oil clearance used unchanged on a cast-resin offer sends it back. The site rule for indoor fire behaviour is quoted, not assumed from the absence of a tank.</p>
+<h2>Worked example: the currents, written again so they cannot drift</h2>
+<p>1 000 000 / (√3 × 11 000) = 52.486 A. 1 000 000 / (√3 × 400) = 1443.376 A. Those are the line currents of the running example whether the ducts are oil or air. The conductor area is not the Chapter 4 area unless the density is stated again for this thermal path.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Cast resin has no oil tank; the winding still has a current" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><rect x="40" y="40" width="100" height="70" fill="none" stroke="#f5a623" stroke-width="3"/><text x="90" y="80" fill="#e8edf4" font-size="13" text-anchor="middle">Resin</text><text x="200" y="70" fill="#9fb0c4" font-size="14">I = S / (√3 V)</text><text x="200" y="96" fill="#e8edf4" font-size="13">same line current</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The picture is only the point that the rating current does not contain the word oil.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>Cast resin and VPI are different dry-type processes.</li>
+<li>Line current is unchanged. Current density and temperature rise are not.</li>
+<li>IEC 60085 names the class. The rise is in the dry-type edition.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>I<sub>line</sub> = S / (√3 V<sub>line</sub>).</li>
+<li>For this unit, 52.486 A at 11 kV and 1443.376 A at 0.4 kV.</li>
+<li>Do not copy an oil density or an oil rise table onto a dry-type unit.</li>
 </ul>
 
 <p class="chapter-move">

@@ -191,6 +191,12 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Why is the low-voltage induced voltage 231 V and not 230.940 V?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>Because 21 turns at 11 V per turn is 231 V. The star phase voltage is 230.940 V. The difference, 0.060 V, is the cost of using an integer turn count.</p></details></li>
 <li><p>Are 1.4 kW and 10.5 kW calculated in this chapter?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>No. They are stated inputs so later chapters can add them. A real no-load loss comes from the steel curve, the mass and the joints.</p></details></li>
 <li><p>The window will not fit. What do you reopen first?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>Volts per turn, which sets both the core area and the number of turns. Impedance is not the first lever if the copper does not fit.</p></details></li>
+<li><p>Recompute the net core area from 11 V per turn, 50 Hz and 1.65 T.</p><details class="guide-card"><summary>Show answer to question 4</summary><p>A = 11 / (4.44 × 50 × 1.65) = 11 / 366.3 = 0.03003 m². The check 4.44 × 50 × 1.65 × 0.03003 returns 11.00 V.</p></details></li>
+<li><p>Why is the induced low-voltage voltage 231 V rather than 230.940 V?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>21 integer turns at 11 V per turn induce 231 V. The star phase voltage is 400 / √3 = 230.940 V. The gap is 0.060 V.</p></details></li>
+<li><p>Are 1.4 kW and 10.5 kW outputs of this chapter?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>No. They are stated inputs so later chapters can add them. No-load loss comes from the steel curve, the mass and the joints.</p></details></li>
+<li><p>The window will not hold the copper. What is reopened first?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>Volts per turn. It sets the core area and the turns. Impedance is not the first lever if the copper does not fit.</p></details></li>
+<li><p>What does this walk-through refuse to invent?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>A leakage geometry, a short-circuit force, an impulse test voltage and a tank drawing. Each of those needs inputs this page does not have.</p></details></li>
+<li><p>High-voltage line current of this unit, shown from S and V.</p><details class="guide-card"><summary>Show answer to question 9</summary><p>1 000 000 / (√3 × 11 000) = 52.486 A. The delta winding current is 30.303 A.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
@@ -198,6 +204,23 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><a href="/explorer.html">3D model</a></li>
 <li><a href="/learn/design/chapter-3/">Chapter 3 — core area</a></li>
 <li><a href="/learn/design/chapter-4/">Chapter 4 — currents</a></li>
+</ul>
+<h2>One sheet the later chapters are not allowed to contradict</h2>
+<p>Chapter 9 is the place the running example is assembled. A later chapter that uses a different high-voltage current, a different core area, or a different turn count has drifted. The checks are 11 V per turn, 0.03003 m² at 1.65 T, 52.486 A line, 30.303 A in the delta winding, and 1443.376 A on the star winding.</p>
+<h2>Worked example: the area check, written as a product</h2>
+<p>4.44 × 50 = 222. 222 × 1.65 = 366.3. 366.3 × 0.03003 = 11.00 V, which rounds to the 11 V we started from. If a redraw of the core changes the area, this product has to be done again before Chapter 10 uses the turns.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="The running example is one chain of numbers" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="40" fill="#e8edf4" font-size="14">11 V/turn</text><text x="24" y="68" fill="#f5a623" font-size="14">1.65 T → 0.03003 m²</text><text x="24" y="96" fill="#e8edf4" font-size="14">52.486 A line, 30.303 A delta</text><text x="24" y="124" fill="#9fb0c4" font-size="14">1443.376 A star</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">These are the teaching values. They are not a build sheet.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>One fictional 1000 kVA unit runs through the design chapters.</li>
+<li>Integer turns make the low-voltage induced voltage 231 V, not 230.940 V.</li>
+<li>Losses of 1.4 kW and 10.5 kW are inputs, not a calculated core loss.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>E<sub>t</sub> = V<sub>winding</sub> / N for the winding whose voltage is a line or a phase voltage as the connection requires.</li>
+<li>A = E<sub>t</sub> / (4.44 f B).</li>
+<li>I<sub>line</sub> = S / (√3 V).</li>
 </ul>
 
 <p class="chapter-move">

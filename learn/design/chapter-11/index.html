@@ -190,12 +190,35 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Which ratio should a line-to-line measurement match?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>27.5, the nameplate line ratio. 1000/21 is the winding turns ratio. Dividing that by √3 gives 27.493, close to 27.5 because the turn count is an integer.</p></details></li>
 <li><p>Where do you read the pass band on impedance?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>In the edition named in the contract, or in a tighter band the contract wrote. This lesson deliberately has no percent tolerance on it.</p></details></li>
 <li><p>No-load loss and load loss are one test. True or false?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>False. Open-circuit at rated voltage, and short-circuit at rated current, are different measurements. Chapter 10 keeps them apart because they are guaranteed apart.</p></details></li>
+<li><p>The turns give a line ratio of 27.493. The nameplate line ratio is 27.5. What is the difference?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>27.5 − 27.493 = 0.007. It is the same integer-turn compromise as the 0.060 V in Chapter 9, seen from the line terminals.</p></details></li>
+<li><p>Which ratio does a line-to-line measurement use?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>27.5, which is 11000/400. The winding turns ratio 1000/21 is not the line ratio on Dyn11.</p></details></li>
+<li><p>Where is the pass band on impedance?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>In the edition named in the contract, or in a tighter band the contract wrote. This lesson does not print one.</p></details></li>
+<li><p>No-load loss and load loss are one test. True or false?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>False. Open-circuit at rated voltage, and short-circuit at rated current, are different measurements.</p></details></li>
+<li><p>Routine, type and special never move between editions. True or false?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>False. Which measurement sits in which category can move when the edition moves. The contract’s list is the list.</p></details></li>
+<li><p>A ratio was “corrected” by using 1000/21 as the line ratio. What is wrong?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>1000/21 is the winding ratio. On Dyn11 the line ratio divides that by √3. Using the winding ratio as the line ratio mis-states the test.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/knowledge/standard-transformer-oil-tests.html">Standard transformer oil tests</a></li>
 <li><a href="/test-report.html">Test-report drafting tool</a></li>
 <li><a href="/learn/volume-3/module-1/">Free module: transformer testing</a></li>
+</ul>
+<h2>A test list without an edition is a heading</h2>
+<p>Routine, type and special are the categories IEC 60076-1 uses. Which test sits in which category is a property of the edition. A reviewer checks the contract’s list against that edition, checks that ratio and vector group are not confused with the turns ratio, and checks that no-load loss and load loss are separate lines. A tolerance printed from memory is sent back.</p>
+<h2>Worked example: the line ratio the meter should see</h2>
+<p>11000/400 = 27.5. (1000/21) / √3 = 27.493. The difference is 0.007. Whether that is inside the contract is the edition’s band, or a tighter band the buyer wrote. This page still does not state that band.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Line ratio and winding ratio are not the same number on Dyn11" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="50" fill="#e8edf4" font-size="15">Line ratio 27.5</text><text x="24" y="82" fill="#f5a623" font-size="15">Turns 1000/21</text><text x="24" y="114" fill="#9fb0c4" font-size="15">Divide by √3 → 27.493</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">A line-to-line measurement is compared with 27.5.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>Name the edition before calling a result a pass.</li>
+<li>On Dyn11, divide the winding turns ratio by √3 to get the line ratio.</li>
+<li>No-load loss, load loss and impedance are three results.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>Nameplate line ratio = 11000/400 = 27.5.</li>
+<li>Turns line ratio = (1000/21) / √3 = 27.493.</li>
+<li>Difference = 0.007.</li>
 </ul>
 
 <p class="chapter-move">
