@@ -228,6 +228,18 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li>Cooling letters, in the order used for ONAN and OFAF: internal medium, its circulation, external medium, its circulation.</li>
 </ul>
 
+<h2>Added to the design sheet</h2>
+<p>This chapter adds the following lines to the <a href="/learn/design/sheet/#chapter-2">cumulative design sheet</a>. Calculated values are recomputed from the course arithmetic. A cell marked assumed is an input, not a result.</p>
+<ul>
+<li>1000 kVA: Three-phase rating — 1000 kVA. Stated teaching rating. Not a nameplate from a contract.</li>
+<li>1000 kVA: Voltages and frequency — 11 kV / 0.4 kV, 50 Hz. Stated teaching inputs.</li>
+<li>1000 kVA: Vector group — Dyn11. Stated teaching connection. The clock number is 30 degrees from 12.</li>
+<li>1000 kVA: Per-phase power — 333.333 kVA. 1000 / 3. A split of the three-phase rating, not a single-phase unit.</li>
+<li>1000 kVA: Turns — HV 1000, LV 21. Chosen so both windings are 11 V per turn. 231 / 21 = 11.000 V.</li>
+<li>1000 kVA: LV phase voltage — 230.940 V nominal, 231 V induced. 400 / √3 is nominal. 231 V is the turn choice, not a tolerance.</li>
+<li>1000 kVA: Line currents — HV 52.486 A, LV 1443.376 A. S / (√3 U) at the stated voltages.</li>
+<li>1000 kVA: HV winding current — 30.303 A. Delta winding current, S / (3 × 11 kV). Not the line current.</li>
+</ul>
 <p class="chapter-move">
 <a class="btn-ghost" data-tp-prev-lesson="ch-1" href="/learn/design/module-1/">Previous lesson: Fundamentals</a>
 <a class="btn-amber" data-tp-next-lesson="ch-2-decisions" href="/learn/design/chapter-2/decisions/">Next lesson: Specification decisions</a>
