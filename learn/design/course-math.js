@@ -107,7 +107,9 @@ var N = {
   expand50: r(800 * 0.0007 * 50, 1),
   expandBeta: r(800 * 0.0008 * 40, 1),
   onanGap: '5',
-  topShare: r(300 / 500 * 100, 0)
+  topShare: r(300 / 500 * 100, 0),
+  heatHalf: r(1.4 + 10.5 * 0.25, 3),
+  etaHalf: r(500 / (500 + 1.4 + 10.5 * 0.25), 5)
 };
 
 function closes() {
@@ -146,6 +148,8 @@ function closes() {
   near('expand50', 800 * 0.0007 * 50, Number(N.expand50), 0.05);
   near('expandBeta', 800 * 0.0008 * 40, Number(N.expandBeta), 0.05);
   near('topShare', 60, Number(N.topShare), 0);
+  near('heatHalf', 1.4 + 2.625, Number(N.heatHalf), 0.001);
+  near('etaHalf', 500 / (500 + 4.025), Number(N.etaHalf), 0.00001);
   if (problems.length) throw new Error(problems.join('; '));
   return true;
 }

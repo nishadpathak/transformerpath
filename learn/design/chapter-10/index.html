@@ -191,12 +191,37 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Is percent impedance a loss?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>No. %R comes from load loss. %X comes from leakage flux. A unit can meet one guarantee and miss the other.</p></details></li>
 <li><p>Show the unity-power-factor efficiency arithmetic.</p><details class="guide-card"><summary>Show answer to question 2</summary><p>1000 / (1000 + 1.4 + 10.5) = 1000 / 1011.9 = 0.98824.</p></details></li>
 <li><p>Why is the force ratio so much larger than the current ratio?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>Force follows current squared. Current is about 1/0.0739 times rated. The force ratio is the square of that, 183.1, on this rounded impedance. It is not yet a mechanical stress.</p></details></li>
+<li><p>At half rated current, unity power factor, what is the efficiency if output is 500 kW and the stated losses are 1.4 kW and 10.5 kW?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>Load loss is 10.5 × 0.25 = 2.625 kW. Total loss is 1.4 + 2.625 = 4.025 kW. η = 500 / (500 + 4.025) = 0.99201.</p></details></li>
+<li><p>Show percent resistance from 10.5 kW and 1000 kVA.</p><details class="guide-card"><summary>Show answer to question 5</summary><p>%R = 10.5 / 1000 × 100 = 1.05%. That is not the impedance. Impedance also has the reactance.</p></details></li>
+<li><p>Regulation at 0.8 lagging uses %X = 7.39. What is the approximate regulation?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>1.05 × 0.8 + 7.39 × 0.6 = 0.840 + 4.434 = 5.274%. The approximation is for a lagging load. It is not a nameplate tolerance.</p></details></li>
+<li><p>Symmetrical current on an infinite bus if z is the rounded 7.39%.</p><details class="guide-card"><summary>Show answer to question 7</summary><p>I<sub>sc</sub> ≈ 52.486 / 0.0739 = 710.2 A on the high-voltage line. IEC 60076-5 adds factors this quotient does not include.</p></details></li>
+<li><p>Why is the force ratio 183.1 and not the current ratio?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>Force follows current squared. The current ratio is about 1/0.0739. The force ratio is the square of that. It is not a hoop stress.</p></details></li>
+<li><p>Can a unit meet the loss guarantee and miss the impedance guarantee?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>Yes. They are separate. %R comes from load loss. %X comes from leakage flux.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
 <ul>
 <li><a href="/calculator.html">Design calculator</a></li>
 <li><a href="/learn/volume-9/module-1/">Free module: no-load and load loss</a></li>
 <li><a href="/learn/volume-10/module-1/">Free module: short-circuit strength</a></li>
+</ul>
+<h2>Efficiency moves because the no-load term does not</h2>
+<p>At rated current and unity power factor the output is 1000 kW and the stated losses are 11.9 kW, so η = 0.98824. At half current the output at unity power factor is 500 kW only if the voltage is still the rated voltage. Load loss falls to a quarter. No-load loss stays. The efficiency is then higher in this example, which is the usual shape, and it is still only as good as the stated losses.</p>
+<h2>Worked example: half current</h2>
+<p>10.5 × 0.25 = 2.625 kW. 1.4 + 2.625 = 4.025 kW. 500 / (500 + 4.025) = 0.99201. Compare with 0.98824 at full load, unity power factor. Neither figure is a guaranteed efficiency. The guarantee is the losses, tested as Chapter 11 describes.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Load loss falls with the square of current; no-load loss does not" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="48" fill="#e8edf4" font-size="14">k = 1 → losses 11.9 kW</text><text x="24" y="80" fill="#f5a623" font-size="14">k = 0.5 → losses 4.025 kW</text><text x="24" y="112" fill="#9fb0c4" font-size="14">1.4 kW stays in both</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The 1.4 kW and 10.5 kW are the example’s inputs.</figcaption></figure>
+<div class="guide-card" data-lesson-calc="eta"><p><label>Fraction of rated current <output data-k>1.00</output> <input data-k-in type="range" min="20" max="100" value="100" aria-label="Current fraction"></label></p><p>At unity power factor, output = <strong data-out></strong> kW and η = <strong data-eta></strong>. Losses are 1.4 + 10.5 k².</p></div>
+<script>(function(){var root=document.querySelector("[data-lesson-calc=eta]");if(!root)return;var input=root.querySelector("[data-k-in]");function paint(){var k=Number(input.value)/100;var loss=1.4+10.5*k*k;var out=1000*k;root.querySelector("[data-k]").textContent=k.toFixed(2);root.querySelector("[data-out]").textContent=out.toFixed(1);root.querySelector("[data-eta]").textContent=(out/(out+loss)).toFixed(5);}input.addEventListener("input",paint);paint();})();</script>
+<h2>Chapter summary</h2>
+<ul>
+<li>%R is load loss over rated kVA. %X is leakage reactance. They are separate.</li>
+<li>The regulation approximation is %R cosφ + %X sinφ for a lagging load.</li>
+<li>Short-circuit current on an infinite bus is about I/z. Force scales with the square.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>%R = (kW load loss / kVA) × 100 = 1.05% here.</li>
+<li>%X = 7.39% from the stated geometry, rounded.</li>
+<li>η = output / (output + losses), at a stated power factor and current.</li>
 </ul>
 
 <p class="chapter-move">
