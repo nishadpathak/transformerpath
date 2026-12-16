@@ -37,6 +37,7 @@
 const fs = require('fs');
 const path = require('path');
 const { stampHtml } = require('./adsense-inject');
+const { ensureDesignGateRecovery } = require('./lib/design-gate-recovery');
 const { ensureLegalFooter } = require('./lib/legal-footer');
 const { ensureSiteX, chromeGaps } = require('./lib/site-x');
 const { ensureSkipTarget } = require('./lib/skip-target');
@@ -328,6 +329,9 @@ let stampErrors = 0;
     let next;
     try {
       next = ensureAnalytics(ensureSkipTarget(ensureSiteX(ensureLegalFooter(stampHtml(html, rel)))), rel);
+      if (rel.startsWith('learn/design/') && rel.endsWith('/index.html')) {
+        next = ensureDesignGateRecovery(next, '/' + rel.slice(0, -'index.html'.length));
+      }
       // Netlify also serves published root files at /name/, even without an
       // explicit rewrite or sibling directory. Their links still belong to
       // the site root. Preserve intentional local links in real subdirectories.

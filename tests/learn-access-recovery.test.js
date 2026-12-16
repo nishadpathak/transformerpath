@@ -18,4 +18,20 @@ const page = fs.readFileSync('learn.html','utf8');
 assert.match(page, /A payment receipt is not a personal access link/);
 assert.match(page, /Do not send card details or passcodes/);
 assert.match(page, /id="tp-access-next"[^>]*hidden/);
+const { ensureDesignGateRecovery } = require('../lib/design-gate-recovery');
+for (const url of [...paidPaths, '/learn/design/sheet/']) {
+  const file = url.slice(1) + 'index.html';
+  const original = fs.readFileSync(file, 'utf8');
+  const updated = ensureDesignGateRecovery(original, url);
+  const recover = updated.indexOf('data-tp-restore href="' + learn.recoveryHref(url) + '"');
+  const buy = updated.indexOf('New to Learning? See the $199 plan');
+  assert.ok(recover >= 0 && buy > recover, file + ' must offer recovery first and keep the exact lesson');
+  assert.equal(ensureDesignGateRecovery(updated, url), updated, file + ' is stable on a second build');
+  if (fs.existsSync('dist/' + file)) {
+    const published = fs.readFileSync('dist/' + file, 'utf8');
+    assert.ok(published.includes('data-tp-restore href="' + learn.recoveryHref(url) + '"'), file + ' is missing recovery from dist');
+  }
+}
+const free = fs.readFileSync('learn/design/module-1/index.html', 'utf8');
+assert.equal(ensureDesignGateRecovery(free, '/learn/design/module-1/'), free);
 console.log('Learn access recovery: exact lesson routes, no external destinations, no repurchase, actionable errors.');
