@@ -31,6 +31,10 @@ assert.equal(learn.previousLesson('/learn/design/chapter-2/').href, '/learn/desi
 assert.equal(learn.previousLesson('/learn/design/chapter-26/').href, '/learn/design/chapter-25/');
 assert.equal(learn.chapterNeedsGate('/learn/design/module-1/'), false);
 assert.equal(learn.chapterNeedsGate('/learn/design/chapter-2/'), true);
+assert.equal(learn.shouldRecordVisit('/learn/design/chapter-2/', false), false);
+assert.equal(learn.shouldRecordVisit('/learn/design/chapter-26/', false), false);
+assert.equal(learn.shouldRecordVisit('/learn/design/chapter-2/', true), true);
+assert.equal(learn.shouldRecordVisit('/learn/design/module-1/', false), true);
 assert.equal(learn.chapterNeedsGate('/learn/design/chapter-26/'), true);
 assert.equal(learn.chapterNeedsGate('/learn/volume-10/module-1/'), false);
 
@@ -56,6 +60,9 @@ const hub = read('learn.html');
 assert.match(hub, /id="design-curriculum-lead"/);
 assert.match(hub, /topic summaries/);
 assert.match(hub, /data-chapter-lock="2"/);
+for (let n = 2; n <= 26; n++) {
+  assert.equal((hub.match(new RegExp('data-chapter-lock="' + n + '"', 'g')) || []).length, 1, 'one unlock link for chapter ' + n);
+}
 assert.match(hub, /data-chapter-lesson="26" hidden/);
 assert.match(hub, /href="\/checkout\/\?product=learning"/);
 assert.doesNotMatch(learn.PAID_CURRICULUM_LEAD, /topic summaries/);
@@ -70,6 +77,9 @@ for (let n = 2; n <= 26; n++) {
   assert.match(html, /<h2>What you will learn<\/h2>/);
   assert.match(html, /<h2>Worked example:/);
   assert.equal((html.match(/<summary>Show answer to question [123]<\/summary>/g) || []).length, 3);
+  assert.match(html, /<html lang="en" data-theme="dark" data-chapter-locked="1">/);
+  assert.match(html, /body > \*:not\(#tp-chapter-gate\)/);
+  assert.match(html, /removeAttribute\("data-chapter-locked"\)/);
   assert.match(html, /id="tp-chapter-gate"/);
   assert.match(html, /data-chapter-locked/);
   assert.match(html, /tp-course-access/);

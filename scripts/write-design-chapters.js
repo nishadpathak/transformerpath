@@ -22,6 +22,7 @@ var GATE_HEAD = [
   '<style>',
   'html[data-chapter-locked="1"]{overflow:hidden}',
   'html[data-chapter-locked="1"] #tp-chapter-gate{display:flex !important}',
+  'html[data-chapter-locked="1"] body > *:not(#tp-chapter-gate){display:none !important}',
   '#tp-chapter-gate{display:none;position:fixed;inset:0;z-index:99999;background:#0d1b2e;color:#fff;',
   'align-items:flex-start;justify-content:center;padding:24px 16px;text-align:center;overflow:auto;',
   'font-family:"Segoe UI",system-ui,-apple-system,sans-serif}',
@@ -40,7 +41,7 @@ var GATE_HEAD = [
   '(function(){function paid(){try{var record=JSON.parse(localStorage.getItem("tp-course-access")||"null");',
   'if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}',
   'return /(?:^|;\\s*)tp_ent=[^;]+/.test(document.cookie||"");} ',
-  'if(!paid())document.documentElement.setAttribute("data-chapter-locked","1");})();',
+  'if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();',
   '</script>'
 ].join('\n');
 
@@ -85,6 +86,7 @@ function page(ch) {
     throw new Error('description length ' + ch.description.length + ' ch ' + ch.n + ': ' + ch.description);
   }
   var head = header
+    .replace('<html lang="en" data-theme="dark">', '<html lang="en" data-theme="dark" data-chapter-locked="1">')
     .replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + '</title>')
     .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(ch.description) + '">')
     .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + canonical + '">')
@@ -123,11 +125,17 @@ if (lessons.chapters.length !== 25) throw new Error('expected 25 lessons, got ' 
 var hubPath = path.join(ROOT, 'learn.html');
 var hub = fs.readFileSync(hubPath, 'utf8');
 hub = hub.replace(
+  /(<a href="\/learn\/design\/chapter-(\d+)\/" data-chapter-lesson="\2" hidden>Read the lesson<\/a><a href="\/checkout\/\?product=learning" data-chapter-lock="\2" data-upgrade="learning">Unlock this lesson<\/a>)+/g,
+  function (_all, one) { return one; }
+);
+hub = hub.replace(
   /(<div class="module learn-chapter" id="design-chapter-(\d+)">[\s\S]*?<div class="links">)/g,
-  function (lead, _all, num) {
+  function (lead, _all, num, offset, full) {
     var n = Number(num);
     if (n < 2) return lead;
-    if (lead.indexOf('data-chapter-lock') !== -1) return lead;
+    var end = full.indexOf('id="design-chapter-', offset + lead.length);
+    var card = full.slice(offset, end < 0 ? full.length : end);
+    if (card.indexOf('data-chapter-lock="' + n + '"') !== -1) return lead;
     return lead +
       '<a href="/learn/design/chapter-' + n + '/" data-chapter-lesson="' + n + '" hidden>Read the lesson</a>' +
       '<a href="/checkout/?product=learning" data-chapter-lock="' + n + '" data-upgrade="learning">Unlock this lesson</a>';
