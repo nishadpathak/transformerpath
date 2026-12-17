@@ -49,7 +49,7 @@ function trustStrip(product) {
   return '<ul class="csv-trust">'
     + '<li>Delivery: checkout returns to <a href="/data/download">/data/download</a>. The file is sent when the Stripe session is paid. The link lasts 15 minutes. If that check is not configured, the file is emailed within 1 business day.</li>'
     + '<li>File licence: ' + esc(csv.LICENCE) + '</li>'
-    + '<li>Refunds: <a href="/about.html">14-day refund request</a></li>'
+    +  '<li>One-time checkout, no auto-renewal. Refund requests within 14 days are handled under the <a href="/terms.html">Terms — Refunds &amp; cancellation</a> (conditions apply; delivered digital files may be non-refundable).</li>'
     + '<li>Sample: ' + sampleHref(product) + '</li>'
     + '</ul>';
 }
@@ -85,6 +85,21 @@ function card(id, title, price, body, product) {
     trustStrip(product) +
     '<p class="csv-buy">' + payControl(product) + '</p>' +
     '</section>';
+}
+
+function productSchema(model) {
+  const rows = { csv_directory: model.previews.directory.total, csv_tenders: model.previews.tenders.total, csv_awards: model.previews.awards.total };
+  const products = Object.keys(pay.LINKS).map(function (id) {
+    const spec = pay.LINKS[id];
+    return {
+      '@type': 'Product', name: 'TransformerPath ' + spec.label,
+      description: 'Dated CSV snapshot' + (rows[id] ? ' (' + rows[id] + ' rows)' : ' of the three CSV files') +
+        '. One-time checkout, no auto-renewal. Refund requests within 14 days are handled under the Terms (conditions apply; delivered digital files may be non-refundable) — not a blanket guarantee.',
+      brand: { '@type': 'Organization', name: 'TransformerPath', url: 'https://transformerpath.com/' },
+      offers: { '@type': 'Offer', price: String(spec.amountUsd), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://transformerpath.com/data.html#' + id }
+    };
+  });
+  return '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': products }) + '</script>\n';
 }
 
 function render(model) {
@@ -134,6 +149,7 @@ function render(model) {
     '<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">\n' +
     '<link rel="manifest" href="/manifest.webmanifest">\n' +
     '<meta name="theme-color" content="#0d1b2e">\n' +
+    productSchema(model) +
     '<style>\n' +
     '.csv-page{max-width:1100px;margin:0 auto;padding:36px 20px 72px;min-width:0}\n' +
     '.csv-page h1{font-size:2rem;margin:0 0 12px}\n' +
@@ -192,12 +208,21 @@ function render(model) {
     '<main id="main" class="csv-page">\n' +
     '<h1>Directory, tender, and award CSV downloads</h1>\n' +
     '<p>Three CSV exports of the registers on this site, plus a bundle of the same three files. Counts and samples below are taken from the directory index, the tender register, and the award register. The sample is the first 10 rows of each export.</p>\n' +
+    '<h2>Which file do you need?</h2>\n' +
+    '<ul>' +
+    '<li><strong>Tenders CSV — $99</strong>: the tender register only (' + tenders.total.toLocaleString('en-US') + ' rows; register built ' + esc(model.tenderUpdated) + '). Buyer, country, voltage, deadline, transformer scope status, source and last-verified date per row — for OEMs, component suppliers, EPCs and analysts working the open pipeline.</li>' +
+    '<li><strong>Directory CSV — $149</strong>: the company directory (' + directory.total.toLocaleString('en-US') + ' rows; index built ' + esc(model.directoryGenerated) + '), manufacturers plus component suppliers, labs, services and logistics — for supplier discovery, not tender tracking.</li>' +
+    '<li><strong>Awards CSV — $49</strong>: the award register only (' + awards.total.toLocaleString('en-US') + ' rows; register built ' + esc(model.awardUpdated) + ').</li>' +
+    '<li><strong>Bundle — $249</strong>: all three files above together. It is not a fourth dataset and adds no extra rows.</li>' +
+    '</ul>\n' +
+    '<p>Each file is a snapshot of its register on the build date shown — it is not a live feed or a subscription, and rows carry their own last-verified dates. One-time checkout, no auto-renewal; refund requests within 14 days are handled under the <a href="/terms.html">Terms</a> (conditions apply).</p>\n' +
     '<noscript><p>The pay buttons run only after a click. With JavaScript off, email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p></noscript>\n' +
     '<div class="csv-grid" id="csv-checkouts" tabindex="-1">\n' +
     card('csv_directory', 'Directory CSV', '$149', directoryBody, 'csv_directory') + '\n' +
     card('csv_tenders', 'Tenders CSV', '$99', tenderBody, 'csv_tenders') + '\n' +
     card('csv_awards', 'Awards CSV', '$49', awardBody, 'csv_awards') + '\n' +
     card('csv_bundle', 'Bundle', '$249', bundleBody, 'csv_bundle') + '\n' +
+    '<section id="focused-data-packs"><h2>Focused data packs — interest only, not on sale</h2><p>Need only one region, capability vertical (for example OLTC or bushings) or tender window instead of a full register? Focused slices are not products yet: there is no price and no checkout. <a href="mailto:hello@transformerpath.com">Register interest</a> with the slice you need; a pack will only be sold once a real file, published price and fulfilment test exist. Until then the full files above — Tenders $99, Directory $149, Awards $49, Bundle $249, one-time snapshots — are the purchasable options.</p></section>\n' +
     '</div>\n' +
     '<h2>Licence</h2>\n' +
     '<p id="csv-licence">The public directory dataset record names <a href="' + DIRECTORY_LICENCE + '">' + DIRECTORY_LICENCE + '</a> as its licence. The Terms of Use say: ' + esc(TERMS_SENTENCE) + ' Each row of these CSV files also carries this licence line: ' + esc(csv.LICENCE) + '</p>\n' +

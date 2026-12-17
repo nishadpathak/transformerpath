@@ -33,6 +33,12 @@ function isSlotExcluded(rel) {
   if (/(^|\/)admin(\/|$)/.test(n)) return true;
   if (/(^|\/)admin\.html$/.test(n)) return true;
   if (/(^|\/)pricing\.html$/.test(n)) return true;
+  /* Monetization alignment 2026-12-17: core workflow / offer pages stay
+   * ad-free so display ads never sit beside $99-$599 CTAs or data tables.
+   * wantsAds() already limits slots to article/learn pages; this list is
+   * the explicit guard if that rule ever widens. */
+  if (/(^|\/)(data|subscribe|claim|claim-profile|verified|sponsor|tenders|awards|manufacturers|events|calculator|explorer|power3d)\.html$/.test(n)) return true;
+  if (/^(tenders|markets|manufacturers|events|components)\//.test(n)) return true;
   if (/(^|\/)[^/]*checkout[^/]*\.html$/.test(n)) return true;
   if (/(^|\/)[^/]*login[^/]*\.html$/.test(n)) return true;
   return false;
