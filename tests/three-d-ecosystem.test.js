@@ -114,6 +114,32 @@ for (const file of ['power3d.html', 'explorer.html', 'tools/parametric-3d/index.
 }
 assert(read('build-dist.js').includes("'lib/rfq-modal.js'"), 'dist allowlists rfq-modal');
 
+/* Supplied standalone modal code, integrated with corrections */
+const routes = modal.buildTransformerEcosystemRoutes('tapChanger', { ratedMVA: 63, hvKV: 132, coolingMode: 'ONAF' });
+assert.strictEqual(routes.links.rfq, '/rfq.html?part=tapChanger&mva=63&hv_kv=132&cooling=ONAF', 'rfq carries stated inputs only');
+assert.deepStrictEqual(routes.briefPayload.toConfirmFields, ['lvKV', 'standardsBasis', 'tapType', 'tapRangePct', 'stepCount'], 'unstated fields To confirm');
+assert.strictEqual(routes.briefPayload.source, '3d_explorer', 'payload source');
+assert(/not a product certification/.test(routes.briefPayload.nonCertificationNotice), 'payload non-certification');
+assert.strictEqual(modal.buildTransformerEcosystemRoutes('unknownPart', {}), null, 'unknown part not guessed as core');
+assert.strictEqual(modal.buildTransformerEcosystemRoutes('cooling', {}).links.rfq, '/rfq.html?part=cooling', 'minimal inputs carry no guessed params');
+for (const [key, entry] of Object.entries(modal.SUBSYSTEMS)) {
+  const r = modal.buildTransformerEcosystemRoutes(key, {});
+  for (const href of [r.links.suppliers, r.links.manufacturers, r.links.services, ...r.links.guides.map((g) => g.url)]) {
+    assert(exists(href), key + ' route exists ' + href);
+  }
+}
+for (const bad of ['/directory/components/', '/directory/manufacturers/', '/directory/testing-labs/', '/directory/service-and-repair/', '/directory/rental-and-emergency/', "'/rfq/?", 'read-the-nameplate', 'write-the-inquiry', 'frequency-response-traces', 'dissolved-gas-results']) {
+  assert(!modalSrc.includes('href = \'' + bad) && !modalSrc.includes("'" + bad), 'invented route not used ' + bad);
+}
+assert(!/[\u201c\u201d\u2018\u2019]/.test(modalSrc.replace(/invented URLs[\s\S]*?stated inputs only\./, '')), 'no smart-quote delimiters in modal code');
+assert(!/\.innerHTML\s*=/.test(modalSrc), 'modal renders via textContent, no innerHTML');
+assert(!/window\.open\(/.test(modalSrc), 'modal does not window.open demo triggers');
+for (const marker of ['data-rfq-banner', 'data-rfq-chips', 'data-rfq-guides', 'data-rfq-notes', 'data-rfq-continue', 'data-rfq-subtitle', 'Draft ready', 'Continue to free RFQ Board', 'Copy brief text']) {
+  assert(modalSrc.includes(marker), 'modal UI marker ' + marker);
+}
+const noted = modal.buildBrief({ rating: '63', notes: 'Bay 2 replacement' }, '2026-12-17');
+assert(noted.text.includes('Notes: Bay 2 replacement'), 'notes carried into brief');
+
 /* Gate wiring */
 assert(read('netlify.toml').includes('node tests/three-d-ecosystem.test.js'), 'gate wires ecosystem test');
 

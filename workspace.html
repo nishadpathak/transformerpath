@@ -218,10 +218,12 @@
       <h3>Google &amp; exports</h3>
       <p class="ws-sub">Sign-in asks only for basic identity (openid, email, profile). Google Drive access (drive.file) is requested only if you click Save to Google Drive, and the token is never stored. No Gmail/inbox access, ever. Support: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
       <p class="ws-sub" id="tpDraftState"></p>
+      <p class="ws-sub" id="tpSyncState" role="status"></p>
       <div class="ws-actions" style="margin-left:0">
         <button class="btn btn-outline btn-sm" id="tpExportJson" type="button">Download designs (JSON)</button>
         <button class="btn btn-outline btn-sm" id="tpExportCsv" type="button">Download designs (CSV)</button>
         <button class="btn btn-outline btn-sm" id="tpDrive" type="button">Save to Google Drive</button>
+        <button class="btn btn-outline btn-sm" id="tpSyncRevisions" type="button">Sync design revisions</button>
       </div>
       <p class="ws-sub" id="tpDriveNote"></p>
       <form id="tpCalendar">
@@ -265,6 +267,7 @@
 </footer>
 <script src="/supabase-config.js"></script>
 <script src="/lib/google-workspace.js" defer></script>
+<script src="/lib/google-sync.js" defer></script>
 <script src="/supabase.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -461,6 +464,33 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       }).then(function () { googleMsg('Saved to Google Drive.', true); })
         .catch(function (err) { googleMsg((err && err.message) || 'Drive export failed.', false); });
+    });
+    var syncState = document.getElementById('tpSyncState');
+    var syncHandle = null;
+    if (window.TPGoogleSync) {
+      /* No button container: the header owns Google sign-in initialize.
+       * Identity state here comes only from the server (/api/auth/me,
+       * /api/auth/google-sync); nothing is decoded or stored locally. */
+      syncHandle = TPGoogleSync.initGoogleWorkspaceSync({
+        clientId: clientId,
+        onStateChange: function (state) {
+          if (!syncState) return;
+          syncState.textContent = state && (state.signedIn || state.ok)
+            ? 'Google sign-in verified by the server' + (state.email ? ' (' + state.email + ')' : '') + '. Revisions stay in this browser; account designs sync via your workspace account.'
+            : 'Not signed in with Google. Use Sign in with Google in the header, then sync revisions here.';
+        }
+      });
+    }
+    document.getElementById('tpSyncRevisions').addEventListener('click', function () {
+      if (!syncHandle) { googleMsg('Revision sync is unavailable in this browser.', false); return; }
+      var roleEl = document.querySelector('input[name="signup_role"]:checked');
+      syncHandle.syncNow(roleEl ? roleEl.value : '').then(function (data) {
+        googleMsg('Server verified your sign-in and merged ' + ((data.revisions || []).length) + ' revision(s). They remain stored in this browser.', true);
+      }).catch(function (err) {
+        googleMsg(err && err.status === 401
+          ? 'Sign in with Google in the header first, then sync revisions.'
+          : 'Revision sync failed. Your local revisions are unchanged.', false);
+      });
     });
     document.getElementById('tpCalendar').addEventListener('submit', function (e) {
       e.preventDefault();

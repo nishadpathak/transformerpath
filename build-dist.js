@@ -78,6 +78,7 @@ const FILES_FROM_MIXED_DIRS = [
   'lib/bid-evaluator.js',       // quote evaluator: price plus buyer loss rates
   'lib/order-by-date.js',
   'lib/google-workspace.js',     // Google sign-in/export helpers; least-privilege scopes
+  'lib/google-sync.js',          // Google revision sync; identity verified server-side only
   'lib/rfq-readiness.js',        // inquiry/RFQ readiness rules; unstated stays To confirm
   'lib/rfq-modal.js',            // RFQ brief modal from 3D views; copy-only, no submission
   'lib/ai-3d-engineering.js',    // AI+3D subsystem checklists/prompts/handoff; To confirm, never guessed

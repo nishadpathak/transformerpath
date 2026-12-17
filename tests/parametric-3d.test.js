@@ -69,4 +69,43 @@ assert(read("tools.html").includes('href="/tools/parametric-3d/"'), "tools.html 
 assert(read("sitemap-core.xml").includes("https://transformerpath.com/tools/parametric-3d/"),
   "sitemap-core entry missing");
 
+// Raycasting: clean-click vs drag, NDC, tank-shell-aware picking.
+assert.strictEqual(api.isCleanClick({ x: 10, y: 10 }, { x: 13, y: 14 }), true);
+assert.strictEqual(api.isCleanClick({ x: 10, y: 10 }, { x: 40, y: 10 }), false, "orbit drag treated as click");
+assert.strictEqual(api.isCleanClick(null, { x: 1, y: 1 }), false);
+assert.deepStrictEqual(api.ndcFromPointer(150, 50, { left: 50, top: 0, width: 200, height: 100 }), { x: 0, y: 0 });
+assert.strictEqual(api.ndcFromPointer(0, 0, { left: 0, top: 0, width: 0, height: 0 }), null);
+const hit = (sub) => ({ object: { userData: { subsystem: sub } } });
+// Transparent tank shell is nearest but must not block inner parts.
+assert.strictEqual(api.pickPartKey([hit("tankEnclosure"), hit("tapChanger")]), "tapChanger");
+assert.strictEqual(api.pickPartKey([hit("tankEnclosure")]), "tankEnclosure");
+assert.strictEqual(api.pickPartKey([hit("tank"), hit("core")]), "core");
+assert.strictEqual(api.pickPartKey([hit("bogus"), {}]), null, "unknown part guessed");
+assert.strictEqual(api.pickPartKey([]), null);
+// Brief context carries stated inputs only; blanks omitted, not defaulted.
+assert.deepStrictEqual(api.designContextForBrief({ ratedMVA: "63", hvKV: "132", coolingMode: "ONAF" }),
+  { ratedMVA: 63, hvKV: 132, coolingMode: "ONAF" });
+assert.deepStrictEqual(api.designContextForBrief({}), {});
+assert.deepStrictEqual(api.designContextForBrief({ ratedMVA: "", coolingMode: "BOGUS" }), {});
+// Wiring: vendored Raycaster, mesh tagging, modal open, no CDN imports.
+assert(js.includes("new THREE.Raycaster()"), "raycaster missing");
+assert(js.includes("tagSubsystemMeshes"), "mesh tagging missing");
+assert(js.includes("openRfqReadinessBriefModal"), "modal open call missing");
+assert(js.includes("multiTouch"), "pinch guard missing");
+assert(!/^import\s/m.test(js), "ES-module import present");
+assert(html.includes('value="tankEnclosure"'), "tank focus option missing");
+assert(/click any 3D part/i.test(html), "click hint missing from page");
+assert(read("lib/rfq-modal.js").includes("window.openRfqReadinessBriefModal = open"),
+  "modal global alias missing");
+
+// Hover tooltip + highlight.
+assert.strictEqual(api.tooltipText("tapChanger"), "Tap-Changer (OLTC / Off-Circuit) \u2014 click for RFQ brief");
+assert.strictEqual(api.tooltipText("tankEnclosure"), "Tank & Enclosure \u2014 click for RFQ brief");
+assert.strictEqual(api.tooltipText("bogus"), null);
+for (const marker of ["tp-3d-tooltip", "applyHover", "clearHover", "scheduleHover", "pointerleave", "emissiveIntensity"]) {
+  assert(js.includes(marker), "hover marker missing: " + marker);
+}
+assert(html.includes(".tp-3d-tooltip{"), "tooltip CSS missing");
+assert(/hover to identify/i.test(html), "hover hint missing from page");
+
 console.log("parametric-3d PASS");

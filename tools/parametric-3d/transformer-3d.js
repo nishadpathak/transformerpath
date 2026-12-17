@@ -11,6 +11,15 @@
  *   not vendored, so orbit/zoom is a small pointer implementation here.
  * - Summary is built with textContent, never innerHTML (no HTML injection
  *   from entered values).
+ * - Raycasting (supplied click-to-brief code, adapted): meshes are
+ *   tagged with their subsystem, a clean click (not an orbit drag,
+ *   <= 6px movement, single pointer) raycasts visible meshes and
+ *   opens the RFQ Readiness Brief modal for that part carrying only
+ *   explicitly stated inputs. The transparent tank shell surrounds
+ *   the assembly, so picking prefers the first non-tank hit and
+ *   falls back to tankEnclosure only when nothing else is hit -
+ *   otherwise the tank would intercept every click. No ES-module
+ *   CDN / OrbitControls import; vendored THREE.Raycaster is used.
  * - Blank/invalid inputs stay "To confirm" and are never silently
  *   defaulted; the model then uses neutral illustrative proportions,
  *   labelled as such. Proportions are illustrative, not to scale.
@@ -66,6 +75,69 @@
     };
   }
 
+  /* Subsystem group key -> RFQ modal partKey (supplied naming). */
+  var PART_KEYS = {
+    core: "core", windings: "windings", tapChanger: "tapChanger",
+    bushings: "bushings", cooling: "cooling", tank: "tankEnclosure",
+    tankEnclosure: "tankEnclosure", insulationOil: "insulationOil"
+  };
+
+  var PART_LABELS = {
+    core: "Core", windings: "Windings",
+    tapChanger: "Tap-Changer (OLTC / Off-Circuit)", bushings: "Bushings",
+    cooling: "Cooling System", insulationOil: "Insulating Liquid & Solid Insulation",
+    tankEnclosure: "Tank & Enclosure"
+  };
+
+  function tooltipText(partKey) {
+    var label = PART_LABELS[partKey];
+    return label ? label + " \u2014 click for RFQ brief" : null;
+  }
+
+  /* A clean click, not an orbit/pan drag (supplied 6px threshold). */
+  function isCleanClick(down, up, threshold) {
+    if (!down || !up) return false;
+    var limit = typeof threshold === "number" ? threshold : 6;
+    return Math.hypot(up.x - down.x, up.y - down.y) <= limit;
+  }
+
+  function ndcFromPointer(clientX, clientY, rect) {
+    if (!rect || !rect.width || !rect.height) return null;
+    return {
+      x: ((clientX - rect.left) / rect.width) * 2 - 1,
+      y: -((clientY - rect.top) / rect.height) * 2 + 1
+    };
+  }
+
+  /*
+   * Pick the part from raycast hits (nearest first). The transparent
+   * tank shell encloses everything, so prefer the first non-tank hit;
+   * tankEnclosure is returned only when it is the sole hit. Unknown
+   * or untagged hits are ignored - never guessed as core.
+   */
+  function pickPartKey(hits) {
+    var fallback = null;
+    for (var i = 0; i < (hits || []).length; i++) {
+      var obj = hits[i] && hits[i].object;
+      var key = obj && obj.userData && PART_KEYS[obj.userData.subsystem];
+      if (!key) continue;
+      if (key !== "tankEnclosure") return key;
+      if (!fallback) fallback = key;
+    }
+    return fallback;
+  }
+
+  /* Only explicitly stated inputs travel into the brief. */
+  function designContextForBrief(design) {
+    var d = normalizeDesign(design);
+    var ctx = {};
+    if (d.ratedMVA !== null) ctx.ratedMVA = d.ratedMVA;
+    if (d.hvKV !== null) ctx.hvKV = d.hvKV;
+    if (d.lvKV !== null) ctx.lvKV = d.lvKV;
+    if (d.coolingMode !== null) ctx.coolingMode = d.coolingMode;
+    return ctx;
+  }
+
   function summaryLines(design) {
     var d = normalizeDesign(design);
     function show(value, unit) { return value === null ? "To confirm" : value + unit; }
@@ -77,6 +149,10 @@
         ", tap changer " + (d.hasOLTC === null ? "To confirm" : d.hasOLTC ? "OLTC" : "off-circuit / none") + ".",
       "To confirm before RFQ/design: standards basis (IEC vs IEEE/ANSI), impedance (%), " +
         "vector group, temperature-rise limits and basis, tap range, and required FAT/site tests.",
+      "Click any 3D part (core, windings, tap-changer, bushings, cooling, tank) " +
+        "to open the RFQ Readiness Brief with stated inputs and To confirm items; " +
+        "dragging orbits instead. Keyboard alternative: isolate a subsystem above, " +
+        "then use the RFQ brief builder button on this page.",
       "Model proportions are illustrative, not to scale or a manufacturing drawing. " +
         "Informational preview only - not a product certification or engineering sign-off."
     ];
@@ -87,7 +163,14 @@
     TANK_TYPES: TANK_TYPES,
     normalizeDesign: normalizeDesign,
     deriveDimensions: deriveDimensions,
-    summaryLines: summaryLines
+    summaryLines: summaryLines,
+    PART_KEYS: PART_KEYS,
+    isCleanClick: isCleanClick,
+    ndcFromPointer: ndcFromPointer,
+    pickPartKey: pickPartKey,
+    designContextForBrief: designContextForBrief,
+    PART_LABELS: PART_LABELS,
+    tooltipText: tooltipText
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.TPParametric3D = api;
@@ -115,7 +198,7 @@
   renderer.setPixelRatio(Math.min(root.devicePixelRatio || 1, 2));
   container.appendChild(renderer.domElement);
   renderer.domElement.setAttribute("aria-label",
-    "Parametric 3D transformer preview. Drag to orbit, scroll or pinch to zoom.");
+    "Parametric 3D transformer preview. Drag to orbit, scroll or pinch to zoom, click a part to open its RFQ Readiness Brief.");
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.7));
   var dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
@@ -128,7 +211,7 @@
   var assemblyRoot = new THREE.Group();
   scene.add(assemblyRoot);
   var subsystems = {};
-  ["core", "windings", "tapChanger", "bushings", "cooling", "tank"].forEach(function (key) {
+  ["core", "windings", "tapChanger", "bushings", "cooling", "tankEnclosure"].forEach(function (key) {
     subsystems[key] = new THREE.Group();
     subsystems[key].userData.subsystem = key;
     assemblyRoot.add(subsystems[key]);
@@ -152,9 +235,9 @@
     subsystems.bushings.position.set(0, factor * 2.5, 0);
     subsystems.tapChanger.position.set(factor * 2.2, 0, 0);
     subsystems.cooling.position.set(0, 0, -factor * 2.2);
-    subsystems.tank.position.set(0, 0, 0);
+    subsystems.tankEnclosure.position.set(0, 0, 0);
     Object.keys(subsystems).forEach(function (key) {
-      subsystems[key].visible = focusKey === "all" || key === focusKey || key === "tank";
+      subsystems[key].visible = focusKey === "all" || key === focusKey || key === "tankEnclosure";
     });
   }
 
@@ -169,7 +252,16 @@
     });
   }
 
+  var latestDesignContext = {};
+  function tagSubsystemMeshes(group, subsystemKey) {
+    group.traverse(function (obj) {
+      if (obj.isMesh) obj.userData.subsystem = subsystemKey;
+    });
+  }
+
   function buildTransformerFromDesign(design) {
+    if (typeof clearHover === "function") clearHover();
+    latestDesignContext = design || {};
     Object.keys(subsystems).forEach(function (key) { clearGroup(subsystems[key]); });
     var dims = deriveDimensions(design);
     var d = dims.design;
@@ -210,7 +302,7 @@
     subsystems.core.add(topYoke);
     subsystems.core.add(botYoke);
 
-    subsystems.tank.add(new THREE.Mesh(
+    subsystems.tankEnclosure.add(new THREE.Mesh(
       new THREE.BoxGeometry(dims.tankW, dims.tankH, dims.tankD), tankMat));
 
     var topY = dims.tankH / 2;
@@ -246,6 +338,9 @@
       }
     }
 
+    Object.keys(subsystems).forEach(function (key) {
+      tagSubsystemMeshes(subsystems[key], key);
+    });
     var explodeEl = document.getElementById("explode");
     var focusEl = document.getElementById("focusPart");
     applyExplodeAndFocus(
@@ -282,13 +377,142 @@
   var lastPinch = 0;
   var canvas = renderer.domElement;
   canvas.style.touchAction = "none";
+  var raycaster = new THREE.Raycaster();
+  var pointerDownPos = null;
+  var pointerDownId = null;
+  var multiTouch = false;
+
+  function openBriefForPart(partKey) {
+    clearHover();
+    var ctx = designContextForBrief(latestDesignContext);
+    if (typeof root.openRfqReadinessBriefModal === "function") {
+      root.openRfqReadinessBriefModal(partKey, ctx);
+      return true;
+    }
+    var overlay = document.querySelector("[data-rfq-modal]");
+    if (overlay && typeof overlay.tpOpen === "function") {
+      overlay.tpOpen(partKey, ctx, canvas);
+      return true;
+    }
+    /* Modal not loaded: isolate the clicked subsystem instead of
+     * doing nothing, so the click still has a visible effect. */
+    var focus = document.getElementById("focusPart");
+    if (focus) {
+      focus.value = partKey;
+      onViewChange();
+    }
+    return false;
+  }
+  api.openBriefForPart = openBriefForPart;
+
+  function pickPartAt(clientX, clientY) {
+    var ndc = ndcFromPointer(clientX, clientY, canvas.getBoundingClientRect());
+    if (!ndc) return null;
+    raycaster.setFromCamera(new THREE.Vector2(ndc.x, ndc.y), camera);
+    var visibleMeshes = [];
+    Object.keys(subsystems).forEach(function (key) {
+      if (!subsystems[key].visible) return;
+      subsystems[key].traverse(function (child) {
+        if (child.isMesh && child.userData.subsystem) visibleMeshes.push(child);
+      });
+    });
+    return pickPartKey(raycaster.intersectObjects(visibleMeshes, false));
+  }
+  api.pickPartAt = pickPartAt;
+
+  /* Hover tooltip + subsystem highlight (mouse/pen only; touch uses
+   * tap-to-open). Highlight restores original material state exactly;
+   * tooltip is visual only - keyboard users isolate via the select. */
+  var tooltip = document.createElement("div");
+  tooltip.className = "tp-3d-tooltip";
+  tooltip.setAttribute("aria-hidden", "true");
+  tooltip.hidden = true;
+  container.appendChild(tooltip);
+  var hoveredKey = null;
+  var highlighted = [];
+  var hoverRaf = 0;
+  var hoverPos = null;
+
+  function clearHover() {
+    highlighted.forEach(function (entry) {
+      if (entry.mat.emissive) {
+        entry.mat.emissive.setHex(entry.emissiveHex);
+        entry.mat.emissiveIntensity = entry.emissiveIntensity;
+      }
+      entry.mat.opacity = entry.opacity;
+    });
+    highlighted = [];
+    hoveredKey = null;
+    if (tooltip) tooltip.hidden = true;
+    if (canvas) canvas.style.cursor = "";
+  }
+  api.clearHover = clearHover;
+
+  function applyHover(partKey, clientX, clientY) {
+    if (partKey !== hoveredKey) {
+      clearHover();
+      if (!partKey) return;
+      hoveredKey = partKey;
+      var seen = [];
+      var group = subsystems[partKey];
+      if (group) group.traverse(function (obj) {
+        if (!obj.isMesh || !obj.material) return;
+        (Array.isArray(obj.material) ? obj.material : [obj.material]).forEach(function (mat) {
+          if (seen.indexOf(mat) >= 0) return;
+          seen.push(mat);
+          highlighted.push({
+            mat: mat,
+            emissiveHex: mat.emissive ? mat.emissive.getHex() : 0,
+            emissiveIntensity: mat.emissiveIntensity,
+            opacity: mat.opacity
+          });
+          if (mat.emissive) {
+            mat.emissive.setHex(0x1d4ed8);
+            mat.emissiveIntensity = 0.55;
+          }
+          if (mat.transparent) mat.opacity = Math.min(0.5, mat.opacity + 0.18);
+        });
+      });
+      tooltip.textContent = tooltipText(partKey) || "";
+      canvas.style.cursor = "pointer";
+    }
+    if (!partKey) return;
+    var rect = container.getBoundingClientRect();
+    var x = Math.min(clientX - rect.left + 14, Math.max(0, rect.width - 220));
+    var y = Math.min(clientY - rect.top + 14, Math.max(0, rect.height - 44));
+    tooltip.style.left = Math.max(0, x) + "px";
+    tooltip.style.top = Math.max(0, y) + "px";
+    tooltip.hidden = false;
+  }
+  api.applyHover = applyHover;
+
+  function scheduleHover(e) {
+    hoverPos = { x: e.clientX, y: e.clientY };
+    if (hoverRaf) return;
+    hoverRaf = root.requestAnimationFrame(function () {
+      hoverRaf = 0;
+      if (!hoverPos) return;
+      applyHover(pickPartAt(hoverPos.x, hoverPos.y), hoverPos.x, hoverPos.y);
+    });
+  }
+
   canvas.addEventListener("pointerdown", function (e) {
     pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (Object.keys(pointers).length > 1) multiTouch = true;
+    else {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+      pointerDownId = e.pointerId;
+      multiTouch = false;
+    }
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove", function (e) {
     var prev = pointers[e.pointerId];
-    if (!prev) return;
+    if (!prev) {
+      if (e.pointerType === "mouse" || e.pointerType === "pen") scheduleHover(e);
+      return;
+    }
+    clearHover(); /* dragging to orbit: no tooltip/highlight */
     var ids = Object.keys(pointers);
     if (ids.length === 2) {
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -304,8 +528,27 @@
     pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
   });
   function endPointer(e) { delete pointers[e.pointerId]; lastPinch = 0; }
-  canvas.addEventListener("pointerup", endPointer);
-  canvas.addEventListener("pointercancel", endPointer);
+  canvas.addEventListener("pointerup", function (e) {
+    var cleanClick = !multiTouch && e.pointerId === pointerDownId &&
+      isCleanClick(pointerDownPos, { x: e.clientX, y: e.clientY });
+    endPointer(e);
+    pointerDownPos = null;
+    pointerDownId = null;
+    multiTouch = false;
+    if (!cleanClick) return; /* orbit/pan drag or pinch: not a part click */
+    var partKey = pickPartAt(e.clientX, e.clientY);
+    if (partKey) openBriefForPart(partKey);
+  });
+  canvas.addEventListener("pointerleave", function () {
+    hoverPos = null;
+    clearHover();
+  });
+  canvas.addEventListener("pointercancel", function (e) {
+    endPointer(e);
+    pointerDownPos = null;
+    pointerDownId = null;
+    multiTouch = false;
+  });
   function zoom(factor) {
     var len = Math.max(6, Math.min(40, camera.position.length() * factor));
     camera.position.setLength(len);

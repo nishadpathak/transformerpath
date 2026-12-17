@@ -17,6 +17,7 @@
 .meta{margin-top:12px;padding:10px;background:#0f172a;border-radius:6px;font-size:.85rem;line-height:1.45}
 .meta p{margin:4px 0}
 .badge{display:inline-block;padding:2px 6px;border-radius:4px;background:#334155;font-size:.72rem;margin-bottom:6px}
+.tp-3d-tooltip{position:absolute;z-index:5;pointer-events:none;background:rgba(2,6,23,.92);color:#f8fafc;border:1px solid #2563eb;border-radius:6px;padding:5px 9px;font-size:.8rem;font-weight:600;white-space:nowrap}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
 </style>
 <script type="application/ld+json">
@@ -32,7 +33,7 @@
 <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/tools.html">Engineering tools</a> &rsaquo; <span aria-current="page">Parametric 3D Transformer Builder</span></nav>
 <p><strong>Engineering Tool &middot; TransformerPath</strong></p>
 <h1>Parametric 3D Transformer Builder</h1>
-<p><strong>Enter stated rating inputs (MVA, HV/LV kV, cooling code, tap-changer and construction) and the builder draws an illustrative 3D assembly you can orbit, explode and isolate by subsystem (core, windings, tap-changer, bushings, cooling).</strong> Proportions are illustrative, not to scale or a manufacturing drawing, and any input you leave blank stays <em>To confirm</em> rather than being guessed. The prefilled values are an example only &mdash; edit or clear them to match your specification.</p>
+<p><strong>Enter stated rating inputs (MVA, HV/LV kV, cooling code, tap-changer and construction) and the builder draws an illustrative 3D assembly you can orbit, explode and isolate by subsystem (core, windings, tap-changer, bushings, cooling, tank), or hover to identify a part and click any 3D part to open its RFQ Readiness Brief with stated inputs and <em>To confirm</em> items (dragging orbits instead).</strong> Proportions are illustrative, not to scale or a manufacturing drawing, and any input you leave blank stays <em>To confirm</em> rather than being guessed. The prefilled values are an example only &mdash; edit or clear them to match your specification.</p>
 
 <div class="viewer">
   <div id="canvas-wrap"></div>
@@ -95,6 +96,7 @@
       <option value="tapChanger">Tap-Changer</option>
       <option value="bushings">Bushings</option>
       <option value="cooling">Cooling Radiators</option>
+      <option value="tankEnclosure">Tank &amp; Enclosure</option>
     </select>
 
     <button id="rebuildBtn" type="button" style="margin-top:14px">Rebuild 3D Model</button>
