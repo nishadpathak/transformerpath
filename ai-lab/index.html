@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP AI Lab — Transformer Tools &amp; Experiments | TransformerPath</title>
+<meta name="description" content="TransformerPath AI Lab: engineering calculators, spec finder, DGA interpreter, bid evaluator, tender and intel tools. Honest labels: rule-based and evidence-graded, not magic AI.">
+<link rel="canonical" href="https://transformerpath.com/ai-lab/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="TP AI Lab — Transformer Tools &amp; Experiments"><meta property="og:description" content="Calculators, spec finder, DGA, bid evaluation, tenders and intel — with honest method labels."><meta property="og:url" content="https://transformerpath.com/ai-lab/"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=16"><link rel="stylesheet" href="/tp-nav.css?v=16"><link rel="stylesheet" href="/tp-feedback.css?v=16">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0d1b2e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"TP AI Lab","url":"https://transformerpath.com/ai-lab/","publisher":{"@type":"Organization","name":"TransformerPath"},"description":"Engineering calculators, spec finder, DGA interpreter, bid evaluator, tender and intel tools with honest method labels."}</script>
+<style>.lab-wrap{max-width:980px;margin:0 auto;padding:36px 20px 80px}.lab-eyebrow{color:var(--accent);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}.lab-wrap h1{color:var(--ink);font-size:2rem}.lead{color:var(--muted);line-height:1.6}.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}.lab-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}.lab-card h3{margin:.2em 0}.lab-card p{color:var(--muted);line-height:1.55}.lab-tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);border-radius:99px;padding:2px 9px}.lab-note{color:var(--muted);font-size:.88rem;line-height:1.6}.lab-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}.lab-form label{display:block;color:var(--muted);font-size:.85rem}.lab-form input,.lab-form select{width:100%;min-height:44px;margin-top:4px;padding:8px;border-radius:8px}.lab-btn{min-height:44px;padding:10px 18px;border-radius:8px;font-weight:800;cursor:pointer}</style>
+<script src="/consent.js" defer></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="container nav">
+<a href="/index.html" class="logo">Transformer<span class="accent">Path</span></a>
+<nav class="tpnav" aria-label="Primary"><a href="/intel.html">Intel</a><a href="/directory.html">Directory</a><a href="/tenders.html">Tenders</a><a href="/events.html">Events</a><a href="/learn.html">Learn</a><a href="/book/">Book</a><a href="/tools.html">Engineering</a><a href="/ai-lab/" aria-current="page">AI Lab</a><a href="/rfq.html">RFQ</a></nav>
+</div></header>
+<main id="main" class="lab-wrap">
+<p class="lab-eyebrow">TransformerPath · Experiments hub</p>
+<h1>TP AI Lab</h1>
+<p class="lead">Tools that help you size, specify, diagnose and buy transformers — built on TransformerPath data and published engineering methods. <strong>Honest label:</strong> most tools here are deterministic calculators and rule-based interpreters, not generative AI. Where a result uses sourced data, the source and date travel with it; where a value is assumed, it is labelled assumed. Nothing here certifies a design, a factory, or a bid.</p>
+
+<h2>Spec finder <span class="lab-tag">Rule-based routing</span></h2>
+<p class="lead">Describe the unit; we route you to directory search and country listings. A listing is not proof of plant capability — check plant-level MVA/kV evidence and dates on each profile, and distinguish factory evidence from group-wide maximums.</p>
+<form class="lab-form" id="spec-finder">
+<label>Rating (MVA)<input id="sf-mva" type="number" min="0" step="any" placeholder="50"></label>
+<label>Voltage (kV)<input id="sf-kv" type="number" min="0" step="any" placeholder="132"></label>
+<label>Type<select id="sf-type"><option value="">Any</option><option>power transformer</option><option>distribution transformer</option><option>cast resin</option><option>autotransformer</option><option>GSU</option></select></label>
+<label>Country<input id="sf-country" type="text" placeholder="Saudi Arabia"></label>
+<button class="lab-btn" type="submit">Find candidates</button>
+</form>
+<p class="lab-note" id="sf-out" aria-live="polite"></p>
+
+<h2>Experiments</h2>
+<div class="lab-grid">
+<section class="lab-card"><span class="lab-tag">Calculator</span><h3><a href="/calculator.html">Design calculator</a></h3><p>Distribution, power and cast-resin sizing: currents, turns, losses and efficiency from your inputs. Teaching values are labelled; verify against the applicable standard.</p></section>
+<section class="lab-card"><span class="lab-tag">Calculator · in book</span><h3><a href="/book/">Book live calculators</a></h3><p>Six calculators beside the 26-chapter design curriculum: rated current, core area, efficiency, fault level, regulation and loss capitalisation.</p></section>
+<section class="lab-card"><span class="lab-tag">Rule-based interpreter</span><h3><a href="/tools/dga/">DGA oil-test interpreter</a></h3><p>Dissolved-gas ratios interpreted by published rules. A screening aid, not a diagnosis — confirm with the lab and a qualified engineer before acting.</p></section>
+<section class="lab-card"><span class="lab-tag">Decision tool</span><h3><a href="/tools/bid-evaluator/">Quote &amp; bid evaluator</a></h3><p>Compare transformer quotes on price plus your own loss-capitalisation rates, so a cheaper unit with higher losses is priced honestly.</p></section>
+<section class="lab-card"><span class="lab-tag">Planner</span><h3><a href="/tools/order-by-date/">Order-by-date planner</a></h3><p>Work back from the date you need energisation using published lead-time ranges — ranges, not promises; factories confirm slots.</p></section>
+<section class="lab-card"><span class="lab-tag">Estimator</span><h3><a href="/tools/duty-checker/">EU core-duty estimator</a></h3><p>Estimate exposure under the EU incorporated-core safeguard rules from your own inputs; not customs or legal advice.</p></section>
+<section class="lab-card"><span class="lab-tag">Evidence-graded data</span><h3><a href="/tenders.html">Tender board</a></h3><p>Open transformer tenders with buyer, country, deadline and the official notice link. Always confirm status with the issuing authority.</p></section>
+<section class="lab-card"><span class="lab-tag">Evidence-graded data</span><h3><a href="/intel.html">Daily Intel</a></h3><p>Tenders, awards and factory news, evidence-graded with sources and dates, published twice daily. Planned is labelled planned, never operating.</p></section>
+<section class="lab-card"><span class="lab-tag">Interactive</span><h3><a href="/explorer.html">3D construction explorer</a></h3><p>See how a transformer is built, part by part. Illustrative model, not a manufacturing drawing.</p></section>
+<section class="lab-card"><span class="lab-tag">Interactive</span><h3><a href="/grid-lab.html">Grid Lab</a></h3><p>Follow power from generation to load in an interactive 3D journey, with the transformer steps explained.</p></section>
+<section class="lab-card"><span class="lab-tag">Designer</span><h3><a href="/country-designer.html">Country-based designer</a></h3><p>Start a design from country practice and ratings; assumptions are shown so you can challenge them.</p></section>
+<section class="lab-card"><span class="lab-tag">Search</span><h3><a href="/search.html">Site search</a></h3><p>Search companies, tenders, intel, events and learning in one place.</p></section>
+</div>
+
+<h2>How we label methods</h2>
+<ul class="lead">
+<li><strong>Calculator</strong> — arithmetic from your inputs; formulas and assumed defaults are shown.</li>
+<li><strong>Rule-based interpreter</strong> — published thresholds/ratios applied mechanically; not a learned model.</li>
+<li><strong>Evidence-graded data</strong> — sourced records with dates; unknowns stay unknown.</li>
+<li><strong>Interactive</strong> — illustrative models for learning, not engineering drawings.</li>
+</ul>
+<p class="lab-note">TransformerPath is a directory and intelligence platform, not a transformer factory or buyer, and not a certification body. Payment buys visibility or verification labour, never ranking or evidence. For safety-critical or procurement decisions, verify specifications and standards with qualified professionals and primary documents. Suggest an experiment: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
+</main>
+<footer><div class="container"><p class="lab-note"><a href="/about.html">About</a> · <a href="/methodology.html">Methodology</a> · <a href="/pricing.html">Pricing</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></div></footer>
+<script>
+document.getElementById('spec-finder').addEventListener('submit',function(e){e.preventDefault();
+var mva=document.getElementById('sf-mva').value.trim(),kv=document.getElementById('sf-kv').value.trim(),type=document.getElementById('sf-type').value,country=document.getElementById('sf-country').value.trim();
+var q=[mva?mva+' MVA':'',kv?kv+' kV':'',type,country].filter(Boolean).join(' ');
+var out=document.getElementById('sf-out');
+if(!q){out.textContent='Enter at least one of rating, voltage, type or country.';return;}
+var search='/search.html?q='+encodeURIComponent(q);
+var makers='/manufacturers.html'+(country?'?country='+encodeURIComponent(country):'');
+out.innerHTML='Candidates for <strong></strong>: <a href="'+search+'">search the directory</a> · <a href="'+makers+'">manufacturers'+(country?' in '+country.replace(/</g,'&lt;'):'')+'</a>. Check plant-level evidence before shortlisting.';
+out.querySelector('strong').textContent=q;});
+</script>
+</body></html>
