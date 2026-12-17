@@ -77,6 +77,17 @@ check('migration keeps the Saudi Elenex block', block.length > 0);
 check('migration stores 1–4 Nov 2027 for Saudi Elenex', /start: '2027-11-01'/.test(block) && /end: '2027-11-04'/.test(block), block.slice(0, 240));
 check('migration does not write 2–5 November back onto Saudi Elenex', !/2026-11-02/.test(block) && !/2026-11-05/.test(block) && !/2\u20135 November/.test(block));
 
+/* Events + STEP must be a visible homepage section, not buried in the
+ * bottom "Everything in One Place" grid. */
+const eventsSection = home.indexOf('id="upcoming-events"');
+check('homepage has a dedicated Upcoming Events section', eventsSection >= 0 && home.includes('<h2>Upcoming Events</h2>'));
+check('Upcoming Events section sits above Built for Every Role / Everything in One Place',
+  eventsSection >= 0 && eventsSection < home.indexOf('Built for Every Role') && eventsSection < home.indexOf('Everything in One Place'));
+check('STEP promo and next-events card live inside the Upcoming Events section',
+  eventsSection >= 0 && home.indexOf('data-step-promo', eventsSection) > eventsSection &&
+  home.indexOf('id="home-next-events"', eventsSection) > eventsSection &&
+  home.indexOf('id="home-next-events"', eventsSection) < home.indexOf('Built for Every Role'));
+
 const stats = fs.readFileSync('build-site-stats.js', 'utf8');
 check('homepage stamp reads the canonical event record', stats.indexOf("readJson('data/events-canonical.json'") >= 0 && stats.indexOf('homepageEventsHtml') >= 0);
 
