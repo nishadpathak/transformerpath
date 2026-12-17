@@ -75,17 +75,55 @@ assert.strictEqual(lib.stamp('<html></html>', 'index.html'), '<html></html>', 'n
 // blueprint spot checks
 const byFile = Object.fromEntries(lib.HUBS.map(h => [h.file, h]));
 assert.ok(byFile['manufacturers.html'].lead.includes('999 companies across 92 manufacturing countries'));
-assert.ok(byFile['rental-emergency.html'].lead.includes('21 published providers'));
+assert.ok(byFile['rental-emergency.html'].lead.includes('21 companies that rent transformers or mobile substations'));
+assert.ok(byFile['rental-emergency.html'].lead.includes('never assume a spare or rental unit fits a substation bay'));
+assert.ok(byFile['rental-emergency.html'].verify.includes('Electrical and bay compatibility'));
+assert.ok(byFile['rental-emergency.html'].verify.includes('earthing against the target bay'));
+assert.ok(byFile['rental-emergency.html'].verify.includes('not a product certification, equipment endorsement, or formal engineering sign-off'));
+assert.ok(byFile['rental-emergency.html'].standards.includes('repeated road shock'));
+assert.ok(byFile['rental-emergency.html'].standards.includes('transport mass, height, centre of gravity, parts removed for travel'));
+assert.ok(byFile['rental-emergency.html'].standards.includes('keeping any unstated item as To confirm'));
+for (const href of ['/guides/transformer-inquiry/', '/services.html', '/logistics.html', '/manufacturers.html', '/markets.html', '/grids.html', '/data.html', '/learn.html', '/pricing.html', '/rfq.html']) {
+  assert.ok(byFile['rental-emergency.html'].links.some(([h]) => h === href), 'rental -> ' + href);
+}
+assert.ok(!read('rental-emergency.html').slice(read('rental-emergency.html').indexOf('directories-aeo:start'), read('rental-emergency.html').indexOf('directories-aeo:end')).includes('16 Dec 2026'), 'rental census is real 15 Dec, not supplied 16 Dec');
 assert.ok(byFile['buyers.html'].lead.includes('151 countries and 166 grid operators'));
 assert.ok(byFile['components.html'].links.some(([href]) => href === '/power3d.html'), 'components -> 3D');
 assert.ok(byFile['laboratories.html'].links.some(([href]) => href.includes('frequency-response')), 'labs -> FRA');
 assert.ok(byFile['utilities.html'].links.some(([href]) => href === '/grids.html'), 'utilities -> grids');
 
+// supplied Testing Labs / Service & Repair AEO copy (real canonicals
+// laboratories.html/services.html, census 15 Dec — not supplied 16 Dec
+// or /directory/... URLs; refund conditional, not blanket)
+const labs = byFile['laboratories.html'], svc = byFile['services.html'];
+assert.ok(labs.lead.includes("Testing Labs directory helps engineers, utilities, and manufacturers locate laboratories"));
+assert.ok(labs.lead.includes(lib.STATS.laboratories + ' laboratory records'), 'labs count bound');
+assert.ok(labs.verify.includes('do not constitute laboratory accreditation'));
+assert.ok(labs.standards.includes('IEC 60076-1 / IEEE C57.12.90'));
+assert.ok(labs.extra[0][1].includes('mineral oil vs. esters'), 'labs sample rules');
+for (const href of ['/guides/factory-acceptance-tests/', '/power3d.html', '/data.html', '/rfq.html']) {
+  assert.ok(labs.links.some(([h]) => h === href), 'labs links ' + href);
+}
+assert.ok(svc.lead.includes('Service & Repair directory connects utilities, EPCs, and industrial operators'));
+assert.ok(svc.lead.includes(lib.STATS.services + ' service records'), 'services count bound');
+assert.ok(svc.lead.includes('OLTC/bushing/cooling service scope'));
+assert.ok(svc.standards.includes('IEC 60076-7 and IEEE C57.91'));
+assert.ok(svc.extra[0][1].includes('DGA history'), 'service baselines');
+for (const href of ['/manufacturers.html', '/rental-emergency.html', '/components/bushings/', '/components/radiators/', '/data.html', '/rfq.html']) {
+  assert.ok(svc.links.some(([h]) => h === href), 'services links ' + href);
+}
+assert.ok(svc.links.some(([, label]) => label.includes('21 companies')), 'rental count bound');
+for (const f of ['laboratories.html', 'services.html']) {
+  const html = read(f);
+  assert.ok(!html.includes('/directory/testing-labs/') && !html.includes('/directory/service-and-repair/'), f + ' no invented supplied URL');
+  assert.ok(!html.includes('16 Dec 2026'), f + ' no invented supplied date');
+}
+
 // thin filter/search hygiene: search stays noindex,follow
 assert.ok(/name="robots" content="noindex,follow"/.test(read('search.html')), 'search noindex,follow');
 
 // wiring: dist stamp + injector
-assert.ok(read('build-seo-pass.js').includes("require('./lib/directories-aeo')"), 'seo pass requires lib');
+assert.ok(read('build-seo-pass.js').includes('require(' + "'./lib/directories-aeo')"), 'seo pass requires lib');
 assert.ok(read('build-seo-pass.js').includes('directoriesAeo.stamp(source, relOf(file))'), 'seo pass stamps dist');
 assert.ok(fs.existsSync(path.join(root, 'scripts/inject-directories-aeo.js')), 'injector exists');
 assert.ok(read('netlify.toml').includes('node tests/directories-seo-aeo.test.js'), 'gate wired');

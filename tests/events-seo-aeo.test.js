@@ -160,7 +160,7 @@ assert.strictEqual(sitemap.isPastEventPage('events/step-power-transformers/index
 assert.strictEqual(sitemap.rowDecision('events/saudi-smart-grid-2026/index.html', '2026-12-01'), 'omit');
 
 /* Wiring: generators use the AEO layer; gate runs this test */
-assert(read('build-events.js').includes("require('./lib/event-aeo')"), 'build-events wiring');
+assert(read('build-events.js').includes('require(' + "'./lib/event-aeo')"), 'build-events wiring');
 assert(read('build-events.js').includes('eventAeo.seriesBlock'), 'series block wired');
 assert(read('build-events.js').includes('eventAeo.editionLead'), 'edition lead wired');
 assert(read('lib/seo-catalog.js').includes('seriesMetaDescription'), 'seo pass hub meta wired');
