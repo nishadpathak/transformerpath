@@ -46,6 +46,7 @@ const intake = require('./lib/tender-notices');
 const tenderSitemap = require('./lib/tender-sitemap');
 const products = require('./lib/tender-products');
 const savedSearches = require('./lib/tender-saved-searches');
+const seoSchema = require('./lib/seo-schema');
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
@@ -410,6 +411,21 @@ function webpageNode(t, url) {
   if (isOfficialProcurementUrl(t.official_procurement_url)) node.significantLink = t.official_procurement_url;
   return node;
 }
+/* Article schema for the tender record. datePublished is the sourced notice
+ * publication_date only; dateModified is last_verified. Records without a
+ * sourced publication date get no datePublished — the deadline is not a
+ * publication date. */
+function articleNode(t, url) {
+  return seoSchema.articleNode(url, {
+    headline: t.title,
+    description: t.summary || (t.title + ' — ' + (t.country || t.region) + ' procurement opportunity tracked by TransformerPath. Status ' + t.statusLabel + ', transformer scope ' + t.transformer_scope + '. Source-tracked.'),
+    datePublished: t.publication_date,
+    dateModified: t.last_verified,
+    sourceUrl: (t.source_urls || []).filter(Boolean)[0] || '',
+    aboutCountry: t.country || '',
+    articleSection: 'Transformer tenders'
+  });
+}
 function tenderPage(t) {
   const slug = slugify(t.title);
   const url = 'https://transformerpath.com/tenders/' + slug + '/';
@@ -440,7 +456,7 @@ function tenderPage(t) {
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="' + esc(t.title) + ' — Transformer Tender"><meta property="og:url" content="' + url + '">' +
     '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="' + (closed ? 'noindex,follow' : 'index,follow') + '"><meta name="theme-color" content="#0d1b2e">' +
-    jsonLdScript(webpageNode(t, url)) +
+    jsonLdScript(webpageNode(t, url)) + jsonLdScript(Object.assign({ '@context': 'https://schema.org' }, articleNode(t, url))) +
     '<link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg"><link rel="icon" href="../../brand/favicon.ico" sizes="any"><link rel="stylesheet" href="../../style.css?v=13"><style>' +
     '.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 80px}.c-wrap h1{font-size:1.7rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem}.cw-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:var(--muted);margin:8px 0 16px}.cw-meta b{color:var(--text)}table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}.cls-badge{display:inline-block;font-weight:700;font-size:.66rem;letter-spacing:.05em;padding:1px 7px;border-radius:8px;text-transform:uppercase}.cls-CONFIRMED{background:#14351f;color:#4ade80;border:1px solid rgba(74,222,128,.35)}.cls-INFERRED{background:#12283f;color:#60a5fa;border:1px solid rgba(96,165,250,.35)}.cls-UNKNOWN{background:#1d2330;color:#9fb0c4;border:1px solid rgba(159,176,196,.35)}.closed-banner{background:#2a1a13;color:#fb923c;border:1px solid rgba(251,146,60,.45);border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 14px}</style><link rel="stylesheet" href="../../tp-nav.css?v=14">\n</head><body>\n' +
     HEAD + '\n<main class="c-wrap">' +
@@ -582,10 +598,24 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
       };
     })
   };
+  /* Dataset schema: coverage computed from the register itself. Temporal
+   * coverage runs from the earliest sourced publication date to the latest
+   * recorded deadline; no licence or free-download claim is made (the CSV
+   * is paid, the public list is this page). */
+  const pubDays = tenders.map(function (t) { return String(t.publication_date || '').slice(0, 10); }).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort();
+  const deadlineDays = tenders.map(function (t) { return String(t.deadline || '').slice(0, 10); }).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort();
+  const datasetNode = seoSchema.datasetNode('https://transformerpath.com/tenders.html', {
+    name: 'TransformerPath transformer tenders register',
+    description: 'Source-tracked register of ' + tenders.length + ' transformer procurement records (' + openRows.length + ' open) across ' + stats.countries + ' countries, each linked to its official procurement source. Status and transformer scope are derived from the source; restricted bid documents are not republished.',
+    dateModified: updated,
+    temporalCoverage: pubDays.length && deadlineDays.length ? pubDays[0] + '/' + deadlineDays[deadlineDays.length - 1] : '',
+    spatialCoverage: stats.countries + ' countries',
+    variableMeasured: ['tender status', 'buyer', 'country', 'voltage class', 'transformer scope', 'submission deadline', 'official source']
+  });
   const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Transformer Tenders — open bids | TransformerPath</title>' +
     '<meta name="description" content="Open transformer bids sorted by close time, each with a verified official notice link. TransformerPath does not host bid documents. Past closes leave the list.">' +
     '<link rel="canonical" href="https://transformerpath.com/tenders.html"><meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="Transformer Tenders — open bids"><meta property="og:url" content="https://transformerpath.com/tenders.html"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0d1b2e">' +
-    jsonLdScript(listNode) +
+    jsonLdScript(listNode) + (datasetNode ? jsonLdScript(Object.assign({ '@context': 'https://schema.org' }, datasetNode)) : '') +
     '<link rel="icon" type="image/svg+xml" href="brand/favicon.svg"><link rel="icon" href="brand/favicon.ico" sizes="any"><link rel="stylesheet" href="style.css?v=13"><style>' + style + '</style><link rel="stylesheet" href="tp-nav.css?v=14">\n</head><body>\n' + HEAD + '\n<main class="t-wrap">' +
     '<h1>Transformer <span style="color:var(--accent)">Tenders</span></h1>' +
     '<p class="t-disclaimer">Open bids list public metadata and a verified official notice link. TransformerPath does not host bid documents.</p>' +

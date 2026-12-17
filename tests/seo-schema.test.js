@@ -38,9 +38,11 @@ const plain = schema.entryNode('https://transformerpath.com/manufacturers/acme/'
   name: 'Acme Electric', city: 'Menomonee Falls', country: 'USA', website: 'https://www.hubbell.com/acmeelectric/'
 });
 assert(plain['@type'] === 'Organization', 'entry without a street is Organization');
-assert(plain.url === 'https://www.hubbell.com/acmeelectric/', 'official URL kept when sourced');
+assert(plain.url === 'https://transformerpath.com/manufacturers/acme/', 'Organization url is the sourced profile');
+assert(plain.sameAs && plain.sameAs[0] === 'https://www.hubbell.com/acmeelectric/', 'official URL is sameAs when sourced');
+assert(plain.isPartOf && plain.isPartOf['@type'] === 'WebSite' && plain.isPartOf.name === 'TransformerPath', 'profile isPartOf TransformerPath WebSite');
 assert(!plain.address.streetAddress && !plain.aggregateRating && !plain.review, 'no street, rating or review');
-assert(plain.address.addressLocality === 'Menomonee Falls' && plain.address.addressCountry === 'USA', 'city and country only');
+assert(plain.address.addressLocality === 'Menomonee Falls' && plain.address.addressCountry === 'US', 'city and ISO country only');
 
 const local = schema.entryNode('https://transformerpath.com/accessories/example/', {
   name: 'Example Works', street: '1 Mill Road', city: 'Leeds', country: 'United Kingdom'
@@ -51,10 +53,10 @@ const orgStreet = schema.entryNode('https://transformerpath.com/manufacturers/pr
   name: 'Prolec GE', street: 'Blvd. Carlos Salinas de Gortari km. 9.25', city: 'Apodaca', country: 'Mexico', asOrganization: true
 });
 assert(orgStreet['@type'] === 'Organization' && !orgStreet.address.streetAddress, 'Organization JSON-LD omits streetAddress');
-assert(orgStreet.address.addressLocality === 'Apodaca' && orgStreet.address.addressCountry === 'Mexico', 'Organization JSON-LD keeps city and country');
+assert(orgStreet.address.addressLocality === 'Apodaca' && orgStreet.address.addressCountry === 'MX', 'Organization JSON-LD keeps city and ISO country');
 
 const noSite = schema.entryNode('https://transformerpath.com/manufacturers/x/', { name: 'No Site Co', country: 'India' });
-assert(!noSite.url, 'missing website is omitted rather than replaced with the profile URL');
+assert(noSite.url === 'https://transformerpath.com/manufacturers/x/' && !noSite.sameAs, 'profile URL kept, missing website omitted from sameAs');
 
 const seriesHub = schema.eventNode('https://transformerpath.com/events/ep-shanghai/', {
   name: 'EP Shanghai', description: 'Editions of EP Shanghai.', seriesHub: true, status: 'MONITORING', start: '', city: '', country: ''
@@ -398,7 +400,7 @@ const prolec = catalog.draft('manufacturers/prolec-ge/index.html', '<h1>Prolec G
 const prolecOrg = prolec.nodes.find(function (n) { return n['@type'] === 'Organization' && n.name === 'Prolec GE'; });
 assert(prolecOrg && prolecOrg.parentOrganization && prolecOrg.parentOrganization.name === 'GE Vernova', 'Prolec GE parentOrganization is GE Vernova');
 assert(prolecOrg && prolecOrg['@type'] === 'Organization' && prolecOrg.address && !prolecOrg.address.streetAddress, 'sourced street is omitted from Organization JSON-LD');
-assert(prolecOrg.address.addressCountry === 'Mexico' && /Apodaca/.test(prolecOrg.address.addressLocality || ''), 'Prolec Organization keeps city and country');
+assert(prolecOrg.address.addressCountry === 'MX' && /Apodaca/.test(prolecOrg.address.addressLocality || ''), 'Prolec Organization keeps city and country');
 assert(!prolecOrg.logo, 'no logo is invented when the company has none');
 
 const usa = catalog.draft('manufacturers/usa.html', '<h1>USA</h1>', seoCat);

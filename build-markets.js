@@ -48,6 +48,7 @@ function indiaSupplierIdentity() {
 }
 const { facilityBadge } = require('./lib/provenance-badge');
 const comtrade = require('./lib/comtrade-hs8504');
+const seoSchema = require('./lib/seo-schema');
 function slugify(s) { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/&/g, 'and').replace(/['’´]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
 
 function gccConfirmedIso() {
@@ -741,8 +742,21 @@ function marketPage(m) {
   const painBlock = (m.slug === 'usa' ? painNotes.act45xHtml() + painNotes.baajaHtml() : '') +
     (m.slug === 'china' ? painNotes.chinaQuoteHtml() : '');
   const url = 'https://transformerpath.com/markets/' + m.slug + '/';
+  /* CollectionPage for the country market: about is the stated country,
+   * items are the manufacturer profiles listed on this page (first 14, as
+   * rendered), each linking to its sourced profile. */
+  const collectionNode = seoSchema.collectionPageNode(url, {
+    name: pageTitle,
+    description: pageDescription,
+    aboutCountry: m.name,
+    items: mk.slice(0, 14).map(function (x) {
+      const slug = csl(x.name);
+      return slug ? { name: x.name, url: 'https://transformerpath.com/manufacturers/' + slug + '/' } : null;
+    }).filter(Boolean)
+  });
   const schema = '<script type="application/ld+json">' + JSON.stringify(faqSchema) + '</script>' +
-    '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: pageTitle, url: url, description: pageDescription }) + '</script>';
+    '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: pageTitle, url: url, description: pageDescription }) + '</script>' +
+    (collectionNode ? '<script type="application/ld+json">' + JSON.stringify(Object.assign({ '@context': 'https://schema.org' }, collectionNode)) + '</script>' : '');
   const mkCount = mk.length;
 
   const facs = factoriesFor(m);
