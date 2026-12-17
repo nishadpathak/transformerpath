@@ -31,10 +31,10 @@ function relOf(file) {
   return path.relative(DIST, file).split(path.sep).join('/');
 }
 
-function relatedHtml(links) {
+function relatedHtml(links, heading) {
   if (!links || !links.length) return '';
   return '<section data-tp-seo="related" aria-label="Related pages" class="container" style="margin-top:28px;padding-bottom:32px">' +
-    '<h2>Related on TransformerPath</h2><ul>' +
+     '<h2>' + html.esc(heading || 'Related on TransformerPath') + '</h2><ul>' +
     links.map(function (l) {
       return '<li><a href="' + html.esc(l.href) + '">' + html.esc(l.text) + '</a></li>';
     }).join('') + '</ul></section>';
@@ -68,7 +68,7 @@ function applyOne(file, item, fontFiles, cache) {
   source = html.setGraph(source, schema.graph(nodes));
   source = html.syncWebPageDescription(source, item.description);
   source = html.ensureCrumbs(source, item.crumbs);
-  source = html.setRelated(source, relatedHtml(item.related));
+  source = html.setRelated(source, relatedHtml(item.related, item.relatedHeading));
   source = cwv.apply(source, relOf(file), DIST, cache, fontFiles);
   fs.writeFileSync(file, source);
 }
