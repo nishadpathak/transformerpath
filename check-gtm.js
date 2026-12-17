@@ -4,7 +4,7 @@
  * PURPOSE
  *   Guarantee that every applicable public page loads the SAME canonical
  *   Google tag EXACTLY ONCE. The production tag is GA4 (Google tag / gtag),
- *   id G-98Q0V62L72, loaded via analytics.js. There is NO GTM container
+ *   ids G-SKPXXSB89T (readable hello@ property) + G-98Q0V62L72 (legacy), loaded via analytics.js. There is NO GTM container
  *   (no GTM-XXXXXX) in the codebase. This gate:
  *     - FAILS on any served page missing the canonical GA4 id (MISSING_TAG)
  *     - FAILS on any served page with the canonical id twice (DUPLICATE_TAG)
@@ -24,7 +24,7 @@ const fs = require('fs');
 const path = require('path');
 
 // The canonical production tag.
-const GA4_ID = 'G-98Q0V62L72';
+const GA4_IDS = ['G-SKPXXSB89T', 'G-98Q0V62L72'];
 const ANALYTICS_SCRIPT = 'analytics.js';
 // Current analytics.js version to enforce consistency (matches config.json).
 let CFG = {};
@@ -64,7 +64,7 @@ for (const f of files) {
   const canonical = (s.match(/<script[^>]*src="[^"]*analytics\.js[^"]*"/g) || []).length;
   // Any inline GA4-style id (G-XXXXXXXXXX) that is not the canonical one is a
   // WRONG_CONTAINER (a page hard-coding a different measurement id).
-  const otherIds = (s.match(/G-[A-Z0-9]{8,12}/g) || []).filter(function (x) { return x !== GA4_ID; });
+  const otherIds = (s.match(/G-[A-Z0-9]{8,12}/g) || []).filter(function (x) { return GA4_IDS.indexOf(x) === -1; });
   const gtmIds = (s.match(/GTM-[A-Z0-9]+/g) || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
   // analytics.js version.
   const vMatch = s.match(/analytics\.js\?v=(\d+)/);

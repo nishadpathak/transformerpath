@@ -1,7 +1,7 @@
 # TransformerPath analytics (GA4)
 
 Measurement is consent-gated and production-only. `analytics.js` loads GA4
-(`G-98Q0V62L72`) only on the canonical `transformerpath.com` host and only
+(`G-SKPXXSB89T and legacy G-98Q0V62L72`) only on the canonical `transformerpath.com` host and only
 after the visitor accepts cookies (`localStorage['tp-cookie-consent'] ===
 'accepted'`, set by `consent.js`). This is basic consent mode: before
 acceptance the Google tag is not loaded at all, so there are no consent-mode
