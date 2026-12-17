@@ -128,6 +128,9 @@ function scanText(rel, text) {
 
 function scanFile(file) {
   const rel = relOf(file);
+  /* Base64-encoded brand binaries: random substrings are not text; the
+   * decoded binary is scanned in dist like any other image. */
+  if (/\.b64$/i.test(rel)) return;
   /* Filenames are public URLs once published; the name must not be in one. */
   if (nameRe.test(rel)) { nameRe.lastIndex = 0; problems.push(rel + ' owner name in filename'); }
   nameRe.lastIndex = 0;

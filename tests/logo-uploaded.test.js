@@ -1,14 +1,10 @@
 const fs=require('fs');const assert=require('assert');
 for(const f of ['_partials/header.html','_partials/header-standalone.html','_partials/footer.html','index.html']){
   const s=fs.readFileSync(f,'utf8');
-  assert(s.includes('brand/logo-mark.svg'),f+' uses uploaded logo');
+  assert(s.includes('brand/logo-mark.png'),f+' uses uploaded logo');
   assert(!s.includes('<svg class="logo-mark"'),f+' old svg logo gone');
 }
-// SVG wrappers embed the uploaded logo PNG as data URI (text-pushable);
-// binary icon set is regenerated from brand/logo-source.jpg when a
-// binary-capable push route is available.
-for(const f of ['brand/logo-mark.svg','brand/favicon.svg']){
-  const s=fs.readFileSync(f,'utf8');
-  assert(s.length>5000 && s.includes('data:image/png;base64,'),f+' embeds uploaded logo');
-}
+for(const f of ['brand/logo-mark.png','brand/logo-1024.png','brand/social-profile-1080.png','brand/favicon-32.png','brand/apple-touch-icon.png','brand/icon-512.png','brand/icon-maskable-512.png','brand/og-image.png','brand/favicon.ico','brand/favicon.svg'])
+  assert(fs.statSync(f).size>500,f+' exists');
+assert(fs.readFileSync('brand/favicon.svg','utf8').includes('data:image/png'));
 console.log('logo-uploaded ok');
