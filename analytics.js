@@ -2,7 +2,11 @@
    Only an existing configured provider receives events. Never put form data,
    private query parameters, or an unverified purchase into telemetry. */
 var PLAUSIBLE_DOMAIN = "";
-var GA4_ID = "G-98Q0V62L72";       // Google Analytics 4 — set (leave "" to disable)
+// Dual-tag: new hello@ property first (the one Nishad can read), legacy
+// property second so its history keeps collecting if access is restored.
+// Sending only to the legacy ID left the readable property at zero visitors.
+var GA4_IDS = ["G-SKPXXSB89T", "G-98Q0V62L72"];
+var GA4_ID = GA4_IDS[0];
 var ADS_AW_ID = "";                // Google Ads conversion ID, e.g. "AW-123456789" (optional)
 var LINKEDIN_INSIGHT_ID = "";      // LinkedIn Insight Tag partner ID (optional)
 var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional)
@@ -32,7 +36,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   }
 
   var pageDimensionsSent = false;
-  var disabledKey = 'ga-disable-' + GA4_ID;
+  var disabledKeys = GA4_IDS.map(function (id) { return 'ga-disable-' + id; });
 
   function cleanPath(path) {
     path = path || '/';
@@ -58,7 +62,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
 
   function startGa4() {
     if (!GA4_ID || !PROD_HOST || !consentOk()) return;
-    window[disabledKey] = false;
+    disabledKeys.forEach(function (k) { window[k] = false; });
     if (provider === 'ga4' || document.querySelector('script[data-tp-ga4]')) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
@@ -76,7 +80,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
       var value = q.get(pair[0]) || '';
       if (/^[a-z][a-z0-9_ -]{0,79}$/i.test(value) && !/\d{6}/.test(value)) config[pair[1]] = value;
     });
-    window.gtag('config', GA4_ID, config);
+    GA4_IDS.forEach(function (id) { window.gtag('config', id, config); });
     var g = document.createElement('script');
     g.async = true;
     g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
@@ -86,7 +90,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   }
 
   function syncConsent() {
-    if (GA4_ID) window[disabledKey] = !PROD_HOST || !consentOk();
+    disabledKeys.forEach(function (k) { window[k] = !PROD_HOST || !consentOk(); });
     if (PLAUSIBLE_DOMAIN) {
       if (!PROD_HOST || !consentOk() || provider) return;
       var s = document.createElement('script');
