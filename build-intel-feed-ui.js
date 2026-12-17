@@ -104,8 +104,8 @@ function parseItemDate(src) {
   m = s.match(/\b(20\d{2})\b/);
   if (m) {
     const yr = Number(m[1]);
-    const d = new Date(Date.UTC(yr, 11, 31));
-    return { iso: m[1] + '-12-31', label: m[1], precision: 'year', dateObj: d };
+    const d = new Date(Date.UTC(yr, 0, 1));
+    return { iso: m[1] + '-01-01', label: m[1], precision: 'year', dateObj: d };
   }
   return { iso: null, label: '', precision: 'unknown', dateObj: null };
 }
