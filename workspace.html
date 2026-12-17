@@ -670,6 +670,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var urlErr = authErrorFromUrl();
     if (urlErr) setMsg(urlErr, false);
     whenSignedIn(TP.user);
+    if (TP.authProviders) TP.authProviders().then(function (providers) {
+      if (!providers.google) show(google, false);
+    });
   }).catch(function () { showSetup(); });
 });
 </script>
