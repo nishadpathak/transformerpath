@@ -20,6 +20,12 @@ const latamHub = require('./lib/latam-hub');
 const latamHubLocales = Object.fromEntries(Object.entries(latamHub.FILES).map(([lang, file]) => [file, lang]));
 const latamHubAlternates = Object.fromEntries(Object.entries({ ...latamHub.PATHS, 'x-default': latamHub.ROOT }).map(([lang, page]) => [lang, schema.ORIGIN + page]));
 
+// This reviewed set is intentionally limited to the eight translated homepages.
+const homePaths = { en: '/', ar: '/ar/', de: '/de/', es: '/es/', fr: '/fr/', hi: '/hi/', 'pt-BR': '/pt-br/', tr: '/tr/' };
+const homeLocales = Object.fromEntries(Object.entries(homePaths).map(([lang, route]) => [route.slice(1) + 'index.html', lang]));
+const homeAlternates = Object.fromEntries(Object.entries({ ...homePaths, 'x-default': '/' }).map(([lang, route]) => [lang, schema.ORIGIN + route]));
+const checkedHomeLocales = new Set();
+
 const DIST = process.argv[2] || 'dist';
 const problems = [];
 
@@ -118,13 +124,17 @@ files.forEach(function (file) {
   const lang = (source.match(/<html[^>]*\blang=["']([^"']+)["']/i) || [])[1] || 'en';
   const stepLang = rel === stepLocale.ES_FILE ? 'es' : (rel === stepLocale.EN_FILE ? 'en' : '');
   if (stepLang && lang !== stepLang) fail(rel + ': expected html lang=' + stepLang);
+  const homeLang = homeLocales[rel];
+  if (homeLang && (lang !== homeLang || noindex || !/<main\b/i.test(source))) {
+    fail(rel + ': homepage translation must have its correct language, visible content and be indexable');
+  }
   const hubLang = latamHubLocales[rel];
   if (hubLang && lang !== hubLang) fail(rel + ': expected html lang=' + hubLang);
   const companyLocale = companyLocales.forRel(rel);
   if (companyLocale && lang !== companyLocales.localeForRel(rel)) {
     fail(rel + ': wrong HTML language for company profile');
   }
-  if (!stepLang && !hubLang && !companyLocale && lang && lang.toLowerCase().indexOf('en') !== 0) {
+  if (!homeLang && !stepLang && !hubLang && !companyLocale && lang && lang.toLowerCase().indexOf('en') !== 0) {
     fail(rel + ': non-English page outside the reviewed translation map');
   }
 
@@ -184,7 +194,16 @@ files.forEach(function (file) {
   const alternateLinks = (source.match(/<link\b[^>]*>/gi) || []).filter(function (tag) {
     return /\brel=["']alternate["']/i.test(tag) && /\bhreflang\s*=/i.test(tag);
   });
-  if (stepLang && !noindex) {
+  if (homeLang && !noindex) {
+    checkedHomeLocales.add(rel);
+    const links = Object.entries(homeAlternates);
+    if (alternateLinks.length !== links.length || links.some(function ([language, url]) {
+      return alternateLinks.filter(function (tag) {
+        return (tag.match(/\bhreflang=["']([^"']+)["']/i) || [])[1] === language &&
+          (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === url;
+      }).length !== 1;
+    })) fail(rel + ': incorrect or non-reciprocal homepage language links');
+  } else if (stepLang && !noindex) {
     stepPages.add(rel);
     const expected = Object.keys(stepLocale.LANGUAGES);
     if (alternateLinks.length !== expected.length || expected.some(function (l) {
@@ -469,6 +488,7 @@ files.forEach(function (file) {
   if (!inbound[pub]) fail(rel + ': orphan page (no internal link)');
 });
 
+if (Object.keys(homeLocales).some(rel => !checkedHomeLocales.has(rel))) fail('Homepage language set is incomplete');
 if (stepPages.size && stepPages.size !== 2) fail('STEP language pair is incomplete');
 companyLocales.allPairs().forEach(function (p) {
   if (!checkedCompanyLocales.has(p.rel) || !checkedCompanyLocales.has(p.native)) {

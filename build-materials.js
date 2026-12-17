@@ -9,7 +9,7 @@
  *   delay_type / confidence / notes
  *
  * HONESTY (absolute rules):
- *   - Copper and aluminium use the LME 3-month official ring settlement as a
+ *   - Copper and aluminium retain a historical LME reference with an unverified quote basis, not a
  *     latest REFERENCE (verified, sourced, dated). Never labelled "live" —
  *     they are reference prices with an observation date and delay.
  *   - CRGO / electrical steel has NO public daily index and prices legitimately
@@ -57,51 +57,51 @@ const LME = 'https://www.lme.com/en/market-data/lme-reference-prices/lme-officia
 const rows = [
   {
     material: 'Copper', grade: 'Cu-ETP / windings', market: 'LME', country: 'Global', region: 'Global',
-    price: 14170, currency: 'USD', unit: 'USD / t', price_basis: '3-month official ring settlement (reference)', basis: '3-month official ring settlement (reference)',
+    price: 14170, currency: 'USD', unit: 'USD / t', price_basis: 'Historical LME reference; exact quote basis unverified', basis: 'Historical LME reference; exact quote basis unverified',
     observation_date: '2026-08-20', source: 'LME official price', source_url: LME,
     retrieved_at: '2026-08-26', delay_type: 'REFERENCE', confidence: 'MEDIUM',
-    notes: 'LME 3-month official ring settlement as a latest reference. Varies by day; verify against the LME official price before commercial use. Not a live feed.',
+    notes: 'Historical LME reference; exact quotation basis unverified. Not a live feed.',
   },
   {
     material: 'Aluminium', grade: 'Al conductor / foil', market: 'LME', country: 'Global', region: 'Global',
-    price: 3182, currency: 'USD', unit: 'USD / t', price_basis: '3-month official ring settlement (reference)', basis: '3-month official ring settlement (reference)',
+    price: 3182, currency: 'USD', unit: 'USD / t', price_basis: 'Historical LME reference; exact quote basis unverified', basis: 'Historical LME reference; exact quote basis unverified',
     observation_date: '2026-08-20', source: 'LME official price', source_url: LME,
     retrieved_at: '2026-08-26', delay_type: 'REFERENCE', confidence: 'MEDIUM',
-    notes: 'LME 3-month official ring settlement as a latest reference. Varies by day; verify against the LME official price before commercial use. Not a live feed.',
+    notes: 'Historical LME reference; exact quotation basis unverified. Not a live feed.',
   },
   {
     material: 'CRGO / grain-oriented electrical steel', grade: 'GRADE NOT SPECIFIED', market: 'Various', country: '', region: '',
     price: null, currency: 'USD', unit: 'USD / MT', price_basis: 'NOT VERIFIED', basis: 'NOT VERIFIED',
     observation_date: null, source: 'No established public reference', source_url: '',
-    retrieved_at: TODAY, delay_type: 'HISTORICAL', confidence: 'LIMITED',
+    retrieved_at: null, delay_type: 'HISTORICAL', confidence: 'LIMITED',
     notes: 'There is no single global CRGO exchange price. Price varies by market, grade (M-3/M-4/M-OH etc.), loss class, conventional vs Hi-B, domain refinement, thickness, width, coil/slit form, volume, commercial basis, tariffs, freight and delivery basis. No grade-, thickness- and basis-specific verified figure is available here, so no concrete number is shown. Unknown > incorrect.',
   },
   {
     material: 'Transformer oil (mineral)', grade: 'GRADE NOT SPECIFIED', market: 'Various', country: '', region: '',
     price: null, currency: 'USD', unit: 'USD / t', price_basis: 'NOT VERIFIED', basis: 'NOT VERIFIED',
     observation_date: null, source: 'No established public reference', source_url: '',
-    retrieved_at: TODAY, delay_type: 'HISTORICAL', confidence: 'LIMITED',
+    retrieved_at: null, delay_type: 'HISTORICAL', confidence: 'LIMITED',
     notes: 'No public daily index for mineral transformer oil; price is negotiated. Shown as unavailable rather than invented.',
   },
   {
     material: 'Natural ester', grade: 'GRADE NOT SPECIFIED', market: 'Various', country: '', region: '',
     price: null, currency: 'USD', unit: 'USD / t', price_basis: 'NOT VERIFIED', basis: 'NOT VERIFIED',
     observation_date: null, source: 'No established public reference', source_url: '',
-    retrieved_at: TODAY, delay_type: 'HISTORICAL', confidence: 'LIMITED',
+    retrieved_at: null, delay_type: 'HISTORICAL', confidence: 'LIMITED',
     notes: 'No public daily index for natural ester; price is negotiated and runs at a premium over mineral oil. Shown as unavailable rather than invented.',
   },
   {
     material: 'Pressboard / laminated pressboard', grade: 'GRADE NOT SPECIFIED', market: 'Various', country: '', region: '',
     price: null, currency: 'USD', unit: 'USD / kg', price_basis: 'NOT VERIFIED', basis: 'NOT VERIFIED',
     observation_date: null, source: 'No established public reference', source_url: '',
-    retrieved_at: TODAY, delay_type: 'HISTORICAL', confidence: 'LIMITED',
+    retrieved_at: null, delay_type: 'HISTORICAL', confidence: 'LIMITED',
     notes: 'No public daily index for transformer pressboard; price is negotiated by grade and thickness. Shown as unavailable rather than invented.',
   },
   {
     material: 'Tank steel', grade: 'GRADE NOT SPECIFIED', market: 'Various', country: '', region: '',
     price: null, currency: 'USD', unit: 'USD / t', price_basis: 'NOT VERIFIED', basis: 'NOT VERIFIED',
     observation_date: null, source: 'No established public reference', source_url: '',
-    retrieved_at: TODAY, delay_type: 'HISTORICAL', confidence: 'LIMITED',
+    retrieved_at: null, delay_type: 'HISTORICAL', confidence: 'LIMITED',
     notes: 'Mild steel plate for tanks; price is a general steel-market input, not a transformer-specific public index. Shown as unavailable rather than invented.',
   },
 ];
@@ -117,10 +117,10 @@ rows.forEach((r) => {
   r.age_class = fsStatus;
   // Public badge for aged priced refs: HISTORICAL (not STALE) + Observed date.
   r.freshness_status = (aged && r.price != null) ? 'HISTORICAL' : fsStatus;
-  r.presentation = (r.price == null || aged) ? 'Historical market reference' : 'Market reference';
+  r.presentation = r.price == null ? 'Unavailable' : (aged ? 'Historical market reference' : 'Market reference');
   if (aged && r.price != null && r.observation_date) {
-    r.notes = 'Historical market reference. Prices as of ' + r.observation_date +
-      ', updated when a new LME official settlement is recorded. Not a live feed. Independent of Intel/build clocks. Verify against LME before commercial use.';
+    r.notes = 'Historical market reference; exact quotation basis unverified. Prices as of ' + r.observation_date +
+      ', updated when a new reference is verified. Not a live feed. Independent of Intel/build clocks. Verify against LME before commercial use.';
   }
 });
 
@@ -129,8 +129,8 @@ const out = {
   generated: new Date().toISOString(),
   updated: TODAY,
   currency: 'USD',
-  honesty_note: 'Copper and aluminium are the LME 3-month official ring settlement as latest REFERENCE (dated, sourced, not a live feed). Aged observations are labelled Historical market reference with an Observed date — never a live feed. CRGO, oil, ester, pressboard and tank steel have no established public daily index and are shown as unavailable/GRADE NOT SPECIFIED rather than invented. Unknown > incorrect. Commodity freshness is independent of Intel freshness, census freshness, and build freshness.',
-  freshness_scale: 'CURRENT_REFERENCE (observed within ~1 week) | AGING (verified, older) | STALE (verified, substantially older; public label becomes Historical market reference) | HISTORICAL (aged reference or no verified public figure). Computed from observation_date; a reference is never presented as "live".',
+  honesty_note: 'Copper and aluminium are the dated LME market references (exact quotation basis unverified, not a live feed). Aged observations are labelled Historical market reference with an Observed date — never a live feed. CRGO, oil, ester, pressboard and tank steel have no established public daily index and are shown as unavailable/GRADE NOT SPECIFIED rather than invented. Unknown > incorrect. Commodity freshness is independent of Intel freshness, census freshness, and build freshness.',
+  freshness_scale: 'CURRENT_REFERENCE (observed within ~1 week) | AGING (verified, older) | STALE (verified, substantially older; public label becomes Historical market reference) | HISTORICAL (aged observed figure; legacy data label may also cover missing values). UNAVAILABLE means no verified observation. Computed from observation_date; a reference is never presented as "live".',
   materials: rows,
   // Backward-compatible row for the homepage / intel ticker (material-latest.js).
   latest_rows: rows.map((r) => {

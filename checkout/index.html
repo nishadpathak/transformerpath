@@ -123,7 +123,7 @@
 <section class="hero" style="padding:50px 0 28px">
   <div class="container">
     <h1 id="checkout-title" style="font-size:2.1rem">Checkout</h1>
-    <p id="checkout-price">Confirm the plan, then continue to payment.</p>
+    <p id="checkout-price" role="status">Checking plan details and price…</p>
     <p id="checkout-includes" hidden></p>
   </div>
 </section>
@@ -133,12 +133,12 @@
       <h2>Before you pay</h2>
       <ul>
         <li><b>What you get.</b> The self-serve product named on this page: course access, a CSV file, a report, or a directory listing. The plan name and what it includes appear here before you continue.</li>
-        <li><b>One-time payment.</b> Learning, Engineering Pro, Engineering Team, CSV files, reports, and Verified Manufacturer are a single payment with no automatic renewal. A price labelled per month or per year keeps that cadence, and it is shown before you continue.</li>
+        <li><b>Billing.</b> Learning, Engineering Pro, Engineering Team, CSV files, reports, and Verified Manufacturer are one-time payments with no automatic renewal. For other products, check the billing frequency shown for the selected product before continuing.</li>
         <li><b>Receipt and invoice.</b> Stripe emails a receipt to the address on this checkout as soon as payment succeeds. That receipt is your invoice.</li>
       </ul>
-      <p><b>Refunds.</b> Plans are single payments with <strong>no auto-renewal</strong>. You may request a refund within <strong>14 days</strong> of purchase if the learning material was not substantially accessed — details are in <a href="/terms.html">Terms — Refunds &amp; cancellation</a>. Contact <a href="mailto:hello@transformerpath.com?subject=Refund%20request">hello@transformerpath.com</a> or use the refund CTA on <a href="/about.html">About</a>.</p>
+      <p><b>Refunds.</b> For a Learning or Engineering plan, you may request a refund within <strong>14 days</strong> of purchase if the learning material was not substantially accessed. See <a href="/terms.html">Terms — Refunds &amp; cancellation</a> for details. Contact <a href="mailto:hello@transformerpath.com?subject=Refund%20request">hello@transformerpath.com</a> or use the refund CTA on <a href="/about.html">About</a>.</p>
     </aside>
-    <form id="checkout-gate" method="POST" action="/.netlify/functions/checkout-continue">
+    <form id="checkout-gate" method="POST" action="/.netlify/functions/checkout-continue" hidden>
       <input type="hidden" name="product" id="f-product" value="">
       <input type="hidden" name="slug" id="f-slug" value="">
       <input type="hidden" name="event" id="f-event" value="">
@@ -169,10 +169,11 @@
           </select>
           <span class="tp-checkout-help">The section this sponsorship covers, so this payment is attached to the right section.</span>
         </label>
-        <button class="btn btn-amber" id="checkout-submit" type="submit">Continue to payment</button>
+        <button class="btn btn-amber" id="checkout-submit" type="submit" disabled>Continue to payment</button>
       </div>
       <p id="checkout-status" style="color:var(--muted);font-size:.9rem;margin:8px 0 0">Your email is attached to this Stripe checkout. It is not saved as a TransformerPath lead until this step stores it. Cancel on the card page returns to TransformerPath pricing. A listing checkout returns to the TransformerPath page you opened it from. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
     </form>
+    <p id="checkout-retry" hidden><button type="button" id="checkout-retry-button" class="btn btn-outline">Retry loading plan details</button></p>
     <p id="exhibitor-checkout-notice" hidden><a href="/sponsor.html#featured-exhibitor">Ask about Featured Exhibitor →</a></p>
     <p style="margin:18px 0 0"><a href="/pricing.html">Back to pricing</a></p>
     <noscript><p>Turn on JavaScript so this page can name the plan and open payment. Email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p></noscript>
@@ -230,6 +231,8 @@
   var prefilled = q.get('prefilled_email') || '';
   if (!from && document.referrer) from = document.referrer;
   var form = document.getElementById('checkout-gate');
+  var retry = document.getElementById('checkout-retry');
+  document.getElementById('checkout-retry-button').addEventListener('click', function () { location.reload(); });
   if (product.trim() === 'featured_exhibitor') {
     document.getElementById('checkout-title').textContent = 'Featured Exhibitor';
     document.getElementById('checkout-price').textContent = 'Planned. Checkout is not open. If you already paid, use the sponsor form to submit your details.';
@@ -299,17 +302,34 @@
       }
     }
     showAttributionField(plan.attribution || '');
+    form.hidden = false;
     if (submitButton) {
       submitButton.disabled = false;
       if (plan.label) submitButton.textContent = 'Continue — ' + plan.label;
     }
   }
-  fetch('/data/checkout-plans.json', { credentials: 'same-origin' }).then(function (r) {
-    return r.ok ? r.json() : {};
+  function planDataUnavailable() {
+    closeCheckout('Checkout temporarily unavailable', 'We could not verify the plan and its price. No payment started. Retry this page, or go back to pricing.');
+    retry.hidden = false;
+  }
+  var plansController = new AbortController();
+  var plansTimeout = setTimeout(function () { plansController.abort(); }, 10000);
+  fetch('/data/checkout-plans.json', { credentials: 'same-origin', signal: plansController.signal }).then(function (r) {
+    if (!r.ok) throw new Error('Plan details unavailable');
+    return r.json();
   }).then(function (doc) {
-    var plan = doc && doc.plans && doc.plans[product];
-    if (!plan) {
+    if (!doc || !doc.plans || typeof doc.plans !== 'object' || Array.isArray(doc.plans)) {
+      planDataUnavailable();
+      return null;
+    }
+    if (!Object.prototype.hasOwnProperty.call(doc.plans, product)) {
       closeCheckout('Checkout', 'This link does not name a plan. Open pricing and choose one.');
+      return null;
+    }
+    var plan = doc.plans[product];
+    if (!plan || typeof plan.label !== 'string' || !plan.label.trim()
+      || typeof plan.priceLabel !== 'string' || !plan.priceLabel.trim() || typeof plan.gated !== 'boolean') {
+      planDataUnavailable();
       return null;
     }
     if (plan.paused) {
@@ -325,7 +345,7 @@
       return null;
     }
     /* Jobs / RFQ / Supplier Pro: ask the flag function, fail closed. */
-    return fetch('/.netlify/functions/commerce-flags', { headers: { accept: 'application/json' } })
+    return fetch('/.netlify/functions/commerce-flags', { headers: { accept: 'application/json' }, signal: plansController.signal })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (flags) {
         if (flags && flags.jobs_rfq_payments === true) openCheckout(plan);
@@ -334,11 +354,8 @@
       .catch(function () {
         closeCheckout(plan.label, 'Checkout is not open yet — coming soon. Email hello@transformerpath.com to register interest.');
       });
-  }).catch(function () {
-    /* Plan data unreachable: leave the generic form to the server,
-     * which enforces the gate and attribution on every POST. */
-    checkoutOpen = true;
-    if (submitButton) submitButton.disabled = false;
+  }).catch(planDataUnavailable).finally(function () {
+    clearTimeout(plansTimeout);
   });
   form.addEventListener('submit', function (ev) {
     if (ev && ev.preventDefault) ev.preventDefault();

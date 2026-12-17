@@ -22,6 +22,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { ALIASES, norm } = require('./lib/company-aliases');
 const { materializeSupplierCatalogue } = require('./lib/supplier-catalogue-overlay');
 
 // The production build starts its census generators here. Apply the compact
@@ -74,7 +75,8 @@ const inventory = Object.keys(groups).map(function (url) {
   // Canonical brand label: prefer the shortest / cleanest site name, else the URL.
   const names = sites.map(function (s) { return s.name; });
   const brand = names.slice().sort(function (a, b) { return a.length - b.length; })[0] || url;
-  const brandSlug = slugify(brand);
+  const alias = ALIASES[norm(brand)];
+  const brandSlug = alias && alias.preserveFacilitySlug ? alias.slug : slugify(brand);
   const deep = deepByName[brand.toLowerCase().trim()] || deepByName[brandSlug];
 
   sites.forEach(function (s, idx) {

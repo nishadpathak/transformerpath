@@ -20,6 +20,8 @@ const SKIP_DIR = new Set([
   'transformerpath', 'transformerpath-site', 'archive', '_private', '_docs', 'tests'
 ]);
 const SKIP_FILE = new Set(['404.html', 'offline.html', 'admin.html', 'fo-verify.html']);
+const BOOK_PLACEHOLDER_PAGES = new Set(require('./data/course-book-map.json').volumes
+  .filter(v => v.st === 'coming').map(v => 'books/volume-' + v.n + '/index.html'));
 const ICLOUD = / \d+\.[^/]+$/;
 
 function shouldSkipFile(name) {
@@ -89,7 +91,7 @@ function writeSitemap() {
   let groupSkips = 0;
   rows.sort(function (a, b) { return a.loc.localeCompare(b.loc); }).forEach(function (r) {
     if (seen.has(r.loc)) return;
-    if (r.loc.indexOf('/transformerpath/') !== -1) return;
+    if (r.loc.indexOf('/transformerpath/') !== -1 || BOOK_PLACEHOLDER_PAGES.has(r.rel)) return;
     seen.add(r.loc);
     if (redirected.has(publicPath(r.rel))) {
       redirectSkips++;

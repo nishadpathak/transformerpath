@@ -16,7 +16,7 @@ const materials = fs.readFileSync('materials.html', 'utf8');
 const loader = fs.readFileSync('material-latest.js', 'utf8');
 const intel = fs.readFileSync('intel.html', 'utf8');
 const NOTE = 'prices as of ';
-const CADENCE = 'updated when a new LME official settlement is recorded';
+const CADENCE = 'updated when a new reference is verified';
 
 console.log('=== PRICE AS-OF NOTE ===');
 ['copper', 'aluminium'].forEach(function (id) {

@@ -30,6 +30,11 @@ near(calc.coreAreaCm2(12.83,50,1.65),350.3,0.1);
 near(calc.faultKa(1.6,0.4,6),38.49,0.01);
 near(calc.maxEffLoad(1.8,16),0.3354,0.001);
 near(calc.efficiency(1600,0.9,1.8,16,1),98.78,0.01);
+assert.equal(calc.efficiency(1600,0.9,1.8,16,0),0);
+for(const args of [[1600,0.9,1.8,16,-1],[1600,0.9,1.8,16,1.01],[1600,1.01,1.8,16,1],[1600,0.9,-1,16,1],[0,0.9,1.8,16,1],[1600,0.9,0,0,0],[1600,0.9,1.8,16,NaN]])assert(Number.isNaN(calc.efficiency(...args)));
+assert.equal(calc.maxEffLoad(16,4),2);
+assert(Number.isNaN(calc.maxEffLoad(16,0)));
+
 for(const id of['calc-current-out','calc-core-out','calc-eff-out','calc-fault-out','calc-reg-out','calc-toc-out','bk-search','bk-notes'])assert(book.includes(id),id);
 assert.strictEqual((book.match(/data-bookmark=/g)||[]).length,26,'bookmark per chapter');
 for(const t of['Design projects','Project A','Project B','Project C','See it move','prefers-reduced-motion','101'])assert(book.includes(t),t);

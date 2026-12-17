@@ -3,8 +3,10 @@
    exported for Node tests; browser wiring is progressive enhancement. */
 function ratedCurrentA(kva,kv){return kva/(Math.sqrt(3)*kv);}
 function coreAreaCm2(et,f,b){return et/(4.44*f*b)*10000;}
-function efficiency(sKva,pf,p0Kw,pkKw,load){var out=sKva*load*pf;var loss=p0Kw+pkKw*load*load;return out/(out+loss)*100;}
-function maxEffLoad(p0Kw,pkKw){return Math.sqrt(p0Kw/pkKw);}
+function efficiency(sKva,pf,p0Kw,pkKw,load){if(![sKva,pf,p0Kw,pkKw,load].every(Number.isFinite)||sKva<=0||pf<=0||pf>1||p0Kw<0||pkKw<0||load<0||load>1)return NaN;
+ var out=sKva*load*pf,loss=p0Kw+pkKw*load*load,total=out+loss;
+ return Number.isFinite(total)&&total>0?out/total*100:NaN;}
+function maxEffLoad(p0Kw,pkKw){return Number.isFinite(p0Kw)&&Number.isFinite(pkKw)&&p0Kw>0&&pkKw>0?Math.sqrt(p0Kw/pkKw):NaN;}
 function faultKa(mva,kv,ukPct){return mva/(Math.sqrt(3)*kv*(ukPct/100));}
 function regulationPct(rPct,xPct,pf,load){var sin=Math.sqrt(Math.max(0,1-pf*pf));return load*(rPct*pf+xPct*sin);}
 function evaluatedCost(p0Kw,pkKw,aPerKw,bPerKw){return aPerKw*p0Kw+bPerKw*pkKw;}
@@ -16,7 +18,12 @@ if(typeof document!=='undefined'){
  function paint(){
   if($('calc-current-out'))$('calc-current-out').textContent=fmt(ratedCurrentA(num('calc-kva'),num('calc-kv')),0)+' A';
   if($('calc-core-out'))$('calc-core-out').textContent=fmt(coreAreaCm2(num('calc-et'),num('calc-f'),num('calc-b')),0)+' cm² net core';
-  if($('calc-eff-out')){var l=num('calc-load')/100;$('calc-eff-out').textContent=fmt(efficiency(num('calc-s'),num('calc-pf'),num('calc-p0'),num('calc-pk'),l),2)+'% at '+fmt(l*100,0)+'% load · best at '+fmt(maxEffLoad(num('calc-p0'),num('calc-pk'))*100,0)+'% load';}
+  if($('calc-eff-out')){
+   var l=num('calc-load')/100,p0=num('calc-p0'),pk=num('calc-pk');
+   var eta=efficiency(num('calc-s'),num('calc-pf'),p0,pk,l),best=maxEffLoad(p0,pk);
+   var bestText=!Number.isFinite(best)?'no unique best load shown for these losses':best>1?'theoretical optimum above this model’s 0–100% range; not an overload rating':'best at '+fmt(best*100,0)+'% load';
+   $('calc-eff-out').textContent=Number.isFinite(eta)?fmt(eta,2)+'% at '+fmt(l*100,1)+'% load · '+bestText:'No result. Enter positive kVA, power factor above 0 and at most 1, nonnegative losses and 0–100% load. At zero load, a positive no-load loss is required.';
+  }
   if($('calc-fault-out'))$('calc-fault-out').textContent=fmt(faultKa(num('calc-mva'),num('calc-fkv'),num('calc-uk')),1)+' kA (transformer alone, stiff source assumed)';
   if($('calc-reg-out'))$('calc-reg-out').textContent='≈ '+fmt(regulationPct(num('calc-r'),num('calc-x'),num('calc-rpf'),num('calc-rload')/100),2)+'% (first-order, lagging pf)';
   if($('calc-toc-out'))$('calc-toc-out').textContent='$'+fmt(evaluatedCost(num('calc-tp0'),num('calc-tpk'),num('calc-a'),num('calc-b')),0)+' evaluated loss cost (your A/B values)';

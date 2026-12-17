@@ -582,6 +582,24 @@ posts.sort(function (a, b) {
   return String(a.headline).localeCompare(String(b.headline));
 });
 
+// Keep the first established fragment; reserve original IDs before adding suffixes.
+const usedPostIds = new Set(posts.map(p => p.id));
+const seenPostIds = new Set();
+for (const post of posts) {
+  if (!seenPostIds.has(post.id)) {
+    seenPostIds.add(post.id);
+    continue;
+  }
+  const originalId = post.id;
+  const suffix = require('node:crypto').createHash('sha256')
+    .update(String(post.url || '') + '\n' + String(post.headline || '')).digest('hex').slice(0, 12);
+  let candidate = originalId + '-' + suffix;
+  let counter = 2;
+  while (usedPostIds.has(candidate)) candidate = originalId + '-' + suffix + '-' + counter++;
+  post.id = candidate;
+  usedPostIds.add(candidate);
+}
+
 let latestIso = null;
 let latestLabel = null;
 const todayIso = new Date().toISOString().slice(0, 10);

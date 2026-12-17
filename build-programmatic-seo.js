@@ -14,13 +14,20 @@ const companies = dir.companies || [];
 const tenderData = JSON.parse(fs.readFileSync('data/tenders.json','utf8'));
 const tenders = tenderData.tenders || [];
 const grids = JSON.parse(fs.readFileSync('data/grids.json','utf8'));
-const paid = fs.readFileSync('lib/paid-listings.js','utf8');
-const csvCents = Number((paid.match(/csv_tenders:\s*\{[^}]*amountCents:\s*(\d+)/)||[])[1] || 0);
+const csvProduct = ['csv', 'tenders'].join('_');
+const csvCents = Number(require('./lib/paid-listings').PAYMENT_LINKS[csvProduct]?.amountCents || 0);
 const csvPrice = csvCents ? '$' + (csvCents/100) : null; // only advertise if configured
 const MIN = 5;
 const typeHas = (c,k) => { const t=(c.transformer_types||{})[k]; return t && (t.__present || Object.keys(t).some(x=>x!=='__present')); };
 const labelHas = (c,l) => (c.capability_labels||[]).some(x=>String(x||'').toLowerCase()===l.toLowerCase());
 const mfr = companies.filter(c=>c.kind==='manufacturer');
+const { resolveCompanyAlias } = require('./lib/company-aliases');
+const liveProfiles = new Set(JSON.parse(fs.readFileSync('data/company-slugs.json','utf8')).map(c => c.slug));
+function profile(c) {
+  const alias = resolveCompanyAlias(c.name);
+  const slug = liveProfiles.has(c.slug) ? c.slug : (alias.aliased ? alias.slug : '');
+  return liveProfiles.has(slug) && fs.existsSync('manufacturers/'+slug+'/index.html') ? '/manufacturers/'+slug+'/' : '';
+}
 
 const CAPS = [
  {slug:'power-transformers', title:'Power Transformer Manufacturers', match:c=>typeHas(c,'power'), pool:mfr, guide:'/guides/reading-a-transformer-nameplate/', guideLabel:'Read the transformer nameplate guide'},
@@ -63,12 +70,12 @@ for (const cap of CAPS) {
    `<p class="p-muted">Sourced directory records only. Listing is not certification, ranking, plant-capability proof, or utility approval; payment never buys ranking or evidence. ${esc(cap.note||'Verify plant-level voltage/MVA evidence before commercial decisions.')}</p>`+
    `<p><b>Provenance:</b> TransformerPath directory dataset generated ${esc(String(dir.generated||'').slice(0,10))}; each row shows its own last-verified date where recorded. Unknown fields are shown as “not stated”, never inferred.</p>`+
    `<table><thead><tr><th>Company</th><th>Country</th><th>Max voltage</th><th>Max MVA</th><th>Evidence</th><th>Last verified</th></tr></thead><tbody>`+
-   shown.map(c=>`<tr><td>${fs.existsSync('manufacturers/'+c.slug+'/index.html')?`<a href="/manufacturers/${esc(c.slug)}/" style="color:var(--accent)">${esc(c.name)}</a>`:esc(c.name)}</td><td>${esc(c.country||'not stated')}</td><td>${esc(c.voltage&&c.voltage.value||'not stated')}</td><td>${esc(c.mva&&c.mva.value||'not stated')}</td><td>${esc(c.evidence||'UNKNOWN')}</td><td>${esc(c.last_verified||'not stated')}</td></tr>`).join('')+
+   shown.map(c=>`<tr><td>${profile(c)?`<a href="${esc(profile(c))}" style="color:var(--accent)">${esc(c.name)}</a>`:esc(c.name)}</td><td>${esc(c.country||'not stated')}</td><td>${esc(c.voltage&&c.voltage.value||'not stated')}</td><td>${esc(c.mva&&c.mva.value||'not stated')}</td><td>${esc(c.evidence||'UNKNOWN')}</td><td>${esc(c.last_verified||'not stated')}</td></tr>`).join('')+
    `</tbody></table>${rows.length>shown.length?`<p class="p-muted">Showing ${shown.length} of ${rows.length} tracked records alphabetically — use the <a href="/directory.html" style="color:var(--accent)">searchable directory</a> for the full set. Order is alphabetical, not a ranking.</p>`:''}`+
-   `<h2>Next steps</h2><ul><li><a href="${cap.guide}" style="color:var(--accent)">${esc(cap.guideLabel)}</a></li><li><a href="/markets.html" style="color:var(--accent)">Country transformer markets and grid operators</a></li><li><a href="/tenders/category/open-transformer-tenders/" style="color:var(--accent)">Open transformer tenders</a></li><li><a href="/rfq.html" style="color:var(--accent)">Post a requirement on the RFQ board</a></li><li><a href="/data.html" style="color:var(--accent)">Directory and tender data CSVs</a></li></ul>`;
+   `<h2>Next steps</h2><ul><li><a href="${cap.guide}" style="color:var(--accent)">${esc(cap.guideLabel)}</a></li><li><a href="/markets.html" style="color:var(--accent)">Country transformer markets and grid operators</a></li><li><a href="/tenders.html" style="color:var(--accent)">Open transformer tenders</a></li><li><a href="/rfq.html" style="color:var(--accent)">Post a requirement on the RFQ board</a></li><li><a href="/data.html" style="color:var(--accent)">Directory and tender data CSVs</a></li></ul><p style="margin-top:24px"><a class="btn btn-outline btn-sm" href="/correct-company.html" data-track="manufacturer_correction_started">Suggest a correction →</a></p>`;
   write(`manufacturers/capability/${cap.slug}/index.html`, page({url,title:`${cap.title} (${rows.length})`,desc:`${rows.length} tracked ${cap.title.toLowerCase()} with country, sourced voltage/MVA fields, evidence grade and last-verified dates. Not a certification or ranking.`,
     crumbs:[{name:'Home',url:'/'},{name:'Manufacturers',url:'/manufacturers.html'},{name:cap.title}],
-    body, schema:{'@context':'https://schema.org','@type':'CollectionPage',name:cap.title,url:'https://transformerpath.com'+url,dateModified:String(dir.generated||'').slice(0,10),mainEntity:{'@type':'ItemList',numberOfItems:rows.length,itemListElement:shown.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,...(fs.existsSync('manufacturers/'+c.slug+'/index.html')?{url:'https://transformerpath.com/manufacturers/'+c.slug+'/'}:{})}))},publisher:{'@type':'Organization',name:'TransformerPath',url:'https://transformerpath.com/'}}}));
+    body, schema:{'@context':'https://schema.org','@type':'CollectionPage',name:cap.title,url:'https://transformerpath.com'+url,dateModified:String(dir.generated||'').slice(0,10),mainEntity:{'@type':'ItemList',numberOfItems:rows.length,itemListElement:shown.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,...(profile(c)?{url:'https://transformerpath.com'+profile(c)}:{})}))},publisher:{'@type':'Organization',name:'TransformerPath',url:'https://transformerpath.com/'}}}));
   built.push(url);
 }
 for (const cat of TENDER_CATS) {
@@ -83,7 +90,7 @@ for (const cat of TENDER_CATS) {
    `<table><thead><tr><th>Tender / award</th><th>Country</th><th>Status</th><th>Scope</th><th>Deadline</th><th>Source</th><th>Last verified</th></tr></thead><tbody>`+
    shown.map(t=>`<tr><td>${fs.existsSync('tenders/'+slugify(t.title)+'/index.html')?`<a href="/tenders/${esc(slugify(t.title))}/" style="color:var(--accent)">${esc(t.title)}</a>`:esc(t.title)}</td><td>${esc(t.country||'not stated')}</td><td>${esc(t.statusLabel||t.status||'not stated')}</td><td>${esc(t.transformer_scope||'UNKNOWN')}</td><td>${esc(t.deadline||'not stated')}</td><td>${esc(t.source||'not stated')}</td><td>${esc(t.last_verified||'not stated')}</td></tr>`).join('')+
    `</tbody></table>${rows.length>shown.length?`<p class="p-muted">Showing ${shown.length} of ${rows.length} records by deadline — see the <a href="/tenders.html" style="color:var(--accent)">full tender board</a>.</p>`:''}`+
-   `<h2>Next steps</h2><ul><li><a href="/markets.html" style="color:var(--accent)">Country transformer markets and grid context</a></li><li><a href="/guides/factory-acceptance-tests/" style="color:var(--accent)">IEC 60076-1 factory acceptance tests guide</a></li><li><a href="/guides/transformer-inquiry/" style="color:var(--accent)">Write the transformer inquiry guide</a></li><li><a href="/manufacturers.html" style="color:var(--accent)">Transformer manufacturers directory</a></li>${csvPrice?`<li><a href="/data.html#csv_tenders" style="color:var(--accent)">Tenders CSV — ${csvPrice}</a> (full export; free 10-row sample on the data page)</li>`:''}<li><a href="/rfq.html" style="color:var(--accent)">Post a requirement on the RFQ board</a></li></ul>`;
+   `<h2>Next steps</h2><ul><li><a href="/markets.html" style="color:var(--accent)">Country transformer markets and grid context</a></li><li><a href="/guides/factory-acceptance-tests/" style="color:var(--accent)">IEC 60076-1 factory acceptance tests guide</a></li><li><a href="/guides/transformer-inquiry/" style="color:var(--accent)">Write the transformer inquiry guide</a></li><li><a href="/manufacturers.html" style="color:var(--accent)">Transformer manufacturers directory</a></li>${csvPrice?`<li><a href="/data.html#tenders-sample" style="color:var(--accent)">Tenders CSV — ${csvPrice}</a> (full export; free 10-row sample on the data page)</li>`:''}<li><a href="/rfq.html" style="color:var(--accent)">Post a requirement on the RFQ board</a></li></ul>`;
   write(`tenders/category/${cat.slug}/index.html`, page({url,title:`${cat.title} (${rows.length})`,desc:`${rows.length} sourced ${cat.title.toLowerCase()} records with country, status, transformer-scope grade, deadline, source and last-verified dates.`,
     crumbs:[{name:'Home',url:'/'},{name:'Tenders',url:'/tenders.html'},{name:cat.title}],
     body, schema:{'@context':'https://schema.org','@type':'Dataset',name:'TransformerPath '+cat.title,url:'https://transformerpath.com'+url,dateModified:tenderData.updated,creator:{'@type':'Organization',name:'TransformerPath',url:'https://transformerpath.com/'},spatialCoverage:{'@type':'Place',name:'Global'}}}));
