@@ -744,7 +744,7 @@
         return '<div style="padding:9px 12px;border-bottom:1px solid var(--border);font-size:.9rem"><a href="manufacturers/'+esc(m.slug)+'/" style="color:var(--accent);font-weight:700">'+esc(m.name)+'</a> <span style="color:var(--muted);font-size:.8rem">'+esc(m.country||'')+mva+kv+'</span>'+kindHtml+'<div style="font-size:.8rem;color:var(--muted);margin-top:2px">'+(m.reasons||[]).map(esc).join(' · ')+'</div></div>';
       }).join('');
       try {
-        if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', {});
+        if(window.TP_EVENT) window.TP_EVENT('rfq_submitted', { has_kv_mva: !!(request && (request.rating || request.voltage)), component_or_type: (request && request.category) || '', entry_source: 'rfq' });
       } catch(_telemetryError) {}
       result.innerHTML=html; result.style.display='block';
     }
