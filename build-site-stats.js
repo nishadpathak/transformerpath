@@ -232,7 +232,7 @@ try {
    drops when an event's start day passes). site-stats.js overwrites these at
    runtime; keep the static digits in lockstep at build. Intel Pro is in this
    list so its project, tender and award fallbacks cannot stay on an old count. */
-const STAT_HTML = ['index.html', 'directory.html', 'pricing.html', 'intel.html', 'intel-pro.html', 'tenders.html', 'awards.html'];
+const STAT_HTML = ['index.html', 'directory.html', 'pricing.html', 'intel.html', 'intel-pro.html', 'tenders.html', 'awards.html', 'workspace-hub/index.html'];
 const stampAsOf = require('./lib/data-as-of').stampHtml;
 let htmlPatched = 0;
 for (let i = 0; i < STAT_HTML.length; i++) {

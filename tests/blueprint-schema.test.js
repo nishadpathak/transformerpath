@@ -103,11 +103,22 @@ const pillars = ['index.html', 'power3d.html', 'calculator.html', 'learn.html', 
   'components.html', 'manufacturers.html', 'markets/colombia/index.html',
   'guides/factory-acceptance-tests/index.html', 'events/step-power-transformers-2027/index.html',
   'tenders.html', 'intel.html'];
+const siteStats = JSON.parse(read('data/site-stats.json'));
 pillars.forEach(p => {
   const s = read(p);
   assert(/rfq\.html/.test(s), p + ' links RFQ Board');
   assert(/guides\//.test(s), p + ' links guides');
-  assert(!/272 tenders|17 open tenders/.test(s), p + ' stale tender count');
+  /* Tender counts are build-regenerated from the register and may grow
+   * past the supplied stale figures (272 tracked / 17 open at the time);
+   * what must never appear is a count that disagrees with site-stats. */
+  for (const m of s.matchAll(/(\d+) open tenders/g)) {
+    assert.strictEqual(Number(m[1]), siteStats.openTenders,
+      p + ' open-tender count matches site-stats');
+  }
+  for (const m of s.matchAll(/(\d+) tenders tracked/g)) {
+    assert.strictEqual(Number(m[1]), siteStats.tenders,
+      p + ' tender count matches site-stats');
+  }
   assert(!/14-day refund policy/.test(s), p + ' blanket refund wording');
   assert(!/href="https:\/\/transformerpath\.com\/(pricing|learn|3d)"/.test(s), p + ' invented route');
 });

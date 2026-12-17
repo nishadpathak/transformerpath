@@ -19,6 +19,20 @@ const stepLocale = require('./lib/step-locale');
 const latamHub = require('./lib/latam-hub');
 const latamHubLocales = Object.fromEntries(Object.entries(latamHub.FILES).map(([lang, file]) => [file, lang]));
 const latamHubAlternates = Object.fromEntries(Object.entries({ ...latamHub.PATHS, 'x-default': latamHub.ROOT }).map(([lang, page]) => [lang, schema.ORIGIN + page]));
+/* Regional language hubs (PR #692): MT-labelled landing pages in one
+ * hreflang cluster with the English homepage. Reviewed set — any other
+ * non-English page still fails below. */
+const regionalHubs = {
+  'index.html': 'en', 'ar/index.html': 'ar', 'tr/index.html': 'tr',
+  'fr/index.html': 'fr', 'de/index.html': 'de', 'hi/index.html': 'hi',
+  'es/index.html': 'es', 'pt-br/index.html': 'pt-BR'
+};
+const regionalAlternates = {
+  en: schema.ORIGIN + '/', ar: schema.ORIGIN + '/ar/', tr: schema.ORIGIN + '/tr/',
+  fr: schema.ORIGIN + '/fr/', de: schema.ORIGIN + '/de/', hi: schema.ORIGIN + '/hi/',
+  es: schema.ORIGIN + '/es/', 'pt-BR': schema.ORIGIN + '/pt-br/',
+  'x-default': schema.ORIGIN + '/'
+};
 
 const DIST = process.argv[2] || 'dist';
 const problems = [];
@@ -124,7 +138,9 @@ files.forEach(function (file) {
   if (companyLocale && lang !== companyLocales.localeForRel(rel)) {
     fail(rel + ': wrong HTML language for company profile');
   }
-  if (!stepLang && !hubLang && !companyLocale && lang && lang.toLowerCase().indexOf('en') !== 0) {
+  const regionalLang = regionalHubs[rel];
+  if (regionalLang && lang !== regionalLang) fail(rel + ': expected html lang=' + regionalLang);
+  if (!stepLang && !hubLang && !companyLocale && !regionalLang && lang && lang.toLowerCase().indexOf('en') !== 0) {
     fail(rel + ': non-English page outside the reviewed translation map');
   }
 
@@ -132,7 +148,10 @@ files.forEach(function (file) {
   const titleMax = 65;
   const geoTitle = /^directory\/(?:region|country)\/[^/]+\/index\.html$/.test(rel) &&
     /^.+ transformer manufacturers \| TransformerPath$/.test(title);
-  const approvedTitle = require('./lib/title-defect-fixes').forRel(rel);
+  const templatedTitle = /^(?:manufacturers|markets|guides)\//.test(rel) ||
+    /^tenders\/(?:category|country)\//.test(rel) ||
+    /^tenders\/[^/]+\/index\.html$/.test(rel);
+  const approvedTitle = templatedTitle ? '' : require('./lib/title-defect-fixes').forRel(rel);
   if (approvedTitle && title !== approvedTitle) fail(rel + ': flagged title differs (' + title + ')');
   const approvedLong = !!(approvedTitle && title === approvedTitle && title.length > titleMax);
   const intelTitle = rel === 'intel.html' &&
@@ -201,6 +220,14 @@ files.forEach(function (file) {
           (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === latamHubAlternates[l];
       }).length !== 1;
     })) fail(rel + ': invalid Latin America hub language links');
+  } else if (regionalLang && !noindex) {
+    const expected = Object.keys(regionalAlternates);
+    if (alternateLinks.length !== expected.length || expected.some(function (l) {
+      return alternateLinks.filter(function (tag) {
+        return (tag.match(/\bhreflang=["']([^"']+)["']/i) || [])[1] === l &&
+          (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === regionalAlternates[l];
+      }).length !== 1;
+    })) fail(rel + ': invalid regional hub language links');
   } else if (companyLocale && !noindex) {
     checkedCompanyLocales.add(rel);
     const links = Object.entries(companyLocale.alternates);

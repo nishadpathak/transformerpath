@@ -11,13 +11,13 @@ function price(key) {
   return row.amountCents / 100;
 }
 // Counts match site-stats, dated, no stale figures
-assert(html.includes(stats.manufacturers + ' manufacturers'));
-assert(html.includes(stats.manufacturingCountries + ' manufacturing countries'));
-assert(html.includes(stats.tenders + ' tracked tenders'));
-assert(html.includes(stats.awards + ' awards'));
-assert(html.includes(stats.countries + ' national grids'));
-assert(html.includes(stats.upcomingEvents + ' upcoming events'));
-assert(html.includes('15 Dec 2026'), 'stats date shown');
+assert(html.includes('data-stat="manufacturers">' + stats.manufacturers + '</span> manufacturers'));
+assert(html.includes('data-stat="manufacturingCountries">' + stats.manufacturingCountries + '</span> manufacturing countries'));
+assert(html.includes('data-stat="tenders">' + stats.tenders + '</span> tracked tenders'));
+assert(html.includes('data-stat="awards">' + stats.awards + '</span> awards'));
+assert(html.includes('data-stat="countries">' + stats.countries + '</span> national grids'));
+assert(html.includes('data-stat="upcomingEvents">' + stats.upcomingEvents + '</span> upcoming events'));
+assert(html.includes('data-stat="updated" datetime="' + stats.updated + '">' + stats.updated + '</time>'), 'stats date shown and bound');
 assert(!/\b272\b/.test(html), 'no stale 272');
 // Prices match payment config
 assert(html.includes('Tenders CSV — $' + price('csv_tenders')));
