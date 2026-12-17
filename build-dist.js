@@ -79,6 +79,7 @@ const FILES_FROM_MIXED_DIRS = [
   'lib/order-by-date.js',
   'lib/google-workspace.js',     // Google sign-in/export helpers; least-privilege scopes
   'lib/rfq-readiness.js',        // inquiry/RFQ readiness rules; unstated stays To confirm
+  'lib/ai-3d-engineering.js',    // AI+3D subsystem checklists/prompts/handoff; To confirm, never guessed
   'lib/tender-tracker.js',        // tender tracker ingestion/dedupe/classification/QA rules       // order planner: published lead times only
   'lib/commissioning-jobs.js',  // HV/MV board filter; payment does not publish a row
   'lib/learning-catalog.js',    // Skills Passport and engineer-track progress catalog

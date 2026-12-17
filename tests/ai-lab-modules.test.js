@@ -22,11 +22,11 @@ for(const t of[
 'data-disclaimer="tender"','data-disclaimer="inquiry"','data-disclaimer="diagnostics"','data-disclaimer="supplier"',
 'href="/methodology.html">Methodology</a>','href="/about.html">About &amp; editorial</a>','href="/rfq.html">RFQ Board</a>','href="/pricing.html">Pricing Plans</a>'])
   assert(lab.includes(t),'disclaimer copy/link: '+t.slice(0,60));
-assert.strictEqual((lab.match(/class="lab-card-footer"/g)||[]).length,4,'one footer per module card');
+assert.strictEqual((lab.match(/class="lab-card-footer"/g)||[]).length,5,'one footer per module card (incl. AI+3D workflow)');
 for(const f of['methodology.html','about.html','rfq.html','pricing.html'])
   assert(fs.existsSync(path.join(root,f)),'disclaimer link target exists '+f);
-// 4 modules + 12 starter prompt chips (3 per module)
-for(const id of['tender-classifier','inquiry-drafter','diagnostic-qa','shortlist-matcher','data-chips="tender"','data-chips="inquiry"','data-chips="qa"','data-chips="match"'])
+// 4 interactive modules + AI+3D workflow module + 12 starter prompt chips (3 per interactive module)
+for(const id of['tender-classifier','inquiry-drafter','diagnostic-qa','shortlist-matcher','ai-3d-engineering','data-chips="tender"','data-chips="inquiry"','data-chips="qa"','data-chips="match"'])
   assert(lab.includes(id),id);
 const chips=[...lab.matchAll(/^\w+:\[\[/gm)];assert.strictEqual(chips.length,4,'4 chip groups');
 assert.strictEqual((lab.match(/\['[A-Z0-9]/g)||[]).length>=12,true,'12 starter prompts');
