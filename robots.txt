@@ -12,4 +12,89 @@ Disallow: /claim-listing/
 Disallow: /data/download
 Disallow: /data/csv-pay-plans.json
 
+# AI answer engines: public pages may be crawled and cited with source link
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
+User-agent: Diffbot
+Allow: /
+Disallow: /admin/
+Disallow: /claim-listing/
+Disallow: /data/download
+
 Sitemap: https://transformerpath.com/sitemap.xml
