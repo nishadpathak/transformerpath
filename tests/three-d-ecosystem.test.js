@@ -140,6 +140,31 @@ for (const marker of ['data-rfq-banner', 'data-rfq-chips', 'data-rfq-guides', 'd
 const noted = modal.buildBrief({ rating: '63', notes: 'Bay 2 replacement' }, '2026-12-17');
 assert(noted.text.includes('Notes: Bay 2 replacement'), 'notes carried into brief');
 
+
+/* End-to-end package readiness tiers (gaps only; rest already built) */
+const t2 = modal.evaluateRfqReadiness('tapChanger', { ratedMVA: 63, hvKV: 132, coolingMode: 'ONAF' });
+assert.strictEqual(t2.tier, 2, 'missing LV/standards is Tier 2');
+assert.deepStrictEqual(t2.missingCore, ['lvKV', 'standardsBasis'], 'Tier 2 missing core named');
+assert(t2.banner.includes('Incomplete Spec'), 'Tier 2 banner');
+assert.strictEqual(t2.links.pricing, '/pricing.html', 'real pricing route, not supplied /pricing');
+const t1 = modal.evaluateRfqReadiness('core', { ratedMVA: 63, hvKV: 132, lvKV: 33, standardsBasis: 'IEC' });
+assert.strictEqual(t1.tier, 1, 'core stated is Tier 1 ready to draft');
+assert(t1.banner.includes('Draft Ready'), 'Tier 1 banner');
+assert(t1.toConfirm.includes('coreLossSpec'), 'Tier 1 open items stay To confirm');
+const t3 = modal.evaluateRfqReadiness('windings', { ratedMVA: 63, hvKV: 132, lvKV: 33, standardsBasis: 'IEC', notes: 'paralleling with existing unit' });
+assert.strictEqual(t3.tier, 3, 'paralleling without vector/impedance is Tier 3 even with core stated');
+assert(t3.flags.some((f) => /vector group and impedance/.test(f)), 'Tier 3 paralleling flag');
+const t3dga = modal.evaluateRfqReadiness('insulationOil', { hvKV: 132, standardsBasis: 'IEC', diagnostic: true });
+assert.strictEqual(t3dga.tier, 3, 'diagnostic without baseline is Tier 3');
+assert.strictEqual(modal.evaluateRfqReadiness('unknownPart', {}), null, 'readiness unknown part not guessed as core');
+const tierBrief = modal.buildBrief({ rating: '63' }, '2026-12-17', t2);
+assert(tierBrief.text.includes('Readiness: Tier 2'), 'tier carried into copied brief');
+assert(modalSrc.includes('evaluateRfqReadiness(currentRoutes.partKey'), 'modal banner wired to tier evaluation');
+/* Supplied package errors not copied anywhere in the modal */
+for (const bad of ['272 tenders', '14-day refund policy', "'/pricing'"]) {
+  assert(!modalSrc.includes(bad), 'supplied error not copied: ' + bad);
+}
+
 /* Gate wiring */
 assert(read('netlify.toml').includes('node tests/three-d-ecosystem.test.js'), 'gate wires ecosystem test');
 
