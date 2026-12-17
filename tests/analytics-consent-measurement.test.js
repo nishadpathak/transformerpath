@@ -73,14 +73,15 @@ site.form('newsletter_signup');
 site.context.TP_EVENT('rfq_submitted', { category: 'Power', email: 'a@example.com', value: '123-456-7890', manufacturer: 'wrong@example.com', client_reference_id: 'secret' });
 site.context.TP_EVENT('verified_purchase', { value: 499 });
 const events = site.entries().filter(row => row[0] === 'event');
-assert.deepEqual(Array.from(events, row => row[1]), ['pricing_view', 'rfq_submit_attempt', 'supplier_claim_submit_attempt', 'newsletter_submit_attempt', 'rfq_submitted']);
-assert.deepEqual(JSON.parse(JSON.stringify(events[4][2])), { category: 'Power' });
+assert.deepEqual(Array.from(events, row => row[1]), ['pricing_view', 'pricing_page_viewed', 'rfq_submit_attempt', 'supplier_claim_submit_attempt', 'newsletter_submit_attempt', 'rfq_submitted']);
+assert.deepEqual(JSON.parse(JSON.stringify(events[5][2])), { category: 'Power', page_type: 'pricing', user_role: 'unknown' });
 site.context.TP_EVENT('affiliate_click', { sub_id: 'event_wetex_hotel', placement: 'hotel' });
 site.context.TP_EVENT('rfq_submitted', { sub_id: 'event_wetex_hotel', placement: 'hotel' });
 site.context.TP_EVENT('affiliate_click', { sub_id: 'event_visitor123456_hotel', placement: 'unknown' });
 const affiliate = site.entries().filter(row => row[0] === 'event').slice(-3);
 assert.deepEqual(JSON.parse(JSON.stringify(affiliate.map(row => row[2]))), [
-  { sub_id: 'event_wetex_hotel', placement: 'hotel' }, {}, {}
+  { sub_id: 'event_wetex_hotel', placement: 'hotel', page_type: 'pricing', user_role: 'unknown' },
+  { page_type: 'pricing', user_role: 'unknown' }, { page_type: 'pricing', user_role: 'unknown' }
 ]);
 site.context.TP_EVENT('affiliate_click', {
   sub_id: 'for_manufacturers_postiz',

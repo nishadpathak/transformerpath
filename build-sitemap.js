@@ -68,7 +68,31 @@ function publicPath(rel) {
   return '/' + rel;
 }
 
+/* Past event editions stay reachable from their series hub but leave the
+ * sitemap: only active/upcoming editions and series hubs are submitted.
+ * The end date comes from the canonical register, never the page title. */
+const pastEventSlugsCache = {};
+function pastEventSlugs(today) {
+  const day = today || require('./lib/event-display').dubaiToday();
+  if (pastEventSlugsCache[day]) return pastEventSlugsCache[day];
+  const out = new Set();
+  try {
+    const canon = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'events-canonical.json'), 'utf8'));
+    (canon.canonical_editions || []).forEach(function (ev) {
+      const end = ev && (ev.end || ev.e);
+      if (ev && ev.id && /^\d{4}-\d{2}-\d{2}$/.test(String(end || '')) && end < day) out.add(ev.id);
+    });
+  } catch (e) { /* no register: omit nothing */ }
+  pastEventSlugsCache[day] = out;
+  return out;
+}
+function isPastEventPage(rel, today) {
+  const m = String(rel || '').match(/^events\/([a-z0-9-]+)\/index\.html$/);
+  return !!(m && pastEventSlugs(today).has(m[1]));
+}
+
 function rowDecision(rel, lastmod) {
+  if (isPastEventPage(rel)) return 'omit';
   if (lastmod) return 'include';
   if (String(rel || '').indexOf('tenders/') === 0) return 'omit';
   return 'missing';
@@ -87,6 +111,7 @@ function writeSitemap() {
   const omitted = [];
   let redirectSkips = 0;
   let groupSkips = 0;
+  let futureCaps = 0;
   rows.sort(function (a, b) { return a.loc.localeCompare(b.loc); }).forEach(function (r) {
     if (seen.has(r.loc)) return;
     if (r.loc.indexOf('/transformerpath/') !== -1) return;
@@ -110,12 +135,19 @@ function writeSitemap() {
       return;
     }
     var top = r.rel.split('/')[0];
-    var section = ['manufacturers','accessories','events','grids','directory','guides','intel'].indexOf(top) !== -1 ? top
-      : (/^intel(-|\.html)/.test(r.rel) ? 'intel' : 'core');
-    unique.push({ rel: r.rel, loc: r.loc, lastmod: lastmod, section: section });
+    var section = ['manufacturers','accessories','events','grids','directory','guides','intel','markets','tenders'].indexOf(top) !== -1 ? top
+      : (/^intel(-|\.html)/.test(r.rel) ? 'intel'
+        : (r.rel === 'markets.html' ? 'markets'
+          : (r.rel === 'tenders.html' ? 'tenders' : 'core')));
+    // A future lastmod (year-only source dates encoded as Dec 31) is an
+    // invalid freshness signal; the page exists today, so cap at today.
+    var capped = lastmod;
+    var today = new Date().toISOString().slice(0, 10);
+    if (capped > today) { capped = today; futureCaps++; }
+    unique.push({ rel: r.rel, loc: r.loc, lastmod: capped, section: section });
   });
   if (omitted.length) {
-    console.log('sitemap omitted ' + omitted.length + ' undated tender pages:');
+    console.log('sitemap omitted ' + omitted.length + ' undated tender / past event pages:');
     omitted.forEach(function (m) { console.log('  ' + m); });
   }
   if (missing.length) {
@@ -142,6 +174,7 @@ function writeSitemap() {
   });
   const distinct = {};
   unique.forEach(function (r) { distinct[r.lastmod] = 1; });
+  if (futureCaps) console.log('sitemap capped ' + futureCaps + ' future lastmod dates at today');
   if (redirectSkips) console.log('sitemap skipped ' + redirectSkips + ' URLs that 301');
   if (groupSkips) console.log('sitemap skipped ' + groupSkips + ' group or alias profiles that are not census companies');
   manufacturerSitemap.writeReport(ROOT);
@@ -152,3 +185,5 @@ function writeSitemap() {
 if (require.main === module) writeSitemap();
 module.exports = writeSitemap;
 module.exports.rowDecision = rowDecision;
+module.exports.isPastEventPage = isPastEventPage;
+module.exports.pastEventSlugs = pastEventSlugs;

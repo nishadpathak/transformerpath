@@ -71,11 +71,11 @@ rows.forEach(function (row) {
 });
 
 const nav = fs.readFileSync('index.html', 'utf8');
-const bar = nav.slice(nav.indexOf('<nav class="tpnav"'), nav.indexOf('class="tpnav-more"'));
-check('directory menu links both pages', bar.indexOf('href="buy-early/"') !== -1 && bar.indexOf('href="spare-capacity/"') !== -1);
-check('pages are not an eighth primary label', ['>Buy early<', '>Mid-tier makers<'].every(function (label) {
+const bar = nav.slice(nav.indexOf('<nav class="tpnav"'), nav.indexOf('class="tpnav-utils"'));
+check('For Buyers menu links both pages', bar.indexOf('href="buy-early/"') !== -1 && bar.indexOf('href="spare-capacity/"') !== -1);
+check('pages are not a seventh primary label', ['>Buy Early<', '>Mid-Tier Makers<'].every(function (label) {
   return bar.indexOf(label) !== -1;
-}) && (bar.match(/>Intel<|>Directory<|>Projects<|>Tenders<|>Events<|>Learn<|>RFQ</g) || []).length === 7);
+}) && (bar.match(/tpnav-dropdown-btn\">(Intel|Directory|Engineering|Learn|For Buyers|Pricing)</g) || []).length === 6);
 
 const sitemap = require('../lib/sitemap-read').readSitemapText('.');
 check('sitemap lists both pages', sitemap.indexOf('https://transformerpath.com/buy-early/') !== -1 && sitemap.indexOf('https://transformerpath.com/spare-capacity/') !== -1);

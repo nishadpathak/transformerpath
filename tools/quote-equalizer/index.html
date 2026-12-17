@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://transformerpath.com/tools/quote-equalizer/">
 <meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=14"><link rel="stylesheet" href="/tp-nav.css?v=14">
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
-<style>.wrap{max-width:980px;margin:0 auto;padding:28px 16px 72px}.wrap p,.wrap li{line-height:1.6}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}label{display:block;font-size:.78rem;font-weight:700;margin:8px 0}input{width:100%;box-sizing:border-box;min-height:44px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}fieldset{border:1px solid var(--border);border-radius:10px;margin:12px 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border)}button{min-height:44px;padding:8px 14px;margin:4px;cursor:pointer}.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}</style>
+<style>.wrap{max-width:980px;margin:0 auto;padding:28px 16px 72px}.wrap p,.wrap li{line-height:1.6}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}label{display:block;font-size:.78rem;font-weight:700;margin:8px 0}input,select{width:100%;box-sizing:border-box;min-height:44px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}fieldset{border:1px solid var(--border);border-radius:10px;margin:12px 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border)}button{min-height:44px;padding:8px 14px;margin:4px;cursor:pointer}.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}</style>
 <script src="/consent.js" defer></script></head><body>
 <main class="wrap" id="main">
 <p><a href="/tools.html">← Engineering tools</a></p>
@@ -19,22 +19,43 @@
 <fieldset class="qrow"><legend>Quote</legend><div class="grid">
 <label>Name<input class="n" value="Quote A"></label><label>Price<input class="p" type="number" value="500000"></label>
 <label>No-load loss P₀ (kW)<input class="p0" type="number" value="10"></label><label>Load loss Pₖ (kW)<input class="pk" type="number" value="50"></label>
-<label>Lead time (as quoted)<input class="lead" value=""></label></div></fieldset>
+<label>Lead time (as quoted)<input class="lead" value="" placeholder="not stated"></label>
+<label>Source document &amp; date<input class="src" value="" placeholder="e.g. Vendor offer 12 Dec 2026"></label>
+<label>Loss basis<select class="basis"><option value="not stated">Not stated</option><option value="guaranteed">Guaranteed maximum</option><option value="typical">Typical / expected</option></select></label>
+<label>Scope included / excluded<input class="scope" value="" placeholder="e.g. ex-works, oil excluded"></label></div></fieldset>
 <fieldset class="qrow"><legend>Quote</legend><div class="grid">
 <label>Name<input class="n" value="Quote B"></label><label>Price<input class="p" type="number" value="460000"></label>
 <label>No-load loss P₀ (kW)<input class="p0" type="number" value="14"></label><label>Load loss Pₖ (kW)<input class="pk" type="number" value="65"></label>
-<label>Lead time (as quoted)<input class="lead" value=""></label></div></fieldset>
+<label>Lead time (as quoted)<input class="lead" value="" placeholder="not stated"></label>
+<label>Source document &amp; date<input class="src" value="" placeholder="e.g. Vendor offer 12 Dec 2026"></label>
+<label>Loss basis<select class="basis"><option value="not stated">Not stated</option><option value="guaranteed">Guaranteed maximum</option><option value="typical">Typical / expected</option></select></label>
+<label>Scope included / excluded<input class="scope" value="" placeholder="e.g. ex-works, oil excluded"></label></div></fieldset>
 </div>
 <button id="add" type="button">Add quote</button><button id="run" type="button">Rank quotes</button>
 <button id="save" type="button">Save in this browser</button><button id="csv" type="button">Export CSV</button>
 <button type="button" onclick="window.print()">Print / PDF report</button>
-<div id="results" aria-live="polite"></div><p id="sens"></p></div>
-<div class="card"><h2>Quote Equalizer Pro — founding waitlist</h2>
-<p>Planned Pro workspace: saved comparisons across devices, tender A/B templates, audit-trail report for award committees, and sensitivity charts. <strong>Founding price planned at $29/month.</strong> Checkout is not open yet — no payment is taken on this page.</p>
-<p><a href="mailto:hello@transformerpath.com?subject=Quote%20Equalizer%20Pro%20waitlist">Join the waitlist by email</a> · Free tool above stays free. No customers or revenue are claimed for Pro; it opens only when the workspace is ready.</p></div>
+<div class="grid"><label>Prepared by (name/role)<input id="prepared" value=""></label>
+<label>Reviewed by (name/role)<input id="reviewed" value=""></label></div>
+<p>Human-in-the-loop: ranking is arithmetic from your inputs. A reviewer should confirm every quote is on the same scope, price basis and loss guarantee before an award recommendation.</p>
+<div id="results" aria-live="polite"></div><p id="sens"></p><div id="warnings" aria-live="polite"></div>
+<h3>Audit trail (this browser only)</h3><ol id="audit"></ol>
+<button id="auditExport" type="button">Export audit JSON</button></div>
+<div class="card"><h2>Quote Equalizer Pro — founding waitlist, pricing under test</h2>
+<p>One narrow workflow, not a generic AI wrapper: turn competing transformer quotes into an award-committee record with provenance, completeness warnings, sensitivity and a review sign-off. Planned Pro adds saved comparisons across devices, tender A/B templates and sensitivity charts.</p>
+<p><strong>Hybrid pricing under test — tell us which fits how often you award:</strong> (a) a <strong>one-time award pack</strong> for a single tender evaluation, for occasional buyers who do not want another subscription; or (b) a <strong>workspace subscription</strong> (founding price previously planned at $29/month) for teams evaluating quotes every month. No price is final for the one-time pack and <strong>Checkout is not open yet — no payment is taken on this page</strong>.</p>
+<p><a href="mailto:hello@transformerpath.com?subject=Quote%20Equalizer%20Pro%20waitlist%20—%20one-time%20award%20pack">Waitlist: one-time award pack</a> · <a href="mailto:hello@transformerpath.com?subject=Quote%20Equalizer%20Pro%20waitlist%20—%20workspace%20subscription">Waitlist: workspace subscription</a> · Free tool above stays free, including the audit trail. No customers or revenue are claimed for Pro; it opens only when the workspace, entitlement and fulfilment are tested.</p></div>
+<div class="card"><h2>Trust rules</h2><ul>
+<li>Missing source, loss basis, scope or lead time is flagged <strong>not stated</strong> — never guessed or filled in.</li>
+<li>Guaranteed-maximum and typical losses are not silently mixed; the basis travels into the CSV and audit export.</li>
+<li>Defaults for A/B are illustrative teaching values. Use your tender's capitalisation factors.</li>
+<li>This tool ranks arithmetic, not suppliers. It is not a certification, endorsement or award decision.</li></ul></div>
 <div class="card"><h2>Other TransformerPath micro-tools</h2><ul>
 <li><a href="/tools/dga/">DGA oil-test interpreter</a> — fleet trending planned</li>
 <li><a href="/tools/duty-checker/">EU core-duty checker</a></li>
 <li><a href="/tools/bid-evaluator/">Quote and bid evaluator</a></li>
-<li><a href="/tenders.html">Tender board</a> — saved-search alerts planned</li></ul></div>
+<li><a href="/tenders.html">Tender board</a> — saved-search alerts planned</li>
+<li><a href="/ai-lab/">AI Lab</a> — tender scope classifier and inquiry drafter</li>
+<li><a href="/guides/transformer-inquiry/">Write the inquiry</a> — specify A/B loss capitalisation before quotes arrive</li>
+<li><a href="/rfq.html">RFQ Board</a> — collect comparable quotes, then equalize them here</li></ul>
+<p>Quick rank of two to eight quotes: <a href="/tools/bid-evaluator/">bid evaluator</a>. This page is the award-committee version — provenance, warnings, sign-off and audit export.</p></div>
 </main><script src="app.js"></script></body></html>

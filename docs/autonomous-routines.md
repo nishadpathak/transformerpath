@@ -27,7 +27,7 @@ models make the product better, not obsolete.
 5. **Small-bets scorecard** — track each asset separately (Intel,
    directory claims, book/Learning, RFQ, tenders, events) by visitors,
    claims and revenue; kill or park the lowest after 4 weeks of real data.
-   LanguagePath stays parked until Nishad says go.
+   LanguagePath stays parked until directed otherwise.
 
 ## Guardrails
 Vendor-neutral, no personal name/phone, no fake data/counts/testimonials,

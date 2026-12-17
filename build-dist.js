@@ -56,7 +56,7 @@ const DIRS = [
   'accessories', 'ai-lab', 'ar', 'tr', 'fr', 'de', 'hi', 'es', 'pt-br', 'applications', 'admin', 'approved-vendors', 'book', 'books', 'brand', 'case-studies', 'checkout', 'claim-listing', 'tools', 'engineer-track', 'epc', 'guides', 'learn', 'laboratories', 'logistics', 'education', 'monitoring', 'recycling', 'services', 'rental-emergency', 'jobs',
   'components', 'directory', 'events', 'grids', 'intel', 'knowledge', 'machinery', 'manufacturers',
   'markets', 'materials', 'media', 'projects', 'buy-early', 'spare-capacity', 'lead-times', 'bottlenecks', 'factory-capacity', 'commissioning-jobs', 'templates', 'tenders', 'topics', 'utilities',
-  'viz', 'vendor',
+  'viz', 'vendor', 'workspace',
 ];
 
 // Individual files from directories that are NOT wholly public.
@@ -76,7 +76,13 @@ const FILES_FROM_MIXED_DIRS = [
   'lib/dga-interpret.js',       // free DGA interpreter; the PDF is built in the function
   'lib/eu-core-duty.js',        // duty checker: EU incorporated-core safeguard estimate
   'lib/bid-evaluator.js',       // quote evaluator: price plus buyer loss rates
-  'lib/order-by-date.js',       // order planner: published lead times only
+  'lib/order-by-date.js',
+  'lib/google-workspace.js',     // Google sign-in/export helpers; least-privilege scopes
+  'lib/google-sync.js',          // Google revision sync; identity verified server-side only
+  'lib/rfq-readiness.js',        // inquiry/RFQ readiness rules; unstated stays To confirm
+  'lib/rfq-modal.js',            // RFQ brief modal from 3D views; copy-only, no submission
+  'lib/ai-3d-engineering.js',    // AI+3D subsystem checklists/prompts/handoff; To confirm, never guessed
+  'lib/tender-tracker.js',        // tender tracker ingestion/dedupe/classification/QA rules       // order planner: published lead times only
   'lib/commissioning-jobs.js',  // HV/MV board filter; payment does not publish a row
   'lib/learning-catalog.js',    // Skills Passport and engineer-track progress catalog
   'js/tp-grid-calc.js',         // Grid Lab formulas; js/ is not copied wholesale
@@ -102,6 +108,7 @@ const ROOT_JS = [
 // Everything else at the root that must ship.
 const ROOT_OTHER = [
   'robots.txt', 'llms.txt', 'llms-full.txt', 'ads.txt', 'sitemap.xml', 'feed.xml', 'intel-feed.xml',
+  '708542dc0d4469cd0eb65a3ffd32300c.txt', // IndexNow key file
   'manifest.webmanifest', 'favicon.ico', 'apple-touch-icon.png',
   '_redirects', '_headers',
 ];

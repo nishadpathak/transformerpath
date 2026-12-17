@@ -14,6 +14,8 @@ const schema = require('./lib/seo-schema');
 const html = require('./lib/seo-html');
 const cwv = require('./lib/seo-cwv');
 const catalog = require('./lib/seo-catalog');
+const monetization = require('./lib/monetization-cta');
+const directoriesAeo = require('./lib/directories-aeo');
 
 const DIST = process.argv[2] || 'dist';
 
@@ -69,6 +71,11 @@ function applyOne(file, item, fontFiles, cache) {
   source = html.syncWebPageDescription(source, item.description);
   source = html.ensureCrumbs(source, item.crumbs);
   source = html.setRelated(source, relatedHtml(item.related, item.relatedHeading));
+  if (!item.noindex) source = monetization.stampCta(source, relOf(file));
+  /* Directory hubs regenerate before dist; stamp the answer-first AEO
+   * block + FAQPage here so it survives (stripReplacedJsonLd above
+   * removes source FAQPage nodes). No-op on non-hub pages. */
+  source = directoriesAeo.stamp(source, relOf(file));
   source = cwv.apply(source, relOf(file), DIST, cache, fontFiles);
   fs.writeFileSync(file, source);
 }

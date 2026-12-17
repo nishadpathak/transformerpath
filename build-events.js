@@ -22,6 +22,7 @@ const tpAff = require('./lib/travelpayouts');
 const paidListings = require('./lib/paid-listings');
 const schema = require('./lib/seo-schema');
 const eventSeo = require('./lib/event-seo');
+const eventAeo = require('./lib/event-aeo');
 const stepLocale = require('./lib/step-locale');
 const { applyEventVisitorSpotlight } = require('./lib/event-visitor-spotlight');
 const enlit = require('./lib/event-enlit-registration');
@@ -101,6 +102,19 @@ function publishedHref(href) {
   if (!rel || rel.indexOf('..') !== -1) return '';
   if (fs.existsSync(rel + '/index.html') || fs.existsSync(rel + '.html') || fs.existsSync(rel)) return raw;
   return '';
+}
+/* Country market hub for an edition, only when that hub page exists. */
+function marketFor(ev) {
+  const slugs = Array.isArray(ev && ev.markets) ? ev.markets : [];
+  for (let i = 0; i < slugs.length; i++) {
+    const slug = String(slugs[i] || '');
+    if (/^[a-z0-9-]+$/.test(slug) && fs.existsSync('markets/' + slug + '/index.html')) {
+      const label = slug === 'usa' ? 'USA' : slug === 'uae' ? 'UAE'
+        : slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      return { marketHref: '/markets/' + slug + '/', marketName: label };
+    }
+  }
+  return {};
 }
 function directorySection(ev) {
   const block = EVENT_DIRECTORY[ev.id];
@@ -329,25 +343,19 @@ Object.keys(groups).forEach((slug) => {
   const h1 = seriesName;
   const cta = feature.text;
   const hubUrl = 'https://transformerpath.com/events/' + slug + '/';
-  const blurb = eventSeo.hubBlurb(seriesName, list);
+  const blurb = eventAeo.seriesMetaDescription(seriesName, list);
   const onlineSeries = list.length > 0 && list.every(function (ev) { return schema.isOnlineEvent(ev); });
   const hubEvent = onlineSeries ? eventSeo.editionInput(list[0]) : eventSeo.hubInput(seriesName, blurb);
   if (onlineSeries) {
     hubEvent.name = seriesName;
     hubEvent.omitDates = true;
+    hubEvent.seriesHub = true;
+    hubEvent.description = blurb;
   }
-  const editionLinks = '<h2>Editions</h2><ul>' + list.map((ev) => {
-    const place = [ev.city, ev.country].filter(Boolean).join(', ');
-    const summaries = (ev.intel_links || []).map((id) => ' · <a href="../' + esc(id) + '/summary/">post-event summary</a>').join('');
-    return '<li><a href="../' + esc(ev.id) + '/">' + esc(ev.name) + '</a> — ' + esc(dateLine(ev)) +
-      (place ? ', ' + esc(place) : '') + summaries + '</li>';
-  }).join('') + '</ul>';
-  const lead = 'Recorded editions of ' + seriesName + '. This series page lists every edition. Each year has its own page. Dates and venues on this hub are the values stored for that edition.';
   const featured = nxt ? visitorGuideBlock(nxt) : '';
-  const body = '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../events.html">Events</a> › ' + esc(seriesName) + '</nav>' +
+  const body = '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../">Home</a> › <a href="../../events.html">Events</a> › ' + esc(seriesName) + '</nav>' +
     '<h1>' + esc(h1) + '</h1>' +
-    '<p class="lead">' + esc(lead) + '</p>' +
-    editionLinks +
+    eventAeo.seriesBlock(seriesName, list, TODAY, nxt ? marketFor(nxt) : {}) +
     featured +
     '<p id="series-cta" data-hub-asof="' + esc(TODAY) + '"><b>' + esc(cta) + '</b></p>';
   const hubCrumbs = [
@@ -376,11 +384,13 @@ Object.keys(groups).forEach((slug) => {
       : '';
     const edUrl = 'https://transformerpath.com/events/' + ev.id + '/';
     const stepGuide = ev.id === stepLocale.ID && !eventSeo.shouldNoindexEdition(ev, TODAY);
-    const edBody = '<nav style="font-size:.8rem"><a href="../../events.html">Events</a> › <a href="../' + esc(slug) + '/">' + esc(seriesName) + '</a> › ' + esc(ev.name) + '</nav>' +
+    const edBody = '<nav style="font-size:.8rem"><a href="../../">Home</a> › <a href="../../events.html">Events</a> › <a href="../' + esc(slug) + '/">' + esc(seriesName) + '</a> › ' + esc(ev.name) + '</nav>' +
       '<h1>' + esc(ev.name) + '</h1>' + (stepGuide ? stepLocale.handoffLink('en') : '') +
-      (ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-promo').editionPromo(TODAY) : '') +
       '<p>' + (badge || '') + '</p>' +
-      '<p class="lead">' + esc(dateLine(ev)) + '</p>' +
+      '<h2>' + esc(eventAeo.editionHeading(ev, TODAY)) + '</h2>' +
+      eventAeo.editionLead(ev, TODAY) +
+      eventAeo.confirmedVsPending(ev, TODAY) +
+      (ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-promo').editionPromo(TODAY) : '') +
       deadlineCallout(ev) + visitorCtaHtml(ev) + epFloor.editionBlock(ev.id) + enlit.registration(ev, TODAY, 'edition') +
       '<p>This page is the ' + esc(ev.name) + ' edition. <a href="../' + esc(slug) + '/">All ' + esc(seriesName) + ' editions</a> are listed on the series hub.</p>' +
       '<div class="evmeta"><span><b>Venue</b> ' + esc(ev.venue || nullText()) + '</span>' +
@@ -404,6 +414,9 @@ Object.keys(groups).forEach((slug) => {
       (ev.stats == null ? '' : '<h2>Stats</h2>' + statsHtml(ev)) +
       (!ev.post_show && (ev.intel_links || []).length ? '<h2>Post-event summary</h2><ul>' + ev.intel_links.map((id) => '<li><a href="../' + esc(id) + '/summary/">' + esc(id) + '</a></li>').join('') + '</ul>' : '') +
       relatedHtml(ev) +
+      eventAeo.relatedBlock(ev, Object.assign({}, marketFor(ev),
+        { seriesSlug: slug, seriesName: seriesName, online: schema.isOnlineEvent(ev),
+          today: TODAY, nextEdition: eventAeo.nextConfirmedEdition(list, TODAY, ev.id) })) +
       siblingHtml +
       (pastEd ? '' : '<p id="series-cta"><b>Meet the industry at ' + esc(ev.name) + '</b></p>');
     const edCrumbs = [
@@ -414,7 +427,6 @@ Object.keys(groups).forEach((slug) => {
     ];
     const noindex = eventSeo.shouldNoindexEdition(ev, TODAY);
     const eventInput = eventSeo.editionInput(ev);
-    if (ev.id === 'step-power-transformers-2027') eventInput.organizer = 'STEP';
     if (ev.id === 'ep-shanghai-2026' && ev.visitor_cta && httpHref(ev.visitor_cta.href_after)) {
       eventInput.offer = { name: ev.visitor_cta.label, price: '0', priceCurrency: 'CNY', url: ev.visitor_cta.href_after };
     }
