@@ -35,7 +35,17 @@ models make the product better, not obsolete.
    kidding ourselves?"). No deceptive simulated checkout; real
    checkout or a labelled waitlist only. Current verdicts:
    `docs/offer-painkiller-audit-2026-12-17.md`.
-6. **Small-bets scorecard** — track each asset separately (Intel,
+6. **Free sample before pitching** — Featured/Verified outreach goes
+   through `lib/free-sample-outreach.js` (`evaluateProspect`): inbound
+   listing requests and already-spending prospects (exhibitors, tender
+   bidders/awardees, paid directory/magazine presence) get a free
+   profile sample first — sourced facts with source + date, plant vs
+   group maximums separated, missing items "To confirm", claim link,
+   opt-out. No invented traffic/leads/testimonials, no ranking promise,
+   email only, no ad spend. Cold samples stay gated until SPF/DMARC
+   publish and the claim-pilot cap is explicitly approved. Plan and
+   first-10-by-hand test: `docs/free-sample-sales-2026-12-17.md`.
+7. **Small-bets scorecard** — track each asset separately (Intel,
    directory claims, book/Learning, RFQ, tenders, events) by visitors,
    claims and revenue; kill or park the lowest after 4 weeks of real data.
    LanguagePath stays parked until directed otherwise.

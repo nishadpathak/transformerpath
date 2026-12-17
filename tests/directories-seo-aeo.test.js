@@ -128,4 +128,11 @@ assert.ok(read('build-seo-pass.js').includes('directoriesAeo.stamp(source, relOf
 assert.ok(fs.existsSync(path.join(root, 'scripts/inject-directories-aeo.js')), 'injector exists');
 assert.ok(read('netlify.toml').includes('node tests/directories-seo-aeo.test.js'), 'gate wired');
 
+/* Components what-to-confirm QA + cross-links (supplied directory template) */
+const comp = lib.HUBS.find(h => h.file === 'components.html');
+assert(lib.qa(comp).some(([q]) => q.includes('What to confirm before requesting component')), 'components what-to-confirm QA');
+assert(comp.links.some(l => l[0] === '/manufacturers.html') && comp.links.some(l => l[0] === '/rental-emergency.html') && comp.links.some(l => l[0] === '/data.html'), 'components links manufacturers/rental/data');
+const compHtml = read('components.html');
+assert(compHtml.includes('What to confirm before requesting component'), 'components QA visible in source');
+assert(!compHtml.includes('/directory/components/') && !compHtml.includes('14-day refund policy'), 'supplied invented URL/refund not copied');
 console.log('directories-seo-aeo PASS');

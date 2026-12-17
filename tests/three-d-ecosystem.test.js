@@ -165,6 +165,20 @@ for (const bad of ['272 tenders', '14-day refund policy', "'/pricing'"]) {
   assert(!modalSrc.includes(bad), 'supplied error not copied: ' + bad);
 }
 
+/* Unified 3D + calculator payload builder (supplied template, corrected) */
+const payload = modal.buildRfqBriefFrom3DAndCalculator({ partKey: 'tapChanger', partLabel: 'Wrong Label', calculatorInputs: { ratedMVA: 63, hvKV: 132, coolingMode: 'ONAF' }, notes: 'Bay 2' });
+assert.strictEqual(payload.partLabel, 'Tap-Changer (OLTC / Off-Circuit)', 'canonical label wins over caller label');
+assert.strictEqual(payload.stated.ratedMVA.value, '63', 'stated echoed verbatim');
+assert.deepStrictEqual(payload.toConfirm.map(i => i.key), ['lvKV', 'standardsBasis', 'impedancePct', 'vectorGroup', 'requiredTests'], 'unstated calculator fields To confirm');
+assert.strictEqual(payload.evaluation.tier, 2, 'payload carries readiness tier');
+assert(payload.plainTextBrief.includes('Subsystem Focus: Tap-Changer') && payload.plainTextBrief.includes('- LV Rating (kV): To confirm') && payload.plainTextBrief.includes('Notes ---'), 'plain-text brief complete');
+assert(payload.plainTextBrief.includes('not a product certification'), 'non-certification in brief');
+assert.strictEqual(payload.links.rfqBoard, '/rfq.html?part=tapChanger&mva=63&hv_kv=132&cooling=ONAF', 'RFQ link stated-only params');
+assert.strictEqual(modal.buildRfqBriefFrom3DAndCalculator({ partKey: 'unknownPart', calculatorInputs: {} }), null, 'unknown part not guessed as core');
+const emptyPayload = modal.buildRfqBriefFrom3DAndCalculator({ partKey: 'cooling', calculatorInputs: {} });
+assert.strictEqual(emptyPayload.toConfirmCount, 8, 'empty inputs all To confirm, none guessed');
+assert(emptyPayload.plainTextBrief.includes('None entered yet'), 'empty brief honest');
+
 /* Gate wiring */
 assert(read('netlify.toml').includes('node tests/three-d-ecosystem.test.js'), 'gate wires ecosystem test');
 
