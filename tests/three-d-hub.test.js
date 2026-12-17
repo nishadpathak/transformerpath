@@ -77,6 +77,12 @@ for (const file of Object.keys(hub.PAGES)) {
     assert.strictEqual(entry.name, page.qa[i][0], file + ' FAQ question matches visible');
     assert.strictEqual(entry.acceptedAnswer.text, page.qa[i][1], file + ' FAQ answer matches visible');
   });
+  const app = byType('WebApplication');
+  assert(app && app.url === page.url, file + ' WebApplication canonical url (not /3d)');
+  assert(app.isAccessibleForFree === true && app.offers.price === '0', file + ' WebApplication free');
+  assert(app.applicationCategory && app.operatingSystem, file + ' WebApplication category/os');
+  assert(app.provider && app.provider.url === 'https://transformerpath.com/', file + ' WebApplication provider');
+  assert(/not a product certification/.test(app.description), file + ' WebApplication non-certification');
   const course = byType('Course');
   assert(course && course.offers.price === String(Math.round(PAYMENT_LINKS.learning.amountCents / 100)),
     file + ' Course offer price from config');
@@ -93,6 +99,53 @@ for (const file of ['calculator.html', 'rfq.html']) {
   assert(html.includes('data-3d-reverse-link'), file + ' reverse link block');
   assert(html.includes('href="/power3d.html"'), file + ' links power3d');
   assert(html.includes('href="/explorer.html"'), file + ' links explorer');
+}
+
+/* Supplied-template URL validation: /3d, /learn, /pricing do not exist;
+ * schema must use the real canonicals on every touched page. */
+const schemaBlocks = (file) => [...read(file).matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+  .map((m) => JSON.parse(m[1]));
+for (const file of ['power3d.html', 'explorer.html', 'learn.html', 'pricing.html']) {
+  const raw = JSON.stringify(schemaBlocks(file));
+  assert(!raw.includes('transformerpath.com/3d\"') && !raw.includes('transformerpath.com/3d/'),
+    file + ' no invented /3d url');
+  assert(!/"https:\/\/transformerpath\.com\/(learn|pricing)"/.test(raw),
+    file + ' no extensionless /learn or /pricing url');
+  assert(!/14-day refund policy/.test(raw), file + ' no blanket refund phrasing in schema');
+}
+/* Learn Course + breadcrumb (supplied template 2, canonical-corrected) */
+{
+  const blocks = schemaBlocks('learn.html');
+  const course = blocks.find((b) => b['@type'] === 'Course');
+  assert(course && course.url === 'https://transformerpath.com/learn.html', 'learn Course canonical url');
+  assert(/11 interactive 3D models/.test(course.description), 'learn Course 11 models');
+  assert(/12 months access/.test(course.description) && /not a blanket guarantee/.test(course.description),
+    'learn Course term + conditional refund');
+  const learn = course.offers.find((o) => o.name === 'Learning');
+  const pro = course.offers.find((o) => o.name === 'Engineering Pro');
+  assert(learn.price === String(Math.round(PAYMENT_LINKS.learning.amountCents / 100)), 'learn Learning price from config');
+  assert(pro.price === String(Math.round(PAYMENT_LINKS.engineering_pro.amountCents / 100)), 'learn Pro price from config');
+  const crumbs = blocks.find((b) => b['@type'] === 'BreadcrumbList').itemListElement;
+  assert.deepStrictEqual(crumbs.map((c) => c.position), [1, 2], 'learn breadcrumb positions');
+  assert.strictEqual(crumbs[1].item, 'https://transformerpath.com/learn.html', 'learn breadcrumb self');
+}
+/* Pricing comparison offers (supplied template 3, no duplicate nodes) */
+{
+  const blocks = schemaBlocks('pricing.html');
+  const product = blocks.find((b) => b.name === 'TransformerPath Learning Access');
+  assert(product && product.url === 'https://transformerpath.com/pricing.html', 'pricing Product canonical url');
+  const offers = product.offers.offers;
+  const learn = offers.find((o) => o.name === 'Learning');
+  const pro = offers.find((o) => o.name === 'Engineering Pro');
+  assert(learn.price === String(Math.round(PAYMENT_LINKS.learning.amountCents / 100)), 'pricing Learning price from config');
+  assert(pro.price === String(Math.round(PAYMENT_LINKS.engineering_pro.amountCents / 100)), 'pricing Pro price from config');
+  for (const o of [learn, pro]) {
+    assert(o.url === 'https://transformerpath.com/pricing.html', 'pricing offer url canonical');
+    assert(/12 months access/.test(o.description) && /no auto-renewal/.test(o.description), 'pricing offer term');
+    assert(/not a blanket guarantee/.test(o.description), 'pricing offer conditional refund');
+    assert(/not a product certification/.test(o.description), 'pricing offer non-certification');
+  }
+  assert(/11 interactive 3D models/.test(learn.description), 'pricing Learning 11 models');
 }
 
 console.log('three-d-hub PASS');
