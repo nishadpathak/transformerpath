@@ -80,6 +80,17 @@ const past = schema.eventNode('https://transformerpath.com/events/wetex-2025/', 
   start: '2025-10-01', end: '2025-10-03', city: 'Dubai', country: 'UAE', venue: 'Dubai World Trade Centre'
 });
 assert(past.startDate === '2025-10-01' && !past.eventStatus, 'a past event keeps its date and is not marked upcoming ' + past.eventStatus);
+const unconfirmedEdition = schema.eventNode('https://transformerpath.com/events/hannover-messe-2026/', {
+  name: 'HANNOVER MESSE 2026', status: 'MONITORING', start: '2026-04-20', end: '2026-04-24',
+  city: 'Hannover', country: 'Germany', venue: 'Hannover Exhibition Grounds', officialUrl: 'https://www.hannovermesse.de/'
+});
+assert(unconfirmedEdition["@type"] === "WebPage" && !unconfirmedEdition.startDate && unconfirmedEdition.about.name === 'HANNOVER MESSE 2026',
+  'an edition without a confirmed date is a WebPage about the event, not an Event without startDate');
+const noPlace = schema.eventNode('https://transformerpath.com/events/gcc-power-2027/', {
+  name: 'GCC POWER 2027', status: 'CONFIRMED_UPCOMING', start: '2027-11-01', city: '', country: ''
+});
+assert(noPlace['@type'] === 'WebPage', 'an edition without a place is not an Event');
+assert(schema.validateEventNode({ '@type': 'Event', name: 'x' }).indexOf('missing startDate') !== -1, 'Event without startDate fails validation');
 const eventJsonld = require('../lib/event-jsonld');
 const missingEdition = eventJsonld.editionUrl({
   id: 'no-such-edition-xyz',
@@ -154,7 +165,7 @@ assert(String(projected.eventStatus || '').indexOf('EventScheduled') === -1, 'pr
 const postponed = schema.eventNode('https://transformerpath.com/events/later/', {
   name: 'Later Show', status: 'POSTPONED', start: '2027-09-01', city: 'Vienna', country: 'Austria'
 });
-assert(postponed.eventStatus === 'https://schema.org/EventPostponed' && !postponed.startDate, 'postponed event keeps no date');
+assert(!postponed.startDate && postponed['@type'] === 'WebPage', 'postponed event keeps no date and is not an Event without one');
 
 const tbcVenue = schema.eventNode('https://transformerpath.com/events/hotel/', {
   name: 'Committee', status: 'VENUE_TBC', start: '2026-10-18', city: 'Fort Lauderdale', country: 'USA', venue: 'TBD conference hotel'
