@@ -1,0 +1,11 @@
+const assert=require('assert');const fs=require('fs');
+const {evaluated,rankQuotes,sensitivity}=require('../tools/quote-equalizer/app.js');
+assert.strictEqual(evaluated({price:500000,p0:10,pk:50},8000,3000),730000);
+const r=rankQuotes([{name:'A',price:500000,p0:10,pk:50},{name:'B',price:460000,p0:14,pk:65}],8000,3000);
+assert.strictEqual(r[0].name,'A');assert.strictEqual(r[1].evaluated,767000);
+assert.ok(sensitivity([{name:'A',price:1,p0:0,pk:0}],8000,3000,20));
+const html=fs.readFileSync('tools/quote-equalizer/index.html','utf8');
+assert.ok(html.includes('Checkout is not open yet'));assert.ok(!/buy\.stripe|checkout.*\$29/i.test(html.replace('Checkout is not open yet','')));
+assert.ok(fs.readFileSync('tools.html','utf8').includes('/tools/quote-equalizer/'));
+assert.ok(fs.readFileSync('sitemap-core.xml','utf8').includes('/tools/quote-equalizer/'));
+console.log('quote-equalizer PASS');

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote Equalizer — transformer bid comparison | TransformerPath</title>
+<meta name="description" content="Compare transformer quotes on evaluated price: purchase price plus capitalised no-load and load losses, with sensitivity, local save and CSV export.">
+<link rel="canonical" href="https://transformerpath.com/tools/quote-equalizer/">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=14"><link rel="stylesheet" href="/tp-nav.css?v=14">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>.wrap{max-width:980px;margin:0 auto;padding:28px 16px 72px}.wrap p,.wrap li{line-height:1.6}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}label{display:block;font-size:.78rem;font-weight:700;margin:8px 0}input{width:100%;box-sizing:border-box;min-height:44px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}fieldset{border:1px solid var(--border);border-radius:10px;margin:12px 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border)}button{min-height:44px;padding:8px 14px;margin:4px;cursor:pointer}.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}</style>
+<script src="/consent.js" defer></script></head><body>
+<main class="wrap" id="main">
+<p><a href="/tools.html">← Engineering tools</a></p>
+<h1>Quote Equalizer</h1>
+<p>The cheapest transformer quote is rarely the cheapest transformer. Equalize bids on <strong>evaluated price = price + A × no-load loss + B × load loss</strong>, where A and B are your capitalisation rates in currency per kW. Quotes stay in your browser — nothing is sent or saved on our servers.</p>
+<div class="card"><h2>Your loss capitalisation rates</h2><div class="grid">
+<label>A — no-load loss rate (currency/kW)<input id="rateA" type="number" value="8000"></label>
+<label>B — load loss rate (currency/kW)<input id="rateB" type="number" value="3000"></label></div>
+<p>Defaults are illustrative teaching values only — replace them with your tender's A/B factors. Worked check: price 500,000, P₀ 10 kW, Pₖ 50 kW at A 8,000 / B 3,000 evaluates to 500,000 + 80,000 + 150,000 = 730,000.</p></div>
+<div class="card"><h2>Quotes</h2><div id="quotes">
+<fieldset class="qrow"><legend>Quote</legend><div class="grid">
+<label>Name<input class="n" value="Quote A"></label><label>Price<input class="p" type="number" value="500000"></label>
+<label>No-load loss P₀ (kW)<input class="p0" type="number" value="10"></label><label>Load loss Pₖ (kW)<input class="pk" type="number" value="50"></label>
+<label>Lead time (as quoted)<input class="lead" value=""></label></div></fieldset>
+<fieldset class="qrow"><legend>Quote</legend><div class="grid">
+<label>Name<input class="n" value="Quote B"></label><label>Price<input class="p" type="number" value="460000"></label>
+<label>No-load loss P₀ (kW)<input class="p0" type="number" value="14"></label><label>Load loss Pₖ (kW)<input class="pk" type="number" value="65"></label>
+<label>Lead time (as quoted)<input class="lead" value=""></label></div></fieldset>
+</div>
+<button id="add" type="button">Add quote</button><button id="run" type="button">Rank quotes</button>
+<button id="save" type="button">Save in this browser</button><button id="csv" type="button">Export CSV</button>
+<button type="button" onclick="window.print()">Print / PDF report</button>
+<div id="results" aria-live="polite"></div><p id="sens"></p></div>
+<div class="card"><h2>Quote Equalizer Pro — founding waitlist</h2>
+<p>Planned Pro workspace: saved comparisons across devices, tender A/B templates, audit-trail report for award committees, and sensitivity charts. <strong>Founding price planned at $29/month.</strong> Checkout is not open yet — no payment is taken on this page.</p>
+<p><a href="mailto:hello@transformerpath.com?subject=Quote%20Equalizer%20Pro%20waitlist">Join the waitlist by email</a> · Free tool above stays free. No customers or revenue are claimed for Pro; it opens only when the workspace is ready.</p></div>
+<div class="card"><h2>Other TransformerPath micro-tools</h2><ul>
+<li><a href="/tools/dga/">DGA oil-test interpreter</a> — fleet trending planned</li>
+<li><a href="/tools/duty-checker/">EU core-duty checker</a></li>
+<li><a href="/tools/bid-evaluator/">Quote and bid evaluator</a></li>
+<li><a href="/tenders.html">Tender board</a> — saved-search alerts planned</li></ul></div>
+</main><script src="app.js"></script></body></html>
