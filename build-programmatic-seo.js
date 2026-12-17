@@ -27,7 +27,7 @@ const CAPS = [
  {slug:'distribution-transformers', title:'Distribution Manufacturers', match:c=>typeHas(c,'distribution'), pool:mfr, guide:'/guides/transformer-inquiry/', guideLabel:'Write the transformer inquiry guide'},
  {slug:'dry-type-transformers', title:'Dry-Type Transformer Manufacturers', match:c=>typeHas(c,'dry_type'), pool:mfr, guide:'/guides/cooling-and-temperature-rise/', guideLabel:'Cooling codes and temperature rise guide'},
  {slug:'generator-step-up', title:'Generator Step-Up Manufacturers', match:c=>labelHas(c,'Generator step-up'), pool:mfr, guide:'/guides/factory-acceptance-tests/', guideLabel:'IEC 60076-1 factory acceptance tests guide'},
- {slug:'765-kv', title:'765 kV-Class Manufacturers', match:c=>(c.voltage&&c.voltage.num||0)>=765, pool:mfr, guide:'/guides/factory-acceptance-tests/', guideLabel:'IEC 60076-1 factory acceptance tests guide', note:'Listed maximum voltage is a sourced directory field; plant-level capability and utility approval must be verified separately. Group maximums are not plant evidence.'},
+ {slug:'765-kv', title:'765 kV Transformer Manufacturers', match:c=>(c.voltage&&c.voltage.num||0)>=765, pool:mfr, guide:'/guides/factory-acceptance-tests/', guideLabel:'IEC 60076-1 factory acceptance tests guide', note:'Listed maximum voltage is a sourced directory field; plant-level capability and utility approval must be verified separately. Group maximums are not plant evidence.'},
  {slug:'oltc-tap-changers', title:'OLTC Tap Changer Suppliers', match:c=>labelHas(c,'Tap changers (OLTC / DETC)'), pool:companies, guide:'/guides/loading-above-nameplate/', guideLabel:'IEEE C57.91 loading guide'},
  {slug:'bushings', title:'Transformer Bushing Suppliers', match:c=>labelHas(c,'Bushings (HV, LV)'), pool:companies, guide:'/guides/site-tests-before-energization/', guideLabel:'Site tests before energization guide'},
 ];
@@ -59,14 +59,16 @@ for (const cap of CAPS) {
   if (rows.length < MIN) { console.log('skip sparse',cap.slug,rows.length); continue; }
   const shown = rows.slice(0,60);
   const url = `/manufacturers/capability/${cap.slug}/`;
-  const body = `<h1>${esc(cap.title)} (${rows.length} tracked)</h1>`+
+  const hub = require('./lib/sourcing-hubs').sourcing(cap.slug);
+  const body = (hub ? `<h1>${esc(cap.title)}</h1>${hub}<h2>${rows.length} tracked manufacturers</h2>`
+    : `<h1>${esc(cap.title)} (${rows.length} tracked)</h1>`)+
    `<p class="p-muted">Sourced directory records only. Listing is not certification, ranking, plant-capability proof, or utility approval; payment never buys ranking or evidence. ${esc(cap.note||'Verify plant-level voltage/MVA evidence before commercial decisions.')}</p>`+
    `<p><b>Provenance:</b> TransformerPath directory dataset generated ${esc(String(dir.generated||'').slice(0,10))}; each row shows its own last-verified date where recorded. Unknown fields are shown as “not stated”, never inferred.</p>`+
    `<table><thead><tr><th>Company</th><th>Country</th><th>Max voltage</th><th>Max MVA</th><th>Evidence</th><th>Last verified</th></tr></thead><tbody>`+
    shown.map(c=>`<tr><td>${fs.existsSync('manufacturers/'+c.slug+'/index.html')?`<a href="/manufacturers/${esc(c.slug)}/" style="color:var(--accent)">${esc(c.name)}</a>`:esc(c.name)}</td><td>${esc(c.country||'not stated')}</td><td>${esc(c.voltage&&c.voltage.value||'not stated')}</td><td>${esc(c.mva&&c.mva.value||'not stated')}</td><td>${esc(c.evidence||'UNKNOWN')}</td><td>${esc(c.last_verified||'not stated')}</td></tr>`).join('')+
    `</tbody></table>${rows.length>shown.length?`<p class="p-muted">Showing ${shown.length} of ${rows.length} tracked records alphabetically — use the <a href="/directory.html" style="color:var(--accent)">searchable directory</a> for the full set. Order is alphabetical, not a ranking.</p>`:''}`+
-   `<h2>Next steps</h2><ul><li><a href="${cap.guide}" style="color:var(--accent)">${esc(cap.guideLabel)}</a></li><li><a href="/markets.html" style="color:var(--accent)">Country transformer markets and grid operators</a></li><li><a href="/tenders/category/open-transformer-tenders/" style="color:var(--accent)">Open transformer tenders</a></li><li><a href="/rfq.html" style="color:var(--accent)">Post a requirement on the RFQ board</a></li><li><a href="/data.html" style="color:var(--accent)">Directory and tender data CSVs</a></li></ul>`;
-  write(`manufacturers/capability/${cap.slug}/index.html`, page({url,title:`${cap.title} (${rows.length})`,desc:`${rows.length} tracked ${cap.title.toLowerCase()} with country, sourced voltage/MVA fields, evidence grade and last-verified dates. Not a certification or ranking.`,
+   (cap.slug === '765-kv' ? '' : `<h2>Next steps</h2><ul><li><a href="${cap.guide}" style="color:var(--accent)">${esc(cap.guideLabel)}</a></li><li><a href="/markets.html" style="color:var(--accent)">Country transformer markets and grid operators</a></li><li><a href="/tenders/category/open-transformer-tenders/" style="color:var(--accent)">Open transformer tenders</a></li><li><a href="/rfq.html" style="color:var(--accent)">Post a requirement on the RFQ board</a></li><li><a href="/data.html" style="color:var(--accent)">Directory and tender data CSVs</a></li></ul>`);
+  write(`manufacturers/capability/${cap.slug}/index.html`, page({url,title:hub ? cap.title : `${cap.title} (${rows.length})`,desc:cap.slug === '765-kv' ? 'Find 765 kV transformer manufacturers and compare sourced voltage and MVA data. Check plant test capacity, transport and lead times before an RFQ.' : `${rows.length} tracked ${cap.title.toLowerCase()} with country, sourced voltage/MVA fields, evidence grade and last-verified dates. Not a certification or ranking.`,
     crumbs:[{name:'Home',url:'/'},{name:'Manufacturers',url:'/manufacturers.html'},{name:cap.title}],
     body, schema:{'@context':'https://schema.org','@type':'CollectionPage',name:cap.title,url:'https://transformerpath.com'+url,dateModified:String(dir.generated||'').slice(0,10),mainEntity:{'@type':'ItemList',numberOfItems:rows.length,itemListElement:shown.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,...(fs.existsSync('manufacturers/'+c.slug+'/index.html')?{url:'https://transformerpath.com/manufacturers/'+c.slug+'/'}:{})}))},publisher:{'@type':'Organization',name:'TransformerPath',url:'https://transformerpath.com/'}}}));
   built.push(url);
@@ -100,5 +102,11 @@ function inject(file, marker, html){
   fs.writeFileSync(file,s);
 }
 inject('manufacturers.html','capability',`<section aria-label="Capability hubs" style="max-width:980px;margin:24px auto;padding:0 20px"><h2>Capability hubs</h2><p>${CAPS.map(c=>`<a href="/manufacturers/capability/${c.slug}/" style="color:var(--accent);font-weight:700">${esc(c.title)}</a>`).join(' · ')}</p></section>`);
+const labPath = 'ai-lab/index.html';
+const lab = fs.readFileSync(labPath, 'utf8');
+const slot = /<!-- lab-examples -->[\s\S]*?<!-- \/lab-examples -->/;
+if (!slot.test(lab)) throw new Error('Missing AI Lab examples slot');
+write(labPath, lab.replace(slot, () => '<!-- lab-examples -->\n' +
+  require('./lib/lab-examples')(tenderData) + '\n<!-- /lab-examples -->'));
 inject('tenders.html','category',`<section aria-label="Tender categories" style="max-width:980px;margin:24px auto;padding:0 20px"><h2>Tender categories</h2><p>${TENDER_CATS.map(c=>`<a href="/tenders/category/${c.slug}/" style="color:var(--accent);font-weight:700">${esc(c.title)}</a>`).join(' · ')}</p></section>`);
 console.log('programmatic-seo hubs:',built.length,built.join(' '),'| manufacturers',mfr.length,'| tenders',tenders.length,'| grids',grids.length,'| csv',csvPrice);
