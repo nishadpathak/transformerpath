@@ -214,6 +214,26 @@
       <p class="ws-sub" id="tpAdminLink" hidden><a href="admin-student-reviews.html">Review student IDs</a></p>
     </div>
 
+    <div class="ws-sec" id="tpGoogle">
+      <h3>Google &amp; exports</h3>
+      <p class="ws-sub">Sign-in asks only for basic identity (openid, email, profile). Google Drive access (drive.file) is requested only if you click Save to Google Drive, and the token is never stored. No Gmail/inbox access, ever. Support: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
+      <p class="ws-sub" id="tpDraftState"></p>
+      <div class="ws-actions" style="margin-left:0">
+        <button class="btn btn-outline btn-sm" id="tpExportJson" type="button">Download designs (JSON)</button>
+        <button class="btn btn-outline btn-sm" id="tpExportCsv" type="button">Download designs (CSV)</button>
+        <button class="btn btn-outline btn-sm" id="tpDrive" type="button">Save to Google Drive</button>
+      </div>
+      <p class="ws-sub" id="tpDriveNote"></p>
+      <form id="tpCalendar">
+        <label for="tpCalTitle">Add a deadline to Google Calendar</label>
+        <input class="ws-rename" id="tpCalTitle" type="text" placeholder="e.g. Tender bids due" maxlength="120">
+        <input class="ws-rename" id="tpCalDate" type="date" aria-label="Deadline date">
+        <button class="btn btn-outline btn-sm" type="submit">Add to Google Calendar</button>
+      </form>
+      <p class="ws-sub">Exports carry revision timestamps, scope grades and To confirm placeholders. Informational/educational reference only — not a product certification or formal engineering sign-off.</p>
+      <div id="tpGoogleMsg" role="status"></div>
+    </div>
+
     <div class="ws-sec">
       <h3>Saved designs</h3>
       <p class="ws-sub">Designs saved from the <a href="calculator.html">design calculator</a>. Each save keeps a revision.</p>
@@ -244,6 +264,7 @@
   </div>
 </footer>
 <script src="supabase-config.js"></script>
+<script src="lib/google-workspace.js" defer></script>
 <script src="supabase.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -296,9 +317,10 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('tpEmail').textContent = real.email;
     show(auth, false);
     show(ws, true);
-    loadProfile();
+    loadProfile(real);
     loadStudent();
-    loadDesigns();
+    importLocalDrafts().then(loadDesigns, loadDesigns);
+    wireGoogleExports();
   }
   function authErrorFromUrl() {
     var q = new URLSearchParams(location.search);
@@ -351,6 +373,115 @@ document.addEventListener('DOMContentLoaded', function () {
       profileMsg.style.color = '#b91c1c';
     });
   });
+
+  var googleWired = false;
+  function googleMsg(t, ok) {
+    var el = document.getElementById('tpGoogleMsg');
+    if (el) { el.textContent = t || ''; el.style.color = ok ? '#16a34a' : '#b91c1c'; }
+  }
+  function localDrafts() {
+    try { return window.TPGoogleWorkspace ? TPGoogleWorkspace.readDrafts(localStorage) : []; }
+    catch (e) { return []; }
+  }
+  function importLocalDrafts() {
+    var drafts = localDrafts();
+    var state = document.getElementById('tpDraftState');
+    if (!drafts.length) { if (state) state.textContent = 'No local drafts in this browser.'; return Promise.resolve(); }
+    if (state) state.textContent = 'Importing ' + drafts.length + ' local draft(s) to your account…';
+    var plan = TPGoogleWorkspace.importPlan(drafts);
+    var done = [];
+    return plan.reduce(function (chain, item) {
+      return chain.then(function () {
+        return TP.saveDesign({ name: item.name, kind: item.kind, data: item.data, label: item.label })
+          .then(function () { done.push(item.local_id); });
+      });
+    }, Promise.resolve()).then(function () {
+      TPGoogleWorkspace.clearDrafts(localStorage, done);
+      if (state) state.textContent = 'Imported ' + done.length + ' local draft(s).';
+    }).catch(function () {
+      TPGoogleWorkspace.clearDrafts(localStorage, done);
+      if (state) state.textContent = 'Imported ' + done.length + ' of ' + drafts.length + ' local draft(s); the rest stay in this browser.';
+    });
+  }
+  function download(name, type, content) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type: type }));
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function exportDesigns() {
+    return TP.listDesigns().then(function (rows) {
+      return Promise.all(rows.map(function (d) {
+        return TP.getDesign(d.id).then(function (full) { return Object.assign({}, d, full || {}); }, function () { return d; });
+      }));
+    });
+  }
+  function wireGoogleExports() {
+    if (googleWired) return; googleWired = true;
+    var driveBtn = document.getElementById('tpDrive');
+    var driveNote = document.getElementById('tpDriveNote');
+    var clientId = (window.TP_GOOGLE_AUTH && TP_GOOGLE_AUTH.clientId) || '';
+    if (!clientId) {
+      driveBtn.disabled = true;
+      driveNote.textContent = 'Google Drive export is not configured yet — download JSON/CSV instead.';
+    }
+    document.getElementById('tpExportJson').addEventListener('click', function () {
+      exportDesigns().then(function (rows) {
+        download('transformerpath-designs.json', 'application/json',
+          JSON.stringify(TPGoogleWorkspace.exportPayload(rows), null, 2));
+        googleMsg('Downloaded ' + rows.length + ' design(s).', true);
+      }).catch(function (err) { googleMsg((err && err.message) || 'Export failed.', false); });
+    });
+    document.getElementById('tpExportCsv').addEventListener('click', function () {
+      exportDesigns().then(function (rows) {
+        download('transformerpath-designs.csv', 'text/csv', TPGoogleWorkspace.exportCsv(rows));
+        googleMsg('Downloaded ' + rows.length + ' design(s).', true);
+      }).catch(function (err) { googleMsg((err && err.message) || 'Export failed.', false); });
+    });
+    driveBtn.addEventListener('click', function () {
+      if (!clientId) return;
+      googleMsg('Opening Google consent for Drive (drive.file only)…', true);
+      loadGis().then(function () {
+        return new Promise(function (resolve, reject) {
+          var client = google.accounts.oauth2.initTokenClient({
+            client_id: clientId, scope: TPGoogleWorkspace.DRIVE_SCOPE,
+            callback: function (resp) { resp && resp.access_token ? resolve(resp.access_token) : reject(new Error('Drive consent was not granted.')); },
+            error_callback: function () { reject(new Error('Drive consent did not complete.')); }
+          });
+          client.requestAccessToken();
+        });
+      }).then(function (token) {
+        return exportDesigns().then(function (rows) {
+          var up = TPGoogleWorkspace.driveUpload('transformerpath-designs.json', 'application/json',
+            JSON.stringify(TPGoogleWorkspace.exportPayload(rows), null, 2));
+          return fetch(up.url, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': up.contentType }, body: up.body })
+            .then(function (r) { if (!r.ok) throw new Error('Drive upload failed (' + r.status + ').'); })
+            .then(function () { google.accounts.oauth2.revoke(token, function () {}); });
+        });
+      }).then(function () { googleMsg('Saved to Google Drive.', true); })
+        .catch(function (err) { googleMsg((err && err.message) || 'Drive export failed.', false); });
+    });
+    document.getElementById('tpCalendar').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var url = TPGoogleWorkspace.calendarUrl({
+        title: document.getElementById('tpCalTitle').value,
+        date: document.getElementById('tpCalDate').value,
+        details: 'Added from TransformerPath workspace.'
+      });
+      if (!url) { googleMsg('Pick a date first.', false); return; }
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+  function loadGis() {
+    if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+    return new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = 'https://accounts.google.com/gsi/client';
+      sc.onload = resolve; sc.onerror = function () { reject(new Error('Google sign-in library did not load.')); };
+      document.head.appendChild(sc);
+    });
+  }
 
   function loadStudent() {
     var state = document.getElementById('tpStudentState');
@@ -423,12 +554,17 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  function loadProfile() {
+  function loadProfile(user) {
     TP.getProfile().then(function (row) {
       row = row || {};
-      document.getElementById('tpDisplayName').value = row.display_name || row.public_name || '';
-      document.getElementById('tpCompany').value = row.company || '';
-      document.getElementById('tpRole').value = row.role || '';
+      var meta = (user && user.user_metadata) || {};
+      var merged = window.TPGoogleWorkspace ? TPGoogleWorkspace.mergeProfile(row, {
+        name: meta.full_name || meta.name || '',
+        email_verified: !!(user && (user.email_confirmed_at || meta.email_verified))
+      }) : row;
+      document.getElementById('tpDisplayName').value = merged.display_name || '';
+      document.getElementById('tpCompany').value = merged.company || '';
+      document.getElementById('tpRole').value = merged.role || '';
     }).catch(function (err) {
       profileMsg.textContent = (err && err.message) || 'Profile is not available yet.';
       profileMsg.style.color = '#b91c1c';

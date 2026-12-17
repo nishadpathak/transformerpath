@@ -43,9 +43,34 @@ for (const file of Object.keys(hub.PAGES)) {
     assert(html.includes(label.replace(/&/g, '&amp;')), file + ' guide label ' + label);
     assert(exists(href), 'guide target exists ' + href);
   }
-  for (const row of hub.PART_ROWS) {
-    assert(html.includes(row[0].replace(/&/g, '&amp;')), file + ' part row ' + row[0]);
-    assert(exists(row[1]) && exists(row[3]), file + ' part targets exist ' + row[0]);
+  /* 3D component mapping: 7 sub-assemblies x guides/hubs/key check */
+  assert.strictEqual(hub.COMPONENT_MAP.length, 7, 'component map has 7 rows');
+  for (const col of ['3D component / sub-assembly', 'Primary practical guides',
+    'Matching component &amp; directory hubs', 'Key check &amp; workflow']) {
+    assert(html.includes(col), file + ' mapping column ' + col);
+  }
+  assert(html.includes('stay marked <strong>To confirm</strong>'), file + ' To confirm discipline');
+  const stats = require('../data/site-stats.json');
+  assert(html.includes(stats.manufacturers + ' makers across ' + stats.manufacturingCountries + ' countries'),
+    file + ' maker/country counts from site-stats');
+  for (const row of hub.COMPONENT_MAP) {
+    assert(html.includes(row.name.replace(/&/g, '&amp;')), file + ' component row ' + row.name);
+    assert(row.guides.length >= 3 && row.hubs.length >= 1, row.name + ' guides/hubs present');
+    assert(/To confirm/.test(row.check), row.name + ' check keeps To confirm');
+    for (const [href, label] of row.guides.concat(row.hubs)) {
+      assert(exists(href), row.name + ' target exists ' + href);
+      assert(html.includes('href="' + href + '"'), file + ' ' + row.name + ' link ' + href);
+      const plain = label.replace(/\{(makers|countries|learning|pro|csv)\}/g, '').trim();
+      assert(html.includes(plain.split(' (')[0].replace(/&/g, '&amp;')),
+        file + ' ' + row.name + ' label ' + label);
+    }
+  }
+  for (const name of ['Core &amp; windings (active part)', 'Tap-changer (OLTC / off-circuit)',
+    'Bushings &amp; leads', 'Cooling system (radiators, fans/pumps, cooling mode)',
+    'Insulating liquid &amp; solid insulation (oil, esters, transformerboard)',
+    'Protection &amp; monitoring accessories (e.g. Buchholz relay)',
+    'Tank &amp; enclosure (oil-immersed vs cast-resin)']) {
+    assert(html.includes(name), file + ' supplied component ' + name);
   }
   for (const href of ['/calculator.html', '/components.html', '/tenders.html', '/markets.html',
     '/rfq.html', '/learn.html', '/pricing.html', '/data.html', '/terms.html']) {
@@ -146,6 +171,22 @@ for (const file of ['power3d.html', 'explorer.html', 'learn.html', 'pricing.html
     assert(/not a product certification/.test(o.description), 'pricing offer non-certification');
   }
   assert(/11 interactive 3D models/.test(learn.description), 'pricing Learning 11 models');
+}
+
+/* Inspector bridge: clicked-part panel carries the same guide mapping
+ * (pages loading component-3d-bridge.js). Root explorers do not load the
+ * bridge, so their mapping is the plain-HTML table asserted above. */
+{
+  const bridge = read('component-3d-bridge.js');
+  assert(bridge.includes('Practical guides for this part'), 'bridge guide block heading');
+  assert(bridge.includes('To confirm'), 'bridge To confirm discipline');
+  assert(/not a product certification/.test(bridge), 'bridge non-certification');
+  const guideHrefs = [...bridge.matchAll(/'(\/guides\/[a-z-]+\/)'/g)].map((m) => m[1]);
+  assert(guideHrefs.length >= 20, 'bridge maps guides per component category');
+  for (const href of new Set(guideHrefs)) assert(exists(href), 'bridge guide exists ' + href);
+  for (const kw of ['buchholz', 'radiator', 'bushing', 'oltc', 'transformerboard']) {
+    assert(bridge.toLowerCase().includes(kw), 'bridge matches part keyword ' + kw);
+  }
 }
 
 console.log('three-d-hub PASS');
