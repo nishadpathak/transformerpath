@@ -46,11 +46,11 @@ check(!noAddress.address, 'JSON-LD omits the address when city and country are d
 const countryOnly = schema.entryNode('https://transformerpath.com/manufacturers/miron/', {
   name: 'Miron', city: '—', country: 'Argentina', asOrganization: true
 });
-check(countryOnly.address && countryOnly.address.addressCountry === 'Argentina' && !countryOnly.address.addressLocality, 'JSON-LD keeps the country and omits a dash city');
+check(countryOnly.address && countryOnly.address.addressCountry === 'AR' && !countryOnly.address.addressLocality, 'JSON-LD keeps the country and omits a dash city');
 const both = schema.entryNode('https://transformerpath.com/manufacturers/prolec-ge/', {
   name: 'Prolec GE', city: 'Apodaca', country: 'Mexico', asOrganization: true
 });
-check(both.address.addressLocality === 'Apodaca' && both.address.addressCountry === 'Mexico', 'JSON-LD keeps a real city and country');
+check(both.address.addressLocality === 'Apodaca' && both.address.addressCountry === 'MX', 'JSON-LD keeps a real city and country');
 
 const pages = fs.readFileSync(path.join(__dirname, '..', 'build-company-pages.js'), 'utf8');
 check(pages.indexOf('listedWhere(r.city, r.country)') !== -1, 'the profile generator omits a missing place from the lead');
