@@ -2,7 +2,7 @@
    Only an existing configured provider receives events. Never put form data,
    private query parameters, or an unverified purchase into telemetry. */
 var PLAUSIBLE_DOMAIN = "";
-// Dual-tag: new hello@ property first (the one Nishad can read), legacy
+// Dual-tag: new hello@ property first (the readable one), legacy
 // property second so its history keeps collecting if access is restored.
 // Sending only to the legacy ID left the readable property at zero visitors.
 var GA4_IDS = ["G-SKPXXSB89T", "G-98Q0V62L72"];
