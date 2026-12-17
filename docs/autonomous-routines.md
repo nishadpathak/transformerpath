@@ -24,7 +24,28 @@ models make the product better, not obsolete.
    Record the answer, implement the top item, measure next week.
 4. **Competitor = validation** — a rival feature is a lead to verify
    independently, never copy text/data/design. Log in competitor watch.
-5. **Small-bets scorecard** — track each asset separately (Intel,
+5. **Painkiller gate before building** — every new bet goes through
+   `lib/painkiller-gate.js` (`evaluateBet`): what should we actually
+   sell (money/time/status payoff, pain worsening), does the TP edge
+   overlap it, and will anyone pay (cheapest honest test, one real
+   payment within 7 days, first 10 by hand)? Vitamin or
+   ad-spend-dependent = park; no demand evidence = test-first; build
+   only with demand evidence, edge overlap, a real payment path and
+   the red-team pushback done ("why does this fail, where are we
+   kidding ourselves?"). No deceptive simulated checkout; real
+   checkout or a labelled waitlist only. Current verdicts:
+   `docs/offer-painkiller-audit-2026-12-17.md`.
+6. **Free sample before pitching** — Featured/Verified outreach goes
+   through `lib/free-sample-outreach.js` (`evaluateProspect`): inbound
+   listing requests and already-spending prospects (exhibitors, tender
+   bidders/awardees, paid directory/magazine presence) get a free
+   profile sample first — sourced facts with source + date, plant vs
+   group maximums separated, missing items "To confirm", claim link,
+   opt-out. No invented traffic/leads/testimonials, no ranking promise,
+   email only, no ad spend. Cold samples stay gated until SPF/DMARC
+   publish and the claim-pilot cap is explicitly approved. Plan and
+   first-10-by-hand test: `docs/free-sample-sales-2026-12-17.md`.
+7. **Small-bets scorecard** — track each asset separately (Intel,
    directory claims, book/Learning, RFQ, tenders, events) by visitors,
    claims and revenue; kill or park the lowest after 4 weeks of real data.
    LanguagePath stays parked until directed otherwise.
