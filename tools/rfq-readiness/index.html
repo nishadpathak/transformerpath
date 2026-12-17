@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer Inquiry &amp; RFQ Readiness Checker | TransformerPath</title>
+<meta name="description" content="Turn rough transformer requirements into a quote-ready inquiry: readiness score, blockers, conflicts and gaps flagged, unstated values kept To confirm, dated brief export. Free, no account.">
+<link rel="canonical" href="https://transformerpath.com/tools/rfq-readiness/">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=14"><link rel="stylesheet" href="/tp-nav.css?v=14">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 72px}.wrap p,.wrap li{line-height:1.6}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}label{display:block;font-size:.78rem;font-weight:700;margin:8px 0}input,select{width:100%;box-sizing:border-box;min-height:44px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}button{min-height:44px;padding:8px 14px;margin:4px;cursor:pointer}.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}.meta{font-size:.85rem;opacity:.85}.status{font-size:1.15rem;font-weight:800}pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px}</style>
+<script src="/consent.js" defer></script></head><body>
+<main class="wrap" id="main">
+<p><a href="/tools.html">← Engineering tools</a> · <a href="/rfq.html">RFQ Board</a> · <a href="/ai-lab/#inquiry-drafter">AI Lab inquiry drafter</a> · <a href="/workspace/">Workspace</a></p>
+<p class="meta"><strong>Engineering &amp; Procurement Tool · TransformerPath</strong></p>
+<h1>Check Your Transformer Inquiry Before You Request Quotes</h1>
+<p>Turn rough requirements into a structured specification checklist—flagging missing ratings, paralleling constraints, cooling/temperature-rise conventions, and test scope without guessing unstated values.</p>
+<p><a href="#scope-ratings"><strong>Start Readiness Check</strong></a> <a href="/guides/transformer-inquiry/">Read “Write the inquiry” Guide</a></p>
+<div class="card"><h2>How it works</h2><ol>
+<li><strong>Enter What You Know:</strong> Add ratings, tap/cooling details, paralleling needs, and test expectations—keeping unknown items marked <em>To confirm</em> rather than guessed.</li>
+<li><strong>Spot Missing or Conflicting Items:</strong> See clear flags where ratings, vector/impedance checks, IEC vs. IEEE temperature-rise basis, or test distinctions need clarification.</li>
+<li><strong>Share a Cleaner RFQ Brief:</strong> Post your requirement on the free <a href="/rfq.html">RFQ Board</a>, export a structured summary, or save a draft in this browser (free, local only).</li>
+</ol>
+<p><strong>Specification Checklist Notice:</strong> This tool helps structure inquiry checklists based on established engineering practice and referenced <strong>IEC</strong> / <strong>IEEE</strong> designations—unstated parameters stay marked <em>To confirm</em> and are never guessed. It is not a product certification, regulatory approval, or formal engineering sign-off.</p></div>
+
+<div class="card" id="scope-ratings"><h2>1. Scope &amp; Electrical Ratings</h2><div class="grid">
+<label>Equipment Type<select id="f-role"><option value="">To confirm</option><option>Power Transformer</option><option>GSU (Generator Step-Up)</option><option>Distribution Transformer</option><option>Dry-Type</option><option>Substation transformer</option><option>Unspecified</option></select></label>
+<label>Scope mode<select id="f-scopeMode"><option value="">To confirm</option><option>New unit</option><option>Replacement / parallel addition</option><option>Component / substation package</option></select></label>
+<label>Scope Status<select id="f-scopeGrade"><option value="">To confirm</option><option value="Confirmed">Confirmed Transformer Scope</option><option value="Inferred">Inferred (Substation / Project Notice)</option><option>Early Concept</option></select></label>
+</div><p class="meta">Mark <strong>Inferred / Under review</strong> when the requirement comes from a broader substation or project notice that does not state transformer count or MVA.</p></div>
+
+<div class="card"><h2>Core electrical &amp; rating inputs</h2><div class="grid">
+<label>Rated Power (MVA or kVA)<input id="f-rating" placeholder="To confirm"><span class="meta">Enter if stated; leave blank to mark as To confirm</span></label>
+<label>Primary Voltage (kV)<input id="f-hvKv" inputmode="decimal" placeholder="To confirm"></label>
+<label>Secondary Voltage (kV)<input id="f-lvKv" inputmode="decimal" placeholder="To confirm"></label>
+<label>Frequency (Hz)<input id="f-frequencyHz" inputmode="decimal" placeholder="To confirm — not assumed"></label>
+<label>Phase count<select id="f-phases"><option value="">To confirm</option><option>3-phase</option><option>1-phase</option></select></label>
+<label>Unit Quantity<input id="f-unitCount" inputmode="numeric" placeholder="To confirm"></label>
+<label>Tap Changer<select id="f-tapChanger"><option value="">To confirm</option><option>OLTC (On-Load Tap-Changer)</option><option>Off-Circuit / De-Energized</option><option>None / fixed taps</option></select></label>
+<label>Tap range / step size<input id="f-tapRange" placeholder="e.g. ±10% in 1.25% steps"></label>
+</div></div>
+
+<div class="card"><h2>2. Paralleling, Cooling &amp; Standards</h2><div class="grid">
+<label>Vector Group &amp; Phase Displacement<input id="f-vectorGroup" placeholder="e.g. Dyn11, YNd11"></label>
+<label>Operating in Parallel?<select id="f-paralleling"><option value="">To confirm</option><option>Yes — check matching criteria</option><option>No</option></select></label>
+<label>Short-circuit impedance (% / tolerance)<input id="f-impedancePct" placeholder="To confirm"></label>
+<label>Cooling Code<input id="f-coolingCode" placeholder="e.g. ONAN/ONAF, AN/AF"></label>
+<label>Temperature Rise<input id="f-tempRise" placeholder="To confirm"></label>
+<label>Standards Basis<select id="f-tempRiseBasis"><option value="">To confirm</option><option value="IEC">IEC (e.g., IEC 60076-1 / IEC 60076-7)</option><option value="IEEE/ANSI">IEEE/ANSI (e.g., IEEE C57.12.90 / IEEE C57.91)</option><option>Both / Specify in contract</option></select></label>
+<label>Site ambient / altitude / indoor-outdoor<input id="f-siteConditions" placeholder="To confirm"></label>
+</div></div>
+
+<div class="card"><h2>Standards, tests &amp; commercial terms</h2><div class="grid">
+<label>Applicable IEC / IEEE-ANSI designations<input id="f-standards" placeholder="e.g. IEC 60076 series"></label>
+<label>Routine, Type, Special &amp; Site Test Notes<input id="f-tests" placeholder="Distinguish routine vs type/special"></label>
+<label>Pre-energization / baseline expectations<input id="f-baseline" placeholder="e.g. FAT records, FRA + oil baselines"></label>
+<label>Target Delivery Window<input id="f-delivery" placeholder="To confirm"></label>
+<label>Country / Site Context<input id="f-country" placeholder="To confirm"></label>
+</div></div>
+
+<div class="card"><h2>3. Readiness score &amp; gap triage</h2>
+<button id="assess" type="button">Run readiness check</button>
+<button id="example" type="button">Load a worked example</button>
+<button id="clear" type="button">Clear</button>
+<p class="status" id="status" aria-live="polite"></p>
+<div id="findings"></div></div>
+
+<div class="card"><h2>4. Export brief or post to RFQ Board</h2>
+<button id="export-md" type="button">Export brief (Markdown/text)</button>
+<button id="export-csv" type="button">Export brief (CSV)</button>
+<button id="copy" type="button">Copy Structured Brief</button>
+<button id="save" type="button">Save draft in this browser (free)</button> <a href="/rfq.html"><strong>Post to Free RFQ Board</strong></a> <a href="/pricing.html">Explore Learning ($199) &amp; Design Calculator</a>
+<button id="load" type="button">Reload saved draft</button>
+<p class="meta">Drafts save in this browser only — no account, nothing sent to our servers, no sync across devices. Engineering Pro ($599) does not add cloud template saving; see the honest boundary below.</p>
+<pre id="brief" aria-live="polite">Run the readiness check to generate your dated brief.</pre></div>
+
+<div class="card"><h2>Free vs paid — honest boundary</h2>
+<p><strong>Free, in full:</strong> this checker (all steps, score, blockers/conflicts/gaps), dated Markdown/CSV/text export, browser-local draft save/reuse, <a href="/rfq.html">RFQ Board</a> posting, <a href="/guides/transformer-inquiry/">practical guides</a> and the <a href="/ai-lab/#inquiry-drafter">AI Lab inquiry drafter</a>. Scope truth and non-certification notes are never paywalled.</p>
+<p><strong>Not included, on any plan:</strong> cloud templates or saved spec briefs that sync across devices, email alerts, certification or stamped sign-off, or a supplier quote. No current plan unlocks sync or alerts.</p>
+<ul>
+<li><a href="/pricing.html">Learning — $199</a>: single payment, 12 months, no auto-renewal; 26-chapter design course, 11 interactive 3D models, live IEC 60076 design calculator.</li>
+<li><a href="/pricing.html">Engineering Pro — $599</a>: single payment, 12 months, no auto-renewal; everything in Learning plus BOM/material costing, PDF reports, rating-plate and factory-test drafting, country adapter. It does not add cloud templates, saved-brief sync, or alerts.</li>
+<li><a href="/data.html#csv_tenders">Tenders CSV — $99</a> / Data CSVs: one-time checkout for dated register snapshots, not a live feed. Refunds are conditional, not a blanket guarantee — see <a href="/terms.html">Terms</a>.</li>
+</ul></div>
+
+<div class="card"><h2>Guides for the gaps</h2><ul>
+<li><a href="/guides/transformer-inquiry/">Write the inquiry</a> · <a href="/guides/reading-a-transformer-nameplate/">Read the nameplate</a></li>
+<li><a href="/guides/cooling-and-temperature-rise/">Cooling and temperature rise</a> · <a href="/guides/vector-group-and-paralleling/">Vector group and paralleling</a></li>
+<li><a href="/guides/factory-acceptance-tests/">Factory acceptance tests (IEC 60076-1 / IEEE C57.12.90)</a> · <a href="/guides/site-tests-before-energization/">Site tests before energization</a></li>
+</ul>
+<p class="meta">TransformerPath is a directory and intelligence platform, not a transformer factory or buyer, and not a commercial broker.</p></div>
+</main>
+<script src="/lib/rfq-readiness.js"></script>
+<script src="/tools/rfq-readiness/app.js"></script>
+</body></html>

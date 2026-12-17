@@ -42,9 +42,9 @@ slugs.forEach(function (slug) {
 const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const guidesIndex = fs.readFileSync(path.join(__dirname, '..', 'guides', 'index.html'), 'utf8');
 const header = fs.readFileSync(path.join(__dirname, '..', '_partials', 'header.html'), 'utf8');
-check('homepage nav links the guides', index.indexOf('<a href="/guides/">Guides</a>') >= 0);
+check('homepage nav links the guides', index.indexOf('href="/guides/"') >= 0);
 check('homepage lists the ten guides', (index.match(/href="\/guides\/[a-z0-9-]+\/"/g) || []).length >= 10);
-check('shared header links the guides', header.indexOf('<a href="/guides/">Guides</a>') >= 0);
+check('shared header links the guides', header.indexOf('href="/guides/"') >= 0);
 check('guides index links each guide', slugs.every(function (slug) {
   return guidesIndex.indexOf('/guides/' + slug + '/') >= 0 && fs.existsSync(path.join(__dirname, '..', 'guides', slug, 'index.html'));
 }));

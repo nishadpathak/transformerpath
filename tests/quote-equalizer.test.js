@@ -9,3 +9,18 @@ assert.ok(html.includes('Checkout is not open yet'));assert.ok(!/buy\.stripe|che
 assert.ok(fs.readFileSync('tools.html','utf8').includes('/tools/quote-equalizer/'));
 assert.ok(fs.readFileSync('sitemap-core.xml','utf8').includes('/tools/quote-equalizer/'));
 console.log('quote-equalizer PASS');
+// MicroSaaS trends 2026-12-17: narrow workflow, trust layer, hybrid pricing, embedded distribution
+const {completeness,auditEntry}=require('../tools/quote-equalizer/app.js');
+const w=completeness([{name:'A',price:1,p0:10,pk:50},{name:'B',price:1,p0:10,pk:50,source:'Offer 1 Dec 2026',basis:'typical',scope:'ex-works',lead:'20 weeks'}]);
+assert.ok(w.some(x=>x.includes('source document/date not stated')));
+assert.ok(w.some(x=>x.includes('loss basis not stated')));
+assert.strictEqual(completeness([{name:'A',price:1,p0:1,pk:1,source:'s',basis:'guaranteed',scope:'x',lead:'1'}]).length,0);
+assert.ok(completeness([{name:'A',price:1,p0:1,pk:1,source:'s',basis:'guaranteed',scope:'x',lead:'1'},{name:'B',price:1,p0:1,pk:1,source:'s',basis:'typical',scope:'x',lead:'1'}]).some(x=>x.includes('Mixed loss bases')));
+const ae=auditEntry('ranked',8000,3000,r,new Date('2026-12-17T00:00:00Z'));
+assert.strictEqual(ae.winner,'A');assert.strictEqual(ae.evaluated[0].source,'not stated');
+assert.ok(html.includes('one-time award pack'));assert.ok(html.includes('workspace subscription'));
+assert.ok(html.includes('pricing under test'));assert.ok(html.includes('Human-in-the-loop'));
+assert.ok(html.includes('Audit trail'));assert.ok(!/buy\.stripe/i.test(html));
+assert.ok(fs.readFileSync('ai-lab/index.html','utf8').includes('/tools/quote-equalizer/'));
+assert.ok(fs.readFileSync('tools/bid-evaluator/index.html','utf8').includes('/tools/quote-equalizer/'));
+console.log('quote-equalizer trends PASS');

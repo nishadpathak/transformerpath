@@ -12,7 +12,7 @@ assert.match(hero, /<input\b(?=[^>]*type="search")(?=[^>]*name="q")(?=[^>]*\breq
 const quick = hero.match(/<nav class="home-wayfinding"[^>]*>[\s\S]*?<\/nav>/)?.[0];
 assert.ok(quick);
 assert.deepEqual([...quick.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
-  '/directory.html', '/intel.html', '/tenders.html?status=open', '/learn.html', '/tools.html', '/find-a-part.html'
+  '/manufacturers.html', '/tenders.html?status=open', '/guides/', 'power3d.html'
 ]);
 assert.ok(hero.indexOf('class="home-search"') < hero.indexOf('class="home-wayfinding"'), 'search is the first task');
 assert.ok(page.indexOf(hero) < page.indexOf('class="home-hero-banner"'), 'mobile image does not obstruct primary tasks');
@@ -24,4 +24,4 @@ assert.match(hero, /aria-controls="heroVideoModal"/);
 assert.match(page, /id="hero-intel-cta"/);
 assert.match(page, /id="hero-live-pill"/);
 assert.match(page, /search\.html\?q=Transformerboard/);
-console.log('Homepage wayfinding: one search and six direct tasks, optional 3D and RFQ, sourced coverage retained.');
+console.log('Homepage wayfinding: one search and four high-intent tasks, optional 3D and RFQ, sourced coverage retained.');
