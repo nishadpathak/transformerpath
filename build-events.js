@@ -387,7 +387,7 @@ Object.keys(groups).forEach((slug) => {
     const edBody = '<nav style="font-size:.8rem"><a href="../../">Home</a> › <a href="../../events.html">Events</a> › <a href="../' + esc(slug) + '/">' + esc(seriesName) + '</a> › ' + esc(ev.name) + '</nav>' +
       '<h1>' + esc(ev.name) + '</h1>' + (stepGuide ? stepLocale.handoffLink('en') : '') +
       '<p>' + (badge || '') + '</p>' +
-      '<h2>When and where is ' + esc(ev.name) + ' taking place?</h2>' +
+      '<h2>' + esc(eventAeo.editionHeading(ev, TODAY)) + '</h2>' +
       eventAeo.editionLead(ev, TODAY) +
       eventAeo.confirmedVsPending(ev, TODAY) +
       (ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-promo').editionPromo(TODAY) : '') +
@@ -415,7 +415,8 @@ Object.keys(groups).forEach((slug) => {
       (!ev.post_show && (ev.intel_links || []).length ? '<h2>Post-event summary</h2><ul>' + ev.intel_links.map((id) => '<li><a href="../' + esc(id) + '/summary/">' + esc(id) + '</a></li>').join('') + '</ul>' : '') +
       relatedHtml(ev) +
       eventAeo.relatedBlock(ev, Object.assign({}, marketFor(ev),
-        { seriesSlug: slug, seriesName: seriesName, online: schema.isOnlineEvent(ev) })) +
+        { seriesSlug: slug, seriesName: seriesName, online: schema.isOnlineEvent(ev),
+          today: TODAY, nextEdition: eventAeo.nextConfirmedEdition(list, TODAY, ev.id) })) +
       siblingHtml +
       (pastEd ? '' : '<p id="series-cta"><b>Meet the industry at ' + esc(ev.name) + '</b></p>');
     const edCrumbs = [

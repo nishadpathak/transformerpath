@@ -159,10 +159,67 @@ assert.strictEqual(sitemap.isPastEventPage('events/step-power-transformers-2027/
 assert.strictEqual(sitemap.isPastEventPage('events/step-power-transformers/index.html', TODAY), false);
 assert.strictEqual(sitemap.rowDecision('events/saudi-smart-grid-2026/index.html', '2026-12-01'), 'omit');
 
+/* Concluded vs upcoming: Middle East Energy 2026 (concluded) vs 2027.
+ * Concluded editions stay indexed historical records with past-tense
+ * framing and a direct link to the next CONFIRMED edition. */
+const mee26 = byId('middle-east-energy-2026');
+const mee27 = byId('middle-east-energy-2027');
+const mee28 = byId('middle-east-energy-2028');
+assert(mee26 && mee27 && mee28, 'MEE records exist');
+assert.strictEqual(aeo.statusLabel(mee26, TODAY), 'Completed');
+assert.strictEqual(aeo.editionHeading(mee26, TODAY),
+  'When and where was Middle East Energy 2026 (50th edition) held?');
+assert.strictEqual(aeo.editionHeading(step, TODAY),
+  'When and where is STEP 2027 — Power Transformers Seminar taking place?');
+const meeSeries = canon.filter((e) => e.series_slug === 'middle-east-energy');
+const nxt = aeo.nextConfirmedEdition(meeSeries, TODAY, mee26.id);
+assert.strictEqual(nxt.id, 'middle-east-energy-2027', 'next confirmed skips TBA 2028');
+assert.strictEqual(aeo.nextConfirmedEdition([mee26, mee28], TODAY, mee26.id), null,
+  'projected/TBA never presented as next confirmed');
+const meeBlock = aeo.editionBlock(mee26, TODAY, {
+  seriesSlug: 'middle-east-energy', seriesName: 'Middle East Energy', nextEdition: nxt
+});
+for (const term of [
+  'held?', 'took place on 1–3 September 2026', 'completed edition',
+  'historical reference record', 'What was recorded for this concluded edition?',
+  'Next confirmed edition:', '/events/middle-east-energy-2027/',
+  '11–13 May 2027', 'recorded venue differs',
+  '/events/middle-east-energy/', '/laboratories.html',
+  '/rental-emergency.html', '/power3d.html', 'not a product certification',
+  'placement is shown only after review'
+]) assert(meeBlock.includes(term), 'MEE concluded block missing ' + term);
+assert(!meeBlock.includes('before booking'), 'concluded edition has no booking prompt');
+assert(!meeBlock.includes('taking place?'), 'concluded edition not framed as upcoming');
+for (const href of [...meeBlock.matchAll(/href="([^"]+)"/g)].map((m) => m[1])) {
+  assert(exists(href), 'MEE block dead link ' + href);
+}
+/* No next confirmed edition: stated plainly, never guessed */
+const orphanBlock = aeo.editionBlock(sasg, TODAY, { seriesSlug: 'saudi-smart-grid', seriesName: 'SASG', nextEdition: null });
+assert(orphanBlock.includes('no next confirmed edition is currently recorded'), 'orphan concluded wording');
+assert(orphanBlock.includes('historical reference record'), 'orphan historical framing');
+/* Concluded confirmed edition stays indexable (not deleted/noindexed) */
+assert.strictEqual(eventSeo.shouldNoindexEdition(mee26, TODAY), false, 'concluded confirmed stays indexed');
+/* Schema: concluded keeps past dates + place, no invalid EventCompleted,
+ * and is not marked EventScheduled as if upcoming. EventStatusType has
+ * five members; EventCompleted is not one of them. */
+const meeNode = schema.eventNode('https://transformerpath.com/events/middle-east-energy-2026/',
+  eventSeo.editionInput(mee26));
+assert.strictEqual(meeNode['@type'], 'Event');
+assert(String(meeNode.startDate).startsWith('2026-09-01'), 'concluded startDate retained');
+assert(String(meeNode.endDate).startsWith('2026-09-03'), 'concluded endDate retained');
+assert.strictEqual(meeNode.eventStatus, undefined, 'concluded omits eventStatus');
+assert.strictEqual(meeNode.isPartOf.url, 'https://transformerpath.com/events/middle-east-energy/');
+assert.deepStrictEqual(schema.validateEventNode(meeNode), [], 'concluded node validates');
+const bogus = Object.assign({}, meeNode, { eventStatus: 'https://schema.org/EventCompleted' });
+assert(schema.validateEventNode(bogus).some((e) => e.includes('EventStatusType')),
+  'validator rejects invalid EventCompleted');
+
 /* Wiring: generators use the AEO layer; gate runs this test */
 assert(read('build-events.js').includes('require(' + "'./lib/event-aeo')"), 'build-events wiring');
 assert(read('build-events.js').includes('eventAeo.seriesBlock'), 'series block wired');
 assert(read('build-events.js').includes('eventAeo.editionLead'), 'edition lead wired');
+assert(read('build-events.js').includes('eventAeo.editionHeading'), 'edition heading wired');
+assert(read('build-events.js').includes('eventAeo.nextConfirmedEdition'), 'next confirmed edition wired');
 assert(read('lib/seo-catalog.js').includes('seriesMetaDescription'), 'seo pass hub meta wired');
 assert(read('netlify.toml').includes('tests/events-seo-aeo.test.js'), 'netlify gate wired');
 
