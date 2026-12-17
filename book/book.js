@@ -39,3 +39,26 @@ if(typeof document!=='undefined'){
  applySize();
  [['bk-font-down',-0.1],['bk-font-up',0.1]].forEach(function(pair){var b=$(pair[0]);if(b)b.addEventListener('click',function(){size=Math.min(1.4,Math.max(0.85,size+pair[1]));try{localStorage.setItem('tp-book-font',size);}catch(e){}applySize();});});
 }
+/* Level/bookmark filter, manual read marks, notes export — original TP reader tools, this browser only */
+if(typeof document!=='undefined'){
+ var readMarks={};try{readMarks=JSON.parse(localStorage.getItem('tp-book-read-v1')||'{}');}catch(e){}
+ document.querySelectorAll('[data-read]').forEach(function(btn){var n=btn.getAttribute('data-read');
+  function label(){btn.textContent=readMarks[n]?'✓ Read':'Mark read';btn.setAttribute('aria-pressed',!!readMarks[n]);}
+  label();btn.addEventListener('click',function(){readMarks[n]=!readMarks[n];try{localStorage.setItem('tp-book-read-v1',JSON.stringify(readMarks));}catch(e){}label();});});
+ var filterBtns=document.querySelectorAll('[data-filter]');
+ function applyFilter(f){var shown=0;var marks={};try{marks=JSON.parse(localStorage.getItem('tp-book-bookmarks-v1')||'{}');}catch(e){}
+  document.querySelectorAll('.bk-ch').forEach(function(li){var ok=f==='all'||(f==='bookmarked'?!!marks[li.getAttribute('data-chapter')]:li.getAttribute('data-level')===f);
+   li.style.display=ok?'':'none';if(ok)shown++;});
+  var c=document.getElementById('bk-filter-count');if(c)c.textContent=shown+' chapter'+(shown===1?'':'s')+' shown';
+  filterBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===f);});}
+ filterBtns.forEach(function(b){b.addEventListener('click',function(){applyFilter(b.getAttribute('data-filter'));});});
+ var exp=document.getElementById('bk-export');
+ if(exp)exp.addEventListener('click',function(){var marks={};try{marks=JSON.parse(localStorage.getItem('tp-book-bookmarks-v1')||'{}');}catch(e){}
+  var lines=['TransformerPath Design Curriculum — my reading list',''];
+  document.querySelectorAll('.bk-ch').forEach(function(li){var n=li.getAttribute('data-chapter');var t=li.querySelector('.bk-t a');
+   lines.push('Chapter '+n+': '+(t?t.textContent:'')+(marks[n]?' [bookmarked]':'')+(readMarks[n]?' [read]':''));});
+  lines.push('','My notes:','',(document.getElementById('bk-notes')||{}).value||'');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+  a.download='transformerpath-book-notes.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);});
+ var pr=document.getElementById('bk-print');if(pr)pr.addEventListener('click',function(){window.print();});
+}
