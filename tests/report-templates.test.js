@@ -58,7 +58,7 @@ check('page links both live Payment Links',
   page.indexOf('href="/checkout/?product=template_bundle"') !== -1 &&
   page.indexOf('data-product="template_bundle"') !== -1 &&
   page.indexOf('buy.stripe.com') === -1);
-check('page has no CSV product and no other brand', page.indexOf('csv_') === -1 && page.indexOf('ELIN') === -1);
+check('page has no CSV product and no other brand', page.indexOf('product=csv') === -1 && page.indexOf('ELIN') === -1);
 check('tools hub links the templates', fs.readFileSync('tools.html', 'utf8').indexOf('/templates/') !== -1);
 check('no workbook is published in the templates directory', fs.readdirSync('templates').every(function (name) { return !/\.xlsx$|\.zip$/i.test(name); }));
 

@@ -62,7 +62,7 @@ check('WETEX 2027 is noindex', /noindex/.test(robots(wetex2027)), robots(wetex20
 check('WETEX 2027 canonical is its own year URL', canon(wetex2027) === 'https://transformerpath.com/events/wetex-2027/');
 check('WETEX hub is indexable', robots(wetexHub) === 'index,follow', robots(wetexHub));
 check('WETEX hub canonical is the series URL', canon(wetexHub) === 'https://transformerpath.com/events/wetex/');
-check('WETEX hub lists the editions', wetexHub.indexOf('Editions') !== -1 && wetexHub.indexOf('wetex-2026') !== -1);
+check('WETEX hub lists the editions', (wetexHub.indexOf('Editions') !== -1 || wetexHub.indexOf('Tracked editions') !== -1) && wetexHub.indexOf('wetex-2026') !== -1);
 check('Middle East Energy 2027 is self-canonical and indexable',
   canon(mee2027) === 'https://transformerpath.com/events/middle-east-energy-2027/' && robots(mee2027) === 'index,follow');
 check('Middle East Energy hub is a series list', meeHub.indexOf('data-tp-event-role="hub"') !== -1 && meeHub.indexOf('middle-east-energy-2027') !== -1);

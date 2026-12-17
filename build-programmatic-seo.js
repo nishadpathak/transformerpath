@@ -7,6 +7,10 @@
 const fs = require('fs');
 const path = require('path');
 const titleMeta = require('./lib/seo-title-meta');
+const { resolveCompanyAlias } = require('./lib/company-aliases');
+/* Alias/plant records (e.g. Prolec GE Waukesha) link to the canonical
+ * company profile, never to the alias redirect stub. */
+const canonicalSlug = c => { const a = resolveCompanyAlias(c.name || ''); return a.aliased ? a.slug : c.slug; };
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const slugify = s => String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const HEAD = fs.readFileSync('_partials/header.html','utf8').trim().replace(/(href|src)="(?!https?:|mailto:|#|\/|data:)([^"]+)"/g,'$1="/$2"');
@@ -67,13 +71,13 @@ for (const cap of CAPS) {
    `<p class="p-muted">Sourced directory records only. Listing is not certification, ranking, plant-capability proof, or utility approval; payment never buys ranking or evidence. ${esc(cap.note||'Verify plant-level voltage/MVA evidence before commercial decisions.')}</p>`+
    `<p><b>Provenance:</b> TransformerPath directory dataset generated ${esc(String(dir.generated||'').slice(0,10))}; each row shows its own last-verified date where recorded. Unknown fields are shown as “not stated”, never inferred.</p>`+
    `<table><thead><tr><th>Company</th><th>Country</th><th>Max voltage</th><th>Max MVA</th><th>Evidence</th><th>Last verified</th></tr></thead><tbody>`+
-   shown.map(c=>`<tr><td>${fs.existsSync('manufacturers/'+c.slug+'/index.html')?`<a href="/manufacturers/${esc(c.slug)}/" style="color:var(--accent)">${esc(c.name)}</a>`:esc(c.name)}</td><td>${esc(c.country||'not stated')}</td><td>${esc(c.voltage&&c.voltage.value||'not stated')}</td><td>${esc(c.mva&&c.mva.value||'not stated')}</td><td>${esc(c.evidence||'UNKNOWN')}</td><td>${esc(c.last_verified||'not stated')}</td></tr>`).join('')+
+   shown.map(c=>`<tr><td>${fs.existsSync('manufacturers/'+canonicalSlug(c)+'/index.html')?`<a href="/manufacturers/${esc(canonicalSlug(c))}/" style="color:var(--accent)">${esc(c.name)}</a>`:esc(c.name)}</td><td>${esc(c.country||'not stated')}</td><td>${esc(c.voltage&&c.voltage.value||'not stated')}</td><td>${esc(c.mva&&c.mva.value||'not stated')}</td><td>${esc(c.evidence||'UNKNOWN')}</td><td>${esc(c.last_verified||'not stated')}</td></tr>`).join('')+
    `</tbody></table>${rows.length>shown.length?`<p class="p-muted">Showing ${shown.length} of ${rows.length} tracked records alphabetically — use the <a href="/directory.html" style="color:var(--accent)">searchable directory</a> for the full set. Order is alphabetical, not a ranking.</p>`:''}`+
    (cap.slug === '765-kv' ? '' : `<h2>Next steps</h2><ul><li><a href="${cap.guide}" style="color:var(--accent)">${esc(cap.guideLabel)}</a></li><li><a href="/markets.html" style="color:var(--accent)">Country transformer markets and grid operators</a></li><li><a href="/tenders/category/open-transformer-tenders/" style="color:var(--accent)">Open transformer tenders</a></li><li><a href="/rfq.html" style="color:var(--accent)">Post a requirement on the RFQ board</a></li><li><a href="/data.html" style="color:var(--accent)">Directory and tender data CSVs</a></li></ul>`);
   const capCopy = titleMeta.capabilityCopy(cap.title, rows.length);
   write(`manufacturers/capability/${cap.slug}/index.html`, page({url,title:hub ? cap.title : capCopy.title.replace(/ \| TransformerPath$/,''),desc:cap.slug === '765-kv' ? 'Find 765 kV transformer manufacturers and compare sourced voltage and MVA data. Check plant test capacity, transport and lead times before an RFQ.' : capCopy.description,
     crumbs:[{name:'Home',url:'/'},{name:'Manufacturers',url:'/manufacturers.html'},{name:cap.title}],
-    body, schema:{'@context':'https://schema.org','@type':'CollectionPage',name:cap.title,url:'https://transformerpath.com'+url,dateModified:String(dir.generated||'').slice(0,10),mainEntity:{'@type':'ItemList',name:cap.title,itemListOrder:'https://schema.org/ItemListUnordered',numberOfItems:rows.length,itemListElement:shown.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,...(fs.existsSync('manufacturers/'+c.slug+'/index.html')?{url:'https://transformerpath.com/manufacturers/'+c.slug+'/'}:{})}))},publisher:{'@type':'Organization',name:'TransformerPath',url:'https://transformerpath.com/'}}}));
+    body, schema:{'@context':'https://schema.org','@type':'CollectionPage',name:cap.title,url:'https://transformerpath.com'+url,dateModified:String(dir.generated||'').slice(0,10),mainEntity:{'@type':'ItemList',name:cap.title,itemListOrder:'https://schema.org/ItemListUnordered',numberOfItems:rows.length,itemListElement:shown.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,...(fs.existsSync('manufacturers/'+canonicalSlug(c)+'/index.html')?{url:'https://transformerpath.com/manufacturers/'+canonicalSlug(c)+'/'}:{})}))},publisher:{'@type':'Organization',name:'TransformerPath',url:'https://transformerpath.com/'}}}));
   built.push(url);
 }
 for (const cat of TENDER_CATS) {

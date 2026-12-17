@@ -555,6 +555,7 @@
     camera.lookAt(0, 0, 0);
   }
   canvas.addEventListener("wheel", function (e) {
+    if (!e.ctrlKey) return;
     e.preventDefault();
     zoom(e.deltaY > 0 ? 1.1 : 0.9);
   }, { passive: false });

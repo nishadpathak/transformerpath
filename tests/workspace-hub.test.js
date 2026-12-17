@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('fs');
 const assert = require('assert');
-const html = fs.readFileSync('workspace/index.html', 'utf8');
+const html = fs.readFileSync('workspace-hub/index.html', 'utf8');
 const stats = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8'));
 const paid = require('../lib/paid-listings.js');
 const listings = paid.PAYMENT_LINKS;
@@ -11,13 +11,13 @@ function price(key) {
   return row.amountCents / 100;
 }
 // Counts match site-stats, dated, no stale figures
-assert(html.includes(stats.manufacturers + ' manufacturers'));
-assert(html.includes(stats.manufacturingCountries + ' manufacturing countries'));
-assert(html.includes(stats.tenders + ' tracked tenders'));
-assert(html.includes(stats.awards + ' awards'));
-assert(html.includes(stats.countries + ' national grids'));
-assert(html.includes(stats.upcomingEvents + ' upcoming events'));
-assert(html.includes('15 Dec 2026'), 'stats date shown');
+assert(html.includes('data-stat="manufacturers">' + stats.manufacturers + '</span> manufacturers'));
+assert(html.includes('data-stat="manufacturingCountries">' + stats.manufacturingCountries + '</span> manufacturing countries'));
+assert(html.includes('data-stat="tenders">' + stats.tenders + '</span> tracked tenders'));
+assert(html.includes('data-stat="awards">' + stats.awards + '</span> awards'));
+assert(html.includes('data-stat="countries">' + stats.countries + '</span> national grids'));
+assert(html.includes('data-stat="upcomingEvents">' + stats.upcomingEvents + '</span> upcoming events'));
+assert(html.includes('data-stat="updated" datetime="' + stats.updated + '">' + stats.updated + '</time>'), 'stats date shown and bound');
 assert(!/\b272\b/.test(html), 'no stale 272');
 // Prices match payment config
 assert(html.includes('Tenders CSV — $' + price('csv_tenders')));
@@ -46,9 +46,9 @@ for (const k of ['country_slug', 'capability_slug', 'standard_code', 'tender_id'
   assert(html.includes(k), 'missing key ' + k);
 }
 // Wiring
-assert(fs.readFileSync('build-dist.js', 'utf8').includes("'workspace'"), 'dist allowlist');
-assert(fs.readFileSync('tools.html', 'utf8').includes('href="/workspace/"'), 'tools card');
-assert(fs.readFileSync('sitemap-core.xml', 'utf8').includes('https://transformerpath.com/workspace/'), 'sitemap');
+assert(fs.readFileSync('build-dist.js', 'utf8').includes("'workspace-hub'"), 'dist allowlist');
+assert(fs.readFileSync('tools.html', 'utf8').includes('href="/workspace-hub/"'), 'tools card');
+assert(fs.readFileSync('sitemap-core.xml', 'utf8').includes('https://transformerpath.com/workspace-hub/'), 'sitemap');
 assert(fs.readFileSync('netlify.toml', 'utf8').includes('tests/workspace-hub.test.js'), 'build gate');
 // Link targets exist
 for (const p of ['tools/tender-tracker/index.html', 'tools/quote-equalizer/index.html',
@@ -57,7 +57,7 @@ for (const p of ['tools/tender-tracker/index.html', 'tools/quote-equalizer/index
   assert(fs.existsSync(p), 'missing target ' + p);
 }
 // State summary: counts only, no values leaked
-const { summarize } = require('../workspace/workspace.js');
+const { summarize } = require('../workspace-hub/workspace.js');
 const store = { _d: {
   'tp-tender-watchlist-v1': JSON.stringify([{ id: 'x', note: 'secret note' }]),
   'tp-tender-views-v1': JSON.stringify([{ name: 'gcc' }]),
