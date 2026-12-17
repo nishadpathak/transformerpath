@@ -35,3 +35,10 @@ assert.strictEqual((book.match(/data-bookmark=/g)||[]).length,26,'bookmark per c
 for(const t of['Design projects','Project A','Project B','Project C','See it move','prefers-reduced-motion','101'])assert(book.includes(t),t);
 assert(tp.includes('tp-read-progress')&&tp.includes('tp-nav-bookmark')&&tp.includes('/book/'),'reader toolbar');
 console.log('learn-book-1000x PASS');
+// transfoloop-book gaps: level/prereq/filter/read/export, original copy
+assert.strictEqual((book.match(/data-level=/g)||[]).length,26,'level per chapter');
+assert.strictEqual((book.match(/data-read=/g)||[]).length,26,'mark-read per chapter');
+for(const t of['Foundation','Core design','Applied','Specialist','Bookmarked','bk-export','bk-print','After Ch. 25'])assert(book.includes(t),t);
+const bookJs=read('book/book.js');
+for(const t of['tp-book-read-v1','data-filter','transformerpath-book-notes.txt'])assert(bookJs.includes(t),t);
+console.log('learn-book-gaps PASS');
