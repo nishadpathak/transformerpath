@@ -216,4 +216,27 @@ assert.ok(stepTravel.indexOf('booking.com') < 0);
 assert.ok(stepTravel.indexOf('visitorscoverage.com') < 0);
 assert.strictEqual(tp.spotlightLinks(Object.assign({}, mee, { today: '2027-06-01' })), '');
 
+/* Series hub: compact box for the next confirmed edition, linked to that
+ * edition's full planner; no hotel slot; same eligibility as edition pages. */
+const hubOpts = Object.assign({}, mee, { name: 'Middle East Energy 2027', pageHref: '../middle-east-energy-2027/' });
+const hub = tp.hubTravel(hubOpts);
+assert.ok(hub.indexOf('tp-aff-hub') >= 0);
+assert.ok(hub.indexOf('id="tp-travel"') < 0, 'hub must not claim the edition page anchor');
+assert.ok(hub.indexOf('Plan your trip to Middle East Energy 2027 in Dubai') >= 0);
+assert.ok(hub.indexOf('data-tp-dest="DXB"') >= 0);
+assert.ok(hub.indexOf('data-tp-marker="736890"') >= 0);
+assert.ok(hub.indexOf('data-tp-sub="hub_middle_east_energy_2027_flight"') >= 0);
+assert.ok(hub.indexOf('href="../middle-east-energy-2027/#tp-travel"') >= 0);
+assert.ok(hub.indexOf('../../affiliate-disclosure.html') >= 0);
+assert.ok(hub.indexOf('../../tp-affiliate.js') >= 0);
+assert.ok(hub.indexOf('tp-travel-hotel') < 0);
+(hub.match(/href="(https?:[^"]+)"/g) || []).forEach(function (h) {
+  assert.ok(/736890|tpk\.ro\//.test(h), 'hub affiliate link without marker: ' + h);
+});
+assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { confirmed: false })), '');
+assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { past: true })), '');
+assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { online: true })), '');
+assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { pageHref: '' })), '');
+assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { today: '2027-06-01' })), '');
+
 console.log('travelpayouts-affiliate.test.js OK');

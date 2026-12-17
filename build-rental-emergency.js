@@ -629,7 +629,10 @@ window.__TP_RENTALS__ = ${embedded};
   fs.writeFileSync('rental-emergency.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   const requestPage = requestUrgentPage();
   if (requestPage.indexOf('no_email_outreach') !== -1) throw new Error('urgent request page renders no_email_outreach');
-  if (/\$\s?\d|\bUSD\b|\bAED\b|stripe|buy\.stripe|\bpayment\b|\bcheckout\b/i.test(requestPage)) {
+  /* Check the page's own content, not the shared site header: the header's
+   * Learn menu names plan prices, which is not a charge on this page. */
+  const requestBody = requestPage.slice(requestPage.indexOf('<main'));
+  if (/\$\s?\d|\bUSD\b|\bAED\b|stripe|buy\.stripe|\bpayment\b|\bcheckout\b/i.test(requestBody)) {
     throw new Error('urgent request page publishes a charge');
   }
   fs.writeFileSync('request-urgent.html', requestPage);
