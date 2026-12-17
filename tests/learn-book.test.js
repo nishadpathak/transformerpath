@@ -20,4 +20,4 @@ assert(book.includes('Free sample chapter'),'free sample labelled');
 assert(!/114 figures|27 live calculators|named instructor.*[A-Z][a-z]+ [A-Z]/.test(book),'no copied/fake counts');
 assert(read('learn.html').includes('/book/'),'Learn links book');
 assert(read('sitemap-core.xml').includes('https://transformerpath.com/book/'),'sitemap book');
-console.log('learn-book PASS');
+assert(read('build-dist.js').includes("'book',"),'build-dist copies book/');console.log('learn-book PASS');
