@@ -145,6 +145,7 @@ function isRefreshStub(slug) {
   return !!html && /http-equiv=["']refresh["']/i.test(html);
 }
 function isCategoryHub(slug) {
+  if (slug === 'capability') return true; // /manufacturers/capability/<hub>/ namespace, not a company
   const html = pageHtml(slug);
   if (!html) return false;
   if (/http-equiv=["']refresh["']/i.test(html)) return false;
