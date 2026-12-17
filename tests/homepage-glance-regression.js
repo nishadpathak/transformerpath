@@ -68,6 +68,8 @@ check('At a Glance has sourced cards', cardDates.length > 0, String(cardDates.le
 check('At a Glance does not lag the newest feed item', glanceNewest === newestIso, glanceNewest + ' vs ' + newestIso);
 check('At a Glance includes the newest headline', !!(newestPost && cards.indexOf('data-glance-headline="' + escAttr(newestPost.headline) + '"') >= 0), newestPost && newestPost.headline);
 check('At a Glance shows the latest sourced date', sub.indexOf(labelOf(newestIso)) >= 0, sub.replace(/\s+/g, ' ').trim());
+check('no future-dated Intel posts in feed', (feed.posts || []).every(function (p) { return !p.dateIso || p.dateIso <= today; }));
+check('no future-dated glance cards on homepage', cardDates.every(function (d) { return d <= today; }));
 check('glance cards are not the old hand-written blurbs', cards.indexOf('SEC awards SPTC') < 0 && cards.indexOf('Weidmann commits') < 0);
 
 console.log('=== 15 OCT 2026 TED DAILY INTEL ===');
