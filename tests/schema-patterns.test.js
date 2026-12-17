@@ -63,7 +63,10 @@ assert(col.mainEntity.numberOfItems === 1 && col.mainEntity.itemListElement[0].p
 const tech = schema.techArticleNode('https://transformerpath.com/guides/cooling/', {
   headline: 'Cooling guide', description: 'Guide.', datePublished: '2026-10-26', dateModified: '2026-12-12'
 });
-assert(tech['@type'] === 'TechArticle' && tech.datePublished === '2026-10-26' && tech.isPartOf['@type'] === 'WebSite', 'TechArticle sourced dates + isPartOf');
+assert(tech['@type'] === 'TechArticle' && tech.datePublished === '2026-10-26' && tech.isPartOf['@id'] === 'https://transformerpath.com/#website', 'TechArticle sourced dates + isPartOf @id ref');
+assert(tech.publisher['@id'] === 'https://transformerpath.com/#organization', 'TechArticle publisher @id ref');
+assert(tech.mainEntityOfPage['@type'] === 'WebPage' && tech.mainEntityOfPage['@id'] === 'https://transformerpath.com/guides/cooling/', 'TechArticle mainEntityOfPage WebPage @id');
+assert(tech.breadcrumb['@id'] === 'https://transformerpath.com/guides/cooling/#breadcrumb', 'TechArticle breadcrumb @id ref');
 const techUndated = schema.techArticleNode('https://transformerpath.com/guides/x/', { headline: 'X', datePublished: 'soon' });
 assert(!techUndated.datePublished, 'TechArticle omits unsourced dates');
 

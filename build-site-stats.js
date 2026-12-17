@@ -62,7 +62,7 @@ const syncLabels = new Set(GRIDS.map((g) => g.sync).filter(Boolean)).size;
    dataset held 300. */
 const EVENTS = readJson('data/events.json', []);
 const { isUpcoming, platformToday } = require('./lib/event-status');
-const { homepageEventsSentence } = require('./lib/homepage-events');
+const { homepageEventsHtml } = require('./lib/homepage-events');
 /* Same predicate as /events: end date is still on or after the Asia/Dubai
    platform date, and the record is discoverable. */
 const todayISO = platformToday();
@@ -72,7 +72,7 @@ const upcomingEvents = EVENTS.filter((e) => isUpcoming(e, todayISO)).length;
    build-event-canonicalization.js earlier in the same build. */
 const CANON = readJson('data/events-canonical.json', {});
 const CANON_EVENTS = (CANON.canonical_editions && CANON.canonical_editions.length) ? CANON.canonical_editions : EVENTS;
-const homepageEventsText = homepageEventsSentence(CANON_EVENTS, todayISO);
+const homepageEventsText = homepageEventsHtml(CANON_EVENTS, todayISO);
 
 // Compute structured database metrics across manufacturers, factories, and capabilities
 const SITES = readJson('data/manufacturer-sites.json', []);
@@ -268,7 +268,7 @@ for (let i = 0; i < STAT_HTML.length; i++) {
     if (homepageEventsText) {
       html = html.replace(
         /(<h3>Events →<\/h3><p id="home-next-events">)[\s\S]*?(<\/p>)/,
-        '$1' + homepageEventsText + '$2'
+        function (m, open, close) { return open + homepageEventsText + close; }
       );
     }
     html = require('./lib/event-step-promo').applyHome(html, require('./lib/event-status').platformToday());

@@ -6,7 +6,7 @@
  * AI group must repeat the full disallow set (parity). Sitemap lines must
  * point at real root sitemap files (no invented /sitemaps/ subdir), private
  * disallows must be real routes (no invented /account/ or /api/), and the
- * public /workspace/ hub must not be blocked with the private account page.
+ * public /workspace-hub/ hub must not be blocked with the private account page.
  * robots.txt alone does not de-index: private pages keep their noindex and
  * /search.html stays crawlable so its noindex can be seen. */
 const fs = require('fs');
@@ -62,7 +62,7 @@ for (const bot of AI_BOTS) {
 }
 
 /* No invented routes or sitemap paths; public surfaces stay crawlable. */
-for (const bad of ['/account/', '/api/', '/sitemaps/', '/workspace/',
+for (const bad of ['/account/', '/api/', '/sitemaps/', '/workspace-hub/',
   '/search.html', '/manufacturers', '/guides/', '/events/', '/learn.html',
   '/pricing.html', '/power3d.html', '/explorer.html']) {
   assert(!groups['*'].disallow.some((d) => d === bad || d.startsWith(bad)),
@@ -103,7 +103,7 @@ for (const f of ['search.html', 'workspace.html', 'me.html',
   'supplier-inbox.html']) {
   assert(noindex(f), f + ' keeps noindex');
 }
-assert(!noindex('workspace/index.html'), 'public workspace hub stays indexable');
+assert(!noindex('workspace-hub/index.html'), 'public workspace hub stays indexable');
 for (const f of fs.readdirSync(root).filter((f) => /^sitemap.*\.xml$/.test(f))) {
   const xml = fs.readFileSync(path.join(root, f), 'utf8');
   assert(!xml.includes('supplier-inbox.html'), f + ' omits disallowed supplier inbox');
