@@ -616,12 +616,29 @@
       + (previousLesson(location.pathname)
         ? '<a id="tp-nav-prev" data-tp-prev-lesson="' + esc(previousLesson(location.pathname).id) + '" href="' + esc(previousLesson(location.pathname).href) + '" style="color:#e8edf4;text-decoration:none">Previous lesson: ' + esc(previousLesson(location.pathname).label) + '</a>'
         : '<a id="tp-nav-prev" hidden style="color:#e8edf4;text-decoration:none"></a>')
+      + '<a href="/book/" style="color:#f5a623;font-weight:700;text-decoration:none">Book contents</a>'
+      + '<button type="button" id="tp-nav-bookmark" aria-pressed="false" style="background:none;border:1px solid #1e3a5c;border-radius:8px;color:#e8edf4;min-height:36px;cursor:pointer">☆ Bookmark</button>'
+      + '<button type="button" id="tp-nav-font" aria-label="Reading size" style="background:none;border:1px solid #1e3a5c;border-radius:8px;color:#e8edf4;min-height:36px;cursor:pointer">A+</button>'
       + '<a href="/engineer-track.html" style="color:#e8edf4;text-decoration:none">Engineer Track</a>'
       + '<a href="/academy.html" style="color:#e8edf4;text-decoration:none">Tools</a>'
       + '<a href="/learn.html#access-help" style="color:#e8edf4;text-decoration:none">Access help</a>'
       + '<span id="tp-nav-progress" role="status" style="margin-left:auto;color:#9fb0c4">Design path ' + prog.done + '/' + prog.total
       + ' (' + prog.pct + '%)</span>';
     document.body.insertBefore(nav, document.body.firstChild);
+    var bar=document.createElement('div');bar.id='tp-read-progress';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Reading progress');
+    bar.style.cssText='position:fixed;top:0;left:0;height:4px;background:#f5a623;width:0;z-index:9000';
+    document.body.appendChild(bar);
+    function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';}
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    var marks=readJSON('tp-book-bookmarks-v1')||{};var ch=chapterForLocation(location.pathname);
+    var bm=document.getElementById('tp-nav-bookmark');
+    if(bm&&ch){var paint=function(){bm.textContent=marks[ch.n]?'★ Bookmarked':'☆ Bookmark';bm.setAttribute('aria-pressed',!!marks[ch.n]);};paint();
+      bm.addEventListener('click',function(){marks[ch.n]=!marks[ch.n];try{localStorage.setItem('tp-book-bookmarks-v1',JSON.stringify(marks));}catch(e){}paint();});}
+    else if(bm){bm.hidden=true;}
+    var fontBtn=document.getElementById('tp-nav-font');var scale=parseFloat(localStorage.getItem('tp-book-font')||'1')||1;
+    function applyFont(){var main=document.querySelector('main');if(main)main.style.fontSize=(scale*100)+'%';}
+    applyFont();
+    if(fontBtn)fontBtn.addEventListener('click',function(){scale=scale>=1.3?0.9:scale+0.1;try{localStorage.setItem('tp-book-font',scale);}catch(e){}applyFont();});
   }
 
   /* ── phone install card (honest web app, no app-store claim) ────── */
