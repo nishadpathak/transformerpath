@@ -36,7 +36,7 @@
 
 <div class="card"><h2>How records get here — ingestion, dedupe, classification, QA</h2>
 <ol>
-<li><strong>Ingest:</strong> tender and award registers are normalized to one schema; missing MVA, units, value and deadlines stay null.</li>
+<li><strong>Ingest:</strong> tender and award registers are normalized to one schema; missing MVA, units, value and deadlines stay empty.</li>
 <li><strong>Dedupe:</strong> exact id, official reference + title, canonical source URL + title, then fuzzy title + buyer + country. Awards are the awarded subset of tenders, so they merge as enrichment instead of double-counting. Field conflicts are flagged, never silently overwritten.</li>
 <li><strong>Classify:</strong> scope is graded confirmed / inferred / unknown from explicit notice wording. A passing “transformer bay” mention in a substation notice is inferred, not confirmed. If wording suggests confirmed supply but the stored grade differs, the record queues for human review — the stored grade is kept until a person changes it.</li>
 <li><strong>QA:</strong> missing source URL blocks publication; missing buyer, unparseable deadlines, confirmed-without-rating and open-but-deadline-passed publish with a warning flag in the review queue.</li>
@@ -52,4 +52,5 @@
 </main>
 <script src="/lib/tender-tracker.js"></script>
 <script src="/tools/tender-tracker/app.js"></script>
+<footer><div class="container"><nav class="tp-legal" aria-label="Policies"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a></nav><p style="margin:8px 0 0;color:var(--muted);font-size:.85rem">&#169; 2026 TransformerPath. All rights reserved.</p></div></footer>
 </body></html>

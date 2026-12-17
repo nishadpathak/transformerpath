@@ -38,7 +38,8 @@ if (courseJson) {
   check(Array.isArray(course.offers) && course.offers.length === 3, 'Course lists the three open offers');
   offers.forEach(function (row, i) {
     const offer = course.offers[i] || {};
-    check(offer.price === row[0] && offer.url === row[1] && offer.name === row[2], row[2] + ' offer matches the live checkout');
+    // Offer URLs in JSON-LD are absolute (schema.org / Google prefer absolute URLs).
+    check(offer.price === row[0] && offer.url === 'https://transformerpath.com' + row[1] && offer.name === row[2], row[2] + ' offer matches the live checkout');
   });
 }
 const paid = require('../lib/paid-listings');

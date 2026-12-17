@@ -54,14 +54,14 @@ assert.ok(/learning: \{[^}]*amountCents: 19900/.test(paid) && /engineering_pro: 
 
 // Wiring: tools card, workspace link, sitemap, dist allowlist, build gate, link targets.
 assert.ok(read('tools.html').includes('/tools/rfq-readiness/'), 'tools card');
-assert.ok(read('workspace/index.html').includes('/tools/rfq-readiness/'), 'workspace link');
+assert.ok(read('workspace-hub/index.html').includes('/tools/rfq-readiness/'), 'workspace link');
 assert.ok(read('sitemap-core.xml').includes('https://transformerpath.com/tools/rfq-readiness/'), 'sitemap');
 assert.ok(read('build-dist.js').includes("'lib/rfq-readiness.js'"), 'dist allowlist');
 assert.ok(read('netlify.toml').includes('node tests/rfq-readiness.test.js'), 'build gate');
 for (const p of ['rfq.html', 'data.html', 'pricing.html', 'terms.html', 'guides/transformer-inquiry/index.html',
   'guides/reading-a-transformer-nameplate/index.html', 'guides/cooling-and-temperature-rise/index.html',
   'guides/vector-group-and-paralleling/index.html', 'guides/factory-acceptance-tests/index.html',
-  'guides/site-tests-before-energization/index.html', 'ai-lab/index.html', 'workspace/index.html'])
+  'guides/site-tests-before-energization/index.html', 'ai-lab/index.html', 'workspace-hub/index.html'])
   assert.ok(fs.existsSync(path.join(root, p)), 'target ' + p);
 
 // Landing copy / UI labels supplied 17 Dec; Pro template label corrected (no cloud saving on any plan).

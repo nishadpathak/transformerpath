@@ -192,6 +192,13 @@ fs.writeFileSync(path.join(claimRoot, 'not-found', 'index.html'), notFoundHtml);
 
 const claimLib = require(path.join(root, 'lib/claim-listing'));
 const claimIndex = claimLib.buildClaimIndex(root);
+/* Prune orphan claim pages (renamed/removed listings) in every mode, so
+ * stale claim forms never ship in dist. */
+fs.readdirSync(claimRoot, { withFileTypes: true }).forEach(function (ent) {
+  if (ent.isDirectory() && ent.name !== 'received' && ent.name !== 'not-found' && !claimIndex[ent.name]) {
+    fs.rmSync(path.join(claimRoot, ent.name), { recursive: true, force: true });
+  }
+});
 const providerClaims = claimLib.providerOnlyClaimSlugs(root);
 fs.writeFileSync(path.join(root, 'data/claim-listing-index.json'), JSON.stringify(claimIndex, null, 2) + '\n');
 const slugs = Object.keys(claimIndex);

@@ -214,7 +214,18 @@ body{font-family:var(--font-sans);background:#08121e;color:var(--ink)}
   </div>
 
   <h2>Selected part</h2>
-  <div id="info"><span class="hint">Click any part to identify it and read its engineering role. Drag = orbit · wheel = zoom · right-drag = pan.</span></div>
+  <div id="info" aria-live="polite"><span class="hint">Click any part to identify it and read its engineering role. Drag = orbit · wheel = zoom · right-drag = pan.</span></div>
+  <div id="part-kv" style="font-size:.82rem;border-top:1px solid rgba(255,255,255,.12);padding-top:8px;margin-top:8px;display:grid;gap:4px">
+    <div style="display:flex;justify-content:space-between;gap:8px"><span>MVA / kV rating</span><strong id="part-rating">To confirm</strong></div>
+    <div style="display:flex;justify-content:space-between;gap:8px"><span>Cooling / standard</span><strong id="part-std">To confirm (IEC / IEEE)</strong></div>
+    <div style="display:flex;justify-content:space-between;gap:8px"><span>Lead time / spec</span><strong id="part-lead">To confirm</strong></div>
+  </div>
+  <div class="btnrow" style="margin-top:10px">
+    <button id="btn-part-rfq" type="button">Use selected part in RFQ brief</button>
+    <button id="btn-rfq" type="button">Build RFQ brief</button>
+  </div>
+  <pre id="tp-brief-out" aria-live="polite" style="display:none;white-space:pre-wrap;font-size:.78rem;margin-top:10px;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:8px;max-height:260px;overflow:auto"></pre>
+  <p class="hint" style="font-size:.78rem;margin-top:8px">Informational reference only; not a product certification. Geometry is illustrative; unstated ratings and project details remain To confirm.</p>
 </div>
 
 <style data-3d-hub-css>#three-d-hub{position:absolute;left:14px;bottom:64px;z-index:15;max-width:min(760px,calc(100% - 28px));font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8edf4}#three-d-hub summary{cursor:pointer;display:inline-block;background:rgba(14,28,44,.92);border:1px solid #1e3a5c;border-radius:8px;padding:7px 12px;font-size:.8rem;color:#f5a623}#three-d-hub .tp-3d-hub-body{margin-top:8px;max-height:68vh;overflow-y:auto;background:rgba(10,22,36,.97);border:1px solid #1e3a5c;border-radius:12px;padding:16px 20px;font-size:.9rem;line-height:1.6}#three-d-hub h2{font-size:1.05rem;margin:8px 0}#three-d-hub h3{font-size:.95rem;margin:14px 0 4px;color:#fbbf24}#three-d-hub h4{font-size:.9rem;margin:12px 0 2px}#three-d-hub code{white-space:pre-wrap;word-break:break-word;font-size:.82rem}#three-d-hub a{color:#f5a623}#three-d-hub ul{margin:4px 0 4px 18px}#three-d-hub table{border-collapse:collapse;width:100%;margin:8px 0}#three-d-hub th,#three-d-hub td{border:1px solid #1e3a5c;padding:7px 9px;text-align:left;vertical-align:top}@media(max-width:760px){#three-d-hub{left:8px;right:8px;bottom:calc(38vh + 64px);max-width:none}}</style>
@@ -846,7 +857,7 @@ function selectPart(p){
   if(typeof quizOn!=="undefined" && quizOn && typeof quizAnswer==="function"){ quizAnswer(p); return; }
   if(typeof selected!=="undefined"){ if(selected) setEmissive(selected,false); selected=p; } else { setEmissive(p,true); }
   setEmissive(p,true);
-  var info=document.getElementById("info"); if(info) info.innerHTML="<b>"+(p.name||"")+"</b><br>"+(p.desc||"");
+  var info=document.getElementById("info"); if(info) info.innerHTML="<b>"+(p.name||"")+"</b><br>"+(p.desc||""); if(typeof updateInspector==="function") updateInspector(p);
 }
 function pick(e){
   const r=el.getBoundingClientRect();
@@ -859,10 +870,10 @@ function pick(e){
   if(hits.length){
     const p=meshIndex.get(hits[0].object);
     selected=p; pinnedPart=p; setEmissive(p,true);
-    info.innerHTML=`<b>${p.name}</b><br>${p.desc}`;
+    info.innerHTML=`<b>${p.name}</b><br>${p.desc}`; updateInspector(p);
   }else{
     pinnedPart=null;
-    info.innerHTML='<span class="hint">Click any part to identify it.</span>';
+    info.innerHTML='<span class="hint">Click any part to identify it.</span>'; updateInspector(null);
   }
 }
 
@@ -877,6 +888,72 @@ const bRot=document.getElementById('bRotate');
 bRot.onclick=()=>{autoRotate=!autoRotate;bRot.classList.toggle('on',autoRotate);};
 const bLab=document.getElementById('bLabels');
 bLab.onclick=()=>{labelsOn=!labelsOn;bLab.classList.toggle('on',labelsOn);};
+
+/* ===== Subsystem inspector + RFQ brief (supplied 3D explorer, completed) =====
+   Reference geometry only: ratings/lead time stay To confirm, never
+   inferred from the model. Brief opens the existing RFQ modal and
+   offers a plain-text download; nothing is sent or submitted. */
+const PART_RFQ_MAP=[
+ [/bushing/i,'bushings','To confirm (IEC 60137 / IEEE C57.19)'],
+ [/tap|oltc/i,'tapChanger','To confirm (IEC 60214 / IEEE C57.131)'],
+ [/radiator|cooling|fan|pump/i,'cooling','To confirm (IEC 60076-2 / IEEE C57.91)'],
+ [/core|winding|coil|limb|yoke/i,'windings','To confirm (IEC 60076-1 / IEEE C57.12.90)'],
+ [/oil|conservator|buchholz|insulat/i,'insulationOil','To confirm (IEC 60076 / IEEE C57)'],
+ [/tank|enclosure|cabinet/i,'tankEnclosure','To confirm (IEC 60076 / IEEE C57)']
+];
+function partRfqKey(p){
+  if(!p) return {key:null,std:'To confirm (IEC / IEEE)'};
+  for(const [re,key,std] of PART_RFQ_MAP) if(re.test(p.name||'')) return {key,std};
+  return {key:null,std:'To confirm (IEC / IEEE)'};
+}
+function updateInspector(p){
+  const std=document.getElementById('part-std');
+  if(std) std.textContent=partRfqKey(p).std;
+  const rating=document.getElementById('part-rating');
+  if(rating) rating.textContent='To confirm';
+  const lead=document.getElementById('part-lead');
+  if(lead) lead.textContent='To confirm';
+}
+function buildRfqBriefText(){
+  const p=pinnedPart||selected||null;
+  const lines=[
+    'TransformerPath — RFQ brief draft (from 3D explorer)',
+    'Selected subsystem: '+(p?p.name:'To confirm — click a part in the 3D model'),
+    'Reference model (illustrative only, not your specification): 100 MVA, 132/33 kV, YNd11, ONAN/ONAF',
+    'MVA / kV rating: To confirm',
+    'Cooling / standard: '+partRfqKey(p).std,
+    'Lead time / spec: To confirm',
+    'Impedance, vector group, test scope, delivery, country/site: To confirm',
+    '',
+    'Informational reference only; not a product certification. TransformerPath is a directory/intelligence platform, not a transformer factory or buyer; no quote is promised.'
+  ];
+  return lines.join('\n');
+}
+function showRfqBrief(){
+  const out=document.getElementById('tp-brief-out');
+  const text=buildRfqBriefText();
+  if(out){ out.textContent=text; out.style.display='block'; }
+  return text;
+}
+const btnPartRfq=document.getElementById('btn-part-rfq');
+if(btnPartRfq) btnPartRfq.onclick=()=>{
+  showRfqBrief();
+  const p=pinnedPart||selected||null;
+  if(typeof window.openRfqReadinessBriefModal==='function'){
+    window.openRfqReadinessBriefModal(partRfqKey(p).key,{notes:buildRfqBriefText()},btnPartRfq);
+  }
+};
+const btnRfq=document.getElementById('btn-rfq');
+if(btnRfq) btnRfq.onclick=()=>{
+  const text=showRfqBrief();
+  const blob=new Blob([text],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='transformerpath-rfq-brief.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+
 document.getElementById('bReset').onclick=()=>{
   sph={r:128,th:0.75,ph:1.15};target.set(0,22,0);
   explodeSl.value=0;tankSl.value=30;tankMat.opacity=.30;

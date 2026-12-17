@@ -302,14 +302,16 @@ setTimeout(function () {
   let claimSeoMiss = 0;
   Object.keys(index).forEach(function (slug) {
     const copy = catalog.claimListingCopy('claim-listing/' + slug + '/index.html');
-    const title = copy && fitWindow(copy.title, 50, 60, copy && [' | TransformerPath']);
-    const description = copy && fitWindow(copy.description, 140, 160, [' Only sourced fields are shown.', ' Independent record on TransformerPath.']);
-    if (!copy || title !== copy.title || description !== copy.description) claimSeoMiss++;
-    else if (title.length < 50 || title.length > 60 || description.length < 140 || description.length > 160) claimSeoMiss++;
+    const title = copy && copy.title;
+    const description = copy && copy.description;
+    /* Noindex claim forms: natural copy, unique, no length-window filler
+     * (regression: "listing listing listing" titles, truncated filler). */
+    if (!copy || /listing listing/i.test(title) || /Unknown values are left blank/i.test(description)) claimSeoMiss++;
+    else if (title.length > 70 || description.length > 160 || description.length < 60) claimSeoMiss++;
     else if (seenTitle[title] || seenDesc[description]) claimSeoMiss++;
     else { seenTitle[title] = slug; seenDesc[description] = slug; }
   });
-  check('each claim page has a unique title and description inside the SEO window', claimSeoMiss === 0, String(claimSeoMiss));
+  check('each claim page has unique natural title and description, no filler', claimSeoMiss === 0, String(claimSeoMiss));
   const bemagCopy = catalog.claimListingCopy('claim-listing/bemag-transformer/index.html');
   check('a claim title names the listing and leaves the form heading unchanged', bemagCopy && bemagCopy.title.indexOf('Bemag') >= 0 && bemagPage.indexOf('<h1>Claim this listing</h1>') >= 0);
   if (failed) {

@@ -164,7 +164,7 @@ check('verified Supplier Pro has no uncheckouted price',
 check('verified has Listed (free) tier', /<h2>Listed<\/h2>[\s\S]*?<div class="price">Free<\/div>/.test(VERIFIED));
 check('verified founding offer is Verified Manufacturer, priced, and coming soon', (function () {
   const price = String(bp.foundingVerified.price);
-  const at = VERIFIED.indexOf('$' + price);
+  const at = VERIFIED.indexOf('Verified Manufacturer founding offer');
   if (at < 0) return false;
   const window = VERIFIED.slice(Math.max(0, at - 500), at + 800);
   return window.indexOf('Verified Manufacturer founding offer') >= 0
@@ -349,7 +349,7 @@ for (const href of NAV_PRIMARY) {
   check('nav primary link ' + href, okNav);
 }
 check('nav has flat container', /class="tpnav"/.test(NAV_HTML));
-check('nav has More list', /tpnav-more-panel/.test(NAV_HTML));
+check('nav has dropdown panels', /tpnav-dropdown-panel/.test(NAV_HTML));
 check('nav has Search', NAV_HTML.includes('href="search.html"'));
 check('nav has Account', /href="\/?workspace\.html"/.test(NAV_HTML));
 check('nav has no mega-menu regression', !/nav-group-label/.test(NAV_HTML));

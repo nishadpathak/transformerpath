@@ -263,6 +263,10 @@ const report = {
   updated: TODAY,
   schema: 'https://transformerpath.com/data-quality.schema.json',
   counts: {
+    /* Census/intel rows include hidden plant aliases; public total is
+     * site-stats.manufacturers (999). Label both, never conflate. */
+    manufacturers_census_rows: COMPANIES.length,
+    manufacturers_public: readJson('data/site-stats.json', {}).manufacturers || null,
     manufacturers: COMPANIES.length,
     projects: PROJECTS.length,
     tenders: TENDERS.length,
