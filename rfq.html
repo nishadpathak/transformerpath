@@ -142,6 +142,9 @@
   <div class="container" style="max-width:920px">
     <div class="section-head" style="margin-bottom:28px">
       <h1>Submit a transformer RFQ to listed manufacturers</h1>
+<!-- citable-core:start -->
+<p data-citable-core="1" style="font-size:1rem;line-height:1.65;color:var(--text);max-width:72ch;margin:0 0 18px"><strong>The TransformerPath RFQ Board publishes reviewed, anonymised inquiry summaries; buyer contact details never go public. Ratings on cards are buyer-stated user-supplied inquiry data, not verified engineering; missing parameters stay To confirm and a reply is not guaranteed. Informational reference, not a product certification; TransformerPath is not a factory or buyer. Check readiness with the <a href="/tools/rfq-readiness/">RFQ Readiness Checker</a> and <a href="/guides/transformer-inquiry/">inquiry guide</a>.</strong></p>
+<!-- citable-core:end -->
       <p>Search the census, compare sourced profiles, and submit a request for TransformerPath review. The form does not send your request to suppliers.</p>
       <p data-3d-reverse-link style="font-size:.82rem;color:var(--muted);margin:10px 0 0">Clarifying ratings, cooling or test scope first? Inspect the free <a href="/power3d.html">power transformer 3D explorer</a> and <a href="/explorer.html">construction 3D explorer</a> alongside the <a href="/guides/transformer-inquiry/">Write the inquiry guide</a> before submitting.</p>
       <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">Workflow: <a href="search.html">Search</a> → <a href="compare.html">Compare</a> → Technical schedule → RFQ review. Directory listing, a supplier preference and automatic suggestions do not confirm a match.</p>
@@ -174,7 +177,7 @@
 
     <section id="requestStages" aria-label="Request stage" style="margin-bottom:22px">
       <h2 style="font-size:1.15rem;color:var(--ink);margin:0 0 6px">Request stage</h2>
-      <p style="margin:0;color:var(--muted);font-size:.9rem">The public board displays separate, redacted request summaries, not the form you submit. Buyer contact fields are never shown publicly. A supplier preference or automatic suggestion does not change a request to Offered.</p>
+      <p style="margin:0;color:var(--muted);font-size:.9rem">The public board displays separate, redacted request summaries, not the form you submit. Buyer contact fields are never shown publicly. Cards are user-supplied inquiry summaries, reviewed and redacted; ratings are buyer-stated, not verified engineering. A supplier preference or automatic suggestion does not change a request to Offered.</p>
       <ol class="stage-list">
         <li>Received</li>
         <li>Offered</li>
@@ -316,7 +319,7 @@
         } else {
           host.innerHTML=rows.map(function(r, index){
             trackStage(r.stage, r.stage+'|'+index+'|'+r.category+'|'+r.deadline);
-            return '<div class="card" style="margin-bottom:14px"><b style="color:var(--ink)">'+esc(r.category)+'</b> <span style="font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--border);border-radius:999px;padding:2px 8px">'+esc(r.stage)+'</span><p style="color:var(--muted);font-size:.92rem;margin:6px 0">'+esc(r.detail)+'</p><span style="font-size:.8rem;color:var(--accent);font-weight:700">'+esc(r.country)+' · '+esc(r.rating)+' · '+esc(r.voltage)+' · deadline '+esc(r.deadline)+'</span><p style="margin-top:8px;color:var(--muted);font-size:.85rem">'+esc(r.contact)+'</p></div>';
+            return '<div class="card" style="margin-bottom:14px"><b style="color:var(--ink)">'+esc(r.category)+'</b> <span style="font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--border);border-radius:999px;padding:2px 8px">'+esc(r.stage)+'</span><p style="color:var(--muted);font-size:.92rem;margin:6px 0">'+esc(r.detail)+'</p><span style="font-size:.8rem;color:var(--accent);font-weight:700">'+esc(r.country)+' · '+esc(r.rating)+' · '+esc(r.voltage)+' · deadline '+esc(r.deadline)+'</span><p style="margin-top:8px;color:var(--muted);font-size:.85rem">'+esc(r.contact)+'</p><p style="margin-top:6px;color:var(--muted);font-size:.8rem">User-supplied inquiry summary — reviewed and redacted; ratings are buyer-stated, not verified.</p></div>';
           }).join('');
         }
         var replyHost=document.getElementById('replyCompareRows');

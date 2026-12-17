@@ -40,7 +40,7 @@ const stepBlock = aeo.editionBlock(step, TODAY, {
 for (const term of [
   'When and where is STEP 2027 — Power Transformers Seminar taking place?',
   'takes place on 3–5 March 2027 at Hotel InterContinental Medellín, Medellín, Colombia',
-  'checked 24 Nov 2026', 'not a product certification', 'does not sell tickets',
+  'checked 17 Dec 2026', 'Power Transformer Engineering S.A.S. (PTE)', 'not a product certification', 'does not sell tickets',
   'What details are confirmed vs. still pending from the organiser?',
   'Not yet published by organiser',
   'Which TransformerPath markets, guides, and tools connect to this event?',
@@ -117,7 +117,7 @@ assert.strictEqual(node.location.address.addressCountry, 'CO', 'ISO country, not
 assert.strictEqual(node.isPartOf['@type'], 'EventSeries');
 assert.strictEqual(node.isPartOf.name, 'STEP — Power Transformers Seminar');
 assert.strictEqual(node.isPartOf.url, 'https://transformerpath.com/events/step-power-transformers/');
-assert(!node.organizer, 'organiser omitted when register has none');
+assert.strictEqual(node.organizer.name, 'Power Transformer Engineering S.A.S. (PTE)', 'organizer is PTE from register, never TransformerPath');
 assert(!node.offers || node.offers.price == null, 'no invented ticket price');
 const hubNode = schema.eventNode('https://transformerpath.com/events/step-power-transformers/',
   eventSeo.hubInput('STEP — Power Transformers Seminar', meta));

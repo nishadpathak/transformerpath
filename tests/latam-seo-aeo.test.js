@@ -72,7 +72,12 @@ for (const [key, id] of [['step', 'step-power-transformers-2027'], ['fiee', 'fie
   assert.strictEqual(roundTrip.location.address.addressCountry, key === 'step' ? 'CO' : 'BR', key + ' ISO addressCountry');
   assert.strictEqual(roundTrip.isPartOf['@type'], 'EventSeries', key + ' series');
   assert(!('offers' in roundTrip), key + ' must not invent ticket offers');
-  assert(!('organizer' in roundTrip), key + ' organizer unstated in register, not invented');
+  if (rec.organiser) {
+    assert.strictEqual(roundTrip.organizer.name, rec.organiser, key + ' organizer from register');
+    assert(!/^transformerpath$/i.test(roundTrip.organizer.name), key + ' TP is never the organizer');
+  } else {
+    assert(!('organizer' in roundTrip), key + ' organizer unstated in register, not invented');
+  }
 }
 assert.strictEqual(latam.eventRecord('step-power-transformers-2027').start, '2027-03-03');
 assert.strictEqual(latam.eventRecord('step-power-transformers-2027').end, '2027-03-05');
@@ -153,7 +158,7 @@ assert(!latam.regionalBlock('pt-BR').includes('latam-bilingual'), 'pt-BR keeps P
  * config prices, conditional refund, no blanket policy */
 const stepEs = latam.stepSpanishBlock();
 for (const term of ['Seminario de Transformadores de Potencia', '3 al 5 de marzo de 2027',
-  'Hotel InterContinental Medellín', '24 de noviembre de 2026', 'Aún no publicados',
+  'Hotel InterContinental Medellín', '2026-12-17', 'Aún no publicados', 'Power Transformer Engineering S.A.S. (PTE)',
   'no constituye certificación de producto',
   'Tenders CSV ($' + Math.round(PAYMENT_LINKS.csv_tenders.amountCents / 100) + ')',
   'Learning ($' + Math.round(PAYMENT_LINKS.learning.amountCents / 100) + ')',
@@ -167,5 +172,35 @@ assert(latam.regionalBlock('es').includes('step-2027-es'), 'es regional carries 
 assert(read('lib/step-locale.js').includes('stepSpanishBlock()'), 'STEP es guide wires AEO block');
 assert(read('events/step-power-transformers-2027/es/index.html').includes('Seminario de Transformadores de Potencia'), 'committed STEP es page carries AEO');
 assert(sa.includes('latam-bilingual') && sa.includes('Por confirmar'), 'committed south-america carries bilingual');
+
+
+/* LATAM/STEP promo copy EN/ES + AVO guardrail: no unverified client claim,
+ * no TP-as-organizer, no blanket refund in STEP/LATAM surfaces */
+for (const [lang, terms] of [['en', ['connects Latin American', 'To confirm', 'not a product certification', 'Guía de STEP 2027 en español']],
+                             ['es', ['conecta a ingenieros', 'Por confirmar', 'no constituye certificación de producto']]]) {
+  const promo = latam.latamStepPromoBlock(lang);
+  for (const term of terms) assert(promo.includes(term), lang + ' promo missing ' + term);
+  assert(promo.includes('Tenders CSV ($' + Math.round(PAYMENT_LINKS.csv_tenders.amountCents / 100) + ')'), lang + ' promo price bound');
+}
+assert(latam.countryBlock('colombia', 'Colombia').includes('latam-step-en'), 'colombia EN promo');
+assert(latam.countryBlock('colombia', 'Colombia').includes('latam-step-es'), 'colombia ES promo');
+assert(latam.regionalBlock('en').includes('latam-step-en'), 'en regional promo');
+assert(latam.regionalBlock('es').includes('latam-step-es'), 'es regional promo');
+const stepRec = latam.eventRecord('step-power-transformers-2027');
+assert.strictEqual(stepRec.organiser, 'Power Transformer Engineering S.A.S. (PTE)');
+assert(stepRec.organiser_source_url.includes('step-latam.com'), 'organiser sourced');
+assert.strictEqual(stepRec.organiser_checked_at, '2026-12-17');
+assert(!stepRec.programme && !stepRec.deadlines, 'programme/deadlines stay unpublished');
+for (const p of ['events/step-power-transformers-2027/index.html',
+                 'events/step-power-transformers-2027/es/index.html',
+                 'events/step-power-transformers/index.html',
+                 'markets/colombia/index.html']) {
+  const html = read(p);
+  assert(!/\bAVO\b/.test(html), p + ' must not claim unverified AVO');
+  assert(!/"organizer":\{[^}]*"name":"TransformerPath"/.test(html), p + ' TP not organizer');
+  assert(!/14-day refund policy/.test(html), p + ' no blanket refund');
+}
+assert(read('events/step-power-transformers-2027/index.html').includes('Power Transformer Engineering S.A.S. (PTE)'), 'EN page names PTE organiser');
+assert(read('markets/colombia/index.html').includes('latam-step-en'), 'committed colombia promo');
 
 console.log('latam-seo-aeo PASS');
