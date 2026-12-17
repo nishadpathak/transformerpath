@@ -61,6 +61,8 @@ banned.forEach(function (pair) {
 });
 
 const dist = fs.readFileSync(path.join(root, 'build-dist.js'), 'utf8');
+check('llms states not a factory or buyer', text.indexOf('not a transformer factory or buyer') !== -1);
+check('llms links book', text.indexOf('https://transformerpath.com/book/') !== -1);
 check('build publishes llms.txt', dist.indexOf("'llms.txt'") !== -1);
 check('build publishes llms-full.txt', dist.indexOf("'llms-full.txt'") !== -1);
 check('build generates both files', fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8').indexOf('node build-llms.js') !== -1);
