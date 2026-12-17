@@ -309,22 +309,22 @@
               <option value="datacenter">Data Center / UPS (K=13.0)</option>
               <option value="vfd">Industrial / VFD Drive (K=20.0)</option>
             </select></div>
-          <div><label>Loss capitalisation preset</label>
+          <div><label for="tco_preset">Illustrative loss capitalisation factors</label>
             <select id="tco_preset" onchange="applyTcoPreset()">
-              <option value="iec" selected>IEC Europe (A=$6500, B=$1800)</option>
-              <option value="ieee">US Utility / IEEE (A=$8000, B=$2500)</option>
-              <option value="gcc">GCC / DEWA / SEC (A=$5000, B=$1200)</option>
-              <option value="india">India DISCOM (A=$3500, B=$1050)</option>
+              <option value="iec" selected>Example A (A=$6500, B=$1800)</option>
+              <option value="ieee">Example B (A=$8000, B=$2500)</option>
+              <option value="gcc">Example C (A=$5000, B=$1200)</option>
+              <option value="india">Example D (A=$3500, B=$1050)</option>
               <option value="custom">Custom A &amp; B Factors</option>
             </select></div>
         </div>
         <div class="row2">
-          <div><label>Factor A ($/kW No-load)</label><input id="cost_a" type="number" value="6500" step="100" oninput="calc()"></div>
-          <div><label>Factor B ($/kW Load-loss)</label><input id="cost_b" type="number" value="1800" step="50" oninput="calc()"></div>
+          <div><label for="cost_a">Factor A ($/kW no-load loss)</label><input id="cost_a" type="number" value="6500" min="0" step="any" oninput="calc()"></div>
+          <div><label for="cost_b">Factor B ($/kW load loss)</label><input id="cost_b" type="number" value="1800" min="0" step="any" oninput="calc()"></div>
         </div>
         <div class="row2">
-          <div><label>Base Price / CAPEX ($)</label><input id="capex_base" type="number" value="45000" step="1000" oninput="calc()"></div>
-          <div><label>TOC Horizon (years)</label><select id="toc_years" onchange="calc()"><option value="25">25 years</option><option value="30" selected>30 years</option></select></div>
+          <div><label for="capex_base">Base purchase price / CAPEX ($)</label><input id="capex_base" type="number" value="45000" min="0" step="any" oninput="calc()"></div>
+          <div><label for="toc_years">Period covered by A and B (label only)</label><select id="toc_years" onchange="calc()"><option value="25">25 years</option><option value="30" selected>30 years</option></select></div>
         </div>
 
         <div class="row2">
@@ -592,9 +592,9 @@
       </div>
 
       <div class="card">
-        <h2>17 · Total Owning Cost (TOC / TCO) &amp; Loss Capitalisation <span class="tag">IEC / IEEE / utility formulas</span></h2>
+        <h2>17 · Total Owning Cost (TOC / TCO) &amp; Loss Capitalisation <span class="tag">Buyer-specified loss factors</span></h2>
         <div class="table-wrap"><table class="res" id="t_toc"></table></div>
-        <div class="note" style="margin-top:10px"><b>Formula:</b> $\text{TOC} = \text{CAPEX} + (A \times P_0) + (B \times P_k)$. A factor capitalises continuous no-load losses across the operational lifetime (8,760 h/year); B factor capitalises load-dependent copper losses based on expected load profile and loss factor.</div>
+        <div class="note" style="margin-top:10px"><b>Formula:</b> $\text{TOC} = \text{CAPEX} + (A \times P_0) + (B \times P_k)$. A capitalises no-load losses; B capitalises load losses. Enter buyer-specified factors for the chosen period and basis. Changing the period label does not recalculate the factors. The presets are illustrative, not values prescribed by a standard or a utility.</div>
       </div>
 
       <div class="card">
@@ -2403,6 +2403,25 @@ function lossWatts(primary, fallback) {
   return Number.isFinite(f) ? f : 0;
 }
 
+function nonNegativeTocNumber(value) {
+  if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return null;
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+function totalOwningCost(a, b, purchasePrice, noLoadWatts, loadWatts) {
+  const [costA, costB, capex, p0W, pkW] =
+    [a, b, purchasePrice, noLoadWatts, loadWatts].map(nonNegativeTocNumber);
+  if ([costA, costB, capex, p0W, pkW].some(n => n === null)) return null;
+  const capP0 = (p0W / 1000) * costA;
+  const capPk = (pkW / 1000) * costB;
+  const totalCapLosses = capP0 + capPk;
+  const tocTotal = capex + totalCapLosses;
+  if (!Number.isFinite(tocTotal)) return null;
+  const ratio = capex > 0 ? (totalCapLosses / capex) * 100 : null;
+  return { costA, costB, capex, capP0, capPk, totalCapLosses, tocTotal, ratio };
+}
+
 function calcExtendedModules(r) {
   if (!r) return;
 
@@ -2410,27 +2429,24 @@ function calcExtendedModules(r) {
   const pkW = lossWatts(r.Pk, r.LL);
 
   // --- 17. TOC / TCO Calculation ---
-  const costA = parseFloat($('cost_a').value) || 6500;
-  const costB = parseFloat($('cost_b').value) || 1800;
-  const capex = parseFloat($('capex_base').value) || (p0W * 5000 + pkW * 800 + 20000);
-  const p0_kW = p0W / 1000;
-  const pk_kW = pkW / 1000;
-  const capP0 = p0_kW * costA;
-  const capPk = pk_kW * costB;
-  const totalCapLosses = capP0 + capPk;
-  const tocTotal = capex + totalCapLosses;
-  const tocYears = parseInt($('toc_years').value, 10) || 30;
-
-  let tocHtml = `
-    <tr><td>Base purchase CAPEX estimate</td><td>${fmt(capex, 0)}</td></tr>
-    <tr><td>No-load loss capitalisation (A = ${fmt(costA, 0)}/kW)</td><td>${fmt(capP0, 0)}</td></tr>
-    <tr><td>Load loss capitalisation (B = ${fmt(costB, 0)}/kW)</td><td>${fmt(capPk, 0)}</td></tr>
-    <tr class="hl"><td>Total Capitalised Losses</td><td>${fmt(totalCapLosses, 0)}</td></tr>
-    <tr class="hl" style="color:var(--amber)"><td>Total Owning Cost (TOC, ${tocYears}-year horizon)</td><td>${fmt(tocTotal, 0)}</td></tr>
-    <tr><td>Capitalised Losses / CAPEX Ratio</td><td>${fmt((totalCapLosses / (capex || 1)) * 100, 1)} %</td></tr>
-  `;
+  const toc = totalOwningCost($('cost_a').value, $('cost_b').value, $('capex_base').value, p0W, pkW);
+  const tocYears = $('toc_years').value === '25' ? 25 : 30;
   const elToc = $('t_toc');
-  if (elToc) elToc.innerHTML = tocHtml;
+  if (elToc) {
+    if (!toc) {
+      elToc.innerHTML = '<tr><td colspan="2">Enter a non-negative purchase price and both loss factors, and use a valid design result. No owning-cost estimate is shown.</td></tr>';
+    } else {
+      const { costA, costB, capex, capP0, capPk, totalCapLosses, tocTotal, ratio } = toc;
+      elToc.innerHTML = `
+        <tr><td>Base purchase price entered</td><td>${fmt(capex, 0)}</td></tr>
+        <tr><td>No-load loss capitalisation (A = ${fmt(costA, 2)}/kW)</td><td>${fmt(capP0, 0)}</td></tr>
+        <tr><td>Load loss capitalisation (B = ${fmt(costB, 2)}/kW)</td><td>${fmt(capPk, 0)}</td></tr>
+        <tr class="hl"><td>Total Capitalised Losses</td><td>${fmt(totalCapLosses, 0)}</td></tr>
+        <tr class="hl" style="color:var(--amber)"><td>Total Owning Cost (input factors labelled ${tocYears} years)</td><td>${fmt(tocTotal, 0)}</td></tr>
+        <tr><td>Capitalised Losses / CAPEX Ratio</td><td>${Number.isFinite(ratio) ? fmt(ratio, 1) + ' %' : 'Not applicable'}</td></tr>
+      `;
+    }
+  }
 
   // --- 18. Dielectric Fluid & High-Temp Insulation ---
   const fluidType = $('fluid').value;
@@ -2658,8 +2674,8 @@ function importDesignJSON(event) {
         if (s.fluid) $('fluid').value = s.fluid;
         if (s.insulation) $('insclass').value = s.insulation;
         if (s.harmonic_profile) $('harmonic_profile').value = s.harmonic_profile;
-        if (s.cost_a) $('cost_a').value = s.cost_a;
-        if (s.cost_b) $('cost_b').value = s.cost_b;
+        if (nonNegativeTocNumber(s.cost_a) !== null) $('cost_a').value = s.cost_a;
+        if (nonNegativeTocNumber(s.cost_b) !== null) $('cost_b').value = s.cost_b;
         calc();
         alert("Design loaded successfully!");
       }

@@ -180,29 +180,31 @@ const CATEGORY_PAGES = [
   {
     id: 'MAT_PRESSBOARD',
     title: 'Transformer Pressboard & Cellulose Insulation',
-    subtitle: 'Pre-Compressed Transformerboard, Laminated Wood, Crepe Paper & Machined Kits',
+    subtitle: 'Independent supplier guide for pressboard, laminated wood, DDP, crepe paper and machined insulation',
     dir: 'materials/transformerboard',
     canonicalUrl: 'https://transformerpath.com/materials/transformerboard/',
     breadcrumbParent: { name: 'Materials', url: '/materials.html' },
-    metaDesc: 'Transformer pressboard and solid insulation materials guide. Pre-compressed board (IEC 60641 B.3.1), laminated beechwood, diamond dotted paper (DDP), and CNC-machined insulation components.',
+    seoTitle: 'Transformer Pressboard & Insulation Suppliers | TransformerPath',
+    metaDesc: 'Find transformer pressboard, laminated wood, DDP and crepe paper suppliers. Compare listed materials and the grades, sizes and tolerances to request.',
     standards: ['IEC 60641', 'IEC 60763', 'ASTM D4063', 'DIN 7707'],
     keySpecs: [
-      { label: 'Pulp Base', val: '100% unbleached softwood sulphate chemical pulp' },
-      { label: 'Density Range', val: '0.90 to 1.30 g/cm&sup3; (pre-compressed)' },
-      { label: 'Dielectric Strength', val: '&ge; 45 kV/mm (oil-impregnated at 90&deg;C)' },
-      { label: 'Moisture Content', val: '&le; 6.0% as delivered, dried to &le; 0.5% during factory vacuum vapor phase' },
-      { label: 'Ash Content', val: '&le; 0.70% (high chemical purity)' }
+      { label: 'Grade and construction', val: 'State the applicable material standard and grade, and distinguish solid board, laminated pressboard and laminated wood.' },
+      { label: 'Size and tolerance', val: 'Give nominal thickness, usable length and width, tolerances, and grain direction where relevant.' },
+      { label: 'Paper supply format', val: 'For DDP or crepe paper request base paper, coating or stretch data, and roll width or sheet dimensions.' },
+      { label: 'Certificate and traceability', val: 'Ask for the current datasheet, relevant test methods, lot identification and a certificate for the quoted grade.' },
+      { label: 'Machining and minimum order', val: 'Send your approved drawing revision and ask which tolerances, order quantities and lead times the supplier can commit to.' }
     ],
     subcategories: [
       { name: 'Pre-Compressed Board (B.3.1)', desc: 'High-density, dimensionally stable pressboard for clamping rings, pressure rings, and high-voltage barriers.' },
       { name: 'Calendered Board (B.2.1)', desc: 'Flexible, moldable pressboard for cylinders, wrap insulation, and duct strips.' },
       { name: 'Laminated Wood (Lignostone)', desc: 'Vacuum-densified beechwood with synthetic resin bonding for mechanical coil clamping rings and beam supports.' },
       { name: 'Diamond Dotted Paper (DDP)', desc: 'Kraft paper coated with epoxy resin dots on both sides for layer-insulated distribution windings.' },
+      { name: 'Crepe Paper & Tubes', desc: 'Conformable electrical insulation for leads and connections. Ask for the material grade, stretch and delivered format.' },
       { name: 'CNC Insulation Kits', desc: 'Prefabricated insulation packages: molded angle rings, snouts, lead exits, and stepped spacers.' }
     ],
-    supplierFilter: (s) => (s.categories || []).some(c => /pressboard|insulation|wood|paper/i.test(c)),
+    supplierFilter: (s) => (s.categories || []).some(c => /^(?:transformer insulation (?:materials|kits)|pressboard|laminated wood|electrical laminated wood|ddp\b)|\bfrom transformerboard\b/i.test(c)),
     additionalSuppliers: [
-      { name: 'Weidmann Electrical Technology', country: 'Switzerland', city: 'Rapperswil', website: 'https://www.weidmann-electrical.com/', verified: 'Listed', line: 'Global benchmark transformerboard, CNC insulation kits, and diagnostic services' },
+      { name: 'Weidmann Electrical Technology', country: 'Switzerland', city: 'Rapperswil', website: 'https://www.weidmann-electrical.com/', verified: 'Listed', line: 'Transformerboard and machined cellulose insulation components' },
       { name: 'Krempel Group', country: 'Germany', city: 'Vaihingen', website: 'https://www.krempel.com/', verified: 'Listed', line: 'Pressboard, flex insulation, and composite materials' },
       { name: 'PSP Pressspan', country: 'Germany', city: 'Zwönitz', website: 'https://www.pressspan.com/', verified: 'Listed', line: 'Calendered pressboard and precision stamped components' },
       { name: 'Röchling Engineering Plastics', country: 'Germany', city: 'Haren', website: 'https://www.roechling.com/', verified: 'Listed', line: 'Lignostone transformerwood coil clamping rings and beams' }
@@ -376,7 +378,7 @@ CATEGORY_PAGES.forEach(function (cat) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(cat.title)} — Suppliers, Specifications &amp; Procurement | TransformerPath</title>
+<title>${esc(cat.seoTitle || cat.title + ' — Suppliers, Specifications & Procurement | TransformerPath')}</title>
 <meta name="description" content="${esc(cat.metaDesc)}">
 <link rel="canonical" href="${cat.canonicalUrl}">
 <meta property="og:type" content="website">

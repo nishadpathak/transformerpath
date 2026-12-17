@@ -19,11 +19,9 @@ const list = fs.readFileSync('events.html', 'utf8');
 const stepBlock = list.slice(list.indexOf('<!-- TP_STEP_SPOTLIGHT_START -->'), list.indexOf('<!-- TP_STEP_SPOTLIGHT_END -->'));
 const enlitBlock = list.slice(list.indexOf('<!-- TP_ENLIT_EUROPE_START -->'), list.indexOf('<!-- TP_ENLIT_EUROPE_END -->'));
 
-assert.equal(step.STEP_REGISTRATION_URL, 'https://step-latam.com/en/');
-assert.equal(step.STEP_PROMO_CODE, 'TRANSFORMERPATH');
-assert.equal((src.match(/TRANSFORMERPATH/g) || []).length, 1, 'promo code lives on one line next to the register URL');
-assert.equal((src.match(/https:\/\/step-latam\.com\/en\//g) || []).length, 1, 'registration URL lives on one swappable line');
-assert.match(src, /STEP_REGISTRATION_URL = 'https:\/\/step-latam\.com\/en\/'/);
+assert.equal(step.STEP_REGISTRATION_URL, 'https://www.step-latam.com/en/registro/');
+assert.equal((src.match(/https:\/\/www\.step-latam\.com\/en\/registro\//g) || []).length, 1, 'registration URL lives on one swappable line');
+assert.match(src, /STEP_REGISTRATION_URL = 'https:\/\/www\.step-latam\.com\/en\/registro\/'/);
 assert.doesNotMatch(src + organicSrc, /require\(['\"][^'\"]*paid-listings/);
 assert.doesNotMatch(src + organicSrc, /featuredEventHtml\(/);
 assert.equal(card.includes(step.STEP_REGISTRATION_URL), true);
@@ -38,14 +36,7 @@ assert.equal(gate.auditHtml('events.html', '<span class="paid-badge" data-paid-b
 assert.match(card, /STEP 2027 — Power Transformers Seminar/);
 assert.match(card, /3–5 March 2027/);
 assert.match(card, /Hotel InterContinental Medellín, Medellín, Colombia/);
-assert.match(card, /Power transformer seminar in Latin America for transformer engineers, suppliers and manufacturers/);
-assert.match(card, /lang="es"/);
-assert.match(card, /Seminario de transformadores de potencia en Medellín, 3-5 de marzo de 2027/);
-assert.match(card, /Use code/);
-assert.match(card, /not combinable with other offers/);
-assert.match(card, /data-track="step_promo_code_copy"/);
-assert.match(card, /data-step-code="TRANSFORMERPATH"/);
-assert.match(card, /Register \/ event details/);
+assert.match(card, /Official registration/);
 assert.match(card, /rel="noopener noreferrer"/);
 assert.match(card, /data-track="event_registration_click"/);
 assert.match(card, /data-track-event_id="step-power-transformers-2027"/);
@@ -78,7 +69,7 @@ assert.doesNotMatch(card, /Portillo|Briotto|Branco/);
 const visible = card.replace(/<[^>]+>/g, ' ');
 assert.doesNotMatch(visible, /\bsponsored\b|\bpaid\b|\bpartner\b/i);
 const register = card.match(/<a class="btn btn-amber[\s\S]*?<\/a>/)[0];
-assert.match(register, /Register \/ event details/);
+assert.match(register, /Official registration/);
 assert.equal(register.includes('sponsored'), false);
 assert.match(register, /target="_blank"/);
 assert.match(register, /rel="noopener noreferrer"/);
@@ -134,13 +125,15 @@ for (const [name, html, label, placement] of [
   assert.match(block, /data-feature="editorial"/);
   assert.match(block, /class="card tp-editorial-feature"/);
   assert.match(block, new RegExp('data-track-placement="' + placement + '"'));
-  assert.match(block, /href="https:\/\/step-latam\.com\/en\/"/);
+  const expected = step.registrationUrl(placement === 'latam' ? 'en' : 'es');
+  assert(block.includes('href="' + expected + '"'), name);
   assert.match(block, /rel="noopener noreferrer"/);
   assert.match(block, /data-track="event_registration_click"/);
   assert.doesNotMatch(block, /utm_|data-paid-badge|>FEATURED</);
   const register = block.match(/<a class="btn btn-amber[\s\S]*?<\/a>/)[0];
   assert.equal(register.includes('sponsored'), false, name);
 }
+assert.match(editorial(hub.render('es', '<p>guide</p>')), /Inscripción oficial en español/);
 assert.match(editorial(hub.render('es', '<p>guide</p>')), /href="\/events\/step-power-transformers-2027\/es\/"/);
 assert.equal(fs.existsSync('es/events.html'), false);
 assert.equal(fs.existsSync('events/es/index.html'), false);
@@ -153,7 +146,8 @@ for (const [file, label] of [
   const block = editorial(page);
   assert(page.indexOf('id="step-registration"') < page.indexOf('id="markets"'), file);
   assert.match(block, new RegExp('>' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '<'));
-  assert.match(block, /href="https:\/\/step-latam\.com\/en\/"/);
+  const expected = step.registrationUrl(file.endsWith('/es/index.html') || file.endsWith('/pt-br/index.html') ? 'es' : 'en');
+  assert(block.includes('href="' + expected + '"'), file);
   assert.match(block, /data-feature="editorial"/);
   assert.doesNotMatch(block, /utm_|data-paid-badge|>FEATURED</);
 }

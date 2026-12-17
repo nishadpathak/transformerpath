@@ -420,7 +420,7 @@ a.plain:hover { text-decoration:underline; }
       </div>
       <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 14px">
         <div style="font-size:.66rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent)">Materials</div>
-        <div style="font-size:.84rem;color:var(--text);line-height:1.45;margin-top:3px">LME copper &amp; aluminium cross-checked against the official ring settlement.</div>
+        <div style="font-size:.84rem;color:var(--text);line-height:1.45;margin-top:3px">Copper and aluminium: dated historical references, not live rates.</div>
       </div>
       <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 14px">
         <div style="font-size:.66rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent)">Corrections</div>
@@ -468,7 +468,7 @@ a.plain:hover { text-decoration:underline; }
     </div>
     <div id="matRows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"><a href="/materials.html">See dated material references</a></div>
     <div id="matImpact" style="margin-top:10px"></div>
-    <p style="font-size:.74rem;color:var(--muted);line-height:1.5;margin:8px 0 0">Copper &amp; aluminium are a latest reference from the LME 3-month official ring settlement (varies by day — verify against LME official before commercial use). CRGO, ester/oil and pressboard have no public daily index, so they are shown as estimate/contact. Source: <a href="https://www.lme.com/en/market-data/lme-reference-prices/lme-official-price" target="_blank" rel="noopener" style="color:var(--accent)">LME official prices</a>.</p>
+    <p style="font-size:.74rem;color:var(--muted);line-height:1.5;margin:8px 0 0">Copper &amp; aluminium are dated historical LME references; exact quotation basis unverified (varies by day — verify against LME official before commercial use). CRGO, ester/oil and pressboard have no public daily index, so they are shown as estimate/contact. Source: <a href="https://www.lme.com/en/market-data/lme-reference-prices/lme-official-price" target="_blank" rel="noopener" style="color:var(--accent)">LME official prices</a>.</p>
   </section>
   <div class="sowhat" style="max-width:860px;margin:0 auto 20px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 16px">
     <b style="color:var(--ink);font-size:.9rem">How to read each panel:</b>
@@ -551,8 +551,8 @@ a.plain:hover { text-decoration:underline; }
         var hasDate = Number.isFinite(ms) && new Date(ms).toISOString().slice(0,10) === obs;
         var obsLabel = hasDate ? (String(Number(parts[3]))+' '+months[Number(parts[2])-1]+' '+parts[1]) : '';
         if (!hasDate) { lbl = 'Date unavailable'; }
-        var cadence = (m.note && m.note.indexOf('updated when a new LME official settlement is recorded')>=0)
-          ? 'updated when a new LME official settlement is recorded' : '';
+        var cadence = (m.note && m.note.indexOf('updated when a new reference is verified')>=0)
+          ? 'updated when a new reference is verified' : '';
         var asOf = obsLabel
           ? '<div class="mat-as-of" style="font-size:.72rem;color:#9fb0c4;margin-top:4px">prices as of '+obsLabel+(cadence ? ', '+cadence : '')+'</div>'
           : '<div class="mat-as-of" style="font-size:.72rem;color:#9fb0c4;margin-top:4px">No verified observation date; rate not shown.</div>';
@@ -1871,7 +1871,7 @@ a.plain:hover { text-decoration:underline; }
         <div class="lbl">LME Copper — cash settlement (14 Aug 2026)</div>
         <div class="val" id="mat-cu-spot">$14,545 / t</div>
         <div class="delta up" id="mat-cu-delta">▲ cash settlement $14,545.00/t on Thu 14 Aug 2026 — 2026 high held, LME shut for the weekend. Stocks 204,975 t, −45.4% YTD — the tightest LME copper inventory of the year. Mideast supply risk keeps the bias to the upside.</div>
-        <div class="note">Archived reference snapshot. LME copper cash-settlement was $14,545.00/t on Thu 14 Aug 2026. This is a historical record, not a live rate — see the dated reference cards above. Source: LME cash-settlement (14 Aug 2026). This cash figure is not the homepage reference: the homepage uses the LME 3-month official settlement, $14,170/t on 20 Aug 2026.</div>
+        <div class="note">Archived reference snapshot. LME copper cash-settlement was $14,545.00/t on Thu 14 Aug 2026. This is a historical record, not a live rate — see the dated reference cards above. Source: LME cash-settlement (14 Aug 2026). This cash figure is not the homepage reference: the homepage uses the historical LME reference, $14,170/t on 20 Aug 2026.</div>
       </div>
       <div class="stat">
         <div class="lbl">LME Aluminium — cash settlement (13 Aug 2026)</div>

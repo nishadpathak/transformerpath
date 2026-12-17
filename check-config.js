@@ -431,8 +431,8 @@ for (const f of pages) {
     problems.push('route-stale ' + f + ' :: 10-15% works-design claim');
   }
 }
-// Books — first releases, direct checkout, no email-only ordering.
-routeCheck('books.html', ['first releases', 'Checkout coming soon'], ['Email to order', 'Two volumes of transformer engineering', 'data-buy='], []);
+// Books — catalogue is public, but checkout is not open yet.
+routeCheck('books.html', ['not on sale yet', 'Checkout coming soon'], ['Email to order', 'Two volumes of transformer engineering', 'data-buy='], []);
 // Design Duel SSR — values must be present in crawlable HTML.
 routeCheck('design.html', ['72 kW', '355 kW', '215 t'], ['id="sp-nll"></', 'id="sp-ll"></']);
 // Footer — no "networking" positioning.

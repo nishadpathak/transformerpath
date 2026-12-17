@@ -186,6 +186,14 @@ function walkHref(dir, inDist) {
           fail(path.relative('.', p) + ' links to alias stub /manufacturers/' + slug + '/');
           continue;
         }
+        if (slug === 'capability') {
+          const leaf = /^([a-z0-9-]+)\/(?:[?#]|["'])/i.exec(text.slice(hrefRe.lastIndex));
+          const root = inDist ? 'dist' : '.';
+          if (!leaf || !fs.existsSync(path.join(root, 'manufacturers', slug, leaf[1], 'index.html'))) {
+            fail(path.relative('.', p) + ' links to a missing manufacturer capability page');
+          }
+          continue;
+        }
         if (!slugSet[slug] && !isCategoryHub(slug)) {
           fail(path.relative('.', p) + ' links to /manufacturers/' + slug + '/ which is not in company-slugs.json');
         }

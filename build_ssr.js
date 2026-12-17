@@ -200,6 +200,17 @@ function webinarCta(w) {
  * ------------------------------------------------------------------ */
 function renderEvents(html) {
   const EVENTS = loadEvents();
+  const mapFile = 'data/map-points.json';
+  const mapItems = fs.existsSync(mapFile) ? (JSON.parse(fs.readFileSync(mapFile, 'utf8')).items || []) : [];
+  const mapKey = (n, start, end) => [n, start, end].join('|');
+  const mapKeys = new Set(mapItems.filter(p => p.t === 'e' && p.c && Number.isFinite(p.lat) && Number.isFinite(p.lng))
+    .map(p => mapKey(p.n, p.s, p.e)));
+  const mappedEvent = ev => String(ev.type || '').toLowerCase() !== 'webinar' &&
+    !/\b(?:online|virtual|webinar)\b/i.test([ev.c, ev.co, ev.v].join(' ')) &&
+    mapKeys.has(mapKey(ev.n, ev.s, ev.e));
+  const mapLink = ev => mappedEvent(ev) ? '<a class="btn btn-outline btn-sm" href="' +
+    esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n)) + '">View on map</a>' : '';
+
   /* Same platform day as the page script. UTC+4, no DST. Status chips and the
      "Showing N upcoming events" line are both taken from this clock at build
      time, so a prerender cannot keep yesterday's "Live now". */
@@ -285,7 +296,7 @@ function renderEvents(html) {
     // Absolute date is the primary, timezone-stable label; the relative badge is
     // recomputed client-side (data-rel="<start date>", data-rel-end="<end date>") so it can never go stale
     // between builds (a crawl can never see "Today" or "Live now" for a passed event).
-    return `<div class="up-next-card"><span class="up-next-abs">${fmt(ev.s)} → ${fmt(ev.e)}</span><h3>${esc(ev.n)}</h3><span class="up-next-rel" data-rel="${esc(ev.s)}" data-rel-end="${esc(ev.e)}">${lbl}</span><div class="venue">📍 ${esc(eventCalendarCards.venueLabel(ev))}</div><a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">View →</a> <a class="btn btn-outline btn-sm" href="${esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a></div>`;
+    return `<div class="up-next-card"><span class="up-next-abs">${fmt(ev.s)} → ${fmt(ev.e)}</span><h3>${esc(ev.n)}</h3><span class="up-next-rel" data-rel="${esc(ev.s)}" data-rel-end="${esc(ev.e)}">${lbl}</span><div class="venue">📍 ${esc(eventCalendarCards.venueLabel(ev))}</div><a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">View →</a> ${mapLink(ev)}</div>`;
   }).join('\n');
 
   function eventCard(ev) {
@@ -299,11 +310,10 @@ function renderEvents(html) {
       <div class="dates">${dateLbl}${relLabel(ev)}</div>
       <div class="venue">📍 ${venueLbl}${esc(ev.r) ? ' · ' + esc(ev.r) : ''}</div>
       <p style="color:var(--muted); font-size:.92rem; margin-bottom:10px">${esc(ev.d)}</p>
-      ${ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-promo').listingNote() : ''}
       <div style="display:flex; gap:8px; flex-wrap:wrap">
         ${ev.u ? `<a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">Official site →</a>` : '<span>Official site: Not yet published by organiser</span>'}
         ${eventHref(ev, { fallbackListing: false, preferDated: true }) ? `<a class="btn btn-outline btn-sm" href="${esc(eventHref(ev, { fallbackListing: false, preferDated: true }))}">Event page →</a>` : ''}
-        <a class="btn btn-outline btn-sm" href="${esc('/map.html?layer=events&q=' + encodeURIComponent(ev.n))}">View on map</a>
+        ${mapLink(ev)}
         ${tpAff.calendarLinks({ slug: ev.id, city: ev.c, country: ev.co, checkIn: ev.s, checkOut: ev.e, today: TODAY, confirmed: trav, online: listingGroup(ev) === 'webinar' || /online/i.test(ev.c || '') || /online/i.test(ev.v || ''), pageHref: 'events/' + ev.id + '/', disclosureHref: 'affiliate-disclosure.html' })}
         ${icsHref(ev) ? `<a class="btn btn-outline btn-sm" data-aff="calendar" data-ev="${esc(ev.n)}" href="${esc(icsHref(ev))}" download="${esc(ev.id)}.ics">📅 Add</a>` : ''}
       </div>
@@ -312,8 +322,10 @@ function renderEvents(html) {
   const GROUP_HEAD = { workshop: 'Workshops', webinar: 'Webinars' };
   const cards = ['calendar', 'workshop', 'webinar'].map((kind) => {
     const rows = list.filter((ev) => listingGroup(ev) === kind);
-    if (!rows.length) return '';
-    const head = GROUP_HEAD[kind] ? `<h2 class="event-group">${GROUP_HEAD[kind]}</h2>\n` : '';
+    if (!rows.length && kind !== 'webinar') return '';
+    const anchor = kind === 'webinar' ? ' id="event-webinars" style="scroll-margin-top:90px"' : '';
+    const head = GROUP_HEAD[kind] ? `<h2 class="event-group"${anchor}>${GROUP_HEAD[kind]}</h2>\n` : '';
+    if (!rows.length) return head + '<p>No upcoming webinars match these filters.</p>';
     return head + eventCalendarCards.rows(rows).map(row => row.members.length > 1
       ? eventCalendarCards.groupCard(row, { dates: dateLine(row.ev), relative: relLabel(row.ev) })
       : eventCard(row.ev)).join('\n');
@@ -351,6 +363,8 @@ function renderEvents(html) {
   // Synchronize client-side EVENTS array and event-page slug map
   html = html.replace(/const EVENT_PAGES\s*=\s*\{[\s\S]*?\};/m, 'const EVENT_PAGES = ' + JSON.stringify(eventPageMap()) + ';');
   html = html.replace(/const EVENTS\s*=\s*\[[\s\S]*?\];/m, 'const EVENTS = ' + JSON.stringify(EVENTS) + ';');
+  html = html.replace(/const TP_MAPPED_EVENTS = [^\n]*;\n/, 'const TP_MAPPED_EVENTS = ' +
+    JSON.stringify(EVENTS.filter(mappedEvent).map(ev => mapKey(ev.n, ev.s, ev.e))).replace(/</g, '\\u003c') + ';\n');
   const travelRows = {};
   EVENTS.forEach(function (ev) {
     const row = tpAff.calendarLinks({
@@ -368,10 +382,6 @@ function renderEvents(html) {
     if (row) travelRows[ev.id] = row;
   });
   html = html.replace('const TP_TRAVEL_ROWS = {};', 'const TP_TRAVEL_ROWS = ' + JSON.stringify(travelRows) + ';');
-  const stepNote = require('./lib/event-step-promo').listingNote();
-  if (html.indexOf('const STEP_LISTING_NOTE = ') >= 0) {
-    html = html.replace(/const STEP_LISTING_NOTE = [\s\S]*?;\n/, 'const STEP_LISTING_NOTE = ' + JSON.stringify(stepNote) + ';\n');
-  }
 
   const past = EVENTS.filter((ev) => ev.end && ev.end < TODAY && ev.research_status !== 'REJECTED_NO_EVIDENCE').slice(-30).reverse();
   const pastHtml = past.map((ev) => {

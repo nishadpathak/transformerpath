@@ -413,21 +413,24 @@ Object.keys(groups).forEach((slug) => {
       { name: ev.name, item: edUrl }
     ];
     const noindex = eventSeo.shouldNoindexEdition(ev, TODAY);
+    const stepMeta = stepGuide && ev.city === 'Medellín' && ev.start === '2027-03-03' && ev.end === '2027-03-05';
+    const editionTitle = stepMeta ? stepLocale.EN_TITLE : eventSeo.eventProfileTitle(ev);
+    const editionDescription = stepMeta ? stepLocale.EN_DESCRIPTION : eventSeo.editionMetaDescription(ev);
     const eventInput = eventSeo.editionInput(ev);
     if (ev.id === 'step-power-transformers-2027') eventInput.organizer = 'STEP';
     if (ev.id === 'ep-shanghai-2026' && ev.visitor_cta && httpHref(ev.visitor_cta.href_after)) {
       eventInput.offer = { name: ev.visitor_cta.label, price: '0', priceCurrency: 'CNY', url: ev.visitor_cta.href_after };
     }
     writePage('events/' + ev.id + '/index.html', shell(
-      eventSeo.eventProfileTitle(ev),
-      eventSeo.editionMetaDescription(ev),
+      editionTitle,
+      editionDescription,
       edUrl,
       edBody,
       ldScript(edUrl, edCrumbs, eventInput),
       ev.id,
       { role: 'edition', eventId: ev.id, noindex: noindex, online: schema.isOnlineEvent(ev),
         alternates: stepGuide ? stepLocale.alternateTags() : '',
-        ogDescription: ev.id === 'step-power-transformers-2027' ? eventSeo.editionMetaDescription(ev) : '' }
+        ogDescription: stepGuide ? editionDescription : '' }
     ));
     if (stepGuide) {
       writePage(stepLocale.ES_FILE, stepLocale.renderGuide({ event: ev, sponsorLinked: Boolean(publishedHref('/services/reinhausen-brasil/')) }));

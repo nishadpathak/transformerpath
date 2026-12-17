@@ -29,15 +29,15 @@ fs.mkdirSync('materials', { recursive: true });
 
 // ── /materials index ──────────────────────────────────────────────────────
 function materialsIndex() {
-  const style = '.mt-wrap{max-width:1080px;margin:0 auto;padding:44px 20px 96px}.mt-wrap h1{font-size:2rem;color:var(--ink)}.mt-wrap .lead{color:var(--muted);font-size:1.02rem;max-width:900px;margin:8px 0 20px}.mt-note{color:var(--muted);font-size:.82rem;max-width:900px;margin:8px 0 24px}.mt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.mt-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px}.mt-card h3{font-size:1.05rem;color:var(--ink);margin:0 0 6px}.mt-card .val{font-size:1.5rem;font-weight:800;color:var(--accent);margin:2px 0}.mt-card .meta{color:var(--muted);font-size:.78rem;line-height:1.6}.mt-card .basis{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:8px;text-transform:uppercase;margin-left:6px}.basis-CURRENT_REFERENCE{background:#0f3a2a;color:#34d399}.basis-AGING{background:#12283f;color:#60a5fa}.basis-STALE{background:#3a2c0f;color:#fbbf24}.basis-HISTORICAL{background:#1d2330;color:#9fb0c4}.mt-card a{color:var(--accent);font-weight:700}.mt-h2{font-size:1.2rem;color:var(--ink);margin:26px 0 8px}.mt-fig{color:var(--muted);font-size:.8rem;max-width:900px;line-height:1.6}';
+  const style = '.mt-wrap{max-width:1080px;margin:0 auto;padding:44px 20px 96px}.mt-wrap h1{font-size:2rem;color:var(--ink)}.mt-wrap .lead{color:var(--muted);font-size:1.02rem;max-width:900px;margin:8px 0 20px}.mt-note{color:var(--muted);font-size:.82rem;max-width:900px;margin:8px 0 24px}.mt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.mt-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px}.mt-card h3{font-size:1.05rem;color:var(--ink);margin:0 0 6px}.mt-card .val{font-size:1.5rem;font-weight:800;color:var(--accent);margin:2px 0}.mt-card .meta{color:var(--muted);font-size:.78rem;line-height:1.6}.mt-card .basis{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:8px;text-transform:uppercase;margin-left:6px}.basis-CURRENT_REFERENCE{background:#0f3a2a;color:#34d399}.basis-AGING{background:#12283f;color:#60a5fa}.basis-STALE{background:#3a2c0f;color:#fbbf24}.basis-UNAVAILABLE,.basis-HISTORICAL{background:#1d2330;color:#9fb0c4}.mt-card a{color:var(--accent);font-weight:700}.mt-h2{font-size:1.2rem;color:var(--ink);margin:26px 0 8px}.mt-fig{color:var(--muted);font-size:.8rem;max-width:900px;line-height:1.6}';
   const cards = MATS.map((m) => {
     const src = m.price != null ? '≈ ' + m.price.toLocaleString('en-US') + ' ' + m.unit : 'No established public reference';
     // Public badge: prefer presentation label for aged LME refs ("Historical market reference").
     const fs_ = m.freshness_status || m.delay_type || 'HISTORICAL';
-    const badge = (m.presentation === 'Historical market reference') ? 'HISTORICAL' : fs_;
+    const badge = m.price == null ? 'UNAVAILABLE' : (m.presentation === 'Historical market reference') ? 'HISTORICAL' : fs_;
     const basis = m.basis || m.price_basis || 'NOT VERIFIED';
     const asOf = (m.observation_date && m.price != null && m.market === 'LME')
-      ? 'prices as of ' + esc(m.observation_date) + ', updated when a new LME official settlement is recorded'
+      ? 'prices as of ' + esc(m.observation_date) + ', updated when a new reference is verified'
       : (m.observation_date ? 'Observed: ' + esc(m.observation_date) : '');
     const meta = (m.market ? '<span>Market: ' + esc(m.market) + '</span> · ' : '') +
       (asOf ? '<span>' + asOf + '</span> · ' : '') +
@@ -46,7 +46,7 @@ function materialsIndex() {
       '<br>' + (m.observation_date
         ? '<span class="mt-fig">' + esc(m.presentation || 'Market reference') +
           (m.price != null && m.market === 'LME'
-            ? ' · prices as of ' + esc(m.observation_date) + ', updated when a new LME official settlement is recorded'
+            ? ' · prices as of ' + esc(m.observation_date) + ', updated when a new reference is verified'
             : ' · Observed ' + esc(m.observation_date)) +
           ' · freshness: ' + esc(badge) + '</span>'
         : '');
@@ -58,13 +58,13 @@ function materialsIndex() {
     '<link rel="canonical" href="https://transformerpath.com/materials.html"><meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="Transformer Materials Intelligence"><meta property="og:url" content="https://transformerpath.com/materials.html"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0d1b2e">' +
     '<link rel="icon" type="image/svg+xml" href="brand/favicon.svg"><link rel="icon" href="brand/favicon.ico" sizes="any"><link rel="stylesheet" href="style.css?v=12"><style>' + style + '</style></head><body>\n' + HEAD + '\n<main class="mt-wrap">' +
     '<h1>Transformer <span style="color:var(--accent)">Materials</span> Intelligence</h1>' +
-    '<p class="lead">Input-cost signal for transformer sourcing. Copper and aluminium use the LME 3-month official settlement as the <b>latest market reference</b> (dated, sourced, labelled with a freshness status — never presented as a live feed). CRGO and other materials have no public daily index — they are shown as unavailable with the reasons explained, rather than invented.</p>' +
+    '<p class="lead">Input-cost signal for transformer sourcing. Copper and aluminium show <b>dated historical references</b>. The exact quotation basis has not been verified; these are not live rates. CRGO and other materials have no public daily index — they are shown as unavailable with the reasons explained, rather than invented.</p>' +
     '<div class="mt-note"><b style="color:var(--text)">Honesty statement:</b> ' + esc(DATA.honesty_note || '') + '</div>' +
     '<div class="mt-note" style="margin-top:0"><b style="color:var(--text)">Freshness scale:</b> ' + esc(DATA.freshness_scale || '') + '</div>' +
     '<div class="mt-grid">' + cards + '</div>' +
     '<h2 class="mt-h2">Focused monitors</h2>' +
     '<div class="mt-grid"><div class="mt-card"><h3>CRGO Electrical Steel</h3><div class="val">No single global price</div><div class="meta">Market · Grade · Thickness · Basis</div><div class="mt-fig" style="margin-top:6px">Prices legitimately differ by market, grade, loss class and commercial basis. See the market monitor for why, and the full context.</div><a href="materials/crgo/">Open CRGO Market Monitor &rarr;</a></div></div>' +
-    '<p class="mt-fig" style="margin-top:20px">Material references are the LME 3-month official settlement (reference) where available and are clearly labelled; they are not live feeds and must be verified against the official source for a commercial decision. See the <a href="methodology.html" style="color:var(--accent)">research methodology</a>.</p>' +
+    '<p class="mt-fig" style="margin-top:20px">Material references are dated market observations where available and are clearly labelled; they are not live feeds and must be verified against the official source for a commercial decision. See the <a href="methodology.html" style="color:var(--accent)">research methodology</a>.</p>' +
     (function () { try { return fs.readFileSync('_partials/feedback-inline.html', 'utf8'); } catch (e) { return ''; } })() +
     '</main>\n' + FOOT + '\n<script src="analytics.js" defer></script>\n</body>\n</html>';
 }

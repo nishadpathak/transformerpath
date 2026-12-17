@@ -1,0 +1,21 @@
+'use strict';
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const { validateNotice } = require('../lib/tender-notices');
+const n = require('../data/tender-notices.json').notices.find(x => x.official_reference === 'CEZB260110000');
+assert.deepEqual(validateNotice(n), []);
+for (const bad of ['2026-12-09', '2026-12-26T11:00:00+08:00', n.close_at])
+  assert(validateNotice({...n, document_purchase_close_at:bad}).includes('document_purchase_close_at'));
+const d = require('../data/tenders.json');
+const row = (d.tenders || d).find(x=>x.official_reference===n.official_reference);
+assert.equal(row.voltage,'230 kV, 20 kV');
+assert.equal(Date.parse(row.close_at),Date.parse(n.close_at));
+assert.equal(Date.parse(row.document_purchase_close_at),Date.parse(n.document_purchase_close_at));
+assert.match(fs.readFileSync('tenders.html','utf8'),/data-ref="CEZB260110000" data-voltage="230 kV, 20 kV"[^\n]{0,2000}Document purchase closed/);
+const materials=require('../data/materials.json').materials;
+const absent=materials.filter(m=>m.price==null);
+assert.equal(absent.length,5);
+assert(absent.every(m=>m.presentation==='Unavailable'&&m.observation_date===null&&m.retrieved_at===null));
+assert(materials.filter(m=>m.price!=null).every(m=>m.observation_date==='2026-08-20'&&/basis unverified/i.test(m.basis)));
+assert.equal((fs.readFileSync('materials.html','utf8').match(/class="basis UNAVAILABLE"/g)||[]).length,5);
+console.log('China purchase gate, voltage, separate bid clock and five unavailable labels passed');

@@ -1,0 +1,17 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync(path.join(__dirname, '../checkout/index.html'), 'utf8');
+const trust = html.match(/<aside id="checkout-trust"[^>]*>([\s\S]*?)<\/aside>/)[1];
+const plans = require('../data/checkout-plans.json').plans;
+assert.match(plans.learning.priceLabel, /one-time payment/);
+assert.match(plans.engineering_pro.priceLabel, /one-time payment/);
+assert.match(plans.engineering_team.priceLabel, /one-time payment/);
+assert.match(plans.component_sponsor.priceLabel, /\/mo/);
+assert.match(plans.component_sponsor.includes, /billed monthly/);
+assert.match(trust, /Verified Manufacturer are one-time payments with no automatic renewal/);
+assert.match(trust, /For other products, check the billing frequency/);
+assert.doesNotMatch(trust, /Plans are single payments/i);
+assert.match(trust, /For a Learning or Engineering plan, you may request a refund within <strong>14 days/);
+console.log('Checkout copy: one-time language limited to named products; sponsor cadence remains catalogue-driven.');
