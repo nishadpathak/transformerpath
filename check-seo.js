@@ -443,7 +443,7 @@ files.forEach(function (file) {
     break;
   }
 
-  const imgRe = /<img\b[^>]*>/gi;
+  const imgRe = /<img(?=[\s>])[^>]*>/gi;
   let im;
   let imgIndex = 0;
   while ((im = imgRe.exec(source))) {

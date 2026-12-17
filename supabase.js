@@ -50,6 +50,7 @@
     onAuth: function (cb) { if (typeof cb === 'function') authListeners.push(cb); },
     signUp: noop, signIn: noop, signOut: noop,
     signInWithMagicLink: notReady, signInWithGoogle: notReady,
+    authProviders: function () { return Promise.resolve({ email: false, google: false }); },
     getSession: function () { return Promise.resolve({ user: null, session: null, data: { session: null } }); },
     saveItem: noop, unsave: noop, isSaved: function () { return Promise.resolve(false); },
     listSaved: emptyArray, saveDesign: notReady, listDesigns: notReady, deleteDesign: notReady,
@@ -138,13 +139,35 @@
       return supabase.auth.signInWithOtp({
         email: address,
         options: { emailRedirectTo: redirectTo(), shouldCreateUser: true, data: authData(role) }
-      }).then(function (r) { if (r.error) throw r.error; return true; });
+      }).then(function (r) {
+        if (r.error) {
+          var msg = String(r.error.message || '');
+          if (/rate limit|too many/i.test(msg)) throw new Error('Too many sign-in emails just now. Wait a few minutes, then try again.');
+          if (/redirect/i.test(msg)) throw new Error('Sign-in link is misconfigured (redirect not allowed). Tell us at hello@transformerpath.com.');
+          throw r.error;
+        }
+        return true;
+      });
+    };
+    TP.authProviders = function () {
+      return fetch(activeCfg.url + '/auth/v1/settings', { headers: { apikey: activeCfg.anon } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var ext = (data && data.external) || {};
+          return { email: ext.email === true, google: ext.google === true };
+        })
+        .catch(function () { return { email: true, google: true }; });
     };
     TP.signInWithGoogle = function (role) {
-      return supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: redirectTo(), data: authData(role) }
-      }).then(function (r) { if (r.error) throw r.error; return r; });
+      return TP.authProviders().then(function (providers) {
+        if (!providers.google) {
+          throw new Error('Google sign-in is not enabled yet. Use the email sign-in link instead.');
+        }
+        return supabase.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: redirectTo(), data: authData(role) }
+        }).then(function (r) { if (r.error) throw r.error; return r; });
+      });
     };
     TP.authHeader = function () {
       return supabase.auth.getSession().then(function (r) {

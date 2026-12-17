@@ -29,7 +29,7 @@ for (const slug of Object.keys(ANSWERS)) {
   }) + '</script>';
   html = html.replace(/<section data-aeo-answer[\s\S]*?<\/section>\n?/, '');
   html = html.replace(/<script type="application\/ld\+json" data-aeo-faq>[\s\S]*?<\/script>\n?/, '');
-  const note = html.match(/<p class="guide-note">[\s\S]*?<\/p>/);
+  const note = html.match(/<p class="guide-note"[^>]*>[\s\S]*?<\/p>/);
   if (!note) throw new Error('guide-note anchor missing in ' + slug);
   html = html.replace(note[0], note[0] + '\n' + block);
   html = html.replace('</head>', schema + '\n</head>');
