@@ -57,6 +57,7 @@ function travelBlock(ev) {
   const online = ev.type === 'webinar' || /online/i.test(ev.city || '') || /online/i.test(ev.venue || '');
   return tpAff.eventWidgets({
     slug: ev.id,
+    name: ev.name || ev.n,
     city: ev.city,
     country: ev.country,
     checkIn: ev.start,
@@ -258,10 +259,13 @@ function statsHtml(ev) {
 }
 
 function ldScript(pageUrl, crumbs, input) {
+  /* An edition with no firm date or place is a WebPage, not an Event. The SEO
+     pass writes that WebPage into its own graph, so it is left out here to
+     avoid a second copy on the page. */
+  const node = schema.eventNode(pageUrl, input);
   const graph = schema.graph([
-    schema.breadcrumbNode(pageUrl, crumbs),
-    schema.eventNode(pageUrl, input)
-  ]);
+    schema.breadcrumbNode(pageUrl, crumbs)
+  ].concat(node && node['@type'] !== 'WebPage' ? [node] : []));
   return '<script type="application/ld+json">' + JSON.stringify(graph) + '</script>';
 }
 

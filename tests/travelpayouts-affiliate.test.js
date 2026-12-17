@@ -67,6 +67,10 @@ assert.ok(widgets.indexOf('value="2027-05-14"') >= 0);
 assert.ok(widgets.indexOf('data-tp-cabin') >= 0);
 assert.ok(widgets.indexOf(kiwi.replace(/&/g, '&amp;')) >= 0);
 assert.ok(widgets.indexOf('Search on Kiwi.com') >= 0);
+assert.ok(widgets.indexOf('<h2 class="tp-aff-title"') >= 0, 'travel block has a real heading');
+const named = tp.eventWidgets(Object.assign({}, mee, { name: 'Middle East Energy 2027' }));
+assert.ok(named.indexOf('Plan your trip to Middle East Energy 2027 in Dubai</h2>') >= 0, 'heading names the event and the city');
+
 assert.ok(widgets.indexOf('Search other flights') >= 0);
 assert.ok(tp.AVIASALES_WIDGET_EMBED.indexOf('destination=') < 0);
 assert.ok(tp.AVIASALES_WIDGET_EMBED.indexOf('depart_date=') < 0);

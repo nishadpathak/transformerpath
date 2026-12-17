@@ -259,8 +259,16 @@ files.forEach(function (file) {
       seriesNodes.forEach(function (n) {
         if (n.startDate) fail(rel + ': series hub claims a dated occurrence');
       });
-    } else if (!eventNodes.length) fail(rel + ': missing Event');
-    else if (!/http-equiv=["']refresh["']/i.test(source)) {
+    } else if (!eventNodes.length) {
+      /* An edition without a confirmed date or place is a WebPage about the
+       * event. It must not be an Event, which needs startDate and location. */
+      const listing = nodes.filter(function (n) { return n['@type'] === 'WebPage' && n.about && n.about.name; });
+      if (!listing.length) fail(rel + ': missing Event');
+    } else if (!/http-equiv=["']refresh["']/i.test(source)) {
+      eventNodes.forEach(function (n) {
+        if (!n.startDate) fail(rel + ': Event without startDate');
+        if (!n.location) fail(rel + ': Event without location');
+      });
       const id = catalog.eventIdOf(source);
       const byId = id ? cat.events.filter(function (ev) { return ev && ev.id === id; }) : [];
       const rec = byId.length === 1 ? byId[0] : catalog.matchEvent(cat.events, html.h1(source));
