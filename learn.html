@@ -265,11 +265,11 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
     </div>
 
     <div class="card" id="access-help" style="padding:22px 24px;border:1px solid var(--border);margin-top:18px">
-      <h2 style="margin:0 0 8px">Sign-in &amp; access recovery</h2>
+      <h2 style="margin:0 0 8px">Already paid? Restore Learning access</h2>
       <ul style="margin:0 0 14px 20px;padding:0;line-height:1.7;color:var(--muted)">
-        <li><b style="color:var(--text)">Where to sign in:</b> use “Sign in” in the site header (Google sign-in) when it is shown. The first lesson and free modules need no sign-in.</li>
-        <li><b style="color:var(--text)">Paid access lives in your paying browser:</b> after checkout, access unlocks automatically in that browser for 12 months. It does not follow you to a phone or a cleared browser by itself, and paid Learn pages are ad-free in a browser where access is active.</li>
-        <li><b style="color:var(--text)">New phone or cleared browser:</b> open your personal access link (sent to your purchase email) on that device and confirm the same email below — or email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a> from your purchase email and ask for a new personal link. Links expire with your paid term and can be revoked and re-issued if forwarded.</li>
+        <li><b style="color:var(--text)">Do not pay again.</b> Being signed in does not by itself restore a purchase in a different browser.</li>
+        <li><b style="color:var(--text)">Paid access lives in your paying browser.</b> After verified checkout, Learning unlocks there for your paid term. Your lesson progress is saved on the device where you studied and is not transferred with access.</li>
+        <li><b style="color:var(--text)">New phone or cleared browser:</b> if you have a personal access link, open it in the browser you want to use and enter your original purchase email below. A payment receipt is not a personal access link.</li>
       </ul>
       <form id="tp-access-form" autocomplete="off">
         <label style="display:block;font-size:.85rem;font-weight:700;margin:0 0 10px">Purchase email
@@ -281,6 +281,8 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
         <button type="submit" class="btn btn-amber" style="cursor:pointer">Unlock access on this device</button>
         <p id="tp-access-status" role="status" style="color:var(--muted);margin:10px 0 0"></p>
       </form>
+      <p><a class="btn btn-amber" id="tp-access-next" href="/learn.html#design-curriculum" hidden style="display:none">Continue learning</a></p>
+      <p style="color:var(--muted);line-height:1.55">No link or an expired one? <a href="mailto:hello@transformerpath.com?subject=Restore%20Learning%20access">Email Learning support</a> from your purchase email. Include your receipt number or purchase date. Do not send card details or passcodes.</p>
     </div>
   </div>
 </section>

@@ -207,15 +207,15 @@
       '<p style="color:#b8c4d4;font-size:.98rem;line-height:1.6;margin:0 0 22px">' +
       'The TransformerPath courses, 3D models, formulas and design calculators are part of ' +
       '<b style="color:#fff">Yearly Access</b> — three plans from $199/year, everything included.</p>' +
-      '<a href="pricing.html" style="display:inline-block;background:#f5a623;color:#0d1b2e;' +
-      'font-weight:800;padding:14px 34px;border-radius:10px;text-decoration:none;font-size:1.05rem">See Plans — from $199/year →</a>' +
+      '<a href="/learn.html#access-help" style="display:inline-block;background:#f5a623;color:#0d1b2e;' +
+      'font-weight:800;padding:14px 34px;border-radius:10px;text-decoration:none;font-size:1.05rem">Already paid? Restore access</a>' +
       '<p style="color:#7c8aa0;font-size:.82rem;margin:18px 0 0">Already paid? Access is stored in the browser you used at checkout, so this device may not be unlocked yet. ' +
-      'On a new phone or browser, open your personal access link (sent to your purchase email) and confirm that email — ' +
+      'On a new phone or browser, open your personal access link, if you have one, and confirm your purchase email. Do not purchase again. You can also ' +
       'or email <a href="mailto:hello@transformerpath.com" style="color:#f5a623">hello@transformerpath.com</a> from your purchase email for a new link. ' +
-      'Sign-in, where shown, is in the site header. <a href="learn.html#access-help" style="color:#f5a623">Access help →</a></p>' +
-      '<p style="margin:22px 0 0"><a href="learn.html" style="color:#f5a623;text-decoration:none;font-weight:600">← Back to Learn</a>' +
+      'A payment receipt is not an access link. <a href="/pricing.html" style="color:#f5a623">See plans if you have not purchased</a>.</p>' +
+      '<p style="margin:22px 0 0"><a href="/learn.html" style="color:#f5a623;text-decoration:none;font-weight:600">← Back to Learn</a>' +
       '<span style="color:#44536b"> · </span>' +
-      '<a href="engineer-track.html" style="color:#f5a623;text-decoration:none;font-weight:600">See the full program →</a></p>' +
+      '<a href="/engineer-track.html" style="color:#f5a623;text-decoration:none;font-weight:600">See the full program →</a></p>' +
       '</div>';
     document.body.appendChild(d);
   }

@@ -7,6 +7,7 @@
 var fs = require('fs');
 var path = require('path');
 var lessons = require('../learn/design/chapter-lessons');
+var ensureDesignGateRecovery = require('../lib/design-gate-recovery').ensureDesignGateRecovery;
 
 var ROOT = path.join(__dirname, '..');
 var shell = fs.readFileSync(path.join(ROOT, 'learn/design/module-1/index.html'), 'utf8');
@@ -49,8 +50,8 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function gateDiv(n) {
-  return [
+function gateDiv(n, href) {
+  var markup = [
     '<div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>',
     '<div class="gate-card">',
     '<p style="font-size:1.4rem;margin:0 0 8px">Learning plan lesson</p>',
@@ -61,6 +62,7 @@ function gateDiv(n) {
     '<p><a href="/learn.html#design-chapter-' + n + '" style="color:#f5a623">Back to the chapter card</a></p>',
     '</div></div>'
   ].join('\n');
+  return ensureDesignGateRecovery(markup, href);
 }
 
 function nav(href) {
@@ -113,7 +115,7 @@ function page(ch, part) {
     .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + canonical + '">')
     .replace('</head>', GATE_HEAD + '\n</head>');
   if (head.indexOf('<body>') < 0) throw new Error('body missing');
-  head = head.replace('<body>', '<body>\n' + gateDiv(n));
+  head = head.replace('<body>', '<body>\n' + gateDiv(n, href));
   var hero = '<section class="hero" style="padding:48px 0 28px"><div class="container">' +
     '<p style="margin:0 0 8px"><a href="/learn.html#design-curriculum" style="color:var(--accent);font-weight:700">Design curriculum</a></p>' +
     '<p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#8a6a12;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Learning plan</span></p>' +
@@ -189,7 +191,7 @@ var sheetHead = header
   .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(sheetDesc) + '">')
   .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + sheetCanonical + '">')
   .replace('</head>', GATE_HEAD + '\n</head>')
-  .replace('<body>', '<body>\n' + gateDiv(0)
+  .replace('<body>', '<body>\n' + gateDiv(0, '/learn/design/sheet/')
     .replace('Chapter 0 is part of the Learning plan', 'The design sheet is part of the Learning plan')
     .replace('href="/learn.html#design-chapter-0"', 'href="/learn.html#design-curriculum"')
     .replace('Back to the chapter card', 'Back to the curriculum'));

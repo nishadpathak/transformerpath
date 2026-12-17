@@ -139,6 +139,7 @@
       <p><b>Refunds.</b> Plans are single payments with <strong>no auto-renewal</strong>. You may request a refund within <strong>14 days</strong> of purchase if the learning material was not substantially accessed — details are in <a href="/terms.html">Terms — Refunds &amp; cancellation</a>. Contact <a href="mailto:hello@transformerpath.com?subject=Refund%20request">hello@transformerpath.com</a> or use the refund CTA on <a href="/about.html">About</a>.</p>
     </aside>
     <form id="checkout-gate" method="POST" action="/.netlify/functions/checkout-continue">
+      <p id="learning-restore" hidden><strong>Already paid? Do not pay again.</strong> <a href="/learn.html#access-help">Restore Learning access</a>.</p>
       <input type="hidden" name="product" id="f-product" value="">
       <input type="hidden" name="slug" id="f-slug" value="">
       <input type="hidden" name="event" id="f-event" value="">
@@ -207,6 +208,10 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var product = q.get('product') || '';
+  if (product === 'learning' || product === 'engineering_pro' || product === 'engineering_team') {
+    var restoreBox = document.getElementById('learning-restore');
+    if (restoreBox) restoreBox.hidden = false;
+  }
   var slug = q.get('slug') || q.get('company_slug') || '';
   if (!slug && q.get('client_reference_id')) {
     /* A lead reference may be '<lead-id>:<slug>'; a bare lead id is not a slug. */
