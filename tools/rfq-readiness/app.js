@@ -40,6 +40,7 @@
   document.getElementById('assess').addEventListener('click', run);
   document.getElementById('export-md').addEventListener('click', function () { download('rfq-readiness-brief.md', run().text, 'text/markdown'); });
   document.getElementById('export-csv').addEventListener('click', function () { download('rfq-readiness-brief.csv', R.briefCsv(collect()), 'text/csv'); });
+  document.getElementById('export-json').addEventListener('click', function () { download('rfq-readiness-brief.json', R.briefJson(collect()), 'application/json'); });
   document.getElementById('copy').addEventListener('click', function () {
     var t = run().text;
     if (navigator.clipboard) navigator.clipboard.writeText(t);

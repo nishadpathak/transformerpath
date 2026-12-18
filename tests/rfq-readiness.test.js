@@ -37,6 +37,16 @@ assert.ok(b.text.includes('not a product certification'));
 const csv = R.briefCsv({}, { date: '2026-12-17' });
 assert.ok(csv.includes('To confirm — not stated') && csv.includes('2026-12-17'));
 
+// JSON brief: parseable, unstated stays To confirm, no invented values.
+const json = JSON.parse(R.briefJson({}, { date: '2026-12-18' }));
+assert.strictEqual(json.schema, 'transformerpath/rfq-readiness-brief/v1');
+assert.strictEqual(json.draftDate, '2026-12-18');
+assert.strictEqual(json.fields.rating.value, null);
+assert.ok(json.fields.rating.status.includes('To confirm'));
+assert.ok(json.notice.includes('not a product certification'));
+assert.ok(read('tools/rfq-readiness/index.html').includes('id="export-json"'), 'JSON button');
+assert.ok(read('tools/rfq-readiness/app.js').includes('briefJson'), 'JSON wiring');
+
 // Honest free vs Pro boundary: no cloud templates/sync/alerts claimed for Pro.
 const page = read('tools/rfq-readiness/index.html');
 for (const s of ['Free vs paid', 'No current plan unlocks sync or alerts', 'Engineering Pro — $599', 'Learning — $199',
