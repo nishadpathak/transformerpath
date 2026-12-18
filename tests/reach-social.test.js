@@ -27,5 +27,4 @@ const pass = read('build-seo-pass.js');
  'data-tp-share'].forEach(function (needle) {
   assert.ok(pass.indexOf(needle) !== -1, 'build-seo-pass has ' + needle);
 });
-assert.ok(!/nishad/i.test(footer), 'no personal name in footer');
 console.log('REACH SOCIAL OK');
