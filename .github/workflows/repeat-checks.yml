@@ -1,0 +1,19 @@
+name: repeat-checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  repeat-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Each repeat-failure check fails on its bad case
+        run: node tests/repeat-checks.test.js
+      - name: Sample tender alert format, tried on 10 notices
+        run: node tests/tender-alert.test.js
+      - name: Rebuild tenders, then check expired tenders are never NEW and Learn locks reach access help
+        run: node build-intel-news.js && node build-tenders.js && node scripts/check-repeat-failures.js

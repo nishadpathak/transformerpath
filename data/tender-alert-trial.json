@@ -1,0 +1,258 @@
+{
+  "_comment": "Format trial for the tender change alert. Each record is one notice written as a change record: previous deadline, new deadline, official amendment, and what the bidder needs to check. A null means it is not on file; the alert says so instead of guessing. conflicts lists sources that disagree, each named; the alert shows both and picks neither. Records with checked set were read on the official site that day; the others come from the stored notice in data/tender-notices.json and keep its last_verified date. Nothing here is offered for sale.",
+  "checked": "2026-12-18",
+  "sample": "pse-stage-ix-package-iv",
+  "records": [
+    {
+      "id": "pse-stage-ix-package-iv",
+      "notice": "PSE stage IX transformer renewal, Package IV (autotransformers, six substations)",
+      "buyer": "Polskie Sieci Elektroenergetyczne S.A. (PSE)",
+      "country": "Poland",
+      "status": "open",
+      "previous": {
+        "at": "2026-12-18T12:00:00+01:00",
+        "source": "TED 813139-2026",
+        "source_url": "https://ted.europa.eu/en/notice/-/detail/813139-2026",
+        "published": "2026-11-23"
+      },
+      "next": {
+        "at": "2027-01-29T12:00:00+01:00",
+        "opening_at": "2027-01-29T12:30:00+01:00"
+      },
+      "amendment": {
+        "ref": "TED 841131-2026",
+        "url": "https://ted.europa.eu/en/notice/-/detail/841131-2026",
+        "published": "2026-12-03",
+        "journal": "OJ S 235/2026",
+        "reason": "Information updated",
+        "latest_ref": "TED 863536-2026",
+        "latest_url": "https://ted.europa.eu/en/notice/-/detail/863536-2026",
+        "latest_published": "2026-12-11"
+      },
+      "checks": [
+        "Make sure the bid security of 660,000 euros stays valid to the new deadline and through the 60-day tender validity counted from it.",
+        "The amendment gives only “Information updated” as its reason, so compare the tender documents on the PSE platform for changed annexes before pricing.",
+        "Package III moved separately in 863536-2026; confirm the date you plan around is Package IV’s.",
+        "Bids are electronic on przetargi.pse.pl, in Polish, with a qualified electronic signature."
+      ],
+      "conflicts": [],
+      "agreement": "841131-2026 and the later 863536-2026 give the same Package IV deadline.",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "pse-stage-ix-package-iii",
+      "notice": "PSE stage IX transformer renewal, Package III",
+      "buyer": "Polskie Sieci Elektroenergetyczne S.A. (PSE)",
+      "country": "Poland",
+      "status": "deadline_passed",
+      "previous": {
+        "at": "2026-12-11T12:00:00+01:00",
+        "source": "TED 813139-2026",
+        "source_url": "https://ted.europa.eu/en/notice/-/detail/813139-2026",
+        "published": "2026-11-23"
+      },
+      "next": {
+        "date": "2026-12-14",
+        "time_note": "time as given in the notice"
+      },
+      "amendment": {
+        "ref": "TED 863536-2026",
+        "url": "https://ted.europa.eu/en/notice/-/detail/863536-2026",
+        "published": "2026-12-11",
+        "journal": "OJ S 241/2026",
+        "reason": null
+      },
+      "checks": [
+        "The new deadline has passed. Check the PSE platform for the opening record."
+      ],
+      "conflicts": [
+        {
+          "a": "TransformerPath tender board, read 25 Nov 2026: 11 Dec 2026, 12:00 CET",
+          "b": "TED 863536-2026, published 11 Dec 2026: 14 Dec 2026",
+          "note": "Our stored record predates the later change notice. The official notice is newer."
+        }
+      ],
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "fmv-ernen",
+      "notice": "FMV 65/16.5 kV transformer for the new Ernen substation",
+      "buyer": "FMV SA",
+      "country": "Switzerland",
+      "status": "deadline_passed",
+      "stored_ref": "811631-2026",
+      "previous": null,
+      "next": {
+        "at": "2026-12-14T23:59:00+01:00"
+      },
+      "amendment": {
+        "ref": "TED 811631-2026",
+        "url": "https://ted.europa.eu/en/notice/-/detail/811631-2026",
+        "published": null,
+        "reason": null
+      },
+      "checks": [
+        "The previous deadline is not in our record; read the original notice before relying on the change."
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "zsd-vsd-110-23kv",
+      "notice": "Západoslovenská and Východoslovenská distribučná 110/23 kV oil power transformers framework",
+      "buyer": "Západoslovenská distribučná and Východoslovenská distribučná",
+      "country": "Slovakia",
+      "status": "deadline_passed",
+      "stored_ref": "819090-2026",
+      "previous": null,
+      "next": {
+        "at": "2026-12-04T10:00:00+01:00"
+      },
+      "amendment": {
+        "ref": "Amendment of 25 Nov 2026 (reference not in our record)",
+        "url": "https://ted.europa.eu/en/notice/-/detail/819090-2026",
+        "published": "2026-11-25",
+        "reason": null
+      },
+      "checks": [
+        "The amendment confirms the deadline; our record has no previous date and no amendment number."
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "mrzla-rupa-lot-2",
+      "notice": "Mrzla Rupa small hydropower rehabilitation, Lot 2 transformer and MV block",
+      "buyer": "Soške elektrarne Nova Gorica",
+      "country": "Slovenia",
+      "status": "deadline_passed",
+      "stored_ref": "817888-2026 / LOT-0002",
+      "previous": null,
+      "next": {
+        "at": "2026-12-09T10:00:00+01:00"
+      },
+      "amendment": {
+        "ref": "Addendum 1",
+        "url": "https://ted.europa.eu/en/notice/-/detail/817888-2026",
+        "published": null,
+        "reason": "Bidding extended; revised forms required"
+      },
+      "checks": [
+        "Use the revised bid forms from Addendum 1.",
+        "The transformer rating is not stated in the notice."
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "greenville-26-74",
+      "notice": "Greenville Utilities RFB 26-74, two 20 MVA power transformers with load tap changers",
+      "buyer": "Greenville Utilities Commission",
+      "country": "United States",
+      "status": "open",
+      "stored_ref": "26-74",
+      "previous": null,
+      "next": {
+        "at": "2027-01-05T14:00:00-05:00"
+      },
+      "amendment": null,
+      "checks": [
+        "The Q&A requires road or rail delivery and rules out overseas shipping."
+      ],
+      "conflicts": [
+        {
+          "a": "Buyer’s bid index and full RFB: 5 Jan 2027, 14:00 EST",
+          "b": "Q&A document header: the same day and time with the year 2026",
+          "note": "Confirm the year with the buyer before planning."
+        }
+      ]
+    },
+    {
+      "id": "kassel-mv-framework",
+      "notice": "Kassel utility medium-voltage transformer supply framework",
+      "buyer": "Städtische Werke Netz + Service GmbH",
+      "country": "Germany",
+      "status": "open",
+      "stored_ref": "811438-2026",
+      "previous": null,
+      "next": {
+        "at": "2026-12-21T10:00:00+01:00"
+      },
+      "amendment": null,
+      "checks": [
+        "This is a request to participate, not a bid; the 12 kV and 24 kV references are qualification criteria."
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "groupe-e-hauterive",
+      "notice": "Groupe E, three 23 MVA transformers for Hauterive",
+      "buyer": "Groupe E SA",
+      "country": "Switzerland",
+      "status": "open",
+      "stored_ref": "817985-2026",
+      "previous": null,
+      "next": {
+        "at": "2027-02-01T12:00:00+01:00"
+      },
+      "amendment": null,
+      "checks": [],
+      "conflicts": []
+    },
+    {
+      "id": "powergrid-7tr-24-bulk",
+      "notice": "POWERGRID package 7TR-24-BULK, sixteen single-phase 500 MVA, 765/400 kV transformers",
+      "buyer": "Power Grid Corporation of India Limited",
+      "country": "India",
+      "status": "open",
+      "stored_ref": "5002005875",
+      "previous": null,
+      "next": {
+        "at": "2026-12-28T11:00:00+05:30",
+        "opening_at": "2026-12-28T11:30:00+05:30"
+      },
+      "amendment": null,
+      "checks": [
+        "The bid opening at 11:30 IST is separate from the 11:00 IST bid deadline."
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "chn-energy-dananhu",
+      "notice": "CHN Energy Dananhu Phase 2, one 230 kV startup/standby and two 20 kV auxiliary transformers",
+      "buyer": "国能诚信（北京）物资有限公司 (CHN Energy procurement)",
+      "country": "China",
+      "status": "open",
+      "stored_ref": "CEZB260110000",
+      "previous": null,
+      "next": {
+        "at": "2026-12-25T11:00:00+08:00"
+      },
+      "amendment": null,
+      "checks": [
+        "Tender documents had to be bought by 9 Dec 2026, 16:00 Beijing time; that is a separate date from the bid deadline."
+      ],
+      "conflicts": []
+    }
+  ],
+  "sample_detail": {
+    "procedure": "Modernizacja populacji transformatorów – etap IX, internal reference 2026/WNP-335 ND. Open procedure under Directive 2014/25/EU, six lots (packages).",
+    "included": [
+      "Design, manufacture or purchase, delivery and installation of autotransformers, including commissioning of the monitoring system.",
+      "Substations named for Package IV: SE Miłosna, SE CPK, SE Bydgoszcz, SE Dmosin, SE Kozienice and SE Ostrów Wielkopolski.",
+      "Reference unit: autotransformer 410 kV ±11.6%/120/15.75 kV, 450/450/10 MVA.",
+      "Contract duration of 72 months."
+    ],
+    "who": [
+      "Turnover of at least 9,870,000 euros in the last financial year.",
+      "At least one three-phase transformer or autotransformer delivered and installed in the last 10 years for a transmission system operator in the ENTSO-E area, rated at least 300 MVA, at least 400 kV on the high-voltage side and at least 110 kV on the low-voltage side, with an on-load tap changer of at least ±8 steps (±11.6%) and ONAN/ODAF cooling.",
+      "One designer with a design of at least 330 MVA at 400 kV or more, and two supervisors who have installed units of at least 300 MVA at 400 kV or more.",
+      "ISO 9001, ISO 14001, and ISO 3834-2 or 3834-3.",
+      "The notice sets rules for subcontractors and for capacity from other firms. It does not say that any subcontract is on offer."
+    ],
+    "how": [
+      "Electronic bids on przetargi.pse.pl, in Polish, signed with a qualified electronic signature.",
+      "One tender per bidder, no variants, valid for 60 days.",
+      "Bid security (wadium) of 660,000 euros.",
+      "Award weighting: price 86%, losses 6%, low partial discharge of the autotransformer 4%, low partial discharge of the insulators 2%, oil 2%."
+    ],
+    "official_url": "https://przetargi.pse.pl"
+  }
+}
