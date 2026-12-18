@@ -36,3 +36,5 @@ const seo = require('../lib/seo-html.js');
 assert.strictEqual(seo.visibleSourceFaq(html).length, 4, 'all four FAQ answers survive the SEO pass');
 assert.ok(JSON.parse(fs.readFileSync('data/sitemap-content-dates.json', 'utf8')).pages['tools/transformer-sizing/index.html'], 'shallow-build sitemap date');
 console.log('transformer-sizing PASS');
+assert.ok(fs.readFileSync('rfq.html', 'utf8').includes('href="/tools/transformer-sizing/"'), 'the quote form points unsure buyers to the sizing tool');
+console.log('transformer-sizing rfq PASS');
