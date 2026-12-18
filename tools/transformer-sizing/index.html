@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer sizing calculator: kW load to standard kVA rating | TransformerPath</title>
+<meta name="description" content="Free transformer sizing calculator: turn connected load, power factor, demand factor and growth margin into the required kVA and the next standard rating, with rated currents and a hot-site ambient check.">
+<link rel="canonical" href="https://transformerpath.com/tools/transformer-sizing/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath">
+<meta property="og:title" content="Transformer sizing calculator: load to standard kVA rating">
+<meta property="og:description" content="From kW of load to the next standard transformer rating, with growth margin, loading limit, rated currents and an ambient check. Runs in your browser; nothing is sent.">
+<meta property="og:url" content="https://transformerpath.com/tools/transformer-sizing/">
+<meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=14"><link rel="stylesheet" href="/tp-nav.css?v=14">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>.wrap{max-width:980px;margin:0 auto;padding:28px 16px 72px}.wrap p,.wrap li{line-height:1.6}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px}label{display:block;font-size:.8rem;font-weight:700}input,select{width:100%;box-sizing:border-box;min-height:44px;margin-top:4px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.res div{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px}.res span{display:block;font-size:.78rem;color:var(--muted);font-weight:700}.res output{display:block;font-size:1.15rem;font-weight:700;margin-top:2px}.cta{display:inline-block;margin-top:12px;padding:11px 16px;border-radius:10px;background:var(--accent,#f5a623);color:#0d1b2e;font-weight:700;text-decoration:none}code{font-size:.92em}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://transformerpath.com/tools/transformer-sizing/#app","name":"Transformer sizing calculator","url":"https://transformerpath.com/tools/transformer-sizing/","applicationCategory":"EngineeringApplication","operatingSystem":"Any (runs in the browser)","isAccessibleForFree":true,"description":"Turns connected load, power factor, demand factor, growth margin and loading limit into the required kVA and the next standard transformer rating, with rated currents and a note on site ambient.","author":{"@type":"Organization","name":"TransformerPath Team","url":"https://transformerpath.com/"},"publisher":{"@type":"Organization","name":"TransformerPath","url":"https://transformerpath.com/"}},{"@type":"FAQPage","@id":"https://transformerpath.com/tools/transformer-sizing/#faq","mainEntity":[{"@type":"Question","name":"How do you size a transformer for a load?","acceptedAnswer":{"@type":"Answer","text":"Add up the connected load in kW, multiply by the demand factor to get the load that actually runs at the same time, and divide by the power factor to get kVA. Add a margin for future growth, divide by the loading you want to run at (often 80 %), and pick the next standard rating above the result. 1,200 kW at 80 % demand and 0.85 power factor is about 1,130 kVA; with 25 % growth at an 80 % loading limit you need about 1,765 kVA, so a 2,000 kVA (2 MVA) unit."}},{"@type":"Question","name":"What are the standard transformer kVA ratings?","acceptedAnswer":{"@type":"Answer","text":"Common preferred ratings follow the IEC R10 series: 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800 and 1,000 kVA, then 1.25, 1.6, 2, 2.5, 3.15, 4, 5, 6.3, 8 and 10 MVA, and on up the same steps to 250 MVA. Suppliers can build other ratings, but standard sizes are quicker to quote and easier to replace."}},{"@type":"Question","name":"Why not load a transformer to 100 % of its rating?","acceptedAnswer":{"@type":"Answer","text":"A transformer can carry its full rating continuously at the reference ambient, but planning at about 80 % leaves room for load growth, harmonics, a hot summer and an outage of a parallel unit. It also keeps the hot-spot temperature lower, which slows insulation ageing and stretches the life of the unit."}},{"@type":"Question","name":"Do hot Gulf sites need a bigger transformer?","acceptedAnswer":{"@type":"Answer","text":"IEC 60076-2 temperature-rise limits assume a maximum ambient of 40 °C, a monthly average of 30 °C and a yearly average of 20 °C. At a 50 °C site, state the real ambient figures in the inquiry so the supplier reduces the rise limits by the largest excess over those three limits and designs the cooling for it. Writing the ambient into the specification is cheaper and clearer than buying an oversize unit and hoping it copes."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engineering tools","item":"https://transformerpath.com/tools.html"},{"@type":"ListItem","position":2,"name":"Transformer sizing calculator","item":"https://transformerpath.com/tools/transformer-sizing/"}]}]}</script>
+<script src="/consent.js" defer></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<main class="wrap" id="main">
+<p><a href="/tools.html">← Engineering tools</a></p>
+<h1>Transformer sizing calculator</h1>
+<p>Start from the load you need to supply and get the transformer rating to ask for. The tool works out the demand in kVA, adds your growth margin, keeps the unit at the loading you choose and picks the next standard size. Change any value and the results update. The arithmetic runs in your browser, and nothing is sent or saved.</p>
+<form class="card" id="sizing"><h2>Your load</h2><div class="grid">
+<label>Connected load (kW)<input id="loadKw" type="number" step="any" min="0" value="1200" inputmode="decimal"></label>
+<label>Power factor<input id="pf" type="number" step="0.01" min="0.1" max="1" value="0.85" inputmode="decimal"></label>
+<label>Demand factor (% running at once)<input id="demandPct" type="number" step="any" min="1" max="100" value="80" inputmode="decimal"></label>
+<label>Growth margin (%)<input id="growthPct" type="number" step="any" min="0" value="25" inputmode="decimal"></label>
+<label>Loading limit (% of rating)<input id="limitPct" type="number" step="any" min="1" max="100" value="80" inputmode="decimal"></label>
+<label>Phases<select id="phases"><option value="3" selected>Three-phase</option><option value="1">Single-phase</option></select></label>
+<label>HV winding (kV)<input id="hvKv" type="number" step="any" min="0" value="11" inputmode="decimal"></label>
+<label>LV winding (kV)<input id="lvKv" type="number" step="any" min="0" value="0.415" inputmode="decimal"></label>
+<label>Site maximum ambient (°C)<input id="ambientC" type="number" step="any" value="50" inputmode="decimal"></label>
+</div><p style="font-size:.85rem;color:var(--muted)">The starting values are a teaching example, not a real project. Use your own load schedule.</p></form>
+<section class="card" aria-live="polite"><h2>Results</h2><div class="res">
+<div><span>Demand today</span><output id="outDemand">–</output></div>
+<div><span>Rating needed with growth and loading limit</span><output id="outNeed">–</output></div>
+<div><span>Standard rating to ask for</span><output id="outRating">–</output></div>
+<div><span>Loading on day one</span><output id="outLoading">–</output></div>
+<div><span>Next size up</span><output id="outNext">–</output></div>
+<div><span>Rated current, LV winding</span><output id="outLv">–</output></div>
+<div><span>Rated current, HV winding</span><output id="outHv">–</output></div>
+</div>
+<p id="outAmbient" style="margin-top:12px"></p>
+<a class="cta" id="rfqLink" href="/rfq.html#part-rfq-form">Ask suppliers to quote this rating →</a>
+<p style="font-size:.85rem;color:var(--muted)">The button opens the RFQ form with this rating and these voltages filled in. Nothing is sent until you submit the form yourself.</p></section>
+<section class="card"><h2>How the size is worked out</h2><ul>
+<li><strong>Demand:</strong> <code>kVA = kW × demand factor / power factor</code>. The demand factor is the share of connected load that runs at the same time.</li>
+<li><strong>Rating needed:</strong> <code>demand × (1 + growth) / loading limit</code>. A loading limit of 80 % leaves a fifth of the rating spare on the planning day.</li>
+<li><strong>Standard rating:</strong> the smallest preferred rating at or above the need, from 25 kVA to 250 MVA in the IEC R10 steps.</li>
+<li><strong>Rated current:</strong> <code>I = S / (√3 × U)</code> for three-phase and <code>I = S / U</code> for single-phase. Use it to size cables, breakers and busbars.</li>
+<li><strong>Ambient:</strong> IEC 60076-2 sets temperature-rise limits for at most 40 °C maximum, 30 °C monthly average and 20 °C yearly average ambient. A hotter site goes into the specification, so the supplier lowers the rise limits by the largest of the three excesses.</li>
+</ul><p>This is a planning estimate. Motor starting, harmonics, unbalanced load, parallel operation and N-1 redundancy can each change the answer, so confirm the rating with your consultant or supplier.</p></section>
+<section class="card faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked</h2>
+<h3>How do you size a transformer for a load?</h3>
+<p>Add up the connected load in kW, multiply by the demand factor to get the load that actually runs at the same time, and divide by the power factor to get kVA. Add a margin for future growth, divide by the loading you want to run at (often 80 %), and pick the next standard rating above the result. 1,200 kW at 80 % demand and 0.85 power factor is about 1,130 kVA; with 25 % growth at an 80 % loading limit you need about 1,765 kVA, so a 2,000 kVA (2 MVA) unit.</p>
+<h3>What are the standard transformer kVA ratings?</h3>
+<p>Common preferred ratings follow the IEC R10 series: 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800 and 1,000 kVA, then 1.25, 1.6, 2, 2.5, 3.15, 4, 5, 6.3, 8 and 10 MVA, and on up the same steps to 250 MVA. Suppliers can build other ratings, but standard sizes are quicker to quote and easier to replace.</p>
+<h3>Why not load a transformer to 100 % of its rating?</h3>
+<p>A transformer can carry its full rating continuously at the reference ambient, but planning at about 80 % leaves room for load growth, harmonics, a hot summer and an outage of a parallel unit. It also keeps the hot-spot temperature lower, which slows insulation ageing and stretches the life of the unit.</p>
+<h3>Do hot Gulf sites need a bigger transformer?</h3>
+<p>IEC 60076-2 temperature-rise limits assume a maximum ambient of 40 °C, a monthly average of 30 °C and a yearly average of 20 °C. At a 50 °C site, state the real ambient figures in the inquiry so the supplier reduces the rise limits by the largest excess over those three limits and designs the cooling for it. Writing the ambient into the specification is cheaper and clearer than buying an oversize unit and hoping it copes.</p>
+</section>
+<section class="card"><h2>Next steps</h2><ul>
+<li><a href="/tools/transformer-calculator/">Transformer calculator</a>: fault level, efficiency, voltage drop and the yearly cost of losses for the rating you chose.</li>
+<li><a href="/tools/rfq-readiness/">RFQ readiness checker</a>: see what your inquiry still leaves out.</li>
+<li><a href="/guides/transformer-inquiry/">How to write the inquiry</a>: the values suppliers need before they can quote.</li>
+<li><a href="/guides/cooling-and-temperature-rise/">Cooling and temperature rise</a>: how ambient and cooling class change the design.</li>
+<li><a href="/guides/loading-above-nameplate/">Loading above nameplate</a>: what happens when the load outgrows the rating.</li>
+<li><a href="/ai-lab/">AI Lab</a>: ask a question and get a cited answer.</li>
+</ul></section>
+</main><script src="app.js"></script><footer><div class="container"><nav class="tp-legal" aria-label="Policies"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a></nav><p style="margin:8px 0 0;color:var(--muted);font-size:.85rem">&#169; 2026 TransformerPath. All rights reserved.</p></div></footer>
+</body></html>
