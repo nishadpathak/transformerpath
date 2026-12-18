@@ -16,6 +16,7 @@ const cwv = require('./lib/seo-cwv');
 const catalog = require('./lib/seo-catalog');
 const monetization = require('./lib/monetization-cta');
 const directoriesAeo = require('./lib/directories-aeo');
+const tendersAeo = require('./lib/tenders-aeo');
 const citableCore = require('./lib/citable-core');
 
 const DIST = process.argv[2] || 'dist';
@@ -78,6 +79,9 @@ function applyOne(file, item, fontFiles, cache) {
    * block + FAQPage here so it survives (stripReplacedJsonLd above
    * removes source FAQPage nodes). No-op on non-hub pages. */
   source = directoriesAeo.stamp(source, relOf(file));
+  /* Tenders hub Q&A + FAQPage, same regeneration reason; stamped
+   * before citable-core so the citable answer still leads. */
+  source = tendersAeo.stamp(source, relOf(file));
   /* Citable-core AEO answer below the H1 of the main hubs; re-stamped
    * here so it survives hub regeneration. No-op elsewhere. */
   source = citableCore.stamp(source, relOf(file));
