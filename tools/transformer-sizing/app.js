@@ -2,7 +2,7 @@
 // Transformer sizing: from connected load to the next standard rating.
 // Pure functions are shared by the page and the Node test.
 // Preferred ratings in kVA (IEC 60076-1 practice, R10 series and common steps).
-const STANDARD_KVA = [25, 50, 63, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150,
+const STANDARD_KVA = [25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150,
   4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000, 25000, 31500, 40000, 50000, 63000, 80000, 100000, 125000, 160000, 200000, 250000];
 function num(v) { const n = typeof v === 'number' ? v : parseFloat(v); return Number.isFinite(n) ? n : NaN; }
 // Apparent power the transformer must carry at the design loading limit.
@@ -77,7 +77,7 @@ if (typeof window !== 'undefined') {
     set('outLv', Number.isFinite(r.lvCurrent) ? fmt(r.lvCurrent, 0) + ' A' : '–');
     set('outHv', Number.isFinite(r.hvCurrent) ? fmt(r.hvCurrent, 1) + ' A' : '–');
     set('outAmbient', r.hotSite
-      ? 'Your site is ' + fmt(r.ambientExcess, 0) + ' °C above the IEC 40 °C reference. State the maximum, monthly and yearly average ambient in the inquiry so the supplier lowers the temperature-rise limits by that much.'
+      ? 'Your maximum ambient is ' + fmt(r.ambientExcess, 0) + ' °C above the IEC 40 °C reference. Give the supplier your maximum, hottest-month average and yearly average ambient. IEC 60076-2 lowers the temperature-rise limits by the largest excess over 40, 30 and 20 °C, which can be more than ' + fmt(r.ambientExcess, 0) + ' °C.'
       : 'Within the IEC 60076-2 reference of 40 °C maximum ambient. Still state your site ambient in the inquiry.');
     const a = $('rfqLink'); if (a) a.href = r.rfq;
   }

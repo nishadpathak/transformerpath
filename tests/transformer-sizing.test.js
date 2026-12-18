@@ -38,3 +38,9 @@ assert.ok(JSON.parse(fs.readFileSync('data/sitemap-content-dates.json', 'utf8'))
 console.log('transformer-sizing PASS');
 assert.ok(fs.readFileSync('rfq.html', 'utf8').includes('href="/tools/transformer-sizing/"'), 'the quote form points unsure buyers to the sizing tool');
 console.log('transformer-sizing rfq PASS');
+// Full R10 steps at the small end.
+assert.strictEqual(s.standardRating(26), 31.5);
+assert.strictEqual(s.standardRating(32), 40);
+assert.strictEqual(s.standardRating(64), 80);
+assert.strictEqual(s.label(31.5), '31.5 kVA');
+console.log('transformer-sizing r10 PASS');
