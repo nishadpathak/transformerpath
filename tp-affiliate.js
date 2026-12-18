@@ -87,24 +87,55 @@
   }
 
   // Restore the original internal link whenever an itinerary changes.
+  // The link's server-rendered href, recorded the first time it is seen so
+  // cards the events calendar inserts later keep their own fallback too.
+  function fallbackFor(link) {
+    var fb = link.getAttribute('data-tp-fallback');
+    if (!fb) {
+      fb = link.getAttribute('href') || '#tp-travel';
+      link.setAttribute('data-tp-fallback', fb);
+    }
+    return fb;
+  }
+  function isInternal(href) {
+    return href.charAt(0) === '#' || (href.charAt(0) === '/' && href.charAt(1) !== '/');
+  }
+  // Point the link at its fallback. An internal page opens in the same tab
+  // without affiliate markup; an outbound partner fallback (Kiwi, when there
+  // is no event page) keeps its sponsored rel and click tracking.
+  function useFallback(link) {
+    var fb = fallbackFor(link);
+    link.setAttribute('href', fb);
+    if (isInternal(fb)) {
+      link.target = '_self';
+      link.removeAttribute('rel');
+      link.removeAttribute('data-track');
+    } else {
+      link.target = '_blank';
+      link.rel = 'noopener sponsored nofollow';
+      link.setAttribute('data-track', 'affiliate_click');
+    }
+    return fb;
+  }
+
   function prepareFlight(box) {
+    if (!box || box.getAttribute('data-tp-prepared') === '1') return;
     var link = box.querySelector('[data-tp-flight-go]');
     var origin = box.querySelector('[data-tp-origin]');
     if (!link || !origin) return;
-    var fallback = link.getAttribute('href') || '#tp-travel';
-    link.setAttribute('data-tp-fallback', fallback);
+    box.setAttribute('data-tp-prepared', '1');
+    var fallback = fallbackFor(link);
     var label = link.textContent;
     var detail = fallback.charAt(0) === '#';
     function refresh() {
       var href = flightHref(box);
-      link.setAttribute('href', href || fallback);
-      link.target = href ? '_blank' : '_self';
       if (href) {
+        link.setAttribute('href', href);
+        link.target = '_blank';
         link.rel = 'noopener sponsored nofollow';
         link.setAttribute('data-track', 'affiliate_click');
       } else {
-        link.removeAttribute('rel');
-        link.removeAttribute('data-track');
+        useFallback(link);
       }
       if (detail) {
         link.textContent = label.split(', ')[0];
@@ -192,6 +223,9 @@
     document.addEventListener('focusin', function (e) {
       var t = e.target && e.target.closest ? e.target.closest('.tp-aff') : null;
       if (t) arm(t);
+      // Cards added after load get the same live route handling.
+      var f = e.target && e.target.closest ? e.target.closest('[data-tp-flight]') : null;
+      if (f) prepareFlight(f);
     }, true);
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('[data-tp-flight-go]') : null;
@@ -201,11 +235,7 @@
       var href = flightHref(box);
       if (!href) {
         // Recheck even when the browser restored fields without input events.
-        a.setAttribute('href', a.getAttribute('data-tp-fallback') || '#tp-travel');
-        a.target = '_self';
-        a.removeAttribute('rel');
-        a.removeAttribute('data-track');
-        if (a.getAttribute('href').charAt(0) === '#') {
+        if (useFallback(a).charAt(0) === '#') {
           e.preventDefault();
           showFlightError(box);
         }
