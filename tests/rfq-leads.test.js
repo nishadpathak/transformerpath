@@ -93,7 +93,7 @@ check('rate limit stops a fourth same-day email', leads.rateLimitOk([
 
 var pub = JSON.parse(fs.readFileSync('data/rfq-public.json', 'utf8'));
 var inbox = JSON.parse(fs.readFileSync('data/supplier-inbox.json', 'utf8'));
-check('public RFQ file lists reviewed email inquiries, no matches', pub.cards.length === 8 && pub.matches.length === 0);
+check('public RFQ file lists reviewed email inquiries, no matches', pub.cards.length === 9 && pub.matches.length === 0);
 check('public RFQ cards are anonymised with identity and reference withheld', pub.cards.every(function (c) { return /buyer identity, contact details and buyer reference withheld/.test(c.details) && !/Buyer:/.test(c.details); }));
 check('public RFQ cards carry no buyer contact name, phone, or street address', !/Kabali|Masum|Fizza|Salman|Carlo|Fasil|Ali Raza|Renjith|Chella|Royapettah|Mouchak|Malibagh|Manwood|DAFZA|P\.O\. Box/.test(JSON.stringify(pub)));
 check('expired public RFQ cards are labelled closed', pub.cards.filter(function (c) { return c.stage === 'closed'; }).every(function (c) { return /^EXPIRED/.test(c.details) && c.deadline < '2026-12-11'; }) && pub.cards.filter(function (c) { return c.stage === 'closed'; }).length === 2);
