@@ -105,5 +105,10 @@ console.log('supplier-search PASS (' + QUESTIONS.length + ' buyer questions)');
   require('assert').strictEqual(ssD.parse('1.234,5 MVA').mva, 1234.5, 'grouped European decimal');
   require('assert').strictEqual(ssD.parse('1 600,5 kVA 20 kV').mva, 1.6005, 'space-grouped European decimal');
   require('assert').strictEqual(ssD.parse('1,250.5 kVA').mva, 1.2505, 'English grouped decimal');
+  require('assert').strictEqual(ssD.parse('1 500 MVA 400 kV').mva, 1500, 'space-grouped MVA');
+  require('assert').strictEqual(ssD.parse('1 500 kVA 11 kV').mva, 1.5, 'space-grouped kVA');
+  require('assert').strictEqual(ssD.parse('show us 132/33 kV, 50 MVA').outside, null, 'the word us is not a country');
+  require('assert').ok(ssD.parse('132 kV 50 MVA from the US').outside, 'US is still read as outside Europe');
+  require('assert').ok(ssD.parse('132 kV 50 MVA made in the u.s.a.').outside, 'u.s.a. is still read as outside Europe');
   console.log('supplier search: decimal comma checks PASS');
 }
