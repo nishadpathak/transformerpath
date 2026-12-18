@@ -9,7 +9,8 @@ assert.strictEqual(L.GUARDRAILS.counts.manufacturers,999);
 assert.strictEqual(L.GUARDRAILS.counts.awards,74);
 assert.strictEqual(L.GUARDRAILS.counts.grids,151);
 assert(!lab.includes('272'),'no stale 272 count');
-for(const t of['999 manufacturers, 267 tenders / 74 awards, 151 national grids','CONFIRMED / INFERRED / UNKNOWN','never invent specs','not stated','do not certify equipment, replace routine/type testing','Payment never buys ranking','2026-12-15'])
+assert(/data-stat="manufacturers">\d+<\/span> manufacturers, <span data-stat="tenders">\d+<\/span> tenders \/ <span data-stat="awards">\d+<\/span> awards, <span data-stat="countries">\d+<\/span> national grids/.test(lab),'census counts data-stat bound');
+for(const t of['CONFIRMED / INFERRED / UNKNOWN','never invent specs','not stated','do not certify equipment, replace routine/type testing','Payment never buys ranking','2026-12-15'])
   assert(lab.includes(t),'guardrail/count in UI: '+t);
 // Disclaimer copy: header banner (compact + 2-sentence) and per-card footers, with action links
 for(const t of[

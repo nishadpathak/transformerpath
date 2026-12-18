@@ -135,6 +135,10 @@ const awardsRegions = Object.keys(AWARDS.reduce((m, a) => { m[a.region] = 1; ret
    preAward, which also includes open and closing-soon rows. */
 const tendersPreAward = TENDERS.filter((t) => t.status === 'EVALUATION' || t.status === 'EXPECTED' || t.status === 'UNDATED').length;
 const tendersAwarded = TENDERS.filter((t) => t.status === 'AWARDED').length;
+/* Remainder so Open + Pre-award + Awarded + Closed/other = total tenders.
+   Without it the tenders.html subcounts summed to far less than the total
+   (closed/framework/plan rows were in no displayed bucket). */
+const tendersClosedOther = TENDERS.length - openTenders - tendersPreAward - tendersAwarded;
 const tendersCountries = new Set(TENDERS.map((t) => t.country).filter(Boolean)).size;
 const DIRECTORY = readJson('data/directory-index.json', {});
 const indexedEntities = (DIRECTORY.companies && DIRECTORY.companies.length) || 0;
@@ -190,6 +194,7 @@ const current = {
   preAward: TENDERS.length ? preAward : num(prev.preAward, 0),
   tendersPreAward: TENDERS.length ? tendersPreAward : num(prev.tendersPreAward, 0),
   tendersAwarded: TENDERS.length ? tendersAwarded : num(prev.tendersAwarded, 0),
+  tendersClosedOther: TENDERS.length ? tendersClosedOther : num(prev.tendersClosedOther, 0),
   tendersCountries: TENDERS.length ? tendersCountries : num(prev.tendersCountries, 0),
   awards: awardsTracked,
   awardsConfirmed: awardsConfirmed,
@@ -232,7 +237,7 @@ try {
    drops when an event's start day passes). site-stats.js overwrites these at
    runtime; keep the static digits in lockstep at build. Intel Pro is in this
    list so its project, tender and award fallbacks cannot stay on an old count. */
-const STAT_HTML = ['index.html', 'directory.html', 'pricing.html', 'intel.html', 'intel-pro.html', 'tenders.html', 'awards.html', 'workspace-hub/index.html'];
+const STAT_HTML = ['index.html', 'directory.html', 'pricing.html', 'intel.html', 'intel-pro.html', 'intelligence.html', 'ai-lab/index.html', 'tenders.html', 'awards.html', 'workspace-hub/index.html'];
 const stampAsOf = require('./lib/data-as-of').stampHtml;
 let htmlPatched = 0;
 for (let i = 0; i < STAT_HTML.length; i++) {
