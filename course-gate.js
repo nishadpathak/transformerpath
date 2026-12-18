@@ -195,7 +195,12 @@
   function rememberPage() {
     var p = location.pathname + (/^#[A-Za-z0-9\-_]+$/.test(location.hash) ? location.hash : '');
     if (!/^\/(?!\/)[A-Za-z0-9\-_\/.]*(#[A-Za-z0-9\-_]+)?$/.test(p)) return;
-    try { localStorage.setItem('tp-access-return', p + '|' + Date.now()); } catch (e) {}
+    try {
+      // Never over a fresh lesson that an access link named.
+      var cur = String(localStorage.getItem('tp-access-return') || '').split('|');
+      if (cur[2] === 'link' && Date.now() - (Number(cur[1]) || 0) < 2 * 3600 * 1000) return;
+      localStorage.setItem('tp-access-return', p + '|' + Date.now());
+    } catch (e) {}
   }
 
   function lock() {

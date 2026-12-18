@@ -222,7 +222,8 @@ function persistence() {
     writePaidListing: writePaidListing,
     updatePaidListingStatus: updatePaidListingStatus,
     writeCheckoutLead: writeCheckoutLead,
-    userIdForEmail: userIdForEmail
+    userIdForEmail: userIdForEmail,
+    claimLinkMail: claimLinkMail
   };
 }
 
@@ -395,7 +396,10 @@ async function handle(ev) {
       // recorded, so a Stripe retry never sends a second link; a delayed
       // payment gets its link on async_payment_succeeded. Never fails the
       // webhook: the buyer can still ask for a link on learn.html.
-      if (email && !unpaid) {
+      // The send is claimed once per checkout session in webhook_events; if
+      // that claim cannot be recorded (store down, duplicate, not set up), no
+      // mail goes out here and the buyer uses the learn.html form instead.
+      if (email && !unpaid && typeof store.claimLinkMail === 'function' && await store.claimLinkMail(session.id)) {
         try {
           const sent = await sendAccessLink({ email: email, plan: course.tier, paidAt: session.created });
           if (!sent.sent) console.log('access link not sent', sent.reason);
@@ -508,6 +512,19 @@ async function updatePaidListingStatus(sessionId, status) {
   const supabase = client();
   const { error } = await supabase.from('paid_listings').update({ status: status }).eq('session_id', sessionId);
   if (error) throw new Error('paid_listings update failed');
+}
+
+/* True only when this call recorded the one access-link mail for a checkout
+ * session. Any error, a duplicate or no store means do not send. */
+async function claimLinkMail(sessionId) {
+  if (!sessionId || !isConfigured()) return false;
+  try {
+    const supabase = client();
+    const { error } = await supabase.from('webhook_events').insert({ event_id: 'access_link_mail:' + sessionId, event_type: 'access_link_mail' });
+    return !error;
+  } catch (err) {
+    return false;
+  }
 }
 
 async function markProcessed(id, type) {

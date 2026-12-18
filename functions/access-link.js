@@ -59,7 +59,8 @@ function bestCourse(sessions, nowSec) {
     if (created + mail.TERM_SECONDS <= nowSec) return;
     const rank = RANK[course.tier] || 1;
     if (!best || rank > best.rank || (rank === best.rank && created > best.paidAt)) {
-      best = { plan: course.tier, rank: rank, paidAt: created };
+      const paidEmail = (s.customer_details && s.customer_details.email) || s.customer_email || '';
+      best = { plan: course.tier, rank: rank, paidAt: created, email: paidEmail };
     }
   });
   return best;
@@ -91,6 +92,41 @@ async function findSessions(email) {
   return all;
 }
 
+async function findSessionsAnyCase(typed) {
+  const forms = [typed];
+  if (typed.toLowerCase() !== typed) forms.push(typed.toLowerCase());
+  const seen = new Set();
+  const out = [];
+  for (const f of forms) {
+    (await findSessions(f)).forEach(function (s) {
+      if (s && s.id && seen.has(s.id)) return;
+      if (s && s.id) seen.add(s.id);
+      out.push(s);
+    });
+  }
+  return out;
+}
+
+/* A list call can expand line items but not their products (Stripe's
+ * four-level limit), so a current purchase that is not classified yet is
+ * fetched on its own with line_items.data.price.product, as the webhook
+ * does. A failed fetch fails the lookup rather than skipping a buyer. */
+async function withProducts(sessions, nowSec) {
+  const fetcher = fetchOverride || fetch;
+  const out = [];
+  for (const s of sessions || []) {
+    if (!currentPurchase(s) || (Number(s.created) || 0) + mail.TERM_SECONDS <= nowSec
+      || lineItemCourse(s) || classifyCourse(s) || !s.id) { out.push(s); continue; }
+    const res = await fetcher('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(s.id)
+      + '?expand[]=payment_link&expand[]=line_items.data.price.product&expand[]=payment_intent.latest_charge', {
+      headers: { Authorization: 'Bearer ' + stripeKey() }
+    });
+    if (!res || !res.ok) throw new Error('stripe session lookup failed');
+    out.push(await res.json());
+  }
+  return out;
+}
+
 /* One ask per email per 10 minutes, shared by every function instance
  * through the webhook_events table when Supabase is set up (the key is a
  * hash, never the address). Without Supabase it falls back to this
@@ -106,7 +142,9 @@ async function claimCooldown(email, now) {
   if (store) {
     try {
       const { error } = await store.from('webhook_events').insert({ event_id: cooldownKey(email, now), event_type: 'access_link' });
-      if (error && String(error.code) === '23505') { recent.set(email, now); return false; }
+      // Another instance owns this send; it frees the shared row if its send
+      // fails, so nothing is kept in this instance's memory.
+      if (error && String(error.code) === '23505') return false;
     } catch (e) { /* fall back to this instance */ }
   }
   recent.set(email, now);
@@ -125,7 +163,8 @@ exports.handler = async (event) => {
   if (!configured()) return reply(200, { ok: false, configured: false });
   let body;
   try { body = JSON.parse(event.body || '{}'); } catch (e) { return reply(400, { error: 'Invalid JSON' }); }
-  const email = String(body.email || '').trim().toLowerCase();
+  const typed = String(body.email || '').trim();
+  const email = typed.toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) return reply(200, { ok: false, configured: true, reason: 'email' });
 
   const started = Date.now();
@@ -141,9 +180,13 @@ exports.handler = async (event) => {
   if (!(await claimCooldown(email, now))) return answer(generic);
 
   try {
-    const best = bestCourse(await findSessions(email), Math.floor(now / 1000));
+    // Stripe matches the purchase email exactly, case included, so ask for
+    // the address as typed and in lower case. The link goes to the address
+    // the buyer typed, which Stripe matched.
+    const sessions = await findSessionsAnyCase(typed);
+    const best = bestCourse(await withProducts(sessions, Math.floor(now / 1000)), Math.floor(now / 1000));
     if (best) {
-      const sent = await mail.sendAccessLink({ email: email, plan: best.plan, paidAt: best.paidAt, next: body.next }, fetchOverride || undefined);
+      const sent = await mail.sendAccessLink({ email: best.email || typed, plan: best.plan, paidAt: best.paidAt, next: body.next }, fetchOverride || undefined);
       if (!sent.sent) {
         // Same reply as an address with no purchase, so a mail failure does
         // not show who is a customer. The cooldown is freed so the buyer's
@@ -162,6 +205,7 @@ exports.handler = async (event) => {
 
 exports._test = {
   bestCourse: bestCourse,
+  withProducts: withProducts,
   currentPurchase: currentPurchase,
   cooldownKey: cooldownKey,
   setFetch: function (f) { fetchOverride = f; },

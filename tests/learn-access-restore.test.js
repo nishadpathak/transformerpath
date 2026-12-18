@@ -186,7 +186,7 @@ function capture() {
   fn._test.reset();
   const pages = [];
   f2 = async (url) => {
-    if (url.indexOf('api.stripe.com') !== -1) {
+    if (url.indexOf('api.stripe.com/v1/checkout/sessions?') !== -1) {
       pages.push(url);
       if (pages.length === 1) return { ok: true, json: async () => ({ has_more: true, data: [Object.assign({}, learningSession, { id: 'cs_other', metadata: {} })] }) };
       return { ok: true, json: async () => ({ has_more: false, data: [learningSession] }) };
@@ -198,6 +198,48 @@ function capture() {
   assert.strictEqual(pages.length, 2, 'follows has_more');
   assert.ok(pages[1].indexOf('starting_after=cs_other') !== -1);
   assert.ok(decodeURIComponent(pages[0]).includes('expand[]=data.line_items'), 'expands line items');
+
+  // Mixed-case purchase email: asked as typed and in lower case.
+  fn._test.reset();
+  const asked = [];
+  f2 = async (url) => {
+    if (url.indexOf('api.stripe.com/v1/checkout/sessions?') !== -1) {
+      const e = new URL(url).searchParams.get('customer_details[email]');
+      asked.push(e);
+      return { ok: true, json: async () => ({ data: e === 'Buyer@Example.com' ? [learningSession] : [] }) };
+    }
+    return { ok: true, json: async () => ({}) };
+  };
+  fn._test.setFetch(f2);
+  await post({ email: 'Buyer@Example.com' });
+  assert.deepStrictEqual(asked, ['Buyer@Example.com', 'buyer@example.com'], 'asks Stripe with the typed case and lower case');
+
+  // A course known only from product metadata is fetched with the product expanded.
+  const byProduct = Object.assign({}, learningSession, { id: 'cs_prod', payment_link: null, metadata: {}, line_items: { data: [{ price: { id: 'price_unknown', product: 'prod_learn' } }] } });
+  let single = '';
+  fn._test.setFetch(async (url) => {
+    single = url;
+    return { ok: true, json: async () => Object.assign({}, byProduct, { line_items: { data: [{ price: { id: 'price_unknown', product: { id: 'prod_learn', metadata: { product: 'learning' } } } }] } }) };
+  });
+  const resolved = await fn._test.withProducts([byProduct], nowSec);
+  assert.ok(decodeURIComponent(single).includes('expand[]=line_items.data.price.product'), 'expands the product for one session');
+  assert.ok(fn._test.bestCourse(resolved, nowSec), 'a product-metadata course qualifies');
+
+  // A duplicate claim held by another instance is not kept in this one's memory.
+  fn._test.reset();
+  const owned = new Set(['x']);
+  let sends = 0;
+  fn._test.setStore({ from: () => ({
+    insert: async (row) => (owned.has('held') ? { error: { code: '23505' } } : (owned.add(row.event_id), { error: null })),
+    delete: () => ({ eq: async () => ({ error: null }) })
+  }) });
+  owned.add('held');
+  fn._test.setFetch(async (url) => { if (url.indexOf('api.resend.com') !== -1) sends++; return { ok: true, json: async () => ({ data: [learningSession] }) }; });
+  await post({ email: 'buyer@example.com' });
+  owned.delete('held');
+  await post({ email: 'buyer@example.com' });
+  assert.strictEqual(sends, 1, 'once the other instance frees the row, this instance can send');
+  fn._test.setStore(null);
 
   // Highest tier wins.
   const best = fn._test.bestCourse([learningSession, Object.assign({}, learningSession, { metadata: { product: 'team' } })], nowSec);
@@ -232,9 +274,11 @@ function capture() {
   // goes out after the event is recorded; delayed payments get it later.
   const webhook = require('../functions/stripe-webhook');
   const order = [];
+  const mailClaims = new Set();
   webhook._setPersistenceForTests({
     eventProcessed: async () => false,
     markProcessed: async () => { order.push('marked'); },
+    claimLinkMail: async (sid) => { if (mailClaims.has(sid)) return false; mailClaims.add(sid); return true; },
     writeEntitlement: async () => { order.push('entitlement'); },
     userIdForEmail: async () => 'user_1',
     writeLead: async () => {}, upsertLead: async () => {}
@@ -255,9 +299,16 @@ function capture() {
   out = await webhook._handleForTests({ id: 'evt_delay1', type: 'checkout.session.completed', data: { object: Object.assign({}, proSession, { payment_status: 'unpaid' }) } });
   assert.ok(order.indexOf('mail') === -1, 'no link while a delayed payment is unpaid');
   assert.ok(order.indexOf('entitlement') === -1, 'no access while a delayed payment is unpaid');
+  mailClaims.clear();
   out = await webhook._handleForTests({ id: 'evt_delay2', type: 'checkout.session.async_payment_succeeded', data: { object: proSession } });
   assert.ok(order.indexOf('mail') !== -1, 'link goes out once the delayed payment succeeds');
   assert.ok(order.indexOf('entitlement') !== -1, 'access is written once the delayed payment succeeds');
+  // A retry of the same checkout (or a store that cannot record the claim)
+  // sends no second link.
+  order.length = 0;
+  out = await webhook._handleForTests({ id: 'evt_delay2_retry', type: 'checkout.session.async_payment_succeeded', data: { object: proSession } });
+  assert.ok(order.indexOf('mail') === -1, 'one link per checkout session, even when Stripe retries');
+  assert.ok(hook.includes("'access_link_mail:' + sessionId") && /return !error;/.test(hook), 'mail claim needs a recorded row');
   // A failed Stripe lookup is retried by Stripe, not recorded as "not a course".
   order.length = 0;
   webhook._setCourseFetchForTests(async () => ({ ok: false, status: 503, json: async () => ({}) }));
@@ -279,6 +330,9 @@ function capture() {
   const contactPage = read('contact.html');
   assert.ok(contactPage.includes('/learn.html#learn-support'), 'contact page sends paid learners to access support');
   assert.ok(!/<option>[^<]*Learn/i.test(contactPage), 'the sales contact form has no Learn access topic');
+
+  assert.ok(tpLearn.includes("current && current.link") && tpLearn.includes("safeReturn(path + sectionHash(location.hash)) || safeReturn(path)"), 'link lesson is kept; bad anchors fall back to the page');
+  assert.ok(gate.includes("cur[2] === 'link'"), 'course gate keeps the link lesson too');
 
   console.log('learn-access-restore PASS');
 })().catch((e) => { console.error(e); process.exit(1); });
