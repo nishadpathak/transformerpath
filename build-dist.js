@@ -95,7 +95,7 @@ const ROOT_JS = [
   'follow-button.js', 'form-notify.js', 'intel-feed-ui.js', 'material-latest.js', 'quote-request.js', 'rfq-engine.js',
   'site-stats.js', 'supabase-config.js', 'supabase.js', 'sw.js',
   'directory-nav.js', // header link to directory sections; stamped pages and data.html load it
-  'tp-affiliate.js', 'tp-directory.js', 'tp-feedback.js', 'tp-freshness.js', 'tp-nav.js', 'tp-pwa.js', 'tp-parts.js', 'tp-learn.js',
+  'tp-affiliate.js', 'tp-directory.js', 'tp-feedback.js', 'tp-freshness.js', 'tp-nav.js', 'tp-pwa.js', 'tp-parts.js', 'tp-learn.js', 'protection-course.js',
   'google-auth-config.js', 'tp-auth.js',
   'tp-theme.js', 'tp-shortlist.js', 'tp-shortlist-pilot.js', 'tp-watchlist.js', 'map.js',
   'tp-webgl-gate.js', 'paid-checkout.js', 'listing-payment.js', 'jobs-rfq-pay.js',

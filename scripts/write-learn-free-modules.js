@@ -332,22 +332,30 @@ const COURSES = [
   {
     id: 'volume-11',
     volume: 11,
-    h1: 'Module 1 — Relays and the machine',
-    lead: 'Differential protection, overcurrent, and the devices on the tank do different jobs. Inrush is not a fault. This module separates those jobs before any setting is chosen.',
+    h1: 'Transformer Protection: Practical Course',
+    contentDate: '2026-12-17',
+    lead: 'Free transformer protection introduction, plus six Learning-plan lessons on differential relays, earth faults, breaker failure and event records.',
     body: [
-      p('Volume 11 puts the transformer in a network: relays, trip paths, and the settings that have to ignore magnetising inrush and still see a real fault. This module names the jobs. It does not set a relay, and it does not pick a curve. Settings are a later, paid module, and they are only as good as the current transformer locations and the tank devices the scheme assumes are there.'),
+      p('Volume 11 puts the transformer in a network: relays, trip paths, and the settings that have to ignore magnetising inrush and still see a real fault. This module names the jobs. It does not set a relay, and it does not pick a curve. Start with the free introduction below. The worked records, self-checks and capstone are part of the Learning plan.'),
       h2('Electrical protection and the tank devices'),
-      p('Differential protection compares current into the transformer with current out of it after the currents have been scaled and phase-compensated, with the connection and the zero-sequence treatment suited to that transformer and that relay. An internal fault produces a difference. A through-fault, ideally, does not. Overcurrent protection sees magnitude. It is simpler and it is slower to tell an internal fault from a heavy through-load or a downstream fault. Restricted earth fault looks at residual current on one winding. These are different zones. A scheme that says only “full protection” has not said which zones exist.'),
+      p('Differential protection compares current into the transformer with current out of it after the currents have been scaled and phase-compensated, with the connection and the zero-sequence treatment suited to that transformer and that relay. An internal fault produces a difference. A through-fault, ideally, does not. Overcurrent protection sees magnitude. It is simpler and it is slower to tell an internal fault from a heavy through-load or a downstream fault. Restricted earth fault can compare phase-residual current with neutral current on an applicable winding. These are different zones. A scheme that says only “full protection” has not said which zones exist.'),
       p('On the tank, a gas-operated relay in the pipe to the conservator responds to gas accumulation and to a sudden oil surge. A pressure-relief device vents when its specified operating pressure is reached. A sudden-pressure relay detects abnormal pressure dynamics and serves a different function. A winding-temperature image and an oil-temperature indicator start fans and, at a further step, alarm or trip. They are not substitutes for the electrical relays. A shut valve in the pipe through the gas-operated relay leaves that relay blind while other checks can still look normal. A shut valve on another path, such as a cooler, does not remove the rest of the protection. Which valve is shut decides what remains. That valve position is part of the protection, not a maintenance detail.'),
       h2('Inrush is a magnetising event'),
-      p('When a core is energised, the flux may not start from zero. For a cycle or more the core can saturate and the magnetising current can be many times the rated current, rich in second harmonic, and larger on one phase than another. Differential protection that treats every current difference as a fault will trip on energisation. Restrain it with a harmonic check or an equivalent method the relay actually implements. Do not “solve” inrush by raising the differential setting until a real fault is also ignored. The size of inrush depends on the point on the wave, the remanent flux, and the source impedance. It is not a single number you can copy from a similar rating.'),
+      p('When a core is energised, the flux may not start from zero. For a cycle or more the core can saturate and the magnetising current can be many times the rated current, often rich in second harmonic, and larger on one phase than another. Differential protection that treats every current difference as a fault will trip on energisation. Restrain it with a harmonic check or an equivalent method the relay actually implements. Do not “solve” inrush by raising the differential setting until a real fault is also ignored. The size of inrush depends on the point on the wave, the remanent flux, and the source impedance. It is not a single number you can copy from a similar rating.'),
       ul([
         'Say which zones exist: differential, overcurrent, restricted earth fault, and the tank devices.',
         'A gas-operated relay needs its pipe to the conservator open. Which valve is shut decides what that relay can still see.',
         'Inrush is not an internal fault. The restraint has to ignore it without blinding the relay.',
         'Do not copy a setting from another rating. Source impedance and remanence move the current.'
       ]),
-      p('Worked settings and coordination with the network stay on the paid plan.')
+      '<section class="guide-card" id="protection-course-access" aria-labelledby="protection-course-title"><h2 id="protection-course-title">Continue with the paid protection course</h2>\n'
+        + '<p id="protection-course-outline">Six lessons cover protection zones, CTs and VTs, differential protection and inrush, restricted earth fault and backup, breaker failure, and event analysis. The Learning plan includes the fictional incident capstone and assessment pack.</p>\n'
+        + '<p id="protection-course-status" role="status" aria-live="polite">Checking Learning access…</p>\n'
+        + '<p id="protection-course-recovery"><a href="/learn.html#access-help">Already paid? Restore access</a>. If you don’t have a personal link, contact <a href="mailto:hello@transformerpath.com">Learning support</a> from the payment email. Return to this page after unlocking.</p>\n'
+        + '<p id="protection-course-upgrade" hidden><a href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Upgrade to Learning — $199</a> for 12 months, no auto-renewal. Already paid? Use recovery above instead.</p>\n'
+        + '<noscript><p>JavaScript is needed to check Learning access and display the protected lessons.</p></noscript>\n'
+        + '<div id="protection-course-full" hidden></div></section>\n'
+        + '<script src="/protection-course.js" defer></script>\n'
     ].join('')
   },
   {
@@ -626,9 +634,9 @@ function pageHtml(course, header, footer) {
     '<p class="guide-note"><strong>Free module.</strong> This page is free to read. It does not ask you to sign in. It does not offer a class or a call. Use the edition of each standard named in the contract. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>\n' +
     course.body +
     (course.id === 'design' ? DESIGN_CONTINUE : '') +
-    '<h2>Upgrade</h2>\n' +
+    (course.id === 'volume-11' ? '' : '<h2>Upgrade</h2>\n' +
     '<p>Module 1 is free. The rest of this course is the Learning plan, $199, a one-time payment for 12 months of access, with no auto-renewal. This page does not offer a class or a call.</p>\n' +
-    '<p><a class="btn btn-amber" href="' + CHECKOUT + '" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Upgrade to Learning — $199</a></p>\n' +
+    '<p><a class="btn btn-amber" href="' + CHECKOUT + '" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Upgrade to Learning — $199</a></p>\n') +
     volumeLessons +
     '<h2>Continue</h2>\n<ul>\n' +
     lessonLink +
@@ -673,7 +681,7 @@ function stampDates(courses) {
     const rel = course.volume === null
       ? 'learn/design/module-1/index.html'
       : 'learn/volume-' + course.volume + '/module-1/index.html';
-    doc.pages[rel] = '2026-10-31';
+    doc.pages[rel] = course.contentDate || '2026-10-31';
   });
   fs.writeFileSync(file, JSON.stringify(doc, null, 2) + '\n');
 }

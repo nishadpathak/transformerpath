@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 1 — Relays and the machine | TransformerPath</title>
-<meta name="description" content="Differential protection, overcurrent, and the devices on the tank do different jobs. Inrush is not a fault. This module separates those jobs before any.">
+<title>Transformer Protection: Practical Course | TransformerPath</title>
+<meta name="description" content="Free transformer protection introduction, plus six Learning-plan lessons on differential relays, earth faults, breaker failure and event records.">
 <link rel="canonical" href="https://transformerpath.com/learn/volume-11/module-1/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TransformerPath">
-<meta property="og:title" content="Module 1 — Relays and the machine">
-<meta property="og:description" content="Differential protection, overcurrent, and the devices on the tank do different jobs. Inrush is not a fault. This module separates those jobs before any.">
+<meta property="og:title" content="Transformer Protection: Practical Course">
+<meta property="og:description" content="Free transformer protection introduction, plus six Learning-plan lessons on differential relays, earth faults, breaker failure and event records.">
 <meta property="og:url" content="https://transformerpath.com/learn/volume-11/module-1/">
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
 <meta name="robots" content="index,follow">
@@ -122,25 +122,29 @@
   <script src="/tp-pwa.js?v=7" defer></script>
   <script src="/directory-nav.js?v=1" defer></script>
 </header>
-<section class="hero" style="padding:48px 0 28px"><div class="container"><p style="margin:0 0 8px"><a href="/learn.html" style="color:var(--accent);font-weight:700">Learn</a></p><p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#1e9e5a;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Free</span></p><h1 style="font-size:2.05rem">Module 1 — Relays and the machine</h1><p>Differential protection, overcurrent, and the devices on the tank do different jobs. Inrush is not a fault. This module separates those jobs before any.</p></div></section>
+<section class="hero" style="padding:48px 0 28px"><div class="container"><p style="margin:0 0 8px"><a href="/learn.html" style="color:var(--accent);font-weight:700">Learn</a></p><p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#1e9e5a;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Free</span></p><h1 style="font-size:2.05rem">Transformer Protection: Practical Course</h1><p>Free transformer protection introduction, plus six Learning-plan lessons on differential relays, earth faults, breaker failure and event records.</p></div></section>
 <main id="main" class="guide-wrap" tabindex="-1" data-free-module="1">
 <p class="guide-note"><strong>Free module.</strong> This page is free to read. It does not ask you to sign in. It does not offer a class or a call. Use the edition of each standard named in the contract. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
-<p>Volume 11 puts the transformer in a network: relays, trip paths, and the settings that have to ignore magnetising inrush and still see a real fault. This module names the jobs. It does not set a relay, and it does not pick a curve. Settings are a later, paid module, and they are only as good as the current transformer locations and the tank devices the scheme assumes are there.</p>
+<p>Volume 11 puts the transformer in a network: relays, trip paths, and the settings that have to ignore magnetising inrush and still see a real fault. This module names the jobs. It does not set a relay, and it does not pick a curve. Start with the free introduction below. The worked records, self-checks and capstone are part of the Learning plan.</p>
 <h2>Electrical protection and the tank devices</h2>
-<p>Differential protection compares current into the transformer with current out of it after the currents have been scaled and phase-compensated, with the connection and the zero-sequence treatment suited to that transformer and that relay. An internal fault produces a difference. A through-fault, ideally, does not. Overcurrent protection sees magnitude. It is simpler and it is slower to tell an internal fault from a heavy through-load or a downstream fault. Restricted earth fault looks at residual current on one winding. These are different zones. A scheme that says only “full protection” has not said which zones exist.</p>
+<p>Differential protection compares current into the transformer with current out of it after the currents have been scaled and phase-compensated, with the connection and the zero-sequence treatment suited to that transformer and that relay. An internal fault produces a difference. A through-fault, ideally, does not. Overcurrent protection sees magnitude. It is simpler and it is slower to tell an internal fault from a heavy through-load or a downstream fault. Restricted earth fault can compare phase-residual current with neutral current on an applicable winding. These are different zones. A scheme that says only “full protection” has not said which zones exist.</p>
 <p>On the tank, a gas-operated relay in the pipe to the conservator responds to gas accumulation and to a sudden oil surge. A pressure-relief device vents when its specified operating pressure is reached. A sudden-pressure relay detects abnormal pressure dynamics and serves a different function. A winding-temperature image and an oil-temperature indicator start fans and, at a further step, alarm or trip. They are not substitutes for the electrical relays. A shut valve in the pipe through the gas-operated relay leaves that relay blind while other checks can still look normal. A shut valve on another path, such as a cooler, does not remove the rest of the protection. Which valve is shut decides what remains. That valve position is part of the protection, not a maintenance detail.</p>
 <h2>Inrush is a magnetising event</h2>
-<p>When a core is energised, the flux may not start from zero. For a cycle or more the core can saturate and the magnetising current can be many times the rated current, rich in second harmonic, and larger on one phase than another. Differential protection that treats every current difference as a fault will trip on energisation. Restrain it with a harmonic check or an equivalent method the relay actually implements. Do not “solve” inrush by raising the differential setting until a real fault is also ignored. The size of inrush depends on the point on the wave, the remanent flux, and the source impedance. It is not a single number you can copy from a similar rating.</p>
+<p>When a core is energised, the flux may not start from zero. For a cycle or more the core can saturate and the magnetising current can be many times the rated current, often rich in second harmonic, and larger on one phase than another. Differential protection that treats every current difference as a fault will trip on energisation. Restrain it with a harmonic check or an equivalent method the relay actually implements. Do not “solve” inrush by raising the differential setting until a real fault is also ignored. The size of inrush depends on the point on the wave, the remanent flux, and the source impedance. It is not a single number you can copy from a similar rating.</p>
 <ul>
 <li>Say which zones exist: differential, overcurrent, restricted earth fault, and the tank devices.</li>
 <li>A gas-operated relay needs its pipe to the conservator open. Which valve is shut decides what that relay can still see.</li>
 <li>Inrush is not an internal fault. The restraint has to ignore it without blinding the relay.</li>
 <li>Do not copy a setting from another rating. Source impedance and remanence move the current.</li>
 </ul>
-<p>Worked settings and coordination with the network stay on the paid plan.</p>
-<h2>Upgrade</h2>
-<p>Module 1 is free. The rest of this course is the Learning plan, $199, a one-time payment for 12 months of access, with no auto-renewal. This page does not offer a class or a call.</p>
-<p><a class="btn btn-amber" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Upgrade to Learning — $199</a></p>
+<section class="guide-card" id="protection-course-access" aria-labelledby="protection-course-title"><h2 id="protection-course-title">Continue with the paid protection course</h2>
+<p id="protection-course-outline">Six lessons cover protection zones, CTs and VTs, differential protection and inrush, restricted earth fault and backup, breaker failure, and event analysis. The Learning plan includes the fictional incident capstone and assessment pack.</p>
+<p id="protection-course-status" role="status" aria-live="polite">Checking Learning access…</p>
+<p id="protection-course-recovery"><a href="/learn.html#access-help">Already paid? Restore access</a>. If you don’t have a personal link, contact <a href="mailto:hello@transformerpath.com">Learning support</a> from the payment email. Return to this page after unlocking.</p>
+<p id="protection-course-upgrade" hidden><a href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Upgrade to Learning — $199</a> for 12 months, no auto-renewal. Already paid? Use recovery above instead.</p>
+<noscript><p>JavaScript is needed to check Learning access and display the protected lessons.</p></noscript>
+<div id="protection-course-full" hidden></div></section>
+<script src="/protection-course.js" defer></script>
 <h2>Continue</h2>
 <ul>
 <li><a href="/books/volume-11/">Volume 11 — titles and outcomes</a></li>
