@@ -2,6 +2,45 @@
   "note": "Derived from sourced manufacturer pages and confirmed project records. A missing field is an em dash on the profile. Nothing here was added without a source URL. Company-declared means the supplier page stated it. Verified is not assigned by this file.",
   "companies": [
     {
+      "slug": "allianz-transformers",
+      "name": "Allianz Transformers Pvt. Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "30 MVA",
+          "source_url": "https://allianztransformers.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 30
+        },
+        {
+          "field": "voltage_class",
+          "display": "132 KV",
+          "source_url": "https://allianztransformers.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 132
+        },
+        {
+          "field": "factory",
+          "display": "Palghar",
+          "source_url": "https://allianztransformers.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Palghar"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://allianztransformers.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
       "slug": "andrew-yule-and-co",
       "name": "Andrew Yule & Co.",
       "last_reviewed": "2026-10-16",
@@ -21,6 +60,53 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "kv": 132
+        }
+      ]
+    },
+    {
+      "slug": "ardan-transformers",
+      "name": "Ardan Transformers",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "15,000KVA",
+          "source_url": "https://www.ardantrafo.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 15
+        },
+        {
+          "field": "voltage_class",
+          "display": "36KV",
+          "source_url": "https://www.ardantrafo.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://www.ardantrafo.com/service/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://www.ardantrafo.com/service/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.ardantrafo.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
         }
       ]
     },
@@ -299,6 +385,84 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "code": "ISO 9001:2015"
+        }
+      ]
+    },
+    {
+      "slug": "china-electric-equipment-group-ceeg",
+      "name": "China Electric Equipment Group (CEEG)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "1170000kVA",
+          "source_url": "https://www.ceegenergy.com/en/products/500kv-oil-immersed-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 1170
+        },
+        {
+          "field": "voltage_class",
+          "display": "500kV",
+          "source_url": "https://www.ceegenergy.com/en/products/500kv-oil-immersed-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 500
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.ceegenergy.com/en/products/500kv-oil-immersed-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.ceegenergy.com/en/products/500kv-oil-immersed-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        }
+      ]
+    },
+    {
+      "slug": "clht-electric",
+      "name": "CLHT Electric Co., Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "31500kVA",
+          "source_url": "https://www.clhtee.com/products/oil-immersed-transformer",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 31.5
+        },
+        {
+          "field": "voltage_class",
+          "display": "35KV",
+          "source_url": "https://www.clhtee.com/products/oil-immersed-transformer",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 35
+        },
+        {
+          "field": "factory",
+          "display": "Zhengzhou",
+          "source_url": "https://www.clhtee.com/portal/page/index.html?id=14",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Zhengzhou"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.clhtee.com/products/dry-type-transformer/530.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
         }
       ]
     },
@@ -636,6 +800,116 @@
       ]
     },
     {
+      "slug": "henan-huachen-electric-power",
+      "name": "Henan Huachen Electric Power Co., Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "220 kV",
+          "source_url": "https://www.huachenpower.com",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 220
+        },
+        {
+          "field": "factory",
+          "display": "Zhengzhou",
+          "source_url": "https://www.huachenpower.com/privacy-policy/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Zhengzhou"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.huachenpower.com",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.huachenpower.com",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        }
+      ]
+    },
+    {
+      "slug": "hengfengyou-electric-group",
+      "name": "Hengfengyou Electric Group",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "500MVA",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 500
+        },
+        {
+          "field": "voltage_class",
+          "display": "400kV",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 400
+        },
+        {
+          "field": "factory",
+          "display": "Qingdao",
+          "source_url": "https://www.hengfengyou.com/company/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Qingdao"
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "testing",
+          "display": "Temperature-rise test",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "temperature-rise"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        }
+      ]
+    },
+    {
       "slug": "hitachi-energy",
       "name": "Hitachi Energy",
       "last_reviewed": "2026-10-15",
@@ -684,6 +958,37 @@
           "source_url": "https://www.hitachienergy.com/ch/de/news-and-events/press-releases/2025/06/hitachi-energy-india-to-deliver-765-kv-transformers-to-power-grid-corporation-of-india-limited-to-advance-country-s-grid-expansion",
           "verification_status": "company-declared",
           "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "slug": "hunan-electric-power-insulator-and-apparatus-co-ltd-sandian",
+      "name": "Hunan Electric Power Insulator and Apparatus Co., Ltd. (SANDIAN)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "500kV",
+          "source_url": "https://www.sandian-electric.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 500
+        },
+        {
+          "field": "factory",
+          "display": "Liling",
+          "source_url": "https://www.sandian-electric.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Liling"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.sandian-electric.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
         }
       ]
     },
@@ -896,6 +1201,53 @@
       ]
     },
     {
+      "slug": "jiangsu-dingmao-amorphous-technology-inc",
+      "name": "Jiangsu Dingmao Amorphous Technology Inc.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10MVA",
+          "source_url": "https://www.dmtransformer.com/about-us",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 10
+        },
+        {
+          "field": "voltage_class",
+          "display": "35kV",
+          "source_url": "https://www.dmtransformer.com/about-us",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 35
+        },
+        {
+          "field": "factory",
+          "display": "Taizhou",
+          "source_url": "https://www.dmtransformer.com/about-us",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Taizhou"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://www.dmtransformer.com/single-phase-pole-top-transformers.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.dmtransformer.com/single-phase-pole-top-transformers.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        }
+      ]
+    },
+    {
       "slug": "jiangsu-huapeng-jshp-huapeng-group",
       "name": "Jiangsu Huapeng (JSHP, Huapeng Group)",
       "last_reviewed": "2026-10-15",
@@ -998,6 +1350,123 @@
       ]
     },
     {
+      "slug": "lakshmi-transformers-and-electricals",
+      "name": "Lakshmi Transformers and Electricals",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "30MVA",
+          "source_url": "https://www.lteindia.in/transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 30
+        },
+        {
+          "field": "voltage_class",
+          "display": "66kv",
+          "source_url": "https://www.lteindia.in/transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 66
+        },
+        {
+          "field": "factory",
+          "display": "Agra",
+          "source_url": "https://www.lteindia.in/contact-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Agra"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://www.lteindia.in/transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        }
+      ]
+    },
+    {
+      "slug": "narayan-powertech",
+      "name": "Narayan Powertech Pvt. Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "36 kV",
+          "source_url": "https://www.narayanpowertech.com/products/medium_voltage",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        },
+        {
+          "field": "factory",
+          "display": "Padra",
+          "source_url": "https://www.narayanpowertech.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Padra"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60044",
+          "source_url": "https://www.narayanpowertech.com/products/medium_voltage",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60044"
+        }
+      ]
+    },
+    {
+      "slug": "pearl-electric-co-ltd",
+      "name": "Pearl Electric Co., Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "150MVA",
+          "source_url": "https://www.pearltransformer.com/66KV-69KV-110KV-220KV-TWO-WINDING-POWER-TRANSFORMER-pd527624668.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 150
+        },
+        {
+          "field": "voltage_class",
+          "display": "220KV",
+          "source_url": "https://www.pearltransformer.com/66KV-69KV-110KV-220KV-TWO-WINDING-POWER-TRANSFORMER-pd527624668.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 220
+        },
+        {
+          "field": "factory",
+          "display": "GuangZhou",
+          "source_url": "https://www.pearltransformer.com/66KV-69KV-110KV-220KV-TWO-WINDING-POWER-TRANSFORMER-pd527624668.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "GuangZhou"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://www.pearltransformer.com/5MVA-10MVA-HERMETICALLY-SEALED-OIL-IMMERSED-TRANSFORMER-pd577624668.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.pearltransformer.com/66KV-69KV-110KV-220KV-TWO-WINDING-POWER-TRANSFORMER-pd527624668.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        }
+      ]
+    },
+    {
       "slug": "prolec-ge",
       "name": "Prolec GE",
       "last_reviewed": "2026-10-16",
@@ -1070,6 +1539,45 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "code": "UL"
+        }
+      ]
+    },
+    {
+      "slug": "qingdao-hengfengshuai-electric",
+      "name": "Qingdao Hengfengshuai Electric Co., Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "400MVA",
+          "source_url": "https://www.hengfengshuai.com/cp/Power_Transformer/374.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 400
+        },
+        {
+          "field": "voltage_class",
+          "display": "400kv",
+          "source_url": "https://www.hengfengshuai.com/cp/Power_Transformer/374.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 400
+        },
+        {
+          "field": "factory",
+          "display": "Qingdao",
+          "source_url": "https://www.hengfengshuai.com/Distributor/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Qingdao"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.hengfengshuai.com/cp/Power_Transformer/374.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
         }
       ]
     },
@@ -1266,6 +1774,132 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "code": "IEC"
+        }
+      ]
+    },
+    {
+      "slug": "tesla-transformers",
+      "name": "Tesla Transformers (India) Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "200 MVA",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 200
+        },
+        {
+          "field": "voltage_class",
+          "display": "245 kV",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 245
+        },
+        {
+          "field": "factory",
+          "display": "Bhopal",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Bhopal"
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://teslatransformersindia.com/download/brochure2024.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://teslatransformersindia.com/download/brochure2024.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "testing",
+          "display": "Temperature-rise test",
+          "source_url": "https://teslatransformersindia.com/download/brochure2024.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "temperature-rise"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "tirupati-transformer",
+      "name": "Tirupati Transformer",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10 MVA",
+          "source_url": "https://www.tirupatitransformer.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 10
+        },
+        {
+          "field": "factory",
+          "display": "Greater Noida",
+          "source_url": "https://www.tirupatitransformer.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Greater Noida"
+        },
+        {
+          "field": "testing",
+          "display": "Short-circuit test",
+          "source_url": "https://www.tirupatitransformer.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "short-circuit"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.tirupatitransformer.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001:2015",
+          "source_url": "https://www.tirupatitransformer.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001:2015"
         }
       ]
     },
@@ -1467,6 +2101,53 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "test": "routine-type"
+        }
+      ]
+    },
+    {
+      "slug": "xintebian-special-transformer",
+      "name": "Xintebian Special Transformer",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "500 MVA",
+          "source_url": "https://www.tstrafo.com/power-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 500
+        },
+        {
+          "field": "voltage_class",
+          "display": "400 kV",
+          "source_url": "https://www.tstrafo.com/power-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 400
+        },
+        {
+          "field": "factory",
+          "display": "Zhangjiagang",
+          "source_url": "https://www.tstrafo.com/xintebian-streamlines-green-hydrogen-infrastructure-expansion-with-precision-engineered-rectifier-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Zhangjiagang"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.tstrafo.com/power-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE C57.12.00",
+          "source_url": "https://www.tstrafo.com/power-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE C57.12.00"
         }
       ]
     }
