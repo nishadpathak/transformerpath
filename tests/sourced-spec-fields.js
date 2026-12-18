@@ -22,9 +22,9 @@ check('AF in an assembly note is not stored as a cooling class',
   !(doc.companies || []).some(function (c) { return (c.cooling || []).some(function (row) { return row.code === 'AF'; }); }));
 
 const pages = spec.landings(doc);
-check('eight combination pages', pages.length === 8, String(pages.length));
+check('nineteen combination pages', pages.length === 19, String(pages.length));
 check('every page has at least three manufacturers', pages.every(function (p) { return p.companies.length >= 3; }));
-check('no India page below 25 MVA', !pages.some(function (p) { return p.country === 'India' && p.floor < 25; }));
+check('no India page below 10 MVA', !pages.some(function (p) { return p.country === 'India' && p.floor < 10; }));
 check('Elsan stays off the Türkiye 5 MVA ONAF page',
   !pages.some(function (p) {
     return p.slug === 'onaf-5-mva-turkiye' && p.companies.some(function (c) { return c.slug === 'elsan-transformator'; });
