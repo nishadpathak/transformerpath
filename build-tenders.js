@@ -486,6 +486,17 @@ function tenderPage(t) {
   const hubLinks = [];
   if (countrySlug && fs.existsSync('markets/' + countrySlug + '/index.html')) hubLinks.push('<a href="../../markets/' + esc(countrySlug) + '/" style="color:var(--accent)">' + esc(t.country) + ' transformer market hub</a>');
   if (capHub && fs.existsSync('manufacturers/capability/' + capHub[0] + '/index.html')) hubLinks.push('<a href="../../manufacturers/capability/' + capHub[0] + '/" style="color:var(--accent)">Compare ' + capHub[1] + '</a>');
+  /* Answer-first Q&A derived only from this record's own fields;
+   * unstated values are labelled, never guessed. Visible AEO layer —
+   * the dist SEO pass already stamps Article + BreadcrumbList. */
+  const qaPairs = [
+    ['Is this tender open?', esc(t.statusLabel) + '. ' + esc(statusNote) + (checkedDate ? ' Source last checked ' + esc(checkedDate) + '; confirm current status with the issuing authority.' : ' Confirm current status with the issuing authority.')],
+    ['What is the bid deadline?', closeLabel(t) ? esc(closeLabel(t)) + ', per the sourced notice. Extensions or cancellations published by the issuing authority prevail.' : 'Not stated in the notice — To confirm on the official source before planning a bid.'],
+    ['Is transformer supply confirmed for this tender?', esc(String(t.transformer_scope || 'UNKNOWN').toLowerCase()) + ' scope grade. ' + (unstated.length ? 'Not stated in the notice: ' + esc(unstated.join(', ')) + '.' : 'Rating and voltage are stated in the specs table above.') + ' Verify the technical schedule in the tender documents before quoting.'],
+    ['Where do I bid?', 'Through the official notice linked above. TransformerPath is a directory and intelligence platform, not the buyer; it does not host bid documents or accept bids.']
+  ];
+  const qaHtml = '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Questions and answers</h2>' +
+    qaPairs.map(function (p) { return '<h3 style="font-size:.98rem;color:var(--ink);margin:14px 0 4px">' + esc(p[0]) + '</h3><p>' + p[1] + '</p>'; }).join('');
   const csv = (paidListings.PAYMENT_LINKS || {}).csv_tenders;
   const csvPrice = csv && csv.amountCents ? '$' + Math.round(csv.amountCents / 100) : null;
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
@@ -508,6 +519,7 @@ function tenderPage(t) {
     (t.project_slug ? '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Related project</h2><p>' + projLink + '</p>' : '') +
     '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">What to verify &amp; related guides</h2><p>Confirm ratings, insulation/BIL, vector group, impedance, tap and cooling requirements, test scope and delivery terms in the tender documents or sub-bid packages before quoting. Related practical guides: <a href="../../guides/transformer-inquiry/" style="color:var(--accent)">Write the transformer inquiry</a> · <a href="../../guides/reading-a-transformer-nameplate/" style="color:var(--accent)">Read the nameplate</a> · <a href="../../guides/factory-acceptance-tests/" style="color:var(--accent)">Factory acceptance tests (IEC 60076-1 &amp; IEEE C57.12.90)</a>.</p>' +
     '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Official source</h2><p>' + srcLinks + '</p>' +
+    qaHtml +
     (hubLinks.length ? '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Market &amp; capability context</h2><p>' + hubLinks.join(' · ') + '</p>' : '') +
     '<div class="card" style="background:rgba(245,166,35,.06);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px"><b style="color:var(--text)">Supply this requirement</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a transformer requirement on the free RFQ Board' + (csvPrice ? ', or export tracked tender records with <a href="../../data.html#csv_tenders" style="color:var(--accent)">Tenders CSV — ' + csvPrice + '</a> (one-time checkout; refunds conditional, not a blanket guarantee — see Terms)' : '') + '.</p>' +
     '<a class="btn btn-amber" href="../../rfq.html" data-track="rfq_started" data-track-tender="' + esc(slug) + '">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../../list-company.html" data-track="supplier_claim_started" data-track-tender="' + esc(slug) + '">Are you a supplier? Get Verified →</a></div>' +
