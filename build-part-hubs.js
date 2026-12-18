@@ -251,10 +251,12 @@ function standardsFor(list) {
   return Object.keys(count).sort(function (a, b) { return count[b] - count[a] || a.localeCompare(b); }).slice(0, 8);
 }
 
+/* Supplier names often contain commas ("Co., Ltd."), so the shortlist
+ * is joined with " | "; rfq.html counts on the pipe when it is present. */
 function rfqHref(part, opts) {
   const q = ['spec=' + encodeURIComponent(part.plural)];
   if (opts && opts.company) q.push('company=' + encodeURIComponent(opts.company));
-  if (opts && opts.suppliers && opts.suppliers.length) q.push('suppliers=' + encodeURIComponent(opts.suppliers.join(', ')));
+  if (opts && opts.suppliers && opts.suppliers.length) q.push('suppliers=' + encodeURIComponent(opts.suppliers.map(function (n) { return String(n).replace(/\|/g, ' '); }).join(' | ')));
   return '/rfq.html?' + q.join('&amp;');
 }
 

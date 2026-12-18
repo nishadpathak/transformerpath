@@ -681,14 +681,17 @@
       var cat = document.getElementById('fld_category');
       if(spec && cat && !cat.value){
         var s = spec.toLowerCase();
+        // Order matters: a gauge or relay for oil is monitoring, and an oil
+        // treatment plant is equipment, not oil, so both come before /oil/.
         var rules = [
           [/bushing/, 'Bushings'],
           [/tap.?changer|oltc|detc/, 'Tap-Changers'],
+          [/buchholz|relay|monitor|indicator|gauge|pressure relief|protection|dga|breather/, 'Monitoring'],
+          [/treatment|filtration|purif|regenerat|conservator/, 'Other'],
+          [/test/, 'Testing'],
           [/radiator|cooling|fan|pump/, 'Radiators'],
           [/oil|fluid|ester/, 'Transformer Oil'],
-          [/pressboard|transformerboard|laminated wood|paper|insulat|crgo|ctc|winding wire|conductor/, 'Insulation Materials'],
-          [/test/, 'Testing'],
-          [/buchholz|relay|monitor|indicator|pressure relief|protection|dga|breather|conservator/, 'Monitoring']
+          [/pressboard|transformerboard|laminated wood|paper|insulat|crgo|ctc|winding wire|conductor/, 'Insulation Materials']
         ];
         for(var i = 0; i < rules.length; i++){
           if(rules[i][0].test(s)){
@@ -723,7 +726,7 @@
       var context = document.getElementById('shortlistContext');
       if(hidden) hidden.value = suppliers;
       if(context){
-        var count = suppliers.split(',').filter(Boolean).length;
+        var count = suppliers.split(suppliers.indexOf('|') !== -1 ? '|' : ',').map(function(x){ return x.trim(); }).filter(Boolean).length;
         context.textContent = 'Shortlist for review: ' + count + ' supplier' + (count === 1 ? '' : 's') + '. It will be included for TransformerPath review. No supplier is contacted by adding a shortlist.';
         context.style.display = count ? 'block' : 'none';
       }
