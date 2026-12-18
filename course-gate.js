@@ -195,7 +195,7 @@
   function rememberPage() {
     var p = location.pathname + (/^#[A-Za-z0-9\-_]+$/.test(location.hash) ? location.hash : '');
     if (!/^\/(?!\/)[A-Za-z0-9\-_\/.]*(#[A-Za-z0-9\-_]+)?$/.test(p)) return;
-    try { localStorage.setItem('tp-access-return', p); } catch (e) {}
+    try { localStorage.setItem('tp-access-return', p + '|' + Date.now()); } catch (e) {}
   }
 
   function lock() {

@@ -10,6 +10,7 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 
 process.env.TP_PERSONAL_ACCESS_SECRET = 'test-restore-secret';
 process.env.RESEND_API_KEY = 'test-resend';
+process.env.RESEND_FROM = 'TransformerPath <hello@transformerpath.com>';
 process.env.STRIPE_SECRET_KEY = 'sk_test_restore';
 process.env.SITE_URL = 'https://transformerpath.com';
 
@@ -32,6 +33,8 @@ const gate = read('course-gate.js');
 assert.ok(gate.includes('rememberPage();'), 'course gate remembers the page it locked');
 assert.ok(!gate.includes("location.pathname + '#' + (location.hash"), 'paid return no longer writes a double hash');
 assert.ok(gate.includes('learn.html#access-help'));
+assert.ok(gate.includes("p + '|' + Date.now()"), 'course gate stamps the saved page with a time');
+assert.ok(tpLearn.includes('RETURN_TTL') && tpLearn.includes('localStorage.removeItem(RETURN_KEY)'), 'an old saved page is ignored and cleared');
 
 const page = read('learn.html');
 for (const needle of ['id="tp-access-resend"', 'id="tp-access-resend-status"', 'Email me my access link', 'id="tp-access-form"']) {
@@ -92,6 +95,8 @@ function capture() {
     return f;
   }
   const post = (body) => fn.handler({ httpMethod: 'POST', body: JSON.stringify(body) });
+  fn._test.setMinReplyMs(0);
+  fn._test.setStore(null);
 
   fn._test.reset();
   let f2 = stripeAndMail([learningSession]);
@@ -132,6 +137,64 @@ function capture() {
   await post({ email: 'buyer@example.com' });
   assert.strictEqual(f2.calls.filter((c) => c.url.indexOf('api.resend.com') !== -1).length, 1, 'cooldown');
 
+  // A failed send says so and frees the cooldown for a retry.
+  fn._test.reset();
+  let failMail = true;
+  f2 = async (url) => {
+    if (url.indexOf('api.stripe.com') !== -1) return { ok: true, json: async () => ({ data: [learningSession] }) };
+    return { ok: !failMail, json: async () => ({}) };
+  };
+  fn._test.setFetch(f2);
+  res = JSON.parse((await post({ email: 'buyer@example.com' })).body);
+  assert.deepStrictEqual(res, { ok: false, configured: true, reason: 'send' }, 'a failed send is not reported as sent');
+  failMail = false;
+  res = JSON.parse((await post({ email: 'buyer@example.com' })).body);
+  assert.strictEqual(res.ok, true, 'retry right after a failed send goes through');
+
+  // Shared cooldown: a key already claimed by another instance sends nothing.
+  fn._test.reset();
+  const claimed = new Set();
+  fn._test.setStore({
+    from: () => ({
+      insert: async (row) => { if (claimed.has(row.event_id)) return { error: { code: '23505' } }; claimed.add(row.event_id); return { error: null }; },
+      delete: () => ({ eq: async (k, v) => { claimed.delete(v); return { error: null }; } })
+    })
+  });
+  f2 = stripeAndMail([learningSession]);
+  fn._test.setFetch(f2);
+  await post({ email: 'buyer@example.com' });
+  fn._test.reset(); // a different instance: empty memory, same table
+  await post({ email: 'buyer@example.com' });
+  assert.strictEqual(f2.calls.filter((c) => c.url.indexOf('api.resend.com') !== -1).length, 1, 'cooldown is shared across instances');
+  assert.ok([...claimed][0].indexOf('buyer') === -1, 'the cooldown key never holds the address');
+  fn._test.setStore(null);
+
+  // Refunds, discounts, line items and paging.
+  const refunded = Object.assign({}, learningSession, { payment_intent: { latest_charge: { refunded: true } } });
+  assert.strictEqual(fn._test.bestCourse([refunded], nowSec), null, 'a refunded checkout gets no link');
+  const partly = Object.assign({}, learningSession, { payment_intent: { latest_charge: { refunded: false, amount_refunded: 100 } } });
+  assert.ok(fn._test.bestCourse([partly], nowSec), 'a partial refund keeps access');
+  const free = Object.assign({}, learningSession, { payment_status: 'no_payment_required' });
+  assert.ok(fn._test.bestCourse([free], nowSec), 'a fully discounted course can ask again');
+  const byLine = Object.assign({}, learningSession, { metadata: {}, line_items: { data: [{ price: { id: 'price_learn_199', product: 'prod_x' } }] } });
+  assert.strictEqual(fn._test.bestCourse([byLine], nowSec).plan, 'learner', 'a line-item course qualifies');
+
+  fn._test.reset();
+  const pages = [];
+  f2 = async (url) => {
+    if (url.indexOf('api.stripe.com') !== -1) {
+      pages.push(url);
+      if (pages.length === 1) return { ok: true, json: async () => ({ has_more: true, data: [Object.assign({}, learningSession, { id: 'cs_other', metadata: {} })] }) };
+      return { ok: true, json: async () => ({ has_more: false, data: [learningSession] }) };
+    }
+    return { ok: true, json: async () => ({}) };
+  };
+  fn._test.setFetch(f2);
+  await post({ email: 'buyer@example.com' });
+  assert.strictEqual(pages.length, 2, 'follows has_more');
+  assert.ok(pages[1].indexOf('starting_after=cs_other') !== -1);
+  assert.ok(decodeURIComponent(pages[0]).includes('expand[]=data.line_items'), 'expands line items');
+
   // Highest tier wins.
   const best = fn._test.bestCourse([learningSession, Object.assign({}, learningSession, { metadata: { product: 'team' } })], nowSec);
   assert.strictEqual(best.plan, 'enterprise');
@@ -143,10 +206,54 @@ function capture() {
   res = JSON.parse((await post({ email: 'buyer@example.com' })).body);
   assert.strictEqual(res.configured, false, 'reports not switched on when mail is not configured');
   process.env.RESEND_API_KEY = 'test-resend';
+  delete process.env.RESEND_FROM;
+  res = JSON.parse((await post({ email: 'buyer@example.com' })).body);
+  assert.strictEqual(res.configured, false, 'a missing sender address is not switched on either');
+  process.env.RESEND_FROM = 'TransformerPath <hello@transformerpath.com>';
+
+  // Reply time does not depend on whether a link was sent.
+  fn._test.reset();
+  fn._test.setMinReplyMs(120);
+  fn._test.setFetch(stripeAndMail([]));
+  let t0 = Date.now();
+  await post({ email: 'nobody@example.com' });
+  assert.ok(Date.now() - t0 >= 115, 'replies wait for the minimum time');
+  fn._test.setMinReplyMs(0);
 
   /* ── webhook emails the link after a course checkout ─────────── */
   const hook = read('functions/stripe-webhook.js');
   assert.ok(hook.includes("require('./lib/access-link-mail')") && hook.includes('sendAccessLink({ email: email, plan: course.tier, paidAt: session.created })'));
+
+  // Pro and Team Payment Links: classified from the expanded session; the link
+  // goes out after the event is recorded; delayed payments get it later.
+  const webhook = require('../functions/stripe-webhook');
+  const order = [];
+  webhook._setPersistenceForTests({
+    eventProcessed: async () => false,
+    markProcessed: async () => { order.push('marked'); },
+    writeEntitlement: async () => {},
+    userIdForEmail: async () => null,
+    writeLead: async () => {}, upsertLead: async () => {}
+  });
+  webhook._setCourseFetchForTests(async (url) => {
+    order.push('stripe');
+    assert.ok(url.indexOf('expand[]=payment_link') !== -1);
+    return { ok: true, json: async () => ({ id: 'cs_pro', payment_link: { id: 'plink_pro', url: 'https://buy.stripe.com/fZu00c3pScJL1NC3v4fYY01' } }) };
+  });
+  const realFetch = global.fetch;
+  global.fetch = async (url) => { if (String(url).indexOf('api.resend.com') !== -1) order.push('mail'); return { ok: true, json: async () => ({}) }; };
+  const proSession = { id: 'cs_pro', object: 'checkout.session', status: 'complete', payment_status: 'paid', created: nowSec - 60, payment_link: 'plink_pro', metadata: {}, customer_details: { email: 'pro@example.com' } };
+  let out = await webhook._handleForTests({ id: 'evt_pro', type: 'checkout.session.completed', data: { object: proSession } });
+  assert.strictEqual(out.statusCode, 200);
+  assert.strictEqual(JSON.parse(out.body).product, 'professional', 'Pro link checkout is a course');
+  assert.ok(order.indexOf('mail') > order.indexOf('marked'), 'link is mailed after the event is recorded');
+  order.length = 0;
+  out = await webhook._handleForTests({ id: 'evt_delay1', type: 'checkout.session.completed', data: { object: Object.assign({}, proSession, { payment_status: 'unpaid' }) } });
+  assert.ok(order.indexOf('mail') === -1, 'no link while a delayed payment is unpaid');
+  out = await webhook._handleForTests({ id: 'evt_delay2', type: 'checkout.session.async_payment_succeeded', data: { object: proSession } });
+  assert.ok(order.indexOf('mail') !== -1, 'link goes out once the delayed payment succeeds');
+  global.fetch = realFetch;
+  webhook._setCourseFetchForTests(null);
 
   const script = read('scripts/issue-personal-access-link.js');
   assert.ok(script.includes("arg('next', '')"), 'team script can name the lesson to reopen');

@@ -734,17 +734,27 @@
   var RETURN_KEY = 'tp-access-return';
   var pendingToken = tokenFromHash(location.hash);
   var pendingNext = nextFromHash(location.hash);
-  if (pendingNext) { try { localStorage.setItem(RETURN_KEY, pendingNext); } catch (e) {} }
+  var RETURN_TTL = 2 * 3600 * 1000;
+  /* Stored as "path|time" so an old lock screen cannot redirect a later,
+   * unrelated unlock; anything older than two hours is ignored. */
+  function saveReturn(path) { try { localStorage.setItem(RETURN_KEY, path + '|' + Date.now()); } catch (e) {} }
+  if (pendingNext) saveReturn(pendingNext);
   /* The lesson to reopen once this device is unlocked: the one named in the
    * access link, or the paid page this browser was turned away from. */
   function accessReturn() {
     var saved = '';
-    try { saved = safeReturn(localStorage.getItem(RETURN_KEY)); } catch (e) {}
+    try {
+      var raw = String(localStorage.getItem(RETURN_KEY) || '');
+      var bar = raw.lastIndexOf('|');
+      var at = bar > 0 ? Number(raw.slice(bar + 1)) : 0;
+      if (at && Date.now() - at < RETURN_TTL) saved = safeReturn(raw.slice(0, bar));
+      else if (raw) localStorage.removeItem(RETURN_KEY);
+    } catch (e) {}
     return pendingNext || saved;
   }
   function rememberGatedPage() {
     var here = safeReturn(location.pathname + sectionHash(location.hash));
-    if (here) { try { localStorage.setItem(RETURN_KEY, here); } catch (e) {} }
+    if (here) saveReturn(here);
   }
   if (pendingToken) {
     // Strip the token from the address bar/history immediately; keep it in memory.

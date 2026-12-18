@@ -6,7 +6,7 @@
  * with the 12-month term, so it only ever goes to that same address.
  *
  * Env (names only): TP_PERSONAL_ACCESS_SECRET, RESEND_API_KEY, RESEND_FROM,
- * SITE_URL. With either secret missing nothing is sent and the caller gets
+ * SITE_URL. With any of the first three missing nothing is sent and the caller gets
  * {sent:false, reason:'not_configured'}; it never throws.
  */
 'use strict';
@@ -19,7 +19,7 @@ function origin() {
   return (process.env.SITE_URL || 'https://transformerpath.com').trim().replace(/\/$/, '');
 }
 function resendKey() { return (process.env.RESEND_API_KEY || '').trim(); }
-function resendFrom() { return (process.env.RESEND_FROM || 'TransformerPath <onboarding@resend.dev>').trim(); }
+function resendFrom() { return (process.env.RESEND_FROM || '').trim(); }
 
 /* Only a same-site page path, optionally with a section anchor. */
 function safeNext(next) {
@@ -30,8 +30,10 @@ function safeNext(next) {
   return v;
 }
 
+/* A real sender is required: Resend's test address only reaches the
+ * account owner, so without RESEND_FROM nothing is switched on. */
 function configured() {
-  return personal.configured() && !!resendKey();
+  return personal.configured() && !!resendKey() && !!resendFrom();
 }
 
 function linkFor(token, next) {

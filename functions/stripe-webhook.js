@@ -21,6 +21,7 @@
  * Payment Links for $199/$599/$1,999, so checkout.session.completed is the
  * primary path; subscription events are handled IF subscriptions are used):
  *   checkout.session.completed   -> create entitlement (ACTIVE)
+ *   checkout.session.async_payment_succeeded -> course access link email
  *   customer.subscription.created -> create (ACTIVE)
  *   customer.subscription.updated -> update status/expiry
  *   customer.subscription.deleted -> CANCELLED
@@ -42,7 +43,30 @@ const flow = require('../lib/verified-flow');
 const paidListings = require('../lib/paid-listings');
 const digitalProducts = require('../lib/digital-products');
 const { listingProduct, companySlugFromReference, componentFromSession, normalizeComponent } = paidListings;
-const { classifyCourse } = require('../lib/course-payment');
+const { classifyCourse, lineItemCourse } = require('../lib/course-payment');
+
+let courseFetchOverride = null;
+/* A completed event carries only the Payment Link id and no line items, so
+ * Engineering Pro and Team links (no stored plink id) and line-item course
+ * prices are classified from the expanded session, as verify-access does. */
+async function classifyCheckoutCourse(session) {
+  const quick = lineItemCourse(session) || classifyCourse(session);
+  if (quick) return quick;
+  const key = (process.env.STRIPE_SECRET_KEY || '').trim();
+  if (!key || !session || !session.id) return null;
+  try {
+    const fetcher = courseFetchOverride || fetch;
+    const res = await fetcher('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(session.id)
+      + '?expand[]=payment_link&expand[]=line_items&expand[]=line_items.data.price.product', {
+      headers: { Authorization: 'Bearer ' + key }
+    });
+    if (!res || !res.ok) return null;
+    const full = await res.json();
+    return lineItemCourse(full) || classifyCourse(full);
+  } catch (e) {
+    return null;
+  }
+}
 
 const PAID_LISTING_PRODUCTS = {
   verified_manufacturer: true,
@@ -326,9 +350,9 @@ async function handle(ev) {
     return respond(200, { received: true, paid_listing: true });
   }
 
-  if (type === 'checkout.session.completed') {
+  if (type === 'checkout.session.completed' || type === 'checkout.session.async_payment_succeeded') {
     const session = ev.data && ev.data.object;
-    const course = session && !paidListingProduct(session) && !digitalProduct(session) ? classifyCourse(session) : null;
+    const course = session && !paidListingProduct(session) && !digitalProduct(session) ? await classifyCheckoutCourse(session) : null;
     if (course) {
       const email = (session.customer_details && session.customer_details.email) || session.customer_email || '';
       let userId = session.metadata && session.metadata.user_id;
@@ -340,27 +364,36 @@ async function handle(ev) {
         const entitlement = flow.courseEntitlement(course, userId);
         entitlement.stripe_customer_id = session.customer || null;
         entitlement.stripe_checkout_session_id = session.id;
-        entitlement.source = 'checkout.session.completed';
+        entitlement.source = type;
         await store.writeEntitlement(entitlement);
       }
+      if (type === 'checkout.session.completed') {
+        await safeLead(store, {
+          email: email,
+          listing_slug: null,
+          product_name: course.product,
+          price_id: null,
+          page_path: 'stripe:checkout.session.completed'
+        });
+      }
+      await store.markProcessed(ev.id, type);
       // Email the buyer a personal access link so a new phone or browser can
-      // be unlocked without the checkout browser. Never fails the webhook.
+      // be unlocked without the checkout browser. Sent after the event is
+      // recorded, so a Stripe retry never sends a second link; a delayed
+      // payment gets its link on async_payment_succeeded. Never fails the
+      // webhook: the buyer can still ask for a link on learn.html.
       if (email && session.payment_status !== 'unpaid') {
         try {
           const sent = await sendAccessLink({ email: email, plan: course.tier, paidAt: session.created });
           if (!sent.sent) console.log('access link not sent', sent.reason);
         } catch (mailErr) { console.warn('access link mail failed'); }
       }
-      await safeLead(store, {
-        email: email,
-        listing_slug: null,
-        product_name: course.product,
-        price_id: null,
-        page_path: 'stripe:checkout.session.completed'
-      });
-      await store.markProcessed(ev.id, type);
       if (!userId) return respond(200, { received: true, stored: false, reason: 'account_required', product: course.product });
       return respond(200, { received: true, entitlement: true, product: course.product });
+    }
+    if (type === 'checkout.session.async_payment_succeeded') {
+      try { await store.markProcessed(ev.id, type); } catch (markErr) { /* not a course */ }
+      return respond(200, { received: true, ignored: type });
     }
   }
 
@@ -474,6 +507,8 @@ async function markProcessed(id, type) {
 }
 
 exports._setPersistenceForTests = function (store) { persistenceOverride = store; };
+exports._setCourseFetchForTests = function (f) { courseFetchOverride = f; };
+exports._handleForTests = function (ev) { return handle(ev); };
 exports._paidListingRow = paidListingRow;
 
 function isoNow() { return new Date().toISOString(); }
