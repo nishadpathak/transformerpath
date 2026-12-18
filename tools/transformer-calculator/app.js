@@ -54,7 +54,7 @@ function voltageDrop(sKva, ukPct, pkKw, x, pf) {
 // Annual energy lost (kWh) and its cost. x is the RMS load fraction over the hours energised.
 function annualLosses(p0Kw, pkKw, x, hours, tariff) {
   const p0 = num(p0Kw), pk = num(pkKw), lf = num(x), h = num(hours), t = num(tariff);
-  if (!(p0 >= 0) || !(pk >= 0) || !(lf >= 0) || !(h > 0)) return null;
+  if (!(p0 >= 0) || !(pk >= 0) || !(lf >= 0) || !(h >= 0)) return null;
   const noLoadKwh = p0 * h, loadKwh = pk * lf * lf * h;
   const kwh = noLoadKwh + loadKwh;
   return { noLoadKwh, loadKwh, kwh, cost: t >= 0 ? kwh * t : NaN };
@@ -110,7 +110,10 @@ if (typeof window !== 'undefined') {
     set('outFault', fmt(r.faultMva, 0) + ' MVA');
     set('outEff', fmt(r.eff * 100, 2) + ' %'); set('outEffRated', fmt(r.effRated * 100, 2) + ' %');
     set('outPeak', fmt(r.peakLoad * 100, 0) + ' % of rating');
-    set('outDrop', Number.isFinite(r.drop) ? fmt(r.drop, 2) + ' %' : 'check uk % and load loss');
+    // Name uk % and load loss only when they are the cause (load loss too high for this uk %).
+    const urPct = num(i.pkKw) / r.sKva * 100;
+    set('outDrop', Number.isFinite(r.drop) ? fmt(r.drop, 2) + ' %'
+      : (r.sKva > 0 && num(i.ukPct) > 0 && urPct > num(i.ukPct) ? 'load loss is too high for this uk %' : 'check the inputs'));
     if (r.losses) {
       set('outKwh', fmt(r.losses.kwh, 0) + ' kWh a year (no-load ' + fmt(r.losses.noLoadKwh, 0) + ', load ' + fmt(r.losses.loadKwh, 0) + ')');
       set('outCost', money(r.losses.cost, i.currency) + ' a year');

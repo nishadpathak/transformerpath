@@ -28,6 +28,8 @@ close(l.cost, 216810, 1e-6);
 assert.strictEqual(c.money(216810, 'AED'), '216,810 UAE dirhams');
 assert.strictEqual(c.money(1000, 'OMR'), '1,000 Omani rials');
 assert.strictEqual(c.money(NaN, 'USD'), 'not stated');
+const zero = c.annualLosses(15, 120, 0.75, 0, 0.3);
+assert.ok(zero && zero.kwh === 0 && zero.cost === 0, 'zero hours energised means zero losses, not missing data');
 // RFQ prefill link uses parameters rfq.html reads.
 assert.strictEqual(c.rfqLink(25000, 132, 33), '/rfq.html?rating=25+MVA&voltage=132%2F33+kV#part-rfq-form');
 assert.strictEqual(c.rfqLink(630, 11, 0.415), '/rfq.html?rating=630+kVA&voltage=11%2F0.415+kV#part-rfq-form');
