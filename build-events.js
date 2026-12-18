@@ -72,6 +72,28 @@ function travelBlock(ev) {
   });
 }
 
+/* The series hub's travel box for its next confirmed edition. Same
+ * eligibility as travelBlock (confirmed, in person, not past, known airport);
+ * links to that edition page's full planner. */
+function hubTravelBlock(ev) {
+  const online = ev.type === 'webinar' || /online/i.test(ev.city || '') || /online/i.test(ev.venue || '');
+  return tpAff.hubTravel({
+    slug: ev.id,
+    name: ev.name || ev.n,
+    city: ev.city,
+    country: ev.country,
+    checkIn: ev.start,
+    checkOut: ev.end,
+    today: TODAY,
+    confirmed: allowsCalendar(ev),
+    online: online,
+    past: isPast(ev),
+    pageHref: '../' + ev.id + '/',
+    prefix: '../../',
+    disclosureHref: '../../affiliate-disclosure.html',
+  });
+}
+
 /* Visitor guide is data, not a hardcoded page list. Absent field → no block. */
 function visitorGuideBlock(ev) {
   const url = ev && typeof ev.languagepath_visit_url === 'string' ? ev.languagepath_visit_url : '';
@@ -353,9 +375,11 @@ Object.keys(groups).forEach((slug) => {
     hubEvent.description = blurb;
   }
   const featured = nxt ? visitorGuideBlock(nxt) : '';
+  const hubTrip = nxt && nxt.id !== slug ? hubTravelBlock(nxt) : '';
   const body = '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../">Home</a> › <a href="../../events.html">Events</a> › ' + esc(seriesName) + '</nav>' +
     '<h1>' + esc(h1) + '</h1>' +
     eventAeo.seriesBlock(seriesName, list, TODAY, nxt ? marketFor(nxt) : {}) +
+    hubTrip +
     featured +
     '<p id="series-cta" data-hub-asof="' + esc(TODAY) + '"><b>' + esc(cta) + '</b></p>';
   const hubCrumbs = [
