@@ -607,7 +607,7 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
     const ageDays = (/^\d{4}-\d{2}-\d{2}$/.test(published) ? (Date.parse(today + 'T00:00:00Z') - Date.parse(published + 'T00:00:00Z')) / 86400000 : 99);
     /* An expired tender is never NEW, however recently it was published. */
     const expired = t.status === 'CLOSED' || isExpiredOpen(t);
-    const isNew = !expired && ageDays >= 0 && ageDays < 7;
+    const isNew = !expired && !isPast(publishedDeadline(t)) && ageDays >= 0 && ageDays < 7;
     const exactDeadline = (t.close_at && !Number.isNaN(Date.parse(t.close_at))) ? t.close_at : (/^\d{4}-\d{2}-\d{2}$/.test(t.deadline || '') ? t.deadline : '');
     return '<div class="t-row" data-scope="' + esc(t.transformer_scope || '') + '" data-category="' + esc(t.category || '') + '" data-product="' + esc(product ? product.slug : '') + '" data-region="' + esc(t.region || '') + '" data-country="' + esc(t.country || '') + '" data-title="' + esc(t.title || '') + '" data-buyer="' + esc(buyer) + '" data-ref="' + esc(ref) + '" data-voltage="' + esc(t.voltage || '') + '" data-rating="' + esc(t.rating || '') + '" data-expired="' + (expired ? '1' : '0') + '" data-deadline="' + esc(exactDeadline) + '"><a class="t-title" href="tenders/' + esc(slugify(t.title)) + '/">' + esc(t.title) + '</a>' +
       '<span class="st ' + (stCls[t.status] || 'st-unknown') + '">' + esc(t.statusLabel) + '</span>' +
