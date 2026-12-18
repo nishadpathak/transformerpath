@@ -97,8 +97,12 @@
     }
     return fb;
   }
+  // Internal means same site: a hash, a root-relative path or a relative
+  // path such as events/x/#tp-travel or ../x/#tp-travel. Only an absolute
+  // or protocol-relative address to another host is a partner link.
   function isInternal(href) {
-    return href.charAt(0) === '#' || (href.charAt(0) === '/' && href.charAt(1) !== '/');
+    if (!/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) return true;
+    try { return new URL(href, location.href).origin === location.origin; } catch (e) { return false; }
   }
   // Point the link at its fallback. An internal page opens in the same tab
   // without affiliate markup; an outbound partner fallback (Kiwi, when there
