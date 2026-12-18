@@ -233,7 +233,7 @@ function suppliersFor(part) {
       country: s.country || '',
       city: s.city || '',
       role: roleLabel(s.role),
-      status: s.verification_status || '',
+      status: /website/i.test(String(s.verification_status || '')) ? 'Listed from supplier website' : 'Listed',
       checked: fmtDate(s.verification_date),
       checkedIso: (String(s.verification_date || '').match(/^\d{4}-\d{2}-\d{2}/) || [''])[0],
       standards: [].concat(s.standards || []).map(function (x) { return typeof x === 'string' ? x : ''; }).join(';').split(/\s*;\s*/).filter(function (x) { return typeof x === 'string' && x.trim(); })
@@ -309,7 +309,7 @@ function partPage(part, list) {
   const rows = list.map(function (s) {
     const name = s.profile ? '<a href="/accessories/' + esc(s.slug) + '/">' + esc(s.name) + '</a>' : esc(s.name);
     const where = [s.city, s.country].filter(Boolean).map(esc).join(', ');
-    const status = esc(s.status || 'Listed') + (s.checked ? '<br><span class="ph-note">Checked ' + esc(s.checked) + '</span>' : '');
+    const status = esc(s.status || 'Listed') + (s.checked ? '<br><span class="ph-note">Reviewed ' + esc(s.checked) + '</span>' : '');
     return '<tr><td><b>' + name + '</b></td><td>' + where + '</td><td>' + esc(s.role) + '</td><td>' + status + '</td>' +
       '<td><a class="btn btn-outline btn-sm" href="' + rfqHref(part, { company: s.name }) + '" data-track="rfq_started" data-track-supplier="' + esc(s.name) + '">Request quote</a></td></tr>';
   }).join('\n');
