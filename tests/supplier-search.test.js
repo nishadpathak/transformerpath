@@ -102,5 +102,8 @@ console.log('supplier-search PASS (' + QUESTIONS.length + ' buyer questions)');
   require('assert').strictEqual(a.kv, 132.5, 'decimal comma kV');
   require('assert').strictEqual(ssD.parse('2,500 kVA 11 kV').mva, 2.5, 'thousands comma kVA');
   require('assert').strictEqual(ssD.parse('31.5 MVA, 132 kV').kv, 132, 'list comma is not a decimal');
+  require('assert').strictEqual(ssD.parse('1.234,5 MVA').mva, 1234.5, 'grouped European decimal');
+  require('assert').strictEqual(ssD.parse('1 600,5 kVA 20 kV').mva, 1.6005, 'space-grouped European decimal');
+  require('assert').strictEqual(ssD.parse('1,250.5 kVA').mva, 1.2505, 'English grouped decimal');
   console.log('supplier search: decimal comma checks PASS');
 }
