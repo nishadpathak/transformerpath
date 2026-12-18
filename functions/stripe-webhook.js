@@ -36,6 +36,7 @@
 const crypto = require('crypto');
 const { isConfigured, client } = require('./lib/supabase-server');
 const { sendPaidReceipts } = require('./lib/paid-receipt');
+const { sendAccessLink } = require('./lib/access-link-mail');
 const { sendKind } = require('./lib/verified-mail');
 const flow = require('../lib/verified-flow');
 const paidListings = require('../lib/paid-listings');
@@ -341,6 +342,14 @@ async function handle(ev) {
         entitlement.stripe_checkout_session_id = session.id;
         entitlement.source = 'checkout.session.completed';
         await store.writeEntitlement(entitlement);
+      }
+      // Email the buyer a personal access link so a new phone or browser can
+      // be unlocked without the checkout browser. Never fails the webhook.
+      if (email && session.payment_status !== 'unpaid') {
+        try {
+          const sent = await sendAccessLink({ email: email, plan: course.tier, paidAt: session.created });
+          if (!sent.sent) console.log('access link not sent', sent.reason);
+        } catch (mailErr) { console.warn('access link mail failed'); }
       }
       await safeLead(store, {
         email: email,

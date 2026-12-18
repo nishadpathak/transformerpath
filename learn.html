@@ -285,8 +285,16 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
       <ul style="margin:0 0 14px 20px;padding:0;line-height:1.7;color:var(--muted)">
         <li><b style="color:var(--text)">Where to sign in:</b> use “Sign in” in the site header (Google sign-in) when it is shown. The first lesson and free modules need no sign-in.</li>
         <li><b style="color:var(--text)">Paid access lives in your paying browser:</b> after checkout, access unlocks automatically in that browser for 12 months. It does not follow you to a phone or a cleared browser by itself, and paid Learn pages are ad-free in a browser where access is active.</li>
-        <li><b style="color:var(--text)">New phone or cleared browser:</b> open your personal access link (sent to your purchase email) on that device and confirm the same email below — or email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a> from your purchase email and ask for a new personal link. Links expire with your paid term and can be revoked and re-issued if forwarded.</li>
+        <li><b style="color:var(--text)">New phone or cleared browser:</b> open your personal access link (emailed to your purchase email) on that device and confirm the same email below. No link? Ask for a new one here; it goes only to the email you paid with. Links expire with your paid term and can be revoked and re-issued if forwarded.</li>
+        <li><b style="color:var(--text)">Back to your lesson:</b> if a lesson on this device asked you to unlock, you return to that lesson once access is unlocked here.</li>
       </ul>
+      <form id="tp-access-resend" autocomplete="on" style="margin:0 0 18px">
+        <label style="display:block;font-size:.85rem;font-weight:700;margin:0 0 10px">No link? Email me my access link
+          <input type="email" name="email" required autocomplete="email" placeholder="The email you paid with" style="display:block;width:100%;max-width:420px;margin-top:4px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+        </label>
+        <button type="submit" class="btn btn-outline" style="cursor:pointer">Email me my access link</button>
+        <p id="tp-access-resend-status" role="status" style="color:var(--muted);margin:10px 0 0"></p>
+      </form>
       <form id="tp-access-form" autocomplete="off">
         <label style="display:block;font-size:.85rem;font-weight:700;margin:0 0 10px">Purchase email
           <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" style="display:block;width:100%;max-width:420px;margin-top:4px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
