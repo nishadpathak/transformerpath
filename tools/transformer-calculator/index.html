@@ -55,6 +55,16 @@
 <li><strong>Voltage drop:</strong> the IEC 60076-8 approximation <code>x·(ur·cos φ + ux·sin φ) + x²·(ux·cos φ − ur·sin φ)² / 200</code>, with <code>ur = Pₖ / S × 100</code> and <code>ux = √(uk² − ur²)</code>.</li>
 <li><strong>Yearly losses:</strong> <code>P₀ × hours + Pₖ × x² × hours</code>. Use the RMS load for x if the load varies through the day.</li>
 </ul><p>These are first-pass estimates for planning and for checking a quote. They are not a design check, a protection study or engineering sign-off.</p></section>
+<section class="card faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked</h2>
+<h3>How do you calculate the rated current of a three-phase transformer?</h3>
+<p>Divide the rated power by the square root of 3 times the rated line-to-line voltage of that winding: I = S / (√3 × U). A 25 MVA transformer has 25,000,000 / (1.732 × 33,000) ≈ 437 A on a 33 kV winding and about 109 A on a 132 kV winding. For a single-phase transformer, I = S / U.</p>
+<h3>How do you estimate transformer short-circuit current from the impedance uk %?</h3>
+<p>Divide the rated current by uk as a fraction: Isc = Ir / (uk / 100). A 437 A winding with uk = 10 % gives about 4.4 kA, and the through-fault level is S / (uk / 100) = 250 MVA. This assumes an infinite source; the real network's impedance lowers the current, so treat it as an upper bound for a first check.</p>
+<h3>How do you calculate transformer efficiency at part load?</h3>
+<p>Efficiency = output / (output + P0 + x² × Pk), where output = x × S × power factor, P0 is the no-load loss, Pk the load loss at rated current and x the load as a fraction of rating. Efficiency peaks where the load loss equals the no-load loss, at x = √(P0 / Pk).</p>
+<h3>How much energy do transformer losses waste in a year?</h3>
+<p>No-load loss runs whenever the transformer is energised: P0 × hours. Load loss scales with the square of load: Pk × x² × hours, where x is the RMS load fraction. Multiply the total kWh by your energy price to get the yearly cost, in the currency of that price.</p>
+</section>
 <section class="card"><h2>Next steps</h2><ul>
 <li><a href="/tools/quote-equalizer/">Quote Equalizer</a>: compare quotes on price plus capitalised losses.</li>
 <li><a href="/tools/rfq-readiness/">RFQ readiness checker</a>: see what your inquiry still leaves out.</li>

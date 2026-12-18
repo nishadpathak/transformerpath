@@ -44,3 +44,8 @@ assert.ok(fs.readFileSync('tools.html', 'utf8').includes('/tools/transformer-cal
 assert.ok(fs.readFileSync('sitemap-core.xml', 'utf8').includes('/tools/transformer-calculator/'));
 assert.ok(fs.readFileSync('ai-lab/index.html', 'utf8').includes('/tools/transformer-calculator/'));
 console.log('transformer-calculator PASS');
+// The SEO pass keeps a FAQ answer only when it is visible on the page.
+const seo = require('../lib/seo-html.js');
+assert.strictEqual(seo.visibleSourceFaq(html).length, 4, 'all four FAQ answers survive the SEO pass');
+assert.ok(JSON.parse(fs.readFileSync('data/sitemap-content-dates.json', 'utf8')).pages['tools/transformer-calculator/index.html'], 'shallow-build sitemap date');
+console.log('transformer-calculator seo PASS');
