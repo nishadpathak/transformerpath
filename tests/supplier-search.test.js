@@ -93,3 +93,14 @@ const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\
 assert(ld['@graph'].some((n) => n['@type'] === 'FAQPage'));
 
 console.log('supplier-search PASS (' + QUESTIONS.length + ' buyer questions)');
+
+// European decimal commas are read as decimals, thousands commas still drop.
+{
+  const ssD = require('../lib/supplier-search');
+  const a = ssD.parse('31,5 MVA 132,5 kV');
+  require('assert').strictEqual(a.mva, 31.5, 'decimal comma MVA');
+  require('assert').strictEqual(a.kv, 132.5, 'decimal comma kV');
+  require('assert').strictEqual(ssD.parse('2,500 kVA 11 kV').mva, 2.5, 'thousands comma kVA');
+  require('assert').strictEqual(ssD.parse('31.5 MVA, 132 kV').kv, 132, 'list comma is not a decimal');
+  console.log('supplier search: decimal comma checks PASS');
+}

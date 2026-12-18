@@ -9,12 +9,13 @@
       "owner": "National Grid Electricity Transmission",
       "kind": "Grid substation next to a planned AI data centre",
       "campus_mw": { "planned": null, "built": null, "note": "Substation planned for up to 3,200 MW (3.2 GW) of capacity; no data-centre load stated.", "source": "https://datacenterdynamics.com/en/news/national-grid-buys-land-in-teesside-uk-for-32gw-substation-to-power-ai-data-center" },
-      "transformer": { "mva": 1440, "units": null, "label": "first-stage substation capacity, due online by the end of 2029", "source": "https://www.constructionenquirer.com/?p=512749" },
+      "transformer": { "mva": null, "units": null, "label": null, "source": null },
+      "substation": { "mva": 1440, "label": "1,440 MVA of first-stage substation capacity, due online by the end of 2029 (substation capacity, not a transformer rating)", "source": "https://www.constructionenquirer.com/?p=512749" },
       "stages": [
         { "stage": "grid_connection_confirmed", "date": "2026-11-02", "note": "National Grid agreed to buy 73 acres at Dorman Point from Teesworks for the substation; Balfour Beatty named as contractor.", "source": "https://datacenterdynamics.com/en/news/national-grid-buys-land-in-teesside-uk-for-32gw-substation-to-power-ai-data-center", "source_label": "DatacenterDynamics, 2 Nov 2026" }
       ],
       "watch": "buying_soon",
-      "call": "Moved up. The first 1,440 MVA is due by the end of 2029, so we expect transformer buying around 2027. That timing is our estimate; no tender is published yet.",
+      "call": "Moved up. The first stage of the substation is due by the end of 2029, so we expect transformer buying around 2027. That timing is our estimate; no source states the transformer ratings and no tender is published yet.",
       "intel_url": "/intel.html"
     },
     {

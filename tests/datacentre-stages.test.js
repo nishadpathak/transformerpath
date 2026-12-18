@@ -57,3 +57,20 @@ assert.ok(/TransformerPath Team/.test(html), 'credited to the TransformerPath Te
 const committed = fs.readFileSync(path.join(ROOT, 'data-centre-stages/index.html'), 'utf8');
 assert.strictEqual(committed, html, 'data-centre-stages/index.html is out of date');
 console.log('datacentre-stages: PASS', JSON.stringify(D.summary(data)));
+
+// Substation capacity is never shown as a transformer rating, and a stage
+// skipped by the sources is not called unreached once a later stage is reported.
+{
+  const dsT = require('../lib/datacentre-stages');
+  const dataT = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data/datacentre-stages.json'), 'utf8'));
+  const tees = dataT.records.find((r) => r.id === 'teesside-node-a');
+  require('assert').strictEqual(tees.transformer.mva, null, 'Teesside transformer MVA is not stated by a source');
+  require('assert').strictEqual(tees.substation.mva, 1440, 'Teesside substation capacity kept apart');
+  const htmlT = dsT.render(dataT);
+  require('assert').ok(/Substation capacity<\/dt>/.test(htmlT), 'substation capacity has its own row');
+  require('assert').ok(/No source found for this stage/.test(htmlT), 'earlier unreported stages are not called unreached');
+  const bad = JSON.parse(JSON.stringify(dataT));
+  bad.records[0].transformer = { mva: 1440, units: null, label: 'x', source: 'https://example.com/' };
+  require('assert').ok(dsT.validate(bad).some((e) => /copies substation capacity/.test(e)), 'transformer MVA copying substation capacity is refused');
+  console.log('datacentre stages: substation and skipped-stage checks PASS');
+}
