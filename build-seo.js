@@ -203,7 +203,7 @@ function directoryCoverageHtml(label, names, slugs) {
   const stats = [['Listed', names.length], ['Official site', withSite], ['Capability profile', withCapability], ['Facility record', withFactory], ['Avg. coverage', avg == null ? '—' : avg + '%']];
   return '<section class="mk-brief" aria-label="' + esc(label) + ' directory coverage">' +
     '<div class="mk-brief-head"><div><span class="mk-kicker">Buyer brief</span><h2>What this directory can tell you</h2></div><a class="btn btn-outline btn-sm" href="/directory.html">Open full sourcing directory →</a></div>' +
-    '<div class="mk-stats">' + stats.map(function (s) { return '<div><strong>' + esc(s[1]) + '</strong><span>' + esc(s[0]) + '</span></div>'; }).join('') + '</div>' +
+    '<div class="mk-stats">' + stats.map(function (s) { return '<div data-stat="directory-coverage"><strong>' + esc(s[1]) + '</strong><span>' + esc(s[0]) + '</span></div>'; }).join('') + '</div>' +
     '<p class="mk-brief-copy">Use the rows below to build a first-pass shortlist. Capability and facility fields are shown only when present in the research record; a blank field is a prompt to verify directly with the supplier before procurement.</p>' +
     '<div class="mk-checklist"><span>Before requesting a quote:</span> voltage class · MVA or kVA · transformer type · cooling · applicable IEC/IEEE standard · FAT and test-bay requirements · delivery location</div>' +
     '</section>';
