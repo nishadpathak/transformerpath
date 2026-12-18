@@ -6,7 +6,9 @@ const fs = require('fs');
 const assert = require('assert');
 const tendersAeo = require('../lib/tenders-aeo');
 
-const hub = fs.readFileSync('tenders.html', 'utf8');
+/* Build regenerates source tenders.html (wiping the stamped block);
+ * dist/ is re-stamped by build-seo-pass, so prefer it when present. */
+const hub = fs.readFileSync(fs.existsSync('dist/tenders.html') ? 'dist/tenders.html' : 'tenders.html', 'utf8');
 assert(hub.includes('data-tenders-aeo'), 'hub AEO block present');
 assert.strictEqual((hub.match(/tenders-aeo:start/g) || []).length, 1, 'single AEO block');
 

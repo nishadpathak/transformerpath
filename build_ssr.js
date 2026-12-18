@@ -321,8 +321,11 @@ function renderEvents(html) {
 
   html = inject(html, '<div id="grid">', 'events-grid', cards);
   html = inject(html, '<div id="upNext" class="up-next" aria-label="Upcoming events">', 'events-upnext', upNext);
-  const depthConfirmed = EVENTS.filter((ev) => ev.date_status === 'CONFIRMED' && ev.source_url && ev.source_checked_at && ev.end && ev.end >= TODAY).length;
-  const depthProjected = EVENTS.filter((ev) => ev.date_status === 'PROJECTED' && (!ev.end || ev.end >= TODAY)).length;
+  /* Split counts must be subsets of the visible upcoming list: a confirmed/
+     projected record excluded from discovery (cancelled, rejected, no end
+     date) must not make confirmed+projected exceed "Showing N". */
+  const depthConfirmed = list.filter((ev) => ev.date_status === 'CONFIRMED' && ev.source_url && ev.source_checked_at).length;
+  const depthProjected = list.filter((ev) => ev.date_status === 'PROJECTED').length;
   const depthCountries = new Set(EVENTS.filter((ev) => {
     if (ev.research_status === 'REJECTED_NO_EVIDENCE' || ev.date_status === 'CANCELLED') return false;
     if (!isDiscoverable(resolveStatus(ev, { today: TODAY }))) return false;
