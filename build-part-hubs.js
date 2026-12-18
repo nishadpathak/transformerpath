@@ -278,6 +278,28 @@ const CSS = '<style>' +
   '.ph-faq details{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0}' +
   '.ph-faq summary{cursor:pointer;font-weight:700;color:var(--ink)}' +
   '.ph-faq details div{margin-top:8px;line-height:1.55}' +
+  /* Polish: hero panel, stat strip, hover states, zebra rows, quote steps,
+   * and supplier rows that stack as cards on phones. */
+  '.ph-hero{border:1px solid var(--border);border-radius:14px;padding:26px 26px 20px;margin:6px 0 10px;background:linear-gradient(135deg,rgba(245,166,35,.10),rgba(245,166,35,0) 60%),var(--card)}' +
+  '.ph-eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}' +
+  '.ph-stats{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px;padding:0;list-style:none}' +
+  '.ph-stats li{flex:1 1 140px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--card)}' +
+  '.ph-stats b{display:block;font-size:1.35rem;color:var(--ink);line-height:1.2}' +
+  '.ph-stats span{font-size:.78rem;color:var(--muted)}' +
+  '.ph-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none;counter-reset:phs}' +
+  '.ph-steps li{border:1px solid var(--border);border-radius:10px;padding:12px 14px 12px 46px;position:relative;line-height:1.5;font-size:.92rem;background:var(--card)}' +
+  '.ph-steps li:before{counter-increment:phs;content:counter(phs);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--amber);color:#0b1220;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}' +
+  '.ph-card{transition:border-color .15s,transform .15s,box-shadow .15s;background:var(--card);position:relative;padding-right:34px}' +
+  '.ph-card:after{content:"\\2192";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700}' +
+  '.ph-card:hover,.ph-card:focus-visible{border-color:var(--amber);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.12)}' +
+  '.ph-tbl tbody tr:nth-child(even){background:rgba(127,127,127,.05)}' +
+  '.ph-tbl tbody tr:hover{background:rgba(245,166,35,.07)}' +
+  '.ph-tbl td:last-child{white-space:nowrap;text-align:right}' +
+  '.ph-faq details[open]{border-color:var(--amber)}' +
+  '@media (max-width:640px){.ph-wrap{padding-top:24px}.ph-wrap h1{font-size:1.55rem}.ph-hero{padding:18px 16px 14px}' +
+  '.ph-tbl thead{display:none}.ph-tbl,.ph-tbl tbody,.ph-tbl tr,.ph-tbl td{display:block;width:100%}' +
+  '.ph-tbl tr{border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin:0 0 10px;background:var(--card)}' +
+  '.ph-tbl td{border:0;padding:3px 0}.ph-tbl td:last-child{text-align:left;padding-top:8px}}' +
   '</style>';
 
 function page(opts) {
@@ -325,13 +347,21 @@ function partPage(part, list) {
 
   const body =
     '<nav class="ph-note" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/parts/">Transformer parts</a> › ' + esc(part.plural) + '</nav>\n' +
+    '<section class="ph-hero"><span class="ph-eyebrow">Transformer parts</span>\n' +
     '<h1>' + esc(part.plural) + ' suppliers</h1>\n' +
     '<p class="ph-lead">' + esc(part.intro) + '</p>\n' +
-    '<p class="ph-note">' + list.length + ' supplier' + (list.length === 1 ? '' : 's') + ' listed in ' + countries.length +
-    ' countr' + (countries.length === 1 ? 'y' : 'ies') + '. A listing is not a product approval, and no price or stock is checked here.</p>\n' +
+    '<ul class="ph-stats"><li><b>' + list.length + '</b><span>listed supplier' + (list.length === 1 ? '' : 's') + '</span></li>' +
+    '<li><b>' + countries.length + '</b><span>countr' + (countries.length === 1 ? 'y' : 'ies') + '</span></li>' +
+    (standards.length ? '<li><b>' + standards.length + '</b><span>standard' + (standards.length === 1 ? '' : 's') + ' cited</span></li>' : '') +
+    '<li><b>Free</b><span>quote request</span></li></ul>\n' +
+    '<p class="ph-note">A listing is not a product approval, and no price or stock is checked here.</p>\n' +
     '<div class="ph-cta"><a class="btn btn-amber" href="' + rfqHref(part, { suppliers: top }) + '" data-track="rfq_part_hub" data-track-category="' + esc(part.slug) + '">Request quotes for ' + esc(lowerPart(part.plural)) + '</a>' +
     '<a class="btn btn-outline btn-sm" href="' + knowledgeHref + '">How it works</a>' +
-    '<a class="btn btn-outline btn-sm" href="/list-company.html" data-track="supplier_join">Supply this part? List free</a></div>\n' +
+    '<a class="btn btn-outline btn-sm" href="/list-company.html" data-track="supplier_join">Supply this part? List free</a></div></section>\n' +
+    '<h2>How a quote request works</h2>\n<ol class="ph-steps">' +
+    '<li>Tell us the part, rating, quantity and delivery place. The form starts with ' + esc(lowerPart(part.plural)) + ' filled in.</li>' +
+    '<li>TransformerPath reviews the request. Your contact details are never published.</li>' +
+    '<li>With your consent, it may be passed to up to 5 matched suppliers. A reply is not guaranteed.</li></ol>\n' +
     '<h2>What to put in your RFQ</h2>\n<ul>' + part.rfq.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>\n' +
     (standards.length ? '<p class="ph-note">Standards cited by the listed suppliers: ' + standards.map(function (x) { return '<span class="ph-pill">' + esc(x) + '</span>'; }).join(' ') + '</p>\n' : '') +
     '<h2>Listed ' + esc(lowerPart(part.plural)) + ' suppliers (' + list.length + ')</h2>\n' +
@@ -366,8 +396,11 @@ function indexPage(built) {
   }).join('\n');
   const body =
     '<nav class="ph-note" aria-label="Breadcrumb"><a href="/">Home</a> › Transformer parts</nav>\n' +
+    '<section class="ph-hero"><span class="ph-eyebrow">Parts and quotes</span>\n' +
     '<h1>Transformer parts and accessories suppliers</h1>\n' +
-    '<p class="ph-lead">Pick a part to see who supplies it, what to put in your request, and a free quote request that goes to TransformerPath for review. ' + built.length + ' part types, ' + total + ' supplier listings.</p>\n' +
+    '<p class="ph-lead">Pick a part to see who supplies it, what to put in your request, and a free quote request that goes to TransformerPath for review.</p>\n' +
+    '<ul class="ph-stats"><li><b>' + built.length + '</b><span>part types</span></li><li><b>' + total + '</b><span>supplier listings</span></li><li><b>Free</b><span>quote request</span></li></ul>\n' +
+    '<div class="ph-cta"><a class="btn btn-amber" href="/rfq.html" data-track="rfq_parts_index">Request a quote</a><a class="btn btn-outline btn-sm" href="/find-a-part.html">Find a part by specification</a></div></section>\n' +
     '<div class="ph-grid">' + cards + '</div>\n' +
     '<h2>Larger components and materials</h2>\n<p>' +
     ['bushings', 'oltc', 'radiators', 'protection-monitoring'].map(function (s) {
