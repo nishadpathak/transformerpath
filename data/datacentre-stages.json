@@ -1,0 +1,162 @@
+{
+  "_comment": "Data-centre power projects tracked by stage. Each stage carries its own date and source link; the date is the date of the source that shows the stage. campus_mw is the data-centre (or plant) load in megawatts and is kept apart from transformer MVA, which is filled only where a source states it. already_bought marks records whose transformer equipment is already bought: basis 'stated' when the source says so, 'inferred' when it follows from a financial close or finished construction. Energised records leave the active list. A record with no dated stage is held back. Checked by the TransformerPath Team.",
+  "checked": "2026-12-18",
+  "records": [
+    {
+      "id": "teesside-node-a",
+      "name": "National Grid Teesside Node A substation at Teesworks",
+      "country": "United Kingdom",
+      "owner": "National Grid Electricity Transmission",
+      "kind": "Grid substation next to a planned AI data centre",
+      "campus_mw": { "planned": null, "built": null, "note": "Substation planned for up to 3,200 MW (3.2 GW) of capacity; no data-centre load stated.", "source": "https://datacenterdynamics.com/en/news/national-grid-buys-land-in-teesside-uk-for-32gw-substation-to-power-ai-data-center" },
+      "transformer": { "mva": 1440, "units": null, "label": "first-stage substation capacity, due online by the end of 2029", "source": "https://www.constructionenquirer.com/?p=512749" },
+      "stages": [
+        { "stage": "grid_connection_confirmed", "date": "2026-11-02", "note": "National Grid agreed to buy 73 acres at Dorman Point from Teesworks for the substation; Balfour Beatty named as contractor.", "source": "https://datacenterdynamics.com/en/news/national-grid-buys-land-in-teesside-uk-for-32gw-substation-to-power-ai-data-center", "source_label": "DatacenterDynamics, 2 Nov 2026" }
+      ],
+      "watch": "buying_soon",
+      "call": "Moved up. The first 1,440 MVA is due by the end of 2029, so we expect transformer buying around 2027. That timing is our estimate; no tender is published yet.",
+      "intel_url": "/intel.html"
+    },
+    {
+      "id": "uae-us-ai-campus",
+      "name": "UAE–US AI Campus, Abu Dhabi (G42 and partners)",
+      "country": "United Arab Emirates",
+      "owner": "G42; Khazna Data Centres builds the first phase",
+      "kind": "AI data-centre campus",
+      "campus_mw": { "planned": 5000, "built": 200, "note": "5,000 MW (5 GW) planned; the first 200 MW is built and entering commissioning.", "source": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/" },
+      "transformer": { "mva": null, "units": null, "label": null, "source": null },
+      "stages": [
+        { "stage": "announced", "phase": "Whole campus", "date": "2025-05-15", "note": "5 GW campus unveiled; ground broken on the 1 GW first phase.", "source": "https://www.commerce.gov/news/press-releases/2025/05/uae-and-us-presidents-attend-unveiling-phase-1-new-5gw-ai-campus-abu", "source_label": "US Department of Commerce, 15 May 2025" },
+        { "stage": "awarded", "phase": "Phase 1 (first 200 MW)", "date": "2026-12-08", "note": "Two buildings finished for the first 200 MW, now entering commissioning; the next phase is being mobilised.", "source": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/", "source_label": "The National, 8 Dec 2026" }
+      ],
+      "already_bought": { "basis": "inferred", "scope": "Phase 1 (first 200 MW)", "note": "Buildings for the first 200 MW are finished and commissioning, so their transformers are already bought. The source names no supplier." },
+      "watch": "watch",
+      "call": "Phase 1 equipment is already bought. Watch the later phases toward 5 GW.",
+      "intel_url": "/projects/5-gw-ai-data-center-campus-g42-us-hyperscalers/"
+    },
+    {
+      "id": "al-dhafra-gas-plant",
+      "name": "TAQA and EWEC Al Dhafra 1 GW gas-fired power plant",
+      "country": "United Arab Emirates",
+      "owner": "TAQA (builds, owns and operates); EWEC buys the power",
+      "kind": "Power plant supplying UAE data-centre projects (not a data-centre campus)",
+      "campus_mw": { "planned": null, "built": null, "note": "1,000 MW (1 GW) of generation, not data-centre load.", "source": "https://www.thenationalnews.com/business/energy/2025/12/30/taqa-and-ewec-complete-980-million-al-dhafra-power-plant-deal" },
+      "transformer": { "mva": null, "units": null, "label": null, "source": null },
+      "stages": [
+        { "stage": "awarded", "date": "2025-12-30", "note": "Financial close reached at UAE dirhams 3.6 billion (US dollars 980 million); construction already under way under a 24-year power purchase agreement.", "source": "https://www.thenationalnews.com/business/energy/2025/12/30/taqa-and-ewec-complete-980-million-al-dhafra-power-plant-deal", "source_label": "The National, 30 Dec 2025" }
+      ],
+      "already_bought": { "basis": "inferred", "scope": "Plant", "note": "Financial close is done and construction is under way, so the plant's own transformers are treated as ordered. The source names no supplier." },
+      "watch": "equipment_bought",
+      "call": "Already bought. Only the grid connection works remain to watch, and the source does not describe them.",
+      "intel_url": "/intel.html"
+    },
+    {
+      "id": "datagrid-makarewa",
+      "name": "Datagrid Makarewa AI data centre and Transpower substation, Southland",
+      "country": "New Zealand",
+      "owner": "Datagrid; Transpower builds and owns the substation",
+      "kind": "AI data-centre campus with new 220/33 kV grid substation",
+      "campus_mw": { "planned": 300, "built": null, "note": "300 MW IT load, up to 350 MW maximum demand.", "source": "https://www.datagrid.nz/pr1-rc/datagrid-signs-agreement-with-transpower-to-deliver-grid-connection-for-its-300mw-clean-ai-data-centre-in-southland" },
+      "transformer": { "mva": 120, "units": 4, "label": "4 × 120 MVA transformers, 220/33 kV; first commissioning late 2027", "source": "https://www.datagrid.nz/pr1-rc/datagrid-signs-agreement-with-transpower-to-deliver-grid-connection-for-its-300mw-clean-ai-data-centre-in-southland" },
+      "stages": [
+        { "stage": "awarded", "date": "2026-07", "note": "Datagrid paid in full for the major equipment, including the four transformers, under a July 2026 pre-purchase agreement.", "source": "https://www.datagrid.nz/pr1-rc/datagrid-signs-agreement-with-transpower-to-deliver-grid-connection-for-its-300mw-clean-ai-data-centre-in-southland", "source_label": "Datagrid release, 9 Dec 2026" },
+        { "stage": "grid_connection_confirmed", "date": "2026-12-09", "note": "Transpower development agreement signed for the Makarewa substation; construction due to start early 2027, full completion by 2028.", "source": "https://www.datagrid.nz/pr1-rc/datagrid-signs-agreement-with-transpower-to-deliver-grid-connection-for-its-300mw-clean-ai-data-centre-in-southland", "source_label": "Datagrid release, 9 Dec 2026" }
+      ],
+      "already_bought": { "basis": "stated", "scope": "Four 120 MVA transformers", "note": "Datagrid says it has already paid in full for the four transformers. The release does not name the maker." },
+      "watch": "equipment_bought",
+      "call": "Already bought. No transformer order is left to win on this substation.",
+      "intel_url": "/intel.html"
+    },
+    {
+      "id": "pif-google-ai-hub",
+      "name": "PIF and Google Cloud AI hub, Dammam",
+      "country": "Saudi Arabia",
+      "owner": "PIF and Google Cloud, launched with Humain",
+      "kind": "AI hub expanding the Google Cloud region in Dammam",
+      "campus_mw": { "planned": null, "built": null, "note": "US dollars 10 billion joint investment; no megawatt figure published.", "source": "https://www.googlecloudpresscorner.com/2025-05-13-Google-Cloud-and-PIF-Advance-AI-Hub-in-Saudi-Arabia" },
+      "transformer": { "mva": null, "units": null, "label": null, "source": null },
+      "stages": [
+        { "stage": "announced", "date": "2025-05-13", "note": "Partnership advanced to build and operate an AI hub in Saudi Arabia.", "source": "https://www.googlecloudpresscorner.com/2025-05-13-Google-Cloud-and-PIF-Advance-AI-Hub-in-Saudi-Arabia", "source_label": "Google Cloud, 13 May 2025" }
+      ],
+      "watch": "watch",
+      "call": "Announced only. Watch for a grid connection or a substation tender.",
+      "intel_url": "/projects/pif-google-cloud-ai-hub-saudi-data-centers/"
+    },
+    {
+      "id": "hokkaido-ishikari-tomakomai",
+      "name": "Hokkaido Electric Power Network substations at Ishikari and Tomakomai",
+      "country": "Japan",
+      "owner": "Hokkaido Electric Power Network",
+      "kind": "New utility substations for data-centre demand",
+      "campus_mw": { "planned": null, "built": null, "note": "No data-centre load stated in the visible article.", "source": "https://www.hokkaido-np.co.jp/article/1294554/" },
+      "transformer": { "mva": null, "units": null, "label": null, "source": null },
+      "stages": [
+        { "stage": "grid_connection_confirmed", "date": "2026-03-30", "note": "The utility's 2026 supply plan starts construction of the Higashi-Ishikari and Rinku Tomakomai substations for data-centre demand.", "source": "https://www.hokkaido-np.co.jp/article/1294554/", "source_label": "Hokkaido Shimbun, 30 Mar 2026 (Japanese)" }
+      ],
+      "watch": "watch",
+      "call": "Grid connection confirmed. Watch for the substation equipment tenders.",
+      "intel_url": "/intel.html"
+    },
+    {
+      "id": "entergy-richland-parish",
+      "name": "Entergy Louisiana Smalling substation for Meta's Richland Parish campus",
+      "country": "United States",
+      "owner": "Entergy Louisiana",
+      "kind": "Utility substation and 500 kV line for a data-centre campus",
+      "campus_mw": { "planned": 2000, "built": null, "note": "2,000 MW (2 GW) campus planned.", "source": "https://www.datacenterdynamics.com/en/news/entergy-to-build-12bn-500kv-transmission-line-to-serve-meta-mega-data-center-in-louisiana/" },
+      "transformer": { "mva": null, "units": null, "label": null, "source": null },
+      "stages": [
+        { "stage": "grid_connection_confirmed", "date": "2025-06-27", "note": "Ground broken on the Smalling substation to serve Meta's data centre; a 500 kV line followed in August 2025.", "source": "https://www.entergy.com/news/entergy-louisiana-breaks-ground-on-key-substation-to-power-data-center-in-richland-parish", "source_label": "Entergy, 27 Jun 2025" }
+      ],
+      "watch": "watch",
+      "call": "Grid connection confirmed and building. Transformer buying for the first substation is probably done; watch the further substations.",
+      "intel_url": "/projects/entergy-louisiana-richland-parish-substation-meta-data-center/"
+    },
+    {
+      "id": "aep-ohio-lyka",
+      "name": "AEP Ohio Lyka substation, Allen County",
+      "country": "United States",
+      "owner": "AEP Ohio",
+      "kind": "Substation on a customer site believed to be linked to Google",
+      "campus_mw": { "planned": null, "built": null, "note": "No load stated.", "source": "https://transformer-technology.com/aep-ohio-plans-new-substation-on-google-site-to-support-data-centre-power-demand/" },
+      "transformer": { "mva": null, "units": null, "label": null, "source": null },
+      "stages": [
+        { "stage": "announced", "date": "2026-04-22", "note": "AEP Ohio plans the Lyka substation in Sugar Creek Township, Allen County, with about four miles of 345 kV line; construction expected fall 2027 to fall 2028, pending approvals.", "source": "https://transformer-technology.com/aep-ohio-plans-new-substation-on-google-site-to-support-data-centre-power-demand/", "source_label": "Transformer Technology, 22 Apr 2026" }
+      ],
+      "correction": "Corrected on 18 Dec 2026: this record was listed as “New Albany”, but its source is about the Lyka substation in Allen County.",
+      "watch": "watch",
+      "call": "Announced. Watch for regulatory approval and a substation tender before fall 2027.",
+      "intel_url": "/projects/aep-ohio-lyka-substation-allen-county-google-linked-site/"
+    },
+    {
+      "id": "comed-franklin-park",
+      "name": "ComEd Franklin Park substation for Digital Realty",
+      "country": "United States",
+      "owner": "ComEd",
+      "kind": "Utility substation on a data-centre campus",
+      "campus_mw": { "planned": null, "built": null, "note": "No load stated.", "source": "https://businesswire.com/news/home/20221107005870/en/ComEd-and-Digital-Realty-Cut-Ribbon-on-New-Substation-Serving-Franklin-Park-Data-Center-Campus/" },
+      "transformer": { "mva": null, "units": null, "label": null, "source": null },
+      "stages": [
+        { "stage": "energised", "date": "2022-11-07", "note": "Ribbon cut and the substation commissioned on Digital Realty's campus.", "source": "https://businesswire.com/news/home/20221107005870/en/ComEd-and-Digital-Realty-Cut-Ribbon-on-New-Substation-Serving-Franklin-Park-Data-Center-Campus/", "source_label": "Business Wire, 7 Nov 2022" }
+      ],
+      "watch": "energised",
+      "call": "Energised in 2022. Removed from the active list.",
+      "intel_url": "/projects/comed-franklin-park-data-center-substation-digital-realty/"
+    },
+    {
+      "id": "tnb-jelutong",
+      "name": "TNB Jelutong 275 kV switching station, Johor",
+      "country": "Malaysia",
+      "owner": "Tenaga Nasional (TNB)",
+      "kind": "275 kV GIS switching station with a bulk supply connection to a data centre",
+      "campus_mw": { "planned": null, "built": null, "note": "No load stated.", "source": "https://www.thestar.com.my/business/business-news/2025/12/17/jati-tinggi-idiqa-jv-to-undertake-rm11717mil-tnb-job" },
+      "transformer": { "mva": null, "units": null, "label": null, "source": null },
+      "stages": [
+        { "stage": "awarded", "date": "2025-12-16", "note": "Awarded to the Jati Tinggi–Idiqa joint venture for Malaysian ringgit 117.17 million, 730 days to complete. The scope names no transformers.", "source": "https://www.thestar.com.my/business/business-news/2025/12/17/jati-tinggi-idiqa-jv-to-undertake-rm11717mil-tnb-job", "source_label": "The Star, 17 Dec 2025" }
+      ],
+      "watch": "watch",
+      "call": "Awarded. The scope names no transformers, so we do not count it as transformer demand.",
+      "intel_url": "/projects/tnb-jelutong-switching-station-johor-data-centre-driven/"
+    }
+  ]
+}

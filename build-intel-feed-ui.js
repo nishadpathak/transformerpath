@@ -289,6 +289,7 @@ function fromCurated(it, desk, regionKey, regionLabel, defaultCls) {
   };
   if (it.evidence_grade) post.evidenceGrade = it.evidence_grade;
   if (it.evidence_note) post.evidenceNote = it.evidence_note;
+  if (it.already_bought) post.alreadyBought = true;
   if (it.equipment_scope) post.equipment_scope = it.equipment_scope;
   if (it.transformer_scope_confirmed != null) post.transformer_scope_confirmed = it.transformer_scope_confirmed;
   pushPost(post, it);

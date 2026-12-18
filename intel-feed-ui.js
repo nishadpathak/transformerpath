@@ -83,6 +83,7 @@
       ? '<p class="intel-evidence-note" style="font-size:.76rem;color:#f0c14a;margin:6px 0 0">' + esc(p.evidenceNote) + '</p>'
       : '';
     var prov = (window.TPProvenance && p.provenance) ? TPProvenance.intelBadge(p) : '';
+    var bought = p.alreadyBought ? '<span class="cls-badge cls-bought" title="The transformers for this project are already bought, so there is no order left to win here.">ALREADY BOUGHT</span>' : '';
     var age = ageBadgeHtml(p.ageTier, p.isActive, p.historicalReference);
     var relevance = p.currentRelevance ? '<div class="intel-relevance" style="font-size:.76rem;color:var(--muted);margin-top:6px;padding-top:4px;border-top:1px dashed var(--border)"><b>Current Relevance:</b> ' + esc(p.currentRelevance) + '</div>' : '';
 
@@ -96,7 +97,7 @@
       evidenceNote +
       (p.buyer ? '<p class="intel-buyer">Who buys: ' + esc(p.buyer) + '</p>' : '') +
       relevance +
-      '<div class="intel-meta">' + [cls, evidence, scopeBadge, prov].filter(Boolean).join(' ') +
+      '<div class="intel-meta">' + [cls, evidence, bought, scopeBadge, prov].filter(Boolean).join(' ') +
       '<span class="intel-region">' + esc(p.region) + '</span>' +
       (p.value ? '<span class="val">' + esc(p.value) + '</span>' : '') +
       '<span class="src">' + esc(p.sourceName || p.src) + '</span></div>' +
