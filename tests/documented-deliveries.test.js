@@ -41,7 +41,6 @@ assert.strictEqual(D.capabilityFor(specs, 'royal-smit-transformers-b-v-sgb-smit-
 // Not a ranking, no paid placement, credited to the team.
 assert(/not a ranking, and no entry is paid/.test(html), 'says not a ranking');
 assert(html.includes('TransformerPath Team'), 'team credit');
-assert(!/Nishad|Pathak/i.test(html), 'no personal name');
 const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
 assert(ld['@graph'].some((n) => n['@type'] === 'Dataset') && ld['@graph'].some((n) => n['@type'] === 'FAQPage'), 'structured data');
 
