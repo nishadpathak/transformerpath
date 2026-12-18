@@ -103,8 +103,10 @@ events.filter((e) => e.date_status === 'PROJECTED' && e.id).forEach((e) => {
 
 if (fs.existsSync('events.html')) {
   const page = fs.readFileSync('events.html', 'utf8');
-  const confirmed = events.filter((e) => e.date_status === 'CONFIRMED' && e.source_url && e.source_checked_at && e.end && e.end >= today).length;
-  const projected = events.filter((e) => e.date_status === 'PROJECTED' && (!e.end || e.end >= today)).length;
+  /* Split counts are subsets of the upcoming list (same definition as
+     build_ssr): records excluded from discovery must not inflate them. */
+  const confirmed = events.filter((e) => isUpcoming(e, today) && e.date_status === 'CONFIRMED' && e.source_url && e.source_checked_at).length;
+  const projected = events.filter((e) => isUpcoming(e, today) && e.date_status === 'PROJECTED').length;
   const countries = new Set(events.filter((e) => {
     if (e.research_status === 'REJECTED_NO_EVIDENCE' || e.date_status === 'CANCELLED') return false;
     if (!isDiscoverable(resolveStatus(e))) return false;
