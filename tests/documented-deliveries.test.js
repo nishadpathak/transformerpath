@@ -13,6 +13,7 @@ const slugs = new Set(fs.readdirSync(path.join(ROOT, 'manufacturers'), { withFil
 assert.deepStrictEqual(D.validate(data, { slugs }), [], 'data is valid');
 const html = fs.readFileSync(path.join(ROOT, 'directory/documented-deliveries/index.html'), 'utf8');
 assert.strictEqual(html, D.render(data, specs), 'committed page matches the data');
+assert(!/transformer-magazine|transformers-magazine/.test(JSON.stringify(data)), 'no blocked sources');
 
 // Orders are refused, and a row needs a rating and a source.
 const bad = { checked: '2026-12-18', deliveries: [Object.assign({}, data.deliveries[0], { status: 'ordered', kv: null, mva: null, source_url: 'http://x' })] };
@@ -44,7 +45,7 @@ assert(!/Nishad|Pathak/i.test(html), 'no personal name');
 const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
 assert(ld['@graph'].some((n) => n['@type'] === 'Dataset') && ld['@graph'].some((n) => n['@type'] === 'FAQPage'), 'structured data');
 
-// Filter: 400 kV leaves the 400 and 420 kV units and hides rows without kV.
+// Filter: 400 kV leaves the 420 kV unit and hides rows without kV.
 function makeDom(values) {
   const cards = data.deliveries.map((r) => ({ dataset: { kv: r.kv == null ? '' : String(r.kv), mva: r.mva == null ? '' : String(r.mva), country: r.country }, hidden: false, id: r.id }));
   const form = { kv: { value: values.kv || '' }, mva: { value: values.mva || '' }, country: { value: values.country || '' }, addEventListener() {} };
@@ -55,11 +56,11 @@ function makeDom(values) {
 const script = html.match(/<script>(\(function\(\)\{var f=document\.getElementById\('dd-filter'\)[\s\S]*?)<\/script>/)[1];
 let dom = makeDom({ kv: '400' });
 vm.runInNewContext(script, { document: dom.document });
-assert.deepStrictEqual(dom.cards.filter((c) => !c.hidden).map((c) => c.id).sort(), ['kpt-statnett-2021', 'siemens-energy-transnetbw-pulverdingen-2021']);
+assert.deepStrictEqual(dom.cards.filter((c) => !c.hidden).map((c) => c.id).sort(), ['siemens-transnetbw-420kv-2015']);
 assert.strictEqual(dom.els['dd-kv-note'].hidden, false, 'explains hidden rows');
 dom = makeDom({ mva: '380', country: 'Germany' });
 vm.runInNewContext(script, { document: dom.document });
-assert.deepStrictEqual(dom.cards.filter((c) => !c.hidden).map((c) => c.id).sort(), ['hitachi-energy-tennet-hardebek-2026', 'siemens-energy-transnetbw-pulverdingen-2021']);
+assert.deepStrictEqual(dom.cards.filter((c) => !c.hidden).map((c) => c.id).sort(), ['hitachi-energy-tennet-hardebek-2026', 'siemens-transnetbw-420kv-2015']);
 dom = makeDom({ kv: '800' });
 vm.runInNewContext(script, { document: dom.document });
 assert.strictEqual(dom.els['dd-none'].hidden, false, 'empty state shown');
