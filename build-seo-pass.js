@@ -51,6 +51,101 @@ function plantAnchors(source) {
   });
 }
 
+
+/* Reach stamps (2026-12-19): complete OG/Twitter cards, RSS
+ * discoverability, footer Facebook/Instagram/RSS links and page-level
+ * share buttons on guides/intel/tenders. Plain links only — no SDK,
+ * no embed, no tracking script. Idempotent: re-running replaces the
+ * share block and never duplicates head/footer links. */
+const TP_FACEBOOK = 'https://www.facebook.com/profile.php?id=61597597895899';
+const TP_INSTAGRAM = 'https://www.instagram.com/transformer.path/';
+const TP_RSS = 'https://transformerpath.com/intel-feed.xml';
+const TP_OG_IMAGE = 'https://transformerpath.com/brand/og-image.png';
+
+function ogContent(source, prop) {
+  const re = new RegExp('<meta[^>]*property=["\']' + prop + '["\'][^>]*content=["\']([^"\']*)["\']', 'i');
+  const m = String(source).match(re);
+  return m ? m[1] : '';
+}
+
+function ensureHeadReach(source, item) {
+  let out = String(source);
+  if (!ogContent(out, 'og:type')) out = html.upsertMetaProperty(out, 'og:type', 'website');
+  if (!ogContent(out, 'og:site_name')) out = html.upsertMetaProperty(out, 'og:site_name', 'TransformerPath');
+  if (!ogContent(out, 'og:image')) out = html.upsertMetaProperty(out, 'og:image', TP_OG_IMAGE);
+  const image = ogContent(out, 'og:image') || TP_OG_IMAGE;
+  out = html.upsertMetaName(out, 'twitter:card', 'summary_large_image');
+  out = html.upsertMetaName(out, 'twitter:site', '@transformerpath');
+  out = html.upsertMetaName(out, 'twitter:title', item.title);
+  out = html.upsertMetaName(out, 'twitter:description', item.description);
+  out = html.upsertMetaName(out, 'twitter:image', image);
+  if (out.indexOf('rel="alternate" type="application/rss+xml"') === -1 &&
+      out.indexOf("rel='alternate' type='application/rss+xml'") === -1) {
+    out = out.replace(/<\/head>/i,
+      '<link rel="alternate" type="application/rss+xml" title="TransformerPath Daily Intel" href="' + TP_RSS + '"></head>');
+  }
+  return out;
+}
+
+function ensureFooterSocial(source) {
+  let out = String(source);
+  const links = [];
+  if (out.indexOf(TP_FACEBOOK) === -1) {
+    links.push('<a class="tp-li-btn tp-fb-follow" href="' + TP_FACEBOOK + '" target="_blank" rel="noopener" aria-label="TransformerPath on Facebook">Follow us on Facebook</a>');
+  }
+  if (out.indexOf(TP_INSTAGRAM) === -1) {
+    links.push('<a class="tp-li-btn tp-ig-follow" href="' + TP_INSTAGRAM + '" target="_blank" rel="noopener" aria-label="TransformerPath on Instagram">Follow us on Instagram</a>');
+  }
+  if (out.indexOf('href="/intel-feed.xml"') === -1 && out.indexOf('href="' + TP_RSS + '"') === -1) {
+    links.push('<a class="tp-li-btn tp-rss-follow" href="/intel-feed.xml" aria-label="TransformerPath Daily Intel RSS feed">Daily Intel RSS</a>');
+  }
+  if (!links.length || !/<\/footer>/i.test(out)) return out;
+  const block = links.join('');
+  const xFollow = /(<a\b[^>]*\btp-x-follow\b[^>]*>[\s\S]*?<\/a>)/i;
+  if (xFollow.test(out)) return out.replace(xFollow, '$1' + block);
+  if (/<div class="copyright">/.test(out)) return out.replace('<div class="copyright">', block + '<div class="copyright">');
+  return out.replace(/<\/footer>/i, block + '</footer>');
+}
+
+function shareBlock(item) {
+  const url = item.canonical;
+  const utm = function (source) {
+    return url + (url.indexOf('?') === -1 ? '?' : '&') +
+      'utm_source=' + source + '&utm_medium=social&utm_campaign=page_share';
+  };
+  const x = 'https://x.com/intent/post?text=' + encodeURIComponent(item.title) +
+    '&url=' + encodeURIComponent(utm('x')) + '&via=transformerpath';
+  const linkedin = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(utm('linkedin'));
+  const facebook = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(utm('facebook'));
+  const mail = 'mailto:?subject=' + encodeURIComponent(item.title) +
+    '&body=' + encodeURIComponent(item.title + '\n' + utm('email'));
+  const link = function (href, label) {
+    return '<a class="btn btn-outline" href="' + html.esc(href) + '" target="_blank" rel="noopener">' + label + '</a>';
+  };
+  return '<section data-tp-share="1" aria-label="Share this page" class="container" ' +
+    'style="margin-top:28px;padding-bottom:8px"><h2 style="margin:0 0 10px;font-size:1.05rem">Share this page</h2>' +
+    '<p style="margin:0;display:flex;flex-wrap:wrap;gap:8px">' +
+    link(x, 'Share on X') + link(linkedin, 'Share on LinkedIn') +
+    link(facebook, 'Share on Facebook') +
+    '<a class="btn btn-outline" href="' + html.esc(mail) + '">Share by email</a>' +
+    '<a class="btn btn-outline" href="/intel-feed.xml">Daily Intel RSS</a>' +
+    '</p></section>';
+}
+
+function stampShare(source, item, rel) {
+  let out = String(source).replace(/<section data-tp-share="1"[\s\S]*?<\/section>/g, '');
+  if (item.noindex) return out;
+  const n = String(rel || '').split('\\').join('/');
+  const shareable = n === 'intel.html' || /^intel\//.test(n) ||
+    n === 'tenders.html' || /^tenders\//.test(n) || /^guides\//.test(n);
+  if (!shareable) return out;
+  const block = shareBlock(item);
+  const relatedAt = out.indexOf('<section data-tp-seo="related"');
+  if (relatedAt >= 0) return out.slice(0, relatedAt) + block + out.slice(relatedAt);
+  if (/<\/main>/i.test(out)) return out.replace(/<\/main>/i, block + '</main>');
+  return out.replace(/<\/body>/i, block + '</body>');
+}
+
 function applyOne(file, item, fontFiles, cache) {
   let source = fs.readFileSync(file, 'utf8');
   const lang = (source.match(/<html[^>]*\blang=["']([^"']+)["']/i) || [])[1] || 'en';
@@ -65,6 +160,7 @@ function applyOne(file, item, fontFiles, cache) {
   source = html.upsertMetaProperty(source, 'og:description', item.description);
   source = html.upsertMetaProperty(source, 'og:url', item.canonical);
   source = html.setCanonical(source, item.canonical);
+  source = ensureHeadReach(source, item);
   const keptFaq = html.visibleSourceFaq(source);
   source = html.stripReplacedJsonLd(source);
   const nodes = schema.siteNodes().concat([
@@ -75,6 +171,8 @@ function applyOne(file, item, fontFiles, cache) {
   source = html.ensureCrumbs(source, item.crumbs);
   source = html.setRelated(source, relatedHtml(item.related, item.relatedHeading));
   if (!item.noindex) source = monetization.stampCta(source, relOf(file));
+  source = stampShare(source, item, relOf(file));
+  source = ensureFooterSocial(source);
   /* Directory hubs regenerate before dist; stamp the answer-first AEO
    * block + FAQPage here so it survives (stripReplacedJsonLd above
    * removes source FAQPage nodes). No-op on non-hub pages. */
