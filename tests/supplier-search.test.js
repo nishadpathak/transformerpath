@@ -110,5 +110,10 @@ console.log('supplier-search PASS (' + QUESTIONS.length + ' buyer questions)');
   require('assert').strictEqual(ssD.parse('show us 132/33 kV, 50 MVA').outside, null, 'the word us is not a country');
   require('assert').ok(ssD.parse('132 kV 50 MVA from the US').outside, 'US is still read as outside Europe');
   require('assert').ok(ssD.parse('132 kV 50 MVA made in the u.s.a.').outside, 'u.s.a. is still read as outside Europe');
+  require('assert').strictEqual(ssD.parse('66 132 kV 40 MVA').kv, 132, 'a list of voltages is not joined');
+  require('assert').strictEqual(ssD.parse('50 500 MVA 400 kV').mva, 500, 'an impossible joined MVA is not used');
+  require('assert').strictEqual(ssD.parse('lot 2 500 kVA 11 kV').mva, 0.5, 'a lot number is not joined to the rating');
+  require('assert').ok(ssD.parse('132 kV 50 MVA made in the U.S').outside, 'U.S without the last period is outside Europe');
+  require('assert').strictEqual(ssD.parse('show us 132/33 kV, 50 MVA').outside, null, 'us still not a country');
   console.log('supplier search: decimal comma checks PASS');
 }
