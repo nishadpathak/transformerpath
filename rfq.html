@@ -750,7 +750,17 @@
     if(!filled || window.location.hash) return;
     var moved = false;
     ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev, function(){ moved = true; }, {once:true, passive:true}); });
-    function toForm(){ if(moved) return; var t = document.getElementById('part-rfq-form'); if(t && t.scrollIntoView) t.scrollIntoView({block:'start'}); }
+    // Jump without the page's smooth scrolling, so a later correction never
+    // restarts a scroll that is still moving, and remember where the heading
+    // settled (scroll-padding included) to tell real drift from our own jump.
+    var settled = null;
+    function toForm(){
+      if(moved) return;
+      var t = document.getElementById('part-rfq-form');
+      if(!t || !t.scrollIntoView) return;
+      try { t.scrollIntoView({block:'start', behavior:'instant'}); } catch(e){ t.scrollIntoView(true); }
+      settled = t.getBoundingClientRect().top;
+    }
     toForm();
     // The open-requests board above the form paints after a fetch and can push
     // it down at any point. Keep the form at the top for the first few seconds
@@ -759,7 +769,7 @@
     var keep = setInterval(function(){
       if(moved || Date.now() - started > 10000){ clearInterval(keep); return; }
       var t = document.getElementById('part-rfq-form');
-      if(t && Math.abs(t.getBoundingClientRect().top - 96) > 24) toForm();
+      if(t && settled !== null && Math.abs(t.getBoundingClientRect().top - settled) > 24) toForm();
     }, 250);
   })();
 })();
