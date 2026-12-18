@@ -428,7 +428,7 @@
 </dialog>
 
 <aside class="tp-context-cta" aria-label="Self-serve products" style="background:var(--card);border-bottom:1px solid var(--border)">
-  <div class="container" style="padding:14px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center">
+  <div class="container" style="padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center">
     <p style="margin:0;font-size:.92rem;font-weight:700">Buy a file or a course. One-time checkout.</p>
     <a class="btn btn-amber btn-sm" href="/data.html">Tenders CSV — $99</a>
     <a class="btn btn-outline btn-sm" href="/data.html">Data CSVs</a>
@@ -779,6 +779,16 @@
 .hero-v2 .strip-item b.is-amber {
   color: var(--amber);
 }
+/* The awards split is a footnote under the figure, not three more figures. */
+.hero-v2 .strip-item .award-split b {
+  font-size: inherit;
+  font-weight: 700;
+  color: #c4d2e4;
+}
+.hero-v2 .strip-item .award-split span {
+  font-size: inherit;
+  margin-top: 0;
+}
 .hero-v2 .strip-item span {
   font-size: .72rem;
   color: #9fb0c4;
@@ -956,7 +966,7 @@
 
 <section class="block" aria-label="TransformerPath overview" id="tp-overview">
   <div class="container">
-    <p style="max-width:62rem;margin:0 auto;font-size:1.02rem;line-height:1.65"><strong>TransformerPath is an independent directory and intelligence platform for the transformer industry — not a transformer factory or buyer. It tracks <span data-stat="manufacturersPublicLabel">999</span> transformer companies across <span data-stat="manufacturingCountries">92</span> manufacturing countries, 21 rental &amp; emergency providers, <span data-stat="countries">151</span> national grids (<span data-stat="gridOperators">166</span> operators), <span data-stat="projects">305</span> projects, <span data-stat="tenders">267</span> tenders and <span data-stat="upcomingEvents">149</span> upcoming events (census data as of <time data-stat="updated" datetime="2026-12-15">2026-12-15</time>), alongside practical IEC/IEEE <a href="/guides/">engineering guides</a>, a free <a href="explorer.html">3D explorer</a> and the free <a href="rfq.html">RFQ Board</a>.</strong> Unstated ratings and unconfirmed tender transformer scope stay <em>To confirm</em> rather than guessed; all guides, tools and listings are informational reference only — not a product certification.</p>
+    <p style="max-width:62rem;margin:0 auto;font-size:1.02rem;line-height:1.65"><strong>TransformerPath is an independent directory and intelligence platform for the transformer industry — not a transformer factory or buyer.</strong> It tracks <span data-stat="manufacturersPublicLabel">999</span> transformer companies across <span data-stat="manufacturingCountries">92</span> manufacturing countries, 21 rental &amp; emergency providers, <span data-stat="countries">151</span> national grids (<span data-stat="gridOperators">166</span> operators), <span data-stat="projects">305</span> projects, <span data-stat="tenders">267</span> tenders and <span data-stat="upcomingEvents">149</span> upcoming events (census data as of <time data-stat="updated" datetime="2026-12-15">2026-12-15</time>), alongside practical IEC/IEEE <a href="/guides/">engineering guides</a>, a free <a href="explorer.html">3D explorer</a> and the free <a href="rfq.html">RFQ Board</a>. Unstated ratings and unconfirmed tender transformer scope stay <em>To confirm</em> rather than guessed; all guides, tools and listings are informational reference only — not a product certification.</p>
   </div>
 </section>
 
@@ -1005,9 +1015,9 @@ Latest sourced item <b>10 Dec 2026</b>. Dates are on the source, not this visit.
       <p>Whether you're a utility engineer, accessories supplier, OEM or consultant — TransformerPath is your platform.</p>
     </div>
     <div class="grid grid-4">
-      <div class="card reveal"><span class="emoji" aria-hidden="true">🏭</span><h3>Manufacturers & OEMs</h3><p>Track tenders, project awards and capacity moves across every major market.</p><p><a href="tenders.html?status=open">Open tenders</a> · <a href="verified.html">Verified Profiles</a></p></div>
-      <div class="card reveal"><span class="emoji" aria-hidden="true">🔧</span><h3>Accessories Suppliers</h3><p>Bushings, tap-changers, insulation, oil, radiators — follow demand signals and material prices.</p><p><a href="/components.html">Components</a> · <a href="rfq.html">RFQ Board</a></p></div>
-      <div class="card reveal"><span class="emoji" aria-hidden="true">⚡</span><h3>Utilities & EPCs</h3><p>Stay ahead of supplier capacity, lead times and grid investment worldwide.</p><p><a href="rfq.html">RFQ Board</a> · <a href="buyers-guide.html">Buyer's Guide</a></p></div>
+      <div class="card reveal"><span class="emoji" aria-hidden="true">🏭</span><h3>Manufacturers & OEMs</h3><p>Track tenders, project awards and capacity moves across every major market.</p><p><a style="color:var(--accent)" href="tenders.html?status=open">Open tenders</a> · <a style="color:var(--accent)" href="verified.html">Verified Profiles</a></p></div>
+      <div class="card reveal"><span class="emoji" aria-hidden="true">🔧</span><h3>Accessories Suppliers</h3><p>Bushings, tap-changers, insulation, oil, radiators — follow demand signals and material prices.</p><p><a style="color:var(--accent)" href="/components.html">Components</a> · <a style="color:var(--accent)" href="rfq.html">RFQ Board</a></p></div>
+      <div class="card reveal"><span class="emoji" aria-hidden="true">⚡</span><h3>Utilities & EPCs</h3><p>Stay ahead of supplier capacity, lead times and grid investment worldwide.</p><p><a style="color:var(--accent)" href="rfq.html">RFQ Board</a> · <a style="color:var(--accent)" href="buyers-guide.html">Buyer's Guide</a></p></div>
       <div class="card reveal"><span class="emoji" aria-hidden="true">🤝</span><h3>Consultants & Engineers</h3><p>Daily intel, industry events and a grid census in one place — plus curated openings on the <a href="jobs.html" style="color:var(--accent)">Jobs</a> page.</p></div>
     </div>
   </div>
@@ -1058,7 +1068,7 @@ Latest sourced item <b>10 Dec 2026</b>. Dates are on the source, not this visit.
 </section>
 
 <aside class="tp-context-cta" aria-label="Learning plans" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
-  <div class="container" style="padding:14px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center">
+  <div class="container" style="padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center">
     <p style="margin:0;font-size:.92rem;font-weight:700">Guides, calculator and 3D — go deeper with a plan.</p>
     <a class="btn btn-outline btn-sm" href="calculator.html">Design Calculator</a>
     <a class="btn btn-amber btn-sm" href="/pricing.html#engineers">Learning — $199</a>
