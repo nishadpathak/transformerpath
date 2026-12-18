@@ -245,10 +245,15 @@ function suppliersFor(part) {
   return out;
 }
 
-function standardsFor(list) {
+function allStandardsFor(list) {
   const count = {};
-  list.forEach(function (s) { s.standards.forEach(function (x) { const k = x.trim(); count[k] = (count[k] || 0) + 1; }); });
-  return Object.keys(count).sort(function (a, b) { return count[b] - count[a] || a.localeCompare(b); }).slice(0, 8);
+  list.forEach(function (s) { s.standards.forEach(function (x) { const k = x.trim(); if (k) count[k] = (count[k] || 0) + 1; }); });
+  return Object.keys(count).sort(function (a, b) { return count[b] - count[a] || a.localeCompare(b); });
+}
+
+/* The eight most cited, for the pill row. The hero count uses the full list. */
+function standardsFor(list) {
+  return allStandardsFor(list).slice(0, 8);
 }
 
 /* Supplier names often contain commas ("Co., Ltd."), so the shortlist
@@ -325,6 +330,7 @@ function partPage(part, list) {
   const url = ORIGIN + '/parts/' + part.slug + '/';
   const countries = Array.from(new Set(list.map(function (s) { return s.country; }).filter(Boolean))).sort();
   const standards = standardsFor(list);
+  const standardCount = allStandardsFor(list).length;
   const title = part.plural + ' suppliers and manufacturers | TransformerPath';
   const description = (part.plural + ': ' + list.length + ' listed supplier' + (list.length === 1 ? '' : 's') + ' in ' +
     countries.length + ' countr' + (countries.length === 1 ? 'y' : 'ies') + ', what to put in your RFQ, and a free quote request.').slice(0, 158);
@@ -352,7 +358,7 @@ function partPage(part, list) {
     '<p class="ph-lead">' + esc(part.intro) + '</p>\n' +
     '<ul class="ph-stats"><li><b>' + list.length + '</b><span>listed supplier' + (list.length === 1 ? '' : 's') + '</span></li>' +
     '<li><b>' + countries.length + '</b><span>countr' + (countries.length === 1 ? 'y' : 'ies') + '</span></li>' +
-    (standards.length ? '<li><b>' + standards.length + '</b><span>standard' + (standards.length === 1 ? '' : 's') + ' cited</span></li>' : '') +
+    (standardCount ? '<li><b>' + standardCount + '</b><span>standard' + (standardCount === 1 ? '' : 's') + ' cited</span></li>' : '') +
     '<li><b>Free</b><span>quote request</span></li></ul>\n' +
     '<p class="ph-note">A listing is not a product approval, and no price or stock is checked here.</p>\n' +
     '<div class="ph-cta"><a class="btn btn-amber" href="' + rfqHref(part, { suppliers: top }) + '" data-track="rfq_part_hub" data-track-category="' + esc(part.slug) + '">Request quotes for ' + esc(lowerPart(part.plural)) + '</a>' +
