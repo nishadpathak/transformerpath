@@ -664,6 +664,11 @@
       renderSchedule();
       return;
     }
+    if(p.get('path') === 'part' || p.get('path') === 'part_or_surplus'){
+      // /parts/ pages link here for a part that is not in a public list.
+      var partPath = document.querySelector('input[name="request_path"][value="part_or_surplus"]');
+      if(partPath){ partPath.checked = true; try{ partPath.dispatchEvent(new Event('change', {bubbles:true})); }catch(e){} }
+    }
     if(p.has('rating')){ document.getElementById('spec_rating').value = p.get('rating'); if(document.getElementById('fld_rating')) document.getElementById('fld_rating').value = p.get('rating'); }
     if(p.has('voltage')){
       var v = p.get('voltage');
@@ -685,6 +690,10 @@
         // Order matters: a gauge or relay for oil is monitoring, and an oil
         // treatment plant is equipment, not oil, so both come before /oil/.
         var rules = [
+          // A whole used or surplus unit is equipment, not a part (guides link here).
+          [/\b(used|surplus|refurbished|second.?hand)\b.*\b(dry.?type|cast resin)\b/, 'Dry-Type'],
+          [/\b(used|surplus|refurbished|second.?hand)\b.*\bdistribution transformer/, 'Distribution Transformer'],
+          [/\b(used|surplus|refurbished|second.?hand)\b.*\btransformers?$/, 'Power Transformer'],
           [/bushing/, 'Bushings'],
           [/tap.?changer|oltc|detc/, 'Tap-Changers'],
           [/buchholz|relay|monitor|indicator|gauge|pressure relief|protection|dga|breather/, 'Monitoring'],
