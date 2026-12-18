@@ -273,7 +273,11 @@ out.querySelector('strong').textContent=q;});
 
 <script src="/ai-lab/modules.js"></script>
 <script>
-(function(){var L=window.TPAILab;if(!L)return;
+(function boot(){var L=window.TPAILab;
+/* The build adds defer to external scripts, so modules.js can arrive after this
+   inline block. Wait for it (deferred scripts run before DOMContentLoaded)
+   instead of giving up, which left every tool on the page silent. */
+if(!L){if(document.readyState==='loading'&&!boot.waiting){boot.waiting=1;document.addEventListener('DOMContentLoaded',boot);}return;}
 /* Analytics: controlled dimensions only — mode, prompt id, booleans, counts,
    scope grade. Query text, ratings entered, country and free-text notes
    never leave the browser. analytics.js consent/host gates apply. */
