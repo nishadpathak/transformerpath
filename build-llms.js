@@ -225,7 +225,7 @@ function main() {
   full.push(section('Knowledge: transformer questions answered', [fullBullet(page('knowledge.html'), 'Knowledge library')].concat(knowledgeArticles().map(function (p) {
     return fullBullet(p, p.title);
   })).filter(Boolean)));
-  full.push(section('Learn', [fullBullet(learn)].filter(Boolean)));
+  full.push(section('Learn', [fullBullet(learn), fullBullet(page('learn/videos/why-protection-relays-operate-unnecessarily/index.html'))].filter(Boolean)));
   full.push(section('Calculators', [fullBullet(calc, 'Design calculator')].filter(Boolean)));
   const text = full.filter(function (block) { return block && String(block).trim(); }).join('\n').replace(/\n{3,}/g, '\n\n');
   fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), text.endsWith('\n') ? text : text + '\n');
