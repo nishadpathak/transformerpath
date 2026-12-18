@@ -53,7 +53,7 @@ assert.ok(html.indexOf('National Grid Teesside Node A') < html.indexOf('PIF and 
 assert.ok(html.indexOf('ComEd Franklin Park') > html.indexOf('Energised, no longer on the active list'), 'Franklin Park under energised');
 assert.ok(/Already bought/.test(html) && /stated by the source/.test(html) && /our reading of the source/.test(html));
 assert.ok(!/New Albany/.test(html.replace(/listed as “New Albany”/, '')), 'New Albany only in the correction note');
-assert.ok(/TransformerPath Team/.test(html) && !/Nishad/i.test(html));
+assert.ok(/TransformerPath Team/.test(html), 'credited to the TransformerPath Team');
 const committed = fs.readFileSync(path.join(ROOT, 'data-centre-stages/index.html'), 'utf8');
 assert.strictEqual(committed, html, 'data-centre-stages/index.html is out of date');
 console.log('datacentre-stages: PASS', JSON.stringify(D.summary(data)));

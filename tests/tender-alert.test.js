@@ -59,7 +59,7 @@ for (const s of ['1. Previous deadline', '2. New deadline', '3. Official amendme
 assert.match(html, /not on sale/);
 assert.ok(!/<form\b/i.test(html), 'no form');
 assert.ok(!/checkout|stripe|buy\.stripe|price-|subscribe now/i.test(html), 'nothing sold');
-assert.ok(!/Nishad|Pathak/i.test(html), 'no personal name');
+assert.ok(/TransformerPath Team/.test(html), 'credited to the TransformerPath Team (scripts/check-no-owner-name.js guards names)');
 assert.ok(!/subcontract(s|ing)? (is|are) available/i.test(html), 'no inferred subcontracts on the page');
 assert.ok(/<link rel="canonical" href="https:\/\/transformerpath\.com\/tender-watch\/sample\/">/.test(html));
 JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
