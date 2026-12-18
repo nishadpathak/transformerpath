@@ -60,11 +60,15 @@ async function classifyCheckoutCourse(session) {
       + '?expand[]=payment_link&expand[]=line_items&expand[]=line_items.data.price.product', {
       headers: { Authorization: 'Bearer ' + key }
     });
-    if (!res || !res.ok) return null;
+    if (!res || !res.ok) throw new Error('status ' + (res && res.status));
     const full = await res.json();
     return lineItemCourse(full) || classifyCourse(full);
   } catch (e) {
-    return null;
+    // Not the same as "not a course": the caller answers 500 so Stripe
+    // retries the event instead of it being recorded with no entitlement.
+    const err = new Error('course lookup failed');
+    err.code = 'course_lookup_failed';
+    throw err;
   }
 }
 
@@ -352,15 +356,24 @@ async function handle(ev) {
 
   if (type === 'checkout.session.completed' || type === 'checkout.session.async_payment_succeeded') {
     const session = ev.data && ev.data.object;
-    const course = session && !paidListingProduct(session) && !digitalProduct(session) ? await classifyCheckoutCourse(session) : null;
+    let course = null;
+    try {
+      course = session && !paidListingProduct(session) && !digitalProduct(session) ? await classifyCheckoutCourse(session) : null;
+    } catch (lookupErr) {
+      console.warn('course lookup failed; Stripe will retry');
+      return respond(500, { error: 'course lookup failed' });
+    }
     if (course) {
+      const unpaid = session.payment_status === 'unpaid';
       const email = (session.customer_details && session.customer_details.email) || session.customer_email || '';
       let userId = session.metadata && session.metadata.user_id;
       if (!userId && email && typeof store.userIdForEmail === 'function') {
         try { userId = await store.userIdForEmail(email); }
         catch (lookupErr) { userId = null; }
       }
-      if (userId) {
+      // A delayed payment completes unpaid: no access until
+      // async_payment_succeeded confirms the money arrived.
+      if (userId && !unpaid) {
         const entitlement = flow.courseEntitlement(course, userId);
         entitlement.stripe_customer_id = session.customer || null;
         entitlement.stripe_checkout_session_id = session.id;
@@ -382,12 +395,13 @@ async function handle(ev) {
       // recorded, so a Stripe retry never sends a second link; a delayed
       // payment gets its link on async_payment_succeeded. Never fails the
       // webhook: the buyer can still ask for a link on learn.html.
-      if (email && session.payment_status !== 'unpaid') {
+      if (email && !unpaid) {
         try {
           const sent = await sendAccessLink({ email: email, plan: course.tier, paidAt: session.created });
           if (!sent.sent) console.log('access link not sent', sent.reason);
         } catch (mailErr) { console.warn('access link mail failed'); }
       }
+      if (unpaid) return respond(200, { received: true, stored: false, reason: 'payment_pending', product: course.product });
       if (!userId) return respond(200, { received: true, stored: false, reason: 'account_required', product: course.product });
       return respond(200, { received: true, entitlement: true, product: course.product });
     }

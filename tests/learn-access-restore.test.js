@@ -137,19 +137,23 @@ function capture() {
   await post({ email: 'buyer@example.com' });
   assert.strictEqual(f2.calls.filter((c) => c.url.indexOf('api.resend.com') !== -1).length, 1, 'cooldown');
 
-  // A failed send says so and frees the cooldown for a retry.
+  // A failed send answers like a non-buyer (no customer reveal) and frees
+  // the cooldown, so a retry sends once mail works again.
   fn._test.reset();
   let failMail = true;
+  let mailCalls = 0;
   f2 = async (url) => {
     if (url.indexOf('api.stripe.com') !== -1) return { ok: true, json: async () => ({ data: [learningSession] }) };
+    mailCalls++;
     return { ok: !failMail, json: async () => ({}) };
   };
   fn._test.setFetch(f2);
   res = JSON.parse((await post({ email: 'buyer@example.com' })).body);
-  assert.deepStrictEqual(res, { ok: false, configured: true, reason: 'send' }, 'a failed send is not reported as sent');
+  assert.deepStrictEqual(res, { ok: true, configured: true }, 'a failed send looks the same as no purchase');
   failMail = false;
   res = JSON.parse((await post({ email: 'buyer@example.com' })).body);
-  assert.strictEqual(res.ok, true, 'retry right after a failed send goes through');
+  assert.strictEqual(res.ok, true);
+  assert.strictEqual(mailCalls, 2, 'retry right after a failed send tries the mail again');
 
   // Shared cooldown: a key already claimed by another instance sends nothing.
   fn._test.reset();
@@ -231,8 +235,8 @@ function capture() {
   webhook._setPersistenceForTests({
     eventProcessed: async () => false,
     markProcessed: async () => { order.push('marked'); },
-    writeEntitlement: async () => {},
-    userIdForEmail: async () => null,
+    writeEntitlement: async () => { order.push('entitlement'); },
+    userIdForEmail: async () => 'user_1',
     writeLead: async () => {}, upsertLead: async () => {}
   });
   webhook._setCourseFetchForTests(async (url) => {
@@ -250,8 +254,16 @@ function capture() {
   order.length = 0;
   out = await webhook._handleForTests({ id: 'evt_delay1', type: 'checkout.session.completed', data: { object: Object.assign({}, proSession, { payment_status: 'unpaid' }) } });
   assert.ok(order.indexOf('mail') === -1, 'no link while a delayed payment is unpaid');
+  assert.ok(order.indexOf('entitlement') === -1, 'no access while a delayed payment is unpaid');
   out = await webhook._handleForTests({ id: 'evt_delay2', type: 'checkout.session.async_payment_succeeded', data: { object: proSession } });
   assert.ok(order.indexOf('mail') !== -1, 'link goes out once the delayed payment succeeds');
+  assert.ok(order.indexOf('entitlement') !== -1, 'access is written once the delayed payment succeeds');
+  // A failed Stripe lookup is retried by Stripe, not recorded as "not a course".
+  order.length = 0;
+  webhook._setCourseFetchForTests(async () => ({ ok: false, status: 503, json: async () => ({}) }));
+  out = await webhook._handleForTests({ id: 'evt_delay3', type: 'checkout.session.async_payment_succeeded', data: { object: proSession } });
+  assert.strictEqual(out.statusCode, 500, 'lookup failure asks Stripe to retry');
+  assert.ok(order.indexOf('marked') === -1, 'event is not recorded when the lookup fails');
   global.fetch = realFetch;
   webhook._setCourseFetchForTests(null);
 

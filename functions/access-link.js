@@ -145,9 +145,11 @@ exports.handler = async (event) => {
     if (best) {
       const sent = await mail.sendAccessLink({ email: email, plan: best.plan, paidAt: best.paidAt, next: body.next }, fetchOverride || undefined);
       if (!sent.sent) {
+        // Same reply as an address with no purchase, so a mail failure does
+        // not show who is a customer. The cooldown is freed so the buyer's
+        // own retry can go through once mail works again.
         console.warn('access link not sent', sent.reason);
         await releaseCooldown(email, now);
-        return answer({ ok: false, configured: true, reason: 'send' });
       }
     }
   } catch (e) {
