@@ -2,6 +2,76 @@
   "note": "Derived from sourced manufacturer pages and confirmed project records. A missing field is an em dash on the profile. Nothing here was added without a source URL. Company-declared means the supplier page stated it. Verified is not assigned by this file.",
   "companies": [
     {
+      "slug": "actom-power-and-distribution-transformers",
+      "name": "ACTOM Power & Distribution Transformers",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "315MVA",
+          "source_url": "https://actom.co.za/actom/actom-power-transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 315
+        },
+        {
+          "field": "voltage_class",
+          "display": "275kV",
+          "source_url": "https://actom.co.za/actom/actom-power-transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 275
+        },
+        {
+          "field": "factory",
+          "display": "Wadeville",
+          "source_url": "https://actom.co.za/actom/actom-power-transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Wadeville"
+        }
+      ]
+    },
+    {
+      "slug": "allianz-transformers",
+      "name": "Allianz Transformers Pvt. Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "30 MVA",
+          "source_url": "https://allianztransformers.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 30
+        },
+        {
+          "field": "voltage_class",
+          "display": "132 KV",
+          "source_url": "https://allianztransformers.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 132
+        },
+        {
+          "field": "factory",
+          "display": "Palghar",
+          "source_url": "https://allianztransformers.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Palghar"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://allianztransformers.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
       "slug": "andrew-yule-and-co",
       "name": "Andrew Yule & Co.",
       "last_reviewed": "2026-10-16",
@@ -21,6 +91,155 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "kv": 132
+        }
+      ]
+    },
+    {
+      "slug": "ardan-transformers",
+      "name": "Ardan Transformers",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "15,000KVA",
+          "source_url": "https://www.ardantrafo.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 15
+        },
+        {
+          "field": "voltage_class",
+          "display": "36KV",
+          "source_url": "https://www.ardantrafo.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://www.ardantrafo.com/service/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://www.ardantrafo.com/service/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.ardantrafo.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        }
+      ]
+    },
+    {
+      "slug": "armcoil-afrika",
+      "name": "ArmCoil Afrika",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "20MVA",
+          "source_url": "https://armcoilafrika.co.za/distribution-transformer-manufacturing/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 20
+        },
+        {
+          "field": "voltage_class",
+          "display": "132kV",
+          "source_url": "https://armcoilafrika.co.za/distribution-transformer-manufacturing/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 132
+        },
+        {
+          "field": "factory",
+          "display": "Roodepoort",
+          "source_url": "https://armcoilafrika.co.za/distribution-transformer-manufacturing/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Roodepoort"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://armcoilafrika.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "artrans",
+      "name": "Artrans",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "150MVA",
+          "source_url": "https://www.artrans.com.ar/files/pdf/catalogo-potencia-2019-alta.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 150
+        },
+        {
+          "field": "voltage_class",
+          "display": "138kV",
+          "source_url": "https://www.artrans.com.ar/files/pdf/catalogo-potencia-2019-alta.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 138
+        },
+        {
+          "field": "factory",
+          "display": "Carrodilla, Mendoza",
+          "source_url": "https://www.artrans.com.ar/files/pdf/catalogo-distribucion-2019-alta.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Carrodilla, Mendoza"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI C57.12.00",
+          "source_url": "https://www.artrans.com.ar/files/pdf/catalogo-potencia-2019-alta.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI C57.12.00"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.artrans.com.ar/files/pdf/catalogo-potencia-2019-alta.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM 2099",
+          "source_url": "https://www.artrans.com.ar/files/pdf/catalogo-potencia-2019-alta.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM 2099"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.artrans.com.ar/files/pdf/catalogo-potencia-2019-alta.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
         }
       ]
     },
@@ -169,6 +388,21 @@
       ]
     },
     {
+      "slug": "balteau",
+      "name": "Balteau",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "550kV",
+          "source_url": "https://balteau.com.br/sobre-nos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 550
+        }
+      ]
+    },
+    {
       "slug": "best-transformer",
       "name": "BEST Transformer",
       "last_reviewed": "2026-10-16",
@@ -303,6 +537,403 @@
       ]
     },
     {
+      "slug": "blutrafos",
+      "name": "Blutrafos",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "150MVA",
+          "source_url": "https://blutrafos.com.br/produto/transformador-de-forca-ate-150mva",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 150
+        },
+        {
+          "field": "voltage_class",
+          "display": "145kV",
+          "source_url": "https://blutrafos.com.br/produto/transformador-de-forca-ate-150mva",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 145
+        },
+        {
+          "field": "standard",
+          "display": "ABNT",
+          "source_url": "https://blutrafos.com.br/produto/transformador-de-forca-ate-150mva",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ABNT"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://blutrafos.com.br/produto/transformador-de-forca-ate-150mva",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://blutrafos.com.br/produto/transformador-de-forca-ate-150mva",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 5356",
+          "source_url": "https://blutrafos.com.br/produto/transformador-de-forca-ate-150mva",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 5356"
+        }
+      ]
+    },
+    {
+      "slug": "cadetra",
+      "name": "CADETRA",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "36 kV",
+          "source_url": "https://cadetra.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        }
+      ]
+    },
+    {
+      "slug": "cda-ingenieros",
+      "name": "CDA Ingenieros",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Lima",
+          "source_url": "https://cda-ingenieros.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Lima"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://cda-ingenieros.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE C57",
+          "source_url": "https://cda-ingenieros.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE C57"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://cda-ingenieros.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NTP",
+          "source_url": "https://cda-ingenieros.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NTP"
+        }
+      ]
+    },
+    {
+      "slug": "cea-compania-electro-andina",
+      "name": "CEA Compañía Electro Andina",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://cea.com.pe/certificaciones/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "charoenchai-transformer",
+      "name": "Charoenchai Transformer",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "TIS",
+          "source_url": "https://charoenchai.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "TIS"
+        }
+      ]
+    },
+    {
+      "slug": "china-electric-equipment-group-ceeg",
+      "name": "China Electric Equipment Group (CEEG)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "1170000kVA",
+          "source_url": "https://www.ceegenergy.com/en/products/500kv-oil-immersed-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 1170
+        },
+        {
+          "field": "voltage_class",
+          "display": "500kV",
+          "source_url": "https://www.ceegenergy.com/en/products/500kv-oil-immersed-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 500
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.ceegenergy.com/en/products/500kv-oil-immersed-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.ceegenergy.com/en/products/500kv-oil-immersed-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        }
+      ]
+    },
+    {
+      "slug": "clht-electric",
+      "name": "CLHT Electric Co., Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "31500kVA",
+          "source_url": "https://www.clhtee.com/products/oil-immersed-transformer",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 31.5
+        },
+        {
+          "field": "voltage_class",
+          "display": "35KV",
+          "source_url": "https://www.clhtee.com/products/oil-immersed-transformer",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 35
+        },
+        {
+          "field": "factory",
+          "display": "Zhengzhou",
+          "source_url": "https://www.clhtee.com/portal/page/index.html?id=14",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Zhengzhou"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.clhtee.com/products/dry-type-transformer/530.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        }
+      ]
+    },
+    {
+      "slug": "comtrafo",
+      "name": "Comtrafo",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "300 MVA",
+          "source_url": "https://www.comtrafo.com.br/en/trafo-forca",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 300
+        },
+        {
+          "field": "voltage_class",
+          "display": "345 kV",
+          "source_url": "https://www.comtrafo.com.br/en/trafo-forca",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 345
+        },
+        {
+          "field": "factory",
+          "display": "Cornélio Procópio",
+          "source_url": "https://www.comtrafo.com.br/onde-estamos",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Cornélio Procópio"
+        },
+        {
+          "field": "standard",
+          "display": "ABNT NBR",
+          "source_url": "https://www.comtrafo.com.br/en/trafo-forca",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ABNT NBR"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI/IEEE",
+          "source_url": "https://www.comtrafo.com.br/en/trafo-forca",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI/IEEE"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.comtrafo.com.br/en/trafo-forca",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.comtrafo.com.br/qualidade",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "corpoteca-teca",
+      "name": "Corpoteca (TECA)",
+      "last_reviewed": "2026-12-18",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Ciudad Ojeda",
+          "source_url": "https://corpoteca.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "city": "Ciudad Ojeda"
+        }
+      ]
+    },
+    {
+      "slug": "ctc-group",
+      "name": "CTC Group",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "35kV",
+          "source_url": "https://ctcgroup.vn/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 35
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://ctcgroup.vn/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://ctcgroup.vn/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "TCVN 6306",
+          "source_url": "https://ctcgroup.vn/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "TCVN 6306"
+        }
+      ]
+    },
+    {
+      "slug": "daihen-electric",
+      "name": "Daihen Electric",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "500 MVA",
+          "source_url": "https://daihen.co.th/product.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 500
+        },
+        {
+          "field": "voltage_class",
+          "display": "300 kV",
+          "source_url": "https://daihen.co.th/about.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 300
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://daihen.co.th/product.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://daihen.co.th/about.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://daihen.co.th/product.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://daihen.co.th/product.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        }
+      ]
+    },
+    {
       "slug": "danish-power",
       "name": "Danish Power",
       "last_reviewed": "2026-10-16",
@@ -382,6 +1013,178 @@
       ]
     },
     {
+      "slug": "deemsa",
+      "name": "DEEMSA",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10 MVA",
+          "source_url": "https://www.deemsa.com.mx/transformadores/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 10
+        },
+        {
+          "field": "voltage_class",
+          "display": "34.5 kV",
+          "source_url": "https://www.deemsa.com.mx/transformadores/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 34.5
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://www.deemsa.com.mx/deemsa/certificaciones/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.deemsa.com.mx/deemsa/certificaciones/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.deemsa.com.mx/deemsa/certificaciones/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-116-ANCE",
+          "source_url": "https://www.deemsa.com.mx/deemsa/certificaciones/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-116-ANCE"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-284-ANCE",
+          "source_url": "https://www.deemsa.com.mx/deemsa/certificaciones/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-284-ANCE"
+        }
+      ]
+    },
+    {
+      "slug": "delta-electric",
+      "name": "Delta Electric",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "5000 kVA",
+          "source_url": "https://www.deltaelectric.com.mx/transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 5
+        },
+        {
+          "field": "voltage_class",
+          "display": "34.5 kV",
+          "source_url": "https://www.deltaelectric.com.mx/transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 34.5
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://www.deltaelectric.com.mx/transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://www.deltaelectric.com.mx/transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.deltaelectric.com.mx/transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.deltaelectric.com.mx/transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-284-ANCE",
+          "source_url": "https://www.deltaelectric.com.mx/transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-284-ANCE"
+        }
+      ]
+    },
+    {
+      "slug": "dong-anh-electrical-equipment-corp-eemc",
+      "name": "Dong Anh Electrical Equipment Corp (EEMC)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "500kV",
+          "source_url": "https://eemc.com.vn/en/about-us",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 500
+        }
+      ]
+    },
+    {
+      "slug": "ecuatran-s-a-transformadores-ecuatorianos",
+      "name": "ECUATRAN S.A.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "5000kVA",
+          "source_url": "https://www.ecuatran.com/producto/pad-mounted/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 5
+        },
+        {
+          "field": "voltage_class",
+          "display": "36kV",
+          "source_url": "https://www.ecuatran.com/producto/pad-mounted/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        },
+        {
+          "field": "standard",
+          "display": "IEEE C57.12.34",
+          "source_url": "https://www.ecuatran.com/producto/generacion-de-energias-renovables/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE C57.12.34"
+        }
+      ]
+    },
+    {
       "slug": "efacec",
       "name": "Efacec",
       "last_reviewed": "2026-10-15",
@@ -417,6 +1220,148 @@
           "verification_status": "company-declared",
           "checked": "2026-10-15",
           "kv": 525
+        }
+      ]
+    },
+    {
+      "slug": "egytrafo-group",
+      "name": "EGYTRAFO Group",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "30000 KVA",
+          "source_url": "https://egytrafo.com/oil-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 30
+        },
+        {
+          "field": "voltage_class",
+          "display": "33 kV",
+          "source_url": "https://egytrafo.com/oil-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 33
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://egytrafo.com/quality-sustainability/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://egytrafo.com/quality-sustainability/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "testing",
+          "display": "Temperature-rise test",
+          "source_url": "https://egytrafo.com/quality-sustainability/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "temperature-rise"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://egytrafo.com/oil-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://egytrafo.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "eis-energy",
+      "name": "EIS Energy",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10 MVA",
+          "source_url": "https://www.eisenergy.com.co/somos-eis-energy/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 10
+        },
+        {
+          "field": "voltage_class",
+          "display": "34.5 Kv",
+          "source_url": "https://www.eisenergy.com.co/somos-eis-energy/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 34.5
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.eisenergy.com.co/transformadores-colombia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.eisenergy.com.co/transformadores-colombia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.eisenergy.com.co/somos-eis-energy/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NTC 3445",
+          "source_url": "https://www.eisenergy.com.co/transformadores-colombia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NTC 3445"
+        },
+        {
+          "field": "standard",
+          "display": "NTC 818",
+          "source_url": "https://www.eisenergy.com.co/transformadores-colombia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NTC 818"
+        },
+        {
+          "field": "standard",
+          "display": "NTC 819",
+          "source_url": "https://www.eisenergy.com.co/transformadores-colombia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NTC 819"
+        },
+        {
+          "field": "standard",
+          "display": "RETIE",
+          "source_url": "https://www.eisenergy.com.co/transformadores-colombia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "RETIE"
         }
       ]
     },
@@ -475,6 +1420,60 @@
       ]
     },
     {
+      "slug": "elsewedy-electric-indonesia",
+      "name": "Elsewedy Electric Indonesia",
+      "last_reviewed": "2026-12-16",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Cileungsi",
+          "source_url": "https://www.elsewedyelectric.com/country?id=17",
+          "verification_status": "company-declared",
+          "checked": "2026-12-16",
+          "city": "Cileungsi"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.elsewedyelectric.com/country?id=17",
+          "verification_status": "company-declared",
+          "checked": "2026-12-16",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "elsewedy-electric-transformers",
+      "name": "Elsewedy Electric (Transformers)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "400 MVA",
+          "source_url": "https://www.elsewedyelectric.com/sub_product/power-transformers-1",
+          "verification_status": "company-declared",
+          "checked": "2026-11-30",
+          "mva_max": 400
+        },
+        {
+          "field": "voltage_class",
+          "display": "500 kV",
+          "source_url": "https://www.elsewedyelectric.com/sub_product/power-transformers-1",
+          "verification_status": "company-declared",
+          "checked": "2026-11-30",
+          "kv": 500
+        },
+        {
+          "field": "factory",
+          "display": "10th of Ramadan City",
+          "source_url": "https://www.elsewedyelectric.com/en/global-presence?v=Egypt",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "10th of Ramadan City"
+        }
+      ]
+    },
+    {
       "slug": "eltas-transformator",
       "name": "Eltaş Transformatör",
       "last_reviewed": "2026-10-16",
@@ -494,6 +1493,44 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "kv": 420
+        }
+      ]
+    },
+    {
+      "slug": "emc-thu-duc-electro-mechanical",
+      "name": "EMC – Thu Duc Electro-Mechanical",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "110kV",
+          "source_url": "https://codientd.com/en/home/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 110
+        },
+        {
+          "field": "factory",
+          "display": "Thu Duc",
+          "source_url": "https://codientd.com/en/capacity/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Thu Duc"
+        }
+      ]
+    },
+    {
+      "slug": "emic-gelex-group",
+      "name": "EMIC (Gelex group)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Bắc Ninh",
+          "source_url": "https://emic.com.vn/vn/nang-luc-san-xuat",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Bắc Ninh"
         }
       ]
     },
@@ -570,6 +1607,287 @@
       ]
     },
     {
+      "slug": "estel",
+      "name": "Estel",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.estel.co.th/products/cast_resin_transformer.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        }
+      ]
+    },
+    {
+      "slug": "faraday",
+      "name": "Faraday",
+      "last_reviewed": "2026-12-18",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "500 kV",
+          "source_url": "https://www.faradaysa.com.ar/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "kv": 500
+        }
+      ]
+    },
+    {
+      "slug": "first-philec-philec",
+      "name": "First Philec (Philec)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "4 MVA",
+          "source_url": "https://firstphilec.com/who-we-are/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 4
+        },
+        {
+          "field": "factory",
+          "display": "Tanauan City",
+          "source_url": "https://firstphilec.com/who-we-are/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Tanauan City"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://firstphilec.com/what-we-offer/distribution-transformers/drytype-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-11-09",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI C57",
+          "source_url": "https://firstphilec.com/what-we-offer/distribution-transformers/padmounted-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI C57"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://firstphilec.com/what-we-offer/distribution-transformers/drytype-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-11-09",
+          "code": "IEEE"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://firstphilec.com/who-we-are/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NEMA",
+          "source_url": "https://firstphilec.com/what-we-offer/distribution-transformers/pole-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NEMA"
+        }
+      ]
+    },
+    {
+      "slug": "fohama-electromecanica",
+      "name": "Fohama Electromecánica",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "40 MVA",
+          "source_url": "https://fohama.com.ar/transformadores/4",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 40
+        },
+        {
+          "field": "voltage_class",
+          "display": "132 kV",
+          "source_url": "https://fohama.com.ar/transformadores/4",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 132
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://fohama.com.ar/fohama-hoy",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://fohama.com.ar/transformadores/4",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 76",
+          "source_url": "https://fohama.com.ar/transformadores/2",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 76"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM 2250",
+          "source_url": "https://fohama.com.ar/transformadores/2",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM 2250"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM 2476",
+          "source_url": "https://fohama.com.ar/calidad",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM 2476"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://fohama.com.ar/calidad",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "free-state-transformers",
+      "name": "Free State Transformers",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "40 MVA",
+          "source_url": "https://freestatetransformers.co.za/transformers/power-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 40
+        },
+        {
+          "field": "voltage_class",
+          "display": "132kV",
+          "source_url": "https://freestatetransformers.co.za/transformers/power-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 132
+        },
+        {
+          "field": "factory",
+          "display": "Bloemfontein",
+          "source_url": "https://freestatetransformers.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Bloemfontein"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://freestatetransformers.co.za/transformers/distribution-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "SANS 780",
+          "source_url": "https://freestatetransformers.co.za/transformers/distribution-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "SANS 780"
+        }
+      ]
+    },
+    {
+      "slug": "fyr-ingenieros-s-a-c-transformadores",
+      "name": "FYR Ingenieros S.A.C. (Transformadores)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "5 MVA",
+          "source_url": "https://fyringenieros.com/media-potencia",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 5
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://fyringenieros.com/certificaciones/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NTC 3445",
+          "source_url": "https://fyringenieros.com/secos",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NTC 3445"
+        },
+        {
+          "field": "standard",
+          "display": "NTC 3654",
+          "source_url": "https://fyringenieros.com/secos",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NTC 3654"
+        },
+        {
+          "field": "standard",
+          "display": "RETIE",
+          "source_url": "https://fyringenieros.com/secos",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "RETIE"
+        }
+      ]
+    },
+    {
+      "slug": "ganelec",
+      "name": "GANELEC",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Johannesburg",
+          "source_url": "https://ganelec.co.za/pages/about-us",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Johannesburg"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://ganelec.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
       "slug": "ge-vernova",
       "name": "GE Vernova",
       "last_reviewed": "2026-09-01",
@@ -580,6 +1898,45 @@
           "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-deliver-extra-high-voltage-transformers-shunt-reactors-renewable-energy",
           "verification_status": "company-declared",
           "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "slug": "grupo-eminsa",
+      "name": "Grupo EMINSA",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "34.5 kV",
+          "source_url": "https://eminsa.com/mtn/productos/subestacion",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 34.5
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://eminsa.com/nosotros",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE C57",
+          "source_url": "https://eminsa.com/mtn/productos/subestacion",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE C57"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://eminsa.com/nosotros",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
         }
       ]
     },
@@ -595,6 +1952,53 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "mva_max": 5
+        }
+      ]
+    },
+    {
+      "slug": "habt-electrical-equipment-and-transformer-mfg",
+      "name": "HABT Electrical Equipment & Transformer Mfg.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "25.000kVA",
+          "source_url": "https://habt.com.vn/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "mva_max": 25
+        },
+        {
+          "field": "voltage_class",
+          "display": "35kV",
+          "source_url": "https://habt.com.vn/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "kv": 35
+        },
+        {
+          "field": "factory",
+          "display": "Bắc Ninh",
+          "source_url": "https://habt.com.vn/ve-chung-toi/gia-tri-cot-loi/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Bắc Ninh"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://habt.com.vn/ve-chung-toi/gia-tri-cot-loi/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://habt.com.vn/ve-chung-toi/gia-tri-cot-loi/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
         }
       ]
     },
@@ -622,6 +2026,61 @@
       ]
     },
     {
+      "slug": "havec-vietnam-electrical-equipment-mfg",
+      "name": "HAVEC – Vietnam Electrical Equipment Mfg.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "25.000 KVA",
+          "source_url": "https://havec.vn/gioi-thieu.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 25
+        },
+        {
+          "field": "voltage_class",
+          "display": "35 kV",
+          "source_url": "https://havec.vn/gioi-thieu.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 35
+        },
+        {
+          "field": "factory",
+          "display": "Hà Nội",
+          "source_url": "https://havec.vn/gioi-thieu.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Hà Nội"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://havec.vn/gioi-thieu.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://havec.vn/gioi-thieu.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "TCVN 6306",
+          "source_url": "https://havec.vn/gioi-thieu.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "TCVN 6306"
+        }
+      ]
+    },
+    {
       "slug": "hd-hyundai-electric",
       "name": "HD Hyundai Electric",
       "last_reviewed": "2026-09-01",
@@ -632,6 +2091,116 @@
           "source_url": "https://hbafutureenergy.com/portfolio/anma-offshore-substation-south-korea/",
           "verification_status": "company-declared",
           "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "slug": "henan-huachen-electric-power",
+      "name": "Henan Huachen Electric Power Co., Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "220 kV",
+          "source_url": "https://www.huachenpower.com",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 220
+        },
+        {
+          "field": "factory",
+          "display": "Zhengzhou",
+          "source_url": "https://www.huachenpower.com/privacy-policy/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Zhengzhou"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.huachenpower.com",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.huachenpower.com",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        }
+      ]
+    },
+    {
+      "slug": "hengfengyou-electric-group",
+      "name": "Hengfengyou Electric Group",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "500MVA",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 500
+        },
+        {
+          "field": "voltage_class",
+          "display": "400kV",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 400
+        },
+        {
+          "field": "factory",
+          "display": "Qingdao",
+          "source_url": "https://www.hengfengyou.com/company/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Qingdao"
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "testing",
+          "display": "Temperature-rise test",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "temperature-rise"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.hengfengyou.com/products/power_transformer/1547.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
         }
       ]
     },
@@ -674,6 +2243,36 @@
       ]
     },
     {
+      "slug": "hitachi-energy-brasil",
+      "name": "Hitachi Energy Brasil",
+      "last_reviewed": "2026-12-18",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Blumenau",
+          "source_url": "https://www.hitachienergy.com/br/pt/company/company-profile/hitachi-energy-in-brazil",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "city": "Blumenau"
+        }
+      ]
+    },
+    {
+      "slug": "hitachi-energy-colombia",
+      "name": "Hitachi Energy Colombia",
+      "last_reviewed": "2026-12-18",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Dosquebradas",
+          "source_url": "https://www.hitachienergy.com/latam/es/news-and-events/press-releases/2023/11/hitachi-energy-increases-transformer-production-thanks-to-the-expansion-of-its-factory-in-dosquebradas-risaralda",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "city": "Dosquebradas"
+        }
+      ]
+    },
+    {
       "slug": "hitachi-energy-india",
       "name": "Hitachi Energy India",
       "last_reviewed": "2026-09-01",
@@ -684,6 +2283,82 @@
           "source_url": "https://www.hitachienergy.com/ch/de/news-and-events/press-releases/2025/06/hitachi-energy-india-to-deliver-765-kv-transformers-to-power-grid-corporation-of-india-limited-to-advance-country-s-grid-expansion",
           "verification_status": "company-declared",
           "checked": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "slug": "hitachi-energy-thailand",
+      "name": "Hitachi Energy Thailand",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Samutprakarn",
+          "source_url": "https://www.hitachienergy.com/ch/it/news-and-events/press-releases/2025/08/hitachi-energy-invests-455-million-thb-14-million-usd-to-expand-transformer-operations-in-thailand-to-meet-accelerating-demand",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Samutprakarn"
+        }
+      ]
+    },
+    {
+      "slug": "hitachi-energy-transformers-sae",
+      "name": "Hitachi Energy Transformers SAE",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "10th of Ramadan",
+          "source_url": "https://www.hitachienergy.com/careers/open-jobs/details/JID3-206669",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "10th of Ramadan"
+        }
+      ]
+    },
+    {
+      "slug": "hitachi-energy-vietnam",
+      "name": "Hitachi Energy Vietnam",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Bac Ninh",
+          "source_url": "https://www.hitachienergy.com/news/press-releases/2023/11/hitachi-energy-inaugurates-cutting-edge-transformers-factory-in-vietnam",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Bac Ninh"
+        }
+      ]
+    },
+    {
+      "slug": "hunan-electric-power-insulator-and-apparatus-co-ltd-sandian",
+      "name": "Hunan Electric Power Insulator and Apparatus Co., Ltd. (SANDIAN)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "500kV",
+          "source_url": "https://www.sandian-electric.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 500
+        },
+        {
+          "field": "factory",
+          "display": "Liling",
+          "source_url": "https://www.sandian-electric.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Liling"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.sandian-electric.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
         }
       ]
     },
@@ -752,6 +2427,53 @@
       ]
     },
     {
+      "slug": "imem-transformadores",
+      "name": "IMEM Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "3000 kVa",
+          "source_url": "https://www.transformadorelectrico.com/tipopedestal.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 3
+        },
+        {
+          "field": "factory",
+          "display": "Apaseo el Grande",
+          "source_url": "https://www.transformadorelectrico.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "city": "Apaseo el Grande"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI C57",
+          "source_url": "https://www.transformadorelectrico.com/tiposeco.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI C57"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM 2276",
+          "source_url": "https://www.transformadorelectrico.com/tiposeco.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM 2276"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-285-ANCE",
+          "source_url": "https://www.transformadorelectrico.com/tipopedestal.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-285-ANCE"
+        }
+      ]
+    },
+    {
       "slug": "imp-powers",
       "name": "IMP Powers",
       "last_reviewed": "2026-10-16",
@@ -800,6 +2522,53 @@
       ]
     },
     {
+      "slug": "inatra",
+      "name": "INATRA",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "24.000 kVA",
+          "source_url": "https://inatra.com/transformador/trifasico-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 24
+        },
+        {
+          "field": "voltage_class",
+          "display": "73 kV",
+          "source_url": "https://inatra.com/transformador/trifasico-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 73
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://inatra.com/transformador/trifasico-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE C57",
+          "source_url": "https://inatra.com/nosotros/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE C57"
+        },
+        {
+          "field": "standard",
+          "display": "INEN 2120",
+          "source_url": "https://inatra.com/nosotros/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "INEN 2120"
+        }
+      ]
+    },
+    {
       "slug": "indo-tech-transformers",
       "name": "Indo Tech Transformers",
       "last_reviewed": "2026-10-16",
@@ -828,6 +2597,270 @@
           "checked": "2026-10-16",
           "country": "India",
           "city": "Kancheepuram"
+        }
+      ]
+    },
+    {
+      "slug": "inelpa-transformadores",
+      "name": "INELPA Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "5000kVA",
+          "source_url": "https://www.inelpa.com.ar/productos/cobre/subtransmision/reductor",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 5
+        },
+        {
+          "field": "voltage_class",
+          "display": "36 kV",
+          "source_url": "https://www.inelpa.com.ar/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        },
+        {
+          "field": "standard",
+          "display": "IEC 76",
+          "source_url": "https://www.inelpa.com.ar/storage/2026/04/inelpa-catalogo2026.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-15",
+          "code": "IEC 76"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM",
+          "source_url": "https://www.inelpa.com.ar/productos/cobre/subtransmision/reductor",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM"
+        }
+      ]
+    },
+    {
+      "slug": "ingeluz",
+      "name": "Ingeluz",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "13 MVA",
+          "source_url": "https://ingeluz.cl/fabricacion-de-transformadores/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 13
+        },
+        {
+          "field": "voltage_class",
+          "display": "35 kV",
+          "source_url": "https://ingeluz.cl/fabricacion-de-transformadores/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 35
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://ingeluz.cl/fabricacion-de-transformadores/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://ingeluz.cl/fabricacion-de-transformadores/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        }
+      ]
+    },
+    {
+      "slug": "itaipu-transformadores",
+      "name": "Itaipu Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Itápolis",
+          "source_url": "https://itaiputransformadores.com.br/sobre/historia",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Itápolis"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://itaiputransformadores.com.br/sobre/historia",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "itam-industria-de-transformadores-amazonas",
+      "name": "ITAM – Indústria de Transformadores Amazonas",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "50 MVA",
+          "source_url": "https://www.itam.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 50
+        },
+        {
+          "field": "factory",
+          "display": "Manaus",
+          "source_url": "https://www.itam.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Manaus"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.itam.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "itb-transformadores",
+      "name": "ITB Equipamentos Elétricos",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "3.000 kVA",
+          "source_url": "https://www.itb.ind.br/produtos",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 3
+        },
+        {
+          "field": "factory",
+          "display": "Birigui",
+          "source_url": "https://www.itb.ind.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-17",
+          "city": "Birigui"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.itb.ind.br/sobre/certificacoes",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "itel-transformadores",
+      "name": "ITEL Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "1.500 kVA",
+          "source_url": "https://www.iteltransformadores.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 1.5
+        },
+        {
+          "field": "factory",
+          "display": "Uberlândia",
+          "source_url": "https://www.iteltransformadores.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Uberlândia"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 12454",
+          "source_url": "https://www.iteltransformadores.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 12454"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 5356",
+          "source_url": "https://www.iteltransformadores.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 5356"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 5440",
+          "source_url": "https://www.iteltransformadores.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 5440"
+        }
+      ]
+    },
+    {
+      "slug": "itesa",
+      "name": "ITESA",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "20 MVA",
+          "source_url": "https://www.itesa.com.pe/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "mva_max": 20
+        },
+        {
+          "field": "factory",
+          "display": "Los Olivos",
+          "source_url": "https://www.itesa.com.pe/transformadores/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Los Olivos"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.itesa.com.pe/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "itesa-transformadores-mexico",
+      "name": "Itesa Transformadores (My Energy by Itesa)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "5000 kVA",
+          "source_url": "https://itesa.com.mx/nuestra-empresa/index.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 5
+        },
+        {
+          "field": "factory",
+          "display": "Tecámac",
+          "source_url": "https://itesa.com.mx/nuestra-empresa/index.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Tecámac"
         }
       ]
     },
@@ -896,6 +2929,53 @@
       ]
     },
     {
+      "slug": "jiangsu-dingmao-amorphous-technology-inc",
+      "name": "Jiangsu Dingmao Amorphous Technology Inc.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10MVA",
+          "source_url": "https://www.dmtransformer.com/about-us",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 10
+        },
+        {
+          "field": "voltage_class",
+          "display": "35kV",
+          "source_url": "https://www.dmtransformer.com/about-us",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 35
+        },
+        {
+          "field": "factory",
+          "display": "Taizhou",
+          "source_url": "https://www.dmtransformer.com/about-us",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Taizhou"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://www.dmtransformer.com/single-phase-pole-top-transformers.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.dmtransformer.com/single-phase-pole-top-transformers.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        }
+      ]
+    },
+    {
       "slug": "jiangsu-huapeng-jshp-huapeng-group",
       "name": "Jiangsu Huapeng (JSHP, Huapeng Group)",
       "last_reviewed": "2026-10-15",
@@ -931,6 +3011,29 @@
           "verification_status": "company-declared",
           "checked": "2026-10-15",
           "kv": 850
+        }
+      ]
+    },
+    {
+      "slug": "jund-trafo",
+      "name": "Jund-Trafo",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.jundtrafo.com.br/sobre",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 5356",
+          "source_url": "https://www.jundtrafo.com.br/sobre",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 5356"
         }
       ]
     },
@@ -994,6 +3097,817 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "code": "ISO 9001:2015"
+        }
+      ]
+    },
+    {
+      "slug": "lakshmi-transformers-and-electricals",
+      "name": "Lakshmi Transformers and Electricals",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "30MVA",
+          "source_url": "https://www.lteindia.in/transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 30
+        },
+        {
+          "field": "voltage_class",
+          "display": "66kv",
+          "source_url": "https://www.lteindia.in/transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 66
+        },
+        {
+          "field": "factory",
+          "display": "Agra",
+          "source_url": "https://www.lteindia.in/contact-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Agra"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://www.lteindia.in/transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        }
+      ]
+    },
+    {
+      "slug": "laymon-transformadores",
+      "name": "Laymon Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "150 KVA",
+          "source_url": "https://laymon.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 0.15
+        },
+        {
+          "field": "factory",
+          "display": "Monterrey",
+          "source_url": "https://laymon.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Monterrey"
+        }
+      ]
+    },
+    {
+      "slug": "lh-marthinusen-actom-division-large-transformers",
+      "name": "LH Marthinusen (ACTOM division - Large Transformers)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Denver",
+          "source_url": "https://www.lhm.co.za/about.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Denver"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.lhm.co.za/about.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "los-conce-transformadores",
+      "name": "Los Conce Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "300 MVA",
+          "source_url": "https://www.losconce.com.ar/potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 300
+        },
+        {
+          "field": "voltage_class",
+          "display": "230 kV",
+          "source_url": "https://www.losconce.com.ar/potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 230
+        },
+        {
+          "field": "factory",
+          "display": "Esteban Echeverría",
+          "source_url": "https://www.losconce.com.ar/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Esteban Echeverría"
+        },
+        {
+          "field": "standard",
+          "display": "ABNT",
+          "source_url": "https://www.losconce.com.ar/potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ABNT"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://www.losconce.com.ar/potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.losconce.com.ar/potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM 2250",
+          "source_url": "https://www.losconce.com.ar/distribucion/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM 2250"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.losconce.com.ar/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "magnetron",
+      "name": "Magnetron",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10MVA",
+          "source_url": "https://www.magnetron.com.co/es/productos/transformador-de-pequena-potencia",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 10
+        },
+        {
+          "field": "factory",
+          "display": "Pereira",
+          "source_url": "https://www.magnetron.com.co/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Pereira"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://www.magnetron.com.co/es/productos/transformador-de-pequena-potencia",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.magnetron.com.co/es/productos/transformador-de-pequena-potencia",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        },
+        {
+          "field": "standard",
+          "display": "NTC",
+          "source_url": "https://www.magnetron.com.co/es/productos/transformador-de-pequena-potencia",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NTC"
+        }
+      ]
+    },
+    {
+      "slug": "magnus-transformadores",
+      "name": "Magnus Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "3 MVA",
+          "source_url": "https://magnustrafo.com/produtos/transformador-refrigerado-a-oleo/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 3
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://magnustrafo.com/empresa/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 5356",
+          "source_url": "https://magnustrafo.com/produtos/transformador-refrigerado-a-oleo/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 5356"
+        }
+      ]
+    },
+    {
+      "slug": "malaysia-transformer-mfg-mtm",
+      "name": "Malaysia Transformer Mfg (MTM)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "100MVA",
+          "source_url": "https://www.mtmsb.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 100
+        },
+        {
+          "field": "voltage_class",
+          "display": "150kV",
+          "source_url": "https://www.mtmsb.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 150
+        }
+      ]
+    },
+    {
+      "slug": "matlakse",
+      "name": "Matlakse",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "500MVA",
+          "source_url": "https://www.matlakse.co.za/distribution-transformers-1.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 500
+        },
+        {
+          "field": "voltage_class",
+          "display": "550kV",
+          "source_url": "https://www.matlakse.co.za/distribution-transformers-1.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 550
+        },
+        {
+          "field": "factory",
+          "display": "Bloemfontein",
+          "source_url": "https://www.matlakse.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Bloemfontein"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://www.matlakse.co.za/cast-resin-dry-type.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.matlakse.co.za/distribution-transformers-1.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.matlakse.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "SANS 780",
+          "source_url": "https://www.matlakse.co.za/cast-resin-dry-type.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "SANS 780"
+        }
+      ]
+    },
+    {
+      "slug": "mayo-transformadores",
+      "name": "Mayo Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "20 MVA",
+          "source_url": "https://www.gcmayo.com/transformadores",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 20
+        },
+        {
+          "field": "voltage_class",
+          "display": "132 kV",
+          "source_url": "https://www.gcmayo.com/transformadores",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 132
+        },
+        {
+          "field": "factory",
+          "display": "Rosario",
+          "source_url": "https://www.gcmayo.com/transformadores",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Rosario"
+        }
+      ]
+    },
+    {
+      "slug": "mbt-electrical-equipment",
+      "name": "MBT Electrical Equipment",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "35kV",
+          "source_url": "https://vietnamtransformer.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 35
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://vietnamtransformer.com/our-products-category/oil-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://vietnamtransformer.com/about/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "meiden-singapore-pte-ltd-transformers-and-substation",
+      "name": "Meiden Singapore Pte Ltd (Transformers & Substation)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "100MVA",
+          "source_url": "https://www.meidensha.com/msl/products/prod_01/index.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 100
+        },
+        {
+          "field": "voltage_class",
+          "display": "154kV",
+          "source_url": "https://www.meidensha.com/msl/products/prod_01/index.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 154
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://www.meidensha.com/msl/products/prod_01/index.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://www.meidensha.com/msl/products/prod_02/index.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.meidensha.com/msl/products/prod_02/index.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        }
+      ]
+    },
+    {
+      "slug": "met-maghreb-electro-technique",
+      "name": "MET - Maghreb Electro Technique (BELTRANSFO)",
+      "last_reviewed": "2026-12-18",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "25 MVA",
+          "source_url": "https://met.ma/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "mva_max": 25
+        },
+        {
+          "field": "voltage_class",
+          "display": "90 kV",
+          "source_url": "https://met.ma/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "kv": 90
+        },
+        {
+          "field": "factory",
+          "display": "Casablanca",
+          "source_url": "https://met.ma/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "city": "Casablanca"
+        }
+      ]
+    },
+    {
+      "slug": "miron",
+      "name": "Miron",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "120 MVA",
+          "source_url": "https://miron.com.ar/soluciones/transformadores-en-bano-de-aceite/",
+          "verification_status": "company-declared",
+          "checked": "2026-11-19",
+          "mva_max": 120
+        },
+        {
+          "field": "voltage_class",
+          "display": "132 KV",
+          "source_url": "https://miron.com.ar/soluciones/transformadores-en-bano-de-aceite/",
+          "verification_status": "company-declared",
+          "checked": "2026-11-19",
+          "kv": 132
+        },
+        {
+          "field": "factory",
+          "display": "Gral. Rodriguez",
+          "source_url": "https://miron.com.ar/quienes-somos-miron/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Gral. Rodriguez"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://miron.com.ar/soluciones/transformadores-en-bano-de-aceite/",
+          "verification_status": "company-declared",
+          "checked": "2026-11-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://miron.com.ar/soluciones/transformadores-de-aislacion-seca/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM",
+          "source_url": "https://miron.com.ar/soluciones/transformadores-en-bano-de-aceite/",
+          "verification_status": "company-declared",
+          "checked": "2026-11-19",
+          "code": "IRAM"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM 2277",
+          "source_url": "https://miron.com.ar/soluciones/transformadores-de-aislacion-seca/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM 2277"
+        }
+      ]
+    },
+    {
+      "slug": "moretran",
+      "name": "Moretran",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "20 MVA",
+          "source_url": "https://www.moretran.ec/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 20
+        },
+        {
+          "field": "standard",
+          "display": "IEEE C37.74",
+          "source_url": "https://www.moretran.ec/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE C37.74"
+        },
+        {
+          "field": "standard",
+          "display": "INEN 2120",
+          "source_url": "https://www.moretran.ec/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "INEN 2120"
+        },
+        {
+          "field": "standard",
+          "display": "INEN 2683",
+          "source_url": "https://www.moretran.ec/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "INEN 2683"
+        },
+        {
+          "field": "standard",
+          "display": "INEN 2684",
+          "source_url": "https://www.moretran.ec/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "INEN 2684"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.moretran.ec/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "narayan-powertech",
+      "name": "Narayan Powertech Pvt. Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "36 kV",
+          "source_url": "https://www.narayanpowertech.com/products/medium_voltage",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        },
+        {
+          "field": "factory",
+          "display": "Padra",
+          "source_url": "https://www.narayanpowertech.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Padra"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60044",
+          "source_url": "https://www.narayanpowertech.com/products/medium_voltage",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60044"
+        }
+      ]
+    },
+    {
+      "slug": "nile-transformers",
+      "name": "Nile Transformers",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "50 MVA",
+          "source_url": "https://niletransformers.com/manufacturing/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 50
+        },
+        {
+          "field": "voltage_class",
+          "display": "132 KV",
+          "source_url": "https://niletransformers.com/manufacturing/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 132
+        },
+        {
+          "field": "factory",
+          "display": "Jinja",
+          "source_url": "https://niletransformers.com/manufacturing/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Jinja"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://niletransformers.com/about/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "nova-transformer-services",
+      "name": "Nova Transformer Services",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "36 kV",
+          "source_url": "https://www.novatransformer.com.ng/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        },
+        {
+          "field": "factory",
+          "display": "Abuja",
+          "source_url": "https://www.novatransformer.com.ng/about.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Abuja"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.novatransformer.com.ng/product.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        }
+      ]
+    },
+    {
+      "slug": "orion-transformers-and-electrics",
+      "name": "Orion Transformers and Electrics",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "33KV",
+          "source_url": "https://oriontransformers.com/our-products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 33
+        },
+        {
+          "field": "factory",
+          "display": "Kampala",
+          "source_url": "https://oriontransformers.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Kampala"
+        }
+      ]
+    },
+    {
+      "slug": "partiluz",
+      "name": "Partiluz",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.partiluz.com.uy/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "pearl-electric-co-ltd",
+      "name": "Pearl Electric Co., Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "150MVA",
+          "source_url": "https://www.pearltransformer.com/66KV-69KV-110KV-220KV-TWO-WINDING-POWER-TRANSFORMER-pd527624668.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 150
+        },
+        {
+          "field": "voltage_class",
+          "display": "220KV",
+          "source_url": "https://www.pearltransformer.com/66KV-69KV-110KV-220KV-TWO-WINDING-POWER-TRANSFORMER-pd527624668.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 220
+        },
+        {
+          "field": "factory",
+          "display": "GuangZhou",
+          "source_url": "https://www.pearltransformer.com/66KV-69KV-110KV-220KV-TWO-WINDING-POWER-TRANSFORMER-pd527624668.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "GuangZhou"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://www.pearltransformer.com/5MVA-10MVA-HERMETICALLY-SEALED-OIL-IMMERSED-TRANSFORMER-pd577624668.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.pearltransformer.com/66KV-69KV-110KV-220KV-TWO-WINDING-POWER-TRANSFORMER-pd527624668.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        }
+      ]
+    },
+    {
+      "slug": "power-transformers-pty-ltd",
+      "name": "Power Transformers (Pty) Ltd",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "5 MVA",
+          "source_url": "https://powertransformers.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 5
+        },
+        {
+          "field": "voltage_class",
+          "display": "33kV",
+          "source_url": "https://powertransformers.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 33
+        },
+        {
+          "field": "factory",
+          "display": "Cape Town",
+          "source_url": "https://powertransformers.co.za/about/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Cape Town"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://powertransformers.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "SANS 780",
+          "source_url": "https://powertransformers.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "SANS 780"
         }
       ]
     },
@@ -1074,6 +3988,216 @@
       ]
     },
     {
+      "slug": "prominsa",
+      "name": "Prominsa",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "5000 KVA",
+          "source_url": "https://prominsa.com.do/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 5
+        }
+      ]
+    },
+    {
+      "slug": "pt-bambang-djaja-bandd-transformers",
+      "name": "PT Bambang Djaja (B&D Transformers)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "167 MVA",
+          "source_url": "https://bambangdjaja.com/products/power-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 167
+        },
+        {
+          "field": "voltage_class",
+          "display": "275 kV",
+          "source_url": "https://bambangdjaja.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 275
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://bambangdjaja.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-11-30",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://bambangdjaja.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-11-30",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "SPLN",
+          "source_url": "https://bambangdjaja.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-11-30",
+          "code": "SPLN"
+        }
+      ]
+    },
+    {
+      "slug": "qingdao-hengfengshuai-electric",
+      "name": "Qingdao Hengfengshuai Electric Co., Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "400MVA",
+          "source_url": "https://www.hengfengshuai.com/cp/Power_Transformer/374.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 400
+        },
+        {
+          "field": "voltage_class",
+          "display": "400kv",
+          "source_url": "https://www.hengfengshuai.com/cp/Power_Transformer/374.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 400
+        },
+        {
+          "field": "factory",
+          "display": "Qingdao",
+          "source_url": "https://www.hengfengshuai.com/Distributor/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Qingdao"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.hengfengshuai.com/cp/Power_Transformer/374.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        }
+      ]
+    },
+    {
+      "slug": "quantum-electric",
+      "name": "Quantum Electric",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "5000 kVA",
+          "source_url": "https://quantumelectric.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 5
+        },
+        {
+          "field": "voltage_class",
+          "display": "34.5kV",
+          "source_url": "https://quantumelectric.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 34.5
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J ANCE",
+          "source_url": "https://quantumelectric.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J ANCE"
+        },
+        {
+          "field": "standard",
+          "display": "NOM-002-SEDE",
+          "source_url": "https://quantumelectric.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NOM-002-SEDE"
+        }
+      ]
+    },
+    {
+      "slug": "raeza",
+      "name": "Raeza",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "NMX-J-116-ANCE",
+          "source_url": "https://raeza.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-116-ANCE"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-169-ANCE",
+          "source_url": "https://raeza.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-169-ANCE"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-285-ANCE",
+          "source_url": "https://raeza.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-285-ANCE"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-287-ANCE",
+          "source_url": "https://raeza.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-287-ANCE"
+        }
+      ]
+    },
+    {
+      "slug": "refortrafo",
+      "name": "Refortrafo",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "São Carlos",
+          "source_url": "https://www.refortrafo.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "São Carlos"
+        },
+        {
+          "field": "standard",
+          "display": "ABNT 5356",
+          "source_url": "https://www.refortrafo.com.br/transformadores",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ABNT 5356"
+        },
+        {
+          "field": "standard",
+          "display": "ABNT 5440",
+          "source_url": "https://www.refortrafo.com.br/transformadores",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ABNT 5440"
+        }
+      ]
+    },
+    {
       "slug": "resolute-grid",
       "name": "Resolute Grid",
       "last_reviewed": "2026-11-04",
@@ -1102,6 +4226,309 @@
           "verification_status": "company-declared",
           "checked": "2026-11-04",
           "kv": 345
+        }
+      ]
+    },
+    {
+      "slug": "romagnole",
+      "name": "Romagnole",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10.000 kVA",
+          "source_url": "https://www.romagnole.com.br/produtos/transformador-industrial-trifasico/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 10
+        },
+        {
+          "field": "voltage_class",
+          "display": "36.2 kV",
+          "source_url": "https://www.romagnole.com.br/en/produtos/transformador-industrial-trifasico/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36.2
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.romagnole.com.br/en/sobre-nos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 5356",
+          "source_url": "https://www.romagnole.com.br/en/produtos/transformador-industrial-trifasico/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 5356"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 5440",
+          "source_url": "https://www.romagnole.com.br/en/produtos/transformador-industrial-trifasico/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 5440"
+        }
+      ]
+    },
+    {
+      "slug": "rvr-transformadores",
+      "name": "RVR Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Quito",
+          "source_url": "https://www.rvrtransformadores.com/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Quito"
+        }
+      ]
+    },
+    {
+      "slug": "rymel-ingenieria-electrica",
+      "name": "RYMEL Ingeniería Eléctrica",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10 MVA",
+          "source_url": "https://rymel.com.co/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "mva_max": 10
+        },
+        {
+          "field": "voltage_class",
+          "display": "36 kV",
+          "source_url": "https://rymel.com.co/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        },
+        {
+          "field": "factory",
+          "display": "Copacabana",
+          "source_url": "https://rymel.com.co/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "city": "Copacabana"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://rymel.com.co/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "s-p-electric-industry-fulllite",
+      "name": "S.P. Electric Industry (Fulllite)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "5000 kVA",
+          "source_url": "https://transformerthailand.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 5
+        },
+        {
+          "field": "voltage_class",
+          "display": "36 kV",
+          "source_url": "https://transformerthailand.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://transformerthailand.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "sahabhant-electric",
+      "name": "Sahabhant Electric",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://sahabhant.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://sahabhant.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://sahabhant.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://sahabhant.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "sanaky-song-hong-viet",
+      "name": "Sanaky (Song Hong Viet)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "63 MVA",
+          "source_url": "https://sanaky-vn.com/en/products/transformers/power-transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 63
+        },
+        {
+          "field": "voltage_class",
+          "display": "220kV",
+          "source_url": "https://sanaky-vn.com/en/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 220
+        },
+        {
+          "field": "factory",
+          "display": "Kim Thanh",
+          "source_url": "https://sanaky-vn.com/en/about-sanaky/location",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Kim Thanh"
+        },
+        {
+          "field": "testing",
+          "display": "Short-circuit test",
+          "source_url": "https://sanaky-vn.com/en/products/transformers/power-transformers",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "short-circuit"
+        }
+      ]
+    },
+    {
+      "slug": "servelec",
+      "name": "Servelec",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "1000 kVA",
+          "source_url": "https://www.servelec.com.ar/la-empresa/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 1
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.servelec.com.ar/la-empresa/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM",
+          "source_url": "https://www.servelec.com.ar/la-empresa/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.servelec.com.ar/la-empresa/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "sgb-my-sdn-bhd",
+      "name": "SGB MY Sdn Bhd",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "40 MVA",
+          "source_url": "https://www.sgb-smit.com/sgb-smit-group/locations/malaysia-nilai-sgb-my",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 40
+        },
+        {
+          "field": "factory",
+          "display": "Nilai",
+          "source_url": "https://www.sgb-smit.com/sgb-smit-group/locations/malaysia-nilai-sgb-my",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Nilai"
+        }
+      ]
+    },
+    {
+      "slug": "sgb-smit-power-matla-ex-powertech",
+      "name": "SGB-SMIT Power Matla (ex-Powertech)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "800MVA",
+          "source_url": "https://sgbsmitpowermatla.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 800
+        },
+        {
+          "field": "voltage_class",
+          "display": "420kV",
+          "source_url": "https://sgbsmitpowermatla.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 420
+        },
+        {
+          "field": "factory",
+          "display": "Pretoria",
+          "source_url": "https://sgbsmitpowermatla.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Pretoria"
         }
       ]
     },
@@ -1161,6 +4588,115 @@
       ]
     },
     {
+      "slug": "siemens-energy-brasil",
+      "name": "Siemens Energy Brasil",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Jundiaí",
+          "source_url": "https://www.omterra.com/br/pt.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Jundiaí"
+        }
+      ]
+    },
+    {
+      "slug": "siemens-energy-guanajuato",
+      "name": "Omterra México (formerly Siemens Energy)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Guanajuato",
+          "source_url": "https://www.omterra.com/mx/es.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Guanajuato"
+        }
+      ]
+    },
+    {
+      "slug": "sintra-sinarindo-elektrik-sse",
+      "name": "Sintra Sinarindo Elektrik (SSE)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "150 MVA",
+          "source_url": "https://www.sintra.co.id/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 150
+        },
+        {
+          "field": "voltage_class",
+          "display": "161 kV",
+          "source_url": "https://www.sintra.co.id/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 161
+        },
+        {
+          "field": "factory",
+          "display": "Lippo Cikarang",
+          "source_url": "https://www.sintra.co.id/about.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-10",
+          "city": "Lippo Cikarang"
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://www.sintra.co.id/product-profiles/power-transformers.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "testing",
+          "display": "Temperature-rise test",
+          "source_url": "https://www.sintra.co.id/product-profiles/power-transformers.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "temperature-rise"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.sintra.co.id/product-profiles/power-transformers.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE C57",
+          "source_url": "https://www.sintra.co.id/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE C57"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.sintra.co.id/about.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-10",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "SPLN",
+          "source_url": "https://www.sintra.co.id/product-profiles/power-transformers.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "SPLN"
+        }
+      ]
+    },
+    {
       "slug": "skipperseil-limited",
       "name": "SkipperSeil Limited",
       "last_reviewed": "2026-10-16",
@@ -1216,6 +4752,124 @@
       ]
     },
     {
+      "slug": "tadeo-czerweny",
+      "name": "Tadeo Czerweny",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "600 MVA",
+          "source_url": "https://www.tadeoczerweny.com/productos/1565",
+          "verification_status": "company-declared",
+          "checked": "2026-09-30",
+          "mva_max": 600
+        },
+        {
+          "field": "voltage_class",
+          "display": "550 kV",
+          "source_url": "https://www.tadeoczerweny.com/productos/1565",
+          "verification_status": "company-declared",
+          "checked": "2026-09-30",
+          "kv": 550
+        },
+        {
+          "field": "factory",
+          "display": "Gálvez",
+          "source_url": "https://www.tadeoczerweny.com/contacto",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Gálvez"
+        },
+        {
+          "field": "standard",
+          "display": "ABNT",
+          "source_url": "https://www.tadeoczerweny.com/productos/2",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ABNT"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://www.tadeoczerweny.com/productos/2",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.tadeoczerweny.com/productos/2",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM",
+          "source_url": "https://www.tadeoczerweny.com/productos/2",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM"
+        }
+      ]
+    },
+    {
+      "slug": "tanelec-limited-tanzania-electric-supply-jv",
+      "name": "TANELEC Limited (Tanzania Electric Supply JV)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Arusha",
+          "source_url": "https://tanelec.co.tz/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Arusha"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://tanelec.co.tz/service/distribution-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://tanelec.co.tz/service/power-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://tanelec.co.tz/service/power-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://tanelec.co.tz/service/power-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://tanelec.co.tz/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
       "slug": "tbea-group-changji-hq-shenyang-hengyang-tianjin-plants",
       "name": "TBEA Group (Changji HQ; Shenyang, Hengyang, Tianjin plants)",
       "last_reviewed": "2026-10-15",
@@ -1235,6 +4889,68 @@
           "verification_status": "company-declared",
           "checked": "2026-10-15",
           "kv": 1100
+        }
+      ]
+    },
+    {
+      "slug": "tecksa",
+      "name": "TECKSA",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "voltage_class",
+          "display": "34.5KV",
+          "source_url": "https://tecksa.com.mx/transformadores_subestacion_trifasico.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 34.5
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-284",
+          "source_url": "https://tecksa.com.mx/transformadores_subestacion_trifasico.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-284"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-351",
+          "source_url": "https://tecksa.com.mx/transformadores_seco_baja_tension.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-351"
+        }
+      ]
+    },
+    {
+      "slug": "tecnoelectro",
+      "name": "Tecnoelectro",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10.000 KVA",
+          "source_url": "https://tecno-electro.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 10
+        },
+        {
+          "field": "standard",
+          "display": "IRAM 2250",
+          "source_url": "https://tecno-electro.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM 2250"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM 2269",
+          "source_url": "https://tecno-electro.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM 2269"
         }
       ]
     },
@@ -1266,6 +4982,768 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "code": "IEC"
+        }
+      ]
+    },
+    {
+      "slug": "tesla-transformadores",
+      "name": "Tesla Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://tesla.com.co/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://tesla.com.co/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "RETIE",
+          "source_url": "https://tesla.com.co/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "RETIE"
+        }
+      ]
+    },
+    {
+      "slug": "tesla-transformers",
+      "name": "Tesla Transformers (India) Ltd.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "200 MVA",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 200
+        },
+        {
+          "field": "voltage_class",
+          "display": "245 kV",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 245
+        },
+        {
+          "field": "factory",
+          "display": "Bhopal",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Bhopal"
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://teslatransformersindia.com/download/brochure2024.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://teslatransformersindia.com/download/brochure2024.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "testing",
+          "display": "Temperature-rise test",
+          "source_url": "https://teslatransformersindia.com/download/brochure2024.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "temperature-rise"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.teslatransformersindia.com/exports",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "thai-maxwell-electric",
+      "name": "Thai Maxwell Electric",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.thaimaxwell.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "thibidi-thiet-bi-ien",
+      "name": "Thibidi (Thiết Bị Điện)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "30.000 kVA",
+          "source_url": "https://thibidi.com/gioi-thieu/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 30
+        },
+        {
+          "field": "voltage_class",
+          "display": "35 kV",
+          "source_url": "https://thibidi.com/gioi-thieu/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 35
+        },
+        {
+          "field": "factory",
+          "display": "Đồng Nai",
+          "source_url": "https://thibidi.com/gioi-thieu/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Đồng Nai"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://thibidi.com/gioi-thieu/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://thibidi.com/gioi-thieu/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "TCVN 8525",
+          "source_url": "https://thibidi.com/gioi-thieu/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "TCVN 8525"
+        }
+      ]
+    },
+    {
+      "slug": "tirathai",
+      "name": "Tirathai",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "333 MVA",
+          "source_url": "https://www.tirathai.co.th/en/products-and-services/transformer-group/power-transformer",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 333
+        },
+        {
+          "field": "voltage_class",
+          "display": "525 kV",
+          "source_url": "https://www.tirathai.co.th/en/products-and-services/transformer-group/power-transformer",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 525
+        }
+      ]
+    },
+    {
+      "slug": "tirupati-transformer",
+      "name": "Tirupati Transformer",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10 MVA",
+          "source_url": "https://www.tirupatitransformer.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 10
+        },
+        {
+          "field": "factory",
+          "display": "Greater Noida",
+          "source_url": "https://www.tirupatitransformer.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Greater Noida"
+        },
+        {
+          "field": "testing",
+          "display": "Short-circuit test",
+          "source_url": "https://www.tirupatitransformer.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "short-circuit"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.tirupatitransformer.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001:2015",
+          "source_url": "https://www.tirupatitransformer.com/products/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001:2015"
+        }
+      ]
+    },
+    {
+      "slug": "trael-transformadores",
+      "name": "Trael Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "50.000kVA",
+          "source_url": "https://www.trael.com.br/transformadores-de-forca/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 50
+        },
+        {
+          "field": "voltage_class",
+          "display": "138kV",
+          "source_url": "https://www.trael.com.br/transformadores-de-forca/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 138
+        },
+        {
+          "field": "standard",
+          "display": "ABNT",
+          "source_url": "https://www.trael.com.br/qualidade/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ABNT"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.trael.com.br/qualidade/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "trafindo-power-indonesia",
+      "name": "Trafindo Power Indonesia",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "100 MVA",
+          "source_url": "https://trafindopower.com/product-services/power-transformer",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 100
+        },
+        {
+          "field": "voltage_class",
+          "display": "275kV",
+          "source_url": "https://trafindopower.com/product-services/power-transformer",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 275
+        }
+      ]
+    },
+    {
+      "slug": "trafoindo-prima-perkasa",
+      "name": "Trafoindo Prima Perkasa",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "100MVA",
+          "source_url": "https://trafoindonesia.com/products/product-1/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 100
+        },
+        {
+          "field": "voltage_class",
+          "display": "275kV",
+          "source_url": "https://trafoindonesia.com/products/product-1/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 275
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://trafoindonesia.com/products/oil-type-distribution-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://trafoindonesia.com/products/oil-type-distribution-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "trafomen",
+      "name": "TRAFOMEN S.A.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "2500 KVA",
+          "source_url": "https://trafomen.com.ar/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 2.5
+        },
+        {
+          "field": "standard",
+          "display": "IRAM",
+          "source_url": "https://trafomen.com.ar/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM"
+        }
+      ]
+    },
+    {
+      "slug": "trafosur",
+      "name": "Trafosur",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.trafosur.com.py/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "transcord",
+      "name": "Transcord",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Córdoba",
+          "source_url": "https://transcord.com.ar/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Córdoba"
+        }
+      ]
+    },
+    {
+      "slug": "transfix-transformers-sa",
+      "name": "Transfix Transformers SA",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "500 kVA",
+          "source_url": "https://transfix.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 0.5
+        },
+        {
+          "field": "voltage_class",
+          "display": "22 kV",
+          "source_url": "https://transfix.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 22
+        },
+        {
+          "field": "factory",
+          "display": "Botshabelo",
+          "source_url": "https://transfix.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Botshabelo"
+        },
+        {
+          "field": "testing",
+          "display": "Impulse test",
+          "source_url": "https://transfix.co.za/quality/index.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "impulse"
+        },
+        {
+          "field": "testing",
+          "display": "Routine, type or FAT",
+          "source_url": "https://transfix.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "routine-type"
+        },
+        {
+          "field": "testing",
+          "display": "Temperature-rise test",
+          "source_url": "https://transfix.co.za/quality/index.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "test": "temperature-rise"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://transfix.co.za/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "SANS 780",
+          "source_url": "https://transfix.co.za/quality/index.html",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "SANS 780"
+        }
+      ]
+    },
+    {
+      "slug": "transformadores-ch",
+      "name": "Transformadores CH",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.transformadores.cl/empresa/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "transformadores-mcd",
+      "name": "Transformadores MCD",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "2.500 KVA",
+          "source_url": "https://transformadoresmcd.cl/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 2.5
+        },
+        {
+          "field": "voltage_class",
+          "display": "23 kV",
+          "source_url": "https://transformadoresmcd.cl/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 23
+        },
+        {
+          "field": "factory",
+          "display": "Paine",
+          "source_url": "https://transformadoresmcd.cl/empresa/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Paine"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://transformadoresmcd.cl/empresa/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "transformadores-reggio",
+      "name": "Transformadores Reggio",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://reggio.cl/producto/transformadores-secos-72-y-416-kv/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 61558",
+          "source_url": "https://reggio.cl/hospitales/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 61558"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE C57",
+          "source_url": "https://reggio.cl/producto/transformadores-secos-72-y-416-kv/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE C57"
+        }
+      ]
+    },
+    {
+      "slug": "transformadores-rte",
+      "name": "Transformadores RTE",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "3000 kVA",
+          "source_url": "https://www.transformadoresrte.com/quienes-somos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 3
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-116",
+          "source_url": "https://www.transformadoresrte.com/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-116"
+        },
+        {
+          "field": "standard",
+          "display": "NOM-002-SEDE",
+          "source_url": "https://www.transformadoresrte.com/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NOM-002-SEDE"
+        }
+      ]
+    },
+    {
+      "slug": "transformadores-tj",
+      "name": "Transformadores TJ",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "5000 kVA",
+          "source_url": "https://transformadorestj.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 5
+        },
+        {
+          "field": "standard",
+          "display": "CFE K-0000",
+          "source_url": "https://transformadorestj.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "CFE K-0000"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://transformadorestj.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-285",
+          "source_url": "https://transformadorestj.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-285"
+        }
+      ]
+    },
+    {
+      "slug": "transformadores-tusan-cge",
+      "name": "TUSAN",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "50 MVA",
+          "source_url": "https://tusan.cl/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 50
+        },
+        {
+          "field": "voltage_class",
+          "display": "154 KV",
+          "source_url": "https://tusan.cl/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 154
+        },
+        {
+          "field": "standard",
+          "display": "ANSI",
+          "source_url": "https://tusan.cl/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI"
+        },
+        {
+          "field": "standard",
+          "display": "IEC",
+          "source_url": "https://tusan.cl/productos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC"
+        }
+      ]
+    },
+    {
+      "slug": "transformadores-uniao",
+      "name": "Transformadores União",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "10MVA",
+          "source_url": "https://transformadoresuniao.com.br/transformador-media-tensao-seco-dry-plus-ip00/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 10
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://transformadoresuniao.com.br/transformador-media-tensao-seco-dry-plus-ip00/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 5356",
+          "source_url": "https://transformadoresuniao.com.br/transformador-media-tensao-imerso-em-liquido/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 5356"
+        }
+      ]
+    },
+    {
+      "slug": "transformer-industries",
+      "name": "Transformer Industries, Inc. (TRAIN)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "factory",
+          "display": "Panamá Pacífico",
+          "source_url": "https://www.tii.com.pa/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Panamá Pacífico"
+        }
+      ]
+    },
+    {
+      "slug": "transformer-manufacturers-pty-ltd",
+      "name": "Transformer Manufacturers (Pty) Ltd",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "6000kVA",
+          "source_url": "https://transformerman.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 6
+        },
+        {
+          "field": "voltage_class",
+          "display": "33kV",
+          "source_url": "https://transformerman.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 33
+        },
+        {
+          "field": "factory",
+          "display": "Germiston",
+          "source_url": "https://transformerman.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Germiston"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 76",
+          "source_url": "https://transformerman.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 76"
+        },
+        {
+          "field": "standard",
+          "display": "SANS780",
+          "source_url": "https://transformerman.com/about-us/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "SANS780"
         }
       ]
     },
@@ -1336,6 +5814,178 @@
       ]
     },
     {
+      "slug": "transfoval",
+      "name": "Transfoval (Transformadores Valdés)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "1500 KVA",
+          "source_url": "https://transfoval.cl/productos/transformadores-de-distribucion/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 1.5
+        }
+      ]
+    },
+    {
+      "slug": "tte-tubos-trans-electric",
+      "name": "TTE (Tubos Trans Electric)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "250 MVA",
+          "source_url": "https://tte.com.ar/categorias/transformadores-de-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 250
+        },
+        {
+          "field": "voltage_class",
+          "display": "245 kV",
+          "source_url": "https://tte.com.ar/categorias/transformadores-de-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 245
+        },
+        {
+          "field": "factory",
+          "display": "Córdoba",
+          "source_url": "https://tte.com.ar/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "city": "Córdoba"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://tte.com.ar/categorias/transformadores-de-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE C57",
+          "source_url": "https://tte.com.ar/categorias/transformadores-de-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE C57"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM 2099",
+          "source_url": "https://tte.com.ar/categorias/transformadores-de-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM 2099"
+        }
+      ]
+    },
+    {
+      "slug": "tunisie-transformateurs",
+      "name": "Tunisie Transformateurs",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "3150 kVA",
+          "source_url": "https://tunisie-transformateurs.com/les-transformateurs-resine/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 3.15
+        },
+        {
+          "field": "voltage_class",
+          "display": "36kv",
+          "source_url": "https://tunisie-transformateurs.com/les-transformateurs-triphases/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 36
+        },
+        {
+          "field": "factory",
+          "display": "Oued Ellil",
+          "source_url": "https://tunisie-transformateurs.com/a-propos/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Oued Ellil"
+        },
+        {
+          "field": "standard",
+          "display": "CEI 76",
+          "source_url": "https://tunisie-transformateurs.com/les-transformateurs-triphases/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "CEI 76"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://tunisie-transformateurs.com/certifications-iso/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "vasile-and-cia",
+      "name": "Vasile & Cía.",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "160 MVA",
+          "source_url": "https://vasile.com.ar/transformadores-generacion-termica/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 160
+        },
+        {
+          "field": "voltage_class",
+          "display": "220 kV",
+          "source_url": "https://vasile.com.ar/transformadores-de-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 220
+        },
+        {
+          "field": "factory",
+          "display": "Pilar",
+          "source_url": "https://vasile.com.ar/transformadores-de-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Pilar"
+        },
+        {
+          "field": "standard",
+          "display": "ANSI C57",
+          "source_url": "https://vasile.com.ar/transformadores-de-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI C57"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://vasile.com.ar/transformadores-de-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "IRAM 2099",
+          "source_url": "https://vasile.com.ar/transformadores-de-potencia/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IRAM 2099"
+        }
+      ]
+    },
+    {
       "slug": "virginia-transformer-corp",
       "name": "Virginia Transformer Corp",
       "last_reviewed": "2026-10-15",
@@ -1391,6 +6041,37 @@
       ]
     },
     {
+      "slug": "voltage-transformadores",
+      "name": "Voltage Transformadores",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "1000 kVA",
+          "source_url": "https://voltagetransformadores.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 1
+        },
+        {
+          "field": "factory",
+          "display": "Cajamar",
+          "source_url": "https://voltagetransformadores.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Cajamar"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 5356",
+          "source_url": "https://voltagetransformadores.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 5356"
+        }
+      ]
+    },
+    {
       "slug": "voltamp-transformers",
       "name": "Voltamp Transformers",
       "last_reviewed": "2026-10-16",
@@ -1418,6 +6099,107 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "code": "IEC 60076-14"
+        }
+      ]
+    },
+    {
+      "slug": "voltran-weg",
+      "name": "Voltran (WEG)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "300 MVA",
+          "source_url": "https://www.voltran.com.mx/transformadordepotencia",
+          "verification_status": "company-declared",
+          "checked": "2026-11-18",
+          "mva_max": 300
+        },
+        {
+          "field": "voltage_class",
+          "display": "400 kV",
+          "source_url": "https://www.voltran.com.mx/transformadordepotencia",
+          "verification_status": "company-declared",
+          "checked": "2026-11-18",
+          "kv": 400
+        },
+        {
+          "field": "factory",
+          "display": "Huehuetoca, Estado de México",
+          "source_url": "https://www.voltran.com.mx/contacto",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Huehuetoca, Estado de México"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.voltran.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "weg-equipamentos-eletricos",
+      "name": "WEG Equipamentos Elétricos",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "500 MVA",
+          "source_url": "https://weg.net/catalog/weg/EE/pt/50-A-500-MVA-/c/GTD_TO_TOP_MED",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 500
+        },
+        {
+          "field": "voltage_class",
+          "display": "800 kV",
+          "source_url": "https://static.weg.net/medias/downloadcenter/hee/h8d/50022708_portugues_Transmissao_e_Distribuicao_web.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 800
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://static.weg.net/medias/downloadcenter/hee/h8d/50022708_portugues_Transmissao_e_Distribuicao_web.pdf",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NBR 5356",
+          "source_url": "https://weg.net/catalog/weg/EE/pt/50-A-500-MVA-/c/GTD_TO_TOP_MED",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NBR 5356"
+        }
+      ]
+    },
+    {
+      "slug": "wescor-transformer",
+      "name": "Wescor Transformer",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "standard",
+          "display": "ANSI C57",
+          "source_url": "https://www.wescortransformer.com.ph/products",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ANSI C57"
+        },
+        {
+          "field": "standard",
+          "display": "NEMA",
+          "source_url": "https://www.wescortransformer.com.ph/products",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NEMA"
         }
       ]
     },
@@ -1467,6 +6249,162 @@
           "verification_status": "company-declared",
           "checked": "2026-10-16",
           "test": "routine-type"
+        }
+      ]
+    },
+    {
+      "slug": "wise-transformadores",
+      "name": "WISE Transformadores",
+      "last_reviewed": "2026-12-18",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "200kVA",
+          "source_url": "https://www.wisetransformadores.com.br/transformadores/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "mva_max": 0.2
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://www.wisetransformadores.com.br/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-18",
+          "code": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "slug": "xintebian-special-transformer",
+      "name": "Xintebian Special Transformer",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "500 MVA",
+          "source_url": "https://www.tstrafo.com/power-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 500
+        },
+        {
+          "field": "voltage_class",
+          "display": "400 kV",
+          "source_url": "https://www.tstrafo.com/power-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 400
+        },
+        {
+          "field": "factory",
+          "display": "Zhangjiagang",
+          "source_url": "https://www.tstrafo.com/xintebian-streamlines-green-hydrogen-infrastructure-expansion-with-precision-engineered-rectifier-transformers/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Zhangjiagang"
+        },
+        {
+          "field": "standard",
+          "display": "IEC 60076",
+          "source_url": "https://www.tstrafo.com/power-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEC 60076"
+        },
+        {
+          "field": "standard",
+          "display": "IEEE C57.12.00",
+          "source_url": "https://www.tstrafo.com/power-transformer/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "IEEE C57.12.00"
+        }
+      ]
+    },
+    {
+      "slug": "yangon-transformer-and-electrical-co-ltd-ytec",
+      "name": "Yangon Transformer & Electrical Co. Ltd (YTEC)",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "30MVA",
+          "source_url": "https://yangontransformer.com/company/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 30
+        },
+        {
+          "field": "voltage_class",
+          "display": "66kV",
+          "source_url": "https://yangontransformer.com/company/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 66
+        },
+        {
+          "field": "factory",
+          "display": "Shwe Pyi Thar",
+          "source_url": "https://yangontransformer.com/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Shwe Pyi Thar"
+        }
+      ]
+    },
+    {
+      "slug": "zetrak",
+      "name": "Zetrak",
+      "last_reviewed": "2026-12-19",
+      "claims": [
+        {
+          "field": "rated_mva",
+          "display": "40 MVA",
+          "source_url": "https://zetrak.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "mva_max": 40
+        },
+        {
+          "field": "voltage_class",
+          "display": "138 kV",
+          "source_url": "https://zetrak.com.mx/producto/transformador-de-potencia",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "kv": 138
+        },
+        {
+          "field": "factory",
+          "display": "Polotitlán",
+          "source_url": "https://zetrak.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "city": "Polotitlán"
+        },
+        {
+          "field": "standard",
+          "display": "ISO 9001",
+          "source_url": "https://zetrak.com.mx/producto/transformador-de-potencia",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "ISO 9001"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-116",
+          "source_url": "https://zetrak.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-116"
+        },
+        {
+          "field": "standard",
+          "display": "NMX-J-284",
+          "source_url": "https://zetrak.com.mx/",
+          "verification_status": "company-declared",
+          "checked": "2026-12-19",
+          "code": "NMX-J-284"
         }
       ]
     }
