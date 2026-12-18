@@ -39,7 +39,8 @@ assert.ok(pricing.includes('href="/checkout/?product=learning"'));
 assert.ok(pricing.includes('href="/checkout/?product=engineering_pro"'));
 
 /* Real file sizes, snapshot honesty. */
-assert.ok(pricing.includes('267 structured tender'));
+assert.ok(/<span data-stat="tenders">\d+<\/span> structured tender/.test(pricing), 'tenders CSV count must be data-stat bound, not hard-coded');
+assert.ok(!/\b267 structured tender/.test(pricing), 'stale hard-coded 267 tender count');
 assert.ok(pricing.includes('2,054 rows'));
 assert.ok(pricing.includes('snapshot'));
 assert.ok(!pricing.includes('272 structured'));
