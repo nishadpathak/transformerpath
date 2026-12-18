@@ -164,6 +164,9 @@
     events:    { label:"📅 Events", on:true, group:"EVENTS & EXHIBITIONS" }
   };
   let INDEX = null, TAXONOMY = null, loadPromise = null;
+  /* A field can be a list or, in a few records, one plain string such as "ISO 9001".
+     Treat both as a list so one record can never stop the whole index from loading. */
+  const asList = v => Array.isArray(v) ? v : (v == null || v === '' ? [] : [v]);
 
   function buildIndex(){
     if(INDEX) return Promise.resolve(INDEX);
@@ -210,16 +213,16 @@
           const slug = c.slug || String(c.id||'').replace('cmp:', '');
           const canon = canonMap.get(slug) || canonMap.get(c.name.toLowerCase().trim()) || {};
           
-          const formerNames = canon.former_names || c.former_names || (c.formerly_known_as ? [c.formerly_known_as] : []);
+          const formerNames = asList(canon.former_names || c.former_names || c.formerly_known_as);
           const parentGroup = canon.parent_group || c.parent_group || '';
-          const brands = canon.brands || c.brands || [];
-          const aliases = canon.aliases || c.aliases || [];
+          const brands = asList(canon.brands || c.brands);
+          const aliases = asList(canon.aliases || c.aliases);
           const role = canon.role || (canon.roles && canon.roles[0]) || (c.roles && c.roles[0]) || 'CONFIRMED MANUFACTURER';
           const sourceTier = canon.source_tier || c.source_tier || 'TIER A';
           const lastChecked = canon.last_checked || c.last_checked || '2026-09';
           
-          const fac = (c.factories||[]).map(f=>(f.city||'')+' '+(f.country||'')+' '+(f.produces||'')).join(' ');
-          const types = (c.capability_labels||[]).join(' ');
+          const fac = asList(c.factories).map(f=>(f.city||'')+' '+(f.country||'')+' '+(f.produces||'')).join(' ');
+          const types = asList(c.capability_labels).join(' ');
           const kv = c.voltage && c.voltage.value ? String(c.voltage.value) : '';
           const mva = c.mva && c.mva.value ? String(c.mva.value) : '';
           const kind = c.kind || 'manufacturer';
@@ -234,12 +237,12 @@
           const evidence = [];
           if (kv) evidence.push('Voltage: ' + kv);
           if (mva) evidence.push('Capacity: ' + mva);
-          (c.factories||[]).forEach(function(f){ if(f.produces) evidence.push(f.city + ': ' + f.produces); });
+          asList(c.factories).forEach(function(f){ if(f.produces) evidence.push(f.city + ': ' + f.produces); });
 
           ix.push({
             s: 'companies',
             t: c.name,
-            x: [c.country, c.region, types, kv, kv.replace(/\s+/g,''), mva, fac, (c.certs||[]).join(' '), evidence.join(' '), formerNames.join(' '), parentGroup, brands.join(' '), aliases.join(' ')].join(' '),
+            x: [c.country, c.region, types, kv, kv.replace(/\s+/g,''), mva, fac, asList(c.certs).join(' '), evidence.join(' '), formerNames.join(' '), parentGroup, brands.join(' '), aliases.join(' ')].join(' '),
             href: href,
             tag: c.country || 'Global',
             desc: (evidence[0] || types || 'Verified OEM manufacturer'),
@@ -277,9 +280,9 @@
         ta.suppliers.forEach(s => {
           if(!s || !s.name) return;
           if(/^(Inactive|Unverified)$/i.test(s.verification_status||'')) return;
-          const cats = (s.categories||[]).join(' ');
+          const cats = asList(s.categories).join(' ');
           const role = s.manufacturer_role || s.role || 'CONFIRMED MANUFACTURER';
-          const formerNames = s.former_names || [];
+          const formerNames = asList(s.former_names);
           const parentGroup = s.parent_group || '';
           const sourceTier = s.source_tier || 'TIER A';
           const lastChecked = s.last_checked || s.verification_date || '2026-09';
@@ -287,7 +290,7 @@
           ix.push({
             s: 'components',
             t: s.name,
-            x: [s.country, s.city, cats, s.description, formerNames.join(' '), parentGroup, (s.standards||[]).join(' ')].join(' '),
+            x: [s.country, s.city, cats, s.description, formerNames.join(' '), parentGroup, asList(s.standards).join(' ')].join(' '),
             href: listedProfile(s) || ('accessories/' + String(s.name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '/'),
             tag: (s.country||'') + ' · ' + (cats.split(' ')[0] || 'Accessory'),
             desc: cats || s.description || 'Component / material supplier',
@@ -331,7 +334,7 @@
           ix.push({
             s: 'components',
             t: cat.name,
-            x: [cat.scope, (cat.suppliers||[]).map(s=>s.name+' '+s.country).join(' ')].join(' '),
+            x: [cat.scope, asList(cat.suppliers).map(s=>s.name+' '+s.country).join(' ')].join(' '),
             href: 'components/' + (cat.id==='bushings'?'transformer-bushings.html':cat.id==='tap-changers'?'on-load-tap-changers.html':cat.id==='radiators'?'transformer-cooling.html':'insulation-materials.html'),
             tag: 'Category Standard',
             desc: cat.scope,
@@ -351,7 +354,7 @@
           ix.push({
             s: 'labs',
             t: l.name,
-            x: [l.country, l.city, l.type, caps.join(' '), (l.standards||[]).join(' ')].join(' '),
+            x: [l.country, l.city, l.type, caps.join(' '), asList(l.standards).join(' ')].join(' '),
             href: listedProfile(l) || 'laboratories.html',
             tag: (l.country || '') + ' · Lab',
             desc: caps.slice(0,3).join(' · ') || 'High-Voltage Testing Facility',
@@ -380,7 +383,7 @@
       // 5. Grids & Utilities
       if(tg && Array.isArray(tg)) {
         tg.forEach(g => {
-          const names = (g.grids||[]).map(x=> typeof x==='object'?Object.values(x).join(' '):String(x)).join(' ');
+          const names = asList(g.grids).map(x=> typeof x==='object'?Object.values(x).join(' '):String(x)).join(' ');
           ix.push({
             s: 'grids',
             t: g.country + ' National Grid',
