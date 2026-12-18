@@ -40,7 +40,8 @@ r=L.matchSuppliers({kv:400,type:'power',country:'Saudi Arabia'});
 assert(/verification is not product certification/.test(r.note)&&/confirm technical fit directly/.test(r.note));
 assert(/not a ranking/.test(r.note));assert(r.links.some(l=>/capability\/power-transformers/.test(l.href)));
 // 9 impedance vs withstand vs place names
-for(const q of['What is the uk % tolerance?','What is short-circuit impedance?']){r=L.answerQuestion(q);assert(r.found&&/60076-1/.test(r.citation),q);}
+for(const q of['What is the uk % tolerance?','What is short-circuit impedance?','short-circuit uk % for 100 MVA','Short circuit  impedance tolerance','Typical impedances for distribution units','Short-circuit (impedance) value']){r=L.answerQuestion(q);assert(r.found&&/60076-1/.test(r.citation),q);}
 for(const q of['Short-circuit withstand test with 12% impedance','Through-fault capability','Short circuit test route']){r=L.answerQuestion(q);assert(r.found&&/60076-5/.test(r.citation),q);}
 for(const q of['Suppliers in the UK','UKAS accredited lab in Ukraine','UKPN grid code']){r=L.answerQuestion(q);assert(!r.found||!/60076-1 short-circuit impedance/.test(r.citation),q);}
+for(const q of['Lightning impulse withstand level','Applied voltage withstand test','Switching impulse withstand']){r=L.answerQuestion(q);assert(!r.found||!/60076-5/.test(r.citation),q);}
 console.log('ai-lab-qa PASS (9/9)');
