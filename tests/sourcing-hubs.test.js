@@ -12,7 +12,8 @@ for (const path of ['components/oltc','materials/transformerboard','manufacturer
   assert(page.includes('/data.html#csv_tenders'));
   if (path === 'ai-lab') {
     assert(page.includes('https://dream.kotra.or.kr/') && page.includes('https://tenders.etimad.sa/'));
-    assert.equal((page.match(/<summary>/g)||[]).length,3);
+    const examples = (page.match(/<section id="scope"[\s\S]*?<\/section>/) || [''])[0];
+    assert.equal((examples.match(/<summary>/g)||[]).length,3,'three worked examples');
     continue;
   }
   const draft = seo.draft(file,page,catalog);

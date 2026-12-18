@@ -149,7 +149,7 @@ body > header:not(.mc-hero):not(.ac-hero):not(.hero) {
   align-items: center;
   gap: 4px;
 }
-.tpnav-dropdown-btn::after { content: " \25BE"; opacity: .7; font-size: .8em; }
+.tpnav-dropdown-btn::after { content: " \25BE"; content: " \25BE" / ""; opacity: .7; font-size: .8em; }
 .tpnav-dropdown-panel {
   display: none;
   position: absolute;
@@ -193,7 +193,7 @@ body > header:not(.mc-hero):not(.ac-hero):not(.hero) {
 
 /* ── More: a plain single-column list, never a panel ──────────────────── */
 .tpnav-more { position: relative; flex: none; }
-.tpnav-more-btn::after { content: " \25BE"; opacity: .7; font-size: .8em; }
+.tpnav-more-btn::after { content: " \25BE"; content: " \25BE" / ""; opacity: .7; font-size: .8em; }
 .tpnav-more-panel {
   display: none;
   position: absolute;

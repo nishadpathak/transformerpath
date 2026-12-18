@@ -373,6 +373,7 @@ function partPage(part, list) {
     '<h2>Listed ' + esc(lowerPart(part.plural)) + ' suppliers (' + list.length + ')</h2>\n' +
     '<div class="ph-tbl-wrap"><table class="ph-tbl"><thead><tr><th>Company</th><th>Location</th><th>Role</th><th>Listing status</th><th></th></tr></thead><tbody>\n' + rows + '\n</tbody></table></div>\n' +
     '<p class="ph-note">Data from the TransformerPath accessories directory. Confirm specifications, test certificates, lead time and price with the supplier before ordering.</p>\n' +
+    '<p class="ph-note">Exact model obsolete or not listed? <a href="/rfq.html?path=part&amp;spec=' + encodeURIComponent(part.plural) + '" data-track="rfq_part_unlisted" data-track-category="' + esc(part.slug) + '">Send a part request</a> with the transformer and part nameplates. <a href="/parts/#hard-to-find">What to include</a>.</p>\n' +
     '<h2>Frequently asked questions</h2>\n<div class="ph-faq">' + faqHtml + '</div>\n' +
     '<h2>Related</h2>\n<p><a href="' + knowledgeHref + '">Knowledge: how it works</a> · <a href="' + compHref + '">Component category</a> · <a href="/find-a-part.html">Find a part by specification</a> · <a href="/parts/">All transformer parts</a> · <a href="/accessories.html">Accessories directory</a></p>';
 
@@ -392,6 +393,42 @@ function partPage(part, list) {
   ];
   return page({ title: title, description: description, canonical: url, jsonLd: jsonLd, body: body });
 }
+
+/* Obsolete and hard-to-find parts. A part whose maker no longer supports it
+ * is a common reason a buyer cannot use the supplier lists above. The routes
+ * and the checklist below are general practice; no supplier is named. */
+const HARD_TO_FIND_SEND = [
+  'Photographs of the transformer nameplate and of the part nameplate or marking, with the catalogue or drawing number',
+  'Photographs of the part in place, with a ruler or tape in the picture',
+  'Key dimensions: flange size, bolt circle and bolt count, length, and the connection to the tank or pipe',
+  'Ratings that apply to the part, such as voltage class, insulation level, current, pressure or contact rating',
+  'The transformer maker, serial number and year, and any drawing or spare-parts list you hold',
+  'Quantity, the delivery place, and the date the part is needed'
+];
+const HARD_TO_FIND_ROUTES = [
+  ['Original maker or its successor', 'Many makers have been bought or merged. The successor company often keeps the drawings and can supply or name a replacement.'],
+  ['Interchangeable part from another maker', 'Suppliers can often match a part to the original dimensions and ratings, for example a bushing to the same flange, length and insulation level.'],
+  ['Made to drawing', 'Where no catalogue part fits, a workshop can make the part from the old drawing or from measurements of the original.'],
+  ['Upgrade instead of a like-for-like part', 'Some replacements are an improvement, such as a composite or resin-impregnated bushing in place of porcelain, or an electronic indicator in place of an old gauge. Check fit, ratings and protection wiring first.']
+];
+const HARD_TO_FIND_FAQ = [
+  ['What can I do if the maker no longer supplies a transformer part?', 'Ask the original maker or the company that took it over, look for an interchangeable part from another supplier, have the part made to the old drawing or to measurements, or fit an upgraded replacement. Each route needs the nameplates, photographs and key dimensions of the old part.'],
+  ['What information does a supplier need to replace an obsolete part?', 'Photographs of the transformer and part nameplates, the catalogue or drawing number, photographs of the part in place with a scale, the key dimensions and ratings, the transformer maker, serial number and year, the quantity and the date it is needed.'],
+  ['Can a porcelain bushing be replaced with a composite one?', 'Often yes, if the replacement matches the voltage class, insulation level, current rating, flange and length, or the change is engineered with the transformer owner. Bushing tests and the protection wiring should be checked after the change.']
+];
+const HARD_TO_FIND_HTML =
+  '<h2 id="hard-to-find">Obsolete and hard-to-find parts</h2>\n' +
+  '<p class="ph-lead">Older transformers often outlive the company that made them, or the catalogue the part came from. A part can still be found or replaced if the request carries enough detail.</p>\n' +
+  '<h3>Send these details with the request</h3>\n<ul>' + HARD_TO_FIND_SEND.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>\n' +
+  '<h3>Four ways to replace a part</h3>\n<div class="ph-grid">' + HARD_TO_FIND_ROUTES.map(function (r) {
+    return '<div class="ph-card" style="padding-right:16px"><b>' + esc(r[0]) + '</b><span class="ph-note">' + esc(r[1]) + '</span></div>';
+  }).join('') + '</div>\n' +
+  '<div class="ph-cta"><a class="btn btn-amber" href="/rfq.html?path=part" data-track="rfq_part_unlisted" data-track-category="parts-index">Send a part request</a>' +
+  '<a class="btn btn-outline btn-sm" href="/guides/buying-and-selling-used-transformers/">Used and surplus transformers guide</a></div>\n' +
+  '<p class="ph-note">TransformerPath reviews each request, publishes no stock, adds no price and takes no commission. A reply is not guaranteed.</p>\n' +
+  '<h2>Questions about hard-to-find parts</h2>\n<div class="ph-faq">' + HARD_TO_FIND_FAQ.map(function (f) {
+    return '<details class="faq"><summary>' + esc(f[0]) + '</summary><div>' + esc(f[1]) + '</div></details>';
+  }).join('\n') + '</div>';
 
 function indexPage(built) {
   const url = ORIGIN + '/parts/';
@@ -414,12 +451,15 @@ function indexPage(built) {
       return '<a href="/components/' + s + '/">' + label + '</a>';
     }).join(' · ') +
     ' · <a href="/materials/transformerboard/">Transformerboard</a> · <a href="/materials/crgo/">CRGO core steel</a> · <a href="/materials/ctc/">CTC conductors</a> · <a href="/materials/fluids/">Insulating fluids</a> · <a href="/components/high-voltage-insulators.html">High-voltage insulators</a></p>\n' +
-    '<p class="ph-note">Looking for a specific model? <a href="/find-a-part.html">Find a part by specification</a> or browse the <a href="/accessories.html">accessories directory</a>.</p>';
+    '<p class="ph-note">Looking for a specific model? <a href="/find-a-part.html">Find a part by specification</a> or browse the <a href="/accessories.html">accessories directory</a>.</p>\n' +
+    HARD_TO_FIND_HTML;
   const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#page', url: url,
     name: 'Transformer parts and accessories suppliers', description: description, isPartOf: { '@id': ORIGIN + '/#website' },
     mainEntity: { '@type': 'ItemList', numberOfItems: built.length, itemListElement: built.map(function (b, i) {
       return { '@type': 'ListItem', position: i + 1, name: b.part.plural, url: ORIGIN + '/parts/' + b.part.slug + '/' };
-    }) } }];
+    }) } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': url + '#faq',
+    mainEntity: HARD_TO_FIND_FAQ.map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) }];
   return page({ title: 'Transformer parts and accessories suppliers | TransformerPath', description: description, canonical: url, jsonLd: jsonLd, body: body });
 }
 
