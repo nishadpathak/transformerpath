@@ -2289,6 +2289,7 @@ function articlePage(a) {
     (a.calc ? '<a class="tpill" href="../' + a.calc + '">' + esc(a.calcLabel || 'Calculator') + '</a>' : '') +
     (a.model ? '<a class="tpill" href="../' + a.model + '">3D model</a>' : '') +
     (a.slug === 'power-factor-test' ? '<a class="tpill" href="/engineer-track/module-3.html">Site checks and reporting</a><a class="tpill" href="https://standards.ieee.org/ieee/C57.152/7662/">IEEE C57.152-2025 field guide</a>' : '') +
+    require('./lib/part-hub-links').linksFor(a.slug).map(function (l) { return '<a class="tpill" href="/parts/' + l[0] + '/">' + esc(l[1]) + '</a>'; }).join('') +
     '<a class="tpill" href="../books.html">Book series</a><a class="tpill" href="../academy.html">Academy</a></div>';
   const sourcing = a.slug === 'pad-mounted-transformer'
     ? '<p><a href="/manufacturers/distribution-transformers/usa/">Browse U.S. distribution transformer manufacturers</a> or <a href="/rfq.html">draft a transformer RFQ</a>.</p>'

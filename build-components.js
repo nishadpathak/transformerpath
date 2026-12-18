@@ -116,6 +116,7 @@ ${HEAD}
     <nav style="font-size:.82rem;color:var(--muted);margin-bottom:12px"><a href="index.html" style="color:var(--accent)">Home</a> › <a href="directory.html" style="color:var(--accent)">Directory</a> › Component Manufacturers</nav>
     <h1>Transformer <span style="color:var(--accent)">Component Manufacturers</span> Directory</h1>
     <p class="lead">Specialized sub-directory for all 21 key transformer component and accessory categories, organized by <b>Category → Country → State/Province</b>. Listed specialist manufacturers with an official website recorded. RFQ routing is coming soon.</p>
+    <p class="tp-part-hubs-link">Need a smaller part? <a href="/parts/">Suppliers by part</a> covers Buchholz relays, breathers, pressure relief devices, gauges, fans, pumps, monitoring systems and insulation materials, each with a quote request.</p>
   </div>
 
   <div class="stats-bar">
