@@ -133,7 +133,7 @@
       if (res && res.valid) {
         grant(res.tier || 'learner', false);
         // Clean the query string so refresh doesn't re-verify, then reload.
-        history.replaceState({}, '', location.pathname + '#' + (location.hash || ''));
+        history.replaceState({}, '', location.pathname + (location.hash || ''));
         location.reload();
       } else {
         showGate();
@@ -191,8 +191,21 @@
     else inject();
   }
 
+  // Remember this page so unlocking on this device returns here.
+  function rememberPage() {
+    var p = location.pathname + (/^#[A-Za-z0-9\-_]+$/.test(location.hash) ? location.hash : '');
+    if (!/^\/(?!\/)[A-Za-z0-9\-_\/.]*(#[A-Za-z0-9\-_]+)?$/.test(p)) return;
+    try {
+      // Never over a fresh lesson that an access link named.
+      var cur = String(localStorage.getItem('tp-access-return') || '').split('|');
+      if (cur[2] === 'link' && Date.now() - (Number(cur[1]) || 0) < 2 * 3600 * 1000) return;
+      localStorage.setItem('tp-access-return', p + '|' + Date.now());
+    } catch (e) {}
+  }
+
   function lock() {
     if (!document.body) return;
+    rememberPage();
     document.documentElement.style.overflow = 'hidden';
     var d = document.createElement('div');
     d.id = 'tp-gate';
@@ -210,8 +223,8 @@
       '<a href="pricing.html" style="display:inline-block;background:#f5a623;color:#0d1b2e;' +
       'font-weight:800;padding:14px 34px;border-radius:10px;text-decoration:none;font-size:1.05rem">See Plans — from $199/year →</a>' +
       '<p style="color:#7c8aa0;font-size:.82rem;margin:18px 0 0">Already paid? Access is stored in the browser you used at checkout, so this device may not be unlocked yet. ' +
-      'On a new phone or browser, open your personal access link (sent to your purchase email) and confirm that email — ' +
-      'or email <a href="mailto:hello@transformerpath.com" style="color:#f5a623">hello@transformerpath.com</a> from your purchase email for a new link. ' +
+      'On a new phone or browser, open your personal access link (emailed to your purchase email) and confirm that email. ' +
+      'No link? Ask for a new one on the access help page and you will come back to this page once it is unlocked. ' +
       'Sign-in, where shown, is in the site header. <a href="learn.html#access-help" style="color:#f5a623">Access help →</a></p>' +
       '<p style="margin:22px 0 0"><a href="learn.html" style="color:#f5a623;text-decoration:none;font-weight:600">← Back to Learn</a>' +
       '<span style="color:#44536b"> · </span>' +

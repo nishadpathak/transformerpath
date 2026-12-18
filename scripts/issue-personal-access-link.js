@@ -3,7 +3,8 @@
  *
  * Usage (secret comes from the environment, never from the repo):
  *   TP_PERSONAL_ACCESS_SECRET=... node scripts/issue-personal-access-link.js \
- *     --email buyer@example.com --plan learning --until 2027-12-14
+ *     --email buyer@example.com --plan learning --until 2027-12-14 \
+ *     [--next /learn/design/chapter-4/]   (lesson to reopen after unlocking)
  *
  * Prints the link (token in the URL fragment) plus the jti to record
  * privately for revocation (TP_PERSONAL_ACCESS_REVOKED_JTIS). The same
@@ -38,6 +39,9 @@ const issued = personal.issue({
 });
 if (!issued) { console.error('Could not issue link (check email, plan and expiry).'); process.exit(1); }
 
-console.log('link: ' + base + '#access=' + issued.token);
+const next = arg('next', '');
+const safeNext = require('../functions/lib/access-link-mail').safeNext(next);
+if (next && !safeNext) { console.error('--next must be a site path such as /learn/design/chapter-4/'); process.exit(1); }
+console.log('link: ' + base + '#access=' + issued.token + (safeNext ? '&next=' + encodeURIComponent(safeNext) : ''));
 console.log('jti (record privately for revocation): ' + issued.jti);
 console.log('plan: ' + issued.plan + '  expires: ' + new Date(issued.exp * 1000).toISOString());

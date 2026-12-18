@@ -407,6 +407,18 @@
     var m = /(?:^#|&)access=([A-Za-z0-9._-]+)/.exec(hash || '');
     return m ? m[1] : null;
   }
+  /* A same-site page to reopen after unlocking: a path with an optional
+   * section anchor, never another site, a scheme or a parent directory. */
+  function safeReturn(value) {
+    var v = String(value || '').trim();
+    if (!v || v.length > 200 || v.indexOf('..') !== -1) return '';
+    return /^\/(?!\/)[A-Za-z0-9\-_\/.]*(#[A-Za-z0-9\-_]+)?$/.test(v) ? v : '';
+  }
+  function nextFromHash(hash) {
+    var m = /(?:^#|&)next=([^&]+)/.exec(hash || '');
+    if (!m) return '';
+    try { return safeReturn(decodeURIComponent(m[1])); } catch (e) { return ''; }
+  }
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
@@ -415,6 +427,7 @@
       isPaidRecord: isPaidRecord,
       stepForLocation: stepForLocation, computeProgress: computeProgress,
       nextStep: nextStep, resumeTarget: resumeTarget, tokenFromHash: tokenFromHash,
+      nextFromHash: nextFromHash, safeReturn: safeReturn,
       isLandingPage: isLandingPage, isLessonPage: isLessonPage,
       shouldSaveResume: shouldSaveResume, resumePath: resumePath,
       applyVisit: applyVisit, nextLesson: nextLesson, previousLesson: previousLesson,
@@ -549,6 +562,7 @@
   function syncChapterGate() {
     if (!chapterNeedsGate(location.pathname)) return;
     var locked = !isPaid();
+    if (locked) rememberGatedPage();
     if (locked) document.documentElement.setAttribute('data-chapter-locked', '1');
     else document.documentElement.removeAttribute('data-chapter-locked');
     var gate = document.getElementById('tp-chapter-gate');
@@ -717,7 +731,43 @@
   }
 
   /* ── personal access-link redemption ────────────────────────────── */
+  var RETURN_KEY = 'tp-access-return';
   var pendingToken = tokenFromHash(location.hash);
+  var pendingNext = nextFromHash(location.hash);
+  var RETURN_TTL = 2 * 3600 * 1000;
+  /* Stored as "path|time" (or "path|time|link" when an access link named
+   * the lesson) so an old lock screen cannot redirect a later, unrelated
+   * unlock; anything older than two hours is ignored. */
+  function saveReturn(path, fromLink) {
+    try { localStorage.setItem(RETURN_KEY, path + '|' + Date.now() + (fromLink ? '|link' : '')); } catch (e) {}
+  }
+  function readReturn() {
+    try {
+      var raw = String(localStorage.getItem(RETURN_KEY) || '');
+      if (!raw) return null;
+      var parts = raw.split('|');
+      var at = Number(parts[1]) || 0;
+      if (!at || Date.now() - at >= RETURN_TTL) { localStorage.removeItem(RETURN_KEY); return null; }
+      var path = safeReturn(parts[0]);
+      return path ? { path: path, link: parts[2] === 'link' } : null;
+    } catch (e) { return null; }
+  }
+  if (pendingNext) saveReturn(pendingNext, true);
+  /* The lesson to reopen once this device is unlocked: the one named in the
+   * access link, or the paid page this browser was turned away from. */
+  function accessReturn() {
+    var saved = readReturn();
+    return pendingNext || (saved ? saved.path : '');
+  }
+  /* A locked page is remembered, but never over the lesson an access link
+   * named, and an anchor the return check rejects falls back to the page. */
+  function rememberGatedPage() {
+    var current = readReturn();
+    if (current && current.link) return;
+    var path = location.pathname;
+    var here = safeReturn(path + sectionHash(location.hash)) || safeReturn(path);
+    if (here) saveReturn(here, false);
+  }
   if (pendingToken) {
     // Strip the token from the address bar/history immediately; keep it in memory.
     try { history.replaceState({}, '', location.pathname + location.search + '#access-help'); } catch (e) {}
@@ -765,13 +815,72 @@
         if (res && res.valid) {
           grantAccess(res);
           pendingToken = null;
-          if (status) status.textContent = 'Access unlocked on this device. Learn is now ad-free here — reloading…';
-          setTimeout(function () { location.reload(); }, 600);
+          var back = accessReturn();
+          try { localStorage.removeItem(RETURN_KEY); } catch (e) {}
+          if (status) status.textContent = back
+            ? 'Access unlocked on this device. Taking you back to your lesson…'
+            : 'Access unlocked on this device. Learn is now ad-free here — reloading…';
+          setTimeout(function () {
+            if (back) location.href = back;
+            else location.reload();
+          }, 600);
         } else if (status) {
-          status.textContent = 'That link and email did not match, or the link has expired. Check the email it was sent to, or email hello@transformerpath.com from your purchase email and we will re-issue it.';
+          status.textContent = 'That link and email did not match, or the link has expired. Check the email it was sent to, or use Paid Learn access help below and we will re-issue it.';
         }
       }).catch(function () {
-        if (status) status.textContent = 'Could not check the link just now. Try again, or email hello@transformerpath.com from your purchase email.';
+        if (status) status.textContent = 'Could not check the link just now. Try again, or use Paid Learn access help below.';
+      });
+    });
+  }
+
+  function supportForm() {
+    var form = document.getElementById('tp-learn-support');
+    if (!form) return;
+    var status = document.getElementById('tp-learn-support-status');
+    var lesson = form.querySelector('[name="lesson"]');
+    if (lesson) lesson.value = accessReturn() || '';
+    if (/[?&]support=sent/.test(location.search) && status) status.textContent = 'Sent to Learn access support. We will reply to the email you paid with.';
+    form.addEventListener('submit', function (e) {
+      if (!form.checkValidity()) return;
+      e.preventDefault();
+      if (status) status.textContent = 'Sending…';
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      }).then(function (r) {
+        if (!r.ok) throw new Error('send');
+        form.reset();
+        if (status) status.textContent = 'Sent to Learn access support. We will reply to the email you paid with.';
+      }).catch(function () {
+        if (status) status.textContent = 'Could not send just now. Try again in a minute.';
+      });
+    });
+  }
+
+  function resendForm() {
+    var form = document.getElementById('tp-access-resend');
+    if (!form) return;
+    var status = document.getElementById('tp-access-resend-status');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = form.querySelector('[name="email"]').value.trim();
+      if (status) status.textContent = 'Sending…';
+      fetch('/.netlify/functions/access-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, next: accessReturn() }),
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (!status) return;
+        if (res && res.ok) {
+          status.textContent = 'If that email bought Learning in the last 12 months, a new access link is on its way to it. Open it on this device. Check spam if it has not arrived in a few minutes.';
+        } else if (res && res.configured === false) {
+          status.textContent = 'Self-serve links are not switched on yet. Use Paid Learn access help below and we will send one.';
+        } else {
+          status.textContent = 'Could not send just now. Try again in a minute, or use Paid Learn access help below.';
+        }
+      }).catch(function () {
+        if (status) status.textContent = 'Could not send just now. Try again in a minute, or use Paid Learn access help below.';
       });
     });
   }
@@ -836,5 +945,7 @@
     renderPath();
     placeNextLessons();
     redeemForm();
+    resendForm();
+    supportForm();
   });
 })();
