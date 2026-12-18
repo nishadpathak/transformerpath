@@ -64,6 +64,7 @@ function applyOne(file, item, fontFiles, cache) {
   source = html.upsertMetaProperty(source, 'og:description', item.description);
   source = html.upsertMetaProperty(source, 'og:url', item.canonical);
   source = html.setCanonical(source, item.canonical);
+  const keptFaq = html.visibleSourceFaq(source);
   source = html.stripReplacedJsonLd(source);
   const nodes = schema.siteNodes().concat([
     schema.breadcrumbNode(item.self, item.crumbs)
@@ -80,6 +81,12 @@ function applyOne(file, item, fontFiles, cache) {
   /* Citable-core AEO answer below the H1 of the main hubs; re-stamped
    * here so it survives hub regeneration. No-op elsewhere. */
   source = citableCore.stamp(source, relOf(file));
+  /* Source FAQ markup that stripReplacedJsonLd removed comes back when
+   * nothing above produced a FAQPage, limited to questions shown on the
+   * page (see visibleSourceFaq). */
+  if (!item.noindex && keptFaq.length && !html.hasFaqPage(source)) {
+    source = html.setFaqGraph(source, item.canonical, keptFaq);
+  }
   source = cwv.apply(source, relOf(file), DIST, cache, fontFiles);
   fs.writeFileSync(file, source);
 }

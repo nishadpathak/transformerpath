@@ -675,6 +675,38 @@
     }
     if(p.has('country') && document.getElementById('fld_country')){ document.getElementById('fld_country').value = p.get('country'); }
     if(p.has('quantity') && document.getElementById('fld_qty')){ var qty = parseInt(p.get('quantity'), 10); if(qty > 0) document.getElementById('fld_qty').value = qty; }
+    if(p.has('spec')){
+      // Category hubs and /parts/ pages link here with ?spec=<part name>.
+      var spec = (p.get('spec') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+      var cat = document.getElementById('fld_category');
+      if(spec && cat && !cat.value){
+        var s = spec.toLowerCase();
+        var rules = [
+          [/bushing/, 'Bushings'],
+          [/tap.?changer|oltc|detc/, 'Tap-Changers'],
+          [/radiator|cooling|fan|pump/, 'Radiators'],
+          [/oil|fluid|ester/, 'Transformer Oil'],
+          [/pressboard|transformerboard|laminated wood|paper|insulat|crgo|ctc|winding wire|conductor/, 'Insulation Materials'],
+          [/test/, 'Testing'],
+          [/buchholz|relay|monitor|indicator|pressure relief|protection|dga|breather|conservator/, 'Monitoring']
+        ];
+        for(var i = 0; i < rules.length; i++){
+          if(rules[i][0].test(s)){
+            for(var j = 0; j < cat.options.length; j++){
+              if(cat.options[j].text.indexOf(rules[i][1]) === 0 || cat.options[j].value.indexOf(rules[i][1]) === 0){ cat.selectedIndex = j; break; }
+            }
+            break;
+          }
+        }
+        if(!cat.value){
+          for(var k = 0; k < cat.options.length; k++){ if(/^Other/.test(cat.options[k].text)){ cat.selectedIndex = k; break; } }
+        }
+      }
+      if(cat && cat.value){ try{ cat.dispatchEvent(new Event('change', {bubbles:true})); }catch(e){} }
+      var dSpec = document.getElementById('fld_details');
+      if(spec && dSpec && dSpec.value.indexOf('Part: ' + spec) === -1) dSpec.value = 'Part: ' + spec + '\n\n' + (dSpec.value || '');
+    }
+    if(!p.has('company') && p.has('vendor')) p.set('company', p.get('vendor'));
     if(p.has('company')){
       var comp = (p.get('company') || '').replace(/\s+/g, ' ').trim().slice(0, 160);
       var d = document.getElementById('fld_details');
