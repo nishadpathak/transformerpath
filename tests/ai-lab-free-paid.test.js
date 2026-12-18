@@ -53,7 +53,7 @@ for(const id of['tenders_csv_99','data_csvs','learning_199','engineering_pro_599
   assert(lab.includes('data-offer-id="'+id+'"'),'offer annotation '+id);
 // Counts real, link targets exist
 assert(!lab.includes('272'),'no stale 272 count');
-assert(lab.includes('all 267 rows'),'tenders CSV row count');
+assert(/all <span data-stat="tenders">\d+<\/span> rows/.test(lab),'tenders CSV row count data-stat bound');
 for(const href of['/data.html','/pricing.html','/verified.html','/rfq.html','/explorer.html','/terms.html'])
   assert(fs.existsSync(path.join(root,href.replace(/^\//,''))),'link target exists '+href);
 console.log('ai-lab-free-paid PASS');
