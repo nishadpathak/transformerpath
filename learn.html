@@ -305,6 +305,23 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
         <button type="submit" class="btn btn-amber" style="cursor:pointer">Unlock access on this device</button>
         <p id="tp-access-status" role="status" style="color:var(--muted);margin:10px 0 0"></p>
       </form>
+      <div id="learn-support" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+        <h3 style="margin:0 0 6px;font-size:1rem">Paid Learn access help</h3>
+        <p style="color:var(--muted);margin:0 0 10px;font-size:.9rem">Paid for Learn and still locked out? Tell us here. This goes to Learn access support only, not to sales or buyer enquiries, and we reply to the email you paid with.</p>
+        <form name="learn-access-support" id="tp-learn-support" method="POST" action="/learn.html?support=sent#learn-support" data-netlify="true" data-netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="learn-access-support">
+          <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+          <label style="display:block;font-size:.85rem;font-weight:700;margin:0 0 10px">Email you paid with
+            <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" style="display:block;width:100%;max-width:420px;margin-top:4px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+          </label>
+          <label style="display:block;font-size:.85rem;font-weight:700;margin:0 0 10px">What happened
+            <textarea name="message" required rows="3" maxlength="1500" placeholder="For example: new phone, link expired, the lesson still asks me to unlock" style="display:block;width:100%;max-width:420px;margin-top:4px;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)"></textarea>
+          </label>
+          <input type="hidden" name="lesson" value="">
+          <button type="submit" class="btn btn-outline" style="cursor:pointer">Send to Learn access support</button>
+          <p id="tp-learn-support-status" role="status" style="color:var(--muted);margin:10px 0 0"></p>
+        </form>
+      </div>
     </div>
   </div>
 </section>

@@ -270,5 +270,15 @@ function capture() {
   const script = read('scripts/issue-personal-access-link.js');
   assert.ok(script.includes("arg('next', '')"), 'team script can name the lesson to reopen');
 
+  // Paid learners who are locked out reach Learn access support, kept apart from sales and RFQs.
+  const learnPage = read('learn.html');
+  assert.ok(/<form name="learn-access-support"[^>]*data-netlify="true"/.test(learnPage), 'Learn access support has its own form');
+  assert.ok(learnPage.includes('name="form-name" value="learn-access-support"'), 'support form posts under its own name');
+  const learnJs = read('tp-learn.js');
+  assert.ok(!/hello@transformerpath\.com/.test(learnJs), 'recovery messages point to access support, not the general inbox');
+  const contactPage = read('contact.html');
+  assert.ok(contactPage.includes('/learn.html#learn-support'), 'contact page sends paid learners to access support');
+  assert.ok(!/<option>[^<]*Learn/i.test(contactPage), 'the sales contact form has no Learn access topic');
+
   console.log('learn-access-restore PASS');
 })().catch((e) => { console.error(e); process.exit(1); });

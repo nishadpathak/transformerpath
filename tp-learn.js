@@ -813,10 +813,35 @@
             else location.reload();
           }, 600);
         } else if (status) {
-          status.textContent = 'That link and email did not match, or the link has expired. Check the email it was sent to, or email hello@transformerpath.com from your purchase email and we will re-issue it.';
+          status.textContent = 'That link and email did not match, or the link has expired. Check the email it was sent to, or use Paid Learn access help below and we will re-issue it.';
         }
       }).catch(function () {
-        if (status) status.textContent = 'Could not check the link just now. Try again, or email hello@transformerpath.com from your purchase email.';
+        if (status) status.textContent = 'Could not check the link just now. Try again, or use Paid Learn access help below.';
+      });
+    });
+  }
+
+  function supportForm() {
+    var form = document.getElementById('tp-learn-support');
+    if (!form) return;
+    var status = document.getElementById('tp-learn-support-status');
+    var lesson = form.querySelector('[name="lesson"]');
+    if (lesson) lesson.value = accessReturn() || '';
+    if (/[?&]support=sent/.test(location.search) && status) status.textContent = 'Sent to Learn access support. We will reply to the email you paid with.';
+    form.addEventListener('submit', function (e) {
+      if (!form.checkValidity()) return;
+      e.preventDefault();
+      if (status) status.textContent = 'Sending…';
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      }).then(function (r) {
+        if (!r.ok) throw new Error('send');
+        form.reset();
+        if (status) status.textContent = 'Sent to Learn access support. We will reply to the email you paid with.';
+      }).catch(function () {
+        if (status) status.textContent = 'Could not send just now. Try again in a minute.';
       });
     });
   }
@@ -838,12 +863,12 @@
         if (res && res.ok) {
           status.textContent = 'If that email bought Learning in the last 12 months, a new access link is on its way to it. Open it on this device. Check spam if it has not arrived in a few minutes.';
         } else if (res && res.configured === false) {
-          status.textContent = 'Self-serve links are not switched on yet. Email hello@transformerpath.com from your purchase email and we will send one.';
+          status.textContent = 'Self-serve links are not switched on yet. Use Paid Learn access help below and we will send one.';
         } else {
-          status.textContent = 'Could not send just now. Try again in a minute, or email hello@transformerpath.com from your purchase email.';
+          status.textContent = 'Could not send just now. Try again in a minute, or use Paid Learn access help below.';
         }
       }).catch(function () {
-        if (status) status.textContent = 'Could not send just now. Try again in a minute, or email hello@transformerpath.com from your purchase email.';
+        if (status) status.textContent = 'Could not send just now. Try again in a minute, or use Paid Learn access help below.';
       });
     });
   }
@@ -909,5 +934,6 @@
     placeNextLessons();
     redeemForm();
     resendForm();
+    supportForm();
   });
 })();
