@@ -51,7 +51,7 @@ const tenders = JSON.parse(read('data/tenders.json')).tenders;
 const OPEN_LIKE = new Set(['UNDATED', 'OPEN', 'CLOSING_SOON']);
 const stale = tenders.filter((t) => OPEN_LIKE.has(t.status) &&
   (/\b(awards|cancels?|cancell?ed|closed|scrapped|withdrawn)\b/i.test(t.full_title || t.title || '') ||
-   /\bcloses\s+(?:the|its|a|an|task|lot|part|procurement|tender|bidding)\b/i.test(t.full_title || t.title || '')));
+   /\bcloses\s+(?:the|its|a|an|tasks?|lots?|parts?|procurements?|tenders?|bidding)\b/i.test(t.full_title || t.title || '')));
 assert.deepStrictEqual(stale.map((t) => t.title), [], 'closed or cancelled notices still shown as tendering');
 const src = read('build-tenders.js');
 /* Future deadlines in a headline ("closes 30 April", "closes Friday") stay open. */
