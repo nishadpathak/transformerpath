@@ -207,6 +207,7 @@ function render(model) {
     '</script>\n' +
     '<main id="main" class="csv-page">\n' +
     '<h1>Directory, tender, and award CSV downloads</h1>\n' +
+    '<p>Keeping a regional CRM current? <a href="/industry-services.html#directory-updates">See monthly manufacturer directory updates</a>.</p>\n' +
     '<p>Three CSV exports of the registers on this site, plus a bundle of the same three files. Counts and samples below are taken from the directory index, the tender register, and the award register. The sample is the first 10 rows of each export.</p>\n' +
     '<h2>Which file do you need?</h2>\n' +
     '<ul>' +
