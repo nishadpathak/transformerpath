@@ -1,20 +1,20 @@
 {
   "schema": "https://transformerpath.com/tenders.schema.json",
   "$comment": "First-class tenders. Derived from source-backed project/intel data; never fabricated. Public metadata + official links only.",
-  "updated": "2026-12-15",
+  "updated": "2026-12-19",
   "stats": {
-    "generated_at": "2026-12-15T12:56:54.032Z",
+    "generated_at": "2026-12-19T03:44:49.019Z",
     "total": 267,
     "by_status": {
-      "OPEN": 10,
       "CLOSING_SOON": 6,
+      "OPEN": 9,
+      "CLOSED": 78,
       "UNDATED": 23,
       "EXPECTED": 67,
       "EVALUATION": 4,
       "PROCUREMENT_PLAN": 1,
       "FRAMEWORK": 5,
-      "AWARDED": 74,
-      "CLOSED": 77
+      "AWARDED": 74
     },
     "by_region": {
       "Africa": 12,
@@ -79,8 +79,8 @@
       "project_country": "Eswatini",
       "supplier_country": null,
       "source_country": null,
-      "status": "OPEN",
-      "statusLabel": "Open",
+      "status": "CLOSING_SOON",
+      "statusLabel": "Closing soon",
       "statusGroup": "Open",
       "deadline": "2026-12-30"
     },
@@ -832,9 +832,9 @@
       "project_country": "United States",
       "supplier_country": null,
       "source_country": null,
-      "status": "CLOSING_SOON",
-      "statusLabel": "Closing soon",
-      "statusGroup": "Open",
+      "status": "CLOSED",
+      "statusLabel": "Closed",
+      "statusGroup": "Closed",
       "deadline": "2026-12-18"
     },
     {
