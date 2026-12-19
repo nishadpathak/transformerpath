@@ -143,6 +143,7 @@
       <input type="hidden" name="slug" id="f-slug" value="">
       <input type="hidden" name="event" id="f-event" value="">
       <input type="hidden" name="component" id="f-component" value="">
+      <input type="hidden" name="tp_placement" id="f-placement" value="">
       <input type="hidden" name="from" id="f-from" value="">
       <div class="tp-checkout-fields">
         <label>Email
@@ -226,6 +227,7 @@
     var v = String(value || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
     return ['pressboard', 'coresteel', 'copper', 'bushings'].indexOf(v) !== -1 ? v : '';
   }
+  document.getElementById('f-placement').value = q.get('tp_placement') || '';
   var from = q.get('from') || '';
   var prefilled = q.get('prefilled_email') || '';
   if (!from && document.referrer) from = document.referrer;
@@ -408,6 +410,7 @@
         slug: slug,
         event: eventId,
         component: component,
+        tp_placement: document.getElementById('f-placement').value,
         from: document.getElementById('f-from').value || ''
       }).then(function (res) {
         return { res: res, browserSaved: !!(saved && saved.saved === true) };
