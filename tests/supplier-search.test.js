@@ -117,5 +117,7 @@ console.log('supplier-search PASS (' + QUESTIONS.length + ' buyer questions)');
   require('assert').strictEqual(ssD.parse('show us 132/33 kV, 50 MVA').outside, null, 'us still not a country');
   require('assert').strictEqual(ssD.parse('280/140/140 MVA 400 kV').mva, 280, 'a slash MVA rating keeps the highest winding');
   require('assert').strictEqual(ssD.parse('25/31.5 MVA 132 kV').mva, 31.5, 'ONAN/ONAF slash rating keeps the higher');
+  require('assert').strictEqual(ssD.parse('1 500/750 MVA 400 kV').mva, 1500, 'a space-grouped first winding in a slash rating is joined');
+  require('assert').strictEqual(ssD.parse('750/1 500 MVA 400 kV').mva, 1500, 'a space-grouped last winding in a slash rating is joined');
   console.log('supplier search: decimal comma checks PASS');
 }
