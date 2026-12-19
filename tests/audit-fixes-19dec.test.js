@@ -50,10 +50,13 @@ assert.strictEqual(r[r.length - 1].name, 'Blank');
 const tenders = JSON.parse(read('data/tenders.json')).tenders;
 const OPEN_LIKE = new Set(['UNDATED', 'OPEN', 'CLOSING_SOON']);
 const stale = tenders.filter((t) => OPEN_LIKE.has(t.status) &&
-  /\b(awards|cancels?|cancell?ed|closes|closed|scrapped|withdrawn)\b/i.test(t.full_title || t.title || ''));
+  (/\b(awards|cancels?|cancell?ed|closed|scrapped|withdrawn)\b/i.test(t.full_title || t.title || '') ||
+   /\bcloses\s+(?:the|its|a|an|task|lot|part|procurement|tender|bidding)\b/i.test(t.full_title || t.title || '')));
 assert.deepStrictEqual(stale.map((t) => t.title), [], 'closed or cancelled notices still shown as tendering');
 const src = read('build-tenders.js');
-assert.ok(/closes\\b\(\?!\\s\+\(\?:on\|by/.test(src), 'a headline saying a tender closes on a future date is not marked closed');
+/* Future deadlines in a headline ("closes 30 April", "closes Friday") stay open. */
+const closesRule = /\\bcloses\\s\+\(\?:the\|its/.test(src);
+assert.ok(closesRule, 'a headline saying a tender closes on a future date is not marked closed');
 const today = new Date().toISOString().slice(0, 10);
 const projects = JSON.parse(read('data/projects.json')).projects;
 const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');

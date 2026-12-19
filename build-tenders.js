@@ -232,7 +232,9 @@ INTEL_ITEMS.forEach((it) => {
        is not an open tender, even when the word "tender" is in it. It shows
        as Closed; the award register is changed only by a verified award. */
     : (/\b(awards|cancels?|cancell?ed|scraps?|scrapped|withdraws|withdrawn|closed)\b/i.test(it.title || '') ||
-       /\bcloses\b(?!\s+(?:on|by|in|at|until|before|\d))/i.test(it.title || '')) ? 'closed'
+       /* "closes" alone is often a future deadline ("closes 30 April"); it
+          means a finished procedure only when the buyer closes something. */
+       /\bcloses\s+(?:the|its|a|an|task|lot|part|procurement|tender|bidding)\b/i.test(it.title || '')) ? 'closed'
     : /evaluation|\bL1\b/i.test(text) ? 'evaluation'
     : /deadline/i.test(text) ? 'tendering'
     : /invites? bids?|floats?|tender/i.test(text) ? 'tendering'
