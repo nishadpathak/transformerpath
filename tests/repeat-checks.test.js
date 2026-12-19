@@ -17,19 +17,23 @@ assert.deepStrictEqual(C.tenderNewBadges(row('data-expired="0" data-deadline="20
 // 2. Paid learner sent to checkout with no recovery
 const hub = '<div id="access-help"><div id="learn-support"><form name="learn-access-support"></form></div></div>';
 const base = { 'learn.html': hub };
-const gateOk = '<div id="tp-chapter-gate"><div class="gate-card"><a href="/checkout/?product=learning">Buy</a><a href="/learn.html#access-help">Access help</a></div></div>';
+const gateOk = '<div id="tp-chapter-gate"><div class="gate-card"><a href="/learn.html#access-help">Get my access link</a><a href="/checkout/?product=learning">Buy</a></div></div>';
+const gateLate = '<div id="tp-chapter-gate"><div class="gate-card"><a href="/checkout/?product=learning">Buy</a><a href="/learn.html#access-help">Access help</a></div></div>';
 const gateBad = '<div id="tp-chapter-gate"><div class="gate-card"><a href="/checkout/?product=learning">Buy</a></div></div><p><a href="/learn.html#access-help">help</a></p>';
 assert.deepStrictEqual(C.learnLockRecovery(Object.assign({ 'learn/a/index.html': gateOk }, base)), []);
 assert.strictEqual(C.learnLockRecovery(Object.assign({ 'learn/a/index.html': gateBad }, base)).length, 1, 'a help link outside the gate does not count');
+assert.ok(/before access recovery/.test(C.learnLockRecovery(Object.assign({ 'learn/a/index.html': gateLate }, base))[0] || ''), 'recovery must come before the unlock button');
 assert.strictEqual(C.learnLockRecovery(Object.assign({ 'x.html': '<div class="et-locked-panel"><a href="/pricing.html">Plans</a></div>' }, base)).length, 1, 'locked panel');
 assert.strictEqual(C.learnLockRecovery(Object.assign({ 'x.html': '<div id="lesson-cta"><a href="/checkout/?product=learning">Upgrade</a></div>' }, base)).length, 1, 'lesson CTA');
-assert.deepStrictEqual(C.learnLockRecovery(Object.assign({ 'x.html': '<div id="lesson-cta"><a href="/pricing.html">Plans</a> <a href="/learn.html#learn-support">Support</a></div>' }, base)), [], 'support link counts');
+assert.deepStrictEqual(C.learnLockRecovery(Object.assign({ 'x.html': '<div id="lesson-cta"><a href="/learn.html#learn-support">Support</a> <a href="/pricing.html">Plans</a></div>' }, base)), [], 'support link counts');
 assert.ok(C.learnLockRecovery({ 'learn.html': '<div></div>' }).length >= 2, 'hub needs access help and support');
 assert.ok(C.learnLockRecovery({ 'learn.html': '<div id="access-help"><div id="learn-support"><form name="learn-access-support"></form><a href="/pricing.html">Plans</a></div></div>' }).some((e) => /support, not sales/.test(e)), 'support block sells nothing');
-const lockOk = 'x\n  function lock() {\n    d.innerHTML = \'<a href="pricing.html">Plans</a><a href="learn.html#access-help">Help</a>\';\n  }\n';
+const lockOk = 'x\n  function lock() {\n    d.innerHTML = \'<a href="learn.html#access-help">Help</a><a href="pricing.html">Plans</a>\';\n  }\n';
+const lockLate = 'x\n  function lock() {\n    d.innerHTML = \'<a href="pricing.html">Plans</a><a href="learn.html#access-help">Help</a>\';\n  }\n';
 const lockBad = 'x\n  function lock() {\n    d.innerHTML = \'<a href="pricing.html">Plans</a>\';\n  }\n';
 assert.deepStrictEqual(C.learnLockRecovery(Object.assign({ 'course-gate.js': lockOk }, base)), []);
 assert.strictEqual(C.learnLockRecovery(Object.assign({ 'course-gate.js': lockBad }, base)).length, 1, 'course gate lock');
+assert.ok(/before access recovery/.test(C.learnLockRecovery(Object.assign({ 'course-gate.js': lockLate }, base))[0] || ''), 'course gate shows recovery first');
 assert.strictEqual(C.learnLockRecovery(Object.assign({ 'functions/learn-lesson.js': "unlock: '/checkout/?product=learning'" }, base)).length, 1, 'locked API answer');
 assert.deepStrictEqual(C.learnLockRecovery(Object.assign({ 'functions/learn-lesson.js': "unlock: '/checkout/?product=learning',\n access_help: '/learn.html#access-help'" }, base)), []);
 
