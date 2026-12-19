@@ -38,7 +38,7 @@ const timer = setTimeout(() => { if (!ready) status.textContent = '3D preview un
 function setSeparation(value) {
   const amount = Math.max(0, Math.min(100, Number(value)));
   slider.value = amount;
-  if (viewer.duration > 0) viewer.currentTime = viewer.duration * amount / 100;
+  if (viewer.duration > 0) viewer.currentTime = viewer.duration * Math.min(amount / 100, 0.999);
 }
 viewer.addEventListener('load', () => {
 clearTimeout(timer);
