@@ -24,3 +24,23 @@ assert.ok(html.includes('Audit trail'));assert.ok(!/buy\.stripe/i.test(html));
 assert.ok(fs.readFileSync('ai-lab/index.html','utf8').includes('/tools/quote-equalizer/'));
 assert.ok(fs.readFileSync('tools/bid-evaluator/index.html','utf8').includes('/tools/quote-equalizer/'));
 console.log('quote-equalizer trends PASS');
+// Audit 19 Dec 2026: a blank loss is "not quoted", never zero, never best; saved rows come back on reload.
+{
+  const QE=require('../tools/quote-equalizer/app.js');
+  assert.strictEqual(QE.readLoss(''),null);assert.strictEqual(QE.readLoss('  '),null);assert.strictEqual(QE.readLoss('12'),12);
+  assert.strictEqual(QE.evaluated({price:100,p0:null,pk:50},8000,3000),null,'blank P0 has no evaluated price');
+  assert.strictEqual(QE.evaluated({price:100,p0:0,pk:50},8000,3000),null,'zero P0 is treated as not quoted');
+  const rk=QE.rankQuotes([{name:'Cheap blank',price:100,p0:null,pk:null},{name:'A',price:500000,p0:10,pk:50},{name:'B',price:460000,p0:14,pk:65}],8000,3000);
+  assert.deepStrictEqual(rk.map(q=>q.name),['A','B','Cheap blank'],'incomplete quote listed last, not ranked');
+  assert.strictEqual(rk[2].notQuoted,true);assert.strictEqual(rk[2].evaluated,null);
+  assert.strictEqual(QE.winner(rk),'A');
+  assert.strictEqual(QE.auditEntry('ranked',8000,3000,rk,new Date('2026-12-19T00:00:00Z')).evaluated[2].evaluated,'not quoted');
+  assert.strictEqual(QE.winner(QE.rankQuotes([{name:'X',price:1,p0:null,pk:5}],1,1)),null,'no winner when nothing is complete');
+  assert.ok(QE.completeness([{name:'X',price:1,p0:null,pk:5}]).some(x=>/not quoted/.test(x)));
+  const back=QE.restoreRows({quotes:[{name:'A',price:500000,p0:10,pk:50,lead:'20 weeks'},{name:'C',price:400000,p0:null,pk:60}]});
+  assert.strictEqual(back.length,2);assert.strictEqual(back[1].p0,'','missing loss restores as blank, not 0');assert.strictEqual(back[0].lead,'20 weeks');
+  const src=fs.readFileSync('tools/quote-equalizer/app.js','utf8');
+  assert.ok(/restoreRows\(s\)/.test(src),'page restores saved rows on load');
+  assert.ok(!/\.p0'\)\.value\|\|0/.test(src),'blank P0 is not read as 0');
+  console.log('quote-equalizer not-quoted PASS');
+}

@@ -43,6 +43,10 @@ font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
 background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;
 max-width:100%}
 #tp-chapter-gate p{line-height:1.5}
+#tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+#tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;
+max-width:100%}
 .chapter-move{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
 .chapter-move a{flex:1 1 16rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
 text-align:center;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:800}
@@ -61,9 +65,13 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <div class="gate-card">
 <p style="font-size:1.4rem;margin:0 0 8px">Learning plan lesson</p>
 <p id="tp-chapter-gate-title" style="font-size:1.35rem;font-weight:800;line-height:1.3;margin:0 0 12px">The design sheet is part of the Learning plan</p>
-<p style="color:#b8c4d4">Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>
+<div class="gate-back">
+<p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p>
+<p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p>
+<p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p>
+</div>
+<p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>
 <p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
-<p style="color:#b8c4d4">Already paid? Open the personal access link from your purchase email on this device. <a href="/learn.html#access-help" style="color:#f5a623">Access help</a>.</p>
 <p><a href="/learn.html#design-curriculum" style="color:#f5a623">Back to the curriculum</a></p>
 </div></div>
 <a class="skip-link" href="#main">Skip to content</a>

@@ -627,6 +627,7 @@ function pageHtml(course, header, footer) {
     course.body +
     (course.id === 'design' ? DESIGN_CONTINUE : '') +
     '<h2>Upgrade</h2>\n' +
+    '<p><strong>Already paid?</strong> Open the personal access link from your purchase email on this device, or <a href="/learn.html#access-help">get a new access link</a>. You do not pay twice.</p>\n' +
     '<p>Module 1 is free. The rest of this course is the Learning plan, $199, a one-time payment for 12 months of access, with no auto-renewal. This page does not offer a class or a call.</p>\n' +
     '<p><a class="btn btn-amber" href="' + CHECKOUT + '" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Upgrade to Learning — $199</a></p>\n' +
     volumeLessons +
