@@ -44,3 +44,8 @@ console.log('quote-equalizer trends PASS');
   assert.ok(!/\.p0'\)\.value\|\|0/.test(src),'blank P0 is not read as 0');
   console.log('quote-equalizer not-quoted PASS');
 }
+{
+  const src=fs.readFileSync('tools/quote-equalizer/app.js','utf8');
+  assert.ok(src.includes("q.notQuoted?'not ranked':i+1"),'CSV does not number an unranked quote');
+  console.log('quote-equalizer csv-rank PASS');
+}
