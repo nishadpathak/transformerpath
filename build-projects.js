@@ -51,6 +51,45 @@ function withArticle(label, capitalise) {
   return (capitalise ? art.charAt(0).toUpperCase() + art.slice(1) : art) + ' ' + l;
 }
 
+/* A target date that has passed should not read as "Expected". Parse the
+   stated target to the last day it could still be met, compare it with the
+   build date, and say plainly when it has passed. The data is not changed:
+   the status stays what the source said, and the row is flagged for review. */
+const BUILD_DAY = new Date().toISOString().slice(0, 10);
+function targetEnd(expected) {
+  const t = String(expected || '').trim();
+  if (!t) return '';
+  let m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) return t;
+  m = t.match(/Q([1-4])(?:\s*[-–]\s*Q([1-4]))?\s+(\d{4})/i);
+  if (m) {
+    const q = Number(m[2] || m[1]);
+    const end = { 1: '03-31', 2: '06-30', 3: '09-30', 4: '12-31' }[q];
+    return m[3] + '-' + end;
+  }
+  if (/\b\d{4}s\b/.test(t)) return '';            // "early 2030s": no fixed date
+  const years = t.match(/\b(19|20)\d{2}\b/g);
+  return years ? years[years.length - 1] + '-12-31' : '';
+}
+function targetState(p) {
+  const end = targetEnd(p.expected);
+  if (!end) return '';
+  const st = String(p.status || '').toLowerCase();
+  if (/energ|complete|cancel/.test(st)) return 'historical';
+  return end < BUILD_DAY ? 'passed' : '';
+}
+function targetLabel(p) {
+  const state = targetState(p);
+  if (state === 'historical') return 'Original target';
+  if (state === 'passed') return 'Target (passed)';
+  return 'Expected';
+}
+function targetText(p) {
+  const state = targetState(p);
+  if (state === 'passed') return p.expected + ' — date has passed; status under review';
+  return p.expected;
+}
+
 function page(p) {
   const slug = slugify(p.project);
   const url = 'https://transformerpath.com/projects/' + slug + '/';
@@ -79,7 +118,7 @@ function page(p) {
     '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../projects.html" style="color:var(--accent)">Projects</a> › ' + esc(regionOf(p.country)) + ' › ' + esc(p.country) + ' › ' + esc(p.project) + '</nav>' +
     '<h1>' + esc(p.project) + ' <button class="follow-btn" data-follow-type="project" data-follow-subject="' + esc(p.project) + '" data-follow-label="' + esc(p.project) + '" title="Follow this project in My TransformerPath">Follow</button></h1>' +
     '<p class="lead" style="margin-bottom:14px">' + esc(withArticle(STATUS_LABEL[p.status] || p.status, true)) + ' transformer-relevant grid/substation project, tracked as an entity (not an article) by TransformerPath.</p>' +
-    '<div class="evmeta"><span><b>Region</b> ' + esc(regionOf(p.country)) + '</span><span><b>Country</b> ' + esc(p.country) + '</span><span><b>Voltage</b> ' + esc(vol) + '</span><span><b>Status</b> ' + esc((STATUS_LABEL[p.status] || p.status)) + '</span>' + (p.expected ? '<span><b>Expected</b> ' + esc(p.expected) + '</span>' : '') + '</div>' +
+    '<div class="evmeta"><span><b>Region</b> ' + esc(regionOf(p.country)) + '</span><span><b>Country</b> ' + esc(p.country) + '</span><span><b>Voltage</b> ' + esc(vol) + '</span><span><b>Status</b> ' + esc((STATUS_LABEL[p.status] || p.status)) + '</span>' + (p.expected ? '<span><b>' + targetLabel(p) + '</b> ' + esc(targetText(p)) + '</span>' : '') + '</div>' +
     '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:14px 18px;margin-bottom:22px"><span class="cls-badge cls-' + grade + '">' + grade + '</span> <span style="font-size:.9rem;color:var(--text)">' + esc(GRADE_HELP[grade] || GRADE_HELP.UNKNOWN) + '</span></div>' +
     '<h2>Project record</h2><table>' +
     '<tr><th>Project</th><td>' + esc(p.project) + '</td></tr>' +
@@ -91,7 +130,7 @@ function page(p) {
     '<tr><th>Voltage</th><td>' + esc(vol) + '</td></tr>' +
     '<tr><th>Status</th><td>' + esc((STATUS_LABEL[p.status] || p.status)) + '</td></tr>' +
     (p.manufacturer ? '<tr><th>Transformer manufacturer</th><td>' + esc(p.manufacturer) + '</td></tr>' : '') +
-    '<tr><th>Expected</th><td>' + esc(p.expected || '—') + '</td></tr>' +
+    '<tr><th>' + (p.expected ? targetLabel(p) : 'Expected') + '</th><td>' + esc(p.expected ? targetText(p) : '—') + '</td></tr>' +
     '</table>' +
     '<h2>Sources</h2><ul><li>' + esc(p.src_label || 'public announcement') + ' · ' + srcLinks + '</li></ul>' +
     '<h2>Market context</h2><div>' + (marketLink || '<span style="color:var(--muted);font-size:.85rem">Market hub not yet built.</span>') + (utilLink ? ' ' + utilLink : '') + '</div>' +
@@ -178,7 +217,7 @@ console.log('project entity pages:', built);
           '<h3><a href="projects/' + slug + '/">' + esc(p.project) + '</a></h3>' +
           '<div class="meta"><b>Country</b> ' + esc(p.country) + ' &middot; <b>Voltage</b> ' + esc(p.voltage || '—') + ' &middot; <b>Status</b> ' + esc(STAT_LABEL[st] || label(p.status)) + ' <span class="cls-badge cls-' + g + '">' + g + '</span></div>' +
           (p.utility ? '<div class="meta"><b>Utility</b> ' + esc(p.utility) + '</div>' : '') +
-          '<div class="src">' + ((p.sources || []).some(function (u) { return /^https?:\/\//i.test(String(u || '')) && !/example\.com|\bupd\b/i.test(String(u)); }) ? '<a href="' + esc((p.sources || []).find(function (u) { return /^https?:\/\//i.test(String(u || '')) && !/example\.com|\bupd\b/i.test(String(u)); })) + '" target="_blank" rel="noopener">source</a>' : 'No source URL on file') + (p.expected ? ' · expected ' + esc(p.expected) : '') + '</div></div>';
+          '<div class="src">' + ((p.sources || []).some(function (u) { return /^https?:\/\//i.test(String(u || '')) && !/example\.com|\bupd\b/i.test(String(u)); }) ? '<a href="' + esc((p.sources || []).find(function (u) { return /^https?:\/\//i.test(String(u || '')) && !/example\.com|\bupd\b/i.test(String(u)); })) + '" target="_blank" rel="noopener">source</a>' : 'No source URL on file') + (p.expected ? (targetState(p) === 'passed' ? ' · <b class="pj-overdue">target ' + esc(p.expected) + ' passed, status under review</b>' : targetState(p) === 'historical' ? ' · original target ' + esc(p.expected) : ' · expected ' + esc(p.expected)) : '') + '</div></div>';
       }).join('');
       return '<div class="u-country" data-stc="' + esc(countryData) + '"><b class="u-cname">' + esc(country) + ' (' + byRegion[region][country].length + ')</b>' + items + '</div>';
     }).join('');
