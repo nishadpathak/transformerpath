@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributor and sales partner opportunities | TransformerPath</title>
+<meta name="description" content="Find manufacturer-published distributor and sales partner programmes for grid equipment, electrical testing and transformer factory machinery.">
+<link rel="canonical" href="https://transformerpath.com/distributor-opportunities.html">
+<link rel="stylesheet" href="/style.css?v=16">
+<link rel="stylesheet" href="/tp-nav.css?v=16">
+<link rel="icon" href="/brand/favicon.svg">
+<style>
+.opportunities{max-width:960px;margin:auto;padding:2rem 1rem 3rem}
+.opportunities h1{margin:1rem 0}.opportunities h2{margin:.25rem 0}
+.opportunities article{padding:1.25rem 0;border-bottom:1px solid var(--border)}
+.opportunities p{margin:.6rem 0}.opportunities form{display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0 .5rem}
+.opportunities label{display:grid;gap:.35rem}.opportunities input,.opportunities select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:.35rem;padding:.65rem;font:inherit;max-width:100%}
+.opportunities [hidden]{display:none}.opportunities aside{margin-top:2rem}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <nav class="tpnav" id="mainNav" aria-label="Primary">
+      <a href="/intel.html">Intel</a>
+      <a href="/directory.html">Directory</a>
+      <a href="/tenders.html">Tenders</a>
+      <a href="/events.html">Events</a>
+      <a href="/pricing.html">Pricing</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="opportunities" tabindex="-1">
+<a href="/directory.html">Industry directory</a>
+<h1>Distributor and sales partner opportunities</h1>
+<p>Find a product line to represent and apply directly to the manufacturer. Confirm your territory and any exclusivity with the company.</p>
+<p>Programme pages last checked <time datetime="2026-12-19">19 December 2026</time>.</p>
+<form hidden id="filters" role="search">
+<label>Company or product <input type="search" id="query" placeholder="e.g. surge protection"></label>
+<label>Recruitment territory <select id="territory"><option value="">All programmes</option><option value="US">United States explicitly offered</option><option value="ask">Confirm territory with supplier</option></select></label>
+</form>
+<p id="result-count" aria-live="polite"></p>
+<article data-market="US">
+<h2>Amprobe</h2>
+<p><strong>Electrical test instruments</strong> · United States only</p>
+<p>Choose “Become a distributor (US only)” in the contact form.</p>
+<a href="https://amprobe.com/contact-us/" aria-label="Partner programme at Amprobe" data-track="distributor_program_visit">View partner programme →</a>
+</article>
+<article data-market="ask">
+<h2>DITEK</h2>
+<p><strong>Surge protection</strong> · Ask DITEK about your territory</p>
+<p>Use the distributor application on the company’s distributor page.</p>
+<a href="https://www.diteksurgeprotection.com/about/distributors/" aria-label="Partner programme at DITEK" data-track="distributor_program_visit">View partner programme →</a>
+</article>
+<article data-market="ask">
+<h2>Jinan Sunshine Tech</h2>
+<p><strong>Busbar processing machinery</strong> · Ask Sunshine about your territory</p>
+<p>Contact the manufacturer about representing its busbar machinery.</p>
+<a href="https://www.busbarmachine.co/customer-service/become-distributor/" aria-label="Partner programme at Jinan Sunshine Tech" data-track="distributor_program_visit">View partner programme →</a>
+</article>
+<article data-market="ask">
+<h2>pureSignal</h2>
+<p><strong>Wireless condition monitoring</strong> · Selected markets; confirm with pureSignal</p>
+<p>For distributors with technical capability in vibration and condition monitoring.</p>
+<a href="https://www.puresignal.se/become-a-distributor" aria-label="Partner programme at pureSignal" data-track="distributor_program_visit">View partner programme →</a>
+</article>
+<article data-market="ask">
+<h2>Safegrid</h2>
+<p><strong>Grid fault monitoring</strong> · Ask Safegrid about your territory</p>
+<p>Check the existing regional partner network before applying.</p>
+<a href="https://safegrid.io/contact/sales-partners/" aria-label="Partner programme at Safegrid" data-track="distributor_program_visit">View partner programme →</a>
+</article>
+<aside><h2>Recruiting distributors?</h2>
+<p><a href="mailto:hello@transformerpath.com?subject=Distributor%20programme%20submission">Submit or update a programme</a> with your public application link, product family and open territories.</p>
+<p><a href="/marketing-partner.html">Marketing Partner pilot</a> for suppliers seeking a managed recruitment campaign.</p></aside>
+</main>
+<footer class="container" style="max-width:920px;margin:0 auto;padding:24px 18px 40px;color:var(--muted);font-size:.88rem;line-height:1.7">
+  <p><a href="/pricing.html">Pricing</a> · <a href="/claim.html">Claim your free listing</a> · <a href="/directory.html">Directory</a> · <a href="/tenders.html">Tenders</a> · <a href="/events.html">Events</a> · <a href="/methodology.html#vendor-neutral">Vendor-neutral methodology</a></p>
+  <p>TransformerPath is a directory and intelligence platform for the transformer industry. It is not a transformer factory or buyer. Payment buys labelled visibility and marketing labour, never ranking or evidence.</p>
+  <p><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></p>
+</footer>
+
+<script>
+const form = document.getElementById('filters');
+const query = document.getElementById('query');
+const territory = document.getElementById('territory');
+const programmes = document.querySelectorAll('article[data-market]');
+function filterProgrammes() {
+  const term = query.value.trim().toLowerCase();
+  let count = 0;
+  for (const programme of programmes) {
+    const matches = programme.textContent.toLowerCase().includes(term)
+      && (!territory.value || programme.dataset.market === territory.value);
+    programme.hidden = !matches;
+    if (matches) count++;
+  }
+  document.getElementById('result-count').textContent = count
+    ? count + (count === 1 ? ' programme' : ' programmes')
+    : 'No matching programmes. Change the search or territory.';
+}
+form.addEventListener('submit', event => event.preventDefault());
+query.addEventListener('input', filterProgrammes);
+territory.addEventListener('change', filterProgrammes);
+form.hidden = false;
+filterProgrammes();
+</script>
+</body>
+</html>
