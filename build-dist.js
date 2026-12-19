@@ -236,7 +236,10 @@ for (const [file, wrap] of [['directory.html', 'directory-wrap'], ['accessories.
   const main = '<main id="main" tabindex="-1" class="' + wrap + '">';
   if (!html.includes(main)) throw new Error('Find a Part link: missing ' + file + ' main element');
   const link = '<p style="margin:0 0 1rem"><a href="/find-a-part.html" style="font-weight:750;color:var(--accent)">Find a transformer part →</a> Browse bushings, gaskets and tap changers by model and specification.</p>';
-  fs.writeFileSync(target, html.replace(main, main + '\n  ' + link));
+  const distributorLink = file === 'directory.html'
+    ? '<p><a href="/distributor-opportunities.html">Find a distributor or sales partner programme →</a></p>'
+    : '';
+  fs.writeFileSync(target, html.replace(main, main + '\n  ' + link + distributorLink));
 }
 
 // 2. Runtime JS + static root files.
