@@ -137,6 +137,7 @@ async function openSession(opts) {
     event: opts.eventId,
     component: opts.component,
     from: opts.from,
+    placement: opts.placement,
     leadId: opts.leadId,
     company: opts.company,
     automaticTax: price.automaticTax,
@@ -265,6 +266,8 @@ exports.handler = async function (event) {
     : gate.cleanSlug(body.event || body.event_id || query.event || query.event_id);
   const component = attribution.field === 'component' ? attribution.value
     : gate.normalizeComponent(body.component || query.component);
+  const token = String(body.tp_placement || query.tp_placement || '');
+  const placement = /^(directory_promotion|directory_claim|directory_nav|country_directory|company_profile|specialist_directory)$/.test(token) ? token : '';
   const from = String(body.from || query.from || '').trim();
   if (!emailGate.validEmail(email)) return json(400, { error: 'email required' });
 
@@ -279,7 +282,7 @@ exports.handler = async function (event) {
     listingSlug: slug || eventId || component,
     productName: product,
     priceId: '',
-    pagePath: '/checkout/?product=' + product
+    pagePath: '/checkout/?product=' + product + (placement ? '&tp_placement=' + placement : '')
   });
   let lead;
   try {
@@ -298,6 +301,7 @@ exports.handler = async function (event) {
       eventId: eventId,
       component: component,
       from: from,
+      placement: placement,
       leadId: leadId,
       company: company
     });
@@ -317,6 +321,7 @@ exports.handler = async function (event) {
     const priceLookupFailed = err && (err.message === 'price' || err.step === 'payment_links' || err.step === 'line_items' || err.step === 'prices');
     if (err && err.code !== 'payment_link_inactive' && (err.step === 'session' || (csvProduct && priceLookupFailed))) {
       const fallbackUrl = checkoutSession.paymentLinkFallback(product, {
+        placement: placement,
         email: email,
         slug: slug,
         event: eventId,

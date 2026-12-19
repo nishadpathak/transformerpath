@@ -23,7 +23,7 @@
         "switching_impulse": null,
         "partial_discharge": null,
         "temperature_rise": null,
-        "short_circuit": null,
+        "short_circuit": true,
         "sound_level": null,
         "dielectric_withstand": null,
         "oil_testing": null,
@@ -31,15 +31,19 @@
         "sfra": null
       },
       "description": "CESI's KEMA Labs high-power and high-voltage laboratory in Arnhem, Netherlands, offering short-circuit withstand tests on transformers up to 800 kV and an own jetty for testing large power transformers on barge.",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-19",
       "source": "https://www.cesi.it/labs/arnhem/",
       "rfq_eligible": true,
       "public_record": {
-        "checked": "2026-12-04",
+        "checked": "2026-12-19",
         "sources": [
           {
             "url": "https://www.cesi.it/labs/arnhem/",
             "label": "KEMA Labs Arnhem"
+          },
+          {
+            "url": "https://www.cesi.it/kemalabs/testing-labs/transformer-testing/",
+            "label": "CESI transformer testing and barge access at Arnhem"
           }
         ]
       },

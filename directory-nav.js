@@ -1,6 +1,31 @@
 (function () {
   'use strict';
   var path = window.location.pathname.replace(/\/+$/, '') || '/';
+  // Carry the directory entry point only along the current purchase journey.
+  var placement = new URLSearchParams(location.search).get('tp_placement') || '';
+  var allowed = /^(directory_promotion|directory_claim|directory_nav|country_directory|company_profile|specialist_directory)$/;
+  if (!allowed.test(placement)) placement = '';
+  function tagLink(link) {
+    if (!link || !link.href) return;
+    var url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !/^\/(?:list-company(?:\.html)?|sponsor(?:\.html)?|checkout|pricing(?:\.html)?|claim-profile(?:\.html)?|claim-listing)(?:\/|$)/.test(url.pathname)) return;
+    var source = placement;
+    if (path === '/directory.html' || path === '/directory') {
+      if (link.closest('.directory-local-nav')) source = 'directory_nav';
+      else source = url.hash === '#directory-promotion' ? 'directory_promotion' : 'directory_claim';
+    } else if (/^\/directory\/country\//.test(path)) source = 'country_directory';
+    else if (path === '/company.html' || /^\/manufacturers\/(?!country$|capability$)[^/]+$/.test(path) || /^\/(company|companies)\//.test(path)) source = 'company_profile';
+    else if (/^\/(components|manufacturers|laboratories|machinery|services|logistics|rental-emergency)(?:\.html|\/|$)/.test(path)) source = 'specialist_directory';
+    if (!source || url.searchParams.get('tp_placement') === source) return;
+    url.searchParams.set('tp_placement', source);
+    link.href = url.href;
+  }
+  function tagClicked(event) {
+    if (event.target.closest) tagLink(event.target.closest('a[href]'));
+  }
+  document.addEventListener('click', tagClicked, true);
+  document.addEventListener('contextmenu', tagClicked, true);
+  document.addEventListener('auxclick', tagClicked, true);
   var isDirectory = /^\/(directory|manufacturers|components|machinery|laboratories|services|rental-emergency|buyers-guide|buyers|epc|markets|buy-early|spare-capacity|lead-times|bottlenecks|rfq)(?:\.html|\/|$)/i.test(path);
   if (!isDirectory || document.querySelector('.directory-local-nav')) return;
   var links = [
