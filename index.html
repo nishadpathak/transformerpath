@@ -102,9 +102,13 @@
 
 /* ── Scroll reveal ── */
 /* Only hide-then-reveal when JS is available; without JS all content stays visible */
-.js .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+.js .reveal { opacity:0; transform:translateY(14px); transition:opacity .45s cubic-bezier(.16,1,.3,1), transform .45s cubic-bezier(.16,1,.3,1); }
 .reveal.in { opacity:1; transform:none; }
 @media (prefers-reduced-motion: reduce){ .js .reveal { opacity:1; transform:none; transition:none; } }
+
+/* ── Pointer parallax (JS sets --px/--py, max 3px; fine pointers only) ── */
+.frame3d { transform:translate3d(var(--px,0px),var(--py,0px),0); }
+@media (prefers-reduced-motion: reduce){ .frame3d { transform:none; } }
 
 /* ── Card hover lift ── */
 .block .card { transition:transform .2s ease, box-shadow .2s ease; }
@@ -395,6 +399,7 @@
         <h1>Transformer industry intelligence, supplier directory and tenders</h1>
         <p class="hero-stage__lead">Find suppliers, track tenders and learn transformer design.</p>
         <p class="hero-stage__lead">Search sourced industry records, or go directly to what you need.</p>
+        <p class="hero-stage__lead"><strong><span data-stat="manufacturers">999</span> companies · <span data-stat="manufacturingCountries">92</span> manufacturing countries · <span data-stat="tenders">274</span> tenders</strong> <span>(census as of <time data-stat="updated" datetime="2026-12-19">2026-12-19</time>)</span></p>
         <form action="search.html" method="get" class="home-search" role="search" aria-label="Search TransformerPath">
           <input type="search" name="q" aria-label="Search companies, factories, components, grids, projects and tenders" placeholder="Company, part or tender" autocomplete="off" required>
           <button type="submit">Search</button>
@@ -407,7 +412,7 @@
         </nav>
         <div class="home-explore">
           <a href="/rfq.html">Submit an RFQ</a>
-          <a href="power3d.html">Open free 3D explorer</a>
+          <a href="/list-company.html">Claim your free listing</a>
           <button type="button" id="heroWatchBtn" aria-haspopup="dialog" aria-controls="heroVideoModal">Watch the platform tour</button>
         </div>
         <p class="hero-stage__3dnote" id="hero3dNote" hidden>Interactive 3D is unavailable in this browser. You can still explore TransformerPath’s engineering content and transformer components.</p>
@@ -938,9 +943,9 @@
             <b data-stat="tenders">267</b>
             <span>Tenders Tracked</span>
           </a>
-          <a href="tenders.html?status=open" class="strip-item is-live" title="16 open tenders accepting bids right now">
+          <a href="tenders.html?status=open" class="strip-item is-live" title="15 open tenders accepting bids right now">
             <span class="strip-live-dot" aria-hidden="true"></span>
-            <b class="is-amber" data-stat="openTenders">16</b>
+            <b class="is-amber" data-stat="openTenders">15</b>
             <span>Open Tenders</span>
           </a>
           <a href="/intel.html?type=awards" class="strip-item" title="74 awards tracked, split by transformer scope">
@@ -952,12 +957,12 @@
               · <span data-award-scope="unknown"><b data-stat="awardsUnknown">24</b> unknown</span>
             </span>
           </a>
-          <a href="/events.html" class="strip-item" title="Explore 149 upcoming industry conferences and exhibitions">
-            <b data-stat="upcomingEvents">149</b>
+          <a href="/events.html" class="strip-item" title="Explore 146 upcoming industry conferences and exhibitions">
+            <b data-stat="upcomingEvents">146</b>
             <span>Upcoming Events</span>
           </a>
         </div>
-        <p class="tp-data-as-of" style="color:#c4d2e4;font-size:.82rem;margin:8px 0 0">data as of <time data-stat="updated" datetime="2026-12-15">2026-12-15</time></p>
+        <p class="tp-data-as-of" style="color:#c4d2e4;font-size:.82rem;margin:8px 0 0">data as of <time data-stat="updated" datetime="2026-12-19">2026-12-19</time></p>
         <p class="panel-foot"><span>Interactive 3D engineering models &amp; daily market briefings.</span> <a href="explorer.html">Explore 3D Model &rarr;</a> · <a href="/data.html#csv_tenders">Tenders CSV — $99</a> · <a href="/data.html">Data CSVs</a></p>
       </div>
     </div>
@@ -966,7 +971,7 @@
 
 <section class="block" aria-label="TransformerPath overview" id="tp-overview">
   <div class="container">
-    <p style="max-width:62rem;margin:0 auto;font-size:1.02rem;line-height:1.65"><strong>TransformerPath is an independent directory and intelligence platform for the transformer industry — not a transformer factory or buyer.</strong> It tracks <span data-stat="manufacturersPublicLabel">999</span> transformer companies across <span data-stat="manufacturingCountries">92</span> manufacturing countries, 21 rental &amp; emergency providers, <span data-stat="countries">151</span> national grids (<span data-stat="gridOperators">166</span> operators), <span data-stat="projects">305</span> projects, <span data-stat="tenders">267</span> tenders and <span data-stat="upcomingEvents">149</span> upcoming events (census data as of <time data-stat="updated" datetime="2026-12-15">2026-12-15</time>), alongside practical IEC/IEEE <a href="/guides/">engineering guides</a>, a free <a href="explorer.html">3D explorer</a> and the free <a href="rfq.html">RFQ Board</a>. Unstated ratings and unconfirmed tender transformer scope stay <em>To confirm</em> rather than guessed; all guides, tools and listings are informational reference only — not a product certification.</p>
+    <p style="max-width:62rem;margin:0 auto;font-size:1.02rem;line-height:1.65"><strong>TransformerPath is an independent directory and intelligence platform for the transformer industry — not a transformer factory or buyer.</strong> It tracks <span data-stat="manufacturersPublicLabel">999</span> transformer companies across <span data-stat="manufacturingCountries">92</span> manufacturing countries, 21 rental &amp; emergency providers, <span data-stat="countries">151</span> national grids (<span data-stat="gridOperators">166</span> operators), <span data-stat="projects">305</span> projects, <span data-stat="tenders">267</span> tenders and <span data-stat="upcomingEvents">146</span> upcoming events (census data as of <time data-stat="updated" datetime="2026-12-19">2026-12-19</time>), alongside practical IEC/IEEE <a href="/guides/">engineering guides</a>, a free <a href="explorer.html">3D explorer</a> and the free <a href="rfq.html">RFQ Board</a>. Unstated ratings and unconfirmed tender transformer scope stay <em>To confirm</em> rather than guessed; all guides, tools and listings are informational reference only — not a product certification.</p>
   </div>
 </section>
 
@@ -996,13 +1001,13 @@ Latest sourced item <b>10 Dec 2026</b>. Dates are on the source, not this visit.
   <div class="container">
     <div class="section-head reveal">
       <h2>Upcoming Events</h2>
-      <p>Conferences, exhibitions and seminars for the transformer industry — <span data-stat="upcomingEvents">149</span> upcoming editions tracked, with dates, venues and official links.</p>
+      <p>Conferences, exhibitions and seminars for the transformer industry — <span data-stat="upcomingEvents">146</span> upcoming editions tracked, with dates, venues and official links.</p>
     </div>
 <!-- TP_STEP_HOME_START -->
 <div data-step-promo data-end="2027-03-05" style="grid-column:1/-1;margin:0 0 8px;padding:12px 14px;border-inline-start:3px solid var(--accent);background:var(--card);color:var(--text)"><p style="margin:0 0 8px">Featured event: STEP 2027 — Power Transformers Seminar, 3–5 March 2027, Hotel InterContinental Medellín. <a href="/events/step-power-transformers-2027/">Event page</a></p><p class="step-code" lang="en" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 8px">Use code <span class="step-code-chip" style="display:inline-flex;align-items:center;gap:6px;padding:2px 2px 2px 10px;border:1px solid var(--accent);border-radius:999px;background:rgba(245,166,35,.12)"><code style="font-weight:800;letter-spacing:.04em">TRANSFORMERPATH</code><button type="button" class="step-code-copy" data-step-code="TRANSFORMERPATH" data-copied="Copied" data-track="step_promo_code_copy" data-track-event_id="step-power-transformers-2027" data-track-code="TRANSFORMERPATH" aria-label="Copy code TRANSFORMERPATH" style="min-height:44px;padding:4px 12px;border:0;border-radius:999px;background:var(--accent);color:var(--navy);font:inherit;font-weight:700;cursor:pointer">Copy</button></span>  at registration for 5% off (not combinable with other offers).</p><script>(function(){if(window.__stepCodeCopy)return;window.__stepCodeCopy=1;document.addEventListener("click",function(e){var btn=e.target&&e.target.closest?e.target.closest(".step-code-copy"):null;if(!btn)return;var code=btn.getAttribute("data-step-code")||"";if(!code||!navigator.clipboard||!navigator.clipboard.writeText)return;navigator.clipboard.writeText(code).then(function(){var t=btn.textContent;btn.textContent=btn.getAttribute("data-copied")||"Copied";setTimeout(function(){btn.textContent=t;},1200);}).catch(function(){});});})();</script></div>
 <script>(function(){var nodes=document.querySelectorAll("[data-step-promo]");if(!nodes.length)return;var end=nodes[0].getAttribute("data-end")||"";var g=new Date(Date.now()+4*60*60*1000);function p(n){return (n<10?"0":"")+n;}var day=g.getUTCFullYear()+"-"+p(g.getUTCMonth()+1)+"-"+p(g.getUTCDate());if(/^\d{4}-\d{2}-\d{2}$/.test(end)&&end<day){nodes.forEach(function(n){n.remove();});}})();</script>
 <!-- TP_STEP_HOME_END -->
-<a class="card reveal" href="/events.html"><span class="emoji" aria-hidden="true">📅</span><h3>Events →</h3><p id="home-next-events">Next confirmed editions: <span data-home-event-end="2026-12-18">ENEX 2027 (Tokyo) — Global Environment &amp; Energy Exhibition (16–18 Dec 2026)</span>; <span data-home-event-end="2027-01-15">Doble Life of a Transformer Seminar 2027 (11–15 Jan 2027)</span>; <span data-home-event-end="2027-01-14">World Future Energy Summit 2027 (WFES) (12–14 Jan 2027)</span>; <span data-home-event-end="2027-11-04">Saudi Elenex 2027 (1–4 Nov 2027)</span>. List as of 2026-12-18.</p></a>
+<a class="card reveal" href="/events.html"><span class="emoji" aria-hidden="true">📅</span><h3>Events →</h3><p id="home-next-events">Next confirmed editions: <span data-home-event-end="2027-01-15">Doble Life of a Transformer Seminar 2027 (11–15 Jan 2027)</span>; <span data-home-event-end="2027-01-14">World Future Energy Summit 2027 (WFES) (12–14 Jan 2027)</span>; <span data-home-event-end="2027-01-21">IEEE PES Joint Technical Committee Meeting 2027 (17–21 Jan 2027)</span>; <span data-home-event-end="2027-11-04">Saudi Elenex 2027 (1–4 Nov 2027)</span>. List as of 2026-12-19.</p></a>
 <script>(function(){var para=document.getElementById("home-next-events");if(!para)return;var g=new Date(Date.now()+4*60*60*1000);function p(n){return (n<10?"0":"")+n;}var day=g.getUTCFullYear()+"-"+p(g.getUTCMonth()+1)+"-"+p(g.getUTCDate());var spans=para.querySelectorAll("[data-home-event-end]");var kept=[];var dropped=false;spans.forEach(function(sp){var end=sp.getAttribute("data-home-event-end")||"";if(/^\d{4}-\d{2}-\d{2}$/.test(end)&&end<day){dropped=true;}else{kept.push(sp.textContent);}});if(!dropped)return;para.textContent=kept.length?("Next confirmed editions: "+kept.join("; ")+"."):"Next confirmed editions are listed on the Events page.";})();</script>
     <p style="text-align:center;margin-top:22px" class="reveal"><a href="/events.html" class="btn btn-amber">All upcoming events →</a></p>
   </div>
@@ -1144,6 +1149,7 @@ Latest sourced item <b>10 Dec 2026</b>. Dates are on the source, not this visit.
 // Count-up KPIs (fire when the row scrolls into view)
 function countUp(el){
   const target = +el.dataset.count, suffix = el.dataset.suffix || '';
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = target + suffix; return; }
   const dur = 1400, t0 = performance.now();
   (function tick(now){
     const p = Math.min((now - t0)/dur, 1);
@@ -1271,6 +1277,30 @@ if('IntersectionObserver' in window){
 } else {
   document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 }
+
+// Pointer parallax on the 3D frame: damped lerp, max 3px, GPU transform only.
+// Off for touch/coarse pointers and prefers-reduced-motion.
+(function(){
+  const frame=document.getElementById('frame3d');
+  if(!frame) return;
+  if(!window.matchMedia('(pointer: fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let tx=0, ty=0, x=0, y=0, raf=null;
+  function tick(){
+    x+=(tx-x)*0.08; y+=(ty-y)*0.08;
+    frame.style.setProperty('--px', x.toFixed(2)+'px');
+    frame.style.setProperty('--py', y.toFixed(2)+'px');
+    raf=(Math.abs(tx-x)>0.05||Math.abs(ty-y)>0.05)?requestAnimationFrame(tick):null;
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(tick); }
+  frame.addEventListener('pointermove',e=>{
+    const r=frame.getBoundingClientRect();
+    tx=((e.clientX-r.left)/r.width-0.5)*6;
+    ty=((e.clientY-r.top)/r.height-0.5)*6;
+    kick();
+  });
+  frame.addEventListener('pointerleave',()=>{ tx=0; ty=0; kick(); });
+})();
 
 
 </script>
