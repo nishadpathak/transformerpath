@@ -207,13 +207,14 @@ function render(model) {
     '</script>\n' +
     '<main id="main" class="csv-page">\n' +
     '<h1>Directory, tender, and award CSV downloads</h1>\n' +
+    '<p>Keeping a regional CRM current? <a href="/industry-services.html#directory-updates">See monthly manufacturer directory updates</a>.</p>\n' +
     '<p>Three CSV exports of the registers on this site, plus a bundle of the same three files. Counts and samples below are taken from the directory index, the tender register, and the award register. The sample is the first 10 rows of each export.</p>\n' +
     '<h2>Which file do you need?</h2>\n' +
     '<ul>' +
-    '<li><strong>Tenders CSV — $99</strong>: the tender register only (' + tenders.total.toLocaleString('en-US') + ' rows; register built ' + esc(model.tenderUpdated) + '). Buyer, country, voltage, deadline, transformer scope status, source and last-verified date per row — for OEMs, component suppliers, EPCs and analysts working the open pipeline.</li>' +
-    '<li><strong>Directory CSV — $149</strong>: the company directory (' + directory.total.toLocaleString('en-US') + ' rows; index built ' + esc(model.directoryGenerated) + '), manufacturers plus component suppliers, labs, services and logistics — for supplier discovery, not tender tracking.</li>' +
-    '<li><strong>Awards CSV — $49</strong>: the award register only (' + awards.total.toLocaleString('en-US') + ' rows; register built ' + esc(model.awardUpdated) + ').</li>' +
-    '<li><strong>Bundle — $249</strong>: all three files above together. It is not a fourth dataset and adds no extra rows.</li>' +
+    '<li><strong><a href="#csv_tenders">Tenders CSV — $99</a></strong>: the tender register only (' + tenders.total.toLocaleString('en-US') + ' rows; register built ' + esc(model.tenderUpdated) + '). Buyer, country, voltage, deadline, transformer scope status, source and last-verified date per row — for OEMs, component suppliers, EPCs and analysts screening procurement opportunities. <a href="/tenders.html">Check current tender status</a> before acting on a deadline.</li>' +
+    '<li><strong><a href="#csv_directory">Directory CSV — $149</a></strong>: the company directory (' + directory.total.toLocaleString('en-US') + ' rows; index built ' + esc(model.directoryGenerated) + '), manufacturers plus component suppliers, labs, services and logistics — for building a supplier shortlist. <a href="/directory.html">Search companies free</a> or <a href="#directory-sample">inspect the export columns</a>.</li>' +
+    '<li><strong><a href="#csv_awards">Awards CSV — $49</a></strong>: the award register only (' + awards.total.toLocaleString('en-US') + ' rows; register built ' + esc(model.awardUpdated) + '). Use it to research past contract decisions. <a href="/awards.html">Browse award records</a>.</li>' +
+    '<li><strong><a href="#csv_bundle">Bundle — $249</a></strong>: all three files above together. It is not a fourth dataset and adds no extra rows.</li>' +
     '</ul>\n' +
     '<p>Each file is a snapshot of its register on the build date shown — it is not a live feed or a subscription, and rows carry their own last-verified dates. One-time checkout, no auto-renewal; refund requests within 14 days are handled under the <a href="/terms.html">Terms</a> (conditions apply).</p>\n' +
     '<noscript><p>The pay buttons run only after a click. With JavaScript off, email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p></noscript>\n' +

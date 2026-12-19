@@ -206,10 +206,36 @@
   </div>
 
   <div id="matchesContainer"><p id="matchPrompt" style="color:var(--muted);text-align:center;padding:28px 12px">Run a match to see manufacturers. Nothing is listed until you submit this form.</p></div>
+<section class="form-box" id="sourcing-shortlist">
+  <h2>Request a researched supplier shortlist</h2>
+  <p><strong>US$299 per transformer requirement.</strong> Receive a manufacturer comparison covering rating, voltage, standard and destination, with dated sources, evidence gaps and questions for each factory. The buyer pays for the research. Suppliers cannot pay for inclusion.</p>
+  <details><summary>See an example comparison entry</summary><p>Illustrative requirement: four 100 MVA, 132/33 kV transformers for Oman. A factory lists 100 MVA and 132 kV separately in its catalogue. The comparison would cite the page and date, flag the combined rating as unconfirmed and ask for a reference unit at both ratings, IEC 60076 test reports and delivery terms for Oman.</p></details>
+  <p>Review your specification above, then open an email draft. We agree scope and delivery timing with you before invoicing. Factory quotations and lead times require supplier confirmation.</p>
+  <a class="btn btn-amber" id="requestShortlist" data-track="sourcing_shortlist_email" data-track-plan="Buyer sourcing shortlist" href="mailto:hello@transformerpath.com?subject=Buyer%20shortlist%20request">Email my shortlist request</a>
+  <p>No email app? Send your specification and required delivery date to hello@transformerpath.com.</p>
+</section>
 </main>
 
 <script src="tp-shortlist.js" defer></script>
 <script>
+document.getElementById('requestShortlist').addEventListener('click', function () {
+  const brief = ['Please confirm scope and delivery for the USD 299 supplier shortlist.', ''];
+  const fields = {
+    "eqType": "Equipment",
+    "reqMva": "Rating (MVA)",
+    "primKv": "Primary (kV)",
+    "secKv": "Secondary (kV)",
+    "stdNorm": "Standard",
+    "destCountry": "Destination",
+    "qtyUnits": "Quantity"
+};
+  for (const [id, label] of Object.entries(fields)) {
+    brief.push(label + ': ' + (document.getElementById(id).value.trim() || 'To confirm'));
+  }
+  brief.push('Company: ', 'Required delivery date: ', 'Additional requirements: ');
+  this.href = 'mailto:hello@transformerpath.com?subject=Buyer%20shortlist%20request&body=' + encodeURIComponent(brief.join('\n'));
+});
+
 let COMPANIES = [];
 
 fetch('data/manufacturer-intel.json')

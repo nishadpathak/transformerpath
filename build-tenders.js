@@ -682,6 +682,7 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
     jsonLdScript(listNode) + (datasetNode ? jsonLdScript(Object.assign({ '@context': 'https://schema.org' }, datasetNode)) : '') +
     '<link rel="icon" type="image/svg+xml" href="brand/favicon.svg"><link rel="icon" href="brand/favicon.ico" sizes="any"><link rel="stylesheet" href="style.css?v=13"><style>' + style + '</style><link rel="stylesheet" href="tp-nav.css?v=14">\n</head><body>\n' + HEAD + '\n<main class="t-wrap">' +
     '<h1>Transformer <span style="color:var(--accent)">Tenders</span></h1>' +
+    '<p><a href="/industry-services.html#gcc-tender-watch">Get a weekly GCC transformer tender brief for your product range</a></p>' +
     '<p class="t-disclaimer">Open bids list public metadata and a verified official notice link. TransformerPath does not host bid documents. Listings are informational reference only — not a product certification, regulatory approval or formal engineering sign-off. Transformer scope is labelled confirmed, inferred or unknown; unstated counts, ratings and deadlines stay To confirm rather than guessed.</p>' +
     dataAsOf.html(updated) +
     '<p class="lead" style="color:var(--muted);font-size:1.02rem;max-width:840px;margin:8px 0 18px">Open bids are sorted by close time. A past deadline leaves that list and is marked expired. <a href="/tenders/countries.html" style="color:var(--accent)">Country pages</a> and <a href="/tenders/products.html" style="color:var(--accent)">product pages</a> group the same records.</p>' +

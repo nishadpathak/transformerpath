@@ -18,7 +18,7 @@
 </head>
 <body>
 <main class="wrap" id="main">
-  <p class="muted"><a href="../admin.html">Admin</a> · <a href="verified-review.html">Review queue</a></p>
+  <p class="muted"><a href="../admin.html">Admin</a> · <a href="verified-review.html">Review queue</a> · <a href="?view=placements">Directory placement sales</a></p>
   <h1>Verified Manufacturer revenue</h1>
   <p class="muted">Internal. Counts and amounts only. $499 one-time payment · covers 12 months. No auto-renewal. Identity and contact checked, not a product certification.</p>
   <div class="card">
@@ -31,6 +31,11 @@
 </main>
 <script>
 (function () {
+  var placements = new URLSearchParams(location.search).get('view') === 'placements';
+  if (placements) {
+    document.querySelector('h1').textContent = 'Directory placement sales';
+    document.querySelector('h1 + p').textContent = 'Last 30 days by checkout creation date. Live paid initial orders only. Amounts include tax and precede refunds. Buyers are distinct within each row; unattributed includes older purchases.';
+  }
   function row(label, value) {
     var line = document.createElement('div');
     line.className = 'row';
@@ -46,7 +51,7 @@
     var msg = document.getElementById('msg');
     var out = document.getElementById('out');
     out.textContent = '';
-    fetch('/.netlify/functions/verified-revenue', {
+    fetch('/.netlify/functions/' + (placements ? 'directory-revenue' : 'verified-revenue'), {
       headers: { 'Authorization': 'Bearer ' + document.getElementById('token').value }
     }).then(function (r) {
       return r.json().then(function (body) { return { status: r.status, body: body }; });
@@ -55,6 +60,16 @@
       if (res.status === 401) { msg.textContent = 'That token was not accepted.'; return; }
       msg.textContent = '';
       var body = res.body || {};
+      if (placements) {
+        if (res.status !== 200 || !Array.isArray(body.rows)) { msg.textContent = 'Sales report unavailable.'; return; }
+        if (!body.rows.length) msg.textContent = 'No paid directory orders found in this period.';
+        body.rows.forEach(function (g) {
+          var digits = new Intl.NumberFormat('en', {style: 'currency', currency: g.currency}).resolvedOptions().maximumFractionDigits;
+          var total = (g.amount_minor / Math.pow(10, digits)).toFixed(digits) + ' ' + g.currency;
+          out.appendChild(row(g.placement.replace(/_/g, ' ') + ' · ' + g.product.replace(/_/g, ' '), g.customers + ' buyers · ' + g.orders + ' orders · ' + total));
+        });
+        return;
+      }
       var counts = body.counts || {};
       var money = body.amount_cents || {};
       var mode = body.livemode || {};
