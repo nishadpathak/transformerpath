@@ -43,6 +43,7 @@ assert.match(card, /href="\/events\/step-power-transformers-2027\/"/);
 assert.doesNotMatch(colombia + home + about, />Sponsored<|>sponsored</i);
 
 assert.doesNotMatch(home + about + colombia, /Copy at registration|Copiar al inscribirse|  at registration/);
-assert.match(home, /TRANSFORMERPATH<\/code><\/span> at registration for 5% off \(not combinable with other offers\)\.<button/);
+/* Layout check applies once the code is confirmed and switched back on. */
+if (step.STEP_PROMO_CODE_VERIFIED) assert.match(home, /TRANSFORMERPATH<\/code><\/span> at registration for 5% off \(not combinable with other offers\)\.<button/);
 
 console.log('STEP 2027 promo blocks share the registration URL and expire after 5 March 2027.');
