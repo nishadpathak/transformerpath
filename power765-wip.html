@@ -1,0 +1,68 @@
+<!doctype html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>765 kV transformer schematic preview | TransformerPath</title>
+  <meta name="robots" content="noindex">
+  <style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #e9f1f5; background: #0b1826; }
+main { max-width: 1100px; margin: auto; padding: 1.25rem; }
+a { color: #7dd9eb; } h1 { line-height: 1.2; } .notice { border-left: 4px solid #f5b843; background: #25303a; padding: 1rem; }
+model-viewer { width: 100%; height: min(65vh, 650px); min-height: 320px; background: #dce6eb; border-radius: 12px; }
+label { display: block; margin-top: 1rem; } input[type=range] { width: min(100%, 32rem); } button { padding: .6rem 1rem; }
+</style>
+  </head>
+  <body>
+  <main>
+  <p><a href="power3d.html">Back to 3D Explorer</a></p>
+<h1>765 kV / 500 MVA schematic preview</h1>
+<p class="notice"><strong>Incomplete work in progress.</strong> This illustrative study is not a verified engineering model. Dimensions, fittings and routing include estimates; internal construction and directory hotspots are incomplete. The separation is illustrative, not a maintenance or disassembly sequence.</p>
+  <model-viewer id="viewer" src="media/765kV-500MVA-Explode-WIP-v7.glb" alt="Incomplete schematic study of a 765 kV-class transformer" camera-controls touch-action="pan-y" shadow-intensity="1"></model-viewer>
+  <p id="status" role="status">Loading 3D preview…</p>
+  <label for="separation">Illustrative separation</label>
+  <input id="separation" type="range" min="0" max="100" value="0" disabled>
+  <p>Drag to orbit. Zoom in to separate the animated outlines, or use the slider. Zoom out to reassemble.</p>
+  <button id="reset" type="button" disabled>Reset view</button>
+  </main>
+  <script>
+  const viewer = document.getElementById('viewer');
+const slider = document.getElementById('separation');
+const status = document.getElementById('status');
+const reset = document.getElementById('reset');
+let baseRadius = 0;
+let ready = false;
+const timer = setTimeout(() => { if (!ready) status.textContent = '3D preview unavailable. Please try again later.'; }, 15000);
+function setSeparation(value) {
+  const amount = Math.max(0, Math.min(100, Number(value)));
+  slider.value = amount;
+  if (viewer.duration > 0) viewer.currentTime = viewer.duration * amount / 100;
+}
+viewer.addEventListener('load', () => {
+clearTimeout(timer);
+ready = true;
+reset.disabled = false;
+if (!viewer.availableAnimations.length) { status.textContent = 'Preview loaded, but separation animation is unavailable.'; return; }
+viewer.animationName = viewer.availableAnimations[0];
+viewer.pause();
+viewer.currentTime = 0;
+baseRadius = viewer.getCameraOrbit().radius;
+slider.disabled = false;
+status.textContent = 'Schematic preview loaded.';
+});
+viewer.addEventListener('error', () => { clearTimeout(timer); status.textContent = '3D preview could not be loaded.'; });
+slider.addEventListener('input', () => setSeparation(slider.value));
+viewer.addEventListener('camera-change', event => {
+if (!ready || slider.disabled || event.detail.source !== 'user-interaction' || !baseRadius) return;
+const radius = viewer.getCameraOrbit().radius;
+if (radius > 0) setSeparation((baseRadius / radius - 1) * 100);
+});
+reset.addEventListener('click', () => {
+viewer.cameraOrbit = 'auto auto auto';
+viewer.jumpCameraToGoal();
+setSeparation(0);
+});
+</script>
+<script type="module" src="https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+</body>
+</html>
