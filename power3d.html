@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#0d1b2e">
 <meta name="description" content="Explore a 100 MVA, 132/33 kV YNd11 power transformer in interactive 3D — core, windings, OLTC, bushings and cooling on a reference ONAN/ONAF design.">
 <style>
+  [data-rfq-modal][hidden]{display:none!important}
 :root{--panel:#14253d;--panel2:#0d1b2e;--bg:#0a1624;--ink:#e8edf4;--mut:#94a3b8;--acc:#f5a623;--acc2:#fbbf24;--line:#1e3a5c}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
@@ -179,6 +180,7 @@ body{font-family:var(--font-sans);background:#08121e;color:var(--ink)}
 </div>
 
 <div id="panel">
+  <p><a href="power765-wip.html" style="color:var(--acc)">765 kV / 500 MVA schematic WIP preview →</a></p>
   <h2>Assembly / Exploded view</h2>
   <input id="explode" class="sl" type="range" min="0" max="100" value="0">
   <div class="slrow"><span>assembled</span><span>exploded</span></div>
