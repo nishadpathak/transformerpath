@@ -49,7 +49,8 @@ const ds = schema.datasetNode('https://transformerpath.com/tenders.html', {
 });
 assert(ds['@type'] === 'Dataset' && ds.temporalCoverage === '2026-08-18/2027-02-05' && ds.dateModified === '2026-12-15', 'Dataset coverage/dates');
 assert(!ds.license && !ds.isAccessibleForFree && !ds.distribution, 'no invented licence/free/distribution');
-assert(ds.isPartOf && ds.isPartOf['@type'] === 'DataCatalog', 'Dataset isPartOf is a DataCatalog (GSC), not a WebSite');
+/* Google's Dataset guide: isPartOf takes only a URL or a larger Dataset; the catalog goes in includedInDataCatalog (GSC "Invalid object type for field isPartOf", 19 Dec 2026). */
+assert(!ds.isPartOf && ds.includedInDataCatalog && ds.includedInDataCatalog['@type'] === 'DataCatalog', 'Dataset names its DataCatalog in includedInDataCatalog, not isPartOf');
 assert(schema.datasetNode('https://transformerpath.com/x', { name: 'No description' }) === null, 'Dataset needs a real description');
 
 /* CollectionPage — country market. */

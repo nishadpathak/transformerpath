@@ -103,6 +103,7 @@ function deriveStatus(stage, expected, deadline) {
   if (stage === 'framework') return 'FRAMEWORK';
   if (stage === 'mou') return 'MOU';
   if (stage === 'evaluation') return 'EVALUATION';
+  if (stage === 'closed') return 'CLOSED';
   if (/award/i.test(stage)) return 'AWARDED';
   if (stage === 'tendering') {
     // An offset instant is classified at that clock time. A calendar day with
@@ -227,6 +228,13 @@ INTEL_ITEMS.forEach((it) => {
     : /awards?\s+expected|expected\s+to\s+award/i.test(text) ? 'evaluation'
     : /\b(awarded|wins?|won)\b/i.test(text) ? 'awarded'
     : /\bsplit among\b/i.test(text) ? 'awarded'
+    /* A headline that says the buyer awards, closes or cancels the procedure
+       is not an open tender, even when the word "tender" is in it. It shows
+       as Closed; the award register is changed only by a verified award. */
+    : (/\b(awards|cancels?|cancell?ed|scraps?|scrapped|withdraws|withdrawn|closed)\b/i.test(it.title || '') ||
+       /* "closes" alone is often a future deadline ("closes 30 April"); it
+          means a finished procedure only when the buyer closes something. */
+       /\bcloses\s+(?:the|its|a|an|tasks?|lots?|parts?|procurements?|tenders?|bidding)\b/i.test(it.title || '')) ? 'closed'
     : /evaluation|\bL1\b/i.test(text) ? 'evaluation'
     : /deadline/i.test(text) ? 'tendering'
     : /invites? bids?|floats?|tender/i.test(text) ? 'tendering'
