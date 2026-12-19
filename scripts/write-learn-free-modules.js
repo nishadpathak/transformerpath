@@ -62,6 +62,7 @@ const COURSES = [
       ]),
       h2('Mutual induction, stated without a design'),
       p('The primary winding is the one that receives power from the source. The secondary is the one that delivers power to the load. Those names describe the direction of power in a two-winding unit. They are not a statement that one winding is always the high-voltage winding. A generator step-up transformer takes a lower voltage from the machine and delivers a higher voltage to the line. The induced voltage in a winding is set by how fast the flux changes and by how many turns link that flux.'),
+      require('../learn/design/lesson-anim').block(1, 'How flux and induced voltage change through a cycle'),
       h2('Where the 4.44 comes from'),
       p('For sinusoidal linked flux, write Φ(t) = Φ<sub>peak</sub> sin(2πft), where f is the frequency in hertz and Φ<sub>peak</sub> is peak flux in webers. Faraday’s law gives the instantaneous voltage e(t) = −N · dΦ/dt for a winding whose N turns link that flux. The minus sign gives the polarity for the chosen reference direction; it does not affect the RMS magnitude.'),
       '<ol id="emf-derivation">\n' +
