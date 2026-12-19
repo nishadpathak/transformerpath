@@ -54,7 +54,8 @@ exports.handler = async (event) => {
       preview: item.preview,
       objectives: item.objectives,
       plan: { name: 'Learning', price: '$199 / 12 months', note: 'Professional and Team include Learning.' },
-      unlock: '/checkout/?product=learning'
+      unlock: '/checkout/?product=learning',
+      access_help: '/learn.html#access-help'
     })
   };
 };
