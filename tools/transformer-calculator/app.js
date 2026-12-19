@@ -34,6 +34,20 @@ function efficiency(sKva, x, pf, p0Kw, pkKw) {
   const out = lf * s * p;
   return out / (out + p0 + lf * lf * pk);
 }
+// Total power loss in kW at load fraction x: no-load loss plus load loss scaled by x squared.
+// Equals input power minus output power. Auxiliary (fan/pump) losses are excluded unless
+// the user has added them into p0Kw or pkKw.
+function totalLoss(p0Kw, pkKw, x) {
+  const p0 = num(p0Kw), pk = num(pkKw), lf = num(x);
+  if (!(p0 >= 0) || !(pk >= 0) || !(lf >= 0)) return NaN;
+  return p0 + lf * lf * pk;
+}
+// Output power in kW at load fraction x and power factor pf.
+function outputKw(sKva, x, pf) {
+  const s = num(sKva), lf = num(x), p = num(pf);
+  if (!(s > 0) || !(lf >= 0) || !(p > 0 && p <= 1)) return NaN;
+  return lf * s * p;
+}
 // Load fraction at which efficiency peaks (no-load loss equals load loss).
 function peakEfficiencyLoad(p0Kw, pkKw) {
   const p0 = num(p0Kw), pk = num(pkKw);
@@ -83,6 +97,9 @@ function calculate(i) {
     ihv, ilv,
     iscHv: shortCircuitCurrent(ihv, i.ukPct), iscLv: shortCircuitCurrent(ilv, i.ukPct),
     faultMva: faultLevelMva(sKva, i.ukPct),
+    lossKw: totalLoss(i.p0Kw, i.pkKw, x),
+    outputKw: outputKw(sKva, x, i.pf),
+    inputKw: outputKw(sKva, x, i.pf) + totalLoss(i.p0Kw, i.pkKw, x),
     eff: efficiency(sKva, x, i.pf, i.p0Kw, i.pkKw),
     effRated: efficiency(sKva, 1, i.pf, i.p0Kw, i.pkKw),
     peakLoad: peakEfficiencyLoad(i.p0Kw, i.pkKw),
@@ -92,7 +109,7 @@ function calculate(i) {
     rfq: rfqLink(sKva, i.hvKv, i.lvKv),
   };
 }
-const api = { ratedCurrent, shortCircuitCurrent, faultLevelMva, efficiency, peakEfficiencyLoad, voltageDrop, annualLosses, currencyName, money, rfqLink, calculate, CURRENCIES };
+const api = { ratedCurrent, shortCircuitCurrent, faultLevelMva, totalLoss, outputKw, efficiency, peakEfficiencyLoad, voltageDrop, annualLosses, currencyName, money, rfqLink, calculate, CURRENCIES };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 if (typeof window !== 'undefined') {
   window.TPCalc = api;
@@ -108,6 +125,8 @@ if (typeof window !== 'undefined') {
     set('outIhv', fmt(r.ihv, 1) + ' A'); set('outIlv', fmt(r.ilv, 1) + ' A');
     set('outIscHv', fmt(r.iscHv / 1000, 2) + ' kA'); set('outIscLv', fmt(r.iscLv / 1000, 2) + ' kA');
     set('outFault', fmt(r.faultMva, 0) + ' MVA');
+    set('outLoss', fmt(r.lossKw, 1) + ' kW');
+    set('outOutput', fmt(r.outputKw, 0) + ' kW'); set('outInput', fmt(r.inputKw, 0) + ' kW');
     set('outEff', fmt(r.eff * 100, 2) + ' %'); set('outEffRated', fmt(r.effRated * 100, 2) + ' %');
     set('outPeak', fmt(r.peakLoad * 100, 0) + ' % of rating');
     // Name uk % and load loss only when they are the cause (load loss too high for this uk %).

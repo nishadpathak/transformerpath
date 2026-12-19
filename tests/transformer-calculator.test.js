@@ -12,6 +12,12 @@ assert.ok(Number.isNaN(c.ratedCurrent(0, 33, 3)));
 close(c.shortCircuitCurrent(437.39, 10), 4373.9, 0.1);
 assert.strictEqual(c.faultLevelMva(25000, 10), 250);
 assert.ok(Number.isNaN(c.shortCircuitCurrent(437, 0)));
+// Total power loss: P0 + x^2 * Pk, equal to input minus output.
+close(c.totalLoss(15, 120, 0.75), 82.5, 1e-12);
+close(c.totalLoss(15, 120, 0), 15, 1e-12);
+close(c.totalLoss(15, 120, 1), 135, 1e-12);
+assert.ok(Number.isNaN(c.totalLoss(-1, 120, 0.75)), 'negative no-load loss is rejected');
+close(c.outputKw(25000, 0.75, 0.9), 16875, 1e-9);
 // Efficiency and its peak.
 close(c.efficiency(25000, 0.75, 0.9, 15, 120), 16875 / (16875 + 15 + 0.5625 * 120), 1e-12);
 close(c.peakEfficiencyLoad(15, 120), Math.sqrt(0.125), 1e-12);
@@ -35,7 +41,7 @@ assert.strictEqual(c.rfqLink(25000, 132, 33), '/rfq.html?rating=25+MVA&voltage=1
 assert.strictEqual(c.rfqLink(630, 11, 0.415), '/rfq.html?rating=630+kVA&voltage=11%2F0.415+kV#part-rfq-form');
 // Page wiring.
 const html = fs.readFileSync('tools/transformer-calculator/index.html', 'utf8');
-for (const id of ['ratingMva', 'hvKv', 'lvKv', 'ukPct', 'p0Kw', 'pkKw', 'loadPct', 'pf', 'hours', 'tariff', 'currency', 'phases', 'rfqLink', 'outCost'])
+for (const id of ['ratingMva', 'hvKv', 'lvKv', 'ukPct', 'p0Kw', 'pkKw', 'loadPct', 'pf', 'hours', 'tariff', 'currency', 'phases', 'rfqLink', 'outCost', 'outLoss', 'outOutput', 'outInput'])
   assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
 assert.ok(/"name":"TransformerPath Team"/.test(html), 'author is the TransformerPath Team');
 assert.ok(!/<option value="[A-Z]{3}"[^>]*>[A-Z]{3}</.test(html), 'currencies are named in words');
@@ -48,6 +54,8 @@ assert.ok(fs.readFileSync('ai-lab/index.html', 'utf8').includes('/tools/transfor
 console.log('transformer-calculator PASS');
 // The SEO pass keeps a FAQ answer only when it is visible on the page.
 const seo = require('../lib/seo-html.js');
-assert.strictEqual(seo.visibleSourceFaq(html).length, 4, 'all four FAQ answers survive the SEO pass');
+assert.strictEqual(seo.visibleSourceFaq(html).length, 5, 'all five FAQ answers survive the SEO pass');
+assert.ok(html.includes('/analytics.js'), 'analytics is loaded so calculator use is measured');
+assert.ok(html.includes('Total power loss at this load'), 'power-loss result is labelled');
 assert.ok(JSON.parse(fs.readFileSync('data/sitemap-content-dates.json', 'utf8')).pages['tools/transformer-calculator/index.html'], 'shallow-build sitemap date');
 console.log('transformer-calculator seo PASS');
