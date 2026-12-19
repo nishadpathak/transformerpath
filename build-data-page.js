@@ -208,7 +208,7 @@ function render(model) {
     '<main id="main" class="csv-page">\n' +
     '<h1>Directory, tender, and award CSV downloads</h1>\n' +
     '<p>Three CSV exports of the registers on this site, plus a bundle of the same three files. Counts and samples below are taken from the directory index, the tender register, and the award register. The sample is the first 10 rows of each export.</p>\n' +
-    '<h2>Which transformer dataset fits your purchase?</h2>\n' +
+    '<h2>Which file do you need?</h2>\n' +
     '<ul>' +
     '<li><strong><a href="#csv_tenders">Tenders CSV — $99</a></strong>: the tender register only (' + tenders.total.toLocaleString('en-US') + ' rows; register built ' + esc(model.tenderUpdated) + '). Buyer, country, voltage, deadline, transformer scope status, source and last-verified date per row — for OEMs, component suppliers, EPCs and analysts screening procurement opportunities. <a href="/tenders.html">Check current tender status</a> before acting on a deadline.</li>' +
     '<li><strong><a href="#csv_directory">Directory CSV — $149</a></strong>: the company directory (' + directory.total.toLocaleString('en-US') + ' rows; index built ' + esc(model.directoryGenerated) + '), manufacturers plus component suppliers, labs, services and logistics — for building a supplier shortlist. <a href="/directory.html">Search companies free</a> or <a href="#directory-sample">inspect the export columns</a>.</li>' +
