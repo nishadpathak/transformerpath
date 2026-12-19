@@ -84,6 +84,9 @@
 .kpi .k { padding:30px 18px; text-align:center; border-right:1px solid rgba(255,255,255,.07); }
 .kpi .k:last-child { border-right:0; }
 .kpi .k b { display:block; font-size:2.4rem; color:var(--amber); font-weight:800; letter-spacing:-1px; line-height:1; }
+.kpi .k b.counting { animation:tpCountPop 1.1s ease-in-out 2 alternate; }
+@keyframes tpCountPop{ from{ transform:scale(1); } to{ transform:scale(1.14); } }
+@media (prefers-reduced-motion: reduce){ .kpi .k b.counting { animation:none; } }
 .kpi .k small { color:#9fb0c4; font-size:.84rem; display:block; margin-top:8px; }
 @media (max-width:680px){ .kpi .container { grid-template-columns:1fr 1fr; } .kpi .k:nth-child(2){border-right:0} }
 
@@ -100,19 +103,20 @@
 .frame3d .hint { position:absolute; bottom:10px; left:12px; background:rgba(8,18,30,.8); color:#9fb0c4; font-size:.74rem; padding:4px 10px; border-radius:6px; pointer-events:none; }
 @media (max-width:820px){ .feat3d .wrap { grid-template-columns:1fr; } }
 
-/* ── Scroll reveal ── */
+/* ── Scroll reveal — deliberately visible: 44px rise + slight scale, .85s ── */
 /* Only hide-then-reveal when JS is available; without JS all content stays visible */
-.js .reveal { opacity:0; transform:translateY(14px); transition:opacity .45s cubic-bezier(.16,1,.3,1), transform .45s cubic-bezier(.16,1,.3,1); }
+.js .reveal { opacity:0; transform:translateY(44px) scale(.96); transition:opacity .85s cubic-bezier(.16,1,.3,1), transform .85s cubic-bezier(.16,1,.3,1); will-change:opacity,transform; }
 .reveal.in { opacity:1; transform:none; }
 @media (prefers-reduced-motion: reduce){ .js .reveal { opacity:1; transform:none; transition:none; } }
 
-/* ── Pointer parallax (JS sets --px/--py, max 3px; fine pointers only) ── */
+/* ── Pointer parallax (JS sets --px/--py, max 10px; fine pointers only) ── */
 .frame3d { transform:translate3d(var(--px,0px),var(--py,0px),0); }
 @media (prefers-reduced-motion: reduce){ .frame3d { transform:none; } }
 
 /* ── Card hover lift ── */
-.block .card { transition:transform .2s ease, box-shadow .2s ease; }
-.block .card:hover { transform:translateY(-4px); box-shadow:0 14px 34px rgba(13,27,46,.13); }
+.block .card.motion-done { transition:transform .3s ease, box-shadow .3s ease; }
+.block .card:hover { transform:translateY(-8px) scale(1.015); box-shadow:0 18px 40px rgba(13,27,46,.18); }
+@media (prefers-reduced-motion: reduce){ .block .card:hover { transform:none; } }
 
 /* ── 3D tap-to-load poster ── */
 .load3d { position:absolute; inset:0; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; background:radial-gradient(600px 300px at 50% 30%, #16304c 0%, #0a1d30 70%); border:0; cursor:pointer; color:#fff; font-family:inherit; }
@@ -333,10 +337,72 @@
 }
 @keyframes hsFade { from { opacity:0; } to { opacity:1; } }
 
+/* ── Visible hero motion ──
+   Phones hide the poster/3D, so the motion lives in the hero itself:
+   a drifting amber/blue aurora, a periodic light sweep, the copy rising
+   in stagger on load, shimmering proof numbers and a scroll cue.
+   Transform/opacity only; all of it off under prefers-reduced-motion. */
+.hero-stage::before{
+  content:""; position:absolute; inset:-25% -15%; z-index:1; pointer-events:none; will-change:transform,opacity;
+  background:
+    radial-gradient(42% 46% at 22% 28%, rgba(245,166,35,.34), transparent 62%),
+    radial-gradient(46% 52% at 82% 22%, rgba(56,130,246,.32), transparent 60%),
+    radial-gradient(52% 58% at 55% 96%, rgba(245,166,35,.20), transparent 62%);
+  animation:tpAurora 11s ease-in-out infinite alternate;
+}
+@keyframes tpAurora{
+  from{ transform:translate3d(-4%,-2%,0) scale(1); opacity:.75; }
+  to{ transform:translate3d(4%,3%,0) scale(1.14); opacity:1; }
+}
+.hero-stage::after{
+  content:""; position:absolute; top:-20%; bottom:-20%; left:0; width:34%; z-index:1;
+  pointer-events:none; opacity:0; will-change:transform,opacity;
+  background:linear-gradient(100deg, transparent, rgba(255,207,117,.16) 45%, rgba(255,255,255,.10) 55%, transparent);
+  transform:translateX(-140%) skewX(-14deg);
+  animation:tpSweep 6.5s ease-in-out 1.2s infinite;
+}
+@keyframes tpSweep{
+  0%{ transform:translateX(-140%) skewX(-14deg); opacity:0; }
+  12%{ opacity:1; }
+  38%{ transform:translateX(340%) skewX(-14deg); opacity:0; }
+  100%{ transform:translateX(340%) skewX(-14deg); opacity:0; }
+}
+@keyframes tpHeroRise{
+  from{ opacity:0; transform:translateY(36px) scale(.98); }
+  to{ opacity:1; transform:none; }
+}
+.hero-stage__copy > *{ animation:tpHeroRise .9s cubic-bezier(.16,1,.3,1) both; }
+.hero-stage__copy > *:nth-child(1){ animation-delay:.05s; }
+.hero-stage__copy > *:nth-child(2){ animation-delay:.18s; }
+.hero-stage__copy > *:nth-child(3){ animation-delay:.34s; }
+.hero-stage__copy > *:nth-child(4){ animation-delay:.46s; }
+.hero-stage__copy > *:nth-child(5){ animation-delay:.58s; }
+.hero-stage__copy > *:nth-child(6){ animation-delay:.72s; }
+.hero-stage__copy > *:nth-child(7){ animation-delay:.86s; }
+.hero-stage__copy > *:nth-child(8){ animation-delay:1s; }
+.hero-stage__lead strong{
+  background:linear-gradient(100deg,#ffcf75 20%,#ffffff 42%,#f5a623 58%,#ffcf75 80%);
+  background-size:220% 100%; -webkit-background-clip:text; background-clip:text;
+  color:transparent; animation:tpShimmer 3.6s linear infinite;
+}
+@keyframes tpShimmer{ from{ background-position:120% 0; } to{ background-position:-120% 0; } }
+.hero-scroll-cue{
+  position:absolute; left:50%; bottom:10px; z-index:2; margin:0; pointer-events:none;
+  color:#ffcf75; font-size:.72rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+  transform:translateX(-50%); animation:tpCue 1.8s ease-in-out infinite;
+}
+.hero-scroll-cue span{ display:block; text-align:center; font-size:1.15rem; line-height:1; }
+@keyframes tpCue{
+  0%,100%{ transform:translate(-50%,0); opacity:.65; }
+  50%{ transform:translate(-50%,9px); opacity:1; }
+}
 .hero-stage__viz{ animation: none; }
 .hero-stage__hint{ animation: hsFade 1s ease .6s both; }
 @media (prefers-reduced-motion: reduce){
-  .hero-stage__viz, .hero-stage__hint { animation:none; }
+  .hero-stage__viz, .hero-stage__hint, .hero-stage::before, .hero-stage::after,
+  .hero-stage__copy > *, .hero-stage__lead strong, .hero-scroll-cue { animation:none; }
+  .hero-stage__lead strong{ color:#ffcf75; background:none; }
+  .hero-scroll-cue{ display:none; }
 }
 @media (max-width:820px){
   .hero-stage{ min-height:auto; }
@@ -421,6 +487,7 @@
     </div>
   </div>
   <p class="hero-stage__hint" id="hero3dHint" hidden>Ctrl + scroll to zoom</p>
+  <p class="hero-scroll-cue" aria-hidden="true">Scroll<span>⌄</span></p>
 </section>
 
 <dialog class="tp-video-modal" id="heroVideoModal" aria-labelledby="heroVideoTitle">
@@ -1151,7 +1218,8 @@ Latest sourced item <b>10 Dec 2026</b>. Dates are on the source, not this visit.
 function countUp(el){
   const target = +el.dataset.count, suffix = el.dataset.suffix || '';
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = target + suffix; return; }
-  const dur = 1400, t0 = performance.now();
+  el.classList.add('counting');
+  const dur = 2200, t0 = performance.now();
   (function tick(now){
     const p = Math.min((now - t0)/dur, 1);
     const eased = 1 - Math.pow(1-p, 3);
@@ -1272,14 +1340,14 @@ document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()
 // Scroll reveal (with fallback: if IntersectionObserver is unavailable, show everything)
 if('IntersectionObserver' in window){
   const revObs = new IntersectionObserver((es)=>{
-    es.forEach((e,i)=>{ if(e.isIntersecting){ e.target.style.transitionDelay=(Math.min(i,4)*60)+'ms'; e.target.classList.add('in'); revObs.unobserve(e.target); } });
-  },{threshold:.15});
+    es.forEach((e,i)=>{ if(e.isIntersecting){ e.target.style.transitionDelay=(Math.min(i,6)*110)+'ms'; e.target.classList.add('in'); revObs.unobserve(e.target); setTimeout(()=>{ e.target.classList.add('motion-done'); e.target.style.transitionDelay=''; }, 1700); } });
+  },{threshold:.08, rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 } else {
   document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 }
 
-// Pointer parallax on the 3D frame: damped lerp, max 3px, GPU transform only.
+// Pointer parallax on the 3D frame: damped lerp, max 10px, GPU transform only.
 // Off for touch/coarse pointers and prefers-reduced-motion.
 (function(){
   const frame=document.getElementById('frame3d');
@@ -1296,8 +1364,8 @@ if('IntersectionObserver' in window){
   function kick(){ if(!raf) raf=requestAnimationFrame(tick); }
   frame.addEventListener('pointermove',e=>{
     const r=frame.getBoundingClientRect();
-    tx=((e.clientX-r.left)/r.width-0.5)*6;
-    ty=((e.clientY-r.top)/r.height-0.5)*6;
+    tx=((e.clientX-r.left)/r.width-0.5)*20;
+    ty=((e.clientY-r.top)/r.height-0.5)*20;
     kick();
   });
   frame.addEventListener('pointerleave',()=>{ tx=0; ty=0; kick(); });
