@@ -973,11 +973,11 @@ const ARTICLES = [
     slug: 'transformer-earthing', topic: 'Field Service', level: 'Intermediate', minutes: 5,
     title: 'How Should a Transformer Be Earthed (Grounded)?',
     question: 'How should a transformer be earthed?',
-    quick: 'A transformer tank and fittings are earthed to ensure the metal is at earth potential and to carry any fault current back, protecting people and the network. Body/earth grounding uses a low-impedance connection (often copper) to the station earth mat; the neutral is earthed (solidly, or via an impedance) depending on the system. Bonding, low resistance and regular checking are essential.',
+    quick: 'Protective bonding connects the tank and accessible conductive fittings to the station grounding system and provides a path for fault current. It does not make equipment safe to touch. System neutral grounding is a separate design decision.',
     sections: [
-      ['What is earthed', 'The tank and frames are earthed; the core is earthed at a single point via an accessible core-earth link; bushing flanges are bonded to the tank; and the neutral is earthed according to the system.'],
-      ['Why it matters', 'Earthing keeps the tank and fittings at earth potential so no dangerous voltage appears on the enclosure, and it provides a return path for fault current to operate the protection.'],
-      ['Good practice', 'Use a low-resistance conductor and reliable connections to the earth mat, bond all the metal parts, and test the earth (and the core/neutral earth) regularly. A poor earth is a safety and protection risk.'],
+      ['What is earthed', 'The transformer tank and accessible conductive fittings are bonded as specified by the installation design. Core grounding and system neutral grounding have separate functions and must follow the approved design and manufacturer documentation.'],
+      ['Why it matters', 'Bonding helps provide a fault-current path for protection to operate. During a fault, hazardous touch and step voltages can still arise. The grounding design must account for both; a bonded enclosure is not proof that it is safe to touch.'],
+      ['Good practice', 'Have a qualified engineer review the grounding design and applicable requirements. Use approved site procedures for inspection and testing; never rely on a bond as a substitute for electrical isolation and verification.'],
     ],
     refs: ['IEC 60076-1', 'IEEE C57.12.00'],
     comps: ['tank-and-mechanical', 'protection-monitoring'], types: ['PT', 'DT'],
@@ -2288,6 +2288,7 @@ function articlePage(a) {
   const links = '<h2>Related</h2><div class="rel">' +
     (a.calc ? '<a class="tpill" href="../' + a.calc + '">' + esc(a.calcLabel || 'Calculator') + '</a>' : '') +
     (a.model ? '<a class="tpill" href="../' + a.model + '">3D model</a>' : '') +
+    (a.slug === 'transformer-earthing' ? '<a class="tpill" href="/knowledge/transformer-neutral-earthing">System neutral earthing</a><a class="tpill" href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269AppC">Step and touch voltage background (OSHA)</a>' : '') +
     (a.slug === 'power-factor-test' ? '<a class="tpill" href="/engineer-track/module-3.html">Site checks and reporting</a><a class="tpill" href="https://standards.ieee.org/ieee/C57.152/7662/">IEEE C57.152-2025 field guide</a>' : '') +
     require('./lib/part-hub-links').linksFor(a.slug).map(function (l) { return '<a class="tpill" href="/parts/' + l[0] + '/">' + esc(l[1]) + '</a>'; }).join('') +
     '<a class="tpill" href="../books.html">Book series</a><a class="tpill" href="../academy.html">Academy</a></div>';
