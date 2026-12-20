@@ -49,6 +49,40 @@ const SEM = {
 // ── Article content. Each article is a best-answer to a real search query. ──
 const ARTICLES = [
   {
+    "slug": "current-transformer-manufacturers",
+    "topic": "Components",
+    "level": "Beginner",
+    "minutes": 5,
+    "title": "Current Transformer Manufacturers: A Buyer’s Guide",
+    "question": "How do you shortlist current transformer manufacturers?",
+    "quick": "Current transformer (CT) manufacturers supply instrument transformers that provide a scaled current signal for metering or protection. Start by matching the CT format to your application: a standalone high-voltage unit, a bushing CT integrated with equipment, or a different form factor specified by the project. Do not shortlist a power transformer maker unless it has a separately documented CT offering.",
+    "sections": [
+      [
+        "What to put in the request for quote",
+        "Use the approved specification to identify the installation type, insulation level, ratio and intended duties for each core. State the required metering or protection accuracy, burden, test records, mounting constraints and destination. Ask suppliers to list deviations instead of assuming equivalent ratings."
+      ],
+      [
+        "Manufacturer examples for standalone high-voltage CTs",
+        "Arteche publishes standalone high-voltage current transformer families. Hitachi Energy publishes the IMB current transformer family. These are examples with public product evidence, not a ranking, approved-vendor list, stock confirmation or proof that either meets your specification."
+      ],
+      [
+        "Check the exact unit and scope",
+        "Ask which factory would build and test the unit, whether the offered model meets the specified duties, and which tests and documents are included. IEC 61869-2 covers inductive current transformers for measurement or protection; confirm the contract requirements with the project engineer. A CT listing is not evidence of a voltage transformer or a complete power transformer offering."
+      ]
+    ],
+    "refs": [
+      "IEC 61869-2:2012",
+      "Arteche high-voltage current transformers",
+      "Hitachi Energy current transformer IMB"
+    ],
+    "comps": [
+      "protection-monitoring"
+    ],
+    "types": [
+      "IT"
+    ]
+  },
+  {
     slug: 'onan-vs-onaf-vs-ofaf', topic: 'Applications', level: 'Intermediate', minutes: 7,
     title: 'ONAN vs ONAF vs OFAF: What Is the Difference?',
     question: 'What does ONAN, ONAF and OFAF mean in transformer cooling?',
@@ -2288,6 +2322,8 @@ function articlePage(a) {
   const links = '<h2>Related</h2><div class="rel">' +
     (a.calc ? '<a class="tpill" href="../' + a.calc + '">' + esc(a.calcLabel || 'Calculator') + '</a>' : '') +
     (a.model ? '<a class="tpill" href="../' + a.model + '">3D model</a>' : '') +
+    (a.slug === 'current-transformer-manufacturers' ? '<a class="tpill" href="https://www.arteche.com/en/high-voltage-current-transformers">Arteche CT product range</a><a class="tpill" href="https://www.hitachienergy.com/products-and-solutions/instrument-transformers/current-transformers-and-sensors/imb-36-800-kv">Hitachi Energy IMB</a><a class="tpill" href="https://webstore.iec.ch/en/publication/6050">IEC 61869-2 scope</a><a class="tpill" href="/knowledge/winding-current-transformer.html">Bushing CTs</a>' : '') +
+    (a.slug === 'winding-current-transformer' ? '<a class="tpill" href="/knowledge/current-transformer-manufacturers.html">Current transformer manufacturer guide</a>' : '') +
     (a.slug === 'power-factor-test' ? '<a class="tpill" href="/engineer-track/module-3.html">Site checks and reporting</a><a class="tpill" href="https://standards.ieee.org/ieee/C57.152/7662/">IEEE C57.152-2025 field guide</a>' : '') +
     require('./lib/part-hub-links').linksFor(a.slug).map(function (l) { return '<a class="tpill" href="/parts/' + l[0] + '/">' + esc(l[1]) + '</a>'; }).join('') +
     '<a class="tpill" href="../books.html">Book series</a><a class="tpill" href="../academy.html">Academy</a></div>';
