@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sound, vibration and magnetostriction — free animated physics lesson | TransformerPath Learn</title>
+<meta name="description" content="Core steel changes length slightly when magnetised — magnetostriction — and because the strain follows flux magnitude, it repeats twice per cycle: a 50 Hz ">
+<link rel="canonical" href="https://transformerpath.com/learn/physics/sound-vibration-magnetostriction/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="Sound, vibration and magnetostriction — free animated physics lesson"><meta property="og:description" content="Core steel changes length slightly when magnetised — magnetostriction — and because the strain follows flux magnitude, it repeats twice per cycle: a 50 Hz "><meta property="og:url" content="https://transformerpath.com/learn/physics/sound-vibration-magnetostriction/"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=16"><link rel="stylesheet" href="/tp-nav.css?v=16">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>
+.ph-wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+.ph-eyebrow{color:var(--accent);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}
+.ph-wrap h1{color:var(--ink);font-size:2rem;line-height:1.2}
+.ph-lead{font-size:1.08rem;line-height:1.65;color:var(--ink)}
+.ph-wrap p,.ph-wrap li{line-height:1.65}
+.ph-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.ph-eq{font-size:1.15rem;font-weight:700;text-align:center;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ph-grid .ph-card{margin:0}
+.ph-anim{background:#0d1b2e;border-radius:14px;padding:14px;margin:16px 0;color:#fff}
+.ph-anim svg{width:100%;height:auto;display:block}
+.ph-anim figcaption{line-height:1.55;margin-top:8px;color:#dbe7f5}
+.ph-btn{min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--accent);background:none;color:var(--accent);font-weight:800;cursor:pointer;margin-top:10px}
+.ph-q{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:10px 0}
+.ph-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0}
+.ph-free{display:inline-block;background:var(--accent);color:#0d1b2e;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.82rem}
+@keyframes phdash{to{stroke-dashoffset:-64}}
+@keyframes phpulse{0%,100%{opacity:.25;transform:scale(.82)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes phrise{0%{transform:translateY(46px);opacity:0}35%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+@keyframes phsway{0%,100%{transform:translateX(-16px)}50%{transform:translateX(16px)}}
+@keyframes phgrow{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes phspin{to{transform:rotate(360deg)}}
+@keyframes phpush{0%,100%{transform:translateX(0)}50%{transform:translateX(30px)}}
+.anim-dash{stroke-dasharray:9 7;animation:phdash 1.6s linear infinite}
+.anim-pulse{transform-origin:center;transform-box:fill-box;animation:phpulse 1.8s ease-in-out infinite}
+.anim-rise{animation:phrise 2.6s ease-in-out infinite}
+.anim-sway{animation:phsway 2.2s ease-in-out infinite}
+.anim-grow{transform-origin:bottom;transform-box:fill-box;animation:phgrow 2.4s ease-in-out infinite}
+.anim-spin{transform-origin:center;transform-box:fill-box;animation:phspin 7s linear infinite}
+.anim-push{animation:phpush 1.8s ease-in-out infinite}
+.ph-anim.paused *{animation-play-state:paused !important}
+@media(prefers-reduced-motion:reduce){.ph-anim *{animation:none !important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Sound, vibration and magnetostriction \u2014 free animated physics lesson", "description": "Core steel changes length slightly when magnetised \u2014 magnetostriction \u2014 and because the strain follows flux magnitude, it repeats twice per cycle: a 50 Hz ", "url": "https://transformerpath.com/learn/physics/sound-vibration-magnetostriction/", "author": {"@type": "Organization", "name": "TransformerPath"}, "publisher": {"@type": "Organization", "name": "TransformerPath"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why 100 Hz hum from a 50 Hz supply?", "acceptedAnswer": {"@type": "Answer", "text": "Magnetostrictive strain depends on |B|, not its sign, so each half-cycle produces the same stretch: two pulses per cycle."}}, {"@type": "Question", "name": "Why twice supply frequency?", "acceptedAnswer": {"@type": "Answer", "text": "Strain follows |B| and force follows I\u00b2; both repeat every half-cycle."}}]}</script>
+<script src="/consent.js" defer></script><script src="/analytics.js?v=9" defer></script></head>
+<body data-physics-lesson="sound-vibration-magnetostriction">
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="container nav"><a href="/index.html" class="logo">Transformer<span class="accent">Path</span></a>
+<nav class="tpnav" aria-label="Primary"><a href="/learn.html">Learn</a><a href="/book/">Book</a><a href="/learn/physics/">Physics</a><a href="/tools.html">Engineering</a><a href="/pricing.html">Pricing</a></nav></div></header>
+<main id="main" class="ph-wrap">
+
+<p class="ph-eyebrow">Physics Foundations · Lesson 9 of 10</p>
+<h1>Sound, vibration and magnetostriction</h1>
+<p><span class="ph-free">FREE · animated</span></p>
+<p class="ph-lead">Core steel changes length slightly when magnetised — magnetostriction — and because the strain follows flux magnitude, it repeats twice per cycle: a 50 Hz transformer hums mainly at 100 Hz. Winding forces add load-dependent vibration at the same doubled frequency. Sound level is physics you can hear, and it rises steeply with flux density.</p>
+<figure class="ph-anim" data-ph-anim><svg viewBox="0 0 600 230" role="img" aria-label="sound animation"><rect x="230" y="35" width="140" height="150" rx="14" fill="none" stroke="#f5a623" stroke-width="10"/><g class="anim-sway"><rect x="282" y="35" width="36" height="150" fill="#f5a623"/></g><path class="anim-dash" d="M400,60 a55,55 0 0,1 0,100" fill="none" stroke="#4da3ff" stroke-width="5"/><path class="anim-dash" d="M432,60 a55,55 0 0,1 0,100" fill="none" stroke="#4da3ff" stroke-width="5"/><path class="anim-dash" d="M464,60 a55,55 0 0,1 0,100" fill="none" stroke="#4da3ff" stroke-width="5"/><text x="150" y="215" fill="#fff">core strains twice per cycle: 100 Hz hum on 50 Hz</text></svg><figcaption>Animation: sound, vibration and magnetostriction — watch what moves, then read why. Motion is illustrative, not measured data; it pauses with the button and respects reduced-motion settings.</figcaption><button type="button" class="ph-btn" data-ph-pause aria-pressed="false">⏸ Pause animation</button></figure>
+<h2>The concept in four panels</h2>
+<div class="ph-grid">
+<div class="ph-card"><h3>1 · Idea</h3><p>Core steel changes length slightly when magnetised — magnetostriction — and because the strain follows flux magnitude, it repeats twice per cycle: a 50 Hz transformer hums mainly at 100 Hz.</p></div>
+<div class="ph-card"><h3>2 · Formula</h3><p class="ph-eq">f<sub>hum</sub> = 2 · f<sub>supply</sub> &nbsp;·&nbsp; λ = c / f</p><p>c ≈ 343 m/s in air; at 100 Hz the wavelength is about 3.4 m — barriers must be large to work.</p></div>
+<div class="ph-card"><h3>3 · Number</h3><p>Illustrative: a 60 Hz unit hums mainly at 120 Hz. Raising design flux density to shrink the core increases magnetostriction and core loss together — noise, losses and size are one trade, which is why sound guarantees belong in the specification beside loss guarantees.</p></div>
+<div class="ph-card"><h3>4 · Watch out</h3><p>Why twice supply frequency? Strain follows |B| and force follows I²; both repeat every half-cycle.</p></div>
+</div>
+<h2>Why 100 Hz hum from a 50 Hz supply?</h2>
+<p>Magnetostrictive strain depends on |B|, not its sign, so each half-cycle produces the same stretch: two pulses per cycle. Loose laminations and core joints add rattling harmonics; winding electromagnetic forces also follow I², again doubling frequency and growing with load. That is why no-load noise points at the core and load noise points at windings, and why sound-power versus sound-pressure must never be compared as if they were the same quantity.</p>
+<p class="ph-eq">f<sub>hum</sub> = 2 · f<sub>supply</sub> &nbsp;·&nbsp; λ = c / f</p>
+<p>c ≈ 343 m/s in air; at 100 Hz the wavelength is about 3.4 m — barriers must be large to work.</p>
+<h2>Worked example (teaching values)</h2>
+<div class="ph-card"><p>Illustrative: a 60 Hz unit hums mainly at 120 Hz. Raising design flux density to shrink the core increases magnetostriction and core loss together — noise, losses and size are one trade, which is why sound guarantees belong in the specification beside loss guarantees.</p></div>
+
+<h2>Check your understanding</h2>
+<details class="ph-q"><summary>Why twice supply frequency?</summary><p>Strain follows |B| and force follows I²; both repeat every half-cycle.</p></details><details class="ph-q"><summary>No-load hum source?</summary><p>Mainly core magnetostriction and lamination/joint vibration.</p></details><details class="ph-q"><summary>Sound power vs pressure?</summary><p>Different quantities; pressure depends on distance and surroundings, power does not.</p></details>
+<h2>Where this physics is used</h2>
+<p><a href="/learn/design/chapter-3/">Chapter 3: Core Design</a> · <a href="/learn/design/chapter-7/">Chapter 7: Tank & Accessories</a> · <a href="/guides/">Practical guides</a></p>
+<p>Standards context (topics, not reproduced text): IEC 60076 series for power transformers, IEEE C57 series, and CIGRE working-group topics on losses, insulation, thermal behaviour and transients treat these mechanisms as design and test subjects.</p>
+<div class="ph-card"><h3>Keep going free, then go deeper</h3><p>All 10 physics lessons are free. The <a href="/book/">Design Curriculum book</a> turns this physics into design method across 26 chapters (Chapter 1 free; chapters 2–26 in the Learning plan, $199 for 12 months, no auto-renewal).</p></div>
+<nav class="ph-nav" aria-label="Physics lessons"><a href="/learn/physics/heat-transfer-cooling/">← Heat transfer and cooling physics</a><a href="/learn/physics/transients-inrush-resonance/">Transients: inrush and resonance →</a></nav>
+
+</main>
+<footer><div class="container"><p>© 2026 TransformerPath. Free physics lessons with labelled teaching values; standards are cited by topic, not reproduced. No PDH or accreditation claim. High-voltage work requires qualified teams and approved procedures.</p>
+<p><a href="/learn.html">Learn</a> · <a href="/book/">Design Curriculum book</a> · <a href="/pricing.html">Learning plan</a> · <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a></p></div></footer>
+<script src="/learn/physics/physics.js" defer></script>
+</body></html>
