@@ -149,6 +149,24 @@
   function isPaidRecord(record, now) {
     return !!(record && Number(record.expiry) > (now || Date.now()));
   }
+  var TIER_RANK = { learner: 1, professional: 2, enterprise: 3 };
+  /* Redeeming a link never downgrades a browser that already holds a
+   * higher tier or a longer term (e.g. Pro bought here, Learning link
+   * redeemed here later). */
+  function mergeAccessRecord(existing, res, now) {
+    var at = now || Date.now();
+    var record = {
+      expiry: Number(res && res.expiry) || 0,
+      paid_at: (existing && existing.paid_at) || new Date(at).toISOString(),
+      tier: (res && TIER_RANK[res.tier]) ? res.tier : 'learner',
+    };
+    if (existing && isPaidRecord(existing, at)) {
+      if (existing.expiry > record.expiry) record.expiry = existing.expiry;
+      if ((TIER_RANK[existing.tier] || 0) > TIER_RANK[record.tier]) record.tier = existing.tier;
+      if (existing.isCreator) record.isCreator = true;
+    }
+    return record;
+  }
   function stepForLocation(pathname, hash) {
     var path = String(pathname || '').split('?')[0].split('#')[0];
     var here = path + (hash || '');
@@ -424,7 +442,7 @@
     module.exports = {
       DESIGN_PATH: DESIGN_PATH, DESIGN_CHAPTERS: DESIGN_CHAPTERS,
       PAID_CURRICULUM_LEAD: PAID_CURRICULUM_LEAD,
-      isPaidRecord: isPaidRecord,
+      isPaidRecord: isPaidRecord, mergeAccessRecord: mergeAccessRecord,
       stepForLocation: stepForLocation, computeProgress: computeProgress,
       nextStep: nextStep, resumeTarget: resumeTarget, tokenFromHash: tokenFromHash,
       nextFromHash: nextFromHash, safeReturn: safeReturn,
@@ -772,14 +790,11 @@
     // Strip the token from the address bar/history immediately; keep it in memory.
     try { history.replaceState({}, '', location.pathname + location.search + '#access-help'); } catch (e) {}
   }
+  /* Returns true only when the grant is readable back from storage.
+   * Private browsing / blocked storage would otherwise show "unlocked",
+   * redirect to the lesson, and lock again with no explanation. */
   function grantAccess(res) {
-    var existing = readJSON(ACCESS_KEY);
-    var record = {
-      expiry: res.expiry,
-      paid_at: (existing && existing.paid_at) || new Date().toISOString(),
-      tier: res.tier || 'learner',
-    };
-    if (existing && isPaidRecord(existing) && existing.expiry > record.expiry) record.expiry = existing.expiry;
+    var record = mergeAccessRecord(readJSON(ACCESS_KEY), res);
     try { localStorage.setItem(ACCESS_KEY, JSON.stringify(record)); } catch (e) {}
     if (res.entitlement_token) {
       try {
@@ -788,6 +803,8 @@
           + (location.protocol === 'https:' ? '; Secure' : '');
       } catch (e) {}
     }
+    return isPaidRecord(readJSON(ACCESS_KEY))
+      || /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie || '');
   }
   function redeemForm() {
     var form = document.getElementById('tp-access-form');
@@ -813,7 +830,10 @@
         body: JSON.stringify({ token: token, email: email }),
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (res && res.valid) {
-          grantAccess(res);
+          if (!grantAccess(res)) {
+            if (status) status.textContent = 'Your link is valid, but this browser would not save the unlock (private browsing or blocked storage can cause this). Open this page in a normal browser window and tap Unlock again, or use Paid Learn access help below.';
+            return;
+          }
           pendingToken = null;
           var back = accessReturn();
           try { localStorage.removeItem(RETURN_KEY); } catch (e) {}
@@ -825,7 +845,9 @@
             else location.reload();
           }, 600);
         } else if (status) {
-          status.textContent = 'That link and email did not match, or the link has expired. Check the email it was sent to, or use Paid Learn access help below and we will re-issue it.';
+          status.textContent = (res && res.configured === false)
+            ? 'Access links are not switched on just now. Use Paid Learn access help below and we will unlock you.'
+            : 'That link and email did not match, or the link has expired. Check the email it was sent to, or use Paid Learn access help below and we will re-issue it.';
         }
       }).catch(function () {
         if (status) status.textContent = 'Could not check the link just now. Try again, or use Paid Learn access help below.';
@@ -862,6 +884,15 @@
     var form = document.getElementById('tp-access-resend');
     if (!form) return;
     var status = document.getElementById('tp-access-resend-status');
+    /* Say so up front when self-serve mail is not switched on, instead of
+     * promising a link and only explaining after the buyer submits. */
+    fetch('/.netlify/functions/access-link', { method: 'GET' })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || res.configured !== false) return;
+        Array.prototype.forEach.call(form.querySelectorAll('input, button'), function (el) { el.disabled = true; });
+        if (status) status.textContent = 'Self-serve links are not switched on yet. Use Paid Learn access help below and we will send one to the email you paid with.';
+      }).catch(function () {});
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = form.querySelector('[name="email"]').value.trim();

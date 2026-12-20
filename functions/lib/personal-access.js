@@ -51,7 +51,7 @@ function issue(opts) {
   if (!plan || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return null;
   const exp = o.expiresAt
     ? Math.floor(new Date(o.expiresAt).getTime() / 1000)
-    : Math.floor(Date.now() / 1000) + (o.ttlSeconds || 365 * 24 * 3600);
+    : Math.floor(Date.now() / 1000) + (o.ttlSeconds == null ? 365 * 24 * 3600 : Number(o.ttlSeconds));
   if (!exp || exp <= Math.floor(Date.now() / 1000)) return null;
   const payload = {
     v: Number(o.version) || 1,
