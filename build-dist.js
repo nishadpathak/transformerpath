@@ -56,7 +56,8 @@ const DIRS = [
   'accessories', 'ai-lab', 'ar', 'tr', 'fr', 'de', 'hi', 'es', 'pt-br', 'applications', 'admin', 'approved-vendors', 'book', 'books', 'brand', 'case-studies', 'checkout', 'claim-listing', 'tools', 'engineer-track', 'epc', 'guides', 'learn', 'laboratories', 'logistics', 'education', 'monitoring', 'recycling', 'services', 'rental-emergency', 'jobs',
   'components', 'directory', 'events', 'speakers', 'grids', 'intel', 'knowledge', 'machinery', 'manufacturers', 'suppliers',
   'markets', 'materials', 'media', 'parts', 'projects', 'buy-early', 'spare-capacity', 'lead-times', 'bottlenecks', 'factory-capacity', 'commissioning-jobs', 'templates', 'tenders', 'tender-watch', 'data-centre-stages', 'topics', 'utilities',
-  'viz', 'vendor', 'workspace-hub', 'social', 'resources', 'students',
+  'viz', 'vendor', 'workspace-hub',
+  'resources', 'social', 'students',
 ];
 
 // Individual files from directories that are NOT wholly public.
