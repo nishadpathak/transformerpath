@@ -84,6 +84,7 @@ const ACCS = readJson('data/accessories.json', {}).suppliers || [];
 const SRV = readJson('data/services.json', {}).services || [];
 const LOGI = readJson('data/logistics.json', {}).companies || [];
 const ASC = readJson('data/associations.json', {}).associations || [];
+const RENTAL = readJson('data/rental-emergency-providers.json', {}).companies || [];
 
 let siteCount = 0;
 SITES.forEach(g => { siteCount += (g.sites || []).length; });
@@ -183,6 +184,7 @@ const current = {
   services: SRV.length || num(prev.services, 0),
   logistics: LOGI.length || num(prev.logistics, 0),
   associations: ASC.length || num(prev.associations, 0),
+  rentalProviders: RENTAL.length || num(prev.rentalProviders, 0),
   countries: GRIDS.length || num(prev.countries, 0),
   gridMarkets: GRIDS.length || num(prev.gridMarkets, 151),
   gridOperators: GRIDS.reduce((s, g) => s + (g.grids || []).length, 0) || num(prev.gridOperators, 0),
