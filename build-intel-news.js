@@ -58,9 +58,26 @@ function itemObj(it) {
 const htmlFile = 'intel.html';
 let html = fs.readFileSync(htmlFile, 'utf8');
 
+// Canonical GRID_NEWS bucket for an item. Intel writers sometimes use
+// continental labels (Asia, Americas, Latin America, Middle East); those
+// buckets do not exist in GRID_NEWS, so such items were silently skipped
+// on intel.html (19 Dec 2026: Rajouri-II/Akhnoor-II and Pasadena). Map by
+// country so no sourced item is dropped for its region label alone.
+function canonicalRegion(it) {
+  const r = it.region || 'RoW';
+  const country = String(it.country || '');
+  if (r === 'Asia') return country === 'India' ? 'India' : country === 'China' ? 'China' : 'AsiaPac';
+  if (r === 'Americas' || r === 'North America') {
+    return ['USA', 'United States', 'Canada'].includes(country) ? 'USA' : 'LatAm';
+  }
+  if (r === 'Latin America') return 'LatAm';
+  if (r === 'Middle East') return 'GCC';
+  return r;
+}
+
 // Group items by region bucket.
 const byRegion = {};
-ITEMS.forEach((it) => { const r = it.region || 'RoW'; (byRegion[r] = byRegion[r] || []).push(it); });
+ITEMS.forEach((it) => { const r = canonicalRegion(it); (byRegion[r] = byRegion[r] || []).push(it); });
 
 // The GRID_NEWS const region label blocks. We inject each item's block just
 // before the closing "    ]\n  }," of its region, inside a marker so re-running
@@ -122,7 +139,7 @@ if (insertedCount > 0) {
   // Also fold the international items into the Daily News tab's "Rest of World"
   // (RoW) region so the default Daily News view surfaces them too — marked
   // idempotently, inside the NEWS const only (which uses GCC/India/Europe/USA/RoW).
-  const foldIntoNewsRoW = ITEMS.filter((it) => ['China', 'AsiaPac', 'LatAm', 'Africa'].includes(it.region));
+  const foldIntoNewsRoW = ITEMS.filter((it) => ['China', 'AsiaPac', 'LatAm', 'Africa'].includes(canonicalRegion(it)));
   let composed = fs.readFileSync(htmlFile, 'utf8');
   composed = composed.replace(/\/\*INJECT:INTLNEWS\*\/[\s\S]*?\/\*\/INJECT:INTLNEWS\*\//g, '');
   const nStart = composed.indexOf('const NEWS = {');
@@ -182,8 +199,16 @@ if (!intel.refresh_meta.note) {
   intel.refresh_meta.note = 'Curated transformer-industry intelligence. updated tracks newest validated content observation when present — not a silent redeploy clock.';
 }
 const FOLD = { China: 'RoW', AsiaPac: 'RoW', LatAm: 'RoW', Africa: 'RoW', 'North America': 'USA' };
+const GCC_COUNTRIES = ['UAE', 'United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'Bahrain'];
 const srcByRegion = {};
-ITEMS.forEach((it) => { const fold = FOLD[it.region] || it.region; (srcByRegion[fold] = srcByRegion[fold] || []).push(it); });
+ITEMS.forEach((it) => {
+  // Non-GCC Middle East items belong in RoW in intel.json (its label covers
+  // Iraq/Jordan/Asia), even though GRID_NEWS shows them under GCC.
+  const fold = (it.region === 'Middle East' && !GCC_COUNTRIES.includes(String(it.country || '')))
+    ? 'RoW'
+    : (FOLD[canonicalRegion(it)] || canonicalRegion(it));
+  (srcByRegion[fold] = srcByRegion[fold] || []).push(it);
+});
 let mergedCount = 0;
 Object.keys(srcByRegion).forEach((region) => {
   if (!intel[region]) { intel[region] = { label: region, items: [] }; }

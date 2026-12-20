@@ -103,6 +103,7 @@ function deriveStatus(stage, expected, deadline) {
   if (stage === 'framework') return 'FRAMEWORK';
   if (stage === 'mou') return 'MOU';
   if (stage === 'evaluation') return 'EVALUATION';
+  if (stage === 'closed') return 'CLOSED';
   if (/award/i.test(stage)) return 'AWARDED';
   if (stage === 'tendering') {
     // An offset instant is classified at that clock time. A calendar day with
@@ -225,8 +226,22 @@ INTEL_ITEMS.forEach((it) => {
     : announced === 'framework' ? 'framework'
     : announced === 'mou' ? 'mou'
     : /awards?\s+expected|expected\s+to\s+award/i.test(text) ? 'evaluation'
+    /* An invitation to bid is an open tender even when the snippet explains
+       a conditional future award ("awarded execution only if … wins") or
+       says plainly "not an award". Keyword-matching "awarded" there
+       misclassifies it and build-awards then refuses the record. */
+    : /\binvites? bids?\b/i.test(it.title || '') ||
+      /\bnot an award\b|\bopen tender\b/i.test(text) ||
+      /\bawarded\b[^.]*\bonly if\b/i.test(text) ? 'tendering'
     : /\b(awarded|wins?|won)\b/i.test(text) ? 'awarded'
     : /\bsplit among\b/i.test(text) ? 'awarded'
+    /* A headline that says the buyer awards, closes or cancels the procedure
+       is not an open tender, even when the word "tender" is in it. It shows
+       as Closed; the award register is changed only by a verified award. */
+    : (/\b(awards|cancels?|cancell?ed|scraps?|scrapped|withdraws|withdrawn|closed)\b/i.test(it.title || '') ||
+       /* "closes" alone is often a future deadline ("closes 30 April"); it
+          means a finished procedure only when the buyer closes something. */
+       /\bcloses\s+(?:the|its|a|an|tasks?|lots?|parts?|procurements?|tenders?|bidding)\b/i.test(it.title || '')) ? 'closed'
     : /evaluation|\bL1\b/i.test(text) ? 'evaluation'
     : /deadline/i.test(text) ? 'tendering'
     : /invites? bids?|floats?|tender/i.test(text) ? 'tendering'
@@ -674,6 +689,7 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
     jsonLdScript(listNode) + (datasetNode ? jsonLdScript(Object.assign({ '@context': 'https://schema.org' }, datasetNode)) : '') +
     '<link rel="icon" type="image/svg+xml" href="brand/favicon.svg"><link rel="icon" href="brand/favicon.ico" sizes="any"><link rel="stylesheet" href="style.css?v=13"><style>' + style + '</style><link rel="stylesheet" href="tp-nav.css?v=14">\n</head><body>\n' + HEAD + '\n<main class="t-wrap">' +
     '<h1>Transformer <span style="color:var(--accent)">Tenders</span></h1>' +
+    '<p><a href="/industry-services.html#global-tender-watch">Track transformer tenders worldwide by country and product range</a></p>' +
     '<p class="t-disclaimer">Open bids list public metadata and a verified official notice link. TransformerPath does not host bid documents. Listings are informational reference only — not a product certification, regulatory approval or formal engineering sign-off. Transformer scope is labelled confirmed, inferred or unknown; unstated counts, ratings and deadlines stay To confirm rather than guessed.</p>' +
     dataAsOf.html(updated) +
     '<p class="lead" style="color:var(--muted);font-size:1.02rem;max-width:840px;margin:8px 0 18px">Open bids are sorted by close time. A past deadline leaves that list and is marked expired. <a href="/tenders/countries.html" style="color:var(--accent)">Country pages</a> and <a href="/tenders/products.html" style="color:var(--accent)">product pages</a> group the same records.</p>' +

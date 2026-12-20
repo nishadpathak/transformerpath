@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* /llms.txt is the llmstxt.org file: brand name, one-line summary, and the
  * public section links. It names TransformerPath and hello@transformerpath.com
- * only. It does not name a person, a place, or a price.
+ * only. It does not name a person or a place, and the only amount it may
+ * state is the Marketing Partner pilot fee ($499 for 90 days).
  *
  * Run: node tests/llms-txt.test.js
  */
@@ -51,7 +52,7 @@ check('links are absolute', text.indexOf('](/') === -1);
 const banned = [
   [/\bDubai\b|\bUAE\b|United Arab Emirates|\bU\.A\.E\.?\b|\bEmirates\b/i, 'place'],
   [new RegExp('\\b' + 'nis' + 'had' + '\\b|' + 'pat' + 'hak', 'i'), 'personal name'],
-  [/\$|\bUSD\b|\bprice\b|\bpriced\b/i, 'price'],
+  [/\bUSD\b|\bprice\b|\bpriced\b/i, 'price wording'],
   [/\bpolsia\b/i, 'old mailbox host'],
   [/\bowners?\b/i, 'owner'],
   [/\bfreelance\b|\blicen[cs]e\b/i, 'licence']
@@ -59,6 +60,22 @@ const banned = [
 banned.forEach(function (pair) {
   check('no ' + pair[1], !pair[0].test(text));
 });
+
+check('only amount stated is the pilot fee', (text.match(/\$\d(?:[\d,]*\d)?/g) || []).every(function (amount) {
+  return amount === '$499';
+}));
+check('llms dated', /Last updated: \d{4}-\d{2}-\d{2}\./.test(text));
+[
+  'https://transformerpath.com/marketing-partner.html',
+  'https://transformerpath.com/tools/transformer-calculator/',
+  'https://transformerpath.com/manufacturer-listings.html',
+  'https://transformerpath.com/epc.html',
+  'https://transformerpath.com/suppliers.html',
+  'https://transformerpath.com/events.html'
+].forEach(function (url) {
+  check('llms links ' + url, text.indexOf(url) !== -1, url);
+});
+check('pilot terms stated', text.indexOf('$499') !== -1 && text.indexOf('90 days') !== -1 && text.indexOf('5 companies') !== -1);
 
 const dist = fs.readFileSync(path.join(root, 'build-dist.js'), 'utf8');
 check('llms states not a factory or buyer', text.indexOf('not a transformer factory or buyer') !== -1);

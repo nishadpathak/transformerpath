@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 rules for prompting like an engineer — spec-first AI for RFQs, tenders, datasheets and DGA | TransformerPath AI Lab</title>
+<meta name="description" content="Free AI Lab guide: 10 spec-first prompting rules for transformer work — RFQs, tender review, datasheet checks and DGA interpretation — with copy-paste templates, worked examples and no-fake verification guardrails.">
+<link rel="canonical" href="https://transformerpath.com/ai-lab/prompting-rules/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="10 rules for prompting like an engineer"><meta property="og:description" content="Spec-first prompting for RFQs, tenders, datasheets and DGA: state the rating, name the standard, mark unknowns To confirm, demand sources. Free, with copy-paste templates."><meta property="og:url" content="https://transformerpath.com/ai-lab/prompting-rules/"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=16"><link rel="stylesheet" href="/tp-nav.css?v=16">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>
+.pr-wrap{max-width:920px;margin:0 auto;padding:28px 20px 80px}
+.pr-eyebrow{color:var(--accent);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}
+.pr-wrap h1{color:var(--ink);font-size:2rem;line-height:1.2}
+.pr-lead{font-size:1.08rem;line-height:1.65;color:var(--muted)}
+.pr-free{display:inline-block;background:var(--accent);color:#0d1b2e;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.82rem}
+.pr-rule{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:14px 0}
+.pr-rule h2{color:var(--ink);margin:.1em 0 .35em;font-size:1.18rem}
+.pr-rule p{color:var(--muted);line-height:1.6;margin:.3em 0}
+.pr-num{display:inline-block;background:var(--accent);color:#0d1b2e;font-weight:800;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;margin-right:8px}
+.pr-bad,.pr-good{border-radius:8px;padding:10px 14px;margin:10px 0;line-height:1.55;font-size:.95rem}
+.pr-bad{border:1px solid #7a3b3b;color:var(--muted)}
+.pr-good{border:1px solid var(--accent);color:var(--muted)}
+.pr-bad b{color:#e08a8a}.pr-good b{color:var(--accent)}
+.pr-tpl{background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:16px 20px;margin:14px 0}
+.pr-tpl h3{color:var(--ink);margin:.1em 0 .4em}
+.pr-tpl pre{white-space:pre-wrap;color:var(--muted);line-height:1.55;font-size:.92rem;margin:0}
+.pr-btn{min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--accent);background:none;color:var(--accent);font-weight:800;cursor:pointer;margin:10px 8px 0 0}
+.pr-note{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;margin:16px 0;color:var(--muted);line-height:1.6}
+.pr-wrap a{color:var(--accent)}
+details{border-block-start:1px solid var(--border);padding:10px 0;line-height:1.6;color:var(--muted)}
+summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+@media print{header,footer,.pr-btn{display:none!important}.pr-wrap{padding:0}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"10 rules for prompting like an engineer — spec-first AI for RFQs, tenders, datasheets and DGA","description":"Ten spec-first prompting rules for transformer engineering tasks, with copy-paste templates for RFQs, tender review, datasheet checks and DGA interpretation, plus verification guardrails.","url":"https://transformerpath.com/ai-lab/prompting-rules/","author":{"@type":"Organization","name":"TransformerPath"},"publisher":{"@type":"Organization","name":"TransformerPath"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is spec-first prompting?","acceptedAnswer":{"@type":"Answer","text":"Spec-first prompting means leading with the engineering specification — rating, voltages, vector group, impedance, cooling, standard and site conditions — before asking the question, and instructing the AI to mark anything unstated as To confirm instead of guessing. It is the difference between 'which transformer do I need?' and a brief an engineer could actually quote against."}},{"@type":"Question","name":"Can AI interpret a DGA result for me?","acceptedAnswer":{"@type":"Answer","text":"AI can help structure a dissolved-gas interpretation — ratios, trends, which fault family the pattern resembles — but it cannot diagnose a transformer from one sample. Give it the full gas history, oil type, load and temperature context, and treat the output as a hypothesis to verify against IEC 60599 / IEEE C57.104 guidance and a qualified engineer, never as a standalone diagnosis."}},{"@type":"Question","name":"How do I stop AI inventing transformer specs?","acceptedAnswer":{"@type":"Answer","text":"Instruct it explicitly: echo stated values verbatim, label every unstated value To confirm, cite a source with date for every factual claim, and separate confirmed facts from inference. Then verify ratings, standards editions and deadlines against the primary document before acting."}}]}</script>
+<script src="/consent.js" defer></script><script src="/analytics.js?v=9" defer></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="container nav"><a href="/index.html" class="logo">Transformer<span class="accent">Path</span></a>
+<nav class="tpnav" aria-label="Primary"><a href="/intel.html">Intel</a><a href="/directory.html">Directory</a><a href="/tenders.html">Tenders</a><a href="/events.html">Events</a><a href="/learn.html">Learn</a><a href="/tools.html">Engineering</a><a href="/ai-lab/" aria-current="page">AI Lab</a><a href="/rfq.html">RFQ</a></nav></div></header>
+<main id="main" class="pr-wrap">
+<p class="pr-eyebrow">TransformerPath AI Lab · Free guide</p>
+<h1>10 rules for prompting like an engineer</h1>
+<p class="pr-lead"><span class="pr-free">Free</span> An AI model answers the brief you give it. Give it a vague brief and it fills the gaps with plausible inventions — a rating you never stated, a standard edition that does not exist, a deadline it made up. Give it a specification, and it works like a junior engineer with a checklist. These ten rules are how we prompt inside TransformerPath for RFQs, tender review, datasheet checks and DGA work — spec first, unknowns labelled, every claim sourced.</p>
+
+<section class="pr-rule"><h2><span class="pr-num">1</span>Lead with the spec, not the question</h2>
+<p>Rating, voltages, phases, vector group, impedance, cooling, frequency — in the first two lines, before you ask anything. Context first, question last.</p>
+<div class="pr-bad"><b>Weak:</b> “Which transformer do I need for my factory?”</div>
+<div class="pr-good"><b>Spec-first:</b> “Load: 1,600 kW peak, pf 0.92, 11 kV supply, 415 V LV, indoor substation, ambient 45 °C, growth 20% in 5 years. Size the transformer, show the arithmetic, and list what else you need from me.”</div></section>
+
+<section class="pr-rule"><h2><span class="pr-num">2</span>Units on every number, always</h2>
+<p>kVA is not kW, % impedance needs its MVA base, temperature rise needs its basis. Write “uk = 6% on 10 MVA base”, “65 °C average winding rise over 40 °C ambient” — or expect the model to silently pick a basis for you.</p></section>
+
+<section class="pr-rule"><h2><span class="pr-num">3</span>Name the standard — and the edition</h2>
+<p>“Per IEC 60076-1” is half a reference. Editions change test requirements and tolerances. State the standard family you work to (IEC vs IEEE/ANSI) and ask the model to flag where the two conventions differ instead of blending them.</p></section>
+
+<section class="pr-rule"><h2><span class="pr-num">4</span>Mark unknowns “To confirm” — forbid guessing</h2>
+<p>This is the single highest-value instruction in engineering prompting:</p>
+<div class="pr-good"><b>Add to every prompt:</b> “Echo my stated values verbatim. Anything I have not stated, label <b>To confirm</b>. Do not invent ratings, impedances, losses, prices, lead times or deadlines.”</div>
+<p>A gap list you can act on beats a confident answer built on invented inputs.</p></section>
+
+<section class="pr-rule"><h2><span class="pr-num">5</span>Give the document, not your memory of it</h2>
+<p>Paste the tender clause, the datasheet table, the DGA lab report. Summaries lose the one line that matters — the exclusion, the footnote, the second sample date. If it is long, paste the relevant section and say what you left out.</p></section>
+
+<section class="pr-rule"><h2><span class="pr-num">6</span>Ask for the checklist, not the verdict</h2>
+<p>“Is this datasheet OK?” invites a yes. “List every parameter a buyer must verify on this datasheet, mark each Present / Missing / Ambiguous, and quote the exact line” produces work you can check. Verdicts are yours; enumeration is the model's.</p></section>
+
+<section class="pr-rule"><h2><span class="pr-num">7</span>Separate confirmed, inferred, unknown</h2>
+<p>Make the model grade its own output: <b>Confirmed</b> (stated in the source), <b>Inferred</b> (reasoned, say how), <b>Unknown</b> (not in the source). We use exactly this grading in TransformerPath Intel and the <a href="/ai-lab/">AI Lab tender classifier</a> — it is how a 132 kV substation notice stays a substation notice instead of becoming a transformer order.</p></section>
+
+<section class="pr-rule"><h2><span class="pr-num">8</span>Demand sources with dates</h2>
+<p>“Cite a source and its date for every factual claim. If you cannot, say so.” Prices, lead times, company capability and tender deadlines decay fast; an undated claim is an opinion wearing a uniform.</p></section>
+
+<section class="pr-rule"><h2><span class="pr-num">9</span>Show the arithmetic, step by step</h2>
+<p>For sizing, losses, loading or fault level: “Show each step with units, state every assumption, and sanity-check the result against nameplate.” Then re-run the numbers yourself — our free <a href="/tools/transformer-calculator/">transformer calculator</a> exists for exactly that second pair of eyes.</p></section>
+
+<section class="pr-rule"><h2><span class="pr-num">10</span>Verify before it leaves your desk</h2>
+<p>AI output is a draft, never a sign-off. Check ratings against the nameplate or primary notice, standards against the current edition, DGA against trend and <a href="/guides/dissolved-gas-analysis/">IEC 60599 / IEEE C57.104 guidance</a>, and commercial claims against the supplier in writing. If a number will be quoted, ordered or energised — a qualified engineer verifies it first.</p></section>
+
+<h2>Copy-paste templates</h2>
+<p class="pr-lead">Four starting points, written the spec-first way. Replace the brackets, keep the guardrails.</p>
+
+<div class="pr-tpl"><h3>RFQ / inquiry drafter</h3><pre>Draft a transformer inquiry from these stated values only:
+Rating [ ] kVA/MVA · HV [ ] kV · LV [ ] kV · Vector group [ ] ·
+uk [ ]% on [ ] MVA base · Cooling [ ] · Standard [IEC 60076 / IEEE C57] ·
+Site: [indoor/outdoor, ambient °C, altitude, pollution] · Qty [ ] · Delivery [place, date]
+Rules: echo stated values verbatim; label anything unstated "To confirm";
+list the missing items a manufacturer will ask about; do not invent
+losses, prices or lead times.</pre>
+<button class="pr-btn" data-copy>Copy template</button></div>
+
+<div class="pr-tpl"><h3>Tender review</h3><pre>Review this tender notice [paste text]. Extract only what it states:
+scope, rating/voltage if stated, quantity, deadline, eligibility,
+bid security. Grade each item Confirmed / Inferred / Unknown.
+Flag: is transformer supply explicitly included, or only substation
+works? Quote the exact line for each claim. Do not infer an order
+value or MVA that the notice does not state.</pre>
+<button class="pr-btn" data-copy>Copy template</button></div>
+
+<div class="pr-tpl"><h3>Datasheet check</h3><pre>Check this datasheet [paste table] against my requirement:
+[rating, voltages, vector group, uk%, cooling, losses, standards].
+For each parameter: Required / Offered / Verdict (Match, Deviation,
+Missing, Ambiguous) with the quoted datasheet line. Flag any value
+without units or base, and any standard cited without edition.</pre>
+<button class="pr-btn" data-copy>Copy template</button></div>
+
+<div class="pr-tpl"><h3>DGA interpretation (hypothesis, not diagnosis)</h3><pre>Structure a DGA review. Transformer: [rating, voltage, oil type, age].
+Samples (date, H2, CH4, C2H6, C2H4, C2H2, CO, CO2, moisture, load %, top-oil °C):
+[paste full history, not just the latest sample]
+Show gas generation rates and ratio patterns, name which fault family
+the pattern resembles per IEC 60599 / IEEE C57.104 topic guidance,
+list alternative explanations, and state what additional data would
+confirm or rule out each. Do not give a standalone diagnosis.</pre>
+<button class="pr-btn" data-copy>Copy template</button></div>
+
+<div class="pr-note"><strong>Honest labels.</strong> TransformerPath AI Lab tools are rule-based and source-cited, not generative AI and not certification. This guide is about prompting general AI assistants well; the guardrails above are the same ones we apply to our own Intel, directory evidence and RFQ work. TransformerPath is a directory and intelligence platform — not a transformer factory or buyer.</div>
+
+<h2>Use it on TransformerPath</h2>
+<p class="pr-lead">Run your brief through the free <a href="/tools/rfq-readiness/">RFQ Readiness Checker</a> before it goes to manufacturers, draft the inquiry with the <a href="/guides/transformer-inquiry/">inquiry guide</a>, read nameplates with the <a href="/guides/reading-a-transformer-nameplate/">nameplate guide</a>, and post the finished requirement on the free <a href="/rfq.html">RFQ Board</a>. More modules in the <a href="/ai-lab/">AI Lab</a>.</p>
+
+<h2>Questions</h2>
+<details><summary>What is spec-first prompting?</summary><div>Leading with the engineering specification — rating, voltages, vector group, impedance, cooling, standard and site conditions — before the question, and instructing the AI to mark anything unstated as To confirm instead of guessing.</div></details>
+<details><summary>Can AI interpret a DGA result for me?</summary><div>It can structure the interpretation — rates, ratios, fault-family resemblance — but cannot diagnose from one sample. Give the full gas history with load and temperature context, and verify against IEC 60599 / IEEE C57.104 guidance and a qualified engineer.</div></details>
+<details><summary>How do I stop AI inventing transformer specs?</summary><div>Require verbatim echo of stated values, “To confirm” labels for everything unstated, a dated source for every factual claim, and Confirmed / Inferred / Unknown grading — then verify against the primary document.</div></details>
+</main>
+<footer><div class="container"><p>TransformerPath — global transformer directory &amp; intelligence. <a href="/ai-lab/">AI Lab</a> · <a href="/rfq.html">RFQ Board</a> · <a href="/directory.html">Directory</a> · <a href="/about.html">About</a></p></div></footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.querySelector('pre').innerText;if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy template'},2000)})}})});
+</script>
+</body></html>

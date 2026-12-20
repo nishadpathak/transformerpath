@@ -16,7 +16,28 @@ function frame(id, label, caption, inner, extras, phase) {
     ui(null, phase) + '</figure>';
 }
 
+function inductionCurve(fn) {
+  var points = [];
+  for (var i = 0; i <= 100; i++) {
+    var angle = i * Math.PI / 50;
+    points.push((36 + 2.88 * i).toFixed(1) + ',' + (94 - 49 * fn(angle)).toFixed(1));
+  }
+  return points.join(' ');
+}
+
 var BLOCKS = {
+  1: frame(
+    'induction-cycle',
+    'One cycle of linked flux and induced voltage, each divided by its own peak magnitude.',
+    'Move Position through one cycle. At peak flux the induced voltage is zero. When flux crosses zero its slope is steepest and the voltage magnitude is greatest. The voltage polarity follows e = −N dΦ/dt.',
+    '<text x="18" y="23" fill="#f5a623" font-size="14">Flux (solid)</text><text x="165" y="23" fill="#7eb6ff" font-size="14">Voltage (dashed)</text>' +
+    '<path d="M36 45 V143 M36 94 H324" fill="none" stroke="#8698ab"/>' +
+    '<polyline points="' + inductionCurve(Math.sin) + '" fill="none" stroke="#f5a623" stroke-width="3"/>' +
+    '<polyline points="' + inductionCurve(function (a) { return -Math.cos(a); }) + '" fill="none" stroke="#7eb6ff" stroke-width="3" stroke-dasharray="6 4"/>' +
+    '<g data-cycle-cursor transform="translate(108 0)"><path d="M0 40 V147" stroke="white" opacity=".6"/><circle data-cycle-flux cy="45" r="5" fill="#f5a623"/><rect data-cycle-voltage x="-4" y="90" width="8" height="8" fill="#7eb6ff"/></g>' +
+    '<text x="30" y="165" fill="#c6d1dd" font-size="13">0°</text><text x="165" y="165" fill="#c6d1dd" font-size="13">180°</text><text x="300" y="165" fill="#c6d1dd" font-size="13">360°</text>' +
+    '<text data-cycle-reading x="18" y="190" fill="#e8edf4" font-size="14">90° · Flux +100% · Voltage 0%</text>'
+  ),
   2: frame(
     'spec-stages',
     'Two cooling stages on one teaching plate. Fans belong to the second rating.',
@@ -177,10 +198,10 @@ var BLOCKS = {
   )
 };
 
-function block(n) {
+function block(n, heading) {
   var html = BLOCKS[n];
   if (!html) return '';
-  return '<h2>Animation</h2>\n' + html + '\n<script src="/learn/design/lesson-anim.js" defer></script>\n';
+  return '<h2>' + (heading || 'Animation') + '</h2>\n' + html + '\n<script src="/learn/design/lesson-anim.js" defer></script>\n';
 }
 
 function mountAll() {
@@ -262,6 +283,14 @@ function mount(fig, reduced) {
 function paint(fig, kind, phase) {
   var s = Math.sin(phase * Math.PI * 2);
   var c = Math.cos(phase * Math.PI * 2);
+  if (kind === 'induction-cycle') {
+    fig.querySelector('[data-cycle-cursor]').setAttribute('transform', 'translate(' + (36 + 288 * phase) + ' 0)');
+    fig.querySelector('[data-cycle-flux]').setAttribute('cy', 94 - 49 * s);
+    fig.querySelector('[data-cycle-voltage]').setAttribute('y', 90 + 49 * c);
+    var label = Math.round(360 * phase) + '° · Flux ' + Math.round(s * 100) + '% · Voltage ' + Math.round(-c * 100) + '%';
+    fig.querySelector('[data-cycle-reading]').textContent = label;
+    fig.querySelector('[data-anim="scrub"]').setAttribute('aria-valuetext', label);
+  }
   if (kind === 'spec-stages') {
     var fans = phase >= 0.5;
     var onan = fig.querySelector('[data-stage="onan"]');

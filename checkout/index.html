@@ -143,6 +143,7 @@
       <input type="hidden" name="slug" id="f-slug" value="">
       <input type="hidden" name="event" id="f-event" value="">
       <input type="hidden" name="component" id="f-component" value="">
+      <input type="hidden" name="tp_placement" id="f-placement" value="">
       <input type="hidden" name="from" id="f-from" value="">
       <div class="tp-checkout-fields">
         <label>Email
@@ -169,9 +170,13 @@
           </select>
           <span class="tp-checkout-help">The section this sponsorship covers, so this payment is attached to the right section.</span>
         </label>
+        <label style="flex-direction:row;align-items:flex-start;gap:8px;font-weight:400">
+          <input type="checkbox" name="consent" value="yes" required data-checkout-consent style="width:auto;margin-top:3px">
+          <span>Email me about this order — receipt and access details, and if I do not finish, a reminder to complete it. No marketing spam; opt out any time.</span>
+        </label>
         <button class="btn btn-amber" id="checkout-submit" type="submit">Continue to payment</button>
       </div>
-      <p id="checkout-status" style="color:var(--muted);font-size:.9rem;margin:8px 0 0">Your email is attached to this Stripe checkout. It is not saved as a TransformerPath lead until this step stores it. Cancel on the card page returns to TransformerPath pricing. A listing checkout returns to the TransformerPath page you opened it from. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
+      <p id="checkout-status" style="color:var(--muted);font-size:.9rem;margin:8px 0 0">Email first, then Stripe: your email is saved as a TransformerPath checkout lead and prefilled on the Stripe payment page, so an unfinished checkout can be recovered. Cancel on the card page returns to TransformerPath pricing. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
     </form>
     <p id="exhibitor-checkout-notice" hidden><a href="/sponsor.html#featured-exhibitor">Ask about Featured Exhibitor →</a></p>
     <p style="margin:18px 0 0"><a href="/pricing.html">Back to pricing</a></p>
@@ -226,6 +231,7 @@
     var v = String(value || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
     return ['pressboard', 'coresteel', 'copper', 'bushings'].indexOf(v) !== -1 ? v : '';
   }
+  document.getElementById('f-placement').value = q.get('tp_placement') || '';
   var from = q.get('from') || '';
   var prefilled = q.get('prefilled_email') || '';
   if (!from && document.referrer) from = document.referrer;
@@ -381,6 +387,13 @@
       if (input && input.reportValidity) input.reportValidity();
       return;
     }
+    var consentInput = form.querySelector('[data-checkout-consent]');
+    if (!consentInput || !consentInput.checked) {
+      if (consentInput && consentInput.reportValidity) consentInput.reportValidity();
+      if (statusEl) statusEl.textContent = 'Tick the email consent box so we can send your receipt, access details and a reminder if you do not finish.';
+      return;
+    }
+    if (window.TP_EVENT) window.TP_EVENT('checkout_email_captured', { plan: product });
     var companyInput = form.querySelector('[data-checkout-company]');
     var company = tools && tools.cleanCompany ? tools.cleanCompany(companyInput ? companyInput.value : '') : '';
     var leadId = tools.newLeadId ? tools.newLeadId() : '';
@@ -403,11 +416,13 @@
       return tools.continueCheckout({
         product: product,
         email: email,
+        consent: true,
         company: company,
         lead_id: (saved && saved.id) || row.id || leadId,
         slug: slug,
         event: eventId,
         component: component,
+        tp_placement: document.getElementById('f-placement').value,
         from: document.getElementById('f-from').value || ''
       }).then(function (res) {
         return { res: res, browserSaved: !!(saved && saved.saved === true) };
@@ -421,6 +436,7 @@
         return;
       }
       if (status && tools.leadNotice) status.textContent = tools.leadNotice(out.browserSaved === true || res.saved === true);
+      if (window.TP_EVENT) window.TP_EVENT('checkout_started', { plan: product });
       location.assign(res.url);
     }).catch(function () {
       if (status) status.textContent = failure;

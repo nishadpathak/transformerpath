@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('assert');
+const s=fs.readFileSync('guides/transformer-qaqc-interview-questions/index.html','utf8');
+assert(s.includes('rel="canonical" href="https://transformerpath.com/guides/transformer-qaqc-interview-questions/"'));
+assert((s.match(/<details>/g)||[]).length===30,'30 explained questions');
+assert((s.match(/name="q\d+"/g)||[]).length===30,'10 quiz questions x3 options');
+assert(s.includes('/analytics.js')&&s.includes('FAQPage')&&s.includes('TechArticle'));
+assert(s.includes('/learn/physics/')&&s.includes('/tools/transformer-calculator/'));
+const idx=fs.readFileSync('guides/index.html','utf8');assert(idx.includes('/guides/transformer-qaqc-interview-questions/'));
+const llms=fs.readFileSync('llms.txt','utf8');assert(llms.includes('transformer-qaqc-interview-questions'));
+const sm=fs.readFileSync('sitemap-core.xml','utf8');assert(sm.includes('transformer-qaqc-interview-questions'));
+console.log('qaqc-interview-guide.test.js PASS');

@@ -23,6 +23,16 @@ assert.strictEqual(lib.STATS.manufacturers, 999);
 assert.strictEqual(lib.STATS.manufacturingCountries, 92);
 assert.strictEqual(lib.RENTAL.companies.length, 21, 'rental register count');
 assert.ok(lib.STATS.updated >= '2026-12-15', 'census date bound, not invented');
+// Census label/dateModified derive from site-stats.updated, never hard-coded
+// (a fixed "15 Dec 2026" label drifted behind the 19 Dec census).
+assert.strictEqual(lib.UPDATED, lib.STATS.updated, 'UPDATED bound to site-stats.updated');
+assert.ok(lib.CENSUS_LABEL.endsWith(lib.STATS.updated.slice(0, 4)), 'census label year bound');
+assert.ok(!/const (UPDATED|CENSUS_LABEL) = '/.test(read('lib/directories-aeo.js')), 'census date not hard-coded');
+// Directory cards bind to the same site-stats counters as the homepage:
+// manufacturing countries (not the directory-index subset) and rental register.
+assert.ok(read('directory.html').includes('data-stat="manufacturingCountries">' + lib.STATS.manufacturingCountries + '<'), 'directory manufacturer card bound to census countries');
+assert.ok(read('directory.html').includes('data-stat="rentalProviders">' + lib.RENTAL.companies.length + '<'), 'directory rental card bound to rental register');
+assert.strictEqual(lib.STATS.rentalProviders, lib.RENTAL.companies.length, 'site-stats rentalProviders equals rental register');
 
 for (const h of lib.HUBS) {
   const html = read(h.file);
@@ -86,15 +96,15 @@ assert.ok(byFile['rental-emergency.html'].standards.includes('keeping any unstat
 for (const href of ['/guides/transformer-inquiry/', '/services.html', '/logistics.html', '/manufacturers.html', '/markets.html', '/grids.html', '/data.html', '/learn.html', '/pricing.html', '/rfq.html']) {
   assert.ok(byFile['rental-emergency.html'].links.some(([h]) => h === href), 'rental -> ' + href);
 }
-assert.ok(!read('rental-emergency.html').slice(read('rental-emergency.html').indexOf('directories-aeo:start'), read('rental-emergency.html').indexOf('directories-aeo:end')).includes('16 Dec 2026'), 'rental census is real 15 Dec, not supplied 16 Dec');
+assert.ok(read('rental-emergency.html').slice(read('rental-emergency.html').indexOf('directories-aeo:start'), read('rental-emergency.html').indexOf('directories-aeo:end')).includes('census ' + lib.CENSUS_LABEL), 'rental census label bound to site-stats');
 assert.ok(byFile['buyers.html'].lead.includes('151 countries and 166 grid operators'));
 assert.ok(byFile['components.html'].links.some(([href]) => href === '/power3d.html'), 'components -> 3D');
 assert.ok(byFile['laboratories.html'].links.some(([href]) => href.includes('frequency-response')), 'labs -> FRA');
 assert.ok(byFile['utilities.html'].links.some(([href]) => href === '/grids.html'), 'utilities -> grids');
 
 // supplied Testing Labs / Service & Repair AEO copy (real canonicals
-// laboratories.html/services.html, census 15 Dec — not supplied 16 Dec
-// or /directory/... URLs; refund conditional, not blanket)
+// laboratories.html/services.html, census label bound to site-stats —
+// not supplied dates or /directory/... URLs; refund conditional)
 const labs = byFile['laboratories.html'], svc = byFile['services.html'];
 assert.ok(labs.lead.includes("Testing Labs directory helps engineers, utilities, and manufacturers locate laboratories"));
 assert.ok(labs.lead.includes(lib.STATS.laboratories + ' laboratory records'), 'labs count bound');

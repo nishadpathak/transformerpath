@@ -1,0 +1,17 @@
+const fs = require('fs');
+const assert = require('assert');
+const page = fs.readFileSync('learn/physics/how-electricity-is-generated/index.html', 'utf8');
+const hub = fs.readFileSync('learn/physics/index.html', 'utf8');
+const llms = fs.readFileSync('llms.txt', 'utf8');
+const sitemap = fs.readFileSync('sitemap-core.xml', 'utf8');
+assert(page.includes('How electricity is generated — and where the transformer sits'));
+assert(page.includes('rel="canonical" href="https://transformerpath.com/learn/physics/how-electricity-is-generated/"'));
+assert(page.includes('GSU transformer') && page.includes('14,400 A') && page.includes('720 A'));
+assert(page.includes('44 MW') && page.includes('3.3 MW') && page.includes('5,000 m²'));
+assert(page.includes('prefers-reduced-motion') && page.includes('ge-pause'));
+assert(page.includes('"@type":"FAQPage"') && page.includes('"@type":"TechArticle"'));
+assert(page.includes('not a factory or a buyer'));
+assert(hub.includes('/learn/physics/how-electricity-is-generated/'));
+assert(llms.includes('https://transformerpath.com/learn/physics/how-electricity-is-generated/'));
+assert(sitemap.includes('https://transformerpath.com/learn/physics/how-electricity-is-generated/'));
+console.log('PHYSICS GENERATION OK');

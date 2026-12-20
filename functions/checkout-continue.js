@@ -97,13 +97,56 @@ async function writeLead(supabase, row, includeCompany) {
   return supabase.from('checkout_leads').insert(payload);
 }
 
+/* When the service-role key is not in the Netlify env, fall back to the
+ * publishable (anon) key: checkout_leads has an insert-only anon policy,
+ * so the lead is still stored server-side before Stripe opens. Failure
+ * here fails open to payment (the browser insert may already have saved
+ * the same lead id); it never blocks a buyer. */
+async function insertLeadAnon(row) {
+  const url = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
+  const key = String(process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || '').trim();
+  if (!url || !key) return { saved: false, configured: false };
+  try {
+    const payload = leadPayload(row, true);
+    const res = await fetch(url + '/rest/v1/checkout_leads?on_conflict=id', {
+      method: 'POST',
+      headers: {
+        apikey: key,
+        Authorization: 'Bearer ' + key,
+        'content-type': 'application/json',
+        Prefer: 'return=minimal,resolution=ignore-duplicates'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) return { saved: true, configured: true };
+    if (row.company) {
+      const retry = await fetch(url + '/rest/v1/checkout_leads?on_conflict=id', {
+        method: 'POST',
+        headers: {
+          apikey: key,
+          Authorization: 'Bearer ' + key,
+          'content-type': 'application/json',
+          Prefer: 'return=minimal,resolution=ignore-duplicates'
+        },
+        body: JSON.stringify(leadPayload(row, false))
+      });
+      if (retry.ok) return { saved: true, configured: true };
+    }
+    console.warn('checkout lead anon insert failed status=' + res.status);
+    return { saved: false, configured: true };
+  } catch (e) {
+    console.warn('checkout lead anon insert failed');
+    return { saved: false, configured: true };
+  }
+}
+
 async function insertLead(row) {
   if (typeof exports._leadInsertForTests === 'function') {
     const out = await exports._leadInsertForTests(row);
     if (!out || out.saved !== true) throw new Error('checkout_leads insert failed');
     return { saved: true, configured: true };
   }
-  if (!isConfigured()) return { saved: false, configured: false };
+  if (!isConfigured()) return insertLeadAnon(row);
   const supabase = client();
   let result = await writeLead(supabase, row, true);
   if (result.error && row.company && missingCompanyColumn(result.error)) {
@@ -137,6 +180,7 @@ async function openSession(opts) {
     event: opts.eventId,
     component: opts.component,
     from: opts.from,
+    placement: opts.placement,
     leadId: opts.leadId,
     company: opts.company,
     automaticTax: price.automaticTax,
@@ -241,6 +285,16 @@ exports.handler = async function (event) {
       message: 'This checkout is not open yet, so payment did not start. It is coming soon — email hello@transformerpath.com to register interest.'
     });
   }
+  /* Email-first consent: the checkout form requires the consent box.
+   * An explicit refusal stops payment; an absent field is a legacy
+   * client and is left to the form gate. */
+  const consent = body.consent != null ? body.consent : query.consent;
+  if (consent === false || consent === 'false' || consent === 'no' || consent === '') {
+    return failure(event, 400, 'consent_required', {
+      field: 'consent',
+      message: 'Tick the email consent box so we can send your receipt, access details and a reminder if you do not finish. Payment did not start.'
+    });
+  }
   const email = String(body.email || query.email || '').trim();
   const company = gate.cleanCompany(body.company || query.company);
   const attribution = gate.validateAttribution(product, {
@@ -265,6 +319,8 @@ exports.handler = async function (event) {
     : gate.cleanSlug(body.event || body.event_id || query.event || query.event_id);
   const component = attribution.field === 'component' ? attribution.value
     : gate.normalizeComponent(body.component || query.component);
+  const token = String(body.tp_placement || query.tp_placement || '');
+  const placement = /^(directory_promotion|directory_claim|directory_nav|country_directory|company_profile|specialist_directory)$/.test(token) ? token : '';
   const from = String(body.from || query.from || '').trim();
   if (!emailGate.validEmail(email)) return json(400, { error: 'email required' });
 
@@ -279,7 +335,7 @@ exports.handler = async function (event) {
     listingSlug: slug || eventId || component,
     productName: product,
     priceId: '',
-    pagePath: '/checkout/?product=' + product
+    pagePath: '/checkout/?product=' + product + (placement ? '&tp_placement=' + placement : '')
   });
   let lead;
   try {
@@ -298,6 +354,7 @@ exports.handler = async function (event) {
       eventId: eventId,
       component: component,
       from: from,
+      placement: placement,
       leadId: leadId,
       company: company
     });
@@ -317,6 +374,7 @@ exports.handler = async function (event) {
     const priceLookupFailed = err && (err.message === 'price' || err.step === 'payment_links' || err.step === 'line_items' || err.step === 'prices');
     if (err && err.code !== 'payment_link_inactive' && (err.step === 'session' || (csvProduct && priceLookupFailed))) {
       const fallbackUrl = checkoutSession.paymentLinkFallback(product, {
+        placement: placement,
         email: email,
         slug: slug,
         event: eventId,

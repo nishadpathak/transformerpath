@@ -62,6 +62,7 @@ const COURSES = [
       ]),
       h2('Mutual induction, stated without a design'),
       p('The primary winding is the one that receives power from the source. The secondary is the one that delivers power to the load. Those names describe the direction of power in a two-winding unit. They are not a statement that one winding is always the high-voltage winding. A generator step-up transformer takes a lower voltage from the machine and delivers a higher voltage to the line. The induced voltage in a winding is set by how fast the flux changes and by how many turns link that flux.'),
+      require('../learn/design/lesson-anim').block(1, 'How flux and induced voltage change through a cycle'),
       h2('Where the 4.44 comes from'),
       p('For sinusoidal linked flux, write Φ(t) = Φ<sub>peak</sub> sin(2πft), where f is the frequency in hertz and Φ<sub>peak</sub> is peak flux in webers. Faraday’s law gives the instantaneous voltage e(t) = −N · dΦ/dt for a winding whose N turns link that flux. The minus sign gives the polarity for the chosen reference direction; it does not affect the RMS magnitude.'),
       '<ol id="emf-derivation">\n' +
@@ -171,7 +172,7 @@ const COURSES = [
       p('A routine test is the list performed on every unit of that contract. It is how this serial number shows that it meets the rating: ratio, winding resistance, losses, impedance, and the dielectric checks the chosen standard puts on the routine list. A type test is evidence about the design. Temperature rise, and a lightning impulse when the standard places it there, are the usual examples. One unit’s type test can cover a design. It does not, by itself, re-prove the next serial number. A special test is what the contract adds: a short-circuit withstand test, a sound-level measurement, a zero-sequence measurement, or another item the base list does not contain. An invitation that says “full factory tests” has not chosen any of the three lists.'),
       p('IEC 60076-1 names the general test structure in IEC practice. The dielectric tests sit in IEC 60076-3. IEEE C57.12.90 is the test code many IEEE contracts use beside IEEE C57.12.00. The two codes are not a single merged list. A ratio limit, a loss tolerance, and the order of dielectric tests have to be read from the edition you named. This module does not invent a combined table.'),
       h2('What the report has to show'),
-      p('A number without its conditions is not a result. Resistance needs the oil temperature at which it was measured, because copper resistance moves with temperature and load loss is corrected to a reference temperature. Load loss and impedance need the current they were taken at, and the correction to rated current if the test was run lower. No-load loss needs rated voltage and rated frequency. A report that prints only the raw meter reading has not yet met the guarantee. The tolerance that applies is the one in the contract’s edition, or the tighter band the contract wrote in its place.'),
+      p('A number without its conditions is not a result. <strong id="winding-temperature">Winding resistance.</strong> Record the resistance, the winding temperature at measurement and how that temperature was established. For a liquid-immersed transformer, oil temperature can stand in for winding temperature only when the equilibrium conditions in the applicable test method are met. For a dry-type transformer, use the winding-temperature procedure for that design. For the short-circuit test, record the tap, frequency, test current, applied voltage and measured watts. Report load loss and impedance on the current and temperature bases specified for the test. No-load loss needs rated voltage and rated frequency. A report that prints only the raw meter reading has not yet met the guarantee. Check tolerances against the purchase specification and the cited edition of the standard. For a US distribution-transformer example, see <a href="https://www.law.cornell.edu/cfr/text/10/appendix-A_to_subpart_K_of_part_431">10 CFR Part 431, Subpart K, Appendix A, section 3</a>. Then <a href="/learn/volume-9/module-1/#partial-load">use the reported losses to estimate energy use at half load</a>.'),
       ul([
         'Routine means this serial number. Type means this design. Special means the contract asked for it.',
         '“Full tests” is not a list. Name the standard, the edition, and any special items.',
@@ -293,18 +294,21 @@ const COURSES = [
     h1: 'Module 1 — No-load and load loss',
     lead: 'No-load loss and load loss are different measurements, capitalised differently, and guaranteed separately. This module separates them before any money is attached.',
     body: [
-      p('Volume 9 is measurement, capitalisation, and the money in a loss figure. This module separates the two losses a guarantee is actually about. It does not set a capitalisation rate, and it does not call a loss “low” against a regulation you have not opened. Rates and regulatory bands are purchaser’s rules. They are not constants of the transformer.'),
+      p('Volume 9 is measurement, capitalisation, and the money in a loss figure. This module separates the two losses a guarantee is actually about. It does not set a capitalisation rate, and it does not call a loss “low” against a regulation you have not opened. The purchaser specifies the bid evaluation rates. Regulatory efficiency requirements depend on the jurisdiction and transformer class.'),
       h2('Two losses, two tests'),
-      p('No-load loss is measured with the secondary open, at rated voltage and rated frequency. It is mostly core loss: hysteresis and eddy loss in the steel, plus a smaller share elsewhere. It is present whenever the unit is energised, whether or not it carries load. Load loss is measured with one winding shorted, at rated current, and it is corrected to a reference temperature because winding resistance changes with temperature. It is mostly the resistive loss in the windings, plus stray loss from leakage flux in the tank, clamps, and the windings themselves. A total loss figure that is not split cannot be capitalised sensibly, because the two losses are bought at different rates and they occur for different hours.'),
+      p('In the no-load test of a two-winding transformer, energise one winding at its rated voltage for the selected tap and at rated frequency. Leave the other winding open. Either winding can be the energised winding. It is mostly core loss: hysteresis and eddy loss in the steel, plus a smaller share elsewhere. It is present whenever the unit is energised, whether or not it carries load. Load loss is measured with one winding shorted, at rated current, and it is corrected to a reference temperature because winding resistance changes with temperature. It is mostly the resistive loss in the windings, plus stray loss from leakage flux in the tank, clamps, and the windings themselves. A total loss figure that is not split cannot be capitalised sensibly, because the two losses are bought at different rates and they occur for different hours.'),
       p('Impedance is measured in the same short-circuit setup as load loss, and it is a guaranteed value of its own. It is not a loss. A unit can meet a loss guarantee and miss an impedance guarantee, or the reverse. The tolerance that applies is the tolerance in the edition the contract names, or a tighter band the contract wrote. This module does not print a percent and call it universal.'),
       h2('Capitalisation is arithmetic the buyer declares'),
-      p('A capitalisation rate turns a kilowatt of loss into a present cost so two offers can be compared. The no-load rate and the load rate are different because a core loss runs all the hours the unit is energised, and a load loss runs with the square of the loading. If the enquiry does not state the rates, the offers cannot be ranked on lifetime cost. They can still be ranked on the guaranteed kilowatts and on price. Inventing a rate after the bids are in is not a evaluation. It is a new enquiry.'),
+      p('A capitalisation rate turns a kilowatt of loss into a present cost so two offers can be compared. The no-load rate and the load rate are different because no-load loss accrues throughout the energised hours, while load loss, at fixed winding temperature and rated frequency with sinusoidal current, varies approximately with the square of the per-unit current. If the enquiry does not state the rates, the offers cannot be ranked on lifetime cost. They can still be ranked on the guaranteed kilowatts and on price. Inventing a rate after the bids are in is not an evaluation. It is a new enquiry.'),
       ul([
         'No-load loss: open circuit, rated voltage, rated frequency. It runs whenever the unit is energised.',
         'Load loss: short circuit, rated current, corrected to the reference temperature. It follows the load.',
         'Impedance is not a loss. Keep its guarantee and its tolerance separate.',
         'Capitalisation rates come from the buyer. They are not a property of the steel or the copper.'
       ]),
+      h2('<strong id="partial-load">Worked example: transformer losses at half load</strong>'),
+      p('A two-winding transformer has 0.80 kW of no-load loss and 5.0 kW of load loss at rated current. At half rated current, estimated load loss is 5.0 × 0.5² = 1.25 kW. Add the no-load loss once: 0.80 + 1.25 = 2.05 kW. Eight hours at this operating point gives 2.05 × 8 = 16.4 kWh of loss.'),
+      p('This estimate assumes rated voltage and frequency, sinusoidal current and a constant winding temperature. For a varying load, calculate the loss for each interval and add the kilowatt-hours. See the <a href="https://www.energy.gov/sites/default/files/2024-04/dt_ecs_fr.pdf">US Department of Energy distribution-transformer final rule</a> for the loading-squared relationship. To check the temperature basis of the input data, see <a href="/learn/volume-3/module-1/#winding-temperature">how to read winding resistance in a factory test report</a>.'),
       p('Worked capitalisation and the tender comparison stay on the paid plan.')
     ].join('')
   },
@@ -627,6 +631,7 @@ function pageHtml(course, header, footer) {
     course.body +
     (course.id === 'design' ? DESIGN_CONTINUE : '') +
     '<h2>Upgrade</h2>\n' +
+    '<p><strong>Already paid?</strong> Open the personal access link from your purchase email on this device, or <a href="/learn.html#access-help">get a new access link</a>. You do not pay twice.</p>\n' +
     '<p>Module 1 is free. The rest of this course is the Learning plan, $199, a one-time payment for 12 months of access, with no auto-renewal. This page does not offer a class or a call.</p>\n' +
     '<p><a class="btn btn-amber" href="' + CHECKOUT + '" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Upgrade to Learning — $199</a></p>\n' +
     volumeLessons +
@@ -673,7 +678,7 @@ function stampDates(courses) {
     const rel = course.volume === null
       ? 'learn/design/module-1/index.html'
       : 'learn/volume-' + course.volume + '/module-1/index.html';
-    doc.pages[rel] = '2026-10-31';
+    if (!doc.pages[rel]) doc.pages[rel] = '2026-10-31';
   });
   fs.writeFileSync(file, JSON.stringify(doc, null, 2) + '\n');
 }

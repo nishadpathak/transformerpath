@@ -174,6 +174,7 @@ function main() {
   const lead = page('lead-times/index.html');
   const capacity = page('factory-capacity/index.html');
   const events = page('events.html');
+  const speakers = page('speakers/index.html');
   const learn = page('learn.html');
   const calc = page('calculator.html');
   const directory = page('directory.html');
@@ -220,7 +221,7 @@ function main() {
   })));
   full.push(section('Tenders', [fullBullet(tenders), fullBullet(tenderCountries)].filter(Boolean)));
   full.push(section('Lead times and factory capacity', [fullBullet(lead), fullBullet(capacity)].filter(Boolean)));
-  full.push(section('Events', [fullBullet(events)].filter(Boolean)));
+  full.push(section('Events', [fullBullet(events), fullBullet(speakers, 'Event speakers')].filter(Boolean)));
   full.push(section('Guides', guides().map(function (p) { return fullBullet(p, p.title); })));
   full.push(section('Knowledge: transformer questions answered', [fullBullet(page('knowledge.html'), 'Knowledge library')].concat(knowledgeArticles().map(function (p) {
     return fullBullet(p, p.title);

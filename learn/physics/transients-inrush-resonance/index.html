@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transients: inrush and resonance — free animated physics lesson | TransformerPath Learn</title>
+<meta name="description" content="Switching a transformer is a flux-accounting problem: core flux cannot change instantly, so energising at the wrong point on the voltage wave, especially w">
+<link rel="canonical" href="https://transformerpath.com/learn/physics/transients-inrush-resonance/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="Transients: inrush and resonance — free animated physics lesson"><meta property="og:description" content="Switching a transformer is a flux-accounting problem: core flux cannot change instantly, so energising at the wrong point on the voltage wave, especially w"><meta property="og:url" content="https://transformerpath.com/learn/physics/transients-inrush-resonance/"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=16"><link rel="stylesheet" href="/tp-nav.css?v=16">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>
+.ph-wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+.ph-eyebrow{color:var(--accent);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}
+.ph-wrap h1{color:var(--ink);font-size:2rem;line-height:1.2}
+.ph-lead{font-size:1.08rem;line-height:1.65;color:var(--ink)}
+.ph-wrap p,.ph-wrap li{line-height:1.65}
+.ph-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.ph-eq{font-size:1.15rem;font-weight:700;text-align:center;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ph-grid .ph-card{margin:0}
+.ph-anim{background:#0d1b2e;border-radius:14px;padding:14px;margin:16px 0;color:#fff}
+.ph-anim svg{width:100%;height:auto;display:block}
+.ph-anim figcaption{line-height:1.55;margin-top:8px;color:#dbe7f5}
+.ph-btn{min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--accent);background:none;color:var(--accent);font-weight:800;cursor:pointer;margin-top:10px}
+.ph-q{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:10px 0}
+.ph-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0}
+.ph-free{display:inline-block;background:var(--accent);color:#0d1b2e;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.82rem}
+@keyframes phdash{to{stroke-dashoffset:-64}}
+@keyframes phpulse{0%,100%{opacity:.25;transform:scale(.82)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes phrise{0%{transform:translateY(46px);opacity:0}35%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+@keyframes phsway{0%,100%{transform:translateX(-16px)}50%{transform:translateX(16px)}}
+@keyframes phgrow{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes phspin{to{transform:rotate(360deg)}}
+@keyframes phpush{0%,100%{transform:translateX(0)}50%{transform:translateX(30px)}}
+.anim-dash{stroke-dasharray:9 7;animation:phdash 1.6s linear infinite}
+.anim-pulse{transform-origin:center;transform-box:fill-box;animation:phpulse 1.8s ease-in-out infinite}
+.anim-rise{animation:phrise 2.6s ease-in-out infinite}
+.anim-sway{animation:phsway 2.2s ease-in-out infinite}
+.anim-grow{transform-origin:bottom;transform-box:fill-box;animation:phgrow 2.4s ease-in-out infinite}
+.anim-spin{transform-origin:center;transform-box:fill-box;animation:phspin 7s linear infinite}
+.anim-push{animation:phpush 1.8s ease-in-out infinite}
+.ph-anim.paused *{animation-play-state:paused !important}
+@media(prefers-reduced-motion:reduce){.ph-anim *{animation:none !important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Transients: inrush and resonance \u2014 free animated physics lesson", "description": "Switching a transformer is a flux-accounting problem: core flux cannot change instantly, so energising at the wrong point on the voltage wave, especially w", "url": "https://transformerpath.com/learn/physics/transients-inrush-resonance/", "author": {"@type": "Organization", "name": "TransformerPath"}, "publisher": {"@type": "Organization", "name": "TransformerPath"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does energising cause inrush?", "acceptedAnswer": {"@type": "Answer", "text": "Flux is the time integral of voltage."}}, {"@type": "Question", "name": "What sets inrush severity?", "acceptedAnswer": {"@type": "Answer", "text": "Switching angle, residual flux, core saturation curve and source impedance."}}]}</script>
+<script src="/consent.js" defer></script><script src="/analytics.js?v=9" defer></script></head>
+<body data-physics-lesson="transients-inrush-resonance">
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="container nav"><a href="/index.html" class="logo">Transformer<span class="accent">Path</span></a>
+<nav class="tpnav" aria-label="Primary"><a href="/learn.html">Learn</a><a href="/book/">Book</a><a href="/learn/physics/">Physics</a><a href="/tools.html">Engineering</a><a href="/pricing.html">Pricing</a></nav></div></header>
+<main id="main" class="ph-wrap">
+
+<p class="ph-eyebrow">Physics Foundations · Lesson 10 of 10</p>
+<h1>Transients: inrush and resonance</h1>
+<p><span class="ph-free">FREE · animated</span></p>
+<p class="ph-lead">Switching a transformer is a flux-accounting problem: core flux cannot change instantly, so energising at the wrong point on the voltage wave, especially with residual flux left from last switch-off, can demand nearly double normal flux. The core saturates, inductance collapses, and inrush current spikes to many times rated before decaying over cycles.</p>
+<figure class="ph-anim" data-ph-anim><svg viewBox="0 0 600 230" role="img" aria-label="transients animation"><path class="anim-dash" d="M40,110 Q110,10 180,110 T320,110 T460,110 T600,110" fill="none" stroke="#4da3ff" stroke-width="5" transform="scale(.92)"/><path class="anim-dash" d="M40,35 Q90,190 150,70 T300,105 T560,110" fill="none" stroke="#ff7b72" stroke-width="6" transform="scale(.92)"/><text x="60" y="40" fill="#fff">flux offset</text><text x="360" y="205" fill="#fff">inrush decays over cycles</text></svg><figcaption>Animation: transients: inrush and resonance — watch what moves, then read why. Motion is illustrative, not measured data; it pauses with the button and respects reduced-motion settings.</figcaption><button type="button" class="ph-btn" data-ph-pause aria-pressed="false">⏸ Pause animation</button></figure>
+<h2>The concept in four panels</h2>
+<div class="ph-grid">
+<div class="ph-card"><h3>1 · Idea</h3><p>Switching a transformer is a flux-accounting problem: core flux cannot change instantly, so energising at the wrong point on the voltage wave, especially with residual flux left from last switch-off, can demand nearly double normal flux.</p></div>
+<div class="ph-card"><h3>2 · Formula</h3><p class="ph-eq">Φ(t) = Φ<sub>residual</sub> + (1/N)∫v dt &nbsp;·&nbsp; f<sub>res</sub> = 1 / (2π√(L·C))</p><p>Resonance: winding inductance with stray capacitance sets natural frequencies excited by switching and lightning.</p></div>
+<div class="ph-card"><h3>3 · Number</h3><p>Illustrative: residual flux 0.8 per-unit plus a worst-case switching offset approaching 2 per-unit demand can ask for about 2.8 per-unit flux from a core designed near 1.0 — saturation is unavoidable that first cycle, and inrush of 5–10× rated current is a teaching-range expectation, decaying as resistance dissipates the offset.</p></div>
+<div class="ph-card"><h3>4 · Watch out</h3><p>What sets inrush severity? Switching angle, residual flux, core saturation curve and source impedance.</p></div>
+</div>
+<h2>Why does energising cause inrush?</h2>
+<p>Flux is the time integral of voltage. Close at voltage zero with residual flux in the same direction and the required flux swing stacks on top of the residue, driving the core deep into saturation each half-cycle. Magnetising inductance falls toward air-core value, so current is limited mainly by winding resistance and source impedance. Protection must ride through this without tripping — harmonic restraint exists because inrush is rich in second harmonic, unlike fault current.</p>
+<p class="ph-eq">Φ(t) = Φ<sub>residual</sub> + (1/N)∫v dt &nbsp;·&nbsp; f<sub>res</sub> = 1 / (2π√(L·C))</p>
+<p>Resonance: winding inductance with stray capacitance sets natural frequencies excited by switching and lightning.</p>
+<h2>Worked example (teaching values)</h2>
+<div class="ph-card"><p>Illustrative: residual flux 0.8 per-unit plus a worst-case switching offset approaching 2 per-unit demand can ask for about 2.8 per-unit flux from a core designed near 1.0 — saturation is unavoidable that first cycle, and inrush of 5–10× rated current is a teaching-range expectation, decaying as resistance dissipates the offset.</p></div>
+
+<h2>Check your understanding</h2>
+<details class="ph-q"><summary>What sets inrush severity?</summary><p>Switching angle, residual flux, core saturation curve and source impedance.</p></details><details class="ph-q"><summary>Why harmonic restraint in protection?</summary><p>Inrush carries strong second harmonic; internal faults generally do not.</p></details><details class="ph-q"><summary>What is winding resonance?</summary><p>Inductance and stray capacitance exchanging energy at a natural frequency, amplifying internal voltages.</p></details>
+<h2>Where this physics is used</h2>
+<p><a href="/learn/design/chapter-14/">Chapter 14: Inrush</a> · <a href="/learn/design/chapter-17/">Chapter 17: Protection</a> · <a href="/learn/design/chapter-23/">Chapter 23: Impulse & Stress Control</a></p>
+<p>Standards context (topics, not reproduced text): IEC 60076 series for power transformers, IEEE C57 series, and CIGRE working-group topics on losses, insulation, thermal behaviour and transients treat these mechanisms as design and test subjects.</p>
+<div class="ph-card"><h3>Keep going free, then go deeper</h3><p>All 10 physics lessons are free. The <a href="/book/">Design Curriculum book</a> turns this physics into design method across 26 chapters (Chapter 1 free; chapters 2–26 in the Learning plan, $199 for 12 months, no auto-renewal).</p></div>
+<nav class="ph-nav" aria-label="Physics lessons"><a href="/learn/physics/sound-vibration-magnetostriction/">← Sound, vibration and magnetostriction</a><a href="/book/">Next: Design Curriculum book →</a></nav>
+
+</main>
+<footer><div class="container"><p>© 2026 TransformerPath. Free physics lessons with labelled teaching values; standards are cited by topic, not reproduced. No PDH or accreditation claim. High-voltage work requires qualified teams and approved procedures.</p>
+<p><a href="/learn.html">Learn</a> · <a href="/book/">Design Curriculum book</a> · <a href="/pricing.html">Learning plan</a> · <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a></p></div></footer>
+<script src="/learn/physics/physics.js" defer></script>
+</body></html>

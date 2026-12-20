@@ -118,6 +118,14 @@ email.saveLead(row, {
   assert.strictEqual(gateCount('claim-profile.html'), 1);
   const gatePage = fs.readFileSync(path.join(root, 'checkout/index.html'), 'utf8');
   assert.ok(/<input type="email"[^>]*data-checkout-email[^>]*required|required[^>]*data-checkout-email/.test(gatePage));
+  assert.ok(/<input type="checkbox"[^>]*data-checkout-consent[^>]*required|required[^>]*data-checkout-consent/.test(gatePage), 'consent checkbox required');
+  assert.ok(gatePage.indexOf('checkout_email_captured') !== -1, 'email captured analytics event');
+  assert.ok(gatePage.indexOf('checkout_started') !== -1, 'checkout started analytics event');
+  assert.ok(gatePage.indexOf('consent: true') !== -1, 'consent sent to checkout-continue');
+  const continueFn = fs.readFileSync(path.join(root, 'functions/checkout-continue.js'), 'utf8');
+  assert.ok(continueFn.indexOf('insertLeadAnon') !== -1, 'server anon lead fallback');
+  assert.ok(continueFn.indexOf('SUPABASE_PUBLISHABLE_KEY') !== -1, 'publishable key env fallback');
+  assert.ok(continueFn.indexOf('consent_required') !== -1, 'explicit non-consent rejected');
   assert.ok(gatePage.indexOf('data-checkout-company') !== -1);
   assert.ok(gatePage.indexOf('name="company"') !== -1);
   assert.strictEqual(/data-checkout-company[^>]*required|required[^>]*data-checkout-company/.test(gatePage), false);

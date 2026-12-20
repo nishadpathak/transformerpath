@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics worked problems cheat sheet — Kirchhoff, resistance, internal resistance, line loss | TransformerPath</title>
+<meta name="description" content="Free printable worked-problems cheat sheet: Kirchhoff's laws, series/parallel resistance, internal resistance, cable resistance, power loss over distance and reflected impedance — original numbers, step-by-step working, tied to TransformerPath Physics Foundations.">
+<link rel="canonical" href="https://transformerpath.com/learn/physics/worked-problems/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="Physics worked problems cheat sheet — Kirchhoff to line loss"><meta property="og:description" content="Eight original worked problems with step-by-step working: Kirchhoff, resistance, internal resistance, cable loss, why we step voltage up, reflected impedance and efficiency. Free and printable."><meta property="og:url" content="https://transformerpath.com/learn/physics/worked-problems/"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=16"><link rel="stylesheet" href="/tp-nav.css?v=16">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>
+.wp-wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.wp-eyebrow{color:var(--accent);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}
+.wp-wrap h1{color:var(--ink);font-size:2rem;line-height:1.2}
+.wp-lead{font-size:1.08rem;line-height:1.65}
+.wp-free{display:inline-block;background:var(--accent);color:#0d1b2e;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.82rem}
+.wp-btn{min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--accent);background:none;color:var(--accent);font-weight:800;cursor:pointer;margin:8px 8px 8px 0}
+/* notebook / handwritten feel */
+.nb{background:#fdfaf0;color:#1d2b4f;border-radius:6px;padding:26px 26px 26px 58px;margin:20px 0;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.35);
+background-image:linear-gradient(#fdfaf0,#fdfaf0),repeating-linear-gradient(transparent,transparent 31px,#bcd3ee 32px);background-blend-mode:multiply}
+.nb:before{content:"";position:absolute;left:42px;top:0;bottom:0;width:2px;background:#f0a3a3}
+.nb h2,.nb h3{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#14306e;margin:.2em 0 .4em}
+.nb p,.nb li{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:1.02rem;line-height:32px;margin:0}
+.nb .eq{font-size:1.12rem;font-weight:700;text-align:center}
+.nb .ans{display:inline-block;border:2.5px solid #d43d2a;border-radius:50% 46% 52% 48%/58% 52% 48% 42%;padding:0 14px;color:#b3271a;font-weight:800;transform:rotate(-1.2deg)}
+.nb .note{color:#7a3b12}
+.nb .tag{font-family:inherit;font-size:.78rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#8a5a00}
+.wp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.wp-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+table.wp{width:100%;border-collapse:collapse;margin:12px 0}
+table.wp th,table.wp td{border:1px solid #b9c6de;padding:6px 10px;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;text-align:left}
+@media print{header,footer,.wp-btn,.wp-noprint{display:none!important}body{background:#fff}.nb{box-shadow:none;break-inside:avoid}.wp-wrap{padding:0}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Physics worked problems cheat sheet — Kirchhoff, resistance, internal resistance, line loss","description":"Eight original worked problems with step-by-step working, tied to free TransformerPath Physics Foundations lessons.","url":"https://transformerpath.com/learn/physics/worked-problems/","author":{"@type":"Organization","name":"TransformerPath"},"publisher":{"@type":"Organization","name":"TransformerPath"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does stepping voltage up reduce line loss so much?","acceptedAnswer":{"@type":"Answer","text":"For the same delivered power, current falls in proportion to voltage, and line loss is I squared R, so loss falls with the square of the voltage increase. Delivering 100 kW over a 4 ohm loop loses about 331 W at 11 kV in the simplified equivalent, versus an impossible 250 kW at 400 V."}},{"@type":"Question","name":"How do you find internal resistance from terminal voltage?","acceptedAnswer":{"@type":"Answer","text":"Internal resistance r equals EMF minus terminal voltage, divided by current. A 12.6 V source showing 11.4 V at 6 A has r = 1.2 / 6 = 0.20 ohm."}},{"@type":"Question","name":"What is reflected impedance in a transformer?","acceptedAnswer":{"@type":"Answer","text":"A secondary load appears on the primary multiplied by the square of the turns ratio. A 10 ohm load on a 415 V secondary of an 11 kV transformer reflects as about 7,026 ohm on the primary."}}]}</script>
+<script src="/consent.js" defer></script><script src="/analytics.js?v=9" defer></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="container nav"><a href="/index.html" class="logo">Transformer<span class="accent">Path</span></a>
+<nav class="tpnav" aria-label="Primary"><a href="/learn.html">Learn</a><a href="/book/">Book</a><a href="/learn/physics/">Physics</a><a href="/tools.html">Engineering</a><a href="/pricing.html">Pricing</a></nav></div></header>
+<main id="main" class="wp-wrap">
+<p class="wp-eyebrow">TransformerPath Learn · Physics Foundations</p>
+<h1>Worked problems cheat sheet: Kirchhoff to line loss</h1>
+<p class="wp-lead">Eight original problems, worked step by step like a notebook page — Kirchhoff's current and voltage laws, series and parallel resistance, internal resistance, cable resistance, power loss over distance (the reason transformers exist), reflected impedance and efficiency. Every number is a labelled teaching value; check each answer with the sanity line underneath.</p>
+<p><span class="wp-free">Free · printable</span> <button type="button" class="wp-btn" onclick="window.print()">🖨 Print this cheat sheet</button></p>
+
+<section class="nb" aria-label="Problem 1 Kirchhoff current law">
+<p class="tag">Problem 1 · Kirchhoff's current law (KCL)</p>
+<h2>Where does the current go?</h2>
+<p>A junction feeds two branches. 6.0 A flows in, 2.5 A leaves through branch A. Find branch B.</p>
+<p class="eq">ΣI in = ΣI out → 6.0 = 2.5 + I<sub>B</sub></p>
+<p class="eq">I<sub>B</sub> = 6.0 − 2.5 = <span class="ans">3.5 A</span></p>
+<p class="note">Sanity check: charge is not stored at a junction — what enters must leave. This is why CTs on parallel transformer feeders must sum to the incomer.</p>
+</section>
+
+<section class="nb" aria-label="Problem 2 Kirchhoff voltage law">
+<p class="tag">Problem 2 · Kirchhoff's voltage law (KVL)</p>
+<h2>The missing voltage drop</h2>
+<p>A 24 V loop has drops of 9 V and 6 V across two components, and 1.5 A flows. Find the third drop and its resistance.</p>
+<p class="eq">ΣV around loop = 0 → V<sub>3</sub> = 24 − 9 − 6 = 9 V</p>
+<p class="eq">R<sub>3</sub> = V/I = 9 / 1.5 = <span class="ans">6 Ω</span></p>
+<p class="note">Sanity check: drops add to the source. In a transformer, the same accounting splits applied voltage between winding resistance, leakage reactance and the induced EMF — see <a href="/learn/physics/leakage-flux-impedance/">leakage flux &amp; impedance</a>.</p>
+</section>
+
+<section class="nb" aria-label="Problem 3 series and parallel resistance">
+<p class="tag">Problem 3 · Series + parallel resistance</p>
+<h2>Two paths, one bottleneck</h2>
+<p>12 Ω and 6 Ω in parallel, in series with 5 Ω, across 36 V. Find total current and branch currents.</p>
+<p class="eq">R<sub>par</sub> = (12 × 6)/(12 + 6) = 4 Ω → R<sub>total</sub> = 4 + 5 = 9 Ω</p>
+<p class="eq">I = 36/9 = <span class="ans">4.0 A</span> · V<sub>par</sub> = 4 × 4 = 16 V</p>
+<p class="eq">I<sub>12Ω</sub> = 16/12 = 1.33 A · I<sub>6Ω</sub> = 16/6 = 2.67 A ✓ (sums to 4.0)</p>
+<p class="note">Sanity check: the smaller resistor takes the larger share — exactly how parallel transformers share load by impedance, not by nameplate.</p>
+</section>
+
+<section class="nb" aria-label="Problem 4 internal resistance">
+<p class="tag">Problem 4 · Internal resistance</p>
+<h2>Why the battery sags</h2>
+<p>A source has EMF 12.6 V. Under a 6.0 A load its terminals show 11.4 V. Find internal resistance r and the load resistance.</p>
+<p class="eq">r = (E − V)/I = (12.6 − 11.4)/6.0 = <span class="ans">0.20 Ω</span></p>
+<p class="eq">R<sub>load</sub> = V/I = 11.4/6.0 = 1.9 Ω · power lost inside = I²r = 7.2 W</p>
+<p class="note">Sanity check: theoretical short-circuit current E/r = 63 A — a calculation, never a test. A transformer's uk% is the same idea at scale: internal impedance limits fault current. See the <a href="/tools/power-transformer-formulas/">formula cheat sheet</a>.</p>
+</section>
+
+<section class="nb" aria-label="Problem 5 cable resistance">
+<p class="tag">Problem 5 · Resistance of a real cable</p>
+<h2>80 metres of copper</h2>
+<p>A feeder runs 80 m one-way in 25 mm² copper (ρ = 1.72×10<sup>−8</sup> Ω·m). Loop length 160 m. Find resistance, voltage drop and loss at 63 A.</p>
+<p class="eq">R = ρL/A = 1.72×10<sup>−8</sup> × 160 / 25×10<sup>−6</sup> = <span class="ans">0.11 Ω</span></p>
+<p class="eq">ΔV = IR = 63 × 0.11 ≈ 6.9 V · P<sub>loss</sub> = I²R ≈ 437 W</p>
+<p class="note">Sanity check: 437 W is a small heater running inside your cable route, all day. Temperature raises ρ, so hot copper loses more — the calculator applies temperature correction.</p>
+</section>
+
+<section class="nb" aria-label="Problem 6 power loss over distance">
+<p class="tag">Problem 6 · Power loss over distance ★ the big one</p>
+<h2>Why transformers exist</h2>
+<p>Deliver 100 kW over a line with 4 Ω loop resistance (simplified equivalent, unity power factor). Compare voltages.</p>
+<table class="wp"><tr><th>Voltage</th><th>Current I = P/V</th><th>Loss I²R</th></tr>
+<tr><td>400 V</td><td>250 A</td><td>250,000 W — impossible</td></tr>
+<tr><td>11 kV</td><td>9.09 A</td><td>≈ 331 W</td></tr>
+<tr><td>33 kV</td><td>3.03 A</td><td>≈ 37 W</td></tr></table>
+<p class="eq">Step voltage up ×27.5 → current ÷27.5 → loss ÷27.5² ≈ <span class="ans">÷756</span></p>
+<p class="note">Sanity check: loss follows I², so voltage is the lever. That one square law is the entire economic case for transmission transformers — start with <a href="/learn/physics/induction-faraday-lenz/">induction: Faraday &amp; Lenz</a>.</p>
+</section>
+
+<section class="nb" aria-label="Problem 7 reflected impedance">
+<p class="tag">Problem 7 · Reflected impedance</p>
+<h2>The load the primary sees</h2>
+<p>An 11,000/415 V transformer feeds a 10 Ω load. What resistance does the primary see?</p>
+<p class="eq">R′ = R × (N<sub>1</sub>/N<sub>2</sub>)² = 10 × (11,000/415)² = 10 × 702.6</p>
+<p class="eq">R′ ≈ <span class="ans">7,026 Ω</span></p>
+<p class="note">Sanity check: ratio squared, always. It is also why a secondary short circuit still draws limited primary current — uk% in disguise.</p>
+</section>
+
+<section class="nb" aria-label="Problem 8 efficiency">
+<p class="tag">Problem 8 · Losses &amp; efficiency</p>
+<h2>Half load is not half loss</h2>
+<p>500 kVA unit, P<sub>0</sub> = 1.2 kW, P<sub>k</sub> = 9.0 kW, running at 60% load, pf 0.95. Find total loss and efficiency.</p>
+<p class="eq">P<sub>loss</sub> = P<sub>0</sub> + x²P<sub>k</sub> = 1.2 + 0.36 × 9.0 = <span class="ans">4.44 kW</span></p>
+<p class="eq">P<sub>out</sub> = 500 × 0.6 × 0.95 = 285 kW · η = 285/289.44 ≈ 98.5%</p>
+<p class="note">Sanity check: core loss never sleeps while energised. Try your own numbers in the <a href="/tools/transformer-calculator/">transformer calculator</a>.</p>
+</section>
+
+<h2>How do these connect to the free physics lessons?</h2>
+<div class="wp-grid">
+<div class="wp-card"><h3>Fields &amp; induction</h3><p>Problems 6–7 rest on changing flux inducing voltage. <a href="/learn/physics/electric-magnetic-fields/">Lesson 1</a> · <a href="/learn/physics/induction-faraday-lenz/">Lesson 2</a></p></div>
+<div class="wp-card"><h3>Impedance &amp; losses</h3><p>Problems 4, 5 and 8 are internal impedance and I²R in different clothes. <a href="/learn/physics/leakage-flux-impedance/">Lesson 5</a> · <a href="/learn/physics/hysteresis-eddy-losses/">Lesson 4</a></p></div>
+<div class="wp-card"><h3>All 10 lessons</h3><p>Animated, free, with quizzes. <a href="/learn/physics/">Physics Foundations hub</a> · <a href="/tools/power-transformer-formulas/">17-formula cheat sheet</a></p></div>
+</div>
+<p class="wp-noprint"><a href="/learn/physics/">← Back to Physics Foundations</a> · <a href="/book/">Design Curriculum book</a> · <a href="/tools/transformer-calculator/">Calculator</a></p>
+</main>
+<footer><div class="container"><p>© 2026 TransformerPath. Original teaching problems with labelled values; simplified equivalents are stated where used. No PDH or accreditation claim. High-voltage work requires qualified teams and approved procedures.</p>
+<p><a href="/learn.html">Learn</a> · <a href="/learn/physics/">Physics</a> · <a href="/pricing.html">Learning plan</a> · <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a></p></div></footer>
+</body></html>

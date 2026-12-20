@@ -3832,7 +3832,7 @@
         <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -6069,7 +6069,7 @@ Showing 146 upcoming events. 110 upcoming confirmed · 37 projected · 45 countr
         <a class="btn btn-outline btn-sm" data-aff="calendar" data-ev="IEEE PES General Meeting 2029" href="/events/ics/ieee-pes-general-meeting-2029.ics" download="ieee-pes-general-meeting-2029.ics">📅 Add</a>
       </div>
     </div>
-<h2 class="event-group">Webinars</h2>
+<h2 class="event-group" id="webinars">Webinars</h2>
 <div class="intel-item event-card" data-start="2027-02-09" data-end="2027-02-10" data-event-kind="webinar">
       <h3>Asset Maintenance Strategies: Turning Test Data and Online Monitoring into Condition-Based Maintenance<span class="tp-prov"><button type="button" class="tp-prov-tick" title="Sourced — not a product certification · Source: organiser site · checked 13 Nov 2026" aria-expanded="false" aria-describedby="tp-prov-106"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" role="img" aria-label="Sourced — not a product certification" focusable="false"><path fill="currentColor" d="M6.17 11.83 2.7 8.36l1.06-1.06 2.41 2.41 5.07-5.07 1.06 1.06z"/></svg></button><span class="tp-prov-pop" role="tooltip" id="tp-prov-106">Sourced — not a product certification · Source: <a href="https://www.dynamicratings.com/resource-library/webinars/" target="_blank" rel="noopener">organiser site</a> · checked 13 Nov 2026</span></span></h3>
       <div class="dates">9 Feb 2027 → 10 Feb 2027</div>
@@ -6341,8 +6341,8 @@ function render() {
   if (liveHeading) liveHeading.hidden = liveTrade.length === 0;
   const calendarGrid = document.getElementById("grid");
   calendarGrid.innerHTML = cards.rows(upcomingTrade).map(rowCard).join("")
-    + (workshops.length ? '<h2 class="event-group">Workshops</h2>' + workshops.map(eventCard).join("") : '')
-    + (webinars.length ? '<h2 class="event-group">Webinars</h2>' + webinars.map(eventCard).join("") : '');
+    + (workshops.length ? '<h2 class="event-group" id="workshops">Workshops</h2>' + workshops.map(eventCard).join("") : '')
+    + (webinars.length ? '<h2 class="event-group" id="webinars">Webinars</h2>' + webinars.map(eventCard).join("") : '');
   calendarGrid.dataset.eventsRendered = "true";
   document.getElementById("count").textContent = `Showing ${live.length} live now · ${upcoming.length} upcoming`;
 }

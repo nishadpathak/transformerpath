@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Induction: Faraday and Lenz — free animated physics lesson | TransformerPath Learn</title>
+<meta name="description" content="Faraday&#x27;s law says a changing magnetic flux induces a voltage proportional to turns and to how fast the flux changes; Lenz&#x27;s law says the induced effect op">
+<link rel="canonical" href="https://transformerpath.com/learn/physics/induction-faraday-lenz/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="Induction: Faraday and Lenz — free animated physics lesson"><meta property="og:description" content="Faraday&#x27;s law says a changing magnetic flux induces a voltage proportional to turns and to how fast the flux changes; Lenz&#x27;s law says the induced effect op"><meta property="og:url" content="https://transformerpath.com/learn/physics/induction-faraday-lenz/"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=16"><link rel="stylesheet" href="/tp-nav.css?v=16">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>
+.ph-wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+.ph-eyebrow{color:var(--accent);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}
+.ph-wrap h1{color:var(--ink);font-size:2rem;line-height:1.2}
+.ph-lead{font-size:1.08rem;line-height:1.65;color:var(--ink)}
+.ph-wrap p,.ph-wrap li{line-height:1.65}
+.ph-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.ph-eq{font-size:1.15rem;font-weight:700;text-align:center;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ph-grid .ph-card{margin:0}
+.ph-anim{background:#0d1b2e;border-radius:14px;padding:14px;margin:16px 0;color:#fff}
+.ph-anim svg{width:100%;height:auto;display:block}
+.ph-anim figcaption{line-height:1.55;margin-top:8px;color:#dbe7f5}
+.ph-btn{min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--accent);background:none;color:var(--accent);font-weight:800;cursor:pointer;margin-top:10px}
+.ph-q{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:10px 0}
+.ph-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0}
+.ph-free{display:inline-block;background:var(--accent);color:#0d1b2e;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.82rem}
+@keyframes phdash{to{stroke-dashoffset:-64}}
+@keyframes phpulse{0%,100%{opacity:.25;transform:scale(.82)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes phrise{0%{transform:translateY(46px);opacity:0}35%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+@keyframes phsway{0%,100%{transform:translateX(-16px)}50%{transform:translateX(16px)}}
+@keyframes phgrow{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes phspin{to{transform:rotate(360deg)}}
+@keyframes phpush{0%,100%{transform:translateX(0)}50%{transform:translateX(30px)}}
+.anim-dash{stroke-dasharray:9 7;animation:phdash 1.6s linear infinite}
+.anim-pulse{transform-origin:center;transform-box:fill-box;animation:phpulse 1.8s ease-in-out infinite}
+.anim-rise{animation:phrise 2.6s ease-in-out infinite}
+.anim-sway{animation:phsway 2.2s ease-in-out infinite}
+.anim-grow{transform-origin:bottom;transform-box:fill-box;animation:phgrow 2.4s ease-in-out infinite}
+.anim-spin{transform-origin:center;transform-box:fill-box;animation:phspin 7s linear infinite}
+.anim-push{animation:phpush 1.8s ease-in-out infinite}
+.ph-anim.paused *{animation-play-state:paused !important}
+@media(prefers-reduced-motion:reduce){.ph-anim *{animation:none !important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Induction: Faraday and Lenz \u2014 free animated physics lesson", "description": "Faraday's law says a changing magnetic flux induces a voltage proportional to turns and to how fast the flux changes; Lenz's law says the induced effect op", "url": "https://transformerpath.com/learn/physics/induction-faraday-lenz/", "author": {"@type": "Organization", "name": "TransformerPath"}, "publisher": {"@type": "Organization", "name": "TransformerPath"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does changing flux make voltage?", "acceptedAnswer": {"@type": "Answer", "text": "Voltage appears only while flux changes."}}, {"@type": "Question", "name": "Why can't a transformer work on steady DC?", "acceptedAnswer": {"@type": "Answer", "text": "Flux stops changing, so d\u03a6/dt = 0 and no voltage is induced; the winding then looks like a near short-circuit."}}]}</script>
+<script src="/consent.js" defer></script><script src="/analytics.js?v=9" defer></script></head>
+<body data-physics-lesson="induction-faraday-lenz">
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="container nav"><a href="/index.html" class="logo">Transformer<span class="accent">Path</span></a>
+<nav class="tpnav" aria-label="Primary"><a href="/learn.html">Learn</a><a href="/book/">Book</a><a href="/learn/physics/">Physics</a><a href="/tools.html">Engineering</a><a href="/pricing.html">Pricing</a></nav></div></header>
+<main id="main" class="ph-wrap">
+
+<p class="ph-eyebrow">Physics Foundations · Lesson 2 of 10</p>
+<h1>Induction: Faraday and Lenz</h1>
+<p><span class="ph-free">FREE · animated</span></p>
+<p class="ph-lead">Faraday's law says a changing magnetic flux induces a voltage proportional to turns and to how fast the flux changes; Lenz's law says the induced effect opposes the change that made it. Together they explain transformer voltage ratio, why DC cannot transform, and why load current calls forth more primary current automatically.</p>
+<figure class="ph-anim" data-ph-anim><svg viewBox="0 0 600 230" role="img" aria-label="induction animation"><rect x="230" y="35" width="140" height="150" rx="14" fill="none" stroke="#f5a623" stroke-width="10"/><g stroke="#4da3ff" stroke-width="7" fill="none"><path d="M205,55 q28,11 0,22"/><path d="M205,77 q28,11 0,22"/><path d="M205,99 q28,11 0,22"/><path d="M205,121 q28,11 0,22"/><path d="M205,143 q28,11 0,22"/><path d="M205,165 q28,11 0,22"/></g><g stroke="#7ee787" stroke-width="7" fill="none"><path d="M375,55 q28,11 0,22"/><path d="M375,77 q28,11 0,22"/><path d="M375,99 q28,11 0,22"/><path d="M375,121 q28,11 0,22"/><path d="M375,143 q28,11 0,22"/><path d="M375,165 q28,11 0,22"/></g><path class="anim-dash" d="M300,45 a65,65 0 1,1 -1,0" fill="none" stroke="#f5a623" stroke-width="6"/><rect class="anim-grow" x="455" y="55" width="34" height="110" fill="#7ee787"/><text x="420" y="40" fill="#fff">induced V</text></svg><figcaption>Animation: induction: faraday and lenz — watch what moves, then read why. Motion is illustrative, not measured data; it pauses with the button and respects reduced-motion settings.</figcaption><button type="button" class="ph-btn" data-ph-pause aria-pressed="false">⏸ Pause animation</button></figure>
+<h2>The concept in four panels</h2>
+<div class="ph-grid">
+<div class="ph-card"><h3>1 · Idea</h3><p>Faraday's law says a changing magnetic flux induces a voltage proportional to turns and to how fast the flux changes; Lenz's law says the induced effect opposes the change that made it.</p></div>
+<div class="ph-card"><h3>2 · Formula</h3><p class="ph-eq">e = −N · dΦ/dt &nbsp;·&nbsp; E<sub>turn</sub> = 4.44 · f · Φ<sub>max</sub></p><p>The 4.44 is 2π/√2, from differentiating a sine wave and converting peak to RMS.</p></div>
+<div class="ph-card"><h3>3 · Number</h3><p>Illustrative: at 50 Hz with peak flux 0.015 Wb, volts per turn = 4.44 × 50 × 0.015 ≈ 3.33 V/turn. A 1,000-turn winding therefore develops about 3.33 kV. Halve the frequency at the same voltage and the required flux doubles — the core would saturate, which is why frequency is a nameplate limit, not a suggestion.</p></div>
+<div class="ph-card"><h3>4 · Watch out</h3><p>Why can't a transformer work on steady DC? Flux stops changing, so dΦ/dt = 0 and no voltage is induced; the winding then looks like a near short-circuit.</p></div>
+</div>
+<h2>Why does changing flux make voltage?</h2>
+<p>Voltage appears only while flux changes. A steady DC flux induces nothing after the first instant, which is why transformers need AC. Lenz's law is energy conservation in disguise: when the secondary delivers power, its current creates flux opposing the core flux, so the primary draws extra current to restore it. The core flux stays almost constant from no-load to full load — the currents do the adjusting.</p>
+<p class="ph-eq">e = −N · dΦ/dt &nbsp;·&nbsp; E<sub>turn</sub> = 4.44 · f · Φ<sub>max</sub></p>
+<p>The 4.44 is 2π/√2, from differentiating a sine wave and converting peak to RMS.</p>
+<h2>Worked example (teaching values)</h2>
+<div class="ph-card"><p>Illustrative: at 50 Hz with peak flux 0.015 Wb, volts per turn = 4.44 × 50 × 0.015 ≈ 3.33 V/turn. A 1,000-turn winding therefore develops about 3.33 kV. Halve the frequency at the same voltage and the required flux doubles — the core would saturate, which is why frequency is a nameplate limit, not a suggestion.</p></div>
+<h2>Three more induction panels</h2><div class="ph-grid"><div class="ph-card"><h3>Motional emf</h3><p>A conductor moving through a magnetic field cuts flux and generates emf: <b>e = B·l·v</b>. Illustrative: B = 1 T, length 0.5 m, speed 10 m/s gives 5 V. Generators and eddy currents are both this panel at work.</p></div><div class="ph-card"><h3>Self-inductance</h3><p>A coil resists its own current changing: <b>e = −L·di/dt</b>. Illustrative: L = 0.1 H with current changing at 100 A/s induces 10 V opposing the change — why switching inductive circuits sparks.</p></div><div class="ph-card"><h3>AC generator</h3><p>A rotating coil in a field links flux Φ = Φmax·cos(ωt), so emf is sinusoidal: <b>e = N·ω·Φmax·sin(ωt)</b>. The grid waveform, and the transformer flux that follows it, start here.</p></div></div>
+<h2>Check your understanding</h2>
+<details class="ph-q"><summary>Why can't a transformer work on steady DC?</summary><p>Flux stops changing, so dΦ/dt = 0 and no voltage is induced; the winding then looks like a near short-circuit.</p></details><details class="ph-q"><summary>What does Lenz's law guarantee?</summary><p>The induced current opposes the flux change — energy is conserved, never created.</p></details><details class="ph-q"><summary>Volts/turn at 60 Hz, Φ = 0.01 Wb?</summary><p>4.44 × 60 × 0.01 ≈ 2.66 V/turn.</p></details>
+<h2>Where this physics is used</h2>
+<p><a href="/learn/design/module-1/">Chapter 1: Fundamentals</a> · <a href="/learn/design/chapter-3/">Chapter 3: Core Design</a> · <a href="/calculator.html">Design calculator</a></p>
+<p>Standards context (topics, not reproduced text): IEC 60076 series for power transformers, IEEE C57 series, and CIGRE working-group topics on losses, insulation, thermal behaviour and transients treat these mechanisms as design and test subjects.</p>
+<div class="ph-card"><h3>Keep going free, then go deeper</h3><p>All 10 physics lessons are free. The <a href="/book/">Design Curriculum book</a> turns this physics into design method across 26 chapters (Chapter 1 free; chapters 2–26 in the Learning plan, $199 for 12 months, no auto-renewal).</p></div>
+<nav class="ph-nav" aria-label="Physics lessons"><a href="/learn/physics/electric-magnetic-fields/">← Electric and magnetic fields</a><a href="/learn/physics/magnetic-circuits-reluctance/">Magnetic circuits and reluctance →</a></nav>
+
+</main>
+<footer><div class="container"><p>© 2026 TransformerPath. Free physics lessons with labelled teaching values; standards are cited by topic, not reproduced. No PDH or accreditation claim. High-voltage work requires qualified teams and approved procedures.</p>
+<p><a href="/learn.html">Learn</a> · <a href="/book/">Design Curriculum book</a> · <a href="/pricing.html">Learning plan</a> · <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a></p></div></footer>
+<script src="/learn/physics/physics.js" defer></script>
+</body></html>

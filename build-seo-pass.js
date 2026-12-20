@@ -57,6 +57,7 @@ function plantAnchors(source) {
  * share buttons on guides/intel/tenders. Plain links only — no SDK,
  * no embed, no tracking script. Idempotent: re-running replaces the
  * share block and never duplicates head/footer links. */
+const TP_X = 'https://x.com/transformerpath';
 const TP_FACEBOOK = 'https://www.facebook.com/profile.php?id=61597597895899';
 const TP_INSTAGRAM = 'https://www.instagram.com/transformer.path/';
 const TP_RSS = 'https://transformerpath.com/intel-feed.xml';
@@ -90,6 +91,9 @@ function ensureHeadReach(source, item) {
 function ensureFooterSocial(source) {
   let out = String(source);
   const links = [];
+  if (!/tp-x-follow/.test(out)) {
+    links.push('<a class="tp-li-btn tp-x-follow" href="' + TP_X + '" target="_blank" rel="noopener" aria-label="TransformerPath on X">Follow us on X</a>');
+  }
   if (out.indexOf(TP_FACEBOOK) === -1) {
     links.push('<a class="tp-li-btn tp-fb-follow" href="' + TP_FACEBOOK + '" target="_blank" rel="noopener" aria-label="TransformerPath on Facebook">Follow us on Facebook</a>');
   }
@@ -101,6 +105,8 @@ function ensureFooterSocial(source) {
   }
   if (!links.length || !/<\/footer>/i.test(out)) return out;
   const block = links.join('');
+  const liFollow = /(<a\b[^>]*\btp-li-follow\b[^>]*>[\s\S]*?<\/a>)/i;
+  if (liFollow.test(out)) return out.replace(liFollow, '$1' + block);
   const xFollow = /(<a\b[^>]*\btp-x-follow\b[^>]*>[\s\S]*?<\/a>)/i;
   if (xFollow.test(out)) return out.replace(xFollow, '$1' + block);
   if (/<div class="copyright">/.test(out)) return out.replace('<div class="copyright">', block + '<div class="copyright">');
