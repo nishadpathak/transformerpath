@@ -9,6 +9,7 @@ const assert = require('assert');
 const root = path.join(__dirname, '..');
 const read = function (p) { return fs.readFileSync(path.join(root, p), 'utf8'); };
 const FB = 'https://www.facebook.com/profile.php?id=61597597895899';
+const X = 'https://x.com/transformerpath';
 const IG = 'https://www.instagram.com/transformer.path/';
 
 const footer = read('_partials/footer.html');
@@ -17,10 +18,12 @@ assert.ok(footer.indexOf('href="' + IG + '"') !== -1, 'footer Instagram link');
 assert.ok(footer.indexOf('href="/intel-feed.xml"') !== -1, 'footer RSS link');
 assert.ok(footer.indexOf('href="https://x.com/transformerpath"') !== -1, 'footer X link kept');
 
-const schema = read('lib/seo-schema.js');
-assert.ok(schema.indexOf(FB) !== -1 && schema.indexOf(IG) !== -1, 'Organization sameAs FB/IG');
-
 const pass = read('build-seo-pass.js');
+const schema = read('lib/seo-schema.js');
+assert.ok(schema.indexOf(FB) !== -1 && schema.indexOf(IG) !== -1 && schema.indexOf(X) !== -1, 'Organization sameAs FB/IG/X');
+assert.ok(pass.indexOf('TP_X') !== -1 && pass.indexOf('tp-x-follow') !== -1, 'build stamps footer X');
+['index.html','about.html','contact.html','ecosystem.html','_partials/footer.html','_partials/header.html'].forEach(function(f){ const c=read(f); assert.ok(!/nishadpathak|instagram\.com\/nishad|facebook\.com\/nishad/i.test(c), 'no personal handle in '+f); });
+
 ['ensureHeadReach', 'ensureFooterSocial', 'stampShare', 'twitter:card',
  'twitter:site', 'application/rss+xml', 'facebook.com/sharer',
  'linkedin.com/sharing/share-offsite', 'x.com/intent/post',
