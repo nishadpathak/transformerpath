@@ -9,7 +9,7 @@ const cards = posts.map(p => `<article class="card" id="${esc(p.id)}">
 <p class="meta"><span class="badge">${esc(p.format)}</span> <span class="badge ${p.status}">${p.status === 'scheduled' ? 'Scheduled · ' + esc(p.date) : 'Published · ' + esc(p.date)}</span></p>
 <h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
 <p><a class="cta" href="${esc(p.site_url)}">${esc(p.site_label)} on TransformerPath</a></p>
-<p class="meta">Follow: ${p.instagram_url ? `<a href="${esc(p.instagram_url)}" rel="noopener">Instagram Reel @transformer.path</a> · ` : ''}<a href="${esc(p.facebook_url)}" rel="noopener">Facebook Page</a> · <a href="${esc(p.x_url)}" rel="noopener">X @Transformerpath</a></p>
+<p class="meta">${[['facebook_url','Facebook'],['x_url','X @Transformerpath'],['instagram_url','Instagram @transformer.path'],['linkedin_url','LinkedIn'],['quora_url','Quora']].filter(([k])=>p[k]).map(([k,label])=>`<a href="${esc(p[k])}" rel="noopener">${label}${p.status==='scheduled'?' (scheduled)':''}</a>`).join(' · ')}</p>
 </article>`).join('\n');
 const itemList = {
   '@context': 'https://schema.org', '@type': 'ItemList',
@@ -24,11 +24,11 @@ const itemList = {
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Social content hub: every TransformerPath post, reflected on the website | TransformerPath</title>
-<meta name="description" content="Every TransformerPath Facebook, X, Instagram and LinkedIn post reflected on the website: One Frame explainers, Reels, carousels, Intel headlines, physics questions and pain-point answers, each linked to its full guide or tool.">
+<meta name="description" content="Every TransformerPath Facebook, X, Instagram, LinkedIn and Quora post reflected on the website: One Frame explainers, Reels, carousels, Intel headlines, physics questions and pain-point answers, each linked to its full guide or tool.">
 <link rel="canonical" href="https://transformerpath.com/social/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath">
 <meta property="og:title" content="TransformerPath social content hub">
-<meta property="og:description" content="Every Facebook, X, Instagram and LinkedIn post, reflected on the website with its full guide or tool.">
+<meta property="og:description" content="Every Facebook, X, Instagram, LinkedIn and Quora post, reflected on the website with its full guide or tool.">
 <meta property="og:url" content="https://transformerpath.com/social/">
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
 <meta name="robots" content="index,follow">
@@ -39,8 +39,10 @@ const html = `<!DOCTYPE html>
 </head><body><a class="skip-link" href="#main">Skip to content</a><main class="wrap" id="main">
 <p><a href="/ecosystem.html">← Ecosystem hub</a></p>
 <h1>Social content hub</h1>
-<p><strong>Every TransformerPath Facebook, X, Instagram and LinkedIn post is reflected here on the website</strong> — One Frame explainers, Reels, carousels, Intel headlines, physics questions, speaker spotlights and pain-point answers — so the full guide, calculator or board behind each post stays searchable and citable. Published posts are labelled with their date; scheduled posts are labelled with their date and time (UTC+4) and are not claimed published. TransformerPath is a directory and intelligence platform, not a transformer factory or buyer.</p>
-<p>Follow the brand accounts: <a href="https://www.facebook.com/profile.php?id=61597597895899" rel="noopener">Facebook Page</a> · <a href="https://x.com/Transformerpath" rel="noopener">X @Transformerpath</a> · <a href="https://www.instagram.com/transformer.path/" rel="noopener">Instagram @transformer.path</a> · <a href="https://www.linkedin.com/company/transformerpath/" rel="noopener">LinkedIn TransformerPath</a></p>
+<p><strong>Every TransformerPath Facebook, X, Instagram, LinkedIn and Quora post is reflected here on the website</strong> — One Frame explainers, Reels, carousels, Intel headlines, physics questions, speaker spotlights and pain-point answers — so the full guide, calculator or board behind each post stays searchable and citable. Published posts are labelled with their date; scheduled posts are labelled with their date and time (UTC+4) and are not claimed published. TransformerPath is a directory and intelligence platform, not a transformer factory or buyer.</p>
+<p>Follow the brand accounts: <a href="https://www.facebook.com/profile.php?id=61597597895899" rel="noopener">Facebook Page</a> · <a href="https://x.com/Transformerpath" rel="noopener">X @Transformerpath</a> · <a href="https://www.instagram.com/transformer.path/" rel="noopener">Instagram @transformer.path</a> · <a href="https://www.linkedin.com/company/transformerpath/" rel="noopener">LinkedIn TransformerPath</a> · <a href="https://www.quora.com/profile/TransformerPath" rel="noopener">Quora TransformerPath</a></p>
+<p>Same amber grid-path logo on navy on every channel. Census: 1,098 manufacturers in 95 countries. Links from social posts use <code>utm_source=facebook|x|instagram|linkedin|quora&amp;utm_medium=social&amp;utm_campaign=&lt;post-id&gt;</code>.</p>
+<section><h2>Channel matrix</h2><ul><li>Facebook: daily posts and 09:00 Reels (UTC+4).</li><li>X: mirror at the same time as Facebook.</li><li>Instagram: Reels at 09:00.</li><li>LinkedIn: daily Intel, Page only (held until Page admin is available; never a personal profile).</li><li>Quora: weekly pain-point answers, affiliation disclosed, link only when genuinely helpful.</li></ul></section>
 <h2>What has TransformerPath posted?</h2>
 <div class="grid">
 ${cards}

@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-20",
-  "note": "Every TransformerPath Facebook/X/Instagram post reflected here. Scheduled entries are labelled with date/time (UTC+4) and are not claimed published. Append new posts to posts[] and run node build-social-hub.js.",
+  "note": "Every TransformerPath Facebook/X/Instagram/LinkedIn/Quora post reflected here. Scheduled entries labelled date/time (UTC+4), not claimed published. Append posts[] and run node build-social-hub.js.",
   "posts": [
     {
       "id": "day1-claim",
@@ -186,7 +186,7 @@
     },
     {
       "id": "claim-carousel",
-      "title": "999 manufacturers. 92 countries. One verification system.",
+      "title": "1,098 manufacturers. 95 countries. One verification system.",
       "date": "2026-12-23 17:30 UTC+4",
       "status": "scheduled",
       "format": "Carousel",
@@ -393,6 +393,54 @@
       "facebook_post_id": null,
       "x_url": "https://x.com/Transformerpath",
       "instagram_url": "https://www.instagram.com/transformer.path/reel/DhKeL5NBtgj/",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "quora-sizing",
+      "title": "Quora: sizing a transformer for 50 consumers",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Answer",
+      "summary": "How to size a transformer from consumer load (kWh to kVA), with the calculator.",
+      "site_url": "/tools/transformer-calculator/",
+      "site_label": "Transformer calculator",
+      "quora_url": "https://www.quora.com/50-consumer-required-40kWh-electricity-what-will-be-the-rating-of-the-transformer-to-be-installed/answer/TransformerPath",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "quora-dyn11",
+      "title": "Quora: what Dyn11 means",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Answer",
+      "summary": "Vector group Dyn11 explained: delta HV, star LV with neutral, 30 degree shift.",
+      "site_url": "/guides/",
+      "site_label": "Guides",
+      "quora_url": "https://www.quora.com/What-is-the-meaning-of-DYN11-in-a-transformer/answer/TransformerPath",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "quora-dry-oil",
+      "title": "Quora: dry-type or oil-type?",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Answer",
+      "summary": "What decides dry-type vs oil-immersed: location, fire risk, rating and maintenance.",
+      "site_url": "/guides/",
+      "site_label": "Guides",
+      "quora_url": "https://www.quora.com/What-factor-decides-the-transformer-whether-it-is-dry-type-or-oil-type/answer/TransformerPath",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "quora-hum",
+      "title": "Quora: irregular transformer hum",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Answer",
+      "summary": "Irregular deep humming outside a house: normal magnetostriction vs warning signs.",
+      "site_url": "/learn/physics/",
+      "site_label": "Physics Foundations",
+      "quora_url": "https://www.quora.com/Is-it-dangerous-if-the-transformer-outside-my-house-is-making-irregular-deep-humming-noises/answer/TransformerPath",
       "thumbnail": "/brand/og-image.png"
     }
   ]
