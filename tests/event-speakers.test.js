@@ -35,3 +35,17 @@ const seo = fs.readFileSync('lib/event-seo.js', 'utf8');
 assert.ok(seo.includes('speakers:'), 'editionInput passes speakers');
 
 console.log('event-speakers PASS (' + withSpeakers + ' events, ' + total + ' speakers)');
+
+/* Profiles, LinkedIn, ecosystem, SEO/AEO surfaces. */
+assert.ok(build.includes('function speakerProfilePages'), 'speaker profiles generated');
+assert.ok(build.includes('Who is speaking at '), 'question-led event heading');
+assert.ok(build.includes('What will '), 'question-led profile heading');
+assert.ok(build.includes('linkedinHref'), 'verified LinkedIn rendering');
+assert.ok(build.includes('hello@transformerpath.com'), 'correction route on profiles');
+assert.ok(build.includes('ecosystem.html'), 'ecosystem link from profiles');
+list.forEach((ev) => {
+  (ev.speakers || []).forEach((s) => {
+    if (s.linkedin_url) assert.ok(/^https:\/\/([a-z]{2}\.|www\.)?linkedin\.com\/in\//.test(s.linkedin_url),
+      ev.id + ': LinkedIn URL shape for ' + s.name);
+  });
+});
