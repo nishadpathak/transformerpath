@@ -12,7 +12,7 @@ function check(label, pass, detail) {
 }
 
 console.log('=== INTEL EQUIPMENT SCOPE ===');
-check('four scopes', SCOPES.join(',') === 'transformer,switchgear-only,general-substation,unclear');
+check('five scopes', SCOPES.join(',') === 'transformer,component-only,switchgear-only,general-substation,unclear');
 
 const tx = classifyEquipmentScope({
   title: 'DEER awards oil-immersed distribution transformers to Eximprod',
@@ -92,6 +92,23 @@ const explicit = classifyEquipmentScope({
   equipment_scope: 'unclear'
 });
 check('explicit unclear on the item wins', explicit.equipment_scope === 'unclear' && explicit.scope_basis === 'explicit_on_item');
+
+const components = classifyEquipmentScope({
+  title: 'Supply of transformer bushings', snippet: 'For Class 1–4 power transformers.',
+  equipment_scope: 'component-only', transformer_scope_confirmed: true
+});
+check('explicit parts are never counted as complete transformer scope',
+  components.equipment_scope === 'component-only' && components.transformer_scope_confirmed === false);
+check('component badge stays distinct from uncertain or switchgear scope',
+  scopeBadgeText(components) === 'components only' && scopeGrade(components).grade === 'NOT_TRANSFORMER');
+check('explicit scoped prefix is not repeated', scopeHeadline('Transformer components, not complete transformers: example', 'component-only') === 'Transformer components, not complete transformers: example');
+const notices = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/intel-news.json'), 'utf8'));
+for (const word of ['E3966NTCSAMWP', 'pressboard bushing shields', 'HSP dry-type HV bushing plant']) {
+  const matches = notices.filter(row => row.title.includes(word));
+  check('single explicitly classified component record for ' + word,
+    matches.length === 1 && !classifyEquipmentScope(matches[0]).transformer_scope_confirmed &&
+    classifyEquipmentScope(matches[0]).equipment_scope === 'component-only');
+}
 
 const headline = scopeHeadline('LS Electric discloses a switchboard supply', 'switchgear-only');
 check('switchgear headline says it is not transformer work', headline.indexOf('Switchgear only: ') === 0, headline);

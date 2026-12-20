@@ -87,7 +87,7 @@ const STRATEGIC = [
   { name: 'RTE', country: 'France', blurb: 'Réseau de Transport d\'Électricité (RTE) — the French TSO, a major buyer of 400/225 kV power transformers for grid reinforcement and interconnection.' },
   { name: 'NESO / National Grid ET', country: 'United Kingdom', blurb: 'National Energy System Operator and National Grid Electricity Transmission — the GB TSO, procuring 400/275 kV power transformers and interconnector equipment.' },
   { name: 'TenneT', country: 'Netherlands', blurb: 'TenneT — the Dutch and German TSO, a leading buyer of 380 kV power transformers and offshore-grid converter equipment.' },
-  { name: 'Eskom / NTCSA', country: 'South Africa', blurb: 'Eskom and the National Transmission Company South Africa — the dominant South African utility and a buyer of 765/400 kV power transformers.' },
+  { name: 'Eskom / NTCSA', country: 'South Africa', blurb: 'Eskom Holdings is the parent group. Its wholly owned subsidiary, National Transmission Company South Africa (NTCSA), operates the transmission network and began trading as a separate company on 1 July 2024. Check each notice to identify the issuing entity, end user and procurement scope.', roleSource: 'https://www.ntcsa.co.za/wp-content/uploads/2024/12/Joint-DPE-ESKOM-NTCSA-Media-Statement-Department-of-Public-Enterprises-Eskom-and-the-National-Transmission-Company-South-Africa-announces-commencement-of-trade-by-.pdf', operatorSite: 'https://www.ntcsa.co.za/' },
   { name: 'IESO / Hydro One (Ontario)', country: 'Canada', blurb: 'The Independent Electricity System Operator (IESO) and Hydro One — the Ontario market operator and transmission utility, buyers of 500/230 kV power transformers.' },
   { name: 'KEPCO / KPX', country: 'South Korea', blurb: 'Korea Electric Power Corporation (KEPCO) and Korea Power Exchange — the Korean utility and market operator, procuring 765/345 kV power transformers.' },
   { name: 'KETRACO / Kenya Power', country: 'Kenya', blurb: 'Kenya Electricity Transmission Company (KETRACO) and Kenya Power — the Kenyan transmission developer and distributor, buyers of 400/220/66 kV transformers.' },
@@ -172,6 +172,7 @@ function buildUtility(u) {
     '<div class="evmeta"><span><b>Country</b> ' + esc(country) + '</span>' + (voltage ? '<span><b>Top voltage</b> ' + esc(voltage) + '</span>' : '') + ((gridRec && gridRec.region) ? '<span><b>Region</b> ' + esc(gridRec.region) + '</span>' : '') + (site ? '<span><a href="' + esc(site) + '" target="_blank" rel="noopener" style="color:var(--accent)">Official site ↗</a></span>' : '') + '</div>' +
     '<p class="lead">' + esc(odesc) + '</p>' +
     '<h2>Overview</h2><p style="line-height:1.7;color:var(--text)">' + esc(u.blurb) + '</p>' +
+    (u.operatorSite && u.roleSource ? '<p><a href="' + esc(u.operatorSite) + '">Transmission operator’s site</a> · <a href="' + esc(u.roleSource) + '">Official notice on operator roles</a></p>' : '') +
     '<h2>Grid characteristics</h2><ul>' +
     '<li><b>Operating region:</b> ' + esc(country) + (gridRec && gridRec.region ? ' — ' + esc(gridRec.region) : '') + '</li>' +
     '<li><b>System frequency:</b> ' + esc((gridRec && gridRec.freq) || '50') + ' Hz</li>' +

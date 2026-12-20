@@ -1834,7 +1834,9 @@
     "date_iso": "2026-11-25",
     "cls": "PIPELINE",
     "evidence_grade": "CONFIRMED",
-    "tender_watch": false
+    "tender_watch": false,
+    "equipment_scope": "component-only",
+    "transformer_scope_confirmed": false
   },
   {
     "title": "India: TMC files updated plan for 78,000 MVA Halol transformer factory",
@@ -3531,7 +3533,7 @@
     "snippet": "Trench Group announced on 10 December 2026 an investment of more than EUR 40 million in a new dry-type high-voltage bushing plant near Ankara, to be operated by its new HSP Türkiye company and to supply transformer manufacturers in Türkiye and abroad. Assembly, electrical testing and packaging are planned from mid-2027, with full-scope manufacturing from 2028; two HV test bays will cover up to 550 kV, production starts with bushings up to 170 kV, and planned output is 4,000 to 5,000 bushings a year by 2031, with around 250 jobs by then. This is bushing component capacity, not complete-transformer capacity, and the plant is not yet operating. Status: planned.",
     "value": "Over EUR 40m planned · 4,000-5,000 bushings/year by 2031 · production from mid-2027",
     "src": "Trench Group via PR Newswire · 10 Dec 2026 [en]",
-    "url": "https://www.prnewswire.com/news-releases/new-bushing-plant-in-turkiye-trench-group-accelerates-capacity-expansion-for-global-grid-build-out-302963253.html",
+    "url": "https://trench-group.com/corporate-news/new-bushing-plant-in-turkiye/",
     "lang": "en",
     "region": "Europe",
     "country": "Türkiye",
@@ -3541,7 +3543,7 @@
     "cls": "PIPELINE",
     "evidence_grade": "CONFIRMED",
     "evidence_note": "Evidence: CONFIRMED for the investment announcement (primary Trench Group release via PR Newswire, 10 Dec 2026); the factory itself is planned only. Lead surfaced on Transformer Magazine (11 Dec 2026) and verified independently against the primary release; no competitor text or data copied. Bushing component capacity, not plant-demonstrated complete-transformer capability.",
-    "equipment_scope": "unclear",
+    "equipment_scope": "component-only",
     "transformer_scope_confirmed": false,
     "tender_watch": false
   },
@@ -4167,5 +4169,19 @@
     "equipment_scope": "unclear",
     "transformer_scope_confirmed": false,
     "tender_watch": false
+  },
+  {
+    "title": "South Africa: Eskom invites bids for NTCSA capacitance-graded bushings (E3966NTCSAMWP)",
+    "snippet": "The South African National Treasury notice names Eskom as issuer and NTCSA as the intended user. It covers the design, manufacture, testing and supply of capacitance-graded bushings for Class 1–4 power transformers on an as-needed basis for five years, with an option for four more. The listed deadline is 26 February 2027 at 10:00 SAST (08:00 UTC). Check the original notice and amendments before bidding. This is a component tender, not a purchase of complete transformers.",
+    "value": "",
+    "src": "South Africa National Treasury eTenders · 15 Dec 2026 [en]",
+    "url": "https://www.etenders.gov.za/Home/opportunities?filter=0&search=182345",
+    "lang": "en",
+    "region": "Africa",
+    "country": "South Africa",
+    "date": "2026-12-15",
+    "source_checked_date": "2026-12-20",
+    "equipment_scope": "component-only",
+    "transformer_scope_confirmed": false
   }
 ]
