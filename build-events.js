@@ -168,6 +168,35 @@ function programmeHtml(ev) {
   if (!ev.programme || !ev.programme.length) return '<p>' + esc(nullText()) + '</p>';
   return '<ul>' + ev.programme.map((p) => '<li>' + esc(p.title) + ' <span style="color:var(--muted)">(' + esc(p.kind) + ')</span></li>').join('') + '</ul>';
 }
+/* Speakers: organiser-published names only (data/events.json speakers[]).
+   Each row carries its source; checked-but-unpublished editions say so
+   plainly instead of borrowing a previous edition's line-up. */
+function speakersSection(ev) {
+  const rows = Array.isArray(ev.speakers) ? ev.speakers.filter((s) => s && s.name) : [];
+  const checked = ev.speakers_checked_at || '';
+  if (!rows.length && !checked) return '';
+  const heading = '<h2>Who is speaking at ' + esc(ev.name) + '?</h2>';
+  if (!rows.length) {
+    return heading + '<p>' + esc(ev.speakers_note ||
+      ('Speakers are to be announced by the organiser' +
+      (checked ? ' (checked ' + (fmtDay(checked) || checked) + ')' : '') + '.')) + '</p>';
+  }
+  const items = rows.map((s) => {
+    const company = s.company_slug
+      ? ' — <a href="../../manufacturers/' + esc(s.company_slug) + '/">' + esc(s.company) + '</a>'
+      : (s.company ? ' — ' + esc(s.company) : '');
+    const talk = s.talk ? ': ' + esc(s.talk) : '';
+    const source = httpHref(s.source_url)
+      ? ' <a href="' + esc(httpHref(s.source_url)) + '" rel="noopener">source</a>' : '';
+    return '<li><strong>' + esc(s.name) + '</strong>' +
+      (s.role ? ', ' + esc(s.role) : '') + company + talk + source + '</li>';
+  }).join('');
+  const lead = '<p>The organiser has published ' + rows.length + ' speaker' +
+    (rows.length === 1 ? '' : 's') + ' for this edition' +
+    (checked ? ' (checked ' + esc(fmtDay(checked) || checked) + ')' : '') + ':</p>';
+  return heading + lead + '<ul>' + items + '</ul>' +
+    (ev.speakers_note ? '<p>' + esc(ev.speakers_note) + '</p>' : '');
+}
 function deadlineLabel(kind) {
   if (kind === 'call_for_papers') return 'Call for papers';
   if (kind === 'abstract') return 'Abstract deadline';
@@ -432,6 +461,7 @@ Object.keys(groups).forEach((slug) => {
       (ev.relevance_reason ? '<p>' + esc(ev.relevance_reason) + '</p>' : '') +
       sectionHtml(ev, 'Deadlines', deadlineHtml(ev), !(ev.deadlines && ev.deadlines.length)) +
       sectionHtml(ev, 'Programme', programmeHtml(ev), !(ev.programme && ev.programme.length)) +
+      speakersSection(ev) +
       postShowHtml(ev) +
       directorySection(ev) +
       sectionHtml(ev, 'Key exhibitors', exhibitorHtml(ev), !(ev.key_exhibitors && ev.key_exhibitors.length)) +
