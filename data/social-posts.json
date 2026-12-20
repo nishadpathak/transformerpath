@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-20",
-  "note": "Every TransformerPath Facebook/X/Instagram post reflected here. Scheduled entries are labelled with Dubai date/time and are not claimed published. Append new posts to posts[] and run node build-social-hub.js.",
+  "note": "Every TransformerPath Facebook/X/Instagram post reflected here. Scheduled entries are labelled with date/time (UTC+4) and are not claimed published. Append new posts to posts[] and run node build-social-hub.js.",
   "posts": [
     {
       "id": "day1-claim",
@@ -103,7 +103,7 @@
     {
       "id": "day3-rfq",
       "title": "Anonymised RFQ board",
-      "date": "2026-12-20 17:30 Dubai",
+      "date": "2026-12-20 17:30 UTC+4",
       "status": "scheduled",
       "format": "Post",
       "summary": "Spec and deadline only — no company, no contact, no identities.",
@@ -117,7 +117,7 @@
     {
       "id": "coating-reel",
       "title": "Same grey. Same protection?",
-      "date": "2026-12-21 09:00 Dubai",
+      "date": "2026-12-21 09:00 UTC+4",
       "status": "scheduled",
       "format": "Reel",
       "summary": "RAL 7033 is the finish colour, not the corrosion-protection system.",
@@ -131,7 +131,7 @@
     {
       "id": "day4-calculators",
       "title": "Before you specify it, run the numbers",
-      "date": "2026-12-21 13:00 Dubai",
+      "date": "2026-12-21 13:00 UTC+4",
       "status": "scheduled",
       "format": "Post",
       "summary": "Live calculators next to the guides and design book.",
@@ -145,7 +145,7 @@
     {
       "id": "db-reel",
       "title": "Both quotes say 70 dB(A). Tie?",
-      "date": "2026-12-22 09:00 Dubai",
+      "date": "2026-12-22 09:00 UTC+4",
       "status": "scheduled",
       "format": "Reel",
       "summary": "Sound power vs sound pressure: ask both for the same basis.",
@@ -159,7 +159,7 @@
     {
       "id": "day5-guides",
       "title": "Answer first, evidence underneath",
-      "date": "2026-12-22 12:30 Dubai",
+      "date": "2026-12-22 12:30 UTC+4",
       "status": "scheduled",
       "format": "Post",
       "summary": "Practical TransformerPath guides, answer first.",
@@ -173,7 +173,7 @@
     {
       "id": "day6-step",
       "title": "STEP Medellín 2027 — 5% code",
-      "date": "2026-12-23 09:00 Dubai",
+      "date": "2026-12-23 09:00 UTC+4",
       "status": "scheduled",
       "format": "Post",
       "summary": "Code TRANSFORMERPATH takes 5% off STEP registration.",
@@ -187,7 +187,7 @@
     {
       "id": "claim-carousel",
       "title": "999 manufacturers. 92 countries. One verification system.",
-      "date": "2026-12-23 17:30 Dubai",
+      "date": "2026-12-23 17:30 UTC+4",
       "status": "scheduled",
       "format": "Carousel",
       "summary": "Evidence before adjectives: plant evidence is not a group maximum.",
@@ -201,7 +201,7 @@
     {
       "id": "day7-ecosystem",
       "title": "Students hub and ecosystem",
-      "date": "2026-12-24 12:30 Dubai",
+      "date": "2026-12-24 12:30 UTC+4",
       "status": "scheduled",
       "format": "Post",
       "summary": "Claim, learn, or RFQ — where do you start?",
@@ -215,7 +215,7 @@
     {
       "id": "formula-cheat-sheet",
       "title": "Power transformer formulas, one page",
-      "date": "2026-12-25 17:30 Dubai",
+      "date": "2026-12-25 17:30 UTC+4",
       "status": "scheduled",
       "format": "Carousel",
       "summary": "17 formulas with units, assumptions and a worked example, English and Arabic.",
@@ -229,7 +229,7 @@
     {
       "id": "cable-termination",
       "title": "Cable termination mistakes that overheat",
-      "date": "2026-12-27 09:00 Dubai",
+      "date": "2026-12-27 09:00 UTC+4",
       "status": "scheduled",
       "format": "Reel",
       "summary": "Contact resistance, crimp, torque, pig-tailing — checklist before energisation.",
@@ -243,7 +243,7 @@
     {
       "id": "bushing-failure",
       "title": "Tripping stops the arc. Not the oil fire.",
-      "date": "2026-12-28 09:00 Dubai",
+      "date": "2026-12-28 09:00 UTC+4",
       "status": "scheduled",
       "format": "Reel",
       "summary": "Bushing failure chain and the sealed-bushing DGA blind spot.",
@@ -257,7 +257,7 @@
     {
       "id": "distribution-arrangements",
       "title": "Radial vs ring vs interconnected",
-      "date": "2026-12-28 12:30 Dubai",
+      "date": "2026-12-28 12:30 UTC+4",
       "status": "scheduled",
       "format": "Carousel",
       "summary": "What a cable fault does in each distribution arrangement.",
@@ -271,7 +271,7 @@
     {
       "id": "intel-headline-powergrid",
       "title": "Intel: POWERGRID 3×1,500 MVA",
-      "date": "2026-12-28 12:30 Dubai",
+      "date": "2026-12-28 12:30 UTC+4",
       "status": "scheduled",
       "format": "Intel",
       "summary": "Dharamjaigarh 765 kV extension tender, bids due 14 Jan 2027.",
@@ -285,7 +285,7 @@
     {
       "id": "physics-hum",
       "title": "Why does a transformer hum at twice line frequency?",
-      "date": "2026-12-29 12:30 Dubai",
+      "date": "2026-12-29 12:30 UTC+4",
       "status": "scheduled",
       "format": "Physics",
       "summary": "Magnetostriction question-hook into free Physics Foundations.",
@@ -299,7 +299,7 @@
     {
       "id": "speaker-spotlight-step",
       "title": "STEP speaker spotlight",
-      "date": "2026-12-30 12:30 Dubai",
+      "date": "2026-12-30 12:30 UTC+4",
       "status": "scheduled",
       "format": "Speaker",
       "summary": "Named STEP Medellín 2027 speakers and 5% registration code.",
@@ -313,7 +313,7 @@
     {
       "id": "pain-lead-time",
       "title": "128 weeks for a power transformer?",
-      "date": "2026-12-31 12:30 Dubai",
+      "date": "2026-12-31 12:30 UTC+4",
       "status": "scheduled",
       "format": "Pain point",
       "summary": "Work backwards from energisation, not forwards from the purchase order.",
@@ -327,7 +327,7 @@
     {
       "id": "pain-inrush",
       "title": "It trips on energisation, nothing faulted",
-      "date": "2027-01-01 12:30 Dubai",
+      "date": "2027-01-01 12:30 UTC+4",
       "status": "scheduled",
       "format": "Pain point",
       "summary": "Residual flux and closing angle drive magnetising inrush.",
@@ -341,7 +341,7 @@
     {
       "id": "pain-harmonics",
       "title": "Hot below nameplate kVA?",
-      "date": "2027-01-02 12:30 Dubai",
+      "date": "2027-01-02 12:30 UTC+4",
       "status": "scheduled",
       "format": "Pain point",
       "summary": "Harmonics add heating RMS kVA hides; measure, derate or specify K-factor.",
@@ -355,7 +355,7 @@
     {
       "id": "pain-rfq",
       "title": "1,000 kVA, 11 kV to three factories",
-      "date": "2027-01-03 12:30 Dubai",
+      "date": "2027-01-03 12:30 UTC+4",
       "status": "scheduled",
       "format": "Pain point",
       "summary": "Every blank in an RFQ is a guess the factory has to price.",
@@ -369,7 +369,7 @@
     {
       "id": "pain-india-frequency",
       "title": "India at 50 Hz — in band how often?",
-      "date": "2027-01-04 12:30 Dubai",
+      "date": "2027-01-04 12:30 UTC+4",
       "status": "scheduled",
       "format": "Pain point",
       "summary": "January 2026 frequency stayed in band 78.26% of the time.",

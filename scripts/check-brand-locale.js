@@ -470,7 +470,7 @@ walk(root, []).forEach(function (file) {
     scanMeta(rel, html);
     scanInlineScripts(rel, html);
     scanTicker(rel, html);
-    if (rel === 'about.html' || rel === 'contact.html') scanPageText(rel, html);
+    if (rel === 'about.html' || rel === 'contact.html' || rel === 'social/index.html') scanPageText(rel, html);
     const alert = html.match(/<p\b[^>]*\bid=["']tp-alert-status["'][^>]*>[\s\S]*?<\/p>/i);
     if (alert && hit(alert[0])) report(rel, 'schedule copy', alert[0]);
     return;
