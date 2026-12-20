@@ -80,7 +80,7 @@ check('header and footer partials use the shared anchors', function () {
 });
 
 check('footer insert is one account link and leaves an existing one', function () {
-  const sample = '<footer><a class="tp-li-btn tp-li-follow" data-linkedin-follow href="https://www.linkedin.com/company/transformerpath">Follow us on LinkedIn</a></footer>';
+  const sample = '<footer><a class="tp-li-btn tp-li-follow" data-linkedin-follow href="https://www.linkedin.com/company/transformerpath/">Follow us on LinkedIn</a></footer>';
   const once = site.ensureFooterAccount(sample);
   assert.strictEqual((once.match(/x\.com\/transformerpath/g) || []).length, 1);
   assert.ok(once.indexOf('Follow us on X') !== -1);
@@ -107,7 +107,7 @@ check('a custom header still gets the account link', function () {
 check('a script that mentions a footer is not rewritten', function () {
   const sample = '<header><nav class="tpnav"><span class="tpnav-utils"></span></nav></header>' +
     '<script>var x = "<footer><a data-linkedin-follow href=\\"https://www.linkedin.com/company/transformerpath\\">Follow us on LinkedIn</a></footer>";</script>' +
-    '<footer><a data-linkedin-follow href="https://www.linkedin.com/company/transformerpath">Follow us on LinkedIn</a></footer>';
+    '<footer><a data-linkedin-follow href="https://www.linkedin.com/company/transformerpath/">Follow us on LinkedIn</a></footer>';
   const next = site.ensureSiteX(sample);
   assert.ok(next.indexOf('var x = "<footer>') !== -1);
   assert.strictEqual((next.match(/Follow us on X/g) || []).length, 1);
