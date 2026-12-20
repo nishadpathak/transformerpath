@@ -13,7 +13,7 @@ const catalogSrc = fs.readFileSync(path.join(root, 'lib/seo-catalog.js'), 'utf8'
 check('no stale 1,000+ manufacturer claim in seo catalog', !/1,000\+/.test(catalogSrc));
 check('no stale 89-country claim in seo catalog', !/across 89 countries/.test(catalogSrc));
 check('directory counts bound to site-stats', /stats\.manufacturers/.test(catalogSrc) && /manufacturingCountries/.test(catalogSrc));
-check('verified counts are 999/92', stats.manufacturers === 999 && stats.manufacturingCountries === 92,
+check('verified counts are 1098/95', stats.manufacturers === 1098 && stats.manufacturingCountries === 95,
   stats.manufacturers + '/' + stats.manufacturingCountries);
 
 const catalog = require('../lib/seo-catalog');

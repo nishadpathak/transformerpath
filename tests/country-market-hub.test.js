@@ -40,7 +40,7 @@ assert.ok(!text.includes('sources checked: 16 Dec 2026'), 'no invented 16 Dec pa
 assert.ok(text.includes('Saudi Arabia market & grid snapshot'), 'snapshot section');
 assert.ok(text.includes('Saudi Electricity Co / National Grid SA'), 'operator in snapshot');
 assert.ok(text.includes('380 kV · 60 Hz'), 'voltage/frequency in snapshot');
-assert.ok(/manufacturers tracked/.test(text) && text.includes('12 in the Saudi Arabia census'), 'maker count bound');
+assert.ok(/manufacturers tracked/.test(text) && text.includes('13 in the Saudi Arabia census'), 'maker count bound');
 
 /* Tender rows carry scope grades; inferred is never upgraded. */
 assert.ok(html.includes('data-scope-grade="inferred"'), 'inferred scope tag');

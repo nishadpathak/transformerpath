@@ -17,7 +17,7 @@ const GUARDRAILS = Object.freeze({
   nonCertification: 'AI Lab summaries, directory listings and standards references do not certify equipment, replace routine/type testing, or constitute formal engineering sign-off.',
   provenance: 'Source and date travel with every sourced record; snapshots are not real-time feeds.',
   paymentNeverRanking: 'Payment buys visibility or verification labour, never ranking or evidence.',
-  counts: { manufacturers: 999, tenders: 267, awards: 74, awardsConfirmed: 11, awardsInferred: 39, awardsUnknown: 24, grids: 151, statsUpdated: '2026-12-15' },
+  counts: { manufacturers: 1098, tenders: 267, awards: 74, awardsConfirmed: 11, awardsInferred: 39, awardsUnknown: 24, grids: 151, statsUpdated: '2026-12-20' },
 });
 
 const uniq = a => [...new Set(a)];
