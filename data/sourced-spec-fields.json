@@ -1,6 +1,6 @@
 {
   "$comment": "Sourced cooling class, unit MVA, voltage, standards, test evidence and factory city. Every value is a substring of the cited manufacturer page on checked_at. A blank field means that page did not state it. Do not add a value without a quote.",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-20",
   "companies": [
     {
       "slug": "astor-enerji-a-s",
@@ -563,6 +563,27 @@
         "quote": "Power Rating 5000 kVA",
         "value": 5,
         "shown": "5000 kVA"
+      },
+      "max_kv": {
+        "source_url": "https://www.hdtransformers.co.in/distribution-transformer.html",
+        "checked_at": "2026-12-20",
+        "quote": "Rated Input Voltage | 33000 V (33 kV)",
+        "value": 33,
+        "shown": "33 kV"
+      },
+      "standards": [
+        {
+          "source_url": "https://www.hdtransformers.co.in/distribution-transformer.html",
+          "checked_at": "2026-12-20",
+          "quote": "Standard | IS 1180",
+          "code": "IS 1180"
+        }
+      ],
+      "factory": {
+        "source_url": "https://www.hdtransformers.co.in/distribution-transformer.html",
+        "checked_at": "2026-12-20",
+        "quote": "20-21-22, Vinayak Enclave, Near Bhagwati Nursery, Vishwakarma Industrial Area Jaipur - 302013, Rajasthan, India",
+        "city": "Jaipur"
       }
     },
     {
@@ -1373,6 +1394,13 @@
         "checked_at": "2026-12-19",
         "quote": "ISO 9001:2015 Certified manufacturing facility in Greater Noida, Uttar Pradesh",
         "city": "Greater Noida"
+      },
+      "max_kv": {
+        "source_url": "https://www.tirupatitransformer.com/products/",
+        "checked_at": "2026-12-20",
+        "quote": "Power Transformer Manufacturer India — Up to 132 kV, 10 MVA",
+        "value": 132,
+        "shown": "132 kV"
       }
     },
     {
@@ -1628,7 +1656,15 @@
         "checked_at": "2026-12-19",
         "quote": "a transformer manufacturer located in Xinzheng District, Zhengzhou, Henan, China",
         "city": "Zhengzhou"
-      }
+      },
+      "tests": [
+        {
+          "source_url": "https://www.huachenpower.com",
+          "checked_at": "2026-12-20",
+          "quote": "Every order is factory-tested before shipment, and you are welcome to witness the factory acceptance test (FAT).",
+          "category": "routine-type"
+        }
+      ]
     },
     {
       "slug": "lakshmi-transformers-and-electricals",
@@ -1875,6 +1911,27 @@
         "quote": "Transformadores de potencia hasta 500 kV",
         "value": 500,
         "shown": "500 kV"
+      },
+      "max_mva": {
+        "source_url": "https://www.faradaysa.com.ar/",
+        "checked_at": "2026-12-20",
+        "quote": "132 kV 10 – 150 MVA",
+        "value": 150,
+        "shown": "150 MVA"
+      },
+      "standards": [
+        {
+          "source_url": "https://www.faradaysa.com.ar/",
+          "checked_at": "2026-12-20",
+          "quote": "ISO 9001:2015 Sistema de gestión certificado",
+          "code": "ISO 9001:2015"
+        }
+      ],
+      "factory": {
+        "source_url": "https://www.faradaysa.com.ar/",
+        "checked_at": "2026-12-20",
+        "quote": "Desde 1958 · Quilmes, Argentina",
+        "city": "Quilmes"
       }
     },
     {
@@ -2422,6 +2479,12 @@
         "quote": "Transformadores para Instrumentos até 550kV",
         "value": 550,
         "shown": "550kV"
+      },
+      "factory": {
+        "source_url": "https://balteau.com.br/sobre-nos/",
+        "checked_at": "2026-12-20",
+        "quote": "com sede no Distrito Industrial de Itajubá, Minas Gerais",
+        "city": "Itajubá"
       }
     },
     {
@@ -4041,6 +4104,13 @@
         "checked_at": "2026-12-19",
         "quote": "Av. El Zinc 195, Urbanización Industrial Infantas Los Olivos",
         "city": "Los Olivos"
+      },
+      "max_kv": {
+        "source_url": "https://www.itesa.com.pe/producto/transformador-trifasico-de-potencia/",
+        "checked_at": "2026-12-20",
+        "quote": "Tensión Nominal Primario | De 7.2kV hasta 60kV",
+        "value": 60,
+        "shown": "60kV"
       }
     },
     {
@@ -4245,6 +4315,13 @@
         "checked_at": "2026-12-19",
         "quote": "Our Factory is located at Plot No 5, Cadastral Zone F02, Bwari Area council, Abuja.",
         "city": "Abuja"
+      },
+      "max_mva": {
+        "source_url": "https://www.novatransformer.com.ng/",
+        "checked_at": "2026-12-20",
+        "quote": "The products manufactured by the company have a power capacity of up to 16 MVA and can operate on a voltage level of 36 kV.",
+        "value": 16,
+        "shown": "16 MVA"
       }
     },
     {
@@ -5008,7 +5085,23 @@
         "checked_at": "2026-12-19",
         "quote": "71800 Nilai, Negeri Sembilan Darul Khusus Malaysia",
         "city": "Nilai"
-      }
+      },
+      "standards": [
+        {
+          "source_url": "https://www.sgb-smit.com/sgb-smit-group/locations/malaysia-nilai-sgb-my",
+          "checked_at": "2026-12-20",
+          "quote": "9001 certificate SGB MY",
+          "code": "9001"
+        }
+      ],
+      "tests": [
+        {
+          "source_url": "https://www.sgb-smit.com/sgb-smit-group/locations/malaysia-nilai-sgb-my",
+          "checked_at": "2026-12-20",
+          "quote": "KEMA Type Test DTTHIL 1600/10",
+          "category": "routine-type"
+        }
+      ]
     },
     {
       "slug": "yangon-transformer-and-electrical-co-ltd-ytec",
@@ -5676,6 +5769,13 @@
         "checked_at": "2026-12-19",
         "quote": "one of the leading ones in Central Asia, located in Shymkent.",
         "city": "Shymkent"
+      },
+      "max_kv": {
+        "source_url": "https://alageum.com/en/predpriyatiya/too-asia-trafo",
+        "checked_at": "2026-12-20",
+        "quote": "power oil transformers and autotransformers of voltage class 110, 220, 500 kV with capacity up to 500 MVA",
+        "value": 500,
+        "shown": "500 kV"
       }
     },
     {
@@ -6592,6 +6692,12 @@
           "checked_at": "2026-12-19",
           "quote": "Manufactured in accordance with GOST R 51559.",
           "code": "GOST R 51559"
+        },
+        {
+          "source_url": "https://chtz.uz/en/about/",
+          "checked_at": "2026-12-20",
+          "quote": "Certificate of Conformity, ISO 9001:2015",
+          "code": "ISO 9001:2015"
         }
       ],
       "cooling": [
@@ -6607,7 +6713,19 @@
           "quote": "with cooling system M / D (ONAN / ONAF), equipped with off-circuit tap changer (OCTC) on the high-voltage (HV) side.",
           "code": "ONAF"
         }
-      ]
+      ],
+      "max_mva": {
+        "source_url": "https://chtz.uz/en/about/",
+        "checked_at": "2026-12-20",
+        "quote": "mastering new transformer product lines with capacities of up to 125 MVA.",
+        "value": 125,
+        "shown": "125 MVA"
+      },
+      "testing_statement": {
+        "source_url": "https://chtz.uz/en/about/",
+        "checked_at": "2026-12-20",
+        "quote": "All our products undergo testing in our own accredited laboratory"
+      }
     },
     {
       "slug": "federal-power-transformers-llc",
@@ -6889,7 +7007,22 @@
         "checked_at": "2026-12-18",
         "quote": "Works: Road No. 3D, Taymsa, Nizwa Industrial Area.",
         "city": "Nizwa"
-      }
+      },
+      "max_kv": {
+        "source_url": "https://oitsoman.com/",
+        "checked_at": "2026-12-20",
+        "quote": "Up to 36 kV",
+        "value": 36,
+        "shown": "36 kV"
+      },
+      "tests": [
+        {
+          "source_url": "https://oitsoman.com/",
+          "checked_at": "2026-12-20",
+          "quote": "Type-tested reference 315 kVA 11/0.433 kV · Tecnalia 2018",
+          "category": "routine-type"
+        }
+      ]
     },
     {
       "slug": "voltamp-energy-saog-voltamp-power-voltamp-transformers",
@@ -7190,6 +7323,651 @@
           "code": "ONAN"
         }
       ]
+    },
+    {
+      "slug": "jiangsu-tianhua-transformer-co-ltd",
+      "name": "Jiangsu Tianhua Transformer Co., Ltd.",
+      "country": "China",
+      "max_kv": {
+        "source_url": "https://www.thtransformer.com",
+        "checked_at": "2026-12-20",
+        "quote": "covering rated capacity ranging from 31.5MVA up to 360MVA, with customizable primary rated voltage at 220kV / 230kV",
+        "value": 230,
+        "shown": "230kV"
+      },
+      "max_mva": {
+        "source_url": "https://www.thtransformer.com",
+        "checked_at": "2026-12-20",
+        "quote": "covering rated capacity ranging from 31.5MVA up to 360MVA, with customizable primary rated voltage at 220kV / 230kV",
+        "value": 360,
+        "shown": "360MVA"
+      },
+      "cooling": [
+        {
+          "source_url": "https://www.thtransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "Available in oil immersed and dry type with ONAN/ONAF cooling options.",
+          "code": "ONAN"
+        },
+        {
+          "source_url": "https://www.thtransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "Available in oil immersed and dry type with ONAN/ONAF cooling options.",
+          "code": "ONAF"
+        },
+        {
+          "source_url": "https://www.thtransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "Multiple cooling modes including ONAN, ONAF and OFWF water cooling can be configured",
+          "code": "OFWF"
+        }
+      ],
+      "standards": [
+        {
+          "source_url": "https://www.thtransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "this series fully follows international authoritative standards including IEC60076, ANSI C57, IEEE, GB/T6451 and ISO quality management norms",
+          "code": "IEC60076"
+        },
+        {
+          "source_url": "https://www.thtransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "this series fully follows international authoritative standards including IEC60076, ANSI C57, IEEE, GB/T6451 and ISO quality management norms",
+          "code": "ANSI C57"
+        },
+        {
+          "source_url": "https://www.thtransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "this series fully follows international authoritative standards including IEC60076, ANSI C57, IEEE, GB/T6451 and ISO quality management norms",
+          "code": "IEEE"
+        }
+      ],
+      "tests": [
+        {
+          "source_url": "https://www.thtransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "All finished products pass strict full-type test including short-circuit withstand test, partial discharge test, temperature rise test and insulation withstand test before factory delivery",
+          "category": "short-circuit"
+        },
+        {
+          "source_url": "https://www.thtransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "All finished products pass strict full-type test including short-circuit withstand test, partial discharge test, temperature rise test and insulation withstand test before factory delivery",
+          "category": "temperature-rise"
+        },
+        {
+          "source_url": "https://www.thtransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "All finished products pass strict full-type test including short-circuit withstand test, partial discharge test, temperature rise test and insulation withstand test before factory delivery",
+          "category": "routine-type"
+        }
+      ]
+    },
+    {
+      "slug": "anupam-transformers-india-private-limited",
+      "name": "Anupam Transformers India Private Limited",
+      "country": "India",
+      "max_kv": {
+        "source_url": "https://anupamtransformers.in/",
+        "checked_at": "2026-12-20",
+        "quote": "Our standard range of transformers includes capacity from 100 KVA to 5 MVA up to 33kV class.",
+        "value": 33,
+        "shown": "33kV"
+      },
+      "max_mva": {
+        "source_url": "https://anupamtransformers.in/",
+        "checked_at": "2026-12-20",
+        "quote": "Transformers of 16 KVA to 10 MVA , 33, 22 & 11 KV voltage class",
+        "value": 10,
+        "shown": "10 MVA"
+      },
+      "standards": [
+        {
+          "source_url": "https://anupamtransformers.in/",
+          "checked_at": "2026-12-20",
+          "quote": "an ISO 9001:2015 Certified Company",
+          "code": "ISO 9001:2015"
+        }
+      ],
+      "factory": {
+        "source_url": "https://anupamtransformers.in/",
+        "checked_at": "2026-12-20",
+        "quote": "having its registered office and works at E-22, RIICO Industrial Area, Sikar (Raj.)-332001",
+        "city": "Sikar"
+      }
+    },
+    {
+      "slug": "transdelta-transformers-private-limited",
+      "name": "Transdelta Transformers Private Limited",
+      "country": "India",
+      "max_kv": {
+        "source_url": "https://www.transdelta.in/",
+        "checked_at": "2026-12-20",
+        "quote": "Power Transformers up to 3.15MVA/33KV Class",
+        "value": 33,
+        "shown": "33KV"
+      },
+      "max_mva": {
+        "source_url": "https://www.transdelta.in/",
+        "checked_at": "2026-12-20",
+        "quote": "Power Transformers up to 3.15MVA/33KV Class",
+        "value": 3.15,
+        "shown": "3.15MVA"
+      },
+      "testing_statement": {
+        "source_url": "https://www.transdelta.in/",
+        "checked_at": "2026-12-20",
+        "quote": "having all the state of art facilities for manufacturing and testing as per IS standards"
+      }
+    },
+    {
+      "slug": "capital-transformers-private-limited",
+      "name": "Capital Transformers Private Limited",
+      "country": "India",
+      "max_kv": {
+        "source_url": "https://capitaltransformer.com/pt.html",
+        "checked_at": "2026-12-20",
+        "quote": "Power Transformers upto 10000 KVA and voltage class upto 33 KV",
+        "value": 33,
+        "shown": "33 KV"
+      },
+      "max_mva": {
+        "source_url": "https://capitaltransformer.com/pt.html",
+        "checked_at": "2026-12-20",
+        "quote": "Power Transformers upto 10000 KVA and voltage class upto 33 KV",
+        "value": 10,
+        "shown": "10000 KVA"
+      }
+    },
+    {
+      "slug": "leeds-transformer-co-ltd",
+      "name": "Leeds Transformer Co. Ltd",
+      "country": "United Kingdom",
+      "max_kv": {
+        "source_url": "https://www.leedstransformer.co.uk",
+        "checked_at": "2026-12-20",
+        "quote": "double-wound transformers up to 800 kVA, with service voltages up to 33kV",
+        "value": 33,
+        "shown": "33kV"
+      },
+      "max_mva": {
+        "source_url": "https://www.leedstransformer.co.uk",
+        "checked_at": "2026-12-20",
+        "quote": "double-wound transformers up to 800 kVA, with service voltages up to 33kV",
+        "value": 0.8,
+        "shown": "800 kVA"
+      },
+      "standards": [
+        {
+          "source_url": "https://www.leedstransformer.co.uk",
+          "checked_at": "2026-12-20",
+          "quote": "complaint with the requirements of ISO 9001:2015 standards",
+          "code": "ISO 9001:2015"
+        }
+      ],
+      "factory": {
+        "source_url": "https://www.leedstransformer.co.uk",
+        "checked_at": "2026-12-20",
+        "quote": "Leeds Transformer Co. Ltd Units 1-5, Larchfield Road, Leeds, West Yorkshire, LS10 1QP, U.K.",
+        "city": "Leeds"
+      }
+    },
+    {
+      "slug": "powerstar-electricals-limited",
+      "name": "PowerStar Electricals Limited",
+      "country": "India",
+      "max_kv": {
+        "source_url": "https://powerstarelectricals.com",
+        "checked_at": "2026-12-20",
+        "quote": "We are now equipped to manufacture transformers up to 100 MVA, 220 kV Class",
+        "value": 220,
+        "shown": "220 kV"
+      },
+      "max_mva": {
+        "source_url": "https://powerstarelectricals.com",
+        "checked_at": "2026-12-20",
+        "quote": "We are now equipped to manufacture transformers up to 100 MVA, 220 kV Class",
+        "value": 100,
+        "shown": "100 MVA"
+      },
+      "factory": {
+        "source_url": "https://powerstarelectricals.com",
+        "checked_at": "2026-12-20",
+        "quote": "Corporate Office & Unit I: Village Kharuni (1228) PO- Manpura Locality/Sub, Tehsil Baddi Kharuni, Solan, Himachal Pradesh",
+        "city": "Kharuni"
+      }
+    },
+    {
+      "slug": "anhui-changda-electrical-equipment",
+      "name": "Anhui Changda Electrical Equipment",
+      "country": "China",
+      "max_kv": {
+        "source_url": "https://cdpow.com",
+        "checked_at": "2026-12-20",
+        "quote": "Oil-immersed and dry-type transformers from 30 kVA to 63 MVA, at 10 kV, 35 kV and 110 kV",
+        "value": 110,
+        "shown": "110 kV"
+      },
+      "max_mva": {
+        "source_url": "https://cdpow.com",
+        "checked_at": "2026-12-20",
+        "quote": "Oil-immersed and dry-type transformers from 30 kVA to 63 MVA, at 10 kV, 35 kV and 110 kV",
+        "value": 63,
+        "shown": "63 MVA"
+      },
+      "cooling": [
+        {
+          "source_url": "https://cdpow.com",
+          "checked_at": "2026-12-20",
+          "quote": "cooling to ONAN / ONAF / OFAF, and routine test records issued with every unit",
+          "code": "ONAN"
+        },
+        {
+          "source_url": "https://cdpow.com",
+          "checked_at": "2026-12-20",
+          "quote": "cooling to ONAN / ONAF / OFAF, and routine test records issued with every unit",
+          "code": "ONAF"
+        },
+        {
+          "source_url": "https://cdpow.com",
+          "checked_at": "2026-12-20",
+          "quote": "cooling to ONAN / ONAF / OFAF, and routine test records issued with every unit",
+          "code": "OFAF"
+        }
+      ],
+      "standards": [
+        {
+          "source_url": "https://cdpow.com",
+          "checked_at": "2026-12-20",
+          "quote": "Every transformer is designed, manufactured and tested to IEC 60076",
+          "code": "IEC 60076"
+        },
+        {
+          "source_url": "https://cdpow.com",
+          "checked_at": "2026-12-20",
+          "quote": "Our quality management system is certified to ISO 9001.",
+          "code": "ISO 9001"
+        }
+      ],
+      "tests": [
+        {
+          "source_url": "https://cdpow.com",
+          "checked_at": "2026-12-20",
+          "quote": "Every unit is routine-tested in our own works before packing",
+          "category": "routine-type"
+        }
+      ],
+      "factory": {
+        "source_url": "https://cdpow.com",
+        "checked_at": "2026-12-20",
+        "quote": "Xiatang Industrial Park, Changfeng County, Hefei, Anhui, China",
+        "city": "Hefei"
+      }
+    },
+    {
+      "slug": "henan-jinma-electric",
+      "name": "Henan Jinma Electric",
+      "country": "China",
+      "max_kv": {
+        "source_url": "https://www.jinmatransformer.com",
+        "checked_at": "2026-12-20",
+        "quote": "power transformers up to 100 MVA 230KV",
+        "value": 230,
+        "shown": "230KV"
+      },
+      "max_mva": {
+        "source_url": "https://www.jinmatransformer.com",
+        "checked_at": "2026-12-20",
+        "quote": "power transformers up to 100 MVA 230KV",
+        "value": 100,
+        "shown": "100 MVA"
+      },
+      "standards": [
+        {
+          "source_url": "https://www.jinmatransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "Our products are certified with IEC 60076, ISO 9001, ISO 14001, CE, CB",
+          "code": "IEC 60076"
+        },
+        {
+          "source_url": "https://www.jinmatransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "Our products are certified with IEC 60076, ISO 9001, ISO 14001, CE, CB",
+          "code": "ISO 9001"
+        },
+        {
+          "source_url": "https://www.jinmatransformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "Our products are certified with IEC 60076, ISO 9001, ISO 14001, CE, CB",
+          "code": "ISO 14001"
+        }
+      ]
+    },
+    {
+      "slug": "milestone-power",
+      "name": "Milestone Power",
+      "country": "China",
+      "max_kv": {
+        "source_url": "https://www.milestonelectric.com",
+        "checked_at": "2026-12-20",
+        "quote": "Voltage & rating 66–230 kV / 6.3–360 MVA",
+        "value": 230,
+        "shown": "230 kV"
+      },
+      "max_mva": {
+        "source_url": "https://www.milestonelectric.com",
+        "checked_at": "2026-12-20",
+        "quote": "Three-phase oil-immersed power units up to 360 MVA",
+        "value": 360,
+        "shown": "360 MVA"
+      },
+      "cooling": [
+        {
+          "source_url": "https://www.milestonelectric.com",
+          "checked_at": "2026-12-20",
+          "quote": "ONAN/ONAF primary and secondary substation units",
+          "code": "ONAN"
+        },
+        {
+          "source_url": "https://www.milestonelectric.com",
+          "checked_at": "2026-12-20",
+          "quote": "ONAN/ONAF primary and secondary substation units",
+          "code": "ONAF"
+        },
+        {
+          "source_url": "https://www.milestonelectric.com",
+          "checked_at": "2026-12-20",
+          "quote": "230/121/10.5 kV, YNa0d11 (OFAF)",
+          "code": "OFAF"
+        }
+      ],
+      "standards": [
+        {
+          "source_url": "https://www.milestonelectric.com",
+          "checked_at": "2026-12-20",
+          "quote": "Three-phase 6–230 kV · IEC 60076 & IEEE C57 factory",
+          "code": "IEC 60076"
+        },
+        {
+          "source_url": "https://www.milestonelectric.com",
+          "checked_at": "2026-12-20",
+          "quote": "Three-phase 6–230 kV · IEC 60076 & IEEE C57 factory",
+          "code": "IEEE C57"
+        },
+        {
+          "source_url": "https://www.milestonelectric.com",
+          "checked_at": "2026-12-20",
+          "quote": "ISO 9001:2015 certified quality management system",
+          "code": "ISO 9001:2015"
+        }
+      ],
+      "tests": [
+        {
+          "source_url": "https://www.milestonelectric.com",
+          "checked_at": "2026-12-20",
+          "quote": "132 kV short-circuit & full type test",
+          "category": "short-circuit"
+        },
+        {
+          "source_url": "https://www.milestonelectric.com",
+          "checked_at": "2026-12-20",
+          "quote": "132 kV short-circuit & full type test",
+          "category": "routine-type"
+        },
+        {
+          "source_url": "https://www.milestonelectric.com",
+          "checked_at": "2026-12-20",
+          "quote": "100% pre-shipment routine testing",
+          "category": "routine-type"
+        }
+      ]
+    },
+    {
+      "slug": "npc-electric",
+      "name": "NPC Electric",
+      "country": "China",
+      "max_kv": {
+        "source_url": "https://www.npcelectric.com/transformers/220kv-230kv-power-transformer.html",
+        "checked_at": "2026-12-20",
+        "quote": "primary voltages 220kV or 230kV",
+        "value": 230,
+        "shown": "230kV"
+      },
+      "max_mva": {
+        "source_url": "https://www.npcelectric.com/transformers/220kv-230kv-power-transformer.html",
+        "checked_at": "2026-12-20",
+        "quote": "Power Rating 5000-250000kVA",
+        "value": 250,
+        "shown": "250000kVA"
+      },
+      "cooling": [
+        {
+          "source_url": "https://www.npcelectric.com/transformers/220kv-230kv-power-transformer.html",
+          "checked_at": "2026-12-20",
+          "quote": "ONAN/ONAF/ODAF/OFWF cooling configurations",
+          "code": "ONAN"
+        },
+        {
+          "source_url": "https://www.npcelectric.com/transformers/220kv-230kv-power-transformer.html",
+          "checked_at": "2026-12-20",
+          "quote": "ONAN/ONAF/ODAF/OFWF cooling configurations",
+          "code": "ONAF"
+        },
+        {
+          "source_url": "https://www.npcelectric.com/transformers/220kv-230kv-power-transformer.html",
+          "checked_at": "2026-12-20",
+          "quote": "ONAN/ONAF/ODAF/OFWF cooling configurations",
+          "code": "ODAF"
+        },
+        {
+          "source_url": "https://www.npcelectric.com/transformers/220kv-230kv-power-transformer.html",
+          "checked_at": "2026-12-20",
+          "quote": "ONAN/ONAF/ODAF/OFWF cooling configurations",
+          "code": "OFWF"
+        }
+      ],
+      "standards": [
+        {
+          "source_url": "https://www.npcelectric.com/transformers/220kv-230kv-power-transformer.html",
+          "checked_at": "2026-12-20",
+          "quote": "Test Standard IEC 60076 Oil-immersed power transformers",
+          "code": "IEC 60076"
+        }
+      ],
+      "tests": [
+        {
+          "source_url": "https://www.npcelectric.com/transformers/220kv-230kv-power-transformer.html",
+          "checked_at": "2026-12-20",
+          "quote": "temperature rise tests are performed to assess the transformer's efficiency",
+          "category": "temperature-rise"
+        },
+        {
+          "source_url": "https://www.npcelectric.com/transformers/220kv-230kv-power-transformer.html",
+          "checked_at": "2026-12-20",
+          "quote": "Lightning impulse test",
+          "category": "impulse"
+        }
+      ]
+    },
+    {
+      "slug": "guangzhou-guanggao-high-voltage-electric-apparatus",
+      "name": "Guangzhou Guanggao High Voltage Electric Apparatus",
+      "country": "China",
+      "max_kv": {
+        "source_url": "https://www.gz-gg.com",
+        "checked_at": "2026-12-20",
+        "quote": "rated at 50MVA/69kV and 32.5MVA/69kV respectively, successfully completed the full processes of production, inspection and delivery",
+        "value": 69,
+        "shown": "69kV"
+      },
+      "max_mva": {
+        "source_url": "https://www.gz-gg.com",
+        "checked_at": "2026-12-20",
+        "quote": "rated at 50MVA/69kV and 32.5MVA/69kV respectively, successfully completed the full processes of production, inspection and delivery",
+        "value": 50,
+        "shown": "50MVA"
+      },
+      "factory": {
+        "source_url": "https://www.gz-gg.com",
+        "checked_at": "2026-12-20",
+        "quote": "No.15,Yunpu1st Road, Yunpu Industrial Zone Luogang Guangzhou, China",
+        "city": "Guangzhou"
+      }
+    },
+    {
+      "slug": "jiangsu-toplit-electric",
+      "name": "Jiangsu Toplit Electric",
+      "country": "China",
+      "max_mva": {
+        "source_url": "https://toplit-transformer.com",
+        "checked_at": "2026-12-20",
+        "quote": "| 63,000 kVA | 56.8 kW | 234 kW |",
+        "value": 63,
+        "shown": "63,000 kVA"
+      },
+      "standards": [
+        {
+          "source_url": "https://toplit-transformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "Units are designed and factory-tested against IEEE, IEC and ANSI design and test references",
+          "code": "IEEE"
+        },
+        {
+          "source_url": "https://toplit-transformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "Units are designed and factory-tested against IEEE, IEC and ANSI design and test references",
+          "code": "IEC"
+        },
+        {
+          "source_url": "https://toplit-transformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "Units are designed and factory-tested against IEEE, IEC and ANSI design and test references",
+          "code": "ANSI"
+        }
+      ],
+      "tests": [
+        {
+          "source_url": "https://toplit-transformer.com",
+          "checked_at": "2026-12-20",
+          "quote": "checked by the routine tests in IEEE C57.12.90",
+          "category": "routine-type"
+        }
+      ]
+    },
+    {
+      "slug": "protrafo",
+      "name": "Protrafo",
+      "country": "Netherlands",
+      "standards": [
+        {
+          "source_url": "https://www.protrafo.com",
+          "checked_at": "2026-12-20",
+          "quote": "Certified management systems ISO 9001 ISO 14001 ISO 45001 IEC 60076 VCA",
+          "code": "ISO 9001"
+        },
+        {
+          "source_url": "https://www.protrafo.com",
+          "checked_at": "2026-12-20",
+          "quote": "Certified management systems ISO 9001 ISO 14001 ISO 45001 IEC 60076 VCA",
+          "code": "ISO 14001"
+        },
+        {
+          "source_url": "https://www.protrafo.com",
+          "checked_at": "2026-12-20",
+          "quote": "Certified management systems ISO 9001 ISO 14001 ISO 45001 IEC 60076 VCA",
+          "code": "ISO 45001"
+        },
+        {
+          "source_url": "https://www.protrafo.com",
+          "checked_at": "2026-12-20",
+          "quote": "Certified management systems ISO 9001 ISO 14001 ISO 45001 IEC 60076 VCA",
+          "code": "IEC 60076"
+        }
+      ],
+      "tests": [
+        {
+          "source_url": "https://www.protrafo.com",
+          "checked_at": "2026-12-20",
+          "quote": "Temperature-rise, short-circuit and dielectric tests available on request",
+          "category": "temperature-rise"
+        },
+        {
+          "source_url": "https://www.protrafo.com",
+          "checked_at": "2026-12-20",
+          "quote": "Temperature-rise, short-circuit and dielectric tests available on request",
+          "category": "short-circuit"
+        },
+        {
+          "source_url": "https://www.protrafo.com",
+          "checked_at": "2026-12-20",
+          "quote": "Each transformer completes full routine testing before it leaves our factory.",
+          "category": "routine-type"
+        }
+      ],
+      "factory": {
+        "source_url": "https://www.protrafo.com",
+        "checked_at": "2026-12-20",
+        "quote": "Marco Polostraat 1, 7825 VM Emmen, The Netherlands",
+        "city": "Emmen"
+      }
+    },
+    {
+      "slug": "transformadores-gedelsa-s-a",
+      "name": "Transformadores Gedelsa, S.A.",
+      "country": "Spain",
+      "standards": [
+        {
+          "source_url": "https://gedelsa.com",
+          "checked_at": "2026-12-20",
+          "quote": "siguiendo los criterios de las normas IEC, EN y UNE específicas de este sector",
+          "code": "IEC"
+        },
+        {
+          "source_url": "https://gedelsa.com",
+          "checked_at": "2026-12-20",
+          "quote": "siguiendo los criterios de las normas IEC, EN y UNE específicas de este sector",
+          "code": "EN"
+        },
+        {
+          "source_url": "https://gedelsa.com",
+          "checked_at": "2026-12-20",
+          "quote": "siguiendo los criterios de las normas IEC, EN y UNE específicas de este sector",
+          "code": "UNE"
+        }
+      ],
+      "factory": {
+        "source_url": "https://gedelsa.com",
+        "checked_at": "2026-12-20",
+        "quote": "dedicada a la fabricación y reparación de transformadores de distribución y potencia, situados en la ciudad de Salamanca, España.",
+        "city": "Salamanca"
+      }
+    },
+    {
+      "slug": "rajasthan-powergen-transformer-private-limited",
+      "name": "Rajasthan Powergen Transformer Private Limited",
+      "country": "India",
+      "standards": [
+        {
+          "source_url": "https://www.rajasthanpower.in/",
+          "checked_at": "2026-12-20",
+          "quote": "is an ISO 9001:2015, 14001:2004,18001:2007 certified company",
+          "code": "ISO 9001:2015"
+        }
+      ],
+      "tests": [
+        {
+          "source_url": "https://www.rajasthanpower.in/",
+          "checked_at": "2026-12-20",
+          "quote": "we have type-tested over 10 transformer ratings.",
+          "category": "routine-type"
+        }
+      ],
+      "factory": {
+        "source_url": "https://www.rajasthanpower.in/",
+        "checked_at": "2026-12-20",
+        "quote": "infrastructures at Karola- Bhinmal Road, near Sanchore, Rajasthan",
+        "city": "Sanchore"
+      }
     }
   ]
 }
