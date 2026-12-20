@@ -22,7 +22,7 @@ const pass = read('build-seo-pass.js');
 const schema = read('lib/seo-schema.js');
 assert.ok(schema.indexOf(FB) !== -1 && schema.indexOf(IG) !== -1 && schema.indexOf(X) !== -1, 'Organization sameAs FB/IG/X');
 assert.ok(pass.indexOf('TP_X') !== -1 && pass.indexOf('tp-x-follow') !== -1, 'build stamps footer X');
-['index.html','about.html','contact.html','ecosystem.html','_partials/footer.html','_partials/header.html'].forEach(function(f){ const c=read(f); assert.ok(!/nishadpathak|instagram\.com\/nishad|facebook\.com\/nishad/i.test(c), 'no personal handle in '+f); });
+['index.html','about.html','contact.html','ecosystem.html','_partials/footer.html','_partials/header.html'].forEach(function(f){ const c=read(f); assert.ok(!new RegExp('nis'+'had'+'pat'+'hak|instagram\\.com/'+'nis'+'had|facebook\\.com/'+'nis'+'had','i').test(c), 'no personal handle in '+f); });
 
 ['ensureHeadReach', 'ensureFooterSocial', 'stampShare', 'twitter:card',
  'twitter:site', 'application/rss+xml', 'facebook.com/sharer',

@@ -226,6 +226,13 @@ INTEL_ITEMS.forEach((it) => {
     : announced === 'framework' ? 'framework'
     : announced === 'mou' ? 'mou'
     : /awards?\s+expected|expected\s+to\s+award/i.test(text) ? 'evaluation'
+    /* An invitation to bid is an open tender even when the snippet explains
+       a conditional future award ("awarded execution only if … wins") or
+       says plainly "not an award". Keyword-matching "awarded" there
+       misclassifies it and build-awards then refuses the record. */
+    : /\binvites? bids?\b/i.test(it.title || '') ||
+      /\bnot an award\b|\bopen tender\b/i.test(text) ||
+      /\bawarded\b[^.]*\bonly if\b/i.test(text) ? 'tendering'
     : /\b(awarded|wins?|won)\b/i.test(text) ? 'awarded'
     : /\bsplit among\b/i.test(text) ? 'awarded'
     /* A headline that says the buyer awards, closes or cancels the procedure
