@@ -40,7 +40,7 @@ const { stampHtml } = require('./adsense-inject');
 const { ensureLegalFooter } = require('./lib/legal-footer');
 const { ensureSiteX, chromeGaps } = require('./lib/site-x');
 const { ensureSkipTarget } = require('./lib/skip-target');
-const { ensureAnalytics } = require('./lib/analytics-stamp');
+const { ensureAnalytics, isExcluded, hasScript } = require('./lib/analytics-stamp');
 const { rootAbsoluteAssets } = require('./lib/shadow-asset-paths');
 
 const DIST = 'dist';
@@ -347,6 +347,7 @@ let stampErrors = 0;
       continue;
     }
     if (next !== html) { fs.writeFileSync(p, next); stamped++; }
+    if (!isExcluded(next, rel) && !(hasScript(next, 'consent.js') && hasScript(next, 'analytics.js'))) { console.error('  ! analytics stamp missing on ' + rel); stampErrors++; }
     const gaps = chromeGaps(next);
     if (gaps.length) {
       console.error('  ! X account link missing on ' + rel + ': ' + gaps.join(', '));
