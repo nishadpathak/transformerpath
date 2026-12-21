@@ -80,10 +80,20 @@ function el(props) {
   return node;
 }
 
+// analytics.js adds shared funnel context (page_type, user_role) to every
+// event; ownParams strips it so deepEqual checks the event's own params exactly.
+function ownParams(ev) {
+  const p = JSON.parse(JSON.stringify(ev[2]));
+  delete p.page_type; delete p.user_role;
+  return p;
+}
+
 // Learn view + engaged, outbound by section, search/filter without values.
 const learn = page('https://transformerpath.com/learn/design/module-1/', 'accepted');
 assert.deepEqual(learn.names(), ['learn_view']);
-assert.deepEqual(JSON.parse(JSON.stringify(learn.events()[0][2])), { section: 'learn', module: 'design_module-1' });
+assert.deepEqual(ownParams(learn.events()[0]), { section: 'learn', module: 'design_module-1' });
+assert.equal(learn.events()[0][2].page_type, 'learn', 'shared page_type context');
+assert.equal(learn.events()[0][2].user_role, 'unknown', 'user_role never inferred');
 learn.context.scrollY = 300; // 300 + 800 >= 75% of 1000
 learn.fire('scroll');
 learn.fire('scroll');
@@ -93,7 +103,7 @@ const events = page('https://transformerpath.com/events/wetex/', 'accepted');
 assert.deepEqual(events.names(), ['event_view']);
 events.fire('d:click', { target: el({ tagName: 'A', getAttribute: k => (k === 'href' ? 'https://example.org/register?token=secret' : null) }) });
 assert.deepEqual(events.names(), ['event_view', 'outbound_click']);
-assert.deepEqual(JSON.parse(JSON.stringify(events.events()[1][2])), { section: 'events', kind: 'external' });
+assert.deepEqual(ownParams(events.events()[1]), { section: 'events', kind: 'external' });
 assert.ok(!JSON.stringify(events.events()).includes('secret'), 'destination URL/token never sent');
 // A data-track link is owned by the data-track handler, not outbound_click.
 events.fire('d:click', { target: el({ tagName: 'A', getAttribute: k => (k === 'href' ? 'https://example.org/' : k === 'data-track' ? 'event_registration_click' : null), getAttributeNames: () => ['data-track'] }) });
@@ -116,7 +126,7 @@ setTimeout(() => {
   tool.fire('d:input', { target: el({ tagName: 'INPUT', id: 'h2', type: 'number' }) });
   tool.fire('d:input', { target: el({ tagName: 'INPUT', id: 'ch4', type: 'number' }) });
   assert.deepEqual(tool.names(), ['calculator_started']);
-  assert.deepEqual(JSON.parse(JSON.stringify(tool.events()[0][2])), { tool: 'dga_interpreter' });
+  assert.deepEqual(ownParams(tool.events()[0]), { tool: 'dga_interpreter' });
 
   const ws = page('https://transformerpath.com/workspace.html', 'accepted');
   ws.fire('d:submit', { target: { id: 'magicForm', getAttribute: () => null } });
@@ -133,7 +143,7 @@ setTimeout(() => {
   // Profile view for a previously untracked section.
   const svc = page('https://transformerpath.com/services/actom/', 'accepted');
   assert.deepEqual(svc.names(), ['directory_profile_view']);
-  assert.deepEqual(JSON.parse(JSON.stringify(svc.events()[0][2])), { section: 'services', source: 'actom' });
+  assert.deepEqual(ownParams(svc.events()[0]), { section: 'services', source: 'actom' });
 
   console.log('GA4 wiring: stamp coverage, delegated events, no PII, consent gate passed.');
 }, 900);
