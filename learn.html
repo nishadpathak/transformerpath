@@ -223,6 +223,15 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
 })();
 </script>
 <main id="main" tabindex="-1">
+<section data-christmas-special style="background:#0d1b2e;color:#fff;padding:18px 16px;text-align:center;border-bottom:3px solid #f5a623">
+  <p style="margin:0 0 6px;font-weight:800;font-size:1.05rem">🎄 Christmas specials — until 31 Dec 2026</p>
+  <p style="margin:0 0 12px;color:#dbe6f2">Learning <s>$199</s> <b style="color:#f5a623">$149</b> for 12 months, no auto-renewal · Featured + Verified <s>$699/yr</s> <b style="color:#f5a623">$599</b> for 12 months plus tax, single payment</p>
+  <p style="margin:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <a href="/checkout/?product=learning_christmas" style="background:#f5a623;color:#0d1b2e;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none">Get Learning — $149</a>
+    <a href="/checkout/?product=featured_verified_christmas" style="background:#fff;color:#0d1b2e;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none">Featured + Verified — $599</a>
+  </p>
+</section>
+<script>if(Date.now()>Date.parse('2026-12-31T20:00:00Z')){document.querySelectorAll('[data-christmas-special]').forEach(function(e){e.remove()})}</script>
 <section class="hero learn-hero">
   <div class="container">
     <h1>Learn Transformer <span>Design</span></h1>
