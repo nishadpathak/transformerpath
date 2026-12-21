@@ -48,6 +48,7 @@ function indiaSupplierIdentity() {
 }
 const { facilityBadge } = require('./lib/provenance-badge');
 const comtrade = require('./lib/comtrade-hs8504');
+const seoSchema = require('./lib/seo-schema');
 function slugify(s) { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/&/g, 'and').replace(/['’´]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
 
 function gccConfirmedIso() {
@@ -85,6 +86,11 @@ const { loadEvents } = require('./lib/events-reader');
 const { dubaiToday } = require('./lib/event-display');
 const EVENTS = loadEvents();
 const INTEL = JSON.parse(fs.readFileSync('data/intel.json', 'utf8'));
+/* Daily Intel items carry country + publication_date; market hubs surface
+ * recent procurement signals from here before they reach the tender register. */
+const INTEL_NEWS = (() => { try { const d = JSON.parse(fs.readFileSync('data/intel-news.json', 'utf8')); return Array.isArray(d) ? d : []; } catch (e) { return []; } })();
+const { PAYMENT_LINKS } = require('./lib/paid-listings');
+function paidPrice(id) { const p = PAYMENT_LINKS[id]; return (p && p.url && p.amountCents) ? '$' + Math.round(p.amountCents / 100).toLocaleString('en-US') : ''; }
 const STATS = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8'));
 const { marketTenderSnapshot, marketTenderView } = require('./lib/market-tender-register');
 const { dualZoneLabel } = require('./lib/tender-time');
@@ -94,6 +100,7 @@ const TENDERS = JSON.parse(fs.readFileSync('data/tenders.json', 'utf8')).tenders
 const indiaHub = require('./lib/india-market-hub');
 const regional = require('./lib/regional-market-hubs');
 const buyerRegional = require('./lib/buyer-regional-hubs');
+const latamSeo = require('./lib/latam-seo-aeo');
 const tenderIntake = require('./lib/tender-notices');
 const TENDER_INTAKE = tenderIntake.load('data/tender-notices.json').concat(tenderIntake.load('data/public-tender-notices.json'));
 const MARKET_TENDERS = marketTenderSnapshot(TENDERS, TENDER_INTAKE, BUILD_NOW);
@@ -592,19 +599,105 @@ const PROCUREMENT_HISTORY_STATUS = {
   CANCELLED: 'Cancelled', PROCUREMENT_PLAN: 'Procurement plan', FRAMEWORK: 'Framework', MOU: 'MoU'
 };
 const tenderDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', dateStyle: 'medium' });
+
+/* Transformer scope grade for a tender/award row. Missing or unrecognised
+ * values are UNKNOWN — never upgraded from substation context alone. */
+function scopeGrade(row) {
+  const v = String((row && row.transformer_scope) || '').toUpperCase();
+  return (v === 'CONFIRMED' || v === 'INFERRED') ? v : 'UNKNOWN';
+}
+function scopeTag(row) {
+  const g = scopeGrade(row);
+  const label = g === 'CONFIRMED' ? 'Scope: Confirmed' : g === 'INFERRED' ? 'Scope: Inferred' : 'Scope: Unknown';
+  return '<span class="tpill" data-scope-grade="' + g.toLowerCase() + '">' + label + '</span>';
+}
+function ratingLabel(row) {
+  const bits = [row.rating, row.voltage].map(function (x) { return String(x || '').trim(); }).filter(Boolean);
+  return bits.length ? bits.join(' · ') : 'rating not stated';
+}
+
+/* Recent Daily Intel procurement signals for this country that are not yet
+ * tender-register rows. Scope is read only from explicit wording in the
+ * sourced snippet ("scope is inferred" / "scope is confirmed"); anything
+ * else stays Unknown. Bid/award dates are extracted only when the snippet
+ * states them in words; otherwise they are shown as not stated. */
+function intelSignalsFor(m, tenders) {
+  const known = tenders.current.concat(tenders.history).map(function (t) {
+    return String(t.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  });
+  return INTEL_NEWS.filter(function (it) {
+    if (!it || !sameMarketCountry(it.country, m)) return false;
+    /* Title-level tender wording or a stated bid deadline only: a snippet
+     * saying "not equipment procurement" must not qualify as a signal. */
+    if (!/\btenders?\b/i.test(String(it.title || '')) && !/bids (?:are )?due/i.test(String(it.snippet || ''))) return false;
+    const norm = String(it.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    return !known.some(function (k) { return k && (norm.indexOf(k) >= 0 || k.indexOf(norm) >= 0); });
+  }).sort(function (a, b) {
+    return String(b.publication_date || b.date_iso || '').localeCompare(String(a.publication_date || a.date_iso || ''));
+  }).slice(0, 3).map(function (it) {
+    const text = String(it.snippet || '');
+    const scope = /scope is inferred|inferred from/i.test(text) ? 'INFERRED'
+      : /scope is confirmed|confirmed transformer (supply|scope)/i.test(text) ? 'CONFIRMED' : 'UNKNOWN';
+    const due = text.match(/bids (?:are )?due (\d{1,2} [A-Za-z]+ \d{4})/i);
+    const award = text.match(/expected award is (\d{1,2} [A-Za-z]+ \d{4})/i);
+    return { item: it, scope: scope, bidsDue: due ? due[1] : '', expectedAward: award ? award[1] : '' };
+  });
+}
+/* Plain scope rationale per grade. Inferred is never upgraded: a general
+ * substation/project notice does not confirm transformer supply. */
+function scopeRationale(scope) {
+  if (scope === 'CONFIRMED') return 'Notice explicitly specifies transformer supply; verify ratings, quantities and amendments in the primary documents.';
+  if (scope === 'INFERRED') return 'Classified under power substations or a wider project; transformer count, MVA rating and manufacturer are not stated in the notice, so transformer scope is inferred from substation context, not confirmed.';
+  return 'Notice summary does not state transformer scope; count, rating and manufacturer are unstated — verify against the primary notice before treating it as transformer demand.';
+}
+function renderIntelSignals(m, tenders) {
+  const signals = intelSignalsFor(m, tenders);
+  if (!signals.length) return '';
+  const cell = 'padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top';
+  const rows = signals.map(function (sig) {
+    const it = sig.item;
+    const srcDate = it.publication_date || it.date_iso || '';
+    const details = [
+      it.value ? esc(it.value) : '',
+      it.buyer ? 'Buyer: ' + esc(it.buyer) : '',
+      sig.bidsDue ? 'Bids due ' + esc(sig.bidsDue) : 'Bid deadline not stated',
+      sig.expectedAward ? 'Expected award ' + esc(sig.expectedAward) : '',
+      srcDate ? 'Source date <time datetime="' + esc(srcDate) + '">' + esc(fmt(srcDate)) + '</time>' : 'Source date not stated',
+      it.url ? '<a href="' + esc(it.url) + '" rel="noopener">Check official notice</a>' : ''
+    ].filter(Boolean).join(' · ');
+    return '<tr data-listing="intel-signal" data-scope-grade="' + sig.scope.toLowerCase() + '">' +
+      '<td style="' + cell + '"><b>' + esc(it.title) + '</b></td>' +
+      '<td style="' + cell + '">' + scopeTag({ transformer_scope: sig.scope }) + '</td>' +
+      '<td style="' + cell + '">' + details + '</td>' +
+      '<td style="' + cell + '">' + esc(scopeRationale(sig.scope)) + '</td></tr>';
+  }).join('');
+  return '<section aria-labelledby="market-intel-signals-title"><h2 id="market-intel-signals-title">Scope-graded tenders &amp; tracked signals</h2>' +
+    '<p style="font-size:.88rem;color:var(--muted)">Tracked procurement signals (Daily Intel) for ' + esc(m.name) + '. Scope grades — Confirmed, Inferred or Unknown — separate confirmed transformer supply from inferred or unknown scope; verify full terms and deadlines on the primary notice.</p>' +
+    '<div class="tbl-responsive"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:.88rem"><thead><tr>' +
+    ['Record / notice', 'Scope grade', 'Key details &amp; dates', 'Scope rationale'].map(function (h) {
+      return '<th scope="col" style="text-align:left;padding:8px 10px;border-bottom:2px solid var(--border);color:var(--muted)">' + h + '</th>';
+    }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div></section>';
+}
+
 function renderMarketProcurement(tenders, m) {
   const count = tenders.current.length;
   const notices = tenders.current.slice(0, 6).map(function (t) {
     const exact = parseCloseInstant(t.deadline);
     const label = exact ? dualZoneLabel(exact, t.portal_timezone)
       : tenderDate.format(Date.parse(t.deadline + 'T00:00:00Z')) + ' (time not stated)';
-    return '<li style="margin:8px 0" data-listing="tender" data-tender-status="' + esc(t.status) + '" data-project-country="' + esc(t.project_country || t.country || '') +
-      '"><b>' + esc(t.title) + '</b> · <time datetime="' + esc(t.deadline) + '">' + esc(label) + '</time> · <a href="' + esc(t.source) +
-      '" rel="noopener">Check official notice</a>' + (t.summary ? '<p style="font-size:.88rem;color:var(--muted);margin:.25rem 0">' + esc(t.summary) + '</p>' : '') + '</li>';
+    return '<li style="margin:8px 0" data-listing="tender" data-tender-status="' + esc(t.status) + '" data-scope-grade="' + scopeGrade(t).toLowerCase() + '" data-project-country="' + esc(t.project_country || t.country || '') +
+      '"><b>' + esc(t.title) + '</b> ' + scopeTag(t) + ' · ' + esc(ratingLabel(t)) +
+      (t.buyer ? ' · Buyer: ' + esc(t.buyer) : '') +
+      ' · bids due <time datetime="' + esc(t.deadline) + '">' + esc(label) + '</time>' +
+      (t.last_verified ? ' · last verified ' + esc(t.last_verified) : '') +
+      ' · <a href="' + esc(t.source) + '" rel="noopener">Check official notice</a>' +
+      (t.summary ? '<p style="font-size:.88rem;color:var(--muted);margin:.25rem 0">' + esc(t.summary) + '</p>' : '') + '</li>';
   }).join('');
   const history = tenders.history.slice(0, 6).map(function (t) {
-    return '<li style="margin:8px 0" data-listing="procurement-record" data-tender-status="' + esc(t.status) + '" data-project-country="' +
-      esc(t.project_country || t.country || '') + '"><b>' + esc(t.title) + '</b> · ' + esc(PROCUREMENT_HISTORY_STATUS[t.status] || 'Status unverified') + '</li>';
+    return '<li style="margin:8px 0" data-listing="procurement-record" data-tender-status="' + esc(t.status) + '" data-scope-grade="' + scopeGrade(t).toLowerCase() + '" data-project-country="' +
+      esc(t.project_country || t.country || '') + '"><b>' + esc(t.title) + '</b> ' + scopeTag(t) + ' · ' + esc(ratingLabel(t)) +
+      (t.buyer ? ' · Buyer: ' + esc(t.buyer) : '') + ' · ' + esc(PROCUREMENT_HISTORY_STATUS[t.status] || 'Status unverified') +
+      (t.last_verified ? ' · last verified ' + esc(t.last_verified) : '') + '</li>';
   }).join('');
   const country = '?country=' + encodeURIComponent(m.gridsName || m.name);
   return '<section id="market-open-tenders" aria-labelledby="market-open-title"><h2 id="market-open-title">Open tender notices (' + count +
@@ -692,16 +785,31 @@ function marketPage(m) {
   const buyerRegionalSlug = Object.keys(buyerRegional.guides).find(function (slug) {
     return buyerRegional.guides[slug].cards.some(function (card) { return card[1] === '/markets/' + m.slug + '/'; });
   });
-  const pageTitle = isIndia ? 'India Transformer Hub' : 'Transformer Industry — ' + m.name;
+  /* Country market hub template: "{Country} Transformer Market, Grids &
+   * Tenders". Title budget 50-62 chars incl. brand; long country names drop
+   * "Grids &" first, then "& Tenders", rather than truncating mid-word. */
+  const pageTitle = isIndia ? 'India Transformer Hub' : m.name + ' Transformer Market, Grids & Tenders';
   const metaTitle = isIndia ? 'India Transformer Hub: Suppliers, News and Tenders' :
-    m.slug === 'china' ? 'China Transformer Market: Suppliers and Tenders' : pageTitle;
+    m.slug === 'china' ? 'China Transformer Market: Suppliers and Tenders' :
+    (pageTitle + ' | TransformerPath').length <= 62 ? pageTitle :
+    (m.name + ' Transformer Market & Tenders | TransformerPath').length <= 62 ? m.name + ' Transformer Market & Tenders' :
+    m.name + ' Transformer Market';
   const pageDescription = isIndia
     ? 'India transformer news, buyer tenders with IST submission times, contract awards and sourced supplier clusters across manufacturing, materials, testing and service.'
     : m.slug === 'china'
       ? 'China transformer suppliers, SGCC and CSG grid context, HS 8504 trade figures and sourced manufacturer records. Tenders listed when a verified notice exists.'
       : m.slug === 'usa'
         ? 'US transformer market: grid hardening, renewables, data-centre load and ageing assets, plus sourced manufacturers, projects and open tenders.'
-        : m.blurb;
+        : (function () {
+            /* Supplied meta template, kept inside the 140-155 budget by
+             * choosing the first variant that fits the country name. */
+            const variants = [
+              m.name + ' transformer market: grid & tender signals with confirmed/inferred/unknown scope grading, source dates, guides and CSV/RFQ tools.',
+              'Sourced transformer intelligence for ' + m.name + ': grid & tender signals, scope grading (confirmed/inferred/unknown), source dates, guides and CSV/RFQ tools.',
+              m.name + ' transformer market on TransformerPath: grid & tender signals, confirmed/inferred/unknown scope grading, source dates and guides.'
+            ];
+            return variants.find(function (v) { return v.length >= 140 && v.length <= 155; }) || variants[0];
+          })();
   const mk = makersFor(m); const g = gridsFor(m);
   const evs = eventsFor(m); const intel = intelFor(m);
   const utl = (g && g.grids) ? g.grids : [];
@@ -713,7 +821,8 @@ function marketPage(m) {
   const utlHtml = utl.map(function (u) { return '<div class="mk-row"><b>' + esc(u[0]) + '</b><span class="city">' + esc(u[1]) + '</span><span class="prof">' + esc(u[2]) + '</span>' + (u[3] ? ' <a href="' + esc(u[3]) + '" style="color:var(--accent);font-size:.78rem" target="_blank" rel="noopener">↗</a>' : '') + '</div>'; }).join('');
   const evHtml = evs.map(function (ev) {
     const hub = ev.series_slug ? ('../../events/' + ev.series_slug + '/') : (ev.u || '../../events.html');
-    return '<li style="margin:6px 0"><a href="' + esc(hub) + '" style="color:var(--accent)">' + esc(ev.n) + '</a> <span style="color:var(--muted);font-size:.85rem">' + fmt(ev.s) + ' · ' + esc(ev.c) + ', ' + esc(ev.co) + '</span>' + (ev.u ? ' · <a href="' + esc(ev.u) + '" target="_blank" rel="noopener" style="color:var(--accent)">Official site</a>' : '') + '</li>';
+    const range = (ev.e && ev.e !== ev.s) ? fmt(ev.s) + ' – ' + fmt(ev.e) : fmt(ev.s);
+    return '<li style="margin:6px 0"><a href="' + esc(hub) + '" style="color:var(--accent)">' + esc(ev.n) + '</a> <span style="color:var(--muted);font-size:.85rem">' + range + ' · ' + esc(ev.c) + ', ' + esc(ev.co) + (ev.source_checked_at ? ' · source checked ' + esc(fmt(ev.source_checked_at)) : '') + '</span>' + (ev.u ? ' · <a href="' + esc(ev.u) + '" target="_blank" rel="noopener" style="color:var(--accent)">Official site</a>' : '') + '</li>';
   }).join('') || '<li style="color:var(--muted)">No confirmed local edition is published yet — check the events calendar.</li>';
   const intelHtml = intel.map(function (it) { return '<li style="margin:6px 0"><b style="color:var(--text)">' + esc(it.title) + '</b><p style="color:var(--muted);font-size:.86rem;margin:2px 0 0">' + esc(it.snippet.slice(0, 200)) + (it.snippet.length > 200 ? '…' : '') + '</p></li>'; }).join('') || '<li style="color:var(--muted)">No published intelligence items for this market yet. Curated Daily Intel is refreshed at build — see <a href="../../intel.html">Daily Intel</a> for the latest feed.</li>';
   // Structured business-intelligence feed (typed company developments + projects).
@@ -741,8 +850,34 @@ function marketPage(m) {
   const painBlock = (m.slug === 'usa' ? painNotes.act45xHtml() + painNotes.baajaHtml() : '') +
     (m.slug === 'china' ? painNotes.chinaQuoteHtml() : '');
   const url = 'https://transformerpath.com/markets/' + m.slug + '/';
-  const schema = '<script type="application/ld+json">' + JSON.stringify(faqSchema) + '</script>' +
-    '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: pageTitle, url: url, description: pageDescription }) + '</script>';
+  /* CollectionPage for the country market: about is the stated country,
+   * items are the manufacturer profiles listed on this page (first 14, as
+   * rendered), each linking to its sourced profile. */
+  const collectionNode = seoSchema.collectionPageNode(url, {
+    name: pageTitle,
+    description: pageDescription,
+    aboutCountry: m.name,
+    dateModified: STATS.updated,
+    items: mk.slice(0, 14).map(function (x) {
+      const slug = csl(x.name);
+      return slug ? { name: x.name, url: 'https://transformerpath.com/manufacturers/' + slug + '/' } : null;
+    }).filter(Boolean)
+  });
+  const latamEvent = latamSeo.COUNTRIES[m.slug] && latamSeo.COUNTRIES[m.slug].event
+    ? latamSeo.eventNode(latamSeo.COUNTRIES[m.slug].event) : null;
+  /* BreadcrumbList matching the visible Home > Markets > {Country} trail;
+   * final item is the current page, so it carries no item URL. The dist
+   * SEO pass strips and restamps this canonically. */
+  const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://transformerpath.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Markets', item: 'https://transformerpath.com/markets.html' },
+    { '@type': 'ListItem', position: 3, name: m.name }
+  ] };
+  const schema = '<script type="application/ld+json">' + JSON.stringify(breadcrumbSchema) + '</script>' +
+    '<script type="application/ld+json">' + JSON.stringify(faqSchema) + '</script>' +
+    (latamEvent ? '<script type="application/ld+json">' + JSON.stringify(Object.assign({ '@context': 'https://schema.org' }, latamEvent)) + '</script>' : '') +
+    '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: pageTitle, url: url, description: pageDescription }) + '</script>' +
+    (collectionNode ? '<script type="application/ld+json">' + JSON.stringify(Object.assign({ '@context': 'https://schema.org' }, collectionNode)) + '</script>' : '');
   const mkCount = mk.length;
 
   const facs = factoriesFor(m);
@@ -793,6 +928,60 @@ function marketPage(m) {
     }).join('') + '</div>'
   ) : '<p style="color:var(--muted);font-size:.85rem">Browse the global <a href="../../components.html" style="color:var(--accent)">Components Directory</a> for regional suppliers.</p>';
 
+  /* Market & grid snapshot (template section 2): every figure is bound to
+   * the same records rendered below; unknowns stay unstated, never filled. */
+  const snapshotRows = [
+    ['Grid operators mapped', utl.length ? utl.map(function (u) { return esc(u[0]); }).join('; ') : 'Not stated in the grid directory yet'],
+    ['Nominal voltage / frequency', (utl.length && utl[0][2] ? esc(utl[0][2]) + ' · ' : '') + (g ? esc(g.freq) + ' Hz' + (g.sync ? ' · ' + esc(g.sync) : '') : 'Not stated')],
+    ['Manufacturers tracked', mkCount + ' in the ' + esc(m.name) + ' census'],
+    ['Open tender notices', isIndia ? 'See India tender module above' : tenders.current.length + ' with published deadlines at build (scope grades shown per notice)'],
+    ['Upcoming events', evs.length ? evs.length + ' confirmed local edition' + (evs.length === 1 ? '' : 's') + ' · next: ' + esc(evs[0].n) + ' (' + fmt(evs[0].s) + ')' : 'No confirmed local edition published yet'],
+    ['Scope & standards note', 'Directory entries and guides are informational — not product certification or formal compliance sign-off. Confirm capability and fit directly with suppliers.']
+  ];
+  const snapshotHtml = '<section aria-labelledby="market-snapshot-title"><h2 id="market-snapshot-title">' + esc(m.name) + ' market &amp; grid snapshot</h2>' +
+    '<div class="tbl-responsive"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem"><tbody>' +
+    snapshotRows.map(function (r) {
+      return '<tr><th scope="row" style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);color:var(--muted);white-space:nowrap;vertical-align:top">' + esc(r[0]) + '</th><td style="padding:8px 10px;border-bottom:1px solid var(--border)">' + r[1] + '</td></tr>';
+    }).join('') + '</tbody></table></div></section>';
+
+  /* Answer-first market overview (template section 1). Saudi Arabia uses
+   * the supplied sample copy; other hubs get the same structure without
+   * claiming a scale the records do not show. */
+  const overviewText = m.slug === 'saudi-arabia'
+    ? 'Saudi Arabia combines large-scale grid, substation, and facility investment with notices that often require careful scope verification—so tracking transformer supply as Confirmed, Inferred, or Unknown prevents misreading general substation tenders as direct transformer orders. Engineers and suppliers evaluating opportunities in Saudi Arabia cross-check notice scope, bid/award milestones, and site/ambient conditions before quoting or planning capacity.'
+    : 'Transformer demand in ' + m.name + ' sits inside wider grid, substation and facility notices that often require careful scope verification—so tracking transformer supply as Confirmed, Inferred, or Unknown prevents misreading general substation tenders as direct transformer orders. Engineers and suppliers evaluating opportunities in ' + m.name + ' cross-check notice scope, bid/award milestones, and site/ambient conditions before quoting or planning capacity.';
+  const overviewHtml = isIndia ? '' : '<section aria-labelledby="market-overview-title"><h2 id="market-overview-title">Market &amp; procurement overview</h2>' +
+    '<p style="color:var(--text)"><strong>' + esc(overviewText) + '</strong></p></section>';
+
+  /* Grid, supplier & event context (template section 3): counts bound to
+   * the census in data/site-stats.json, never hard-coded. Past editions
+   * are not listed as upcoming — eventsFor already filters by end date. */
+  const contextHtml = isIndia ? '' : '<section aria-labelledby="market-context-title"><h2 id="market-context-title">Grid, supplier &amp; event context</h2><ul>' +
+    '<li style="margin:6px 0"><a href="../../grids.html" style="color:var(--accent)">World Grids</a> (' + STATS.gridMarkets + ' countries, ' + STATS.gridOperators + ' operators) — voltages, frequencies and official links.</li>' +
+    '<li style="margin:6px 0"><a href="../../manufacturers.html" style="color:var(--accent)">Manufacturers</a> (' + STATS.manufacturers + ' companies across ' + STATS.manufacturingCountries + ' manufacturing countries); ' + mkCount + ' tracked in ' + esc(m.name) + '.</li>' +
+    '<li style="margin:6px 0"><a href="../../components.html" style="color:var(--accent)">Components</a> — including <a href="../../manufacturers/capability/oltc-tap-changers/" style="color:var(--accent)">OLTC (on-load tap-changer) suppliers</a> and insulation materials.</li>' +
+    '<li style="margin:6px 0"><a href="../../events.html" style="color:var(--accent)">Events</a> — ' + (evs.length ? evs.length + ' upcoming confirmed edition' + (evs.length === 1 ? '' : 's') + ' in ' + esc(m.name) + ', next: ' + esc(evs[0].n) + ' (' + fmt(evs[0].s) + (evs[0].e && evs[0].e !== evs[0].s ? ' – ' + fmt(evs[0].e) : '') + ')' : 'no upcoming confirmed edition in ' + esc(m.name) + ' yet') + '.</li>' +
+    '</ul></section>';
+
+  const guidesHtml = '<section aria-labelledby="market-guides-title"><h2 id="market-guides-title">Relevant engineering guides</h2>' +
+    '<p style="font-size:.88rem;color:var(--muted)">Pair tender and specification work in ' + esc(m.name) + ' with established IEC / IEEE practice — reference guidance, not product certification.</p><ul>' +
+    '<li style="margin:6px 0"><a href="../../guides/transformer-inquiry/" style="color:var(--accent)">Write the transformer inquiry</a> — ratings, cooling, vector group and tests to specify before requesting quotes.</li>' +
+    '<li style="margin:6px 0"><a href="../../guides/reading-a-transformer-nameplate/" style="color:var(--accent)">Read the transformer nameplate</a> — what each rating line does and does not promise.</li>' +
+    '<li style="margin:6px 0"><a href="../../guides/cooling-and-temperature-rise/" style="color:var(--accent)">Cooling codes and temperature rise</a> — ONAN/ONAF designations, IEC vs IEEE/ANSI limits and site ambient derating.</li>' +
+    '<li style="margin:6px 0"><a href="../../guides/vector-group-and-paralleling/" style="color:var(--accent)">Vector group and paralleling</a> — phase displacement, impedance and ratio checks before paralleling.</li>' +
+    '<li style="margin:6px 0"><a href="../../guides/factory-acceptance-tests/" style="color:var(--accent)">Factory acceptance tests (IEC 60076-1 / IEEE C57.12.90)</a> — routine and type test records to require.</li>' +
+    '</ul></section>';
+
+  const tendersCsvPrice = paidPrice('csv_tenders');
+  const learningPrice = paidPrice('learning');
+  const proPrice = paidPrice('engineering_pro');
+  const conversionHtml = '<p style="font-size:.9rem;color:var(--muted);margin:10px 0 0">Post a requirement free on the <a href="../../rfq.html" style="color:var(--accent)">RFQ Board</a>' +
+    (tendersCsvPrice ? ', or export structured tender data with <a href="../../data.html#csv_tenders" style="color:var(--accent)">Tenders CSV — ' + tendersCsvPrice + '</a> (one-time checkout)' : '') +
+    ' and the broader <a href="../../data.html" style="color:var(--accent)">Data CSVs</a>' +
+    (learningPrice ? '; build design depth with <a href="../../learn.html" style="color:var(--accent)">Learning — ' + learningPrice + '</a> (12 months access)' : '') +
+    (proPrice ? ' or <a href="../../pricing.html" style="color:var(--accent)">Engineering Pro — ' + proPrice + '</a>' : '') +
+    '. Refunds are conditional — a refund may be requested within 14 days if learning material was not substantially accessed; delivered files may be non-refundable. Sourced summaries reflect recorded dates and scope grades (confirmed vs inferred vs unknown); verify full tender terms on primary notices — TransformerPath does not provide product certification or engineering sign-off.</p>';
+
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + esc(metaTitle) + ' | TransformerPath</title>' +
     '<meta name="description" content="' + esc(pageDescription) + '">' +
@@ -803,12 +992,15 @@ function marketPage(m) {
     '<link rel="stylesheet" href="../../style.css?v=12"><link rel="preconnect" href="https://www.googletagmanager.com" crossorigin><link rel="preconnect" href="https://www.google-analytics.com"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
     '<style>.c-wrap{max-width:940px;margin:0 auto;padding:44px 20px 90px}.c-wrap h1{font-size:1.9rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem;max-width:760px}.c-wrap .mk-row{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.92rem}.c-wrap .mk-row b{color:var(--ink)}.c-wrap .mk-row .city{color:var(--muted);font-size:.82rem}.c-wrap .mk-row .prof{color:var(--accent);font-size:.78rem;font-weight:600;margin-left:auto}.c-wrap h2{font-size:1.25rem;color:var(--ink);margin-top:26px}.c-wrap .tpill{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.74rem;color:var(--text);margin:3px 4px 3px 0}.stats{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.stats .s{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 16px}.stats .s b{color:var(--accent);font-size:1.15rem;display:block}.stats .s span{color:var(--muted);font-size:.78rem}.tbl-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch}.vbadge{color:var(--green);font-weight:700;font-size:.78rem}</style>' + schema +
     (isIndia ? indiaHub.renderHeadings() : '') + '</head>\n<body>\n' + HEAD + '\n<main class="c-wrap" data-market="' + esc(m.slug) + '" data-market-country="' + esc(m.gridsName) + '">' +
-    '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../markets.html" style="color:var(--accent)">Markets</a> › ' + esc(m.name) + '</nav>' +
+    '<nav aria-label="Breadcrumb" style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../" style="color:var(--accent)">Home</a> › <a href="../../markets.html" style="color:var(--accent)">Markets</a> › <span aria-current="page">' + esc(m.name) + '</span></nav>' +
     '<h1>' + (m.slug === 'china' ? 'Transformer industry in China' : (m.flag + ' ' + esc(pageTitle))) + '</h1>' +
     '<p class="lead">' + esc(isIndia ? 'Explore the Indian transformer ecosystem: see what buyers are procuring, track capacity and grid news, and find suppliers by region and capability.' : m.blurb) + '</p>' +
+    '<p style="font-size:.82rem;color:var(--muted)">Sourced market and grid hub for ' + esc(m.name) + ' · census data checked ' + esc(fmt(STATS.updated)) + ' · scope graded as Confirmed, Inferred, or Unknown · tender, Intel and event rows below show their own source dates.</p>' +
+    overviewHtml +
     (isIndia ? indiaHub.renderNav() + indiaHub.renderTenders(INDIA_TENDERS) + indiaHub.renderNews() + indiaHub.renderDirectory() : '') +
     (regionalSlug ? '<p class="market-parent"><a href="' + regional.pathFor(regionalSlug) + '">' + esc(regional.CONFIG[regionalSlug].label) + ' transformer market hub</a></p>' : '') +
     (buyerRegionalSlug ? '<p class="market-parent"><a href="' + buyerRegional.pathFor(buyerRegionalSlug) + '">' + esc(buyerRegional.guides[buyerRegionalSlug].label) + ' transformer sourcing guide</a></p>' : '') +
+    latamSeo.countryBlock(m.slug, m.name) +
     (m.slug === 'saudi-arabia' ? '<p><a href="https://www.sera.gov.sa/-/media/760cb4c6f4d7482fbae4325f53e035d1.ashx" rel="noopener">Saudi Arabian Grid Code: 60 Hz nominal transmission frequency</a></p>' : '') +
     gccCoverageHtml(m) +
     (isIndia ? '' : (function () {
@@ -840,11 +1032,15 @@ function marketPage(m) {
     (isIndia ? '' : '<div class="s"><b>' + tenders.current.length + '</b><span>open notices at build</span></div>') +
     '<div class="s"><b>' + evs.length + '</b><span>upcoming events</span></div>' +
     '</div>' +
+    snapshotHtml +
+    contextHtml +
+    (isIndia ? '' : renderIntelSignals(m, tenders)) +
     comtrade.sectionHtml(m.gridsName) +
     '<h2>Grid &amp; utilities</h2>' + (utlHtml || '<p style="color:var(--muted)">See the grid directory for operator details.</p>') +
     '<h2>Confirmed manufacturing plants &amp; facilities (' + plantFigure(facs.length) + ')</h2>' + facsHtml +
     (researchHtml ? '<h2>Facility research queue (' + research.length + ')</h2>' + researchHtml : '') +
-    '<h2>Transformer manufacturers</h2><p style="font-size:.85rem;color:var(--muted)">' + mkCount + ' manufacturers tracked in the ' + esc(m.name) + ' census — the same unique-company count as the figure above. <a href="../../manufacturers/' + slugify(m.manufName) + '.html" style="color:var(--accent)">All ' + esc(m.name) + ' manufacturers →</a></p>' + (mkHtml || '<p style="color:var(--muted)">No manufacturers listed yet.</p>') +
+    '<h2>Transformer manufacturers</h2><p style="font-size:.85rem;color:var(--muted)">' + mkCount + ' manufacturers tracked in the ' + esc(m.name) + ' census — the same unique-company count as the figure above. <a href="../../manufacturers/' + slugify(m.manufName) + '.html" style="color:var(--accent)">All ' + esc(m.name) + ' manufacturers →</a></p>' +
+    '<p style="font-size:.85rem;color:var(--muted)">Directory listing or profile verification is not product certification; confirm plant capability, ratings and fit directly with each supplier.</p>' + (mkHtml || '<p style="color:var(--muted)">No manufacturers listed yet.</p>') +
     (isIndia ? indiaSupplierIdentity() : '') +
     (isIndia ? '' : renderMarketProcurement(tenders, m)) +
     (isIndia ? '<section class="india-module" id="india-awards" aria-labelledby="india-awards-title"><h2 id="india-awards-title">India transformer contract awards</h2>' + awardsHtml + '<p><a href="/awards.html">Browse the full awards board</a></p></section>' : '<h2>Recent transformer contract awards (' + awards.length + ')</h2>' + awardsHtml) +
@@ -854,13 +1050,14 @@ function marketPage(m) {
     (isIndia ? '' : '<h2>Projects &amp; intelligence</h2><ul>' + intelHtml + '</ul>') +
     '<h2>Upcoming events</h2><ul>' + evHtml + '</ul>' +
     (m.slug === 'colombia' && evs.some(function (ev) { return ev.id === stepLocale.ID; }) ? stepLocale.handoffLink('en') : '') +
+    guidesHtml +
     '<h2>Technical context</h2><ul>' + techHtml + '</ul>' +
     painBlock +
     '<h2>Frequently asked</h2>' + faqHtml +
     '<h2>Related reading</h2><div style="margin:4px 0 8px">' + kmapFor(m).map(function (s) { return '<a class="tpill" href="../../knowledge/' + s + '.html">' + esc(knowLabel(s)) + '</a>'; }).join(' ') + '</div>' +
     tpAff.tripOffers({ slug: m.slug, place: 'a site visit in ' + m.name, prefix: '../../', disclosureHref: '../../affiliate-disclosure.html' }) +
     '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px"><b style="color:var(--text)">Find transformer suppliers in ' + esc(m.name) + '</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a requirement and TransformerPath will match it against the ' + esc(m.name) + ' and regional manufacturing base.</p>' +
-    '<a class="btn btn-amber" href="../../rfq.html" data-track="rfq_started" data-track-component_category="' + esc(m.name) + ' market">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../../list-company.html" data-track="supplier_claim_started" data-track-component_category="' + esc(m.name) + ' market">Are you a supplier here? Get Verified →</a></div>' +
+    '<a class="btn btn-amber" href="../../rfq.html" data-track="rfq_started" data-track-component_category="' + esc(m.name) + ' market">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../../list-company.html" data-track="supplier_claim_started" data-track-component_category="' + esc(m.name) + ' market">Are you a supplier here? Get Verified →</a>' + conversionHtml + '</div>' +
     '<div style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:8px">Learn more: <a href="../../knowledge.html" style="color:var(--accent);font-weight:600">Knowledge</a> · <a href="../../applications.html" style="color:var(--accent);font-weight:600">Applications</a> · <a href="../../components.html" style="color:var(--accent);font-weight:600">Components</a> · <a href="../../books.html" style="color:var(--accent);font-weight:600">Books</a> · <a href="../../academy.html" style="color:var(--accent);font-weight:600">Academy</a></div>' +
     '</main>\n' + FOOT + '\n<script src="../../analytics.js?v=2" defer></script>\n</body>\n</html>';
 }

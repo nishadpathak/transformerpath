@@ -93,7 +93,7 @@ function run() {
     && stats.manufacturers === publicCount,
     count + ' listed=' + ui.nodes.count.getAttribute('data-listed-count'));
   ui.nodes.fKv.value = '525';
-  ui.context.page = 1;
+  vm.runInContext('page = 1', ui.context);
   ui.context.render();
   let htmlBoard = '';
   let guard = 0;
@@ -101,7 +101,7 @@ function run() {
     guard++;
     htmlBoard += ui.nodes.board.innerHTML;
     if (ui.nodes.board.innerHTML.indexOf('data-pg="next"') < 0 || ui.nodes.board.innerHTML.indexOf('data-pg="next" disabled') >= 0) break;
-    ui.context.page += 1;
+    vm.runInContext('page += 1', ui.context);
     ui.context.render();
   }
   check('525 kV filter keeps Virginia Transformer', htmlBoard.indexOf('Virginia Transformer Corp') >= 0);
@@ -112,7 +112,7 @@ function run() {
   check('cooling options come from sourced classes', coolValues.indexOf('ONAF') >= 0 && coolValues.indexOf('AF') < 0, coolValues.join(','));
   ui.nodes.fKv.value = '';
   ui.nodes.fCool.value = 'ONAF';
-  ui.context.page = 1;
+  vm.runInContext('page = 1', ui.context);
   ui.context.render();
   htmlBoard = '';
   guard = 0;
@@ -120,14 +120,14 @@ function run() {
     guard++;
     htmlBoard += ui.nodes.board.innerHTML;
     if (ui.nodes.board.innerHTML.indexOf('data-pg="next"') < 0 || ui.nodes.board.innerHTML.indexOf('data-pg="next" disabled') >= 0) break;
-    ui.context.page += 1;
+    vm.runInContext('page += 1', ui.context);
     ui.context.render();
   }
   check('ONAF filter keeps a sourced maker', htmlBoard.indexOf('Astor Enerji') >= 0);
   check('ONAF filter hides a maker with no sourced cooling', htmlBoard.indexOf('Howard Industries (Howard Power Solutions)') < 0 && htmlBoard.indexOf('Virginia Transformer Corp') < 0);
   ui.nodes.fCool.value = '';
   ui.nodes.fTest.value = 'short-circuit';
-  ui.context.page = 1;
+  vm.runInContext('page = 1', ui.context);
   ui.context.render();
   const testBoard = ui.nodes.board.innerHTML;
   check('short-circuit filter keeps a sourced test record', testBoard.indexOf('Danish Power') >= 0 || testBoard.indexOf('Astor Enerji') >= 0);
@@ -136,13 +136,13 @@ function run() {
   function collect() {
     let board = '';
     let guard = 0;
-    ui.context.page = 1;
+    vm.runInContext('page = 1', ui.context);
     ui.context.render();
     while (guard < 40) {
       guard++;
       board += ui.nodes.board.innerHTML;
       if (ui.nodes.board.innerHTML.indexOf('data-pg="next"') < 0 || ui.nodes.board.innerHTML.indexOf('data-pg="next" disabled') >= 0) break;
-      ui.context.page += 1;
+      vm.runInContext('page += 1', ui.context);
       ui.context.render();
     }
     return board;

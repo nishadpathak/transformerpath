@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('assert');
+const llms=fs.readFileSync('llms.txt','utf8'),robots=fs.readFileSync('robots.txt','utf8'),faq=fs.readFileSync('faq.html','utf8');
+assert(llms.includes('not a transformer factory or buyer'),'llms literal');
+assert(llms.includes('## Direct answers'),'direct answers');
+assert(llms.includes('transformerpath.com/book/'),'book in llms');
+assert(llms.includes('never ranking'),'payment neutral');
+for(const b of ['GPTBot','OAI-SearchBot','PerplexityBot','ClaudeBot','Google-Extended'])assert(robots.includes('User-agent: '+b),b);
+const m=faq.match(/"@type": "FAQPage"[\s\S]*?<\/script>/);assert(m,'faq schema');
+for(const q of ['Is TransformerPath a transformer factory or buyer?','How long does a power transformer take to deliver?','Is the TransformerPath design book paid?'])assert(faq.includes(q),q);
+console.log('aeo PASS');

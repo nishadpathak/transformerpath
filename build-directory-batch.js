@@ -28,7 +28,8 @@ const SECTIONS = [
   { file: 'data/epc-contractors.json', dir: 'epc', hub: 'epc.html', title: 'EPC & substation builders', blurb: 'Engineering, procurement and construction firms that build substations and transmission projects. Free unclaimed listings.' },
   { file: 'data/monitoring-software.json', dir: 'monitoring', hub: 'monitoring.html', title: 'Transformer monitoring software', blurb: 'Sensors, dissolved-gas tools and asset-management software used on transformers. Free unclaimed listings.' },
   { file: 'data/recycling.json', dir: 'recycling', hub: 'recycling.html', title: 'Recycling & oil disposal', blurb: 'Companies that collect, recycle or dispose of transformer oil and electrical equipment. Free unclaimed listings.' },
-  { file: 'data/manufacturer-listings.json', dir: 'manufacturers', hub: 'manufacturer-listings.html', title: 'Manufacturer listings', blurb: 'Transformer manufacturers added as free unclaimed listings. These pages sit beside the main manufacturer census.' }
+  { file: 'data/manufacturer-listings.json', dir: 'manufacturers', hub: 'manufacturer-listings.html', title: 'Manufacturer listings', blurb: 'Transformer manufacturers added as free unclaimed listings. These pages sit beside the main manufacturer census.' },
+  { file: 'data/supplier-listings.json', dir: 'suppliers', hub: 'suppliers.html', title: 'Suppliers, distributors & services', blurb: 'Distributors, representatives, containment and handling-equipment suppliers, and field-service firms around transformers — listed separately from manufacturers so factory capability is never implied. Free unclaimed listings.' }
 ];
 
 function profile(section, row) {
@@ -57,7 +58,7 @@ function profile(section, row) {
     '<p>Location: ' + esc(loc) + (row.website ? ' · <a href="' + esc(row.website) + '"' + (section.dir === 'manufacturers' ? ' target="_blank" rel="noopener nofollow" data-track="official_website_click" data-track-manufacturer="' + esc(row.name) + '"' : '') + '>Official website</a>' : '') + '</p>' +
     (row.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.source) + '. Checked ' + esc(row.last_verified || '—') + '.</p>' : '') +
     '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +
-    ((section.dir === 'manufacturers' || section.dir === 'epc') ? require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: row.slug, trackName: row.name, omitClaimLink: !fs.existsSync('claim-listing/' + row.slug + '/index.html') }) : '') +
+    ((section.dir === 'manufacturers' || section.dir === 'epc' || section.dir === 'suppliers') ? require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: row.slug, trackName: row.name, omitClaimLink: !fs.existsSync('claim-listing/' + row.slug + '/index.html') }) : '') +
     (section.dir === 'manufacturers' ? '<p><a href="../../correct-company.html?company=' + encodeURIComponent(row.name) + '" data-track="manufacturer_correction_started" data-track-manufacturer="' + esc(row.name) + '">Suggest a correction →</a></p>' : '') +
     '</main>\n' + FOOT + '\n<script src="../../consent.js" defer></script>\n<script src="../../analytics.js" defer></script>\n</body></html>\n';
   if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into ' + url);

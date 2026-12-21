@@ -88,8 +88,9 @@ check(/manufacturerProfiles">\d+<\/b> published profiles/.test(manufacturers),
   'published profiles are labelled by scope, not as the company total');
 check(stats.manufacturers > stats.manufacturerProfiles && stats.indexedEntities > stats.manufacturers,
   'site-stats keeps company scopes distinct (makers / profiles / indexed)');
-check(stats.manufacturingCountries === 90 && stats.countries === 151,
-  'site-stats keeps country scopes distinct (90 manufacturing / 151 grid markets)');
+const namedCountries = require('../lib/public-company-count').namedCountryCount(JSON.parse(read('data/manufacturers.json')));
+check(stats.manufacturingCountries === namedCountries && stats.countries === 151 && namedCountries !== stats.countries,
+  'site-stats keeps country scopes distinct (' + namedCountries + ' manufacturing / 151 grid markets)');
 
 /* --- Events: schema scope is labelled, visible count matches site-stats --- */
 const events = read('events.html');

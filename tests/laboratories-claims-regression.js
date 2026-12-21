@@ -49,7 +49,11 @@ unsourced.forEach(function (lab) {
 const kema = labs.find(function (lab) { return lab.id === 'lab:kema-labs-arnhem'; });
 const kemaCard = card(kema.name);
 check('KEMA Arnhem does not restate a voltage the verified profile leaves blank', kema.max_voltage_kv == null && kemaCard.indexOf('kV Peak') < 0);
-check('KEMA Arnhem does not check an unsourced capability', kemaCard.indexOf('✓ Yes') < 0);
+check('KEMA Arnhem links the provider source for transformer testing', kema.public_record.sources.some(s => s.url === 'https://www.cesi.it/kemalabs/testing-labs/transformer-testing/'));
+check('KEMA Arnhem only confirms the documented short-circuit test', kema.capabilities.short_circuit === true &&
+  Object.values(kema.capabilities).filter(v => v === true).length === 1 &&
+  /Short-Circuit Withstand<\/td><td[^>]*><span[^>]*>✓ Yes<\/span>/.test(kemaCard) &&
+  (kemaCard.match(/✓ Yes/g) || []).length === 1);
 
 const verifiedAccred = labs.filter(function (lab) {
   const body = String((lab.accreditation && lab.accreditation.body) || '');

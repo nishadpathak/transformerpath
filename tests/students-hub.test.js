@@ -1,0 +1,13 @@
+const fs=require('fs'),assert=require('assert');
+const h=fs.readFileSync('students.html','utf8');
+assert(h.includes('data-citable-core'));
+const core=h.match(/data-citable-core>([^<]+)</)[1].trim().split(/\s+/).length;
+assert(core>=40&&core<=65,'citable words '+core);
+for(const x of ['$199','12 months','conditional refund','not certification','accredited PDH','synthetic','To confirm','qualified supervision','does not place students']) assert(h.includes(x),x);
+assert(!/guaranteed internship|scholarship available|placement guaranteed/i.test(h));
+for(const u of ['/book/','/learn.html','/knowledge.html','/calculator.html','/explorer.html','/jobs.html','/ecosystem.html','/rfq.html']) assert(h.includes('href="'+u+'"'),u);
+const ld=JSON.parse(h.match(/application\/ld\+json">(.+?)<\/script>/s)[1]);
+assert(ld['@graph'].some(x=>x['@type']==='FAQPage'));
+assert(fs.readFileSync('learn.html','utf8').includes('/students.html'));
+assert(fs.readFileSync('ecosystem.html','utf8').includes('/students.html'));
+console.log('students-hub OK',core);

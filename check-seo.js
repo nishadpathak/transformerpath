@@ -19,6 +19,30 @@ const stepLocale = require('./lib/step-locale');
 const latamHub = require('./lib/latam-hub');
 const latamHubLocales = Object.fromEntries(Object.entries(latamHub.FILES).map(([lang, file]) => [file, lang]));
 const latamHubAlternates = Object.fromEntries(Object.entries({ ...latamHub.PATHS, 'x-default': latamHub.ROOT }).map(([lang, page]) => [lang, schema.ORIGIN + page]));
+/* Regional language hubs (PR #692): MT-labelled landing pages in one
+ * hreflang cluster with the English homepage. Reviewed set — any other
+ * non-English page still fails below. */
+const regionalHubs = {
+  'index.html': 'en', 'ar/index.html': 'ar', 'tr/index.html': 'tr',
+  'fr/index.html': 'fr', 'de/index.html': 'de', 'hi/index.html': 'hi',
+  'es/index.html': 'es', 'pt-br/index.html': 'pt-BR'
+};
+const regionalAlternates = {
+  en: schema.ORIGIN + '/', ar: schema.ORIGIN + '/ar/', tr: schema.ORIGIN + '/tr/',
+  fr: schema.ORIGIN + '/fr/', de: schema.ORIGIN + '/de/', hi: schema.ORIGIN + '/hi/',
+  es: schema.ORIGIN + '/es/', 'pt-BR': schema.ORIGIN + '/pt-br/',
+  'x-default': schema.ORIGIN + '/'
+};
+/* Bilingual formulas cheat sheet (en/ar reciprocal pair, reviewed set). */
+const formulasPages = {
+  'tools/power-transformer-formulas/index.html': 'en',
+  'ar/power-transformer-formulas/index.html': 'ar'
+};
+const formulasAlternates = {
+  en: schema.ORIGIN + '/tools/power-transformer-formulas/',
+  ar: schema.ORIGIN + '/ar/power-transformer-formulas/',
+  'x-default': schema.ORIGIN + '/tools/power-transformer-formulas/'
+};
 
 const DIST = process.argv[2] || 'dist';
 const problems = [];
@@ -124,7 +148,11 @@ files.forEach(function (file) {
   if (companyLocale && lang !== companyLocales.localeForRel(rel)) {
     fail(rel + ': wrong HTML language for company profile');
   }
-  if (!stepLang && !hubLang && !companyLocale && lang && lang.toLowerCase().indexOf('en') !== 0) {
+  const regionalLang = regionalHubs[rel];
+  if (regionalLang && lang !== regionalLang) fail(rel + ': expected html lang=' + regionalLang);
+  const formulasLang = formulasPages[rel];
+  if (formulasLang && lang !== formulasLang) fail(rel + ': expected html lang=' + formulasLang);
+  if (!stepLang && !hubLang && !companyLocale && !regionalLang && !formulasLang && lang && lang.toLowerCase().indexOf('en') !== 0) {
     fail(rel + ': non-English page outside the reviewed translation map');
   }
 
@@ -132,7 +160,10 @@ files.forEach(function (file) {
   const titleMax = 65;
   const geoTitle = /^directory\/(?:region|country)\/[^/]+\/index\.html$/.test(rel) &&
     /^.+ transformer manufacturers \| TransformerPath$/.test(title);
-  const approvedTitle = require('./lib/title-defect-fixes').forRel(rel);
+  const templatedTitle = /^(?:manufacturers|markets|guides)\//.test(rel) ||
+    /^tenders\/(?:category|country)\//.test(rel) ||
+    /^tenders\/[^/]+\/index\.html$/.test(rel);
+  const approvedTitle = templatedTitle ? '' : require('./lib/title-defect-fixes').forRel(rel);
   if (approvedTitle && title !== approvedTitle) fail(rel + ': flagged title differs (' + title + ')');
   const approvedLong = !!(approvedTitle && title === approvedTitle && title.length > titleMax);
   const intelTitle = rel === 'intel.html' &&
@@ -201,6 +232,22 @@ files.forEach(function (file) {
           (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === latamHubAlternates[l];
       }).length !== 1;
     })) fail(rel + ': invalid Latin America hub language links');
+  } else if (regionalLang && !noindex) {
+    const expected = Object.keys(regionalAlternates);
+    if (alternateLinks.length !== expected.length || expected.some(function (l) {
+      return alternateLinks.filter(function (tag) {
+        return (tag.match(/\bhreflang=["']([^"']+)["']/i) || [])[1] === l &&
+          (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === regionalAlternates[l];
+      }).length !== 1;
+    })) fail(rel + ': invalid regional hub language links');
+  } else if (formulasLang && !noindex) {
+    const expected = Object.keys(formulasAlternates);
+    if (alternateLinks.length !== expected.length || expected.some(function (l) {
+      return alternateLinks.filter(function (tag) {
+        return (tag.match(/\bhreflang=["']([^"']+)["']/i) || [])[1] === l &&
+          (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === formulasAlternates[l];
+      }).length !== 1;
+    })) fail(rel + ': invalid formulas language links');
   } else if (companyLocale && !noindex) {
     checkedCompanyLocales.add(rel);
     const links = Object.entries(companyLocale.alternates);
@@ -259,8 +306,16 @@ files.forEach(function (file) {
       seriesNodes.forEach(function (n) {
         if (n.startDate) fail(rel + ': series hub claims a dated occurrence');
       });
-    } else if (!eventNodes.length) fail(rel + ': missing Event');
-    else if (!/http-equiv=["']refresh["']/i.test(source)) {
+    } else if (!eventNodes.length) {
+      /* An edition without a confirmed date or place is a WebPage about the
+       * event. It must not be an Event, which needs startDate and location. */
+      const listing = nodes.filter(function (n) { return n['@type'] === 'WebPage' && n.about && n.about.name; });
+      if (!listing.length) fail(rel + ': missing Event');
+    } else if (!/http-equiv=["']refresh["']/i.test(source)) {
+      eventNodes.forEach(function (n) {
+        if (!n.startDate) fail(rel + ': Event without startDate');
+        if (!n.location) fail(rel + ': Event without location');
+      });
       const id = catalog.eventIdOf(source);
       const byId = id ? cat.events.filter(function (ev) { return ev && ev.id === id; }) : [];
       const rec = byId.length === 1 ? byId[0] : catalog.matchEvent(cat.events, html.h1(source));
@@ -386,7 +441,9 @@ files.forEach(function (file) {
   if (source.indexOf('fonts.googleapis.com/css2') !== -1 && source.indexOf('rel="preload" as="style"') === -1) {
     fail(rel + ': Google font stylesheet is not preloaded');
   }
-  if (/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/.test(source) &&
+  // Only a static <script src=...adsbygoogle.js> tag counts: the consent-gated
+  // slot creates the loader dynamically (async) after Accept, which is deferred.
+  if (/<script\b[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/.test(source) &&
       !/defer[^>]*adsbygoogle|adsbygoogle\.js[^>]*defer/.test(source)) {
     fail(rel + ': AdSense loader is not deferred');
   }
@@ -406,7 +463,7 @@ files.forEach(function (file) {
     break;
   }
 
-  const imgRe = /<img\b[^>]*>/gi;
+  const imgRe = /<img(?=[\s>])[^>]*>/gi;
   let im;
   let imgIndex = 0;
   while ((im = imgRe.exec(source))) {

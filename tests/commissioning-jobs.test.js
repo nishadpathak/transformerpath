@@ -59,7 +59,7 @@ check('publish copies the board directory', (function () {
   return !!(dirs && dirs[1].indexOf("'commissioning-jobs'") !== -1);
 })());
 check('page loads the empty postings file', page.indexOf('/data/commissioning-jobs.json') !== -1);
-check('page has no CSV product', page.indexOf('csv_') === -1);
+check('page has no CSV product', page.indexOf('product=csv') === -1);
 check('jobs page keeps the free heading and links the board', (function () {
   const jobs = fs.readFileSync('jobs.html', 'utf8');
   return jobs.indexOf('Hiring? Post a Job — Free') !== -1 && jobs.indexOf('/commissioning-jobs/') !== -1 && jobs.indexOf('4gMeV62lO9xz9g4fdMfYY0U') === -1;

@@ -90,22 +90,16 @@ const CATEGORY_PAGES = [
   },
   {
     id: 'CMP_OLTC',
-    title: 'On-Load Tap Changers (OLTC & DETC)',
-    subtitle: 'Vacuum & Oil-Break Tap Changers, Motor Drive Units & Regulating Relays',
+    title: 'OLTC (On-Load Tap-Changer) Suppliers',
+    subtitle: 'Voltage regulation for power, substation and industrial transformers',
     dir: 'components/oltc',
     canonicalUrl: 'https://transformerpath.com/components/oltc/',
     breadcrumbParent: { name: 'Components', url: '/components.html' },
-    metaDesc: 'Global On-Load Tap Changer (OLTC) directory, manufacturers, and technical specifications. Vacuum interrupter and conventional oil-break tap changers compliant with IEC 60214.',
+    metaDesc: 'Find OLTC suppliers on TransformerPath. Check rated current, step voltage, tap arrangements and test records, then prepare an RFQ or explore tender data.',
     standards: ['IEC 60214-1', 'IEC 60214-2', 'IEEE C57.131'],
-    keySpecs: [
-      { label: 'Switching Technology', val: 'Vacuum Interrupter (300,000 ops) or Oil-Break Diverter' },
-      { label: 'Max Voltage', val: 'Up to 1,200 kV system voltage' },
-      { label: 'Max Through-Current', val: 'Up to 3,000 A per phase' },
-      { label: 'Step Voltage / Positions', val: 'Up to 35 tapping positions standard' },
-      { label: 'Drive Mechanism', val: 'Motor Drive Unit (MDU) with SCADA/IEC 61850' }
-    ],
+    keySpecs: [],
     subcategories: [
-      { name: 'Vacuum In-Tank OLTC', desc: 'Diverter switch inside separate oil chamber utilizing hermetic vacuum bottles to eliminate contact wear and oil carbonization.' },
+      { name: 'Vacuum In-Tank OLTC', desc: 'Ask how the vacuum interrupters and selector are serviced and which compartments require oil sampling.' },
       { name: 'Bell-Type / Selector OLTC', desc: 'Combined selector switch for medium power transformers and industrial furnace applications.' },
       { name: 'De-Energized Tap Changers (DETC)', desc: 'Off-circuit rotary or linear tap changers for seasonal or system tap adjustments.' },
       { name: 'Smart Motor Drive Units', desc: 'Integrated tap position monitoring, motor current torque analytics, and optical encoder feedback.' }
@@ -179,12 +173,12 @@ const CATEGORY_PAGES = [
   },
   {
     id: 'MAT_PRESSBOARD',
-    title: 'Transformer Pressboard & Cellulose Insulation',
+    title: 'Transformerboard & Pressboard Suppliers',
     subtitle: 'Pre-Compressed Transformerboard, Laminated Wood, Crepe Paper & Machined Kits',
     dir: 'materials/transformerboard',
     canonicalUrl: 'https://transformerpath.com/materials/transformerboard/',
     breadcrumbParent: { name: 'Materials', url: '/materials.html' },
-    metaDesc: 'Transformer pressboard and solid insulation materials guide. Pre-compressed board (IEC 60641 B.3.1), laminated beechwood, diamond dotted paper (DDP), and CNC-machined insulation components.',
+    metaDesc: 'Compare transformerboard and pressboard suppliers, check grades, moisture limits and batch records, then prepare an inquiry or browse transformer tenders.',
     standards: ['IEC 60641', 'IEC 60763', 'ASTM D4063', 'DIN 7707'],
     keySpecs: [
       { label: 'Pulp Base', val: '100% unbleached softwood sulphate chemical pulp' },
@@ -341,7 +335,7 @@ CATEGORY_PAGES.forEach(function (cat) {
           ${vBadge}
         </td>
         <td style="padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;text-align:right">
-          ${siteLink} · <a href="../../rfq.html?spec=${encodeURIComponent(cat.title)}&vendor=${encodeURIComponent(s.name)}" class="btn btn-outline btn-sm" style="font-size:.72rem;padding:2px 8px;margin-left:4px" data-track="rfq_started" data-track-supplier="${esc(s.name)}">RFQ</a>
+          ${siteLink} · <a href="../../rfq.html?spec=${encodeURIComponent(cat.title.replace(/ Suppliers$/, ''))}&vendor=${encodeURIComponent(s.name)}" class="btn btn-outline btn-sm" style="font-size:.72rem;padding:2px 8px;margin-left:4px" data-track="rfq_started" data-track-supplier="${esc(s.name)}">RFQ</a>
         </td>
       </tr>
     `;
@@ -351,6 +345,7 @@ CATEGORY_PAGES.forEach(function (cat) {
     ? paidListings.componentSponsorSectionHtml({ component: SPONSOR_COMPONENT[cat.id] })
     : '';
 
+  const hub = require('./lib/sourcing-hubs').sourcing(cat.id);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -366,6 +361,8 @@ CATEGORY_PAGES.forEach(function (cat) {
         '@type': 'CollectionPage',
         'name': cat.title,
         'description': cat.metaDesc,
+        ...(hub && { mainEntity: { '@type': 'ItemList', numberOfItems: suppliers.length,
+          itemListElement: suppliers.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name })) } }),
         'url': cat.canonicalUrl
       }
     ]
@@ -376,7 +373,7 @@ CATEGORY_PAGES.forEach(function (cat) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(cat.title)} — Suppliers, Specifications &amp; Procurement | TransformerPath</title>
+<title>${esc(cat.title)}${hub ? '' : ' — Suppliers, Specifications &amp; Procurement'} | TransformerPath</title>
 <meta name="description" content="${esc(cat.metaDesc)}">
 <link rel="canonical" href="${cat.canonicalUrl}">
 <meta property="og:type" content="website">
@@ -403,6 +400,7 @@ CATEGORY_PAGES.forEach(function (cat) {
   .hub-tbl th{text-align:left;color:var(--muted);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;border-bottom:2px solid var(--border)}
   .rfq-banner{background:linear-gradient(135deg, rgba(245,166,35,.12), rgba(13,27,46,.85));border:1px solid var(--accent);border-radius:12px;padding:24px;margin-top:36px;text-align:center}
 </style>
+<link rel="stylesheet" href="../../tp-nav.css?v=14">
 </head>
 <body>
 ${HEAD}
@@ -435,7 +433,7 @@ ${HEAD}
       <span style="color:var(--accent)">Direct RFQ</span>
     </div>
   </div>
-
+${hub || `
   <h2>Technical Baseline &amp; Specification Parameters</h2>
   <div class="tbl-responsive">
     <table class="hub-tbl" style="background:var(--bg);border:1px solid var(--border);border-radius:8px">
@@ -443,7 +441,7 @@ ${HEAD}
         ${specsRows}
       </tbody>
     </table>
-  </div>
+  </div>` }
 
   <h2>Subcategories &amp; Engineering Architectures</h2>
   ${subcatsCards}
@@ -468,11 +466,11 @@ ${HEAD}
   </div>
 
   ${sponsorHtml ? sponsorHtml + '\n  ' : ''}<div class="rfq-banner">
-    <h3 style="color:var(--ink);font-size:1.35rem;margin:0 0 8px">Procure ${esc(cat.title)}</h3>
+    <h3 style="color:var(--ink);font-size:1.35rem;margin:0 0 8px">Procure ${esc(cat.title.replace(/ Suppliers$/, ''))}</h3>
     <p style="color:var(--muted);font-size:.92rem;max-width:680px;margin:0 auto 16px;line-height:1.6">
       Submit your technical specification (voltage, MVA class, BIL, ambient parameters) to receive matched supplier quotations from verified global factories.
     </p>
-    <a class="btn btn-amber" href="../../rfq.html?spec=${encodeURIComponent(cat.title)}" data-track="rfq_category_hub" data-track-category="${esc(cat.id)}">Submit Specification RFQ</a>
+    <a class="btn btn-amber" href="../../rfq.html?spec=${encodeURIComponent(cat.title.replace(/ Suppliers$/, ''))}" data-track="rfq_category_hub" data-track-category="${esc(cat.id)}">Submit Specification RFQ</a>
     <a class="btn btn-outline btn-sm" href="../../list-company.html" style="margin-left:8px" data-track="supplier_join">Supply this category? List here →</a>
   </div>
 </main>

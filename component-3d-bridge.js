@@ -31,6 +31,71 @@
     return html;
   }
 
+  /* 3D component -> practical guides mapping (mirrors lib/three-d-hub.js
+   * COMPONENT_MAP, the plain-HTML table on the free explorers). Guide
+   * titles are exact; unstated rating/test inputs stay "To confirm". */
+  var GUIDE_MAP = [
+    { match: /core|winding|active part/i, guides: [
+      ['/guides/reading-a-transformer-nameplate/', 'Read the nameplate'],
+      ['/guides/vector-group-and-paralleling/', 'Vector group and paralleling'],
+      ['/guides/factory-acceptance-tests/', 'Factory acceptance tests (IEC 60076-1 & IEEE C57.12.90)'],
+      ['/guides/frequency-response-analysis/', 'Frequency-response traces'],
+      ['/guides/loading-above-nameplate/', 'Loading above nameplate (IEC 60076-7 & IEEE C57.91)']
+    ] },
+    { match: /tap|oltc/i, guides: [
+      ['/guides/transformer-inquiry/', 'Write the inquiry'],
+      ['/guides/reading-a-transformer-nameplate/', 'Read the nameplate'],
+      ['/guides/vector-group-and-paralleling/', 'Vector group and paralleling'],
+      ['/guides/factory-acceptance-tests/', 'Factory acceptance tests (IEC 60076-1 & IEEE C57.12.90)']
+    ] },
+    { match: /bushing|lead/i, guides: [
+      ['/guides/transformer-inquiry/', 'Write the inquiry'],
+      ['/guides/reading-a-transformer-nameplate/', 'Read the nameplate'],
+      ['/guides/site-tests-before-energization/', 'Site tests before energization'],
+      ['/guides/loading-above-nameplate/', 'Loading above nameplate (IEC 60076-7 & IEEE C57.91)']
+    ] },
+    { match: /cool|radiator|fan|pump/i, guides: [
+      ['/guides/cooling-and-temperature-rise/', 'Cooling and temperature rise'],
+      ['/guides/reading-a-transformer-nameplate/', 'Read the nameplate'],
+      ['/guides/loading-above-nameplate/', 'Loading above nameplate (IEC 60076-7 & IEEE C57.91)']
+    ] },
+    { match: /oil|ester|liquid|insulat|pressboard|transformerboard/i, guides: [
+      ['/guides/insulating-liquid-acceptance/', 'Insulating liquid'],
+      ['/guides/dissolved-gas-analysis/', 'Dissolved-gas results'],
+      ['/guides/site-tests-before-energization/', 'Site tests before energization'],
+      ['/guides/loading-above-nameplate/', 'Loading above nameplate (IEC 60076-7 & IEEE C57.91)']
+    ] },
+    { match: /buchholz|relay|protection|monitor|pressure|temperature indicator/i, guides: [
+      ['/guides/site-tests-before-energization/', 'Site tests before energization'],
+      ['/guides/dissolved-gas-analysis/', 'Dissolved-gas results'],
+      ['/guides/factory-acceptance-tests/', 'Factory acceptance tests (IEC 60076-1 & IEEE C57.12.90)']
+    ] },
+    { match: /tank|enclosure|cast|resin|dry/i, guides: [
+      ['/guides/transformer-inquiry/', 'Write the inquiry'],
+      ['/guides/site-tests-before-energization/', 'Site tests before energization'],
+      ['/guides/cooling-and-temperature-rise/', 'Cooling and temperature rise']
+    ] }
+  ];
+
+  function guideBlock(partName, eco) {
+    var hay = String(partName || '') + ' ' + String((eco && eco.title) || '') +
+      ' ' + String((eco && eco.id) || '');
+    var entry = null;
+    for (var i = 0; i < GUIDE_MAP.length; i++) {
+      if (GUIDE_MAP[i].match.test(hay)) { entry = GUIDE_MAP[i]; break; }
+    }
+    if (!entry) return '';
+    var html = '<div class="tp-eco-block"><div class="tp-eco-h">Practical guides for this part</div><ul class="tp-eco-ul">';
+    for (var j = 0; j < entry.guides.length; j++) {
+      html += '<li><a class="tp-eco-link" href="' + esc(entry.guides[j][0]) + '">' +
+        esc(entry.guides[j][1]) + '</a></li>';
+    }
+    html += '</ul><div class="tp-eco-note">Unstated rating/test inputs for this part stay ' +
+      '<b>To confirm</b> — never guessed. Informational reference, not a product certification ' +
+      'or formal engineering sign-off.</div></div>';
+    return html;
+  }
+
   function supplierCta(eco) {
     var catalog = root.TP_COMPONENTS;
     var comp = null;
@@ -167,8 +232,10 @@
           esc(eco.detail3d) +
           '">🔬 Launch Dedicated 3D Model (' + esc(eco.title || 'Assembly') + ') →</a></div>';
       }
+      html += guideBlock(partName, eco);
       html += supplierCta(eco);
     } else {
+      html += guideBlock(partName, eco);
       html +=
         '<div class="tp-eco-source"><b>Can this be sourced?</b> Mapping not yet in the ecosystem — browse the directories below or ask via RFQ.</div>';
       html +=
@@ -314,6 +381,7 @@
   root.TPComponent3D = {
     writeInfo: writeInfo,
     render: render,
+    guideBlock: guideBlock,
     selectFromQuery: selectFromQuery
   };
 })(typeof window !== 'undefined' ? window : globalThis);

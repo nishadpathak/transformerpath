@@ -133,7 +133,7 @@
       if (res && res.valid) {
         grant(res.tier || 'learner', false);
         // Clean the query string so refresh doesn't re-verify, then reload.
-        history.replaceState({}, '', location.pathname + '#' + (location.hash || ''));
+        history.replaceState({}, '', location.pathname + (location.hash || ''));
         location.reload();
       } else {
         showGate();
@@ -191,8 +191,21 @@
     else inject();
   }
 
+  // Remember this page so unlocking on this device returns here.
+  function rememberPage() {
+    var p = location.pathname + (/^#[A-Za-z0-9\-_]+$/.test(location.hash) ? location.hash : '');
+    if (!/^\/(?!\/)[A-Za-z0-9\-_\/.]*(#[A-Za-z0-9\-_]+)?$/.test(p)) return;
+    try {
+      // Never over a fresh lesson that an access link named.
+      var cur = String(localStorage.getItem('tp-access-return') || '').split('|');
+      if (cur[2] === 'link' && Date.now() - (Number(cur[1]) || 0) < 2 * 3600 * 1000) return;
+      localStorage.setItem('tp-access-return', p + '|' + Date.now());
+    } catch (e) {}
+  }
+
   function lock() {
     if (!document.body) return;
+    rememberPage();
     document.documentElement.style.overflow = 'hidden';
     var d = document.createElement('div');
     d.id = 'tp-gate';
@@ -207,10 +220,14 @@
       '<p style="color:#b8c4d4;font-size:.98rem;line-height:1.6;margin:0 0 22px">' +
       'The TransformerPath courses, 3D models, formulas and design calculators are part of ' +
       '<b style="color:#fff">Yearly Access</b> — three plans from $199/year, everything included.</p>' +
+      '<div style="border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 20px;text-align:left">' +
+      '<p style="margin:0 0 6px;font-weight:800;color:#fff">Already paid? Get back in first</p>' +
+      '<p style="color:#b8c4d4;font-size:.9rem;line-height:1.55;margin:0 0 10px">Access is stored in the browser you paid in, so this device may not be unlocked yet. ' +
+      'Open your personal access link (emailed to your purchase email) on this device, or ask for a new one. ' +
+      'It goes only to the email you paid with, you come back to this page once it is unlocked, and you do not pay twice.</p>' +
+      '<a href="learn.html#access-help" style="display:inline-block;border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 18px;border-radius:10px;text-decoration:none">Get my access link</a></div>' +
       '<a href="pricing.html" style="display:inline-block;background:#f5a623;color:#0d1b2e;' +
       'font-weight:800;padding:14px 34px;border-radius:10px;text-decoration:none;font-size:1.05rem">See Plans — from $199/year →</a>' +
-      '<p style="color:#7c8aa0;font-size:.82rem;margin:18px 0 0">Already paid? Access is stored in the browser you used at checkout — ' +
-      'open this page there, or complete checkout again from that device.</p>' +
       '<p style="margin:22px 0 0"><a href="learn.html" style="color:#f5a623;text-decoration:none;font-weight:600">← Back to Learn</a>' +
       '<span style="color:#44536b"> · </span>' +
       '<a href="engineer-track.html" style="color:#f5a623;text-decoration:none;font-weight:600">See the full program →</a></p>' +

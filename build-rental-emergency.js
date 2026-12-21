@@ -136,6 +136,7 @@ function urgentBanner() {
     '<div>' +
     '<h2>Need a transformer fast?</h2>' +
     '<p>Send the rating, voltages, type, and the city where it is needed. TransformerPath routes the request to matching providers.</p>' +
+    '<p style="font-size:.88rem;margin:6px 0 0">Comparing rental, a lease, or a used unit? Read <a href="/guides/buying-and-selling-used-transformers/">buying, selling or leasing a used transformer</a>.</p>' +
     '</div>' +
     '<a class="btn btn-amber" href="/request-urgent.html">Request an urgent replacement</a>' +
     '</aside>';
@@ -348,7 +349,7 @@ function requestUrgentPage() {
     '<div style="margin-bottom:16px"><label for="fld_notes">Notes</label><textarea id="fld_notes" name="notes" rows="4" maxlength="4000" placeholder="Site access, existing unit, or anything a provider should know"></textarea></div>' +
     '<label class="consent" style="margin-bottom:16px"><input id="fld_consent" type="checkbox" name="consent" value="yes" required> I agree TransformerPath may share my request with matching providers.</label>' +
     '<button class="btn btn-amber" type="submit">Send urgent replacement request</button>' +
-    '<p style="color:var(--muted);font-size:.86rem;margin:14px 0 0">Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a></p>' +
+    '<p style="color:var(--muted);font-size:.86rem;margin:14px 0 0">Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a> · Buying a used unit? <a href="/guides/buying-and-selling-used-transformers/">Checks before you buy</a></p>' +
     '</form>' +
     '<div id="urgentThanks" style="display:none" role="status" class="card">' +
     '<h2 style="color:var(--ink);margin:0 0 8px">Thank you</h2>' +
@@ -629,7 +630,8 @@ window.__TP_RENTALS__ = ${embedded};
   fs.writeFileSync('rental-emergency.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   const requestPage = requestUrgentPage();
   if (requestPage.indexOf('no_email_outreach') !== -1) throw new Error('urgent request page renders no_email_outreach');
-  if (/\$\s?\d|\bUSD\b|\bAED\b|stripe|buy\.stripe|\bpayment\b|\bcheckout\b/i.test(requestPage)) {
+  const requestBody = requestPage.split(HEAD).join('').split(FOOT).join('');
+  if (/\$\s?\d|\bUSD\b|\bAED\b|stripe|buy\.stripe|\bpayment\b|\bcheckout\b/i.test(requestBody)) {
     throw new Error('urgent request page publishes a charge');
   }
   fs.writeFileSync('request-urgent.html', requestPage);

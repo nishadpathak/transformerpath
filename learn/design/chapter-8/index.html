@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-chapter-locked="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 8 — Dry-type and cast resin | TransformerPath</title>
+<meta name="description" content="Where cast-resin and VPI dry-type units differ from oil-immersed ones, which standard covers them, and which ratings stay numerically the same.">
+<link rel="canonical" href="https://transformerpath.com/learn/design/chapter-8/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TransformerPath">
+<meta property="og:title" content="Chapter 8 — Dry-type and cast resin">
+<meta property="og:description" content="Where cast-resin and VPI dry-type units differ from oil-immersed ones, which standard covers them, and which ratings stay numerically the same.">
+<meta property="og:url" content="https://transformerpath.com/learn/design/chapter-8/">
+<meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/style.css?v=14">
+<link rel="stylesheet" href="/tp-nav.css?v=14">
+<link rel="stylesheet" href="/tp-feedback.css?v=14">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1b2e">
+<style>
+.guide-wrap{max-width:820px;margin:0 auto;padding:8px 20px 72px}
+.guide-wrap h2{font-size:1.2rem;margin:28px 0 8px;color:var(--ink)}
+.guide-wrap p,.guide-wrap li{line-height:1.6}
+.guide-wrap ul,.guide-wrap ol{margin:8px 0 16px;padding-left:1.2rem}
+.guide-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.guide-note{background:rgba(245,166,35,.12);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:16px 0}
+.guide-sources{font-size:.92rem}
+.guide-sources li{margin:0 0 10px}
+</style>
+<script src="/consent.js" defer></script>
+<style>
+html[data-chapter-locked="1"]{overflow:hidden}
+html[data-chapter-locked="1"] #tp-chapter-gate{display:flex !important}
+html[data-chapter-locked="1"] body > *:not(#tp-chapter-gate){display:none !important}
+#tp-chapter-gate{display:none;position:fixed;inset:0;z-index:99999;background:#0d1b2e;color:#fff;
+align-items:flex-start;justify-content:center;padding:24px 16px;text-align:center;overflow:auto;
+font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+#tp-chapter-gate .gate-card{max-width:34rem;width:100%;margin:auto}
+#tp-chapter-gate a.gate-buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;
+max-width:100%}
+#tp-chapter-gate p{line-height:1.5}
+#tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+#tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;
+max-width:100%}
+.chapter-move{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.chapter-move a{flex:1 1 16rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+text-align:center;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:800}
+.chapter-move a.btn-amber{background:#f5a623;color:#0d1b2e}
+.chapter-move a.btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--border)}
+</style>
+<script>
+(function(){function paid(){try{var record=JSON.parse(localStorage.getItem("tp-course-access")||"null");
+if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
+return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
+if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
+</script>
+</head>
+<body>
+<div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
+<div class="gate-card">
+<p style="font-size:1.4rem;margin:0 0 8px">Learning plan lesson</p>
+<p id="tp-chapter-gate-title" style="font-size:1.35rem;font-weight:800;line-height:1.3;margin:0 0 12px">Chapter 8 is part of the Learning plan</p>
+<div class="gate-back">
+<p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p>
+<p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p>
+<p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p>
+</div>
+<p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>
+<p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
+<p><a href="/learn.html#design-chapter-8" style="color:#f5a623">Back to the chapter card</a></p>
+</div></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <style>
+    @media (min-width: 1024px) {
+      #mainNav > .tpnav-more { display: block; }
+    }
+  </style>
+  <div class="container nav">
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav class="tpnav" id="mainNav" aria-label="Primary">
+      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/manufacturers.html">Manufacturers</a>
+          <a href="/map.html">Industry Map</a>
+          <a href="/grids.html">Global Grids</a>
+          <a href="/components.html">Components &amp; Materials</a>
+          <a href="/machinery.html">Machinery</a>
+          <a href="/laboratories.html">Testing Labs</a>
+          <a href="/services.html">Services &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/buy-early/">Buy early</a>
+          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/lead-times/">Lead times</a>
+          <a href="/bottlenecks/">Bottlenecks</a>
+          <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
+        </div>
+      </div>
+      <a href="/projects.html">Projects</a>
+      <a href="/tenders.html">Tenders</a>
+      <a href="/events.html">Events</a>
+      <a href="/learn.html">Learn</a>
+      <a href="/guides/">Guides</a>
+      <a href="/rfq.html">RFQ</a>
+      <div class="tpnav-more">
+        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
+        <div class="tpnav-more-panel" role="menu">
+          <a href="/tools.html" role="menuitem">Engineering</a>
+          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
+          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
+          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
+          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+        </div>
+      </div>
+      <span class="tpnav-utils">
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
+        <span class="tp-auth" data-tp-auth hidden></span>
+        <a href="/workspace.html" data-tp-account>Account</a>
+        <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
+      </span>
+    </nav>
+  </div>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    // Night mode is the default; light is opt-in via the toggle.
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+
+    if (savedTheme === 'dark') html.setAttribute('data-theme', 'dark');
+    updateThemeIcon();
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateThemeIcon();
+    });
+
+    function updateThemeIcon() {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    }
+  </script>
+  <script src="/google-auth-config.js" defer></script>
+  <script src="/tp-auth.js?v=1" defer></script>
+  <script src="/tp-nav.js?v=7" defer></script>
+  <script src="/tp-pwa.js?v=7" defer></script>
+  <script src="/directory-nav.js?v=1" defer></script>
+</header>
+<section class="hero" style="padding:48px 0 28px"><div class="container"><p style="margin:0 0 8px"><a href="/learn.html#design-curriculum" style="color:var(--accent);font-weight:700">Design curriculum</a></p><p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#8a6a12;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Learning plan</span></p><h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">Chapter 8 — Dry-type and cast resin</h1><p>Chapter 8 of 26. Where cast-resin and VPI dry-type units differ from oil-immersed ones, which standard covers them, and which ratings stay numerically the same.</p></div></section>
+<main id="main" class="guide-wrap" tabindex="-1" data-design-chapter="8">
+<p class="guide-note"><strong>Learning plan lesson.</strong> Chapter 1 is free. This chapter opens when Learning access is already on this browser. It does not offer a class or a call. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
+<nav aria-label="Parts of chapter 8" style="margin:0 0 18px">
+<p style="margin:0 0 6px;font-weight:800">Parts of this chapter</p>
+<ol>
+<li><a href="/learn/design/chapter-8/" aria-current="page">Part 1. Dry-Type &amp; Cast Resin</a></li>
+<li><a href="/learn/design/chapter-8/decisions/">Part 2. Dry-type decisions</a></li>
+<li><a href="/learn/design/chapter-8/practice/">Part 3. Dry-type arithmetic</a></li>
+<li><a href="/learn/design/chapter-8/review/">Part 4. Dry-type review</a></li>
+</ol>
+</nav>
+<h2>Animation</h2>
+<style>.tp-anim-ui{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.tp-anim-ui button,.tp-anim-ui label{min-height:44px;display:inline-flex;align-items:center;gap:6px}.tp-anim-ui button{background:#f5a623;color:#0d1b2e;font-weight:800;border:0;border-radius:10px;padding:8px 14px}.tp-anim-ui input[type=range]{width:7.5rem;max-width:36vw}.tp-anim svg{display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px}</style><figure class="tp-anim" data-tp-anim="dry-air" data-static-phase="0.25"><svg viewBox="0 0 360 200" role="img" aria-label="Air rising through ducts in a dry-type winding. There is no oil loop."><rect x="70" y="28" width="24" height="130" fill="#16324f"/><rect x="130" y="28" width="24" height="130" fill="#16324f"/><rect x="190" y="28" width="24" height="130" fill="#16324f"/><path data-air="1" d="M82 150 L82 40" stroke="#7eb6ff" stroke-width="3"/><path data-air="2" d="M142 150 L142 40" stroke="#7eb6ff" stroke-width="3"/><path data-air="3" d="M202 150 L202 40" stroke="#7eb6ff" stroke-width="3"/><text x="230" y="90" fill="#e8edf4" font-size="15">Air rises</text><text x="230" y="116" fill="#9fb0c4" font-size="13">No oil</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">Dry-type heat leaves in air through the ducts. This is not the oil thermosiphon of the cooling chapter. No temperature class is chosen here. The contract names the insulation system.</figcaption><div class="tp-anim-ui"><button type="button" data-anim="play">Play</button><button type="button" data-anim="pause">Pause</button><label>Speed <input data-anim="speed" type="range" min="50" max="200" value="100" aria-label="Animation speed"></label><label>Position <input data-anim="scrub" type="range" min="0" max="100" value="25" aria-label="Animation position"></label></div></figure>
+<script src="/learn/design/lesson-anim.js" defer></script>
+<h2>What you will learn</h2>
+<ul>
+<li>Separate cast-resin and vacuum-pressure-impregnated dry-type construction.</li>
+<li>Keep thermal class (IEC 60085) distinct from the temperature-rise table in the dry-type standard.</li>
+<li>Show that the current calculation does not depend on oil.</li>
+</ul>
+<h2>What changes when the oil is gone</h2>
+<p>A dry-type transformer cools to air and insulates without a tank of oil. Cast resin encapsulates the windings in a filled epoxy. Vacuum-pressure impregnation (VPI) impregnates a wound coil with varnish under vacuum and pressure and then cures it. Both avoid a liquid spill. Both still have a fire behaviour, a temperature class, clearances, and a partial-discharge duty. Removing the oil does not remove those lines from the specification.</p>
+<p>IEC 60076-11 covers dry-type power transformers in the IEC series. Thermal classes — the temperature the insulation system is identified by — are designated in IEC 60085. The allowable temperature rise for a given class on a dry-type transformer is in the dry-type standard’s edition, not in a single number this lesson can honestly print for every class. IEEE practice has its own dry-type documents in the C57 series. Name the one in the contract.</p>
+<p>Indoor installation is a common reason to choose dry type. It is not an automatic reason. A site rule may still require a fire behaviour, a enclosure degree, or a clearance that a catalogue unit does not have. The enquiry has to quote the site rule.</p>
+<h2>Worked example: the currents do not change</h2>
+<p class="guide-note">This is a teaching example. It is not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a number depends on the edition or the manufacturer, the lesson says so.</p>
+<p>Take the same fictional rating as Chapter 4, built as cast resin instead of oil: 1000 kVA, 11 kV / 0.4 kV, Dyn11. Line current does not contain oil, paper or resin.</p>
+<ul>
+<li>High-voltage line current remains 1000000 / (√3 × 11000) = 52.486 A.</li>
+<li>Low-voltage line current remains 1000000 / (√3 × 400) = 1443.376 A.</li>
+</ul>
+<p>What does change is the thermal path. There is no oil expansion and no conservator. Heat crosses the resin or the varnish and the air ducts. The current density you can live with is set by that path and by the temperature class, not by the 3.0 A/mm² chosen for the oil example in Chapter 4. Do not copy the oil densities across. Do not copy an oil temperature-rise table across either.</p>
+<h2>Quick quiz: check your understanding</h2>
+<p>Try each question before opening the answer. No sign-in or score is required.</p>
+<ol id="design-chapter-quiz">
+<li><p>Name cast resin and VPI in one sentence each.</p><details class="guide-card"><summary>Show answer to question 1</summary><p>Cast resin encapsulates the winding in a solid resin. VPI impregnates the winding with varnish under vacuum and pressure. Both are dry-type constructions. They are not the same process.</p></details></li>
+<li><p>Does the 1000 kVA line current change because the unit is cast resin?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>No. I = S / (√3 V) is still 52.486 A at 11 kV and 1443.376 A at 0.4 kV. The cooling and the insulation change. The rating equation does not.</p></details></li>
+<li><p>Where is the temperature rise for a thermal class on a dry-type unit?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>In the edition of the dry-type standard named in the contract, such as IEC 60076-11 in IEC practice. IEC 60085 designates the class. It is not a licence to invent the rise.</p></details></li>
+<li><p>The 1000 kVA cast-resin unit uses the same voltages as the oil example. What are the two line currents?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>High voltage 52.486 A. Low voltage 1443.376 A. I = S / (√3 V). The insulation does not appear in that equation.</p></details></li>
+<li><p>Why must the 3.0 A/mm² chosen for the oil winding not be copied onto the cast-resin winding?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>The thermal path changed. Density is set by the resin or varnish, the air ducts and the temperature class. Chapter 4’s density was an oil-example choice.</p></details></li>
+<li><p>IEC 60085 and IEC 60076-11 do different jobs. What is each?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>IEC 60085 designates the thermal class. IEC 60076-11 is the dry-type power-transformer part. The rise that belongs to a class is in the dry-type edition, not a number this lesson prints.</p></details></li>
+<li><p>Cast resin and VPI are the same process. True or false?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>False. Cast resin encapsulates the winding in a solid resin. VPI impregnates with varnish under vacuum and pressure and then cures it.</p></details></li>
+<li><p>Does removing the oil remove the fire line from the specification?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>No. It removes the liquid spill. Fire behaviour, clearances and partial discharge remain specification lines. The site rule still has to be quoted.</p></details></li>
+<li><p>A reviewer sees an oil temperature-rise table used for a dry-type offer. What do they do?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>Reject the table. The rise comes from the dry-type standard’s edition, or the IEEE dry-type document the contract names.</p></details></li>
+</ol>
+<h2>Use with this lesson</h2>
+<ul>
+<li><a href="/explorer.html">3D model — cast-resin and dry VPI views</a></li>
+<li><a href="/learn/volume-12/module-1/">Free module: special transformers</a></li>
+</ul>
+<h2>What the reviewer refuses to carry across</h2>
+<p>The current equation does not know whether the winding is in oil or in resin. The thermal equation does. A reviewer who sees an oil current density, an oil temperature-rise table, or an oil clearance used unchanged on a cast-resin offer sends it back. The site rule for indoor fire behaviour is quoted, not assumed from the absence of a tank.</p>
+<h2>Worked example: the currents, written again so they cannot drift</h2>
+<p>1 000 000 / (√3 × 11 000) = 52.486 A. 1 000 000 / (√3 × 400) = 1443.376 A. Those are the line currents of the running example whether the ducts are oil or air. The conductor area is not the Chapter 4 area unless the density is stated again for this thermal path.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Cast resin has no oil tank; the winding still has a current" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><rect x="40" y="40" width="100" height="70" fill="none" stroke="#f5a623" stroke-width="3"/><text x="90" y="80" fill="#e8edf4" font-size="13" text-anchor="middle">Resin</text><text x="200" y="70" fill="#9fb0c4" font-size="14">I = S / (√3 V)</text><text x="200" y="96" fill="#e8edf4" font-size="13">same line current</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The picture is only the point that the rating current does not contain the word oil.</figcaption></figure>
+<h2>Chapter summary</h2>
+<ul>
+<li>Cast resin and VPI are different dry-type processes.</li>
+<li>Line current is unchanged. Current density and temperature rise are not.</li>
+<li>IEC 60085 names the class. The rise is in the dry-type edition.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>I<sub>line</sub> = S / (√3 V<sub>line</sub>).</li>
+<li>For this unit, 52.486 A at 11 kV and 1443.376 A at 0.4 kV.</li>
+<li>Do not copy an oil density or an oil rise table onto a dry-type unit.</li>
+</ul>
+
+<p class="chapter-move">
+<a class="btn-ghost" data-tp-prev-lesson="ch-7-review" href="/learn/design/chapter-7/review/">Previous lesson: Tank review</a>
+<a class="btn-amber" data-tp-next-lesson="ch-8-decisions" href="/learn/design/chapter-8/decisions/">Next lesson: Dry-type decisions</a>
+</p><h2>Continue</h2>
+<ul>
+<li><a href="/learn.html#design-curriculum">Design curriculum</a></li>
+<li><a href="/pricing.html">Plans</a></li>
+</ul>
+</main>
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a href="/index.html" class="logo" style="font-size:1.2rem;display:inline-flex;align-items:center;gap:8px"><svg class="logo-mark" width="26" height="26" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+        <p style="margin-top:12px">Independent transformer industry intelligence, engineering knowledge and data. Built for utilities, transformer manufacturers, component suppliers, EPCs, consultants and engineers.</p>
+      </div>
+      <div><p class="footer-col-label">INTELLIGENCE</p><a href="/intel.html">Daily Intel</a><a href="/archive.html">Intel Archive</a><a href="/projects.html">Projects</a><a href="/tenders.html">Tenders</a><a href="/markets.html">Markets</a><a href="/grids.html">Grids</a><a href="/map.html">Industry Map</a><a href="/events.html">Events</a></div>
+      <div><p class="footer-col-label">DIRECTORY</p><a href="/manufacturers.html">Manufacturers</a><a href="/directory.html">Directory Index</a><a href="/components.html">Components &amp; Materials</a><a href="/machinery.html">Machinery</a><a href="/laboratories.html">Testing Labs</a><a href="/services.html">Service &amp; Repair</a><a href="/logistics.html">Logistics</a><a href="/buyers.html">Buyers &amp; Utilities</a><a href="/rfq.html">RFQ Board</a></div>
+      <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
+      <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
+      <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">CONTACT</p>
+        <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
+        <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>
+        <a class="tp-li-btn tp-li-follow" data-linkedin-follow href="https://www.linkedin.com/company/transformerpath" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg>Follow us on LinkedIn</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 TransformerPath. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/tp-learn.js" defer></script>
+</body>
+</html>

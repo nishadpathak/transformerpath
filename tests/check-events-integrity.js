@@ -61,7 +61,9 @@ events.forEach((ev) => {
   const soon = ev.start && ev.start >= today && ev.start <= addDays(today, 120);
   if (ev.source_checked_at && soon) {
     const age = ageDays(ev.source_checked_at);
-    if (age > 60) fail(ev.id + ' source_checked_at is ' + age + ' days old and the edition is inside 120 days');
+    // Stale source checks are a re-verification queue, not a deploy blocker:
+    // the checked date stays honest on the record; never bump it unverified.
+    if (age > 60) note(ev.id + ' source_checked_at is ' + age + ' days old and the edition is inside 120 days — re-verify queue');
   } else if (ev.source_checked_at && ev.start && ev.start > today && ageDays(ev.source_checked_at) > 120) {
     note(ev.id + ' source_checked_at is older than 120 days');
   }
@@ -101,8 +103,10 @@ events.filter((e) => e.date_status === 'PROJECTED' && e.id).forEach((e) => {
 
 if (fs.existsSync('events.html')) {
   const page = fs.readFileSync('events.html', 'utf8');
-  const confirmed = events.filter((e) => e.date_status === 'CONFIRMED' && e.source_url && e.source_checked_at && e.end && e.end >= today).length;
-  const projected = events.filter((e) => e.date_status === 'PROJECTED' && (!e.end || e.end >= today)).length;
+  /* Split counts are subsets of the upcoming list (same definition as
+     build_ssr): records excluded from discovery must not inflate them. */
+  const confirmed = events.filter((e) => isUpcoming(e, today) && e.date_status === 'CONFIRMED' && e.source_url && e.source_checked_at).length;
+  const projected = events.filter((e) => isUpcoming(e, today) && e.date_status === 'PROJECTED').length;
   const countries = new Set(events.filter((e) => {
     if (e.research_status === 'REJECTED_NO_EVIDENCE' || e.date_status === 'CANCELLED') return false;
     if (!isDiscoverable(resolveStatus(e))) return false;

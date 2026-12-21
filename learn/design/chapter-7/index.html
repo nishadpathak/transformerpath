@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-chapter-locked="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 7 — Tank, oil and accessories | TransformerPath</title>
+<meta name="description" content="What the tank, conservator, breather, Buchholz relay and pressure relief each do, plus an oil-expansion sum from a stated volume and a stated coefficient.">
+<link rel="canonical" href="https://transformerpath.com/learn/design/chapter-7/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TransformerPath">
+<meta property="og:title" content="Chapter 7 — Tank, oil and accessories">
+<meta property="og:description" content="What the tank, conservator, breather, Buchholz relay and pressure relief each do, plus an oil-expansion sum from a stated volume and a stated coefficient.">
+<meta property="og:url" content="https://transformerpath.com/learn/design/chapter-7/">
+<meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/style.css?v=14">
+<link rel="stylesheet" href="/tp-nav.css?v=14">
+<link rel="stylesheet" href="/tp-feedback.css?v=14">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1b2e">
+<style>
+.guide-wrap{max-width:820px;margin:0 auto;padding:8px 20px 72px}
+.guide-wrap h2{font-size:1.2rem;margin:28px 0 8px;color:var(--ink)}
+.guide-wrap p,.guide-wrap li{line-height:1.6}
+.guide-wrap ul,.guide-wrap ol{margin:8px 0 16px;padding-left:1.2rem}
+.guide-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.guide-note{background:rgba(245,166,35,.12);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:16px 0}
+.guide-sources{font-size:.92rem}
+.guide-sources li{margin:0 0 10px}
+</style>
+<script src="/consent.js" defer></script>
+<style>
+html[data-chapter-locked="1"]{overflow:hidden}
+html[data-chapter-locked="1"] #tp-chapter-gate{display:flex !important}
+html[data-chapter-locked="1"] body > *:not(#tp-chapter-gate){display:none !important}
+#tp-chapter-gate{display:none;position:fixed;inset:0;z-index:99999;background:#0d1b2e;color:#fff;
+align-items:flex-start;justify-content:center;padding:24px 16px;text-align:center;overflow:auto;
+font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+#tp-chapter-gate .gate-card{max-width:34rem;width:100%;margin:auto}
+#tp-chapter-gate a.gate-buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;
+max-width:100%}
+#tp-chapter-gate p{line-height:1.5}
+#tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+#tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;
+max-width:100%}
+.chapter-move{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.chapter-move a{flex:1 1 16rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+text-align:center;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:800}
+.chapter-move a.btn-amber{background:#f5a623;color:#0d1b2e}
+.chapter-move a.btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--border)}
+</style>
+<script>
+(function(){function paid(){try{var record=JSON.parse(localStorage.getItem("tp-course-access")||"null");
+if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
+return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
+if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
+</script>
+</head>
+<body>
+<div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
+<div class="gate-card">
+<p style="font-size:1.4rem;margin:0 0 8px">Learning plan lesson</p>
+<p id="tp-chapter-gate-title" style="font-size:1.35rem;font-weight:800;line-height:1.3;margin:0 0 12px">Chapter 7 is part of the Learning plan</p>
+<div class="gate-back">
+<p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p>
+<p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p>
+<p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p>
+</div>
+<p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>
+<p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
+<p><a href="/learn.html#design-chapter-7" style="color:#f5a623">Back to the chapter card</a></p>
+</div></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <style>
+    @media (min-width: 1024px) {
+      #mainNav > .tpnav-more { display: block; }
+    }
+  </style>
+  <div class="container nav">
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav class="tpnav" id="mainNav" aria-label="Primary">
+      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/manufacturers.html">Manufacturers</a>
+          <a href="/map.html">Industry Map</a>
+          <a href="/grids.html">Global Grids</a>
+          <a href="/components.html">Components &amp; Materials</a>
+          <a href="/machinery.html">Machinery</a>
+          <a href="/laboratories.html">Testing Labs</a>
+          <a href="/services.html">Services &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/buy-early/">Buy early</a>
+          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/lead-times/">Lead times</a>
+          <a href="/bottlenecks/">Bottlenecks</a>
+          <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
+        </div>
+      </div>
+      <a href="/projects.html">Projects</a>
+      <a href="/tenders.html">Tenders</a>
+      <a href="/events.html">Events</a>
+      <a href="/learn.html">Learn</a>
+      <a href="/guides/">Guides</a>
+      <a href="/rfq.html">RFQ</a>
+      <div class="tpnav-more">
+        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
+        <div class="tpnav-more-panel" role="menu">
+          <a href="/tools.html" role="menuitem">Engineering</a>
+          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
+          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
+          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
+          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+        </div>
+      </div>
+      <span class="tpnav-utils">
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
+        <span class="tp-auth" data-tp-auth hidden></span>
+        <a href="/workspace.html" data-tp-account>Account</a>
+        <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
+      </span>
+    </nav>
+  </div>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    // Night mode is the default; light is opt-in via the toggle.
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+
+    if (savedTheme === 'dark') html.setAttribute('data-theme', 'dark');
+    updateThemeIcon();
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateThemeIcon();
+    });
+
+    function updateThemeIcon() {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    }
+  </script>
+  <script src="/google-auth-config.js" defer></script>
+  <script src="/tp-auth.js?v=1" defer></script>
+  <script src="/tp-nav.js?v=7" defer></script>
+  <script src="/tp-pwa.js?v=7" defer></script>
+  <script src="/directory-nav.js?v=1" defer></script>
+</header>
+<section class="hero" style="padding:48px 0 28px"><div class="container"><p style="margin:0 0 8px"><a href="/learn.html#design-curriculum" style="color:var(--accent);font-weight:700">Design curriculum</a></p><p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#8a6a12;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Learning plan</span></p><h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">Chapter 7 — Tank, oil and accessories</h1><p>Chapter 7 of 26. What the tank, conservator, breather, Buchholz relay and pressure relief each do, plus an oil-expansion sum from a stated volume and a stated coefficient.</p></div></section>
+<main id="main" class="guide-wrap" tabindex="-1" data-design-chapter="7">
+<p class="guide-note"><strong>Learning plan lesson.</strong> Chapter 1 is free. This chapter opens when Learning access is already on this browser. It does not offer a class or a call. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
+<nav aria-label="Parts of chapter 7" style="margin:0 0 18px">
+<p style="margin:0 0 6px;font-weight:800">Parts of this chapter</p>
+<ol>
+<li><a href="/learn/design/chapter-7/" aria-current="page">Part 1. Tank &amp; Accessories</a></li>
+<li><a href="/learn/design/chapter-7/decisions/">Part 2. Tank decisions</a></li>
+<li><a href="/learn/design/chapter-7/practice/">Part 3. Oil-volume arithmetic</a></li>
+<li><a href="/learn/design/chapter-7/review/">Part 4. Tank review</a></li>
+</ol>
+</nav>
+<h2>Animation</h2>
+<style>.tp-anim-ui{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.tp-anim-ui button,.tp-anim-ui label{min-height:44px;display:inline-flex;align-items:center;gap:6px}.tp-anim-ui button{background:#f5a623;color:#0d1b2e;font-weight:800;border:0;border-radius:10px;padding:8px 14px}.tp-anim-ui input[type=range]{width:7.5rem;max-width:36vw}.tp-anim svg{display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px}</style><figure class="tp-anim" data-tp-anim="oil-expand" data-static-phase="0.6" data-litres="800" data-beta="0.0007"><svg viewBox="0 0 360 200" role="img" aria-label="Oil level in a conservator as the oil temperature rises. The volume change uses the stated coefficient."><rect x="40" y="40" width="200" height="90" fill="#16324f"/><rect data-level="1" x="44" y="90" width="192" height="36" fill="#1d4e89"/><text data-litres="1" x="40" y="160" fill="#e8edf4" font-size="16">22.4 L at 40 K</text><text x="40" y="186" fill="#9fb0c4" font-size="13">Coefficient 0.0007 /K is assumed</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">Fill 800 L and coefficient 0.0007 per kelvin are assumed inputs. The picture shows ΔV = 800 × 0.0007 × ΔT. It is not a temperature-rise limit and it does not size a radiator.</figcaption><div class="tp-anim-ui"><button type="button" data-anim="play">Play</button><button type="button" data-anim="pause">Pause</button><label>Speed <input data-anim="speed" type="range" min="50" max="200" value="100" aria-label="Animation speed"></label><label>Position <input data-anim="scrub" type="range" min="0" max="100" value="60" aria-label="Animation position"></label></div></figure>
+<script src="/learn/design/lesson-anim.js" defer></script>
+<h2>What you will learn</h2>
+<ul>
+<li>Assign a job to the tank, the conservator, the breather, the Buchholz relay and the pressure-relief device.</li>
+<li>Compute oil expansion from volume, a stated expansion coefficient and a temperature rise.</li>
+<li>Keep accessory alarms distinct from the electrical protection in Chapter 17.</li>
+</ul>
+<h2>The hardware around the active part</h2>
+<p>The tank holds the oil and supports the bushings, the radiators and the cover. It is also a structural part under vacuum drying and under the pressure of a fault. The conservator takes the change in oil volume as the temperature changes, so the main tank stays full. A rubber bag or diaphragm in the conservator keeps the oil away from air. A breather dries the air that must enter when there is no bag, or when the bag’s outside breathes. Silica gel colour is an indicator that the breather charge is spent. It is not a measurement of moisture in the oil.</p>
+<p>A Buchholz relay sits in the pipe between the tank and the conservator on units that have that pipe. Slow gas from a developing fault collects and gives an alarm. A surge of oil trips. A pressure-relief device opens when pressure in the tank rises quickly. These are mechanical protections. Chapter 17 is the relays on the current transformers. Both are needed. One does not replace the other.</p>
+<p>The tap-changer and the bushings are large enough subjects for Chapters 21 and 22. On this page they are interfaces: the tank has to carry their flanges, and the oil volumes of an on-load tap-changer compartment are often separate from the main tank so that a switching fault does not have to be read with the main-tank oil.</p>
+<h2>Worked example: expansion of a stated oil volume</h2>
+<p class="guide-note">This is a teaching example. It is not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a number depends on the edition or the manufacturer, the lesson says so. Mineral-oil volumetric expansion is often taken in textbooks as about 7×10⁻⁴ per kelvin. The oil specification is the source for the oil you buy. 800 litres and 40 K are stated for the arithmetic.</p>
+<ul>
+<li>ΔV = V × β × ΔT.</li>
+<li>ΔV = 800 L × 0.0007 /K × 40 K = 22.4 L.</li>
+</ul>
+<p>The conservator has to accept at least 22.4 L for this swing, plus whatever margin the designer adds for level indication and for a higher swing than 40 K. This lesson does not set that margin. A sealed tank without a conservator has to be designed for the pressure that the same expansion produces. That is a different mechanical design, not a missing accessory.</p>
+<h2>Quick quiz: check your understanding</h2>
+<p>Try each question before opening the answer. No sign-in or score is required.</p>
+<ol id="design-chapter-quiz">
+<li><p>What does the conservator do that the main tank does not?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>It takes the change in oil volume with temperature so the main tank stays full. In this example a 40 K rise on 800 L at 0.0007/K is 22.4 L.</p></details></li>
+<li><p>A Buchholz alarm and a differential trip are the same event. True or false?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>False. Buchholz responds to gas or oil surge in the pipe to the conservator. Differential protection compares currents. Chapter 17 is the current comparison. Both can be on the same unit.</p></details></li>
+<li><p>The breather gel has changed colour. What do you know?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>The breather charge has taken up moisture. You do not yet know the moisture in the oil. That takes a sample and the limit in the specification.</p></details></li>
+<li><p>800 L of oil, β = 0.0007 /K, and a 50 K rise. What volume must the conservator accept for that swing?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>800 × 0.0007 × 50 = 28.0 L. The 40 K example in the chapter was 22.4 L. Change the rise and the volume changes in proportion.</p></details></li>
+<li><p>The oil specification gives β = 0.0008 /K instead of 0.0007. What is the expansion over 40 K for 800 L?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>800 × 0.0008 × 40 = 25.6 L. Use the coefficient of the oil that is filled, not the textbook figure, once the specification is in hand.</p></details></li>
+<li><p>A Buchholz alarm and a differential trip are the same signal. True or false?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>False. Buchholz responds to gas or an oil surge in the pipe to the conservator. Differential protection compares currents. Chapter 17 is the current comparison.</p></details></li>
+<li><p>The breather gel has changed colour. What do you know about the oil?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>The breather charge has taken up moisture. You do not yet know the moisture in the oil. That takes a sample and the limit in the specification.</p></details></li>
+<li><p>A sealed tank has no conservator. What design question replaces the 22.4 L?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>The pressure that the same expansion produces in the sealed volume. That is a mechanical design, not a missing level glass.</p></details></li>
+<li><p>Why is the tap-changer oil often kept out of the main tank?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>So a switching fault in the diverter is not read as a fault in the main-winding oil. The volumes are separate on many on-load designs. Chapter 22 is the tap-changer.</p></details></li>
+</ol>
+<h2>Use with this lesson</h2>
+<ul>
+<li><a href="/explorer.html">3D model</a></li>
+<li><a href="/learn/volume-8/module-1/">Free module: bushings, taps and cooling</a></li>
+</ul>
+<h2>Expansion is linear in the rise you state</h2>
+<p>ΔV = V β ΔT. V is the oil volume you are tracking, β is the volumetric expansion coefficient of that oil, and ΔT is the temperature swing you are designing for. The coefficient often used in textbooks for mineral oil is about 7×10⁻⁴ per kelvin. The oil specification replaces it. A conservator sized for one swing is not automatically sized for a larger swing or for a different liquid.</p>
+<p>A reviewer traces the pipe from the cover to the conservator and asks whether a Buchholz relay is in it, whether the breather or the bag is the air barrier, and whether the tap-changer compartment shares oil with the main tank. Pressure relief is a pressure device. It does not measure gas. Chapter 17 does not replace it, and it does not replace Chapter 17.</p>
+<h2>Worked example: a larger rise, and a different coefficient</h2>
+<p>800 × 0.0007 × 50 = 28.0 L. The 40 K case was 22.4 L. If β is 0.0008 per kelvin instead, 800 × 0.0008 × 40 = 25.6 L. Both products use the stated 800 L. Neither is a standard conservator size.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 168" width="100%" role="img" aria-label="Main tank, pipe, Buchholz relay and conservator" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><rect x="36" y="56" width="120" height="80" fill="none" stroke="#e8edf4" stroke-width="2"/><text x="96" y="100" fill="#e8edf4" font-size="13" text-anchor="middle">Tank</text><path d="M156 78 H210" stroke="#9fb0c4" stroke-width="3"/><circle cx="230" cy="78" r="10" fill="none" stroke="#f5a623" stroke-width="2"/><text x="230" y="64" fill="#f5a623" font-size="11" text-anchor="middle">Buchholz</text><rect x="260" y="36" width="70" height="36" fill="none" stroke="#7dcea0" stroke-width="2"/><text x="295" y="58" fill="#7dcea0" font-size="12" text-anchor="middle">Conservator</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The conservator takes the change in oil volume. Buchholz sits in the pipe on units that have that pipe. It is not the differential relay.</figcaption></figure>
+<div class="guide-card" data-lesson-calc="expand"><p><label>Temperature rise <output data-t>40</output> K <input data-t-in type="range" min="10" max="60" value="40" aria-label="Temperature rise"></label></p><p>ΔV = 800 × 0.0007 × ΔT = <strong data-v></strong> L. Replace 0.0007 when the oil specification gives another coefficient.</p></div>
+<script>(function(){var root=document.querySelector("[data-lesson-calc=expand]");if(!root)return;var input=root.querySelector("[data-t-in]");function paint(){var t=Number(input.value);root.querySelector("[data-t]").textContent=String(t);root.querySelector("[data-v]").textContent=(800*0.0007*t).toFixed(1);}input.addEventListener("input",paint);paint();})();</script>
+<h2>Chapter summary</h2>
+<ul>
+<li>The conservator takes expansion. The tank stays full.</li>
+<li>Buchholz, the breather and pressure relief answer different events.</li>
+<li>ΔV = V β ΔT. β comes from the oil you fill, once that specification is named.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>ΔV = V β ΔT.</li>
+<li>800 × 0.0007 × 40 = 22.4 L.</li>
+<li>800 × 0.0007 × 50 = 28.0 L. 800 × 0.0008 × 40 = 25.6 L.</li>
+</ul>
+
+<h2>Added to the design sheet</h2>
+<p>This chapter adds the following lines to the <a href="/learn/design/sheet/#chapter-7">cumulative design sheet</a>. Calculated values are recomputed from the course arithmetic. A cell marked assumed is an input, not a result.</p>
+<ul>
+<li>1000 kVA: Oil fill — 800 L, 696 kg. Volume assumed. Mass uses assumed density 0.87 kg/L.</li>
+<li>1000 kVA: Expansion at 40 K — 22.4 L. 800 × 0.0007 × 40. The coefficient 0.0007 /K is assumed. 40 K is not a rise limit.</li>
+<li>1000 kVA: Water at 20 mg/kg — 0.01392 kg = 13.92 g. 696 × 20 / 1 000 000 kg. 20 mg/kg is assumed, not a pass limit.</li>
+</ul>
+<p class="chapter-move">
+<a class="btn-ghost" data-tp-prev-lesson="ch-6-review" href="/learn/design/chapter-6/review/">Previous lesson: Cooling review</a>
+<a class="btn-amber" data-tp-next-lesson="ch-7-decisions" href="/learn/design/chapter-7/decisions/">Next lesson: Tank decisions</a>
+</p><h2>Continue</h2>
+<ul>
+<li><a href="/learn.html#design-curriculum">Design curriculum</a></li>
+<li><a href="/pricing.html">Plans</a></li>
+</ul>
+</main>
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a href="/index.html" class="logo" style="font-size:1.2rem;display:inline-flex;align-items:center;gap:8px"><svg class="logo-mark" width="26" height="26" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+        <p style="margin-top:12px">Independent transformer industry intelligence, engineering knowledge and data. Built for utilities, transformer manufacturers, component suppliers, EPCs, consultants and engineers.</p>
+      </div>
+      <div><p class="footer-col-label">INTELLIGENCE</p><a href="/intel.html">Daily Intel</a><a href="/archive.html">Intel Archive</a><a href="/projects.html">Projects</a><a href="/tenders.html">Tenders</a><a href="/markets.html">Markets</a><a href="/grids.html">Grids</a><a href="/map.html">Industry Map</a><a href="/events.html">Events</a></div>
+      <div><p class="footer-col-label">DIRECTORY</p><a href="/manufacturers.html">Manufacturers</a><a href="/directory.html">Directory Index</a><a href="/components.html">Components &amp; Materials</a><a href="/machinery.html">Machinery</a><a href="/laboratories.html">Testing Labs</a><a href="/services.html">Service &amp; Repair</a><a href="/logistics.html">Logistics</a><a href="/buyers.html">Buyers &amp; Utilities</a><a href="/rfq.html">RFQ Board</a></div>
+      <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
+      <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
+      <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">CONTACT</p>
+        <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
+        <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>
+        <a class="tp-li-btn tp-li-follow" data-linkedin-follow href="https://www.linkedin.com/company/transformerpath" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg>Follow us on LinkedIn</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 TransformerPath. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/tp-learn.js" defer></script>
+</body>
+</html>

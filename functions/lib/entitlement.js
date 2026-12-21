@@ -33,7 +33,12 @@ function issue(plan, ttlSeconds) {
   if (!s) return null;
   const planKey = String(plan || '').toLowerCase();
   if (!PLAN_RANK[planKey]) return null; // unknown plan -> no token
-  const exp = Math.floor(Date.now() / 1000) + (ttlSeconds || 365 * 24 * 3600); // 12 months
+  /* An explicit ttl is honoured even at 0: redeeming a personal link in
+   * its final second must not mint a fresh 12-month entitlement. Only an
+   * omitted ttl (a fresh checkout) defaults to 12 months. */
+  const ttl = ttlSeconds == null ? 365 * 24 * 3600 : Number(ttlSeconds);
+  if (!Number.isFinite(ttl)) return null;
+  const exp = Math.floor(Date.now() / 1000) + ttl;
   const payload = b64u(JSON.stringify({ plan: planKey, exp }));
   const sig = hmac(payload);
   return sig ? payload + '.' + sig : null;

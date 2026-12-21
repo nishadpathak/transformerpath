@@ -38,9 +38,11 @@ const plain = schema.entryNode('https://transformerpath.com/manufacturers/acme/'
   name: 'Acme Electric', city: 'Menomonee Falls', country: 'USA', website: 'https://www.hubbell.com/acmeelectric/'
 });
 assert(plain['@type'] === 'Organization', 'entry without a street is Organization');
-assert(plain.url === 'https://www.hubbell.com/acmeelectric/', 'official URL kept when sourced');
+assert(plain.url === 'https://transformerpath.com/manufacturers/acme/', 'Organization url is the sourced profile');
+assert(plain.sameAs && plain.sameAs[0] === 'https://www.hubbell.com/acmeelectric/', 'official URL is sameAs when sourced');
+assert(plain.isPartOf && plain.isPartOf['@type'] === 'WebSite' && plain.isPartOf.name === 'TransformerPath', 'profile isPartOf TransformerPath WebSite');
 assert(!plain.address.streetAddress && !plain.aggregateRating && !plain.review, 'no street, rating or review');
-assert(plain.address.addressLocality === 'Menomonee Falls' && plain.address.addressCountry === 'USA', 'city and country only');
+assert(plain.address.addressLocality === 'Menomonee Falls' && plain.address.addressCountry === 'US', 'city and ISO country only');
 
 const local = schema.entryNode('https://transformerpath.com/accessories/example/', {
   name: 'Example Works', street: '1 Mill Road', city: 'Leeds', country: 'United Kingdom'
@@ -51,10 +53,10 @@ const orgStreet = schema.entryNode('https://transformerpath.com/manufacturers/pr
   name: 'Prolec GE', street: 'Blvd. Carlos Salinas de Gortari km. 9.25', city: 'Apodaca', country: 'Mexico', asOrganization: true
 });
 assert(orgStreet['@type'] === 'Organization' && !orgStreet.address.streetAddress, 'Organization JSON-LD omits streetAddress');
-assert(orgStreet.address.addressLocality === 'Apodaca' && orgStreet.address.addressCountry === 'Mexico', 'Organization JSON-LD keeps city and country');
+assert(orgStreet.address.addressLocality === 'Apodaca' && orgStreet.address.addressCountry === 'MX', 'Organization JSON-LD keeps city and ISO country');
 
 const noSite = schema.entryNode('https://transformerpath.com/manufacturers/x/', { name: 'No Site Co', country: 'India' });
-assert(!noSite.url, 'missing website is omitted rather than replaced with the profile URL');
+assert(noSite.url === 'https://transformerpath.com/manufacturers/x/' && !noSite.sameAs, 'profile URL kept, missing website omitted from sameAs');
 
 const seriesHub = schema.eventNode('https://transformerpath.com/events/ep-shanghai/', {
   name: 'EP Shanghai', description: 'Editions of EP Shanghai.', seriesHub: true, status: 'MONITORING', start: '', city: '', country: ''
@@ -80,6 +82,17 @@ const past = schema.eventNode('https://transformerpath.com/events/wetex-2025/', 
   start: '2025-10-01', end: '2025-10-03', city: 'Dubai', country: 'UAE', venue: 'Dubai World Trade Centre'
 });
 assert(past.startDate === '2025-10-01' && !past.eventStatus, 'a past event keeps its date and is not marked upcoming ' + past.eventStatus);
+const unconfirmedEdition = schema.eventNode('https://transformerpath.com/events/hannover-messe-2026/', {
+  name: 'HANNOVER MESSE 2026', status: 'MONITORING', start: '2026-04-20', end: '2026-04-24',
+  city: 'Hannover', country: 'Germany', venue: 'Hannover Exhibition Grounds', officialUrl: 'https://www.hannovermesse.de/'
+});
+assert(unconfirmedEdition["@type"] === "WebPage" && !unconfirmedEdition.startDate && unconfirmedEdition.about.name === 'HANNOVER MESSE 2026',
+  'an edition without a confirmed date is a WebPage about the event, not an Event without startDate');
+const noPlace = schema.eventNode('https://transformerpath.com/events/gcc-power-2027/', {
+  name: 'GCC POWER 2027', status: 'CONFIRMED_UPCOMING', start: '2027-11-01', city: '', country: ''
+});
+assert(noPlace['@type'] === 'WebPage', 'an edition without a place is not an Event');
+assert(schema.validateEventNode({ '@type': 'Event', name: 'x' }).indexOf('missing startDate') !== -1, 'Event without startDate fails validation');
 const eventJsonld = require('../lib/event-jsonld');
 const missingEdition = eventJsonld.editionUrl({
   id: 'no-such-edition-xyz',
@@ -154,7 +167,7 @@ assert(String(projected.eventStatus || '').indexOf('EventScheduled') === -1, 'pr
 const postponed = schema.eventNode('https://transformerpath.com/events/later/', {
   name: 'Later Show', status: 'POSTPONED', start: '2027-09-01', city: 'Vienna', country: 'Austria'
 });
-assert(postponed.eventStatus === 'https://schema.org/EventPostponed' && !postponed.startDate, 'postponed event keeps no date');
+assert(!postponed.startDate && postponed['@type'] === 'WebPage', 'postponed event keeps no date and is not an Event without one');
 
 const tbcVenue = schema.eventNode('https://transformerpath.com/events/hotel/', {
   name: 'Committee', status: 'VENUE_TBC', start: '2026-10-18', city: 'Fort Lauderdale', country: 'USA', venue: 'TBD conference hotel'
@@ -387,7 +400,7 @@ const prolec = catalog.draft('manufacturers/prolec-ge/index.html', '<h1>Prolec G
 const prolecOrg = prolec.nodes.find(function (n) { return n['@type'] === 'Organization' && n.name === 'Prolec GE'; });
 assert(prolecOrg && prolecOrg.parentOrganization && prolecOrg.parentOrganization.name === 'GE Vernova', 'Prolec GE parentOrganization is GE Vernova');
 assert(prolecOrg && prolecOrg['@type'] === 'Organization' && prolecOrg.address && !prolecOrg.address.streetAddress, 'sourced street is omitted from Organization JSON-LD');
-assert(prolecOrg.address.addressCountry === 'Mexico' && /Apodaca/.test(prolecOrg.address.addressLocality || ''), 'Prolec Organization keeps city and country');
+assert(prolecOrg.address.addressCountry === 'MX' && /Apodaca/.test(prolecOrg.address.addressLocality || ''), 'Prolec Organization keeps city and country');
 assert(!prolecOrg.logo, 'no logo is invented when the company has none');
 
 const usa = catalog.draft('manufacturers/usa.html', '<h1>USA</h1>', seoCat);

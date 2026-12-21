@@ -46,6 +46,8 @@ const intake = require('./lib/tender-notices');
 const tenderSitemap = require('./lib/tender-sitemap');
 const products = require('./lib/tender-products');
 const savedSearches = require('./lib/tender-saved-searches');
+const seoSchema = require('./lib/seo-schema');
+const paidListings = require('./lib/paid-listings');
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
@@ -101,6 +103,7 @@ function deriveStatus(stage, expected, deadline) {
   if (stage === 'framework') return 'FRAMEWORK';
   if (stage === 'mou') return 'MOU';
   if (stage === 'evaluation') return 'EVALUATION';
+  if (stage === 'closed') return 'CLOSED';
   if (/award/i.test(stage)) return 'AWARDED';
   if (stage === 'tendering') {
     // An offset instant is classified at that clock time. A calendar day with
@@ -223,8 +226,22 @@ INTEL_ITEMS.forEach((it) => {
     : announced === 'framework' ? 'framework'
     : announced === 'mou' ? 'mou'
     : /awards?\s+expected|expected\s+to\s+award/i.test(text) ? 'evaluation'
+    /* An invitation to bid is an open tender even when the snippet explains
+       a conditional future award ("awarded execution only if … wins") or
+       says plainly "not an award". Keyword-matching "awarded" there
+       misclassifies it and build-awards then refuses the record. */
+    : /\binvites? bids?\b/i.test(it.title || '') ||
+      /\bnot an award\b|\bopen tender\b/i.test(text) ||
+      /\bawarded\b[^.]*\bonly if\b/i.test(text) ? 'tendering'
     : /\b(awarded|wins?|won)\b/i.test(text) ? 'awarded'
     : /\bsplit among\b/i.test(text) ? 'awarded'
+    /* A headline that says the buyer awards, closes or cancels the procedure
+       is not an open tender, even when the word "tender" is in it. It shows
+       as Closed; the award register is changed only by a verified award. */
+    : (/\b(awards|cancels?|cancell?ed|scraps?|scrapped|withdraws|withdrawn|closed)\b/i.test(it.title || '') ||
+       /* "closes" alone is often a future deadline ("closes 30 April"); it
+          means a finished procedure only when the buyer closes something. */
+       /\bcloses\s+(?:the|its|a|an|tasks?|lots?|parts?|procurements?|tenders?|bidding)\b/i.test(it.title || '')) ? 'closed'
     : /evaluation|\bL1\b/i.test(text) ? 'evaluation'
     : /deadline/i.test(text) ? 'tendering'
     : /invites? bids?|floats?|tender/i.test(text) ? 'tendering'
@@ -410,6 +427,28 @@ function webpageNode(t, url) {
   if (isOfficialProcurementUrl(t.official_procurement_url)) node.significantLink = t.official_procurement_url;
   return node;
 }
+/* Article schema for the tender record. datePublished is the sourced notice
+ * publication_date only; dateModified is last_verified. Records without a
+ * sourced publication date get no datePublished — the deadline is not a
+ * publication date. */
+function articleNode(t, url) {
+  return seoSchema.articleNode(url, {
+    headline: t.title,
+    description: t.summary || (t.title + ' — ' + (t.country || t.region) + ' procurement opportunity tracked by TransformerPath. Status ' + t.statusLabel + ', transformer scope ' + t.transformer_scope + '. Source-tracked.'),
+    datePublished: t.publication_date,
+    dateModified: t.last_verified,
+    sourceUrl: (t.source_urls || []).filter(Boolean)[0] || '',
+    aboutCountry: t.country || '',
+    articleSection: 'Transformer tenders'
+  });
+}
+/* Individual tender page template: breadcrumb (Home -> Tenders -> Country
+ * -> title, final item plain text), scope-grade badge with source /
+ * source-checked stamps, answer-first scope summary, specs table with
+ * unstated fields labelled (never guessed), verify + guide links, and
+ * country/capability hub + Tenders CSV / RFQ conversion links. The dist
+ * SEO pass stamps matching BreadcrumbList + Article schema and related
+ * blocks; this source markup mirrors that trail. */
 function tenderPage(t) {
   const slug = slugify(t.title);
   const url = 'https://transformerpath.com/tenders/' + slug + '/';
@@ -418,43 +457,88 @@ function tenderPage(t) {
   const linkText = esc(t.source || 'Official notice');
   const srcLinks = (t.source_urls || []).filter(Boolean).map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener"' +
     (u === t.official_procurement_url && isOfficialProcurementUrl(u) ? ' data-track="tender_notice_opened" data-track-placement="detail"' : '') +
-    ' style="color:var(--accent)">' + linkText + '</a>').join(' · ') || '—';
+    ' style="color:var(--accent)">' + linkText + '</a>').join(' · ') || 'Not stated in notice';
   const scopeBadge = { CONFIRMED: '<span class="cls-badge cls-CONFIRMED">CONFIRMED</span>', INFERRED: '<span class="cls-badge cls-INFERRED">INFERRED</span>', UNKNOWN: '<span class="cls-badge cls-UNKNOWN">UNKNOWN</span>' }[t.transformer_scope] || '';
   const statusNote = (T_STATUS_LEGEND[t.status] || '') + (t.open_withheld ? ' This record is not shown as open because the linked source is not a verified official procurement portal.' : '');
+  const notStated = 'Not stated in notice';
+  const sourceDate = isoDay(t.publication_date);
+  const checkedDate = isoDay(t.last_verified);
+  const countrySlug = t.country ? slugify(t.country) : '';
+  const countryCrumb = countrySlug && fs.existsSync('tenders/country/' + countrySlug + '/index.html')
+    ? '<a href="../../tenders/country/' + esc(countrySlug) + '/" style="color:var(--accent)">' + esc(t.country) + '</a>'
+    : esc(t.country || t.region || '');
+  const scopeWhy = {
+    CONFIRMED: 'Transformer supply scope is <b>Confirmed</b>: the sourced notice explicitly states transformer supply or a transformer rating/quantity, so this record is graded confirmed rather than inferred from project context.',
+    INFERRED: 'Transformer supply scope is <b>Inferred</b> (general substation/project context, not transformer-specific): the notice does not explicitly confirm transformer count, MVA rating or manufacturer, so scope is inferred from the substation/project voltage and classification rather than confirmed.',
+    UNKNOWN: 'Transformer supply scope is <b>Unknown</b>: the sourced notice does not state enough transformer detail to confirm or reasonably infer transformer supply scope.',
+  }[t.transformer_scope] || '';
+  const unstated = [];
+  if (!t.rating && !t.quantity) unstated.push('MVA rating / unit count');
+  if (!t.voltage) unstated.push('voltage ratio');
+  if (!closeLabel(t)) unstated.push('bid deadline');
   const rows = [
     ['Status', esc(t.statusLabel) + ' <span style="color:var(--muted);font-size:.76rem">' + esc(statusNote) + '</span>'],
-    ['Buyer / utility', t.utility ? esc(t.utility) : (t.buyer ? esc(t.buyer) : '—')],
-    ['EPC', t.epc ? esc(t.epc) : '—'],
-    ['Country', esc(t.country || '—')],
-    ['Region', esc(t.region)],
-    ['Category', esc(CATEGORY_LABEL[t.category] || '—')],
-    ['Reference', esc(t.official_reference || t.procurement_id || '—')],
-    ['Voltage class', esc(t.voltage || '—')],
-    ['Transformer scope', scopeBadge || '—'],
-    ['Delivery / timeline', esc(t.delivery_requirement || '—')],
-    ['Close', esc(closeLabel(t) || '—')],
-  ].map((r) => '<tr><th style="width:170px">' + r[0] + '</th><td>' + r[1] + '</td></tr>').join('');
+    ['Buyer / utility', t.utility ? esc(t.utility) : (t.buyer ? esc(t.buyer) : notStated)],
+    ['EPC', t.epc ? esc(t.epc) : notStated],
+    ['Country', esc(t.country || notStated)],
+    ['Region', esc(t.region || notStated)],
+    ['Category', esc(CATEGORY_LABEL[t.category] || notStated)],
+    ['Reference', esc(t.official_reference || t.procurement_id || notStated)],
+    ['Voltage class', esc(t.voltage || notStated)],
+    ['Rating / quantity', esc(t.rating || t.quantity || notStated)],
+    ['Transformer scope grade', (scopeBadge || notStated)],
+    ['Awardee', t.awardee ? esc(t.awardee) : notStated],
+    ['Delivery / timeline', esc(t.delivery_requirement || notStated)],
+    ['Bid deadline / close', esc(closeLabel(t) || notStated)],
+    ['Source date', esc(sourceDate || notStated)],
+    ['Source checked', esc(checkedDate || notStated)],
+  ].map((r) => '<tr><th scope="row" style="width:190px">' + r[0] + '</th><td>' + r[1] + '</td></tr>').join('');
+  const capHub = /generator step-up|\bGSU\b/i.test(t.title) ? ['generator-step-up', 'generator step-up (GSU) transformer manufacturers']
+    : /765\s*kV/i.test(t.title + ' ' + (t.voltage || '')) ? ['765-kv', '765 kV transformer manufacturers']
+    : /dry[- ]type/i.test(t.title) ? ['dry-type-transformers', 'dry-type transformer manufacturers']
+    : /distribution transformer/i.test(t.title) ? ['distribution-transformers', 'distribution transformer manufacturers']
+    : null;
+  const hubLinks = [];
+  if (countrySlug && fs.existsSync('markets/' + countrySlug + '/index.html')) hubLinks.push('<a href="../../markets/' + esc(countrySlug) + '/" style="color:var(--accent)">' + esc(t.country) + ' transformer market hub</a>');
+  if (capHub && fs.existsSync('manufacturers/capability/' + capHub[0] + '/index.html')) hubLinks.push('<a href="../../manufacturers/capability/' + capHub[0] + '/" style="color:var(--accent)">Compare ' + capHub[1] + '</a>');
+  /* Answer-first Q&A derived only from this record's own fields;
+   * unstated values are labelled, never guessed. Visible AEO layer —
+   * the dist SEO pass already stamps Article + BreadcrumbList. */
+  const qaPairs = [
+    ['Is this tender open?', esc(t.statusLabel) + '. ' + esc(statusNote) + (checkedDate ? ' Source last checked ' + esc(checkedDate) + '; confirm current status with the issuing authority.' : ' Confirm current status with the issuing authority.')],
+    ['What is the bid deadline?', closeLabel(t) ? esc(closeLabel(t)) + ', per the sourced notice. Extensions or cancellations published by the issuing authority prevail.' : 'Not stated in the notice — To confirm on the official source before planning a bid.'],
+    ['Is transformer supply confirmed for this tender?', esc(String(t.transformer_scope || 'UNKNOWN').toLowerCase()) + ' scope grade. ' + (unstated.length ? 'Not stated in the notice: ' + esc(unstated.join(', ')) + '.' : 'Rating and voltage are stated in the specs table above.') + ' Verify the technical schedule in the tender documents before quoting.'],
+    ['Where do I bid?', 'Through the official notice linked above. TransformerPath is a directory and intelligence platform, not the buyer; it does not host bid documents or accept bids.']
+  ];
+  const qaHtml = '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Questions and answers</h2>' +
+    qaPairs.map(function (p) { return '<h3 style="font-size:.98rem;color:var(--ink);margin:14px 0 4px">' + esc(p[0]) + '</h3><p>' + p[1] + '</p>'; }).join('');
+  const csv = (paidListings.PAYMENT_LINKS || {}).csv_tenders;
+  const csvPrice = csv && csv.amountCents ? '$' + Math.round(csv.amountCents / 100) : null;
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + esc(t.title) + ' — Transformer Tender | TransformerPath</title>' +
     '<meta name="description" content="' + esc(t.title) + ' — ' + esc(t.country || t.region) + ' procurement opportunity tracked by TransformerPath. Status ' + esc(t.statusLabel) + ', transformer scope ' + esc(t.transformer_scope) + '. Source-tracked.">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="' + esc(t.title) + ' — Transformer Tender"><meta property="og:url" content="' + url + '">' +
     '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="' + (closed ? 'noindex,follow' : 'index,follow') + '"><meta name="theme-color" content="#0d1b2e">' +
-    jsonLdScript(webpageNode(t, url)) +
+    jsonLdScript(webpageNode(t, url)) + jsonLdScript(Object.assign({ '@context': 'https://schema.org' }, articleNode(t, url))) +
     '<link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg"><link rel="icon" href="../../brand/favicon.ico" sizes="any"><link rel="stylesheet" href="../../style.css?v=13"><style>' +
-    '.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 80px}.c-wrap h1{font-size:1.7rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem}.cw-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:var(--muted);margin:8px 0 16px}.cw-meta b{color:var(--text)}table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}.cls-badge{display:inline-block;font-weight:700;font-size:.66rem;letter-spacing:.05em;padding:1px 7px;border-radius:8px;text-transform:uppercase}.cls-CONFIRMED{background:#14351f;color:#4ade80;border:1px solid rgba(74,222,128,.35)}.cls-INFERRED{background:#12283f;color:#60a5fa;border:1px solid rgba(96,165,250,.35)}.cls-UNKNOWN{background:#1d2330;color:#9fb0c4;border:1px solid rgba(159,176,196,.35)}.closed-banner{background:#2a1a13;color:#fb923c;border:1px solid rgba(251,146,60,.45);border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 14px}</style><link rel="stylesheet" href="../../tp-nav.css?v=14">\n</head><body>\n' +
+    '.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 80px}.c-wrap h1{font-size:1.7rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem}.cw-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:var(--muted);margin:8px 0 16px}.cw-meta b{color:var(--text)}table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}.cls-badge{display:inline-block;font-weight:700;font-size:.66rem;letter-spacing:.05em;padding:1px 7px;border-radius:8px;text-transform:uppercase}.cls-CONFIRMED{background:#14351f;color:#4ade80;border:1px solid rgba(74,222,128,.35)}.cls-INFERRED{background:#12283f;color:#60a5fa;border:1px solid rgba(96,165,250,.35)}.cls-UNKNOWN{background:#1d2330;color:#9fb0c4;border:1px solid rgba(159,176,196,.35)}.closed-banner{background:#2a1a13;color:#fb923c;border:1px solid rgba(251,146,60,.45);border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 14px}.scope-box{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--card)}</style><link rel="stylesheet" href="../../tp-nav.css?v=14">\n</head><body>\n' +
     HEAD + '\n<main class="c-wrap">' +
-    '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../tenders.html" style="color:var(--accent)">Transformer Tenders</a> › ' + esc(t.region) + ' › ' + esc(t.title) + '</nav>' +
+    '<nav aria-label="Breadcrumb" style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="../../" style="color:var(--accent)">Home</a> › <a href="../../tenders.html" style="color:var(--accent)">Tenders</a>' + (countryCrumb ? ' › ' + countryCrumb : '') + ' › <span aria-current="page">' + esc(t.title) + '</span></nav>' +
     (closed ? '<p class="closed-banner" role="status">Closed. The submission deadline has passed.</p>' : '') +
     '<h1>' + esc(t.title) + ' <button class="follow-btn" data-follow-type="tender" data-follow-subject="' + esc(t.title) + '" data-follow-label="' + esc(t.title) + '" title="Follow this tender in My TransformerPath">Follow</button></h1>' +
+    '<p class="cw-meta"><span><b>Scope grade</b> ' + (scopeBadge || esc(t.transformer_scope || '')) + '</span><span><b>Source date</b> ' + esc(sourceDate || notStated) + '</span><span><b>Source checked</b> ' + esc(checkedDate || notStated) + '</span><span><b>Status</b> ' + esc(t.statusLabel) + '</span></p>' +
     '<p class="lead">' + (t.summary ? esc(t.summary) : ((/^[aeiou]/i.test(t.statusLabel || '') ? 'An ' : 'A ') + esc(String(t.statusLabel || '').toLowerCase()) + ' transformer-relevant procurement opportunity, tracked as an entity (not an article) by TransformerPath. Derived from public, source-backed signals; never fabricated.')) + '</p>' +
-    '<div class="cw-meta"><span><b>Status</b> ' + esc(t.statusLabel) + '</span><span><b>Country</b> ' + esc(t.country || '—') + '</span>' + (t.voltage ? '<span><b>Voltage</b> ' + esc(t.voltage) + '</span>' : '') + '<span><b>Scope</b> ' + esc(t.transformer_scope) + '</span></div>' +
-    '<table>' + rows + '</table>' +
+    (scopeWhy ? '<div class="scope-box"><p style="margin:0">' + scopeWhy + (unstated.length ? ' Not stated in the notice: ' + esc(unstated.join(', ')) + ' — never guessed.' : '') + ' Detailed technical schedules and any amendments should be verified directly against the primary tender documents.</p></div>' : '') +
+    '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Key tender &amp; technical specs</h2><table>' + rows + '</table>' +
     (t.project_slug ? '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Related project</h2><p>' + projLink + '</p>' : '') +
+    '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">What to verify &amp; related guides</h2><p>Confirm ratings, insulation/BIL, vector group, impedance, tap and cooling requirements, test scope and delivery terms in the tender documents or sub-bid packages before quoting. Related practical guides: <a href="../../guides/transformer-inquiry/" style="color:var(--accent)">Write the transformer inquiry</a> · <a href="../../guides/reading-a-transformer-nameplate/" style="color:var(--accent)">Read the nameplate</a> · <a href="../../guides/factory-acceptance-tests/" style="color:var(--accent)">Factory acceptance tests (IEC 60076-1 &amp; IEEE C57.12.90)</a>.</p>' +
     '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Official source</h2><p>' + srcLinks + '</p>' +
-    '<div class="card" style="background:rgba(245,166,35,.06);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px"><b style="color:var(--text)">Supply this requirement</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a transformer requirement and TransformerPath will match it against the relevant manufacturing base.</p>' +
+    qaHtml +
+    (hubLinks.length ? '<h2 style="font-size:1.1rem;color:var(--ink);margin:22px 0 6px">Market &amp; capability context</h2><p>' + hubLinks.join(' · ') + '</p>' : '') +
+    '<div class="card" style="background:rgba(245,166,35,.06);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px"><b style="color:var(--text)">Supply this requirement</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a transformer requirement on the free RFQ Board' + (csvPrice ? ', or export tracked tender records with <a href="../../data.html#csv_tenders" style="color:var(--accent)">Tenders CSV — ' + csvPrice + '</a> (one-time checkout; refunds conditional, not a blanket guarantee — see Terms)' : '') + '.</p>' +
     '<a class="btn btn-amber" href="../../rfq.html" data-track="rfq_started" data-track-tender="' + esc(slug) + '">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../../list-company.html" data-track="supplier_claim_started" data-track-tender="' + esc(slug) + '">Are you a supplier? Get Verified →</a></div>' +
-    '<p style="font-size:.78rem;color:var(--muted);margin-top:16px">Tender metadata is public and source-tracked; TransformerPath does not republish restricted procurement documentation. Status and details may change — verify against the official procurement source.</p>' +
+    '<p style="font-size:.78rem;color:var(--muted);margin-top:16px">Sourced intelligence summaries reflect exact recorded dates and scope grades (confirmed vs. inferred vs. unknown) — verify full tender terms, deadlines and specifications on the primary notice. TransformerPath does not provide product certification or legal/commercial brokerage advice, and does not republish restricted procurement documentation.</p>' +
     '</main>\n' + FOOT + '\n<script src="../../analytics.js" defer></script>\n<script src="../../follow-button.js" defer></script>\n</body>\n</html>';
 }
 fs.mkdirSync('tenders', { recursive: true });
@@ -536,11 +620,14 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
     const published = String(t.publication_date || '').slice(0, 10);
     const today = new Date().toISOString().slice(0, 10);
     const ageDays = (/^\d{4}-\d{2}-\d{2}$/.test(published) ? (Date.parse(today + 'T00:00:00Z') - Date.parse(published + 'T00:00:00Z')) / 86400000 : 99);
-    const isNew = ageDays >= 0 && ageDays < 7;
-    return '<div class="t-row" data-scope="' + esc(t.transformer_scope || '') + '" data-category="' + esc(t.category || '') + '" data-product="' + esc(product ? product.slug : '') + '" data-region="' + esc(t.region || '') + '" data-country="' + esc(t.country || '') + '" data-title="' + esc(t.title || '') + '" data-buyer="' + esc(buyer) + '" data-ref="' + esc(ref) + '" data-voltage="' + esc(t.voltage || '') + '" data-rating="' + esc(t.rating || '') + '" data-expired="' + (t.status === 'CLOSED' ? '1' : '0') + '"><a class="t-title" href="tenders/' + esc(slugify(t.title)) + '/">' + esc(t.title) + '</a>' +
+    /* An expired tender is never NEW, however recently it was published. */
+    const expired = t.status === 'CLOSED' || isExpiredOpen(t);
+    const isNew = !expired && !isPast(publishedDeadline(t)) && ageDays >= 0 && ageDays < 7;
+    const exactDeadline = (t.close_at && !Number.isNaN(Date.parse(t.close_at))) ? t.close_at : (/^\d{4}-\d{2}-\d{2}$/.test(t.deadline || '') ? t.deadline : '');
+    return '<div class="t-row" data-scope="' + esc(t.transformer_scope || '') + '" data-category="' + esc(t.category || '') + '" data-product="' + esc(product ? product.slug : '') + '" data-region="' + esc(t.region || '') + '" data-country="' + esc(t.country || '') + '" data-title="' + esc(t.title || '') + '" data-buyer="' + esc(buyer) + '" data-ref="' + esc(ref) + '" data-voltage="' + esc(t.voltage || '') + '" data-rating="' + esc(t.rating || '') + '" data-expired="' + (expired ? '1' : '0') + '" data-deadline="' + esc(exactDeadline) + '"><a class="t-title" href="tenders/' + esc(slugify(t.title)) + '/">' + esc(t.title) + '</a>' +
       '<span class="st ' + (stCls[t.status] || 'st-unknown') + '">' + esc(t.statusLabel) + '</span>' +
       (isNew ? '<span class="new-badge">NEW</span>' : '') +
-      (t.status === 'CLOSED' ? '<span class="st st-closed">Expired</span>' : '') +
+      (expired ? '<span class="st st-closed">Expired</span>' : '') +
       (confirmed ? '<span class="scope-badge">Confirmed transformer scope</span>' : '') +
       '<span class="t-meta">' + esc(bits.join(' · ')) + '</span>' +
       (official ? '<a class="t-notice" href="' + esc(official) + '" target="_blank" rel="noopener" data-track="tender_notice_opened" data-track-placement="board">Official notice</a>' : '') +
@@ -582,13 +669,28 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
       };
     })
   };
+  /* Dataset schema: coverage computed from the register itself. Temporal
+   * coverage runs from the earliest sourced publication date to the latest
+   * recorded deadline; no licence or free-download claim is made (the CSV
+   * is paid, the public list is this page). */
+  const pubDays = tenders.map(function (t) { return String(t.publication_date || '').slice(0, 10); }).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort();
+  const deadlineDays = tenders.map(function (t) { return String(t.deadline || '').slice(0, 10); }).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort();
+  const datasetNode = seoSchema.datasetNode('https://transformerpath.com/tenders.html', {
+    name: 'TransformerPath transformer tenders register',
+    description: 'Source-tracked register of ' + tenders.length + ' transformer procurement records (' + openRows.length + ' open) across ' + stats.countries + ' countries, each linked to its official procurement source. Status and transformer scope are derived from the source; restricted bid documents are not republished.',
+    dateModified: updated,
+    temporalCoverage: pubDays.length && deadlineDays.length ? pubDays[0] + '/' + deadlineDays[deadlineDays.length - 1] : '',
+    spatialCoverage: stats.countries + ' countries',
+    variableMeasured: ['tender status', 'buyer', 'country', 'voltage class', 'transformer scope', 'submission deadline', 'official source']
+  });
   const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Transformer Tenders — open bids | TransformerPath</title>' +
     '<meta name="description" content="Open transformer bids sorted by close time, each with a verified official notice link. TransformerPath does not host bid documents. Past closes leave the list.">' +
     '<link rel="canonical" href="https://transformerpath.com/tenders.html"><meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="Transformer Tenders — open bids"><meta property="og:url" content="https://transformerpath.com/tenders.html"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0d1b2e">' +
-    jsonLdScript(listNode) +
+    jsonLdScript(listNode) + (datasetNode ? jsonLdScript(Object.assign({ '@context': 'https://schema.org' }, datasetNode)) : '') +
     '<link rel="icon" type="image/svg+xml" href="brand/favicon.svg"><link rel="icon" href="brand/favicon.ico" sizes="any"><link rel="stylesheet" href="style.css?v=13"><style>' + style + '</style><link rel="stylesheet" href="tp-nav.css?v=14">\n</head><body>\n' + HEAD + '\n<main class="t-wrap">' +
     '<h1>Transformer <span style="color:var(--accent)">Tenders</span></h1>' +
-    '<p class="t-disclaimer">Open bids list public metadata and a verified official notice link. TransformerPath does not host bid documents.</p>' +
+    '<p><a href="/industry-services.html#global-tender-watch">Track transformer tenders worldwide by country and product range</a></p>' +
+    '<p class="t-disclaimer">Open bids list public metadata and a verified official notice link. TransformerPath does not host bid documents. Listings are informational reference only — not a product certification, regulatory approval or formal engineering sign-off. Transformer scope is labelled confirmed, inferred or unknown; unstated counts, ratings and deadlines stay To confirm rather than guessed.</p>' +
     dataAsOf.html(updated) +
     '<p class="lead" style="color:var(--muted);font-size:1.02rem;max-width:840px;margin:8px 0 18px">Open bids are sorted by close time. A past deadline leaves that list and is marked expired. <a href="/tenders/countries.html" style="color:var(--accent)">Country pages</a> and <a href="/tenders/products.html" style="color:var(--accent)">product pages</a> group the same records.</p>' +
     savedSearches.boardHtml() +
@@ -596,7 +698,7 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
     '<p class="tender-cta-title" style="margin:0 0 6px;font-weight:800">Tenders CSV — $99</p>' +
     '<p style="margin:0 0 10px;color:var(--muted);font-size:.92rem">This page stays the public list. The tenders CSV is that register as a file, with a 10-row sample on the data page. One-time payment, no automatic renewal.</p>' +
     '<p style="margin:0;display:flex;flex-wrap:wrap;gap:8px"><a class="btn btn-amber" href="/data.html">Tenders CSV — $99</a><a class="btn btn-outline" href="/data.html">Data CSVs</a><a class="btn btn-outline" href="/pricing.html#engineers">Learning and Engineering Pro</a></p></aside>' +
-    '<div class="t-stats"><div class="s"><b data-stat="tenders">' + tenders.length + '</b><small>Tenders</small></div><div class="s"><b data-stat="openTenders">' + openRows.length + '</b><small>Open now</small></div><div class="s"><b data-stat="tendersPreAward">' + ((stats.by_status.EVALUATION || 0) + (stats.by_status.EXPECTED || 0) + (stats.by_status.UNDATED || 0)) + '</b><small>Pre-award</small></div><div class="s"><b data-stat="tendersAwarded">' + (stats.by_status.AWARDED || 0) + '</b><small>Awarded</small></div><div class="s"><b data-stat="tendersCountries">' + stats.countries + '</b><small>Countries</small></div></div>' +
+    '<div class="t-stats"><div class="s"><b data-stat="tenders">' + tenders.length + '</b><small>Tenders</small></div><div class="s"><b data-stat="openTenders">' + openRows.length + '</b><small>Open now</small></div><div class="s"><b data-stat="tendersPreAward">' + ((stats.by_status.EVALUATION || 0) + (stats.by_status.EXPECTED || 0) + (stats.by_status.UNDATED || 0)) + '</b><small>Pre-award</small></div><div class="s"><b data-stat="tendersAwarded">' + (stats.by_status.AWARDED || 0) + '</b><small>Awarded</small></div><div class="s"><b data-stat="tendersClosedOther">' + (tenders.length - openRows.length - ((stats.by_status.EVALUATION || 0) + (stats.by_status.EXPECTED || 0) + (stats.by_status.UNDATED || 0)) - (stats.by_status.AWARDED || 0)) + '</b><small>Closed / other</small></div><div class="s"><b data-stat="tendersCountries">' + stats.countries + '</b><small>Countries</small></div></div>' +
     '<div class="t-views" role="tablist"><button type="button" id="viewOpen" class="view-tab" aria-pressed="true" aria-controls="openView">Open bids</button><button type="button" id="viewPipeline" class="view-tab" aria-pressed="false" aria-controls="pipelineView">Pipeline / record</button><button type="button" id="viewExpired" class="view-tab" aria-pressed="false" aria-controls="expiredView">Expired deadlines</button></div>' +
     '<div class="t-filters"><label>Category <select id="categoryFilter"><option value="">All categories</option><option value="supply">Supply</option><option value="testing_equipment">Testing equipment</option><option value="service">Service</option></select></label>' +
     '<label>Product <select id="productFilter"><option value="">All products</option>' + productOptions + '</select></label>' +
@@ -604,12 +706,15 @@ console.log('tender sitemap entries added: ' + sitemapAdded);
     '<label>Country <select id="countryFilter"><option value="">All countries</option>' + countryOptions + '</select></label>' +
     '<label>Voltage or MVA <select id="classFilter">' + savedSearches.classOptionsHtml() + '</select></label>' +
     '<label>Keyword <input id="keywordFilter" type="search" placeholder="Title, buyer or reference" autocomplete="off"></label>' +
+    '<label>Transformer scope <select id="scopeGradeFilter"><option value="">All scope grades</option><option value="confirmed">Confirmed</option><option value="inferred">Inferred</option><option value="unknown">Unknown</option></select></label>' +
+    '<label>Sort <select id="deadlineSort"><option value="">Board order</option><option value="deadline-asc">Deadline soonest first</option><option value="deadline-desc">Deadline latest first</option></select></label>' +
     '<button type="button" id="scopeFilter" class="scope-filter" aria-pressed="false">Confirmed transformer scope</button></div>' +
+    '<p class="t-note" style="margin:0 0 14px">Scope grade: <strong>confirmed</strong> means the source states transformer supply; <strong>inferred</strong> means substation/project context without a stated transformer count or rating; <strong>unknown</strong> means the source does not establish transformer scope. Deadline sort uses only exact recorded deadlines — records with no exact deadline stay last.</p>' +
     '<div id="openView">' + (openBody || '') + '<p id="openEmpty" hidden>No open bids match these filters.</p></div>' +
     '<div id="pipelineView" hidden>' + pipelineBody + '</div>' +
     '<div id="expiredView" hidden>' + expiredBody + '<p id="expiredEmpty"' + (expiredRows.length ? ' hidden' : '') + '>No expired tenders match these filters.</p></div>' +
-    '<p class="t-note">Status is recomputed when the page is built. A past close leaves the Open bids view. Verify the official notice before acting. Report a <a href="mailto:hello@transformerpath.com?subject=Tender%20correction" style="color:var(--accent)">correction</a>.</p>' +
-    '</main>\n' + FOOT + '\n<script src="site-stats.js?v=9" defer></script>\n<script src="analytics.js" defer></script>\n<script src="/lib/tender-saved-searches.js?v=1"></script>\n<script>(function(){var openBtn=document.getElementById("viewOpen"),pipeBtn=document.getElementById("viewPipeline"),expBtn=document.getElementById("viewExpired"),openView=document.getElementById("openView"),pipeView=document.getElementById("pipelineView"),expView=document.getElementById("expiredView"),scope=document.getElementById("scopeFilter"),category=document.getElementById("categoryFilter"),product=document.getElementById("productFilter"),region=document.getElementById("regionFilter"),country=document.getElementById("countryFilter"),keyword=document.getElementById("keywordFilter"),klass=document.getElementById("classFilter");function viewName(){if(expBtn&&expBtn.getAttribute("aria-pressed")==="true")return "expired";return pipeBtn.getAttribute("aria-pressed")==="true"?"pipeline":"open";}function rootFor(name){return name==="pipeline"?pipeView:name==="expired"?expView:openView;}function apply(){var name=viewName();var root=rootFor(name);if(!root)return;var on=scope.getAttribute("aria-pressed")==="true";var cat=category.value;var prod=product?product.value:"";var reg=region?region.value:"";var cty=country.value;var q=(keyword.value||"").toLowerCase().trim();var cls=klass?klass.value:"";root.querySelectorAll(".t-row").forEach(function(el){var hay=((el.getAttribute("data-title")||"")+" "+(el.getAttribute("data-buyer")||"")+" "+(el.getAttribute("data-ref")||"")).toLowerCase();var show=(!on||el.getAttribute("data-scope")==="CONFIRMED")&&(!cat||el.getAttribute("data-category")===cat)&&(!prod||el.getAttribute("data-product")===prod)&&(!reg||el.getAttribute("data-region")===reg)&&(!cty||el.getAttribute("data-country")===cty)&&(!q||hay.indexOf(q)!==-1)&&(!cls||!window.TP_TENDER_SEARCHES||window.TP_TENDER_SEARCHES.matchesClass(el,cls));el.style.display=show?"":"none";});root.querySelectorAll(".region-h").forEach(function(h){var el=h.nextElementSibling,any=false;while(el&&!el.classList.contains("region-h")){if(el.classList.contains("t-row")&&el.style.display!=="none")any=true;el=el.nextElementSibling;}h.style.display=any?"":"none";});function toggleEmpty(id,root,active){var empty=document.getElementById(id);if(!empty||!root)return;var visible=0;root.querySelectorAll(".t-row").forEach(function(el){if(el.style.display!=="none")visible++;});empty.hidden=!active||visible>0;}toggleEmpty("openEmpty",openView,name==="open");toggleEmpty("expiredEmpty",expView,name==="expired");if(window.TP_TENDER_SEARCHES)window.TP_TENDER_SEARCHES.syncAddress(readFilters());}function showView(name){openBtn.setAttribute("aria-pressed",name==="open"?"true":"false");pipeBtn.setAttribute("aria-pressed",name==="pipeline"?"true":"false");if(expBtn)expBtn.setAttribute("aria-pressed",name==="expired"?"true":"false");[openView,pipeView,expView].forEach(function(el){if(!el)return;var on=(name==="open"&&el===openView)||(name==="pipeline"&&el===pipeView)||(name==="expired"&&el===expView);if(on)el.removeAttribute("hidden");else el.setAttribute("hidden","");});apply();}openBtn.addEventListener("click",function(){showView("open");});pipeBtn.addEventListener("click",function(){showView("pipeline");});if(expBtn)expBtn.addEventListener("click",function(){showView("expired");});scope.addEventListener("click",function(){scope.setAttribute("aria-pressed",scope.getAttribute("aria-pressed")==="true"?"false":"true");apply();});category.addEventListener("change",apply);if(product)product.addEventListener("change",apply);if(region)region.addEventListener("change",apply);country.addEventListener("change",apply);keyword.addEventListener("input",apply);if(klass)klass.addEventListener("change",apply);if(/[?&]scope=confirmed(?:&|$)/.test(location.search))scope.setAttribute("aria-pressed","true");var params;try{params=new URLSearchParams(location.search);}catch(e){params=null;}if(params){if(product&&params.get("product"))product.value=params.get("product");if(region&&params.get("region"))region.value=params.get("region");if(country&&params.get("country"))country.value=params.get("country");if(category&&params.get("category"))category.value=params.get("category");if(keyword&&params.get("keyword"))keyword.value=params.get("keyword");if(klass&&params.get("class"))klass.value=params.get("class");}if(/[?&]view=expired(?:&|$)/.test(location.search))showView("expired");else if(/[?&]view=pipeline(?:&|$)/.test(location.search))showView("pipeline");else apply();function readFilters(){return{region:region?region.value:"",country:country?country.value:"",product:product?product.value:"",category:category?category.value:"",keyword:keyword?(keyword.value||"").trim():"","class":klass?klass.value:"",scope:scope&&scope.getAttribute("aria-pressed")==="true"?"confirmed":"",view:viewName()};}if(window.TP_TENDER_SEARCHES)window.TP_TENDER_SEARCHES.mount({read:readFilters,write:function(f){if(region)region.value=f.region||"";if(country)country.value=f.country||"";if(product)product.value=f.product||"";if(category)category.value=f.category||"";if(keyword)keyword.value=f.keyword||"";if(klass)klass.value=f["class"]||"";if(scope)scope.setAttribute("aria-pressed",f.scope==="confirmed"?"true":"false");showView(f.view==="pipeline"||f.view==="expired"?f.view:"open");}});})();</script>\n</body>\n</html>';
+    '<p class="t-note">Status is recomputed when the page is built. A past close leaves the Open bids view. Verify the official notice before acting. <a href="/tender-watch/sample/" style="color:var(--accent)">How a deadline change is shown</a>: a sample change record with the previous and new deadline and the official amendment. Report a <a href="mailto:hello@transformerpath.com?subject=Tender%20correction" style="color:var(--accent)">correction</a>.</p>' +
+    '</main>\n' + FOOT + '\n<script src="site-stats.js?v=9" defer></script>\n<script src="analytics.js" defer></script>\n<script src="/lib/tender-saved-searches.js?v=1"></script>\n<script>(function(){var openBtn=document.getElementById("viewOpen"),pipeBtn=document.getElementById("viewPipeline"),expBtn=document.getElementById("viewExpired"),openView=document.getElementById("openView"),pipeView=document.getElementById("pipelineView"),expView=document.getElementById("expiredView"),scope=document.getElementById("scopeFilter"),scopeGrade=document.getElementById("scopeGradeFilter"),deadlineSort=document.getElementById("deadlineSort"),category=document.getElementById("categoryFilter"),product=document.getElementById("productFilter"),region=document.getElementById("regionFilter"),country=document.getElementById("countryFilter"),keyword=document.getElementById("keywordFilter"),klass=document.getElementById("classFilter");function viewName(){if(expBtn&&expBtn.getAttribute("aria-pressed")==="true")return "expired";return pipeBtn.getAttribute("aria-pressed")==="true"?"pipeline":"open";}function rootFor(name){return name==="pipeline"?pipeView:name==="expired"?expView:openView;}function sortRows(root){if(!root||!deadlineSort||!deadlineSort.value)return;var dir=deadlineSort.value==="deadline-desc"?-1:1;function cmp(a,b){var da=a.getAttribute("data-deadline")||"",db=b.getAttribute("data-deadline")||"";if(!da&&!db)return 0;if(!da)return 1;if(!db)return -1;return dir*(Date.parse(da)-Date.parse(db));}var heads=root.querySelectorAll(".region-h");if(heads.length){heads.forEach(function(h){var rows=[],el=h.nextElementSibling;while(el&&!el.classList.contains("region-h")){var nxt=el.nextElementSibling;if(el.classList.contains("t-row"))rows.push(el);el=nxt;}rows.sort(cmp);var anchor=h;rows.forEach(function(r){anchor.after(r);anchor=r;});});}else{var rows=Array.prototype.slice.call(root.querySelectorAll(".t-row"));rows.sort(cmp);rows.forEach(function(r){root.appendChild(r);});var empty=root.querySelector("p[id]");if(empty)root.appendChild(empty);}}function apply(){var name=viewName();sortRows(rootFor(name));var root=rootFor(name);if(!root)return;var grade=scopeGrade?scopeGrade.value:(scope.getAttribute("aria-pressed")==="true"?"confirmed":"");var cat=category.value;var prod=product?product.value:"";var reg=region?region.value:"";var cty=country.value;var q=(keyword.value||"").toLowerCase().trim();var cls=klass?klass.value:"";root.querySelectorAll(".t-row").forEach(function(el){var hay=((el.getAttribute("data-title")||"")+" "+(el.getAttribute("data-buyer")||"")+" "+(el.getAttribute("data-ref")||"")).toLowerCase();var show=(!grade||el.getAttribute("data-scope")===grade.toUpperCase())&&(!cat||el.getAttribute("data-category")===cat)&&(!prod||el.getAttribute("data-product")===prod)&&(!reg||el.getAttribute("data-region")===reg)&&(!cty||el.getAttribute("data-country")===cty)&&(!q||hay.indexOf(q)!==-1)&&(!cls||!window.TP_TENDER_SEARCHES||window.TP_TENDER_SEARCHES.matchesClass(el,cls));el.style.display=show?"":"none";});root.querySelectorAll(".region-h").forEach(function(h){var el=h.nextElementSibling,any=false;while(el&&!el.classList.contains("region-h")){if(el.classList.contains("t-row")&&el.style.display!=="none")any=true;el=el.nextElementSibling;}h.style.display=any?"":"none";});function toggleEmpty(id,root,active){var empty=document.getElementById(id);if(!empty||!root)return;var visible=0;root.querySelectorAll(".t-row").forEach(function(el){if(el.style.display!=="none")visible++;});empty.hidden=!active||visible>0;}toggleEmpty("openEmpty",openView,name==="open");toggleEmpty("expiredEmpty",expView,name==="expired");if(window.TP_TENDER_SEARCHES)window.TP_TENDER_SEARCHES.syncAddress(readFilters());}function showView(name){openBtn.setAttribute("aria-pressed",name==="open"?"true":"false");pipeBtn.setAttribute("aria-pressed",name==="pipeline"?"true":"false");if(expBtn)expBtn.setAttribute("aria-pressed",name==="expired"?"true":"false");[openView,pipeView,expView].forEach(function(el){if(!el)return;var on=(name==="open"&&el===openView)||(name==="pipeline"&&el===pipeView)||(name==="expired"&&el===expView);if(on)el.removeAttribute("hidden");else el.setAttribute("hidden","");});apply();}openBtn.addEventListener("click",function(){showView("open");});pipeBtn.addEventListener("click",function(){showView("pipeline");});if(expBtn)expBtn.addEventListener("click",function(){showView("expired");});function syncScopeButton(){scope.setAttribute("aria-pressed",scopeGrade&&scopeGrade.value==="confirmed"?"true":"false");}scope.addEventListener("click",function(){if(scopeGrade)scopeGrade.value=scopeGrade.value==="confirmed"?"":"confirmed";syncScopeButton();apply();});if(scopeGrade)scopeGrade.addEventListener("change",function(){syncScopeButton();apply();});if(deadlineSort)deadlineSort.addEventListener("change",apply);category.addEventListener("change",apply);if(product)product.addEventListener("change",apply);if(region)region.addEventListener("change",apply);country.addEventListener("change",apply);keyword.addEventListener("input",apply);if(klass)klass.addEventListener("change",apply);if(scopeGrade&&/[?&]scope=(confirmed|inferred|unknown)(?:&|$)/.test(location.search)){scopeGrade.value=location.search.match(/[?&]scope=(confirmed|inferred|unknown)(?:&|$)/)[1];syncScopeButton();}var params;try{params=new URLSearchParams(location.search);}catch(e){params=null;}if(params){if(product&&params.get("product"))product.value=params.get("product");if(region&&params.get("region"))region.value=params.get("region");if(country&&params.get("country"))country.value=params.get("country");if(category&&params.get("category"))category.value=params.get("category");if(keyword&&params.get("keyword"))keyword.value=params.get("keyword");if(klass&&params.get("class"))klass.value=params.get("class");if(deadlineSort&&params.get("sort"))deadlineSort.value=params.get("sort");}if(/[?&]view=expired(?:&|$)/.test(location.search))showView("expired");else if(/[?&]view=pipeline(?:&|$)/.test(location.search))showView("pipeline");else apply();function readFilters(){return{region:region?region.value:"",country:country?country.value:"",product:product?product.value:"",category:category?category.value:"",keyword:keyword?(keyword.value||"").trim():"","class":klass?klass.value:"",scope:scopeGrade?scopeGrade.value:"",sort:deadlineSort?deadlineSort.value:"",view:viewName()};}if(window.TP_TENDER_SEARCHES)window.TP_TENDER_SEARCHES.mount({read:readFilters,write:function(f){if(region)region.value=f.region||"";if(country)country.value=f.country||"";if(product)product.value=f.product||"";if(category)category.value=f.category||"";if(keyword)keyword.value=f.keyword||"";if(klass)klass.value=f["class"]||"";if(scopeGrade)scopeGrade.value=f.scope||"";syncScopeButton();if(deadlineSort)deadlineSort.value=f.sort||"";showView(f.view==="pipeline"||f.view==="expired"?f.view:"open");}});})();</script>\n</body>\n</html>';
   fs.writeFileSync('tenders.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
   console.log('tenders.html wrote (Transformer Tenders: ' + tenders.length + ' tenders / ' + openRows.length + ' open / ' + pipelineRows.length + ' pipeline / ' + regionKeys.length + ' pipeline regions)');
 })();

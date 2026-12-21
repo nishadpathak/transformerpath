@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11",
+  "generated_at": "2026-12-19",
   "source": "data/events.json",
   "canonical_editions": [
     {
@@ -5419,10 +5419,10 @@
       "city": "Medellín",
       "country": "Colombia",
       "region": "Latin America",
-      "organiser": null,
+      "organiser": "Power Transformer Engineering S.A.S. (PTE)",
       "official_url": "https://step-latam.com/en/",
       "source_url": "https://step-latam.com/en/",
-      "source_checked_at": "2026-11-24",
+      "source_checked_at": "2026-12-17",
       "relevance_tier": "CORE",
       "relevance_reason": "Dedicated power transformer industry programme.",
       "description": "Power-transformer seminar in Medellín with organiser-confirmed dates of 3–5 March 2027. The organiser says existing registrations remain valid.",
@@ -5452,6 +5452,8 @@
       "v": "Hotel InterContinental Medellín",
       "u": "https://step-latam.com/en/",
       "d": "Power-transformer seminar in Medellín with organiser-confirmed dates of 3–5 March 2027. The organiser says existing registrations remain valid.",
+      "organiser_source_url": "https://www.step-latam.com/en/terminos-y-condiciones/",
+      "organiser_checked_at": "2026-12-17",
       "status_reason": "confirmed future start date"
     },
     {
@@ -9401,10 +9403,10 @@
       "organiser": null,
       "official_url": "https://saudi-sg.com/?utm_source=transformerpath",
       "source_url": "https://saudi-sg.com/",
-      "source_checked_at": "2026-11-13",
+      "source_checked_at": "2026-12-18",
       "relevance_tier": "HIGH",
-      "relevance_reason": "14th Saudi Arabia Smart Grid Conference, 14-16 December 2026 at Sofitel Riyadh Hotel & Convention Centre. Conference and exhibition. Registration is open.",
-      "description": "14th Saudi Arabia Smart Grid Conference (SASG 26), 14-16 December 2026 at Sofitel Riyadh Hotel & Convention Centre, Riyadh, Saudi Arabia. Conference and exhibition. Registration is open.",
+      "relevance_reason": "14th Saudi Arabia Smart Grid Conference (SASG 26), held 14-16 December 2026 at Sofitel Riyadh Hotel & Convention Centre, Riyadh, Saudi Arabia. Conference and exhibition; this edition has concluded.",
+      "description": "14th Saudi Arabia Smart Grid Conference (SASG 26), held 14-16 December 2026 at Sofitel Riyadh Hotel & Convention Centre, Riyadh, Saudi Arabia. Conference and exhibition; this edition has concluded.",
       "research_status": null,
       "stats": {
         "exhibitors": null,
@@ -9439,14 +9441,14 @@
         }
       ],
       "registration": {
-        "cost_note": "Registration is open.",
+        "cost_note": "Registration closed — edition concluded 16 December 2026.",
         "url": "https://saudi-sg.com/?utm_source=transformerpath"
       },
       "markets": [
         "saudi-arabia"
       ],
       "intel_links": null,
-      "lifecycle_status": "CONFIRMED_UPCOMING",
+      "lifecycle_status": "COMPLETED",
       "n": "Saudi Arabia Smart Grid Conference 2026 (SASG 26, 14th edition)",
       "s": "2026-12-14",
       "e": "2026-12-16",
@@ -9455,8 +9457,8 @@
       "r": "Middle East",
       "v": "Sofitel Riyadh Hotel & Convention Centre",
       "u": "https://saudi-sg.com/?utm_source=transformerpath",
-      "d": "14th Saudi Arabia Smart Grid Conference (SASG 26), 14-16 December 2026 at Sofitel Riyadh Hotel & Convention Centre, Riyadh, Saudi Arabia. Conference and exhibition. Registration is open.",
-      "status_reason": "confirmed future start date"
+      "d": "14th Saudi Arabia Smart Grid Conference (SASG 26), held 14-16 December 2026 at Sofitel Riyadh Hotel & Convention Centre, Riyadh, Saudi Arabia. Conference and exhibition; this edition has concluded.",
+      "status_reason": "confirmed end date before today"
     },
     {
       "id": "enex-global-environment-and-energy-exhibition-2027",
@@ -9474,7 +9476,8 @@
       "organiser": null,
       "official_url": "https://en.www.low-cf.jp/east/en/outline.html",
       "source_url": "https://en.www.low-cf.jp/east/en/outline.html",
-      "source_checked_at": "2026-11-24",
+      "source_checked_at": "2026-12-18",
+      "closes_at": "2026-12-18T17:00:00+09:00",
       "relevance_tier": "CORE",
       "relevance_reason": null,
       "description": "The organiser names this edition ENEX 2027, but confirms it takes place in December 2026. The Tokyo exhibition covers energy efficiency, energy management and related technologies.",
@@ -9494,7 +9497,7 @@
         "japan"
       ],
       "intel_links": null,
-      "lifecycle_status": "CONFIRMED_UPCOMING",
+      "lifecycle_status": "LIVE",
       "n": "ENEX 2027 (Tokyo) — Global Environment & Energy Exhibition",
       "s": "2026-12-16",
       "e": "2026-12-18",
@@ -9504,7 +9507,7 @@
       "v": "Tokyo Big Sight",
       "u": "https://en.www.low-cf.jp/east/en/outline.html",
       "d": "The organiser names this edition ENEX 2027, but confirms it takes place in December 2026. The Tokyo exhibition covers energy efficiency, energy management and related technologies.",
-      "status_reason": "confirmed future start date"
+      "status_reason": "confirmed dates span today"
     },
     {
       "id": "world-future-energy-summit-2027",
@@ -9523,7 +9526,7 @@
       "official_url": "https://www.worldfutureenergysummit.com/",
       "languagepath_visit_url": "https://languagepath.org/events/visiting/world-future-energy-summit-2027/",
       "source_url": "https://www.worldfutureenergysummit.com/",
-      "source_checked_at": "2026-10-15",
+      "source_checked_at": "2026-12-18",
       "relevance_tier": "HIGH",
       "relevance_reason": null,
       "description": "Flagship MENA energy summit covering grid, storage, smart utilities and T&D infrastructure.",
@@ -13274,14 +13277,14 @@
       "start": "2027-10-12",
       "end": "2027-10-14",
       "date_status": "CONFIRMED",
-      "venue": "Koelnmesse",
-      "city": "Cologne",
+      "venue": "Messe Stuttgart",
+      "city": "Stuttgart",
       "country": "Germany",
       "region": "Europe",
       "organiser": null,
       "official_url": "https://www.powertranstech.com/",
       "source_url": "https://www.powertranstech.com/",
-      "source_checked_at": "2026-10-15",
+      "source_checked_at": "2026-12-18",
       "relevance_tier": "CORE",
       "relevance_reason": null,
       "description": "Specialised T&D technology trade fair — transformers, switchgear, cables, substations.",
@@ -13305,10 +13308,10 @@
       "n": "Power Transmission & Distribution Tech Expo 2027",
       "s": "2027-10-12",
       "e": "2027-10-14",
-      "c": "Cologne",
+      "c": "Stuttgart",
       "co": "Germany",
       "r": "Europe",
-      "v": "Koelnmesse",
+      "v": "Messe Stuttgart",
       "u": "https://www.powertranstech.com/",
       "d": "Specialised T&D technology trade fair — transformers, switchgear, cables, substations.",
       "status_reason": "confirmed future start date"
@@ -15872,7 +15875,7 @@
       "region": null,
       "official_url": "https://www.doble.com/event/2027-life-of-a-transformer-seminar/?utm_source=transformerpath",
       "source_url": "https://www.doble.com/event/2027-life-of-a-transformer-seminar/",
-      "source_checked_at": "2026-11-13",
+      "source_checked_at": "2026-12-18",
       "relevance_tier": "CORE",
       "relevance_reason": "Doble Engineering in-person Life of a Transformer seminar, 11-15 January 2027. The city is not published.",
       "description": "Doble Engineering in-person seminar, 11-15 January 2027, with the industry expo on 11-13 January. Paid training: 5-day $2,790, 1-day from $495. The city is not published.",
@@ -17298,7 +17301,7 @@
       "organiser": "Weidmann Electrical Technology",
       "official_url": "https://www.weidmann-electrical.com/events/tom-prevost-returns-live-from-florida/",
       "source_url": "https://www.weidmann-electrical.com/events/tom-prevost-returns-live-from-florida/",
-      "source_checked_at": "2026-12-11",
+      "source_checked_at": "2026-12-18",
       "relevance_tier": "CORE",
       "relevance_reason": "Weidmann Electrical Technology online year-end session on transformer insulation, industry developments, and the year ahead.",
       "description": "Online year-end webinar from Weidmann Electrical Technology on transformer insulation, industry developments, and the year ahead. 16 December 2026, 09:00 EST (15:00 CET).",
@@ -17316,7 +17319,7 @@
       "registration": null,
       "markets": null,
       "intel_links": null,
-      "lifecycle_status": "CONFIRMED_UPCOMING",
+      "lifecycle_status": "COMPLETED",
       "n": "Weidmann year-end webinar: transformer insulation and the year ahead",
       "s": "2026-12-16",
       "e": "2026-12-16",
@@ -17326,7 +17329,7 @@
       "v": "Online, 09:00 EST (15:00 CET)",
       "u": "https://www.weidmann-electrical.com/events/tom-prevost-returns-live-from-florida/",
       "d": "Online year-end webinar from Weidmann Electrical Technology on transformer insulation, industry developments, and the year ahead. 16 December 2026, 09:00 EST (15:00 CET).",
-      "status_reason": "confirmed future start date"
+      "status_reason": "confirmed end date before today"
     },
     {
       "id": "ieee-eic-2027",

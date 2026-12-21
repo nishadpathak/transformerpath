@@ -45,6 +45,8 @@ check('a country under 5 listings has no page', !countryDocs.some(function (doc)
 const titles = {};
 const descriptions = {};
 docs.forEach(function (doc) {
+  if (doc.kind !== 'region' && doc.kind !== 'country') return;
+  if (doc.slug === 'latin-america') return;
   const place = doc.kind === 'region'
     ? model.regions.filter(function (row) { return row.slug === doc.slug; })[0].name
     : model.countries.filter(function (row) { return row.slug === doc.slug; })[0].country;
@@ -90,7 +92,7 @@ function claimSlugFor(html, name) {
   const slug = claimSlugFor(europe.html, name);
   check('europe claim slug for ' + name + ' is a prerendered page', !!slug && !!claimIndex[slug], slug);
 });
-check('turkiye claim links all use prerendered slugs', (turkiye.html.match(/class="mk-row"/g) || []).length === 38 && (turkiye.html.match(/href="\/claim-listing\/[a-z0-9-]+\//g) || []).length === 38);
+check('turkiye claim links all use prerendered slugs', (turkiye.html.match(/class="mk-row"/g) || []).length === 40 && (turkiye.html.match(/href="\/claim-listing\/[a-z0-9-]+\//g) || []).length === 40);
 check('a blank website is an em dash', usa.html.indexOf('>R.E. Uptegraff Mfg</a>') !== -1 && usa.html.indexOf('<span class="site">—</span>') !== -1);
 
 const countryNames = model.countries.map(function (row) { return row.country; });

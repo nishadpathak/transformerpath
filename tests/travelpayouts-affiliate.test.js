@@ -67,6 +67,10 @@ assert.ok(widgets.indexOf('value="2027-05-14"') >= 0);
 assert.ok(widgets.indexOf('data-tp-cabin') >= 0);
 assert.ok(widgets.indexOf(kiwi.replace(/&/g, '&amp;')) >= 0);
 assert.ok(widgets.indexOf('Search on Kiwi.com') >= 0);
+assert.ok(widgets.indexOf('<h2 class="tp-aff-title"') >= 0, 'travel block has a real heading');
+const named = tp.eventWidgets(Object.assign({}, mee, { name: 'Middle East Energy 2027' }));
+assert.ok(named.indexOf('Plan your trip to Middle East Energy 2027 in Dubai</h2>') >= 0, 'heading names the event and the city');
+
 assert.ok(widgets.indexOf('Search other flights') >= 0);
 assert.ok(tp.AVIASALES_WIDGET_EMBED.indexOf('destination=') < 0);
 assert.ok(tp.AVIASALES_WIDGET_EMBED.indexOf('depart_date=') < 0);
@@ -187,5 +191,52 @@ assert.ok(!src.includes('/deep?'));
 const aff = fs.readFileSync('tp-affiliate.js', 'utf8');
 assert.ok(!aff.includes('originIATA'));
 assert.ok(aff.includes("cabinEl.value === 'c'"));
+
+const stepTravel = tp.spotlightLinks({
+  slug: 'step-power-transformers-2027',
+  city: 'Medellín',
+  country: 'Colombia',
+  checkIn: '2027-03-03',
+  checkOut: '2027-03-05',
+  today: '2026-12-15',
+  confirmed: true,
+  pageHref: '/events/step-power-transformers-2027/',
+  disclosureHref: '/affiliate-disclosure.html',
+});
+assert.ok(stepTravel.indexOf('data-tp-dest="MDE"') >= 0);
+assert.ok(stepTravel.indexOf('value="2027-03-02"') >= 0);
+assert.ok(stepTravel.indexOf('value="2027-03-06"') >= 0);
+assert.ok(stepTravel.indexOf('marker=736890') >= 0);
+assert.ok(stepTravel.indexOf('548938') >= 0);
+assert.ok(stepTravel.indexOf('rel="noopener sponsored nofollow"') >= 0);
+assert.ok(stepTravel.indexOf('Airport transfer in Medellín') >= 0);
+assert.ok(stepTravel.indexOf('eSIM for Colombia (Yesim)') >= 0);
+assert.ok(stepTravel.indexOf('search.hotellook.com') < 0);
+assert.ok(stepTravel.indexOf('booking.com') < 0);
+assert.ok(stepTravel.indexOf('visitorscoverage.com') < 0);
+assert.strictEqual(tp.spotlightLinks(Object.assign({}, mee, { today: '2027-06-01' })), '');
+
+/* Series hub: compact box for the next confirmed edition, linked to that
+ * edition's full planner; no hotel slot; same eligibility as edition pages. */
+const hubOpts = Object.assign({}, mee, { name: 'Middle East Energy 2027', pageHref: '../middle-east-energy-2027/' });
+const hub = tp.hubTravel(hubOpts);
+assert.ok(hub.indexOf('tp-aff-hub') >= 0);
+assert.ok(hub.indexOf('id="tp-travel"') < 0, 'hub must not claim the edition page anchor');
+assert.ok(hub.indexOf('Plan your trip to Middle East Energy 2027 in Dubai') >= 0);
+assert.ok(hub.indexOf('data-tp-dest="DXB"') >= 0);
+assert.ok(hub.indexOf('data-tp-marker="736890"') >= 0);
+assert.ok(hub.indexOf('data-tp-sub="hub_middle_east_energy_2027_flight"') >= 0);
+assert.ok(hub.indexOf('href="../middle-east-energy-2027/#tp-travel"') >= 0);
+assert.ok(hub.indexOf('../../affiliate-disclosure.html') >= 0);
+assert.ok(hub.indexOf('../../tp-affiliate.js') >= 0);
+assert.ok(hub.indexOf('tp-travel-hotel') < 0);
+(hub.match(/href="(https?:[^"]+)"/g) || []).forEach(function (h) {
+  assert.ok(/736890|tpk\.ro\//.test(h), 'hub affiliate link without marker: ' + h);
+});
+assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { confirmed: false })), '');
+assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { past: true })), '');
+assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { online: true })), '');
+assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { pageHref: '' })), '');
+assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { today: '2027-06-01' })), '');
 
 console.log('travelpayouts-affiliate.test.js OK');

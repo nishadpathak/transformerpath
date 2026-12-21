@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /* Equipment scope stays separate from the event evidence grade. */
 'use strict';
-const { classifyEquipmentScope, scopeHeadline, scopeBadgeText, SCOPES } = require('../lib/intel-equipment-scope');
+const { classifyEquipmentScope, scopeHeadline, scopeBadgeText, scopeGrade, intelActionLinks, SCOPES } = require('../lib/intel-equipment-scope');
+const { renderItem } = require('../lib/intel-item-pages');
+const fs = require('fs'); const path = require('path');
 
 let failed = 0;
 function check(label, pass, detail) {
@@ -97,6 +99,22 @@ check('transformer headline is unchanged', scopeHeadline('PSE tenders transforme
 check('unclear headline says scope is not established', scopeHeadline('Copper settlement', 'unclear').indexOf('Transformer scope not established: ') === 0);
 check('badge for transformer is not the event grade', scopeBadgeText(tx) === 'transformer scope confirmed');
 check('badge for switchgear is not CONFIRMED', scopeBadgeText(sw) === 'switchgear only');
+
+/* Unified Confirmed/Inferred/Unknown grade (supplied Intel template) */
+const serbia = classifyEquipmentScope({ title: 'Serbia EPS tenders 1x400 MVA, 225/15 kV generator step-up transformer for Nikola Tesla A' });
+check('Serbia GSU tender is CONFIRMED scope', scopeGrade(serbia).grade === 'CONFIRMED');
+const riyadh = classifyEquipmentScope({ title: '132/13.8 kV main substation tender, Riyadh', snippet: 'Substation works; transformer count and MVA not stated.' });
+check('substation without count/MVA is INFERRED, not confirmed', scopeGrade(riyadh).grade === 'INFERRED' && /not confirmed/.test(scopeGrade(riyadh).explanation));
+check('unclear is UNKNOWN To confirm', scopeGrade(vague).grade === 'UNKNOWN' && /To confirm/.test(scopeGrade(vague).explanation));
+check('switchgear-only is not dressed as inferred transformer', scopeGrade(sw).grade === 'NOT_TRANSFORMER');
+const links = intelActionLinks('/manufacturers/saudi-arabia.html', 'Saudi Arabia');
+check('action links are real routes', links.every(([h]) => fs.existsSync(path.join(__dirname, '..', h.replace(/^\//, ''))) || fs.existsSync(path.join(__dirname, '..', h.replace(/^\//, ''), 'index.html'))), JSON.stringify(links));
+check('action links cover markets/rental/guides/data/rfq', ['/markets.html','/rental-emergency.html','/guides/transformer-inquiry/','/guides/factory-acceptance-tests/','/data.html','/rfq.html'].every(h => links.some(l => l[0] === h)));
+const page = renderItem({ title: '132/13.8 kV main substation tender', snippet: 'x '.repeat(50), value: '', src: 'Etimad', publisher: 'Etimad', url: 'https://example.com/n', country: 'Saudi Arabia', region: 'GCC', evidence_grade: 'SUPPORTED', equipment_scope: 'general-substation', date: '2026-12-16', source_checked_date: '', path: '/intel/2026/12/x/' }, '');
+check('item page labels INFERRED scope with explanation', page.includes('Transformer scope: INFERRED') && page.includes('not confirmed'));
+check('item page shows source date and honest checked date', page.includes('Source date:') && page.includes('Source-checked date: not recorded'));
+check('item page action links present', page.includes('/rfq.html') && page.includes('/data.html') && page.includes('/rental-emergency.html'));
+check('no supplied stale counts/refund on item page', !page.includes('272 tenders') && !page.includes('14-day refund policy'));
 
 if (failed) {
   console.error('INTEL EQUIPMENT SCOPE FAILED (' + failed + ')');

@@ -45,6 +45,7 @@ const companyParents = require('./lib/company-parents');
 const manufacturerSpecs = require('./lib/manufacturer-specs');
 const declaredOrigin = require('./lib/declared-origin');
 const { statedPlace, listedWhere } = require('./lib/stated-place');
+const { countryCode } = require('./lib/seo-schema');
 const DECLARED_BY_SLUG = declaredOrigin.bySlug(declaredOrigin.load(__dirname));
 const SPEC_BY_SLUG = {};
 (manufacturerSpecs.load(__dirname).companies || []).forEach(function (c) { if (c && c.slug) SPEC_BY_SLUG[c.slug] = c; });
@@ -622,13 +623,21 @@ function page(r, slug) {
     missingList +
   '</div>';
   // conservative schema: describe the company, never claim affiliation
-  const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: r.name, url: !held && r.url ? r.url : url, description: leadText };
-  if (shownCity || shownCountry) {
+  /* Supplied Organization pattern: url is this sourced profile, the official
+   * website is sameAs, addressCountry is the ISO code for the stated country
+   * (omitted when the stated place is a region, never guessed), and the
+   * profile isPartOf the TransformerPath WebSite. Description is the sourced
+   * census lead — capabilities only as already evidenced on the page. */
+  const orgSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: r.name, url: url, description: leadText, isPartOf: { '@type': 'WebSite', name: 'TransformerPath', url: 'https://transformerpath.com/' } };
+  if (shownCity || countryCode(shownCountry)) {
     orgSchema.address = { '@type': 'PostalAddress' };
-    if (shownCountry) orgSchema.address.addressCountry = shownCountry;
+    if (countryCode(shownCountry)) orgSchema.address.addressCountry = countryCode(shownCountry);
     if (shownCity) orgSchema.address.addressLocality = shownCity;
   }
-  if (r.headOffice && r.headOffice.source_url) orgSchema.sameAs = [r.headOffice.source_url];
+  const sameAs = [];
+  if (!held && r.url) sameAs.push(r.url);
+  if (r.headOffice && r.headOffice.source_url && sameAs.indexOf(r.headOffice.source_url) < 0) sameAs.push(r.headOffice.source_url);
+  if (sameAs.length) orgSchema.sameAs = sameAs;
   const parentLink = companyParents.parentFor(r);
   if (parentLink) {
     orgSchema.parentOrganization = { '@type': 'Organization', name: parentLink.parent_name, url: 'https://transformerpath.com/manufacturers/' + parentLink.parent_slug + '/' };
@@ -790,7 +799,8 @@ Object.keys(require('./lib/company-aliases').ALIASES).forEach(function (k) {
   ['getra-power', 'getra'],
   ['hainan-jinpan-jinpan-group-guilin-yangzhou', 'jinpan-smart-grid-jst'],
   ['transfomax-trafomaks', 'transfomax-transformator'],
-  ['tesar-rands-group', 'tesar-s-r-l']
+  ['tesar-rands-group', 'tesar-s-r-l'],
+  ['itam-industria-de-transformadores-amazonas-ltda', 'itam-industria-de-transformadores-amazonas']
 ].forEach(function (pair) { aliasRedirectSlugs[pair[0]] = pair[1]; });
 
 Object.keys(aliasRedirectSlugs).forEach(function (src) {

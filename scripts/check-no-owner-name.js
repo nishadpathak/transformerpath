@@ -110,6 +110,17 @@ function stripExhibitorQuotations(text) {
   return text;
 }
 
+/* Named third-party organisations whose legal name contains a banned word.
+ * Quoting the company's name is reporting, not TransformerPath offering that
+ * service. Only the exact name and its URL slug are removed. */
+const THIRD_PARTY_NAMES = ['PFC Consulting', 'PFC%20Consulting', 'pfc-consulting',
+  'Angenendt Consulting', 'Angenendt%20Consulting', 'angenendt-consulting',
+  'CONSULTINGCO', 'consultingco'];
+function stripThirdPartyNames(text) {
+  THIRD_PARTY_NAMES.forEach(function (name) { text = text.split(name).join(' '); });
+  return text;
+}
+
 function scanText(rel, text) {
   const scrubbed = text;
   const nameHit = nameRe.exec(scrubbed);
@@ -118,7 +129,7 @@ function scanText(rel, text) {
   if (isPublicHtml(rel)) {
     /* Titles first: a later quotation strip removes bare punctuation, which
      * would split an official name and leave the banned word behind. */
-    let visible = stripExhibitorQuotations(maskAbsoluteUrls(stripEventTitles(text)));
+    let visible = stripThirdPartyNames(stripExhibitorQuotations(maskAbsoluteUrls(stripEventTitles(text))));
     if (isEventRecord(rel)) visible = visible.replace(/webinars?/gi, ' ');
     const phraseHit = phraseRe.exec(visible);
     phraseRe.lastIndex = 0;
@@ -128,6 +139,9 @@ function scanText(rel, text) {
 
 function scanFile(file) {
   const rel = relOf(file);
+  /* Base64-encoded brand binaries: random substrings are not text; the
+   * decoded binary is scanned in dist like any other image. */
+  if (/\.b64$/i.test(rel)) return;
   /* Filenames are public URLs once published; the name must not be in one. */
   if (nameRe.test(rel)) { nameRe.lastIndex = 0; problems.push(rel + ' owner name in filename'); }
   nameRe.lastIndex = 0;

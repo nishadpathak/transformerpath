@@ -2,7 +2,11 @@
    Only an existing configured provider receives events. Never put form data,
    private query parameters, or an unverified purchase into telemetry. */
 var PLAUSIBLE_DOMAIN = "";
-var GA4_ID = "G-98Q0V62L72";       // Google Analytics 4 — set (leave "" to disable)
+// Dual-tag: new hello@ property first (the readable one), legacy
+// property second so its history keeps collecting if access is restored.
+// Sending only to the legacy ID left the readable property at zero visitors.
+var GA4_IDS = ["G-SKPXXSB89T", "G-98Q0V62L72"];
+var GA4_ID = GA4_IDS[0];
 var ADS_AW_ID = "";                // Google Ads conversion ID, e.g. "AW-123456789" (optional)
 var LINKEDIN_INSIGHT_ID = "";      // LinkedIn Insight Tag partner ID (optional)
 var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional)
@@ -32,7 +36,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   }
 
   var pageDimensionsSent = false;
-  var disabledKey = 'ga-disable-' + GA4_ID;
+  var disabledKeys = GA4_IDS.map(function (id) { return 'ga-disable-' + id; });
 
   function cleanPath(path) {
     path = path || '/';
@@ -58,7 +62,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
 
   function startGa4() {
     if (!GA4_ID || !PROD_HOST || !consentOk()) return;
-    window[disabledKey] = false;
+    disabledKeys.forEach(function (k) { window[k] = false; });
     if (provider === 'ga4' || document.querySelector('script[data-tp-ga4]')) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
@@ -76,7 +80,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
       var value = q.get(pair[0]) || '';
       if (/^[a-z][a-z0-9_ -]{0,79}$/i.test(value) && !/\d{6}/.test(value)) config[pair[1]] = value;
     });
-    window.gtag('config', GA4_ID, config);
+    GA4_IDS.forEach(function (id) { window.gtag('config', id, config); });
     var g = document.createElement('script');
     g.async = true;
     g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
@@ -86,7 +90,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   }
 
   function syncConsent() {
-    if (GA4_ID) window[disabledKey] = !PROD_HOST || !consentOk();
+    disabledKeys.forEach(function (k) { window[k] = !PROD_HOST || !consentOk(); });
     if (PLAUSIBLE_DOMAIN) {
       if (!PROD_HOST || !consentOk() || provider) return;
       var s = document.createElement('script');
@@ -136,7 +140,59 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   var DIMENSIONS = ('form tier plan country manufacturer category context book partner source kind region preset presets accessory laboratory logistics epc ' +
     'network paid used score reason pages cooldown_days outcome engaged checked currency value mode ' +
     'page section module tool method control event tender ' +
-    'loadPercent faultType avr tap t1InService stageId stageName').split(' ');
+    'loadPercent faultType avr tap t1InService stageId stageName ' +
+    /* AI Lab / pricing / RFQ funnel taxonomy (2026-12-17). Controlled
+       dimensions only: no email, free-text query/inquiry, commercial terms,
+       transaction or checkout reference ever travels in these. */
+    'user_role page_type scope_grade offer_id entry_source prompt_id rating ' +
+    'destination_type cta_target has_rating_inputs citations_count has_scope_tag latency_ms ' +
+    'price_usd referrer_page_type has_kv_mva component_or_type is_verified is_sponsored ' +
+    'supplier utility project component_category entity event_id registration_type path').split(' ');
+
+  /* Enum dimensions are validated, not trusted: an unknown value is dropped
+     rather than reported, so a stray data attribute cannot invent a segment.
+     user_role is never inferred from behaviour — it stays "unknown" unless a
+     page explicitly supplies a known role. */
+  var ENUMS = {
+    user_role: ['utility_epc', 'oem_manufacturer', 'component_supplier', 'engineer_consultant', 'unknown'],
+    page_type: ['ai_lab', 'tenders', 'markets', 'manufacturers', 'guides', 'pricing', 'rfq', 'intel', 'data', 'learn', 'events', 'home', 'checkout', 'claim', 'suppliers', 'tools', 'jobs', 'students', 'other'],
+    scope_grade: ['confirmed', 'inferred', 'unknown'],
+    offer_id: ['tenders_csv_99', 'data_csvs', 'learning_199', 'engineering_pro_599', 'verified_profile', 'sponsorship'],
+    mode: ['tender_intel', 'inquiry_builder', 'iec_ieee_qa', 'supplier_matcher', 'spec_finder'],
+    rating: ['helpful', 'needs_fix', 'scope_issue', 'missing_data'],
+    cta_target: ['tenders_csv', 'data_csvs', 'learning_199', 'engineering_pro_599', 'rfq_board', '3d_explorer', 'design_calculator', 'verified_profile', 'sponsorship', 'daily_brief']
+  };
+  function pageType() {
+    var path = cleanPath(location.pathname);
+    if (/^\/ai-lab(?:\/|$)/.test(path)) return 'ai_lab';
+    if (/^\/pricing(?:\.html)?$/.test(path)) return 'pricing';
+    if (/^\/rfq(?:\.html)?$/.test(path)) return 'rfq';
+    if (/^\/(tenders|awards|projects)(?:\.html|\/|$)/.test(path)) return 'tenders';
+    if (/^\/markets(?:\.html|\/|$)/.test(path)) return 'markets';
+    if (/^\/(manufacturers|components|accessories|laboratories|services|machinery|directory)(?:\.html|\/|$)/.test(path)) return 'manufacturers';
+    if (/^\/(guides|knowledge)(?:\.html|\/|$)/.test(path)) return 'guides';
+    if (/^\/intel(?:\.html|\/|$)/.test(path)) return 'intel';
+    if (/^\/data(?:\.html)?$/.test(path)) return 'data';
+    if (/^\/(learn|book|academy|engineer-track)(?:\.html|\/|$)/.test(path)) return 'learn';
+    if (/^\/events(?:\.html|\/|$)/.test(path)) return 'events';
+    if (/^\/checkout(?:\/|$)/.test(path)) return 'checkout';
+    if (/^\/claim-listing(?:\/|$)/.test(path)) return 'claim';
+    if (/^\/suppliers(?:\.html|\/|$)/.test(path)) return 'suppliers';
+    if (/^\/tools(?:\.html|\/|$)/.test(path)) return 'tools';
+    if (/^\/jobs(?:\.html|\/|$)/.test(path)) return 'jobs';
+    if (/^\/students(?:\.html|\/|$)/.test(path)) return 'students';
+    if (path === '/' || path === '/index.html') return 'home';
+    return 'other';
+  }
+  function entrySource() {
+    try {
+      var ref = new URL(document.referrer);
+      if (ref.origin !== location.origin) return 'external';
+      var seg = cleanPath(ref.pathname).split('/')[1] || 'home';
+      seg = seg.replace(/\.html$/, '');
+      return /^[a-z][a-z0-9_-]{0,40}$/.test(seg) ? seg : 'nav';
+    } catch (e) { return 'direct'; }
+  }
 
   // Public page section (first path segment), never a slug that could carry
   // a visitor-supplied value: cleanPath already rejected anything unusual.
@@ -160,8 +216,10 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   }
   function track(name, props) {
     if (!PROD_HOST || !consentOk() || !/^[a-z][a-z0-9_]{0,39}$/.test(name || '')) return;
-    // Client-side URL parameters, links and DOM events never prove a sale.
-    if (/(^|_)purchase$/.test(name)) return;
+    // Client-side URL parameters, links and DOM events never prove a sale
+    // or a refund: purchase_completed / refund_requested are server-only
+    // (Stripe webhook), so the browser refuses to emit them at all.
+    if (/(^|_)purchase(_|$)/.test(name) || name === 'refund_requested') return;
     try {
       var p = {};
       DIMENSIONS.forEach(function (key) {
@@ -173,6 +231,13 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
       // Calculator events fired by a tool page with no params still say
       // which tool they came from.
       if (/^calculator_/.test(name) && !p.tool && pageTool()) p.tool = pageTool();
+      // Shared funnel context on every event; enum values outside the
+      // controlled lists are dropped, never reported as invented segments.
+      Object.keys(ENUMS).forEach(function (key) {
+        if (p[key] !== undefined && ENUMS[key].indexOf(p[key]) === -1) delete p[key];
+      });
+      if (!p.page_type) p.page_type = pageType();
+      if (!p.user_role) p.user_role = 'unknown';
       // Affiliate sub-IDs are public placement slugs, never visitor IDs.
       // Keep the existing report breakdown for this event only.
       // Live KKday buttons use the activities slug; kkday is accepted too.
@@ -191,6 +256,36 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
   window.TP_TRACK = track;
 
   var TIER_VALUE = { learner: 199, professional: 599, enterprise: 1999 };
+
+  /* Offer taxonomy: only offers with a verified configured price carry
+     price_usd (Tenders CSV $99, Learning $199, Engineering Pro $599,
+     Verified $499 — lib/paid-listings.js). data_csvs and sponsorship have
+     no single price, so none is reported. */
+  var OFFER_PRICE = { tenders_csv_99: 99, learning_199: 199, engineering_pro_599: 599, verified_profile: 499 };
+  var PRODUCT_OFFER = {
+    csv_tenders: 'tenders_csv_99', csv_directory: 'data_csvs', csv_awards: 'data_csvs',
+    csv_bundle: 'data_csvs', learning: 'learning_199', engineering_pro: 'engineering_pro_599',
+    verified_manufacturer: 'verified_profile', featured_listing: 'sponsorship',
+    featured_verified: 'sponsorship', component_sponsor: 'sponsorship', featured_event: 'sponsorship'
+  };
+  function offerFromLink(a) {
+    var id = '';
+    try {
+      id = (a.getAttribute && a.getAttribute('data-offer-id')) || '';
+      if (!id) {
+        var href = (a.getAttribute && a.getAttribute('href')) || '';
+        var product = /[?&]product=([a-z_]+)/.exec(href);
+        var hash = /#(csv_[a-z_]+)/.exec(href);
+        if (product) id = PRODUCT_OFFER[product[1]] || '';
+        else if (hash) id = PRODUCT_OFFER[hash[1]] || '';
+        else if (/\/data\.html/.test(href)) id = 'data_csvs';
+        else if (/\/verified\.html/.test(href)) id = 'verified_profile';
+        else if (/\/sponsor\.html/.test(href)) id = 'sponsorship';
+      }
+    } catch (e) { id = ''; }
+    if (ENUMS.offer_id.indexOf(id) === -1) id = '';
+    return { id: id, price: id ? (OFFER_PRICE[id] || 0) : 0 };
+  }
 
   document.addEventListener('DOMContentLoaded', function () {
 
@@ -214,6 +309,15 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
         var props = { tier: id || 'unknown', value: value };
         if (plan) props.plan = plan;
         track('checkout_start', props);
+        /* Funnel taxonomy name for the same click. checkout_start is the
+           legacy series; do not sum the two. price_usd is the configured
+           list price of the known offer, never an amount read off the URL. */
+        var offer = offerFromLink(a);
+        var started = { entry_source: pageType() };
+        if (offer.id) started.offer_id = offer.id;
+        if (offer.price) started.price_usd = offer.price;
+        track('checkout_started', started);
+        if (offer.id) track('offer_cta_clicked', { offer_id: offer.id, entry_source: pageType() });
       });
     });
 
@@ -241,7 +345,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
      the page's Open Graph tags so every link prefills correctly on any page,
      and injects its own lightweight button styles so it needs no stylesheet
      edits. Fires a conversion event through whichever analytics is active. */
-  window.TP_FOLLOW_URL = 'https://www.linkedin.com/company/transformerpath';
+  window.TP_FOLLOW_URL = 'https://www.linkedin.com/company/transformerpath/';
   (function () {
     function meta(name) {
       var el = document.querySelector('meta[property="' + name + '"]') ||
@@ -345,13 +449,98 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
     }, true);
   })();
 
+  /* ── Offer / RFQ funnel delegation ────────────────────────────────────
+     offer_card_viewed once per card when it actually enters the viewport
+     (no impression is claimed for a card below the fold that was never
+     seen); offer_cta_clicked for annotated offer links outside checkout;
+     supplier/verified clicks only from sourcing contexts (RFQ, AI Lab,
+     directory) so ordinary navigation does not flood the funnel;
+     rfq_form_started on first field interaction, once per page view.
+     No field value, profile slug beyond the public path, or free text is
+     sent. purchase_completed / refund_requested are deliberately absent:
+     they need the Stripe webhook, not a browser click. */
+  (function () {
+    var seenCards = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
+    function cardOffer(el) {
+      var id = el.getAttribute && (el.getAttribute('data-offer-id') || el.getAttribute('data-tp-monetization') || '');
+      var map = { dataset: 'tenders_csv_99', engineer: 'learning_199', supplier: 'verified_profile', intel: 'tenders_csv_99' };
+      if (map[id]) id = map[id];
+      return ENUMS.offer_id.indexOf(id) > -1 ? id : '';
+    }
+    function watchCards() {
+      if (!document.querySelectorAll) return;
+      var cards = document.querySelectorAll('[data-offer-card],[data-tp-monetization]');
+      if (!cards.length) return;
+      function fire(el) {
+        if (!PROD_HOST || !consentOk()) return; // retry after consent, below
+        if (seenCards) { if (seenCards.has(el)) return; seenCards.add(el); }
+        var id = cardOffer(el);
+        if (id) track('offer_card_viewed', { offer_id: id, entry_source: pageType() });
+      }
+      if (typeof IntersectionObserver !== 'undefined') {
+        var io = new IntersectionObserver(function (rows) {
+          rows.forEach(function (row) { if (row.isIntersecting) { fire(row.target); io.unobserve(row.target); } });
+        }, { threshold: 0.4 });
+        cards.forEach(function (el) { io.observe(el); });
+      } else {
+        cards.forEach(fire);
+      }
+    }
+    if (document.addEventListener) document.addEventListener('DOMContentLoaded', watchCards);
+    window.addEventListener('tp-consent-changed', watchCards);
+
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var isCheckout = /buy\.stripe\.com|\/checkout\/|\[data-pay-plan\]/.test(href) || a.hasAttribute && a.hasAttribute('data-pay-plan');
+      if (!isCheckout && a.hasAttribute && a.hasAttribute('data-offer-id')) {
+        var offer = offerFromLink(a);
+        if (offer.id) track('offer_cta_clicked', { offer_id: offer.id, entry_source: pageType() });
+      }
+      var type = pageType();
+      if (type === 'rfq' || type === 'ai_lab' || type === 'manufacturers') {
+        var profile = /\/manufacturers\/([a-z0-9_-]+)\/?(?:[?#]|$)/.exec(href);
+        if (profile && profile[1] !== 'capability') {
+          track('supplier_profile_clicked', {
+            manufacturer: profile[1], entry_source: type,
+            is_verified: a.getAttribute && a.getAttribute('data-is-verified') === 'true',
+            is_sponsored: a.getAttribute && a.getAttribute('data-is-sponsored') === 'true'
+          });
+        }
+        if (/\/verified\.html/.test(href) || (a.hasAttribute && a.hasAttribute('data-verified-inquiry'))) {
+          track('verified_inquiry_clicked', { offer_id: 'verified_profile', entry_source: type });
+        }
+      }
+    }, true);
+
+    var rfqStarted = false;
+    document.addEventListener('focusin', function (e) {
+      if (rfqStarted || pageType() !== 'rfq') return;
+      var el = e.target;
+      var form = el && el.closest ? el.closest('form[name="rfq"]') : null;
+      if (!form) return;
+      rfqStarted = true;
+      track('rfq_form_started', { entry_source: entrySource() });
+    }, true);
+  })();
+
   function trackPageDimensions() {
     if (pageDimensionsSent) return;
     pageDimensionsSent = true;
     var path = cleanPath(location.pathname);
-    if (path === '/pricing.html') track('pricing_view', { plan: 'all' });
+    if (path === '/pricing.html') {
+      track('pricing_view', { plan: 'all' });
+      track('pricing_page_viewed', { referrer_page_type: entrySource() });
+    }
+    if (/^\/ai-lab(?:\/|$)/.test(path)) track('ai_lab_opened', { entry_source: entrySource() });
     if (/^\/books(?:\/|\.html|$)/.test(path)) track('book_view', { book: 'series' });
     if (/^\/verified(?:\/|\.html|$)/.test(path)) track('verified_view', {});
+    var claim = /^\/claim-listing\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (claim && claim[1] !== 'received') track('claim_listing_view', { manufacturer: claim[1] });
+    var supplier = /^\/suppliers\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (supplier) track('directory_profile_view', { section: 'suppliers', supplier: supplier[1] });
+    if (path === '/404.html' || /not found/i.test(document.title)) track('page_not_found', { path: path });
     var profile = /^\/manufacturers\/([a-z0-9_-]+)\/?$/.exec(path);
     if (profile) track('manufacturer_view', { manufacturer: profile[1] });
     var lab = /^\/laboratories\/([a-z0-9_-]+)\/?$/.exec(path);

@@ -318,6 +318,8 @@ const directoryHealthReport = {
   kpi_summary: {
     // Same public company count as site-stats.manufacturers. Census rows stay in the source file.
     total_companies: require('./lib/public-company-count').read(__dirname).publicCount,
+    census_records: companyCompletenessList.length,
+    census_note: 'Completeness buckets count census records incl. hidden plant aliases; total_companies is the public manufacturer count.',
     total_factories: FACTORIES.length || 812,
     total_sourced_fields: totalSourcedPoints,
     overall_completeness_pct: overallCompleteness,

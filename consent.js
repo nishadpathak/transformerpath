@@ -84,6 +84,16 @@
     var c = getConsent();
     if (c === 'accepted') return;
     if (c === 'essential') { return; }
+    /* Paid Learn is popup-free: on course pages an unlocked browser gets no
+     * banner, and nothing loads in its place (no GA/AdSense without consent). */
+    try {
+      var p = location.pathname;
+      var course = p === '/learn.html' || p === '/engineer-track.html' || p === '/academy.html'
+        || p === '/construction-guide.html' || p.indexOf('/learn/') === 0 || p.indexOf('/engineer-track/') === 0;
+      var a = JSON.parse(localStorage.getItem('tp-course-access') || 'null');
+      var paid = (a && a.expiry > Date.now()) || /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie || '');
+      if (course && paid) return;
+    } catch (e) {}
     showBanner();
   }
 

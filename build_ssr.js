@@ -299,6 +299,7 @@ function renderEvents(html) {
       <div class="dates">${dateLbl}${relLabel(ev)}</div>
       <div class="venue">📍 ${venueLbl}${esc(ev.r) ? ' · ' + esc(ev.r) : ''}</div>
       <p style="color:var(--muted); font-size:.92rem; margin-bottom:10px">${esc(ev.d)}</p>
+      ${ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-promo').listingNote() : ''}
       <div style="display:flex; gap:8px; flex-wrap:wrap">
         ${ev.u ? `<a class="btn btn-amber btn-sm" href="${esc(ev.u)}" target="_blank" rel="noopener">Official site →</a>` : '<span>Official site: Not yet published by organiser</span>'}
         ${eventHref(ev, { fallbackListing: false, preferDated: true }) ? `<a class="btn btn-outline btn-sm" href="${esc(eventHref(ev, { fallbackListing: false, preferDated: true }))}">Event page →</a>` : ''}
@@ -312,7 +313,7 @@ function renderEvents(html) {
   const cards = ['calendar', 'workshop', 'webinar'].map((kind) => {
     const rows = list.filter((ev) => listingGroup(ev) === kind);
     if (!rows.length) return '';
-    const head = GROUP_HEAD[kind] ? `<h2 class="event-group">${GROUP_HEAD[kind]}</h2>\n` : '';
+    const head = GROUP_HEAD[kind] ? `<h2 class="event-group" id="${kind}s">${GROUP_HEAD[kind]}</h2>\n` : '';
     return head + eventCalendarCards.rows(rows).map(row => row.members.length > 1
       ? eventCalendarCards.groupCard(row, { dates: dateLine(row.ev), relative: relLabel(row.ev) })
       : eventCard(row.ev)).join('\n');
@@ -320,8 +321,11 @@ function renderEvents(html) {
 
   html = inject(html, '<div id="grid">', 'events-grid', cards);
   html = inject(html, '<div id="upNext" class="up-next" aria-label="Upcoming events">', 'events-upnext', upNext);
-  const depthConfirmed = EVENTS.filter((ev) => ev.date_status === 'CONFIRMED' && ev.source_url && ev.source_checked_at && ev.end && ev.end >= TODAY).length;
-  const depthProjected = EVENTS.filter((ev) => ev.date_status === 'PROJECTED' && (!ev.end || ev.end >= TODAY)).length;
+  /* Split counts must be subsets of the visible upcoming list: a confirmed/
+     projected record excluded from discovery (cancelled, rejected, no end
+     date) must not make confirmed+projected exceed "Showing N". */
+  const depthConfirmed = list.filter((ev) => ev.date_status === 'CONFIRMED' && ev.source_url && ev.source_checked_at).length;
+  const depthProjected = list.filter((ev) => ev.date_status === 'PROJECTED').length;
   const depthCountries = new Set(EVENTS.filter((ev) => {
     if (ev.research_status === 'REJECTED_NO_EVIDENCE' || ev.date_status === 'CANCELLED') return false;
     if (!isDiscoverable(resolveStatus(ev, { today: TODAY }))) return false;
@@ -367,6 +371,10 @@ function renderEvents(html) {
     if (row) travelRows[ev.id] = row;
   });
   html = html.replace('const TP_TRAVEL_ROWS = {};', 'const TP_TRAVEL_ROWS = ' + JSON.stringify(travelRows) + ';');
+  const stepNote = require('./lib/event-step-promo').listingNote();
+  if (html.indexOf('const STEP_LISTING_NOTE = ') >= 0) {
+    html = html.replace(/const STEP_LISTING_NOTE = [\s\S]*?;\n/, 'const STEP_LISTING_NOTE = ' + JSON.stringify(stepNote) + ';\n');
+  }
 
   const past = EVENTS.filter((ev) => ev.end && ev.end < TODAY && ev.research_status !== 'REJECTED_NO_EVIDENCE').slice(-30).reverse();
   const pastHtml = past.map((ev) => {
@@ -461,7 +469,7 @@ function renderJobs(html) {
      <span class="ld">${esc(j.fn)} · verified ${esc(j.last_verified_at)}</span>
      <a class="lapply" href="${esc(j.posting_url)}" target="_blank" rel="noopener">Apply →</a>
      ${j.featured ? '<p class="job-featured-note">' + esc(j.featured_note) + '</p>' : ''}
-   </div>`).join('\n') : '<p class="jobs-empty">0 live openings.</p>');
+   </div>`).join('\n') : '<p class="jobs-empty">0 live openings. No vacancy has passed the check right now. Use the employer careers pages below, or <a href="/subscribe.html">get the Daily Brief</a> for industry news by email.</p>');
 
   // default view of the employer board (no search / country / function filter)
   const groups = {};

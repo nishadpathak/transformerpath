@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parametric 3D Transformer Builder | TransformerPath</title>
+<meta name="description" content="Build an illustrative 3D power transformer from stated MVA, kV, cooling and tap-changer inputs. Exploded view and subsystem isolation; unstated specs stay To confirm.">
+<link rel="canonical" href="https://transformerpath.com/tools/parametric-3d/">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=14"><link rel="stylesheet" href="/tp-nav.css?v=14">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>
+.wrap{max-width:1200px;margin:0 auto;padding:28px 16px 72px}.wrap p,.wrap li{line-height:1.6}
+.viewer{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#0f172a;color:#f8fafc}
+#canvas-wrap{flex:1 1 480px;min-height:520px;position:relative}
+#panel{flex:0 1 340px;width:340px;max-width:100%;background:#1e293b;padding:16px;box-sizing:border-box}
+#panel label{display:block;font-size:.78rem;font-weight:700;color:#cbd5e1;margin-top:10px}
+#panel input,#panel select,#panel button{width:100%;margin-top:4px;padding:8px;min-height:44px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#f8fafc;box-sizing:border-box}
+#panel button{cursor:pointer;background:#2563eb;border:none;font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.meta{margin-top:12px;padding:10px;background:#0f172a;border-radius:6px;font-size:.85rem;line-height:1.45}
+.meta p{margin:4px 0}
+.badge{display:inline-block;padding:2px 6px;border-radius:4px;background:#334155;font-size:.72rem;margin-bottom:6px}
+.tp-3d-tooltip{position:absolute;z-index:5;pointer-events:none;background:rgba(2,6,23,.92);color:#f8fafc;border:1px solid #2563eb;border-radius:6px;padding:5px 9px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"TransformerPath Parametric 3D Transformer Builder","description":"Illustrative parametric 3D transformer preview from stated MVA, kV, cooling and tap-changer inputs, with exploded view and subsystem isolation. Informational reference, not a product certification.","url":"https://transformerpath.com/tools/parametric-3d/","applicationCategory":"EngineeringApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"TransformerPath","url":"https://transformerpath.com/"}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://transformerpath.com/"},
+{"@type":"ListItem","position":2,"name":"Engineering tools","item":"https://transformerpath.com/tools.html"},
+{"@type":"ListItem","position":3,"name":"Parametric 3D Transformer Builder","item":"https://transformerpath.com/tools/parametric-3d/"}]}]}
+</script>
+<script src="/consent.js" defer></script></head><body>
+<main class="wrap" id="main">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/tools.html">Engineering tools</a> &rsaquo; <span aria-current="page">Parametric 3D Transformer Builder</span></nav>
+<p><strong>Engineering Tool &middot; TransformerPath</strong></p>
+<h1>Parametric 3D Transformer Builder</h1>
+<p><strong>Enter stated rating inputs (MVA, HV/LV kV, cooling code, tap-changer and construction) and the builder draws an illustrative 3D assembly you can orbit, explode and isolate by subsystem (core, windings, tap-changer, bushings, cooling, tank), or hover to identify a part and click any 3D part to open its RFQ Readiness Brief with stated inputs and <em>To confirm</em> items (dragging orbits instead).</strong> Proportions are illustrative, not to scale or a manufacturing drawing, and any input you leave blank stays <em>To confirm</em> rather than being guessed. The prefilled values are an example only &mdash; edit or clear them to match your specification.</p>
+
+<div class="viewer">
+  <div id="canvas-wrap"></div>
+  <aside id="panel" aria-label="Design inputs">
+    <span class="badge">Informational 3D Preview &middot; Not a Certification</span>
+    <h2 style="margin:0 0 8px;font-size:1.1rem">Transformer Design &rarr; 3D</h2>
+
+    <label for="mva">Rated Power (MVA) &mdash; example value, edit or clear</label>
+    <input id="mva" type="number" step="1" min="1" value="63" placeholder="To confirm">
+
+    <div class="row">
+      <div>
+        <label for="hv">HV Rating (kV)</label>
+        <input id="hv" type="number" step="0.1" min="1" value="132" placeholder="To confirm">
+      </div>
+      <div>
+        <label for="lv">LV Rating (kV)</label>
+        <input id="lv" type="number" step="0.1" min="0.1" value="33" placeholder="To confirm">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="cooling">Cooling Code</label>
+        <select id="cooling">
+          <option value="">To confirm</option>
+          <option value="ONAN" selected>ONAN</option>
+          <option value="ONAF">ONAF</option>
+          <option value="OFAF">OFAF</option>
+          <option value="ODAF">ODAF</option>
+          <option value="AN">AN (dry-type)</option>
+          <option value="AF">AF (dry-type)</option>
+        </select>
+      </div>
+      <div>
+        <label for="oltc">Tap Changer</label>
+        <select id="oltc">
+          <option value="">To confirm</option>
+          <option value="true" selected>OLTC Included</option>
+          <option value="false">Off-Circuit / None</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="tankType">Construction</label>
+    <select id="tankType">
+      <option value="">To confirm</option>
+      <option value="oil-immersed" selected>Oil-immersed (tank + radiators)</option>
+      <option value="cast-resin">Cast-resin / dry-type (no oil tank)</option>
+    </select>
+
+    <label for="explode">Exploded View (0 = Assembled, 1 = Exploded)</label>
+    <input id="explode" type="range" min="0" max="1" step="0.02" value="0">
+
+    <label for="focusPart">Isolate / Highlight Subsystem</label>
+    <select id="focusPart">
+      <option value="all" selected>All Subsystems</option>
+      <option value="core">Core</option>
+      <option value="windings">Windings</option>
+      <option value="tapChanger">Tap-Changer</option>
+      <option value="bushings">Bushings</option>
+      <option value="cooling">Cooling Radiators</option>
+      <option value="tankEnclosure">Tank &amp; Enclosure</option>
+    </select>
+
+    <button id="rebuildBtn" type="button" style="margin-top:14px">Rebuild 3D Model</button>
+
+    <div id="specSummary" class="meta" aria-live="polite"></div>
+  </aside>
+</div>
+<noscript><p>The 3D preview needs JavaScript and WebGL. The specification guidance below and the linked guides remain available without it.</p></noscript>
+
+<div class="card">
+<h2>What to verify next</h2>
+<p>Carry only stated values forward: check the design numbers in the <a href="/calculator.html">IEC 60076 design calculator</a>, flag missing specification items with the <a href="/tools/rfq-readiness/">RFQ Readiness Checker</a>, then post on the free <a href="/rfq.html">RFQ Board</a>. Unstated impedance, vector group, temperature-rise basis and test scope stay <em>To confirm</em> until stated in the specification.</p>
+<ul>
+<li><a href="/guides/transformer-inquiry/">Write the inquiry</a> &middot; <a href="/guides/reading-a-transformer-nameplate/">Read the nameplate</a> &middot; <a href="/guides/cooling-and-temperature-rise/">Cooling and temperature rise</a></li>
+<li><a href="/guides/vector-group-and-paralleling/">Vector group and paralleling</a> &middot; <a href="/guides/factory-acceptance-tests/">Factory acceptance tests (IEC 60076-1 &amp; IEEE C57.12.90)</a> &middot; <a href="/guides/site-tests-before-energization/">Site tests before energization</a></li>
+<li>Full assembly views: <a href="/power3d.html">Power Transformer 3D Explorer</a> &middot; <a href="/explorer.html">3D Explorer</a> &middot; <a href="/components.html">Components &amp; materials</a></li>
+</ul>
+<p>Go deeper with <a href="/learn.html">Learning ($199, 12 months access)</a> &mdash; 26-chapter design course, 11 interactive 3D models and the live design calculator &mdash; or <a href="/pricing.html">Engineering Pro ($599)</a>. Single payments, no auto-renewal; refund requests within 14 days are handled under the <a href="/terms.html">Terms</a> (conditions apply) &mdash; not a blanket guarantee.</p>
+<p><em>Informational/educational engineering reference based on established practice and referenced IEC/IEEE designations &mdash; not a product certification, regulatory approval, or formal/stamped engineering sign-off.</em></p>
+</div>
+<div class="card">
+<h2>The 3D ecosystem: where this model connects next</h2>
+<p><strong>Inspect here, then check, source and specify without dead ends.</strong> Carry stated values into the <a href="/calculator.html">IEC 60076 design calculator</a> and <a href="/tools/rfq-readiness/">RFQ Readiness Checker</a>; unstated specs stay <em>To confirm</em> in any supplier query or RFQ brief. TransformerPath is informational/educational reference &mdash; not a product certification, vendor endorsement, or formal engineering sign-off.</p>
+<ol>
+<li><strong>3D inspection:</strong> <a href="/power3d.html">Power Transformer 3D Explorer</a> &middot; <a href="/explorer.html">Transformer Construction 3D Explorer</a> (oil-immersed / cast-resin, exploded views, subsystem isolation)</li>
+<li><strong>Standards, guides &amp; calculation:</strong> <a href="/guides/factory-acceptance-tests/">Factory acceptance tests (IEC 60076-1 &amp; IEEE C57.12.90)</a> &middot; <a href="/guides/loading-above-nameplate/">Loading above nameplate (IEC 60076-7 &amp; IEEE C57.91)</a> &middot; <a href="/learn.html">Learning ($199 &middot; 12 months)</a> &mdash; 26-chapter course + 11 interactive 3D models</li>
+<li><strong>Suppliers, components &amp; services:</strong> <a href="/manufacturers.html">Manufacturers (1098 makers across 95 countries)</a> &middot; <a href="/components.html">Components &amp; materials</a> &middot; <a href="/machinery.html">Machinery</a> &middot; <a href="/laboratories.html">Testing labs</a> &middot; <a href="/services.html">Service &amp; repair</a> &middot; <a href="/logistics.html">Logistics</a> &middot; <a href="/rental-emergency.html">Rental &amp; emergency providers (21 companies)</a></li>
+<li><strong>RFQ, markets &amp; tiers:</strong> <a href="/rfq.html">Free RFQ Board</a> &middot; <a href="/markets.html">Country market hubs</a> &middot; <a href="/data.html">Tenders CSV ($99) / Data CSVs</a> &middot; <a href="/pricing.html">Engineering Pro ($599)</a></li>
+</ol>
+<p>Subsystem routes: core &amp; windings &rarr; manufacturers, testing labs, <a href="/guides/vector-group-and-paralleling/">Vector group and paralleling</a>; tap-changer &rarr; <a href="/components/oltc/">OLTC suppliers</a>, service &amp; repair; bushings &rarr; <a href="/components/bushings/">Bushings</a>, <a href="/guides/site-tests-before-energization/">Site tests before energization</a>; cooling &rarr; <a href="/components/radiators/">Radiators &amp; cooling</a>, <a href="/guides/cooling-and-temperature-rise/">Cooling and temperature rise</a>; insulating liquid &amp; tank &rarr; <a href="/components/oil-fluids-preservation.html">Insulation &amp; oil</a>, <a href="/guides/insulating-liquid-acceptance/">Insulating liquid</a>, <a href="/guides/dissolved-gas-analysis/">Dissolved-gas results</a>.</p>
+</div>
+<div class="card">
+<h2>Ecosystem action card: pick your next move</h2>
+<p><strong>Start from what you need to do next, not from a menu.</strong> Unstated values stay <em>To confirm</em>; no certification or vendor-endorsement claim.</p>
+<ul>
+<li><strong>Verify the design:</strong> <a href="/calculator.html">IEC 60076 design calculator</a> &middot; <a href="/guides/factory-acceptance-tests/">Factory acceptance tests (IEC 60076-1 &amp; IEEE C57.12.90)</a> &middot; <a href="/guides/cooling-and-temperature-rise/">Cooling and temperature rise</a></li>
+<li><strong>Source suppliers &amp; components:</strong> <a href="/manufacturers.html">Manufacturers (1098 makers across 95 countries)</a> &middot; <a href="/components.html">Components &amp; materials</a> &middot; <a href="/machinery.html">Machinery</a></li>
+<li><strong>Test, service &amp; field support:</strong> <a href="/laboratories.html">Testing labs</a> &middot; <a href="/services.html">Service &amp; repair</a> &middot; <a href="/logistics.html">Logistics</a> &middot; <a href="/rental-emergency.html">Rental &amp; emergency providers (21 companies)</a></li>
+<li><strong>Specify &amp; request quotes:</strong> <button type="button" data-rfq-modal-open>Open RFQ brief builder</button> &middot; <a href="/tools/rfq-readiness/">RFQ Readiness Checker</a> &middot; <a href="/rfq.html">Free RFQ Board</a> &middot; <a href="/guides/transformer-inquiry/">Write the inquiry</a></li>
+<li><strong>Track markets &amp; tenders:</strong> <a href="/markets.html">Country market hubs</a> &middot; <a href="/tenders.html">Open transformer tenders</a> &middot; <a href="/data.html">Tenders CSV ($99) / Data CSVs</a></li>
+<li><strong>Learn &amp; go deeper:</strong> <a href="/learn.html">Learning ($199 &middot; 12 months)</a> &middot; <a href="/pricing.html">Engineering Pro ($599)</a> &middot; <a href="/ai-lab/">TP AI Lab</a></li>
+</ul>
+</div>
+</main>
+<script src="/lib/rfq-modal.js" defer></script>
+<script src="/vendor/three.min.js"></script>
+<script src="/tools/parametric-3d/transformer-3d.js"></script>
+<footer><div class="container"><nav class="tp-legal" aria-label="Policies"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a></nav><p style="margin:8px 0 0;color:var(--muted);font-size:.85rem">&#169; 2026 TransformerPath. All rights reserved.</p></div></footer>
+</body></html>

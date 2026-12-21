@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var src = 'data:' + row.content_type + ';base64,' + row.file_base64;
         file = row.content_type === 'application/pdf'
           ? '<p><a href="' + src + '" download="' + esc(row.file_name || 'student-id.pdf') + '">Open PDF</a></p>'
-          : '<img alt="Uploaded student ID" src="' + src + '">';
+          : '<img loading="lazy" alt="Uploaded student ID" src="' + src + '">';
       }
       return '<article class="review" data-id="' + esc(row.id) + '"><p><b>' + esc(row.file_name || 'student ID') + '</b> · ' + esc(row.content_type) + ' · ' + esc(row.byte_length) + ' bytes</p>' +
         file +

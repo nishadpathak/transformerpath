@@ -1,3 +1,5 @@
+/components/oltc-suppliers  /components/oltc/  301
+/components/oltc-suppliers/  /components/oltc/  301
 # Bahrain manufacturer listings awaiting primary evidence
 /manufacturers/bahrain.html  /markets/gcc/  302!
 /manufacturers/bahrain  /markets/gcc/  302!
@@ -23,12 +25,12 @@
 /manufacturers/powerstar/    /manufacturers/powerstar-electricals-limited/     301
 /test-lab-consulting     /pricing     301
 /test-lab-consulting.html     /pricing     301
-/webinars     /events     301
-/webinars.html     /events     301
-/masterclass     /learn     301
-/masterclass.html     /learn     301
-/tx-design-masterclass     /learn     301
-/tx-design-masterclass.html     /learn     301
+/webinars     /events.html#webinars     301
+/webinars.html     /events.html#webinars     301
+/masterclass     /learn.html     301
+/masterclass.html     /learn.html     301
+/tx-design-masterclass     /learn.html     301
+/tx-design-masterclass.html     /learn.html     301
 # BEGIN event-canonical-redirects
 /events/middle-energy  /events/middle-east-energy/  301
 /events/middle-energy/  /events/middle-east-energy/  301
@@ -95,8 +97,8 @@
 /manufacturers/berytech-energy-liban-cables-and-transfo  /manufacturers/lebanon.html  301
 /manufacturers/chang-yang-electric/  /manufacturers/taiwan.html  301
 /manufacturers/chang-yang-electric  /manufacturers/taiwan.html  301
-/manufacturers/dry-type-transformers/singapore/  /manufacturers/singapore.html  301
-/manufacturers/dry-type-transformers/singapore  /manufacturers/singapore.html  301
+/manufacturers/dry-type-transformers/singapore/  /manufacturers/singapore.html  301!
+/manufacturers/dry-type-transformers/singapore  /manufacturers/singapore.html  301!
 /manufacturers/famiq-transformadores-uruguay-cir-s-a/  /manufacturers/uruguay.html  301
 /manufacturers/famiq-transformadores-uruguay-cir-s-a  /manufacturers/uruguay.html  301
 /manufacturers/hanoi-transformer-manufacturing-hbt/  /manufacturers/bth-hanoi-transformer-mfg/  301
@@ -119,6 +121,10 @@
 /projects/dewa-13-x-132-11-kv-substations-epc  /projects.html  301
 /tenders/atlantic-shores-south/  /projects/atlantic-shores-south/  301
 /tenders/atlantic-shores-south  /projects/atlantic-shores-south/  301
+/projects/aep-ohio-new-albany-data-center-substation-google/  /projects/aep-ohio-lyka-substation-allen-county-google-linked-site/  301
+/projects/aep-ohio-new-albany-data-center-substation-google  /projects/aep-ohio-lyka-substation-allen-county-google-linked-site/  301
+/tenders/aep-ohio-new-albany-data-center-substation/  /tenders/aep-ohio-lyka-substation-allen-county/  301
+/tenders/aep-ohio-new-albany-data-center-substation  /tenders/aep-ohio-lyka-substation-allen-county/  301
 /tenders/bahrain-ewa-takes-bids-for-sitra-400-kv-grid-substation-cable-works-siemens-energy-holds-127m-substation-epc/  /tenders/bahrain-ewa-sitra-400-kv-grid-substation/  301
 /tenders/bahrain-ewa-takes-bids-for-sitra-400-kv-grid-substation-cable-works-siemens-energy-holds-127m-substation-epc  /tenders/bahrain-ewa-sitra-400-kv-grid-substation/  301
 /tenders/dewa-13-x-132-11-kv-substations-epc/  /tenders.html  301
@@ -183,18 +189,23 @@
 /tools/duty-checker.html  /tools/duty-checker/  301!
 /markets/china.html  /markets/china/  301!
 # END seo-alias-redirects
-/accessories/2m-srl/  /accessories/2m-s-r-l/  301
-/accessories/2m-srl  /accessories/2m-s-r-l/  301
-/accessories/transelit-int/  /accessories/transelit-int-servisni-stredisko-s-r-o/  301
-/accessories/transelit-int  /accessories/transelit-int-servisni-stredisko-s-r-o/  301
-/accessories/jiang-su-xinya-high-voltage-testing-equipment-co-ltd/  /accessories/jiangsu-xinya-high-voltage-testing-equipment-co-ltd/  301
-/accessories/jiang-su-xinya-high-voltage-testing-equipment-co-ltd  /accessories/jiangsu-xinya-high-voltage-testing-equipment-co-ltd/  301
-/accessories/xi-an-sitech-electric-co-ltd/  /accessories/xian-sitech-electric-co-ltd/  301
-/accessories/xi-an-sitech-electric-co-ltd  /accessories/xian-sitech-electric-co-ltd/  301
-/manufacturers/itam-industria-de-transformadores-amazonas/  /manufacturers/itam-industria-de-transformadores-amazonas-ltda/  301
-/manufacturers/itam-industria-de-transformadores-amazonas  /manufacturers/itam-industria-de-transformadores-amazonas-ltda/  301
-
+/accessories/2m-srl/  /accessories/2m-s-r-l/  301!
+/accessories/2m-srl  /accessories/2m-s-r-l/  301!
+/accessories/transelit-int/  /accessories/transelit-int-servisni-stredisko-s-r-o/  301!
+/accessories/transelit-int  /accessories/transelit-int-servisni-stredisko-s-r-o/  301!
+/accessories/jiang-su-xinya-high-voltage-testing-equipment-co-ltd/  /accessories/jiangsu-xinya-high-voltage-testing-equipment-co-ltd/  301!
+/accessories/jiang-su-xinya-high-voltage-testing-equipment-co-ltd  /accessories/jiangsu-xinya-high-voltage-testing-equipment-co-ltd/  301!
+/accessories/xi-an-sitech-electric-co-ltd/  /accessories/xian-sitech-electric-co-ltd/  301!
+/accessories/xi-an-sitech-electric-co-ltd  /accessories/xian-sitech-electric-co-ltd/  301!
 /claim-listing/jiang-su-xinya-high-voltage-testing-equipment-co-ltd/  /claim-listing/jiangsu-xinya-high-voltage-testing-equipment-co-ltd/  301
 /claim-listing/jiang-su-xinya-high-voltage-testing-equipment-co-ltd  /claim-listing/jiangsu-xinya-high-voltage-testing-equipment-co-ltd/  301
 /laboratories/jiang-su-xinya-high-voltage-testing-equipment-co-ltd/  /accessories/jiangsu-xinya-high-voltage-testing-equipment-co-ltd/  301
 /laboratories/jiang-su-xinya-high-voltage-testing-equipment-co-ltd  /accessories/jiangsu-xinya-high-voltage-testing-equipment-co-ltd/  301
+
+/tenders/country/venezuela/  /tenders.html?country=Venezuela  301!
+/tenders/country/venezuela   /tenders.html?country=Venezuela  301!
+/transformerpath/castresin3d.html       /explorer.html  301!
+/transformerpath/ct3d.html              /explorer.html  301!
+/transformerpath/platform-map.html      /map.html       301!
+/transformerpath/checkout-success.html  /               301!
+/transformerpath/*                      /:splat         301!

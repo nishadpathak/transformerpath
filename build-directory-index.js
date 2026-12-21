@@ -287,7 +287,8 @@ function buildMachinery(m) {
 const LAB_DATA = (() => { try { return JSON.parse(fs.readFileSync('data/laboratories.json', 'utf8')).laboratories || []; } catch (e) { return []; } })();
 function buildLaboratory(l) {
   const accredited = !!(l.accreditation && l.accreditation.standard);
-  const labels = accredited ? ['Independent Test Laboratory', 'ISO/IEC 17025'] : [];
+  const labels = l.third_party_independent === true ? ['Independent Test Laboratory'] : [];
+  if (accredited) labels.push(l.accreditation.standard);
   if (l.capabilities && l.capabilities.lightning_impulse) labels.push('Impulse Testing');
   if (l.capabilities && l.capabilities.short_circuit) labels.push('Short-Circuit Testing');
   if (l.capabilities && l.capabilities.partial_discharge) labels.push('PD Measurement');
@@ -314,9 +315,11 @@ function buildLaboratory(l) {
     testing_capability: accredited ? 'Accredited Testing Laboratory' : null,
     facility_ids: cp.facility_ids,
     factories: [],
-    capability_evidence: accredited
-      ? { products: 'CONFIRMED', voltage: 'CONFIRMED', mva: 'CONFIRMED' }
-      : { products: 'UNKNOWN', voltage: 'UNKNOWN', mva: 'UNKNOWN' },
+    capability_evidence: {
+      products: accredited ? 'CONFIRMED' : 'UNKNOWN',
+      voltage: l.max_voltage_kv ? 'COMPANY_REPORTED' : 'UNKNOWN',
+      mva: 'UNKNOWN'
+    },
     evidence: accredited ? 'CONFIRMED' : 'UNKNOWN',
     claim_type: 'INDEPENDENTLY_SOURCED',
     confidence: accredited ? 'HIGH' : 'LIMITED',
@@ -328,7 +331,7 @@ function buildLaboratory(l) {
     research_completeness: accredited ? 9 : 0,
     completeness_score: accredited ? 95 : 0,
     provenance_type: accredited ? 'OFFICIAL_SOURCE' : 'PUBLIC_SOURCE',
-    last_verified: /^\d{4}-\d{2}-\d{2}$/.test(String(l.last_verified || '')) ? l.last_verified : (l.last_verified ? '' : '2026-08-28'),
+    last_verified: /^\d{4}-\d{2}-\d{2}$/.test(String(l.last_verified || '')) ? l.last_verified : '',
     research_status: accredited ? 'ACTIVE_CONFIRMED' : 'RESEARCH_REQUIRED',
     commercial_status: '',
     sources: { website: l.website },

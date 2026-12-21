@@ -59,7 +59,8 @@ site.consent('accepted');
 site.load(); // duplicate included script
 assert.equal(site.scripts.length, 1);
 const config = site.entries().filter(row => row[0] === 'config');
-assert.equal(config.length, 1);
+assert.equal(config.length, 2);
+assert.equal(Array.from(config, row => row[1]).join(','), 'G-SKPXXSB89T,G-98Q0V62L72');
 assert.equal(config[0][2].page_location, 'https://transformerpath.com/pricing.html');
 assert.equal(config[0][2].page_referrer, 'https://www.google.com/');
 assert.equal(config[0][2].campaign_source, 'newsletter');
@@ -73,14 +74,15 @@ site.form('newsletter_signup');
 site.context.TP_EVENT('rfq_submitted', { category: 'Power', email: 'a@example.com', value: '123-456-7890', manufacturer: 'wrong@example.com', client_reference_id: 'secret' });
 site.context.TP_EVENT('verified_purchase', { value: 499 });
 const events = site.entries().filter(row => row[0] === 'event');
-assert.deepEqual(Array.from(events, row => row[1]), ['pricing_view', 'rfq_submit_attempt', 'supplier_claim_submit_attempt', 'newsletter_submit_attempt', 'rfq_submitted']);
-assert.deepEqual(JSON.parse(JSON.stringify(events[4][2])), { category: 'Power' });
+assert.deepEqual(Array.from(events, row => row[1]), ['pricing_view', 'pricing_page_viewed', 'rfq_submit_attempt', 'supplier_claim_submit_attempt', 'newsletter_submit_attempt', 'rfq_submitted']);
+assert.deepEqual(JSON.parse(JSON.stringify(events[5][2])), { category: 'Power', page_type: 'pricing', user_role: 'unknown' });
 site.context.TP_EVENT('affiliate_click', { sub_id: 'event_wetex_hotel', placement: 'hotel' });
 site.context.TP_EVENT('rfq_submitted', { sub_id: 'event_wetex_hotel', placement: 'hotel' });
 site.context.TP_EVENT('affiliate_click', { sub_id: 'event_visitor123456_hotel', placement: 'unknown' });
 const affiliate = site.entries().filter(row => row[0] === 'event').slice(-3);
 assert.deepEqual(JSON.parse(JSON.stringify(affiliate.map(row => row[2]))), [
-  { sub_id: 'event_wetex_hotel', placement: 'hotel' }, {}, {}
+  { sub_id: 'event_wetex_hotel', placement: 'hotel', page_type: 'pricing', user_role: 'unknown' },
+  { page_type: 'pricing', user_role: 'unknown' }, { page_type: 'pricing', user_role: 'unknown' }
 ]);
 site.context.TP_EVENT('affiliate_click', {
   sub_id: 'for_manufacturers_postiz',
@@ -98,11 +100,13 @@ assert.equal(full.entries().some(row => row[1] === 'checkout_return'), true);
 assert.equal(full.entries().some(row => row[1] === 'purchase'), false);
 site.consent(null);
 assert.equal(site.context['ga-disable-' + config[0][1]], true);
+assert.equal(site.context['ga-disable-' + config[1][1]], true);
 const before = site.entries().length;
 site.context.TP_EVENT('rfq_submitted', {});
 assert.equal(site.entries().length, before);
 site.consent('accepted', true);
 assert.equal(site.scripts.length, 1);
 assert.equal(site.context['ga-disable-' + config[0][1]], false);
+assert.equal(site.context['ga-disable-' + config[1][1]], false);
 assert.equal(site.entries().filter(row => row[1] === 'pricing_view').length, 1);
 console.log('Analytics: production opt-in, clean paths, no duplicate/wrong conversions, and revocation passed.');

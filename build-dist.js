@@ -40,7 +40,7 @@ const { stampHtml } = require('./adsense-inject');
 const { ensureLegalFooter } = require('./lib/legal-footer');
 const { ensureSiteX, chromeGaps } = require('./lib/site-x');
 const { ensureSkipTarget } = require('./lib/skip-target');
-const { ensureAnalytics } = require('./lib/analytics-stamp');
+const { ensureAnalytics, isExcluded, hasScript } = require('./lib/analytics-stamp');
 const { rootAbsoluteAssets } = require('./lib/shadow-asset-paths');
 
 const DIST = 'dist';
@@ -53,10 +53,11 @@ const DIST = 'dist';
 
 // Whole directories copied verbatim — served content only.
 const DIRS = [
-  'accessories', 'applications', 'admin', 'approved-vendors', 'books', 'brand', 'case-studies', 'checkout', 'claim-listing', 'tools', 'engineer-track', 'epc', 'guides', 'learn', 'laboratories', 'logistics', 'education', 'monitoring', 'recycling', 'services', 'rental-emergency', 'jobs',
-  'components', 'directory', 'events', 'grids', 'intel', 'knowledge', 'machinery', 'manufacturers',
-  'markets', 'materials', 'media', 'projects', 'buy-early', 'spare-capacity', 'lead-times', 'bottlenecks', 'factory-capacity', 'commissioning-jobs', 'templates', 'tenders', 'topics', 'utilities',
-  'viz', 'vendor',
+  'accessories', 'ai-lab', 'ar', 'tr', 'fr', 'de', 'hi', 'es', 'pt-br', 'applications', 'admin', 'approved-vendors', 'book', 'books', 'brand', 'case-studies', 'checkout', 'claim-listing', 'tools', 'engineer-track', 'epc', 'guides', 'learn', 'laboratories', 'logistics', 'education', 'monitoring', 'recycling', 'services', 'rental-emergency', 'jobs',
+  'components', 'directory', 'events', 'speakers', 'grids', 'intel', 'knowledge', 'machinery', 'manufacturers', 'suppliers',
+  'markets', 'materials', 'media', 'parts', 'projects', 'buy-early', 'spare-capacity', 'lead-times', 'bottlenecks', 'factory-capacity', 'commissioning-jobs', 'templates', 'tenders', 'tender-watch', 'data-centre-stages', 'topics', 'utilities',
+  'viz', 'vendor', 'workspace-hub',
+  'resources', 'social', 'students',
 ];
 
 // Individual files from directories that are NOT wholly public.
@@ -76,7 +77,13 @@ const FILES_FROM_MIXED_DIRS = [
   'lib/dga-interpret.js',       // free DGA interpreter; the PDF is built in the function
   'lib/eu-core-duty.js',        // duty checker: EU incorporated-core safeguard estimate
   'lib/bid-evaluator.js',       // quote evaluator: price plus buyer loss rates
-  'lib/order-by-date.js',       // order planner: published lead times only
+  'lib/order-by-date.js',
+  'lib/google-workspace.js',     // Google sign-in/export helpers; least-privilege scopes
+  'lib/google-sync.js',          // Google revision sync; identity verified server-side only
+  'lib/rfq-readiness.js',        // inquiry/RFQ readiness rules; unstated stays To confirm
+  'lib/rfq-modal.js',            // RFQ brief modal from 3D views; copy-only, no submission
+  'lib/ai-3d-engineering.js',    // AI+3D subsystem checklists/prompts/handoff; To confirm, never guessed
+  'lib/tender-tracker.js',        // tender tracker ingestion/dedupe/classification/QA rules       // order planner: published lead times only
   'lib/commissioning-jobs.js',  // HV/MV board filter; payment does not publish a row
   'lib/learning-catalog.js',    // Skills Passport and engineer-track progress catalog
   'js/tp-grid-calc.js',         // Grid Lab formulas; js/ is not copied wholesale
@@ -89,7 +96,7 @@ const ROOT_JS = [
   'follow-button.js', 'form-notify.js', 'intel-feed-ui.js', 'material-latest.js', 'quote-request.js', 'rfq-engine.js',
   'site-stats.js', 'supabase-config.js', 'supabase.js', 'sw.js',
   'directory-nav.js', // header link to directory sections; stamped pages and data.html load it
-  'tp-affiliate.js', 'tp-directory.js', 'tp-feedback.js', 'tp-freshness.js', 'tp-nav.js', 'tp-pwa.js', 'tp-parts.js',
+  'tp-affiliate.js', 'tp-directory.js', 'tp-feedback.js', 'tp-freshness.js', 'tp-nav.js', 'tp-pwa.js', 'tp-parts.js', 'tp-learn.js',
   'google-auth-config.js', 'tp-auth.js',
   'tp-theme.js', 'tp-shortlist.js', 'tp-shortlist-pilot.js', 'tp-watchlist.js', 'map.js',
   'tp-webgl-gate.js', 'paid-checkout.js', 'listing-payment.js', 'jobs-rfq-pay.js',
@@ -102,6 +109,7 @@ const ROOT_JS = [
 // Everything else at the root that must ship.
 const ROOT_OTHER = [
   'robots.txt', 'llms.txt', 'llms-full.txt', 'ads.txt', 'sitemap.xml', 'feed.xml', 'intel-feed.xml',
+  '708542dc0d4469cd0eb65a3ffd32300c.txt', // IndexNow key file
   'manifest.webmanifest', 'favicon.ico', 'apple-touch-icon.png',
   '_redirects', '_headers',
 ];
@@ -339,6 +347,7 @@ let stampErrors = 0;
       continue;
     }
     if (next !== html) { fs.writeFileSync(p, next); stamped++; }
+    if (!isExcluded(next, rel) && !(hasScript(next, 'consent.js') && hasScript(next, 'analytics.js'))) { console.error('  ! analytics stamp missing on ' + rel); stampErrors++; }
     const gaps = chromeGaps(next);
     if (gaps.length) {
       console.error('  ! X account link missing on ' + rel + ': ' + gaps.join(', '));

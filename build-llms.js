@@ -129,6 +129,20 @@ function guides() {
   return out;
 }
 
+/* Knowledge articles answer one engineering question each. Their meta
+ * description is the page's own answer, so the lines here quote nothing new. */
+function knowledgeArticles() {
+  const dir = path.join(ROOT, 'knowledge');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(function (name) {
+    return /\.html$/.test(name) && name !== 'index.html';
+  }).sort().map(function (name) {
+    return page('knowledge/' + name);
+  }).filter(function (p) {
+    return p && p.desc && !/<meta[^>]+name="robots"[^>]+noindex/i.test(p.html);
+  });
+}
+
 function section(heading, rows) {
   const lines = rows.filter(Boolean);
   if (!lines.length) return '';
@@ -160,6 +174,7 @@ function main() {
   const lead = page('lead-times/index.html');
   const capacity = page('factory-capacity/index.html');
   const events = page('events.html');
+  const speakers = page('speakers/index.html');
   const learn = page('learn.html');
   const calc = page('calculator.html');
   const directory = page('directory.html');
@@ -206,9 +221,12 @@ function main() {
   })));
   full.push(section('Tenders', [fullBullet(tenders), fullBullet(tenderCountries)].filter(Boolean)));
   full.push(section('Lead times and factory capacity', [fullBullet(lead), fullBullet(capacity)].filter(Boolean)));
-  full.push(section('Events', [fullBullet(events)].filter(Boolean)));
+  full.push(section('Events', [fullBullet(events), fullBullet(speakers, 'Event speakers')].filter(Boolean)));
   full.push(section('Guides', guides().map(function (p) { return fullBullet(p, p.title); })));
-  full.push(section('Learn', [fullBullet(learn)].filter(Boolean)));
+  full.push(section('Knowledge: transformer questions answered', [fullBullet(page('knowledge.html'), 'Knowledge library')].concat(knowledgeArticles().map(function (p) {
+    return fullBullet(p, p.title);
+  })).filter(Boolean)));
+  full.push(section('Learn', [fullBullet(learn), fullBullet(page('learn/videos/why-protection-relays-operate-unnecessarily/index.html'))].filter(Boolean)));
   full.push(section('Calculators', [fullBullet(calc, 'Design calculator')].filter(Boolean)));
   const text = full.filter(function (block) { return block && String(block).trim(); }).join('\n').replace(/\n{3,}/g, '\n\n');
   fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), text.endsWith('\n') ? text : text + '\n');

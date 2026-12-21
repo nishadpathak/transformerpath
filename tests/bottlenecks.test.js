@@ -51,7 +51,7 @@ const index = fs.readFileSync('index.html', 'utf8');
 const CHROME = ['intel', 'archive', 'components', 'directory', 'events', 'grids', 'learn', 'manufacturers', 'map', 'workspace'];
 function bareChrome(html) {
   return CHROME.filter(function (name) {
-    return new RegExp('href="/' + name + '(?![.]html|/|\\?)').test(html);
+    return new RegExp('href="/' + name + '(?=["#])').test(html);
   });
 }
 check('header intel skips the redirect', header.indexOf('href="/intel.html"') !== -1 && bareChrome(header).length === 0, bareChrome(header).join(','));

@@ -174,7 +174,16 @@ function scanFileText(rel, text) {
     scan(rel, 'site chrome', COMPANY, scrubbed);
     return;
   }
-  scan(rel, 'public copy', HARD, scrubbed);
+  /* The students earn-online guide describes third-party contract-work
+     routes and marketplaces for engineers; "freelance" there does not
+     identify TransformerPath or its operator. Every other HARD rule
+     still applies on those pages, and the freelance ban applies
+     everywhere else. */
+  const earnOnline = pageOf(rel) === 'students.html' ||
+    pageOf(rel).indexOf('students/earn-online/') === 0;
+  scan(rel, 'public copy',
+    earnOnline ? HARD.filter(function (r) { return r.why !== 'freelance'; }) : HARD,
+    scrubbed);
   if (/\.html?$/i.test(rel)) {
     blocks(text, 'footer').forEach(function (block) {
       scan(rel, 'footer', COMPANY, stripHidden(block));
@@ -262,6 +271,11 @@ function selfCheck() {
   const remote = 'See https://github.com/' + 'nis' + 'had' + 'pat' + 'hak' + '/transformerpath for the repo.';
   expect(count('README.md', remote) > 0, 'an owner-repo URL is not exempt from the name ban');
   expect(count('privacy.html', 'Operated by ' + 'Nis' + 'had ' + 'Pat' + 'hak.') > 0, 'a personal name on a legal page fails');
+
+  expect(count('students/earn-online/index.html', '<p>Freelance design review via a freelance marketplace; freelancer fees vary.</p>') === 0, 'third-party earn-online routes are not company identity');
+  expect(count('students.html', '<p>Freelance design review, tutoring and technical writing.</p>') === 0, 'the students earn-online card is not company identity');
+  expect(count('index.html', '<p>TransformerPath is a freelance service.</p>') > 0, 'freelance elsewhere still fails');
+  expect(count('students/earn-online/index.html', '<p>Operated under a trade licence.</p>') > 0, 'other HARD rules still apply on earn-online');
 
   expect(isCompanyPage('privacy.html'), 'privacy is company copy');
   expect(!isCompanyPage('markets/uae/index.html'), 'a market page is not company copy');

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tender Scope &amp; Deadline Tracker | TransformerPath</title>
+<meta name="description" content="Filter 267 tracked transformer tenders and awards by country, scope grade (confirmed, inferred, unknown), status and deadline. Watchlist, saved views and CSV export with source dates.">
+<link rel="canonical" href="https://transformerpath.com/tools/tender-tracker/">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=14"><link rel="stylesheet" href="/tp-nav.css?v=14">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 72px}.wrap p,.wrap li{line-height:1.6}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}label{display:block;font-size:.78rem;font-weight:700;margin:8px 0}input,select{width:100%;box-sizing:border-box;min-height:44px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}button{min-height:44px;padding:8px 14px;margin:4px;cursor:pointer}.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}.badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--border);font-size:.75rem;font-weight:700}.confirmed{color:#137333}.inferred{color:#b06000}.unknown{color:#666}.rec{border-bottom:1px solid var(--border);padding:12px 0}.meta{font-size:.85rem;opacity:.85}.tablewrap{overflow-x:auto}</style>
+<script src="/consent.js" defer></script></head><body>
+<main class="wrap" id="main">
+<p><a href="/tools.html">← Engineering tools</a> · <a href="/tenders.html">Tender board</a> · <a href="/ai-lab/">AI Lab</a></p>
+<h1>Tender Scope &amp; Deadline Tracker</h1>
+<p>One filterable feed of tracked transformer tenders and awards, with the scope grade on every record: <strong>confirmed</strong> transformer supply, <strong>inferred</strong> from substation/grid context, or <strong>unknown</strong>. Scope truth, source dates and non-certification notes are never paywalled. Unstated MVA, unit counts, values and deadlines stay <strong>not stated</strong> — never guessed.</p>
+<p id="summary" aria-live="polite">Loading tracked records…</p>
+
+<div class="card"><h2>Filter</h2><div class="grid">
+<label>Country<select id="f-country"><option value="">All countries</option></select></label>
+<label>Region<select id="f-region"><option value="">All regions</option></select></label>
+<label>Scope grade<select id="f-scope"><option value="">All grades</option><option value="confirmed">Confirmed</option><option value="inferred">Inferred</option><option value="unknown">Unknown</option></select></label>
+<label>Status<select id="f-status"><option value="">All statuses</option><option value="open">Open</option><option value="closing_soon">Closing soon</option><option value="upcoming_deadline">Upcoming deadline</option><option value="awarded">Awarded</option><option value="closed">Closed</option><option value="unknown">Unknown / expected</option></select></label>
+<label>Transformer type<select id="f-type"><option value="">All types</option><option value="GSU">GSU</option><option value="power">Power</option><option value="distribution">Distribution</option><option value="dry_type">Dry-type</option><option value="substation_general">Substation (general)</option><option value="unspecified">Unspecified</option></select></label>
+<label>Keyword / voltage / MVA<input id="f-keyword" placeholder="e.g. 400 MVA, GSU, 132 kV"></label>
+</div>
+<button id="apply" type="button">Apply filters</button>
+<button id="save-view" type="button">Save this view</button>
+<button id="export" type="button">Export filtered CSV (free, up to 25 rows)</button>
+<button id="export-watch" type="button">Export watchlist CSV</button>
+<p class="meta">Free export covers your filtered shortlist and watchlist with provenance columns (source date, source-checked date, data as-of). The full structured register for pipeline analysis is the <a href="/data.html#csv_tenders">Tenders CSV — $99</a> (one-time checkout; refunds are conditional, not a blanket guarantee — see <a href="/terms.html">Terms</a>).</p>
+<div id="views"></div></div>
+
+<div class="card"><h2>Records</h2><p id="count" aria-live="polite"></p><div id="records"></div></div>
+
+<div class="card"><h2>Watchlist (this browser only)</h2>
+<p>Star a record to watch its bid/award dates. Notes and saved views stay in your browser — no account, nothing sent to our servers. A future Pro workspace would sync watchlists across devices; it is not open yet and no payment is taken here.</p>
+<div id="watchlist"></div></div>
+
+<div class="card"><h2>How records get here — ingestion, dedupe, classification, QA</h2>
+<ol>
+<li><strong>Ingest:</strong> tender and award registers are normalized to one schema; missing MVA, units, value and deadlines stay empty.</li>
+<li><strong>Dedupe:</strong> exact id, official reference + title, canonical source URL + title, then fuzzy title + buyer + country. Awards are the awarded subset of tenders, so they merge as enrichment instead of double-counting. Field conflicts are flagged, never silently overwritten.</li>
+<li><strong>Classify:</strong> scope is graded confirmed / inferred / unknown from explicit notice wording. A passing “transformer bay” mention in a substation notice is inferred, not confirmed. If wording suggests confirmed supply but the stored grade differs, the record queues for human review — the stored grade is kept until a person changes it.</li>
+<li><strong>QA:</strong> missing source URL blocks publication; missing buyer, unparseable deadlines, confirmed-without-rating and open-but-deadline-passed publish with a warning flag in the review queue.</li>
+</ol>
+<p id="qa" class="meta"></p>
+<p class="meta">Sourced records with recorded dates — verify full tender terms and deadlines on the primary notice. Not product certification or commercial brokerage advice. TransformerPath is a directory and intelligence platform, not a transformer factory or buyer.</p></div>
+
+<div class="card"><h2>Next steps</h2><ul>
+<li><a href="/rfq.html">RFQ Board</a> — post a requirement free</li>
+<li><a href="/markets.html">Country market hubs</a> · <a href="/manufacturers.html">Manufacturers</a></li>
+<li><a href="/data.html#csv_tenders">Tenders CSV — $99</a> for the full register</li>
+<li><a href="/ai-lab/">AI Lab</a> — paste a notice to classify its scope</li></ul></div>
+</main>
+<script src="/lib/tender-tracker.js"></script>
+<script src="/tools/tender-tracker/app.js"></script>
+<footer><div class="container"><nav class="tp-legal" aria-label="Policies"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a></nav><p style="margin:8px 0 0;color:var(--muted);font-size:.85rem">&#169; 2026 TransformerPath. All rights reserved.</p></div></footer>
+</body></html>

@@ -60,7 +60,7 @@ function parseDate(s) {
   }
   m = str.match(/\b(20\d{2})\b/);
   if (m) {
-    return { date: new Date(Date.UTC(Number(m[1]), 11, 31)), precision: 'year', iso: m[1] + '-12-31', label: m[1] };
+    return { date: new Date(Date.UTC(Number(m[1]), 0, 1)), precision: 'year', iso: m[1] + '-01-01', label: m[1] };
   }
   return { date: null, precision: 'unknown', iso: null, label: '' };
 }

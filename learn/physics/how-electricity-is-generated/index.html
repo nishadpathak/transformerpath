@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How electricity is generated — and where the transformer sits | TransformerPath</title>
+<meta name="description" content="Free animated diagram lesson: thermal, hydro, wind and solar energy-conversion chains, worked power examples, and exactly where the generator step-up (GSU) transformer sits between generator and grid.">
+<link rel="canonical" href="https://transformerpath.com/learn/physics/how-electricity-is-generated/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="How electricity is generated — and where the transformer sits"><meta property="og:description" content="Fuel, falling water, wind or sunlight becomes electricity — then one transformer makes it travel. Animated chain diagram, comparison table and worked numbers. Free."><meta property="og:url" content="https://transformerpath.com/learn/physics/how-electricity-is-generated/"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=16"><link rel="stylesheet" href="/tp-nav.css?v=16">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><meta name="theme-color" content="#0d1b2e">
+<style>
+.ge-wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+.ge-eyebrow{color:var(--accent);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}
+.ge-wrap h1{color:var(--ink);font-size:2rem;line-height:1.2}
+.ge-lead{font-size:1.08rem;line-height:1.65}
+.ge-wrap p,.ge-wrap li{line-height:1.65}
+.ge-free{display:inline-block;background:var(--accent);color:#0d1b2e;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.82rem}
+.ge-btn{min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--accent);background:none;color:var(--accent);font-weight:800;cursor:pointer;margin:8px 8px 8px 0}
+.ge-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:14px 0}
+.ge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+/* hand-drawn notebook panel, original TransformerPath art */
+.nb{background:#fdfaf0;color:#1d2b4f;border-radius:6px;padding:26px 26px 26px 58px;margin:20px 0;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.35);background-image:linear-gradient(#fdfaf0,#fdfaf0),repeating-linear-gradient(transparent,transparent 31px,#bcd3ee 32px);background-blend-mode:multiply}
+.nb:before{content:"";position:absolute;left:42px;top:0;bottom:0;width:2px;background:#f0a3a3}
+.nb h2,.nb h3{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#14306e;margin:.2em 0 .4em}
+.nb p,.nb li{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:1.02rem;line-height:32px;margin:0}
+.nb .eq{font-size:1.08rem;font-weight:700;text-align:center}
+.nb .ans{display:inline-block;border:2.5px solid #d43d2a;border-radius:50% 46% 52% 48%/58% 52% 48% 42%;padding:0 14px;color:#b3271a;font-weight:800;transform:rotate(-1.2deg)}
+.nb .note{color:#7a3b12}
+.nb .tag{font-size:.78rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#8a5a00}
+table.ge{width:100%;border-collapse:collapse;margin:12px 0}
+table.ge th,table.ge td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0}
+.chain .step{flex:1 1 120px;background:var(--card);border:2px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.chain .step.hot{border-color:var(--accent)}
+.chain .arrow{align-self:center;font-weight:900;color:var(--accent);font-size:1.3rem}
+.chain b{display:block}
+.flowdot{animation:flow 2.4s linear infinite}
+@keyframes flow{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
+.spin{transform-origin:center;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flowdot,.spin{animation:none}}
+@media print{header,footer,.ge-btn{display:none!important}body{background:#fff}.nb{box-shadow:none;break-inside:avoid}.ge-wrap{padding:0}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How electricity is generated — and where the transformer sits","description":"Thermal, hydro, wind and solar energy-conversion chains with worked examples, and the role of the generator step-up (GSU) transformer between generator and grid.","url":"https://transformerpath.com/learn/physics/how-electricity-is-generated/","author":{"@type":"Organization","name":"TransformerPath"},"publisher":{"@type":"Organization","name":"TransformerPath"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does the transformer sit in electricity generation?","acceptedAnswer":{"@type":"Answer","text":"Immediately after the generator. The generator step-up (GSU) transformer raises generator voltage, typically around 11 to 27 kV, to transmission voltage such as 132, 220 or 400 kV, so the same power travels at far lower current and far lower I-squared-R loss."}},{"@type":"Question","name":"Why is generator voltage not already transmission voltage?","acceptedAnswer":{"@type":"Answer","text":"Generator winding insulation, slot space and cooling limit practical machine voltage. A large generator may produce 500 MVA at about 20 kV, which is roughly 14,400 A. Stepping up to 400 kV cuts the line current to about 720 A for the same power."}},{"@type":"Question","name":"Do solar panels need a transformer?","acceptedAnswer":{"@type":"Answer","text":"Panels produce DC, so an inverter first makes AC, usually at low voltage. A step-up transformer then raises it to distribution or transmission voltage for export to the grid, and also provides galvanic isolation where the design requires it."}},{"@type":"Question","name":"What is the energy conversion chain in a thermal power station?","acceptedAnswer":{"@type":"Answer","text":"Chemical energy in fuel becomes heat in the boiler, heat becomes kinetic energy of steam, the turbine turns it into shaft rotation, the generator converts rotation into electrical energy, and the GSU transformer raises the voltage for transmission. Each step loses some energy, mostly as heat."}}]}</script>
+<script src="/consent.js" defer></script><script src="/analytics.js?v=9" defer></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="container nav"><a href="/index.html" class="logo">Transformer<span class="accent">Path</span></a>
+<nav class="tpnav" aria-label="Primary"><a href="/learn.html">Learn</a><a href="/book/">Book</a><a href="/learn/physics/">Physics</a><a href="/tools.html">Engineering</a><a href="/pricing.html">Pricing</a></nav></div></header>
+<main id="main" class="ge-wrap">
+<p class="ge-eyebrow">TransformerPath Learn · Physics Foundations</p>
+<h1>How electricity is generated — and where the transformer sits</h1>
+<p class="ge-lead">Almost every power station does the same trick: turn some other form of energy into rotation, spin a generator, and make electricity at a modest voltage. Then one transformer — the generator step-up, or GSU — raises that voltage so the power can travel. Solar is the exception that proves the rule: no rotation, but it still ends at a step-up transformer.</p>
+<p><span class="ge-free">Free · animated diagram</span> <button type="button" class="ge-btn" id="ge-pause" aria-pressed="false">Pause animation</button></p>
+
+<section aria-label="Animated energy conversion chain">
+<h2>The chain, drawn once</h2>
+<svg viewBox="0 0 860 240" role="img" aria-label="Diagram: fuel heat drives a turbine and generator, the GSU transformer steps voltage up to the transmission grid, then distribution steps it down to homes" style="width:100%;height:auto;background:var(--card);border:1px solid var(--border);border-radius:12px">
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#f5a623"/></marker></defs>
+<g font-family="inherit" font-size="14" fill="currentColor">
+<!-- boiler -->
+<rect x="20" y="70" width="110" height="110" rx="10" fill="none" stroke="#f5a623" stroke-width="3"/>
+<path d="M55 160 q10-25 20 0 q10-35 20 0" fill="none" stroke="#e2574c" stroke-width="4"/>
+<text x="75" y="205" text-anchor="middle">Boiler</text><text x="75" y="55" text-anchor="middle">chemical → heat</text>
+<!-- turbine -->
+<g class="spin" style="transform-origin:225px 125px"><circle cx="225" cy="125" r="42" fill="none" stroke="#f5a623" stroke-width="3"/><path d="M225 88 v74 M188 125 h74 M199 99 l52 52 M251 99 l-52 52" stroke="#f5a623" stroke-width="3"/></g>
+<text x="225" y="205" text-anchor="middle">Turbine</text><text x="225" y="55" text-anchor="middle">steam → rotation</text>
+<!-- generator -->
+<circle cx="360" cy="125" r="42" fill="none" stroke="#f5a623" stroke-width="3"/><text x="360" y="133" text-anchor="middle" font-size="26" font-weight="800">G</text>
+<text x="360" y="205" text-anchor="middle">Generator ~20 kV</text><text x="360" y="55" text-anchor="middle">rotation → electricity</text>
+<!-- GSU -->
+<circle cx="500" cy="108" r="30" fill="none" stroke="#e2574c" stroke-width="4"/><circle cx="500" cy="142" r="30" fill="none" stroke="#e2574c" stroke-width="4"/>
+<text x="500" y="205" text-anchor="middle" font-weight="800">GSU transformer</text><text x="500" y="55" text-anchor="middle">20 kV → 400 kV</text>
+<!-- grid -->
+<path d="M640 180 L670 70 L700 180 M652 140 h36 M660 108 h20" fill="none" stroke="#f5a623" stroke-width="3"/>
+<text x="670" y="205" text-anchor="middle">Grid 400 kV</text><text x="670" y="55" text-anchor="middle">low current, low loss</text>
+<!-- home -->
+<path d="M765 150 l35-32 35 32 v32 h-70 Z" fill="none" stroke="#f5a623" stroke-width="3"/>
+<text x="800" y="205" text-anchor="middle">Homes</text><text x="800" y="55" text-anchor="middle">stepped back down</text>
+<path class="flowdot" d="M132 125 H180 M270 125 H315 M405 125 H468 M532 125 H635 M705 150 H760" stroke="#f5a623" stroke-width="4" stroke-dasharray="10 8" fill="none" marker-end="url(#ah)"/>
+</g></svg>
+<p>Read it left to right: energy changes form four times before it is electricity, and the transformer is the bridge between “made” and “moved”. The same bridge appears in reverse at the far end, stepping voltage down for streets and homes.</p>
+</section>
+
+<section class="nb" aria-label="Thermal chain notebook">
+<p class="tag">Notebook · thermal station, 100 units of fuel</p>
+<h2>Where do the 100 units go?</h2>
+<p>Illustrative teaching values for a steam plant — real plants vary with fuel, design and load:</p>
+<p class="eq">fuel 100 → steam 90 → shaft 40 → electricity 39 → grid <span class="ans">38.8</span></p>
+<p>Boiler keeps about 90 of 100 units as steam heat. The turbine and condenser reject most of the rest — that is thermodynamics, not bad engineering. The generator converts shaft power at roughly 98–99%, and the GSU transformer passes about 99.5%.</p>
+<p class="note">Notice the pattern: the transformer is the most efficient machine in the whole chain. Its job is not to make energy, but to stop the journey wasting it.</p>
+</section>
+
+<section aria-label="Four ways to make electricity compared">
+<h2>Four sources, one ending</h2>
+<table class="ge">
+<tr><th>Source</th><th>Energy chain</th><th>Worked example (teaching values)</th><th>Transformer’s place</th></tr>
+<tr><td><strong>Thermal</strong> (coal, gas, nuclear heat)</td><td>Chemical/nuclear → heat → steam kinetic → rotation → electricity</td><td>100 fuel units → about 38.8 units exported in the notebook example above</td><td>GSU steps generator ~11–27 kV up to 132–765 kV transmission</td></tr>
+<tr><td><strong>Hydro</strong></td><td>Gravitational potential → water kinetic → rotation → electricity</td><td>P = ρgQHη = 1000 × 9.81 × 50 m³/s × 100 m × 0.90 ≈ <strong>44 MW</strong></td><td>GSU at the powerhouse, often banked single-phase units on large schemes</td></tr>
+<tr><td><strong>Wind</strong></td><td>Air kinetic → rotor rotation → electricity (via converter on most modern turbines)</td><td>P = ½ρAv³C<sub>p</sub> = ½ × 1.225 × 7,854 m² × 12³ × 0.40 ≈ <strong>3.3 MW</strong></td><td>Step-up inside tower/nacelle to ~33 kV collection, then a substation transformer to grid voltage</td></tr>
+<tr><td><strong>Solar PV</strong></td><td>Light → DC electricity directly (photovoltaic effect) → inverter AC</td><td>1,000 W/m² sunlight × 20% module efficiency = 200 W/m², so 1 MW needs about <strong>5,000 m²</strong> of modules</td><td>Inverter step-up transformer raises low-voltage AC to distribution/transmission; isolation where required</td></tr>
+</table>
+<p>Three of the four spin something. All four finish at a transformer, because electricity made at low voltage is expensive to move: line loss grows with current squared. That is the whole reason the grid is an AC, transformer-based system — see the <a href="/learn/physics/worked-problems/">worked problem on power loss over distance</a>.</p>
+</section>
+
+<section class="nb" aria-label="GSU worked example">
+<p class="tag">Notebook · the GSU in numbers</p>
+<h2>500 MVA, two voltages, twenty times less current</h2>
+<p>A large generator delivers 500 MVA at 20 kV. Line current:</p>
+<p class="eq">I = S / (√3 × V) = 500,000 kVA / (1.732 × 20 kV) ≈ <span class="ans">14,400 A</span></p>
+<p>After the GSU steps up to 400 kV, the same 500 MVA needs:</p>
+<p class="eq">I = 500,000 / (1.732 × 400) ≈ <span class="ans">720 A</span></p>
+<p class="note">Voltage ×20, current ÷20, I²R loss ÷400 for the same line resistance. The generator cannot simply be built at 400 kV — insulation and slot space forbid it — so the GSU is not an accessory. It is what makes a distant power station possible.</p>
+</section>
+
+<section aria-label="What the GSU must survive">
+<h2>Why the GSU is a special transformer</h2>
+<div class="ge-grid">
+<div class="ge-card"><strong>Full station output</strong><p>It carries everything the unit generates, continuously. If it trips, the station is stranded — so cooling, monitoring and protection are specified accordingly.</p></div>
+<div class="ge-card"><strong>High fault duty</strong><p>It sits between a generator and a strong grid, so short-circuit forces can be severe. See <a href="/learn/physics/short-circuit-forces/">short-circuit forces</a>.</p></div>
+<div class="ge-card"><strong>Back-energisation</strong><p>Stations also feed power backwards through the GSU for start-up auxiliaries, or use a separate unit auxiliary transformer. Tap range and impedance are chosen with both directions in mind.</p></div>
+<div class="ge-card"><strong>Unit connection</strong><p>Generator and GSU are often treated as one unit with no breaker between them — protection must clear faults for the pair together.</p></div>
+</div>
+</section>
+
+<section aria-label="Quick quiz">
+<h2>Quick check</h2>
+<ol>
+<li>A generator makes 200 MVA at 15 kV. Roughly what current leaves it? <em>(Answer: 200,000 / (1.732 × 15) ≈ 7,700 A.)</em></li>
+<li>Which machine in the thermal chain is usually the most efficient — boiler, turbine, generator or GSU transformer? <em>(The GSU, around 99.5%.)</em></li>
+<li>Solar panels make DC. What two devices turn that into grid-ready AC at transmission voltage? <em>(An inverter, then a step-up transformer.)</em></li>
+</ol>
+</section>
+
+<section aria-label="Keep going">
+<h2>Keep going</h2>
+<p>Next in Physics Foundations: <a href="/learn/physics/induction-faraday-lenz/">induction — Faraday and Lenz</a>, the law the generator itself runs on. Then try the <a href="/tools/transformer-calculator/">transformer calculator</a> for losses and total owning cost, browse the <a href="/learn/physics/">10 free animated lessons</a>, or see who builds these machines in the <a href="/directory.html">manufacturer directory</a>.</p>
+<p>TransformerPath is an independent directory and intelligence platform — not a factory or a buyer. Values on this page are labelled teaching examples, not plant guarantees.</p>
+</section>
+</main>
+<script>
+document.getElementById('ge-pause').addEventListener('click',function(){
+  var off=document.body.classList.toggle('ge-paused');
+  this.textContent=off?'Play animation':'Pause animation';
+  this.setAttribute('aria-pressed',off?'true':'false');
+  var s=document.getElementById('ge-pause-style');
+  if(off&&!s){s=document.createElement('style');s.id='ge-pause-style';s.textContent='.flowdot,.spin{animation:none!important}';document.head.appendChild(s);}
+  if(!off&&s){s.remove();}
+});
+</script>
+</body></html>

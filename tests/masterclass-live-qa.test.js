@@ -40,7 +40,8 @@ console.log('1. DIRECT API ACCESS / ABUSE (no entitlement):');
   console.log('\n2. INVALID / TAMPERED / EXPIRED TOKEN -> FAIL CLOSED:');
   const validTok = ent.issue('learning', 60);
   ok(ent.verify(validTok).valid === true, 'valid token verifies');
-  ok(ent.verify(validTok.slice(0, -2) + 'aa').valid === false, 'tampered signature -> invalid');
+  const tail2 = validTok.slice(-2) === 'aa' ? 'bb' : 'aa'; // never reuse the real last two characters
+  ok(ent.verify(validTok.slice(0, -2) + tail2).valid === false, 'tampered signature -> invalid');
   ok(ent.verify(validTok + 'x').valid === false, 'wrong signature -> invalid');
   ok(ent.verify(ent.issue('free', 60)).valid === false, 'unknown/unsupported plan (free) -> no token, fail closed');
   // missing expiry: craft a token without exp.

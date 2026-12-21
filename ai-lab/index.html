@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP AI Lab — Transformer Tools &amp; Experiments | TransformerPath</title>
+<meta name="description" content="TransformerPath AI Lab: tender scope classifier, inquiry drafter, cited IEC/IEEE Q&amp;A and supplier matcher — rule-based, source-dated, not certification.">
+<link rel="canonical" href="https://transformerpath.com/ai-lab/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="TP AI Lab — Transformer Tools &amp; Experiments"><meta property="og:description" content="Calculators, spec finder, DGA, bid evaluation, tenders and intel — with honest method labels."><meta property="og:url" content="https://transformerpath.com/ai-lab/"><meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/style.css?v=16"><link rel="stylesheet" href="/tp-nav.css?v=16"><link rel="stylesheet" href="/tp-feedback.css?v=16">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0d1b2e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"TP AI Lab","url":"https://transformerpath.com/ai-lab/","publisher":{"@type":"Organization","name":"TransformerPath"},"description":"Engineering calculators, spec finder, DGA interpreter, bid evaluator, tender and intel tools with honest method labels."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"TransformerPath AI Lab","url":"https://transformerpath.com/ai-lab/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"TransformerPath","url":"https://transformerpath.com/"},"featureList":["Spec finder","Tender scope and eligibility classifier","Inquiry and spec checklist drafter","IEC and IEEE diagnostics Q&A with citations","Supplier shortlist and RFQ matcher"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the TransformerPath AI Lab?","acceptedAnswer":{"@type":"Answer","text":"A set of free tools for transformer buyers and engineers: a spec finder, a tender scope classifier, an inquiry checklist drafter, a cited IEC and IEEE question answerer and a supplier matcher. They are rule-based: they apply published engineering rules and TransformerPath's sourced records, and no generative AI model writes the answers."}},{"@type":"Question","name":"Does the AI Lab send the text I type anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The tools run in your browser. With analytics consent, the site records only anonymous counts, such as which tool was used and whether an answer appeared. The notice text, ratings, countries and notes you enter are not sent."}},{"@type":"Question","name":"How does the tender classifier grade transformer scope?","acceptedAnswer":{"@type":"Answer","text":"CONFIRMED when the notice itself states transformer supply, INFERRED when only substation context and voltage point to it, and UNKNOWN otherwise. Ratings, quantities and deadlines are copied only when the notice states them; anything missing is shown as not stated."}},{"@type":"Question","name":"Can I use the inquiry checklist as a final specification?","acceptedAnswer":{"@type":"Answer","text":"No. It is a drafting aid that marks every field you did not give as TO CONFIRM. A qualified engineer should approve the final specification against the applicable IEC 60076 or IEEE C57 standards before it goes to bidders."}},{"@type":"Question","name":"Which questions can the IEC and IEEE Q&A answer?","acceptedAnswer":{"@type":"Answer","text":"Nameplates, cooling codes, vector groups and paralleling, factory and site tests, DGA, insulating oil, loading above nameplate, FRA, tap-changers, bushings, partial discharge, short-circuit impedance and withstand, sound level and losses. Each answer names its standard and links a guide; for anything else it says it has no sourced answer rather than inventing one."}},{"@type":"Question","name":"Is the AI Lab free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tools need no account, charge no fee and have no daily limit. Paid items elsewhere on TransformerPath, such as the Tenders CSV at 99 US dollars, are separate and optional."}}]}]}</script>
+<style>.lab-wrap{max-width:980px;margin:0 auto;padding:36px 20px 80px}.lab-eyebrow{color:var(--accent);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}.lab-wrap h1{color:var(--ink);font-size:2rem}.lead{color:var(--muted);line-height:1.6}.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}.lab-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}.lab-card h3{margin:.2em 0}.lab-card p{color:var(--muted);line-height:1.55}.lab-tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);border-radius:99px;padding:2px 9px}.lab-note{color:var(--muted);font-size:.88rem;line-height:1.6}.lab-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}.lab-form label{display:block;color:var(--muted);font-size:.85rem}.lab-form input,.lab-form select{width:100%;min-height:44px;margin-top:4px;padding:8px;border-radius:8px}.lab-btn{min-height:44px;padding:10px 18px;border-radius:8px;font-weight:800;cursor:pointer}.lab-module{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:18px 0}.lab-module textarea,.lab-module input[type=text]{width:100%;min-height:44px;padding:9px;border-radius:8px;margin:6px 0}.lab-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.lab-chip{min-height:44px;padding:8px 13px;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--ink);cursor:pointer;font-size:.88rem}.lab-out{white-space:pre-wrap;color:var(--muted);line-height:1.6}.lab-out a{color:var(--accent)}.lab-disclaimer{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;margin:16px 0;color:var(--muted);line-height:1.6}.lab-disclaimer strong{color:var(--ink)}.lab-disclaimer p{margin:.3em 0}.lab-card-footer{border-top:1px solid var(--border);margin-top:14px;padding-top:10px;color:var(--muted);font-size:.86rem;line-height:1.55}.lab-card-footer a{color:var(--accent)}.lab-modes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.lab-modes a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:99px;color:var(--ink);text-decoration:none;font-weight:700}.lab-modes a:focus-visible,.lab-chip:focus-visible,.lab-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.lab-example{border:1px dashed var(--border);border-radius:12px;padding:16px;margin:16px 0}.lab-example h4{margin:.2em 0;color:var(--ink)}.lab-table-wrap{overflow-x:auto}.lab-example table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}.lab-example th,.lab-example td{border:1px solid var(--border);padding:9px;text-align:left;vertical-align:top;color:var(--muted);line-height:1.5}.lab-example th{color:var(--ink)}.lab-example ul{color:var(--muted);line-height:1.6;padding-left:20px}.lab-example a{color:var(--accent)}.lab-table{width:100%;border-collapse:collapse;margin:14px 0}.lab-table th,.lab-table td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top;color:var(--muted);line-height:1.55}.lab-table th{color:var(--ink)}.lab-table a{color:var(--accent)}@media(max-width:640px){.lab-table th,.lab-table td{display:block;border-bottom:0}.lab-table tr{display:block;border-bottom:1px solid var(--border);margin-bottom:10px}#lab-faq details{border-block-start:1px solid var(--border);padding:10px 0;line-height:1.6;color:var(--muted)}#lab-faq summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}#lab-faq div{padding:4px 0 8px}</style>
+<script src="/consent.js" defer></script><script src="/analytics.js" defer></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="container nav">
+<a href="/index.html" class="logo">Transformer<span class="accent">Path</span></a>
+<nav class="tpnav" aria-label="Primary"><a href="/intel.html">Intel</a><a href="/directory.html">Directory</a><a href="/tenders.html">Tenders</a><a href="/events.html">Events</a><a href="/learn.html">Learn</a><a href="/book/">Book</a><a href="/tools.html">Engineering</a><a href="/ai-lab/" aria-current="page">AI Lab</a><a href="/rfq.html">RFQ</a></nav>
+</div></header>
+<main id="main" class="lab-wrap">
+<p class="lab-eyebrow">TransformerPath · Experiments hub</p>
+<h1>TP AI Lab</h1>
+<aside class="lab-disclaimer" role="note" aria-label="AI Lab disclaimer">
+<p><strong>AI Lab: Built on TransformerPath sourced records and established IEC/IEEE engineering practice—for research and drafting only, not product certification or official sign-off.</strong></p>
+<details><summary>Full scope note</summary>
+<p>TransformerPath AI Lab summarizes sourced industry records (with source dates and scope grades such as confirmed vs. inferred) and established engineering practice. Outputs are informational and drafting aids only—not a product certification, regulatory/test approval, or commercial brokerage advice. <a href="/methodology.html">Methodology</a> · <a href="/about.html">About &amp; editorial</a> · <a href="/rfq.html">RFQ Board</a> · <a href="/pricing.html">Pricing Plans</a></p>
+</details>
+</aside>
+<p class="lead">Tools that help you size, specify, diagnose and buy transformers — built on TransformerPath data and published engineering methods. <strong>Honest label:</strong> most tools here are deterministic calculators and rule-based interpreters, not generative AI. Where a result uses sourced data, the source and date travel with it; where a value is assumed, it is labelled assumed. Nothing here certifies a design, a factory, or a bid.</p>
+
+<nav class="lab-modes" aria-label="AI Lab modes">
+<a href="#spec-finder-title">Spec finder</a>
+<a href="#tender-classifier">Tender &amp; Market Intel</a>
+<a href="#inquiry-drafter">Inquiry &amp; Spec Builder</a>
+<a href="#diagnostic-qa">IEC / IEEE &amp; Diagnostics Q&amp;A</a>
+<a href="#shortlist-matcher">Supplier &amp; RFQ Matcher</a>
+<a href="#ai-3d-engineering">AI + 3D workflow</a>
+<a href="#scope">Worked examples</a>
+<a href="/ai-lab/prompting-rules/">10 prompting rules</a>
+</nav>
+
+<h2 id="spec-finder-title">Spec finder <span class="lab-tag">Rule-based routing</span></h2>
+<p class="lead">Describe the unit; we route you to directory search and country listings. A listing is not proof of plant capability — check plant-level MVA/kV evidence and dates on each profile, and distinguish factory evidence from group-wide maximums.</p>
+<form class="lab-form" id="spec-finder">
+<label>Rating (MVA)<input id="sf-mva" type="number" min="0" step="any" placeholder="50"></label>
+<label>Voltage (kV)<input id="sf-kv" type="number" min="0" step="any" placeholder="132"></label>
+<label>Type<select id="sf-type"><option value="">Any</option><option>power transformer</option><option>distribution transformer</option><option>cast resin</option><option>autotransformer</option><option>GSU</option></select></label>
+<label>Country<input id="sf-country" type="text" placeholder="Saudi Arabia"></label>
+<button class="lab-btn" type="submit">Find candidates</button>
+</form>
+<p class="lab-note" id="sf-out" aria-live="polite"></p>
+
+
+<div class="lab-grid"><article class="lab-card"><span class="lab-tag">Free guide · New</span><h3><a href="/ai-lab/prompting-rules/">10 rules for prompting like an engineer</a></h3><p>Spec-first prompting for RFQs, tender review, datasheet checks and DGA — copy-paste templates, “To confirm” guardrails, Confirmed / Inferred / Unknown grading. Stop AI inventing your specs.</p></article></div>
+<h2>AI Lab modules <span class="lab-tag">Rule-based · source-cited</span></h2>
+<p class="lead">Built on the sourced census — <strong><span data-stat="manufacturers">1098</span> manufacturers, <span data-stat="tenders">267</span> tenders / <span data-stat="awards">74</span> awards, <span data-stat="countries">151</span> national grids</strong> (site-stats, updated at build; not a real-time feed). Tender scope is graded <strong>CONFIRMED / INFERRED / UNKNOWN</strong>. Guardrails: never invent specs or scope — unstated MVA, units or deadlines stay “not stated”; source and date travel with every record; AI summaries, listings and standards references <strong>do not certify equipment, replace routine/type testing, or constitute formal engineering sign-off</strong>. Payment never buys ranking or evidence.</p>
+
+<section class="lab-module" id="tender-classifier"><h3>1 · Tender scope &amp; eligibility classifier <span class="lab-tag">Procurement copilot</span></h3>
+<p class="lead">Paste a tender/award notice. We extract only what it states — rating, type, deadline, scope confidence — and link to capability hubs and country context. Bulk work: <a href="/data.html#csv_tenders" data-offer-id="tenders_csv_99">Tenders CSV — $99</a>.</p>
+<div class="lab-chips" data-chips="tender"></div>
+<label for="tc-text">Tender or award notice text</label>
+<textarea id="tc-text" rows="5" placeholder="e.g. EPS tenders supply and installation of one 400 MVA, 225/15 kV generator step-up transformer. Bids due 23 Dec 2026."></textarea>
+<button class="lab-btn" id="tc-run" type="button">Classify scope</button>
+<div class="lab-out" id="tc-out" aria-live="polite"></div>
+<article class="lab-example" id="award-scope-example" aria-label="Example AI Lab response card: contract award scope review">
+<h4>Example response card — contract award scope review <span class="lab-tag">Illustrative example</span></h4>
+<p class="lab-note"><strong>AI Lab — Contract Award Scope Review</strong> (Mode: Tender &amp; Market Intel · Census context: <strong>74 awards tracked — 11 confirmed, 39 inferred, 24 unknown</strong>, as of <strong>15 Dec 2026</strong>, awards register / site-stats build 2026-12-15). The two rows below are illustrative examples of how a card is graded, not real award records; a live card shows the record&rsquo;s exact source and award dates.</p>
+<div class="lab-table-wrap"><table>
+<thead><tr><th scope="col">Award record</th><th scope="col">Reported scope &amp; value</th><th scope="col">Missing / unstated fields</th><th scope="col">Transformer scope grade</th></tr></thead>
+<tbody>
+<tr><td><strong>Substation &amp; grid interconnection award — example utility / EPC</strong> (illustrative)</td><td>Contract awarded for a high-voltage substation / interconnection package; contract value and award date as shown on the source record</td><td><strong>Transformer count, MVA rating, voltage ratio and OEM</strong> not stated in the award notice</td><td><strong>Inferred</strong> — inferred from substation/grid interconnection context; transformer supply is not explicitly confirmed in the award text.</td></tr>
+<tr><td><strong>Grid / industrial infrastructure award — example buyer</strong> (illustrative)</td><td>Infrastructure or facility contract award tracked under project/procurement records</td><td><strong>Transformer scope, MVA/kV ratings, unit count and supplier</strong> unknown or not disclosed in the public notice</td><td><strong>Unknown</strong> — insufficient transformer specification in the source record to confirm or infer transformer supply scope.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Why scope grading matters:</strong> across TransformerPath&rsquo;s 74 tracked awards (as of 15 Dec 2026), only 11 have confirmed transformer scope while 39 are inferred and 24 are unknown — treating every substation or project award as a confirmed transformer order overstates immediate OEM demand.</li>
+<li><strong>Sourced data &amp; non-certification note:</strong> summarises sourced records with exact recorded dates and scope grades (confirmed, inferred, or unknown) — verify full contract notices and follow-on sub-awards on primary sources. Not product certification or commercial brokerage advice.</li>
+<li><strong>Next steps:</strong> browse <a href="/tenders.html">Tenders &amp; awards</a> and <a href="/markets.html">Markets</a>, filter bulk procurement data via <a href="/data.html#csv_tenders">Tenders CSV — $99</a> (one-time checkout; refunds are conditional, not a blanket guarantee — a refund may be requested within 14 days subject to the <a href="/terms.html">Terms</a>), or post requirements on the free <a href="/rfq.html">RFQ Board</a>.</li>
+</ul>
+</article>
+<p class="lab-card-footer" data-disclaimer="tender">Sourced data reflects recorded dates and scope grades (confirmed, inferred, or unknown)—verify full tender terms and deadlines on the primary notice. <a href="/methodology.html">Methodology</a></p></section>
+
+<section class="lab-module" id="inquiry-drafter"><h3>2 · Inquiry &amp; spec drafter <span class="lab-tag">IEC / IEEE grounded</span></h3>
+<p class="lead">Turn a rough requirement into a structured inquiry checklist. Missing fields are flagged TO CONFIRM, never filled in for you. Drafting aid only — not a certified design.</p>
+<div class="lab-chips" data-chips="inquiry"></div>
+<form class="lab-form" id="inq-form">
+<label>Rating (MVA)<input id="inq-mva" type="number" min="0" step="any" placeholder="50"></label>
+<label>HV (kV)<input id="inq-hv" type="number" min="0" step="any" placeholder="132"></label>
+<label>LV (kV)<input id="inq-lv" type="number" min="0" step="any" placeholder="33"></label>
+<label>Cooling<select id="inq-cooling"><option value="">To confirm</option><option>ONAN</option><option>ONAF</option><option>OFAF</option><option>AN</option><option>AF</option></select></label>
+<label>Vector group<input id="inq-vector" type="text" placeholder="Dyn11"></label>
+<label>Impedance uk (%)<input id="inq-uk" type="number" min="0" step="any" placeholder="10"></label>
+<label>Tests<input id="inq-tests" type="text" placeholder="Routine + temperature-rise type test"></label>
+<label>Country<input id="inq-country" type="text" placeholder="Saudi Arabia"></label>
+<label>Delivery<input id="inq-delivery" type="text" placeholder="City, country, date"></label>
+<button class="lab-btn" type="submit">Draft checklist</button></form>
+<div class="lab-out" id="inq-out" aria-live="polite"></div>
+<p class="lab-card-footer" data-disclaimer="inquiry">Drafting checklist based on established engineering practice—confirm ratings, standard editions, and final specs with qualified engineers before procurement. <a href="/rfq.html">RFQ Board</a></p></section>
+
+<section class="lab-module" id="diagnostic-qa"><h3>3 · Diagnostic &amp; nameplate Q&amp;A <span class="lab-tag">Source-cited</span></h3>
+<p class="lead">Curated answers citing the relevant IEC/IEEE guide and its limits. No sourced answer? We say so instead of inventing one. Deeper: <a href="/pricing.html" data-offer-id="learning_199">Learning — $199 / Engineering Pro — $599</a>.</p>
+<div class="lab-chips" data-chips="qa"></div>
+<label for="qa-text">Engineering question</label>
+<input id="qa-text" type="text" placeholder="What does one DGA sample actually prove?">
+<button class="lab-btn" id="qa-run" type="button">Answer with citation</button>
+<div class="lab-out" id="qa-out" aria-live="polite"></div>
+<p class="lab-card-footer" data-disclaimer="diagnostics">Reference guidance on established practice and standards designations—not a product certification, compliance ruling, or standalone diagnostic conclusion. <a href="/pricing.html">Pricing Plans</a></p></section>
+
+<section class="lab-module" id="shortlist-matcher"><h3>4 · Supplier shortlist &amp; RFQ matcher <span class="lab-tag">Routing, not ranking</span></h3>
+<p class="lead">Match voltage class, type and country to capability hubs, country listings and the free RFQ Board. Suppliers: <a href="/verified.html" data-offer-id="verified_profile">Verified Profiles &amp; Sponsorship</a> — visibility, never ranking.</p>
+<div class="lab-chips" data-chips="match"></div>
+<form class="lab-form" id="match-form">
+<label>Rating (MVA)<input id="m-mva" type="number" min="0" step="any" placeholder="100"></label>
+<label>Voltage (kV)<input id="m-kv" type="number" min="0" step="any" placeholder="400"></label>
+<label>Type<select id="m-type"><option value="">Any</option><option value="power">Power</option><option value="distribution">Distribution</option><option value="dry-type">Dry-type</option><option value="gsu">GSU</option><option value="oltc">OLTC</option><option value="bushings">Bushings</option></select></label>
+<label>Country<input id="m-country" type="text" placeholder="Saudi Arabia"></label>
+<button class="lab-btn" type="submit">Match suppliers</button></form>
+<div class="lab-out" id="match-out" aria-live="polite"></div>
+<p class="lab-card-footer" data-disclaimer="supplier">Directory records and capability context are informational—directory listing or verification is not product certification; confirm technical fit directly with suppliers. <a href="/about.html">About &amp; editorial</a></p></section>
+
+<!-- ai-3d-engineering -->
+<section class="lab-module" id="ai-3d-engineering"><h3>5 · AI + 3D engineering workflow <span class="lab-tag">Rule-based · To confirm, never guessed</span></h3>
+<p class="lead">Turn visual geometry in the free <a href="/explorer.html">3D Explorer</a> / <a href="/power3d.html">Power Transformer 3D Explorer</a> (11 interactive 3D models in the 26-chapter course) into structured engineering checks: subsystem what-to-verify checklists, design-to-test traceability, guided prompts and an RFQ gap handoff. No generative model is called; unstated MVA/kV, impedance, rise basis or test baselines stay <strong>To confirm</strong>.</p>
+<h4>Subsystem-to-specification checklists</h4><ul>
+<li><strong>Core &amp; windings (active part)</strong> — verify: Rated power (MVA/kVA), HV/LV voltages (kV), frequency and phase count as stated — unstated values stay To confirm Traceability: <a href="/guides/factory-acceptance-tests/">Factory acceptance tests (IEC 60076-1 &amp; IEEE C57.12.90)</a> · <a href="/guides/frequency-response-analysis/">Frequency-response traces</a> · <a href="/guides/loading-above-nameplate/">Loading above nameplate (IEC 60076-7 &amp; IEEE C57.91)</a></li>
+<li><strong>Tap-changer (OLTC / off-circuit)</strong> — verify: OLTC vs off-circuit (de-energized) duty, tap range and step size — To confirm if not stated Traceability: <a href="/guides/factory-acceptance-tests/">Factory acceptance tests (IEC 60076-1 &amp; IEEE C57.12.90)</a> · <a href="/guides/site-tests-before-energization/">Site tests before energization</a></li>
+<li><strong>Bushings &amp; leads</strong> — verify: Bushing voltage class, BIL and creepage distance for the site pollution level — To confirm if not stated Traceability: <a href="/guides/site-tests-before-energization/">Site tests before energization</a> · <a href="/guides/loading-above-nameplate/">Loading above nameplate (IEC 60076-7 &amp; IEEE C57.91)</a></li>
+<li><strong>Cooling system (radiators, fans, pumps)</strong> — verify: Cooling code per rating stage (e.g. ONAN/ONAF) and the MVA available at each stage Traceability: <a href="/guides/cooling-and-temperature-rise/">Cooling and temperature rise</a> · <a href="/guides/loading-above-nameplate/">Loading above nameplate (IEC 60076-7 &amp; IEEE C57.91)</a></li>
+<li><strong>Insulating liquid &amp; solid insulation</strong> — verify: Liquid type — mineral oil vs natural/synthetic ester — and compatibility with materials and gaskets Traceability: <a href="/guides/insulating-liquid-acceptance/">Insulating liquid</a> · <a href="/guides/dissolved-gas-analysis/">Dissolved-gas results</a> · <a href="/guides/site-tests-before-energization/">Site tests before energization</a></li>
+<li><strong>Protection &amp; monitoring accessories</strong> — verify: Buchholz / sudden-pressure relay provision, alarm and trip settings — To confirm if not stated Traceability: <a href="/guides/site-tests-before-energization/">Site tests before energization</a> · <a href="/guides/dissolved-gas-analysis/">Dissolved-gas results</a></li>
+<li><strong>Tank &amp; enclosure (oil-immersed vs cast-resin)</strong> — verify: Construction type for the application — oil-immersed vs cast-resin / dry-type — and fire-safety requirements Traceability: <a href="/guides/site-tests-before-energization/">Site tests before energization</a> · <a href="/guides/cooling-and-temperature-rise/">Cooling and temperature rise</a></li>
+</ul>
+<h4>Five guided AI prompt templates</h4>
+<p class="lab-note">Fill {placeholders} only with values you have actually stated; anything unstated stays To confirm.</p><ol>
+<li><strong>1 · Subsystem what-to-verify checklist</strong><br><code>I selected the {subsystem} in the 3D explorer. Give me a tight what-to-verify checklist for specifying it: voltage/rating dependencies, IEC vs IEEE/ANSI conventions where they differ, and mark every unstated value (MVA/kVA, kV, uk %, rise basis) as "To confirm" instead of guessing.</code><br><a href="/guides/transformer-inquiry/">Write the inquiry</a> · <a href="/guides/reading-a-transformer-nameplate/">Read the nameplate</a></li>
+<li><strong>2 · Design-to-test traceability</strong><br><code>For the {subsystem}, show which factory tests (IEC 60076-1 / IEEE C57.12.90), site tests before energization, and in-service checks (DGA, insulating liquid, FRA, loading per IEC 60076-7 / IEEE C57.91) verify it, what baseline record to keep from each stage, and which missing baselines stay "To confirm".</code><br><a href="/guides/factory-acceptance-tests/">Factory acceptance tests (IEC 60076-1 &amp; IEEE C57.12.90)</a> · <a href="/guides/site-tests-before-energization/">Site tests before energization</a></li>
+<li><strong>3 · Paralleling: vector group &amp; impedance</strong><br><code>How do vector group / phase displacement, voltage ratio and tap position, and short-circuit impedance (uk %) decide whether this unit can run in parallel with an existing transformer? My stated values are: {statedValues}. Flag anything missing as "To confirm" and explain the circulating-current / load-sharing risk of each mismatch.</code><br><a href="/guides/vector-group-and-paralleling/">Vector group and paralleling</a> · <a href="/calculator.html">IEC 60076 design calculator</a></li>
+<li><strong>4 · Cooling mode &amp; temperature rise</strong><br><code>Explain how the cooling code ({coolingCode}) and rating stages relate to temperature-rise limits, and why IEC and IEEE/ANSI rise figures must not be compared without naming the basis, ambient and load cycle. Mark unstated ambient/rise values as "To confirm".</code><br><a href="/guides/cooling-and-temperature-rise/">Cooling and temperature rise</a> · <a href="/guides/loading-above-nameplate/">Loading above nameplate (IEC 60076-7 &amp; IEEE C57.91)</a></li>
+<li><strong>5 · Inquiry / RFQ gap flagging from 3D context</strong><br><code>Turn my 3D configuration into an inquiry checklist for the RFQ Board: list confirmed specs exactly as stated ({statedValues}), flag missing ratings, paralleling constraints and unstated standards/test choices as "To confirm", and do not invent MVA, kV, impedance or test values.</code><br><a href="/tools/rfq-readiness/">RFQ Readiness Checker</a> · <a href="/rfq.html">Free RFQ Board</a></li>
+</ol>
+<h4>3-stage handoff: inspect, verify, specify</h4>
+<div class="lab-table-wrap"><table class="lab-table"><thead><tr><th scope="col">Stage</th><th scope="col">Action &amp; output</th><th scope="col">Connected resources</th></tr></thead><tbody>
+<tr><th scope="row">1. Inspect &amp; isolate in 3D</th><td>Orbit, explode or toggle oil-immersed vs cast-resin, and select the sub-assembly (core &amp; windings, tap-changer, bushings, cooling, insulation, protection, tank/enclosure).<br><em>Output:</em> Selected sub-assembly + any ratings you actually stated; everything else stays To confirm.</td><td><a href="/explorer.html">Free 3D Explorer</a> · <a href="/power3d.html">Power Transformer 3D Explorer</a> · <a href="/components.html">Components &amp; materials</a></td></tr>
+<tr><th scope="row">2. Verify standards &amp; physics</th><td>Run the subsystem what-to-verify checklist and design-to-test traceability against the IEC/IEEE guides and the design calculator; resolve or explicitly carry each To-confirm item.<br><em>Output:</em> Checklist with stated values echoed verbatim, gaps flagged, and FAT/site/DGA/FRA/loading baselines named.</td><td><a href="/calculator.html">IEC 60076 design calculator</a> · <a href="/guides/">Practical guides</a> · <a href="/ai-lab/">TP AI Lab</a></td></tr>
+<tr><th scope="row">3. Specify &amp; source</th><td>Hand the verified checklist to the RFQ Readiness Checker, then post on the free RFQ Board or search manufacturers with confirmed specs only — To-confirm placeholders travel with the brief.<br><em>Output:</em> Quote-ready inquiry brief (or an honest gap list) with non-certification framing; no guessed values.</td><td><a href="/tools/rfq-readiness/">RFQ Readiness Checker</a> · <a href="/rfq.html">Free RFQ Board</a> · <a href="/manufacturers.html">Manufacturer directory</a></td></tr>
+</tbody></table></div>
+<p class="lab-note">Workflow loop: inspect &amp; isolate in 3D, verify standards &amp; physics against the <a href="/guides/">Practical Guides</a> and <a href="/calculator.html">IEC 60076 design calculator</a>, specify &amp; source via the <a href="/tools/rfq-readiness/">RFQ Readiness Checker</a> and free <a href="/rfq.html">RFQ Board</a>, then save &amp; iterate with <a href="/pricing.html">Learning — $199 (12 months) / Engineering Pro — $599</a> and <a href="/data.html">Tenders CSV — $99 / Data CSVs</a> (refund requests within 14 days under the <a href="/terms.html">Terms</a>, conditions apply — not a blanket guarantee).</p>
+<p class="lab-card-footer" data-disclaimer="ai-3d">AI + 3D guidance is an educational and specification aid based on established practice and referenced IEC/IEEE designations — not a product certification, regulatory approval, or formal/stamped engineering sign-off. Faults are never diagnosed from a single or hypothetical reading.</p></section>
+<!-- /ai-3d-engineering -->
+
+<noscript><p class="lab-note">The interactive AI Lab modules need JavaScript to run in your browser. Without it, use the sourced sections directly: <a href="/tenders.html">Tenders</a>, <a href="/guides/">IEC/IEEE guides</a>, <a href="/manufacturers.html">Manufacturers</a> and the <a href="/rfq.html">RFQ Board</a>.</p></noscript>
+
+<style>
+#scope details{border-block-start:1px solid var(--border);padding:12px 0;line-height:1.6}
+#scope summary{cursor:pointer;font-weight:700;color:var(--ink);padding:8px 0}
+#scope summary:hover,#scope a{color:var(--accent)}
+#scope h3{font-size:1.05rem;margin-bottom:0}
+#scope p{margin:8px 0 16px}
+#scope .lab-tag{white-space:normal}
+</style>
+<!-- lab-examples -->
+<section id="scope" aria-labelledby="example-title">
+<h2 id="example-title">Procurement and specification examples</h2>
+<p class="lab-note">Worked examples, not live bid alerts or generated answers. Scope grades describe transformer supply, not the reliability of a source.</p>
+<details open>
+<summary>Contract award scope review</summary>
+<p class="lab-tag">Tender &amp; Market Intel</p>
+<p><strong>74 awards</strong> in the 2026-12-15 register:
+11 confirmed · 39 inferred · 24 unknown.</p>
+<h3>Inferred · Marinus Link, Australia</h3>
+<p><a href="https://minister.dcceew.gov.au/bowen/media-releases/joint-media-release-marinus-link-reaches-financial-close-connecting-tasmanias-renewables-world">Marinus Link Stage 1</a> is a 750 MW HVDC interconnection. That is the link capacity, not a transformer rating. Converter infrastructure suggests transformer demand, but the record does not establish a transformer order or value. Checked 2026-10-23.</p>
+<h3>Unknown · Austrian Power Grid</h3>
+<p><a href="https://ted.europa.eu/en/notice/-/detail/736208-2026">TED 736208-2026</a> reports EUR 4,686,350 for civil and structural site supervision by AFRY Austria. Decision: 14 Aug 2026. Contract: 2 Sep 2026. Published: 23 Oct 2026. The service award does not identify equipment supply. Checked 2026-10-23.</p>
+<p><strong>Not established:</strong> transformer quantity, MVA, voltage ratio or OEM. Do not count project or service value as transformer sales. Check primary notices and follow-on awards before shortlisting.</p>
+<p><a href="/tenders/category/contract-awards/">Award register</a> · <a href="/tenders.html">Tenders</a> · <a href="/markets.html">Markets</a></p>
+<p><a href="/rfq.html">Free RFQ Board</a> · <a href="/data.html#csv_tenders">Tenders CSV ($99)</a> · <a href="/data.html">Data CSVs</a><br>
+<small>CSV purchase: one-time payment. <a href="/about.html">Request a refund within 14 days</a>.</small></p>
+</details>
+<details><summary>Tender scope summary</summary>
+<p class="lab-tag">Tender &amp; Market Intel · Sources accessed 16 Dec 2026</p>
+<h3>Confirmed scope · EPS, Nikola Tesla A, Serbia</h3>
+<p><a href="https://dream.kotra.or.kr/dream/cms/promisingProject/actionProjectDetail.do?pageNo=1&amp;SITE_NO=2&amp;MENU_ID=3670&amp;CONTENTS_NO=1&amp;recordCountPerPage=10&amp;pPrjIdx=2026-00785&amp;sCountry=&amp;sSearchVal=&amp;sMidCode=&amp;sSmallCode=&amp;sSearchVal=">KOTRA summary JN/3000/0892/2026</a> explicitly specifies supply and installation of one three-phase oil-immersed 400 MVA, 225/15 kV generator step-up transformer. Estimate: RSD 583,386,055 excluding VAT. Delivery within 24 months of contract effectiveness.</p>
+<p>Recorded deadline passed: 16 Dec 2026 at 12:00. Evidence is secondary: original bid documents were not reviewed.</p>
+<h3>Inferred scope · Riyadh security medical complex</h3>
+<p><a href="https://tenders.etimad.sa/Tender/OpenTenderDetailsReportForVisitor?tenderIdString=AkPWZMc7AiPcEqmBzTpTFQ==">Etimad 61/26/53/1</a> lists a 132/13.8 kV substation, source expansion and interconnection. Voltage alone does not confirm transformer supply. Quantity and MVA are unstated.</p>
+<p>Recorded bid date: 16 Jan 2027. Expected award: 15 Mar 2027, not an award result. Check original notices for extensions and current terms.</p>
+<p><a href="/tenders.html">Tenders</a> · <a href="/markets.html">Markets</a></p>
+<p><a href="/rfq.html">Free RFQ Board</a> · <a href="/data.html#csv_tenders">Tenders CSV ($99)</a> · <a href="/data.html">Data CSVs</a><br>
+<small>CSV purchase: one-time payment. <a href="/about.html">Request a refund within 14 days</a>.</small></p>
+</details>
+<details><summary>Draft transformer inquiry checklist</summary>
+<p class="lab-tag">Inquiry &amp; Spec Builder</p>
+<p><strong>Example input:</strong> three-phase power transformer, 132/13.8 kV. Verify both against the project scope. No other ratings assumed.</p>
+<ol>
+<li>Request quantity, MVA, frequency, insulation levels, tap range and <a href="/components/oltc/">OLTC</a> or off-circuit duty.</li>
+<li>Confirm vector group, phase displacement and short-circuit impedance against any parallel units.</li>
+<li>Specify site conditions, ambient limits, cooling code and temperature rise under the agreed convention.</li>
+<li>Confirm applicable editions with the responsible engineer. For liquid-immersed units consider IEC 60076-1 and applicable companion parts or IEEE C57.12.90 for testing. Check applicability of IEC 60076-7 or IEEE C57.91 for loading.</li>
+<li>List routine, type and special tests as applicable, witness points, pre-energization site tests and baseline records.</li>
+</ol>
+<p><a href="/guides/transformer-inquiry/">Write the inquiry</a> · <a href="/guides/reading-a-transformer-nameplate/">Read the nameplate</a> · <a href="/guides/factory-acceptance-tests/">Factory acceptance tests</a> · <a href="/explorer.html">3D Explorer</a> · <a href="/calculator.html">Design calculator</a> · <a href="/rfq.html">Free RFQ Board</a></p>
+</details>
+<p class="lab-note">These examples are not product certification, brokerage advice or engineering sign-off. Have qualified engineers approve final specifications.</p>
+</section>
+<!-- /lab-examples -->
+
+<h2>Cited sources &amp; next actions</h2>
+<p class="lead">Every module answer links back to its underlying TransformerPath record, guide or hub — with source/as-of dates where the record carries them, never presented as a real-time feed.</p>
+<nav class="lab-modes" aria-label="Cited sources and next actions">
+<a href="/intel.html">Daily Intel</a>
+<a href="/tenders.html">Tenders &amp; awards</a>
+<a href="/guides/">IEC / IEEE guides</a>
+<a href="/manufacturers.html">Manufacturer directory</a>
+<a href="/rfq.html">Post on the RFQ Board</a>
+<a href="/data.html#csv_tenders">Tenders CSV — $99</a>
+<a href="/pricing.html">Learning — $199 / Pro — $599</a>
+</nav>
+
+<h2>Free vs paid <span class="lab-tag">Scope &amp; safety never paywalled</span></h2>
+<p class="lead"><strong>Never paywalled:</strong> whether a tender's transformer scope is <strong>CONFIRMED, INFERRED or UNKNOWN</strong>, source dates, non-certification and safety caveats, and basic comprehension of a single record or concept. Those appear on every free response, with no account and no query cap. We gate convenience, scale and deep tooling — bulk export, the structured curriculum, engineering report tools — not the truth about a record.</p>
+<div class="lab-grid">
+<section class="lab-card"><span class="lab-tag">Free · no account</span><h3>AI Lab discovery tier</h3>
+<ul class="lead">
+<li><strong>Tender &amp; intel triage:</strong> classify a pasted notice — rating, type and deadline extracted only as stated, scope graded, unstated fields stay “not stated”.</li>
+<li><strong>IEC / IEEE Q&amp;A:</strong> cited answers on nameplate fields, cooling codes, vector groups, FAT (IEC 60076-1 / IEEE C57.12.90), site tests, DGA, insulating liquid and loading (IEC 60076-7 / IEEE C57.91), with limits and links to the guides and the <a href="/explorer.html">free 3D explorer</a>.</li>
+<li><strong>Inquiry checklist:</strong> draft from the specs you enter, gaps flagged TO CONFIRM, then post on the <a href="/rfq.html">free RFQ Board</a>.</li>
+<li><strong>Supplier matcher &amp; spec finder:</strong> routing to capability hubs, country listings and directory search — routing, not ranking.</li>
+<li><strong>CSV samples:</strong> a free 10-row sample of each data file on the <a href="/data.html">data page</a> before you buy.</li>
+</ul>
+<p class="lab-note">Fair use, honestly: AI Lab runs in your browser and there is no per-day query cap to upgrade past. Heavy multi-record triage is what the CSVs are for — filtering all <span data-stat="tenders">267</span> tender rows in a spreadsheet instead of pasting notices one by one.</p></section>
+<section class="lab-card"><span class="lab-tag">Paid · scale &amp; depth</span><h3>What payment actually buys</h3>
+<p class="lead">Bulk data you can filter offline, structured design learning, and engineering drafting tools. Payment never buys ranking, evidence, a scope upgrade, or certification — a paid profile's tender scope is graded exactly like a free one.</p>
+<p class="lab-note">Checkout clarity: the CSVs, Learning, Engineering Pro and Verified are one-time / single payments (Learning, Pro and Verified cover 12 months, no auto-renewal). Featured and Component Sponsor are subscriptions and are labelled as such below.</p></section>
+</div>
+<table class="lab-table">
+<thead><tr><th scope="col">Offer</th><th scope="col">How it pairs with AI Lab</th><th scope="col">Who it is for</th></tr></thead>
+<tbody>
+<tr><td><a href="/data.html#csv_tenders" data-offer-id="tenders_csv_99" data-offer-card="1"><strong>Tenders CSV — $99</strong></a><br>One-time checkout</td><td>Spot and scope-check tenders free above, then buy the full structured file — all <span data-stat="tenders">267</span> rows with buyer, rating, deadline, scope status and source — for filtering, deadline tracking and pipeline analysis outside the browser.</td><td>OEMs, component suppliers, EPCs, market analysts</td></tr>
+<tr><td><a href="/data.html" data-offer-id="data_csvs" data-offer-card="1"><strong>Data CSVs — Directory $149 · Awards $49 · Bundle $249</strong></a><br>One-time checkout</td><td>Pair market, country and manufacturer lookups with downloadable census, tender and award registers for internal modelling. Each file is a dated snapshot, not a live feed or subscription.</td><td>Analysts, planners, business-development teams</td></tr>
+<tr><td><a href="/pricing.html" data-offer-id="learning_199" data-offer-card="1"><strong>Learning — $199</strong></a><br>Single payment · 12 months · no auto-renewal</td><td>Pair technical Q&amp;A and inquiry drafting with the 26-chapter design course (Chapter 1 free), 11 interactive 3D component models and the live IEC 60076 design calculator.</td><td>Engineers and students learning transformer design</td></tr>
+<tr><td><a href="/pricing.html" data-offer-id="engineering_pro_599" data-offer-card="1"><strong>Engineering Pro — $599</strong></a><br>Single payment · 12 months · no auto-renewal</td><td>Everything in Learning, plus BOM &amp; active-material costing, automated PDF engineering reports, rating-plate and factory-test-report drafting, and the country design adapter. It does not raise AI Lab limits — there are none to raise — and saved designs, project workspace and side-by-side comparison are not included yet.</td><td>Practising engineers, consultants, technical teams</td></tr>
+<tr><td><a href="/verified.html" data-offer-id="verified_profile" data-offer-card="1"><strong>Verified Profiles — $499</strong></a> one-time / 12 months<br><a href="/pricing.html" data-offer-id="sponsorship" data-offer-card="1"><strong>Featured — $299/yr plus tax · Component Sponsor — $199/mo plus tax</strong></a> (subscriptions)</td><td>Keep OEM and component-supplier capability metadata accurate and visible where buyers explore suppliers or post RFQs. Verification is record-accuracy labour, not IEC/IEEE product certification, and sponsorship is labelled visibility — never ranking or evidence.</td><td>Transformer makers and component / service suppliers</td></tr>
+</tbody>
+</table>
+<p class="lab-note"><strong>Refunds are conditional, not a blanket guarantee:</strong> you may request a refund within 14 days of purchase if the learning material was not substantially accessed; delivered digital files and books may be non-refundable. Conditions apply — see <a href="/terms.html">Terms — Refunds &amp; cancellation</a> before checkout.</p>
+
+<h2>Experiments</h2>
+<div class="lab-grid">
+<section class="lab-card"><span class="lab-tag">Calculator</span><h3><a href="/calculator.html">Design calculator</a></h3><p>Distribution, power and cast-resin sizing: currents, turns, losses and efficiency from your inputs. Teaching values are labelled; verify against the applicable standard.</p></section>
+<section class="lab-card"><span class="lab-tag">Calculator · in book</span><h3><a href="/book/">Book live calculators</a></h3><p>Six calculators beside the 26-chapter design curriculum: rated current, core area, efficiency, fault level, regulation and loss capitalisation.</p></section>
+<section class="lab-card"><span class="lab-tag">Rule-based interpreter</span><h3><a href="/tools/dga/">DGA oil-test interpreter</a></h3><p>Dissolved-gas ratios interpreted by published rules. A screening aid, not a diagnosis — confirm with the lab and a qualified engineer before acting.</p></section>
+<section class="lab-card"><span class="lab-tag">Decision tool</span><h3><a href="/tools/bid-evaluator/">Quote &amp; bid evaluator</a></h3><p>Compare transformer quotes on price plus your own loss-capitalisation rates, so a cheaper unit with higher losses is priced honestly.</p></section>
+<section class="lab-card"><span class="lab-tag">Planner</span><h3><a href="/tools/order-by-date/">Order-by-date planner</a></h3><p>Work back from the date you need energisation using published lead-time ranges — ranges, not promises; factories confirm slots.</p></section>
+<section class="lab-card"><span class="lab-tag">Estimator</span><h3><a href="/tools/duty-checker/">EU core-duty estimator</a></h3><p>Estimate exposure under the EU incorporated-core safeguard rules from your own inputs; not customs or legal advice.</p></section>
+<section class="lab-card"><span class="lab-tag">Calculator</span><h3><a href="/tools/transformer-calculator/">Transformer calculator</a></h3><p>Rated current, short-circuit current and fault level from uk %, efficiency at your load, voltage drop and the yearly cost of losses. Every formula is shown on the page.</p></section>
+<section class="lab-card"><span class="lab-tag">Calculator</span><h3><a href="/tools/transformer-sizing/">Transformer sizing calculator</a></h3><p>From kW of load to the next standard kVA rating, with demand factor, growth margin, loading limit, rated currents and a check on hot-site ambient.</p></section>
+<section class="lab-card"><span class="lab-tag">Calculator</span><h3><a href="/tools/quote-equalizer/">Quote Equalizer</a></h3><p>Award-committee workflow: evaluated price with loss capitalisation, provenance and completeness warnings, sensitivity, review sign-off and audit export. Missing fields stay “not stated”.</p></section>
+<section class="lab-card"><span class="lab-tag">Evidence-graded data</span><h3><a href="/tools/tender-tracker/">Tender Scope &amp; Deadline Tracker</a></h3><p>Filter tenders/awards by scope grade, country, status and deadline; watchlist, saved views, provenance CSV.</p></section>
+<section class="lab-card"><span class="lab-tag">Evidence-graded data</span><h3><a href="/tenders.html">Tender board</a></h3><p>Open transformer tenders with buyer, country, deadline and the official notice link. Always confirm status with the issuing authority.</p></section>
+<section class="lab-card"><span class="lab-tag">Evidence-graded data</span><h3><a href="/intel.html">Daily Intel</a></h3><p>Tenders, awards and factory news, evidence-graded with sources and dates, published twice daily. Planned is labelled planned, never operating.</p></section>
+<section class="lab-card"><span class="lab-tag">Interactive</span><h3><a href="/explorer.html">3D construction explorer</a></h3><p>See how a transformer is built, part by part. Illustrative model, not a manufacturing drawing.</p></section>
+<section class="lab-card"><span class="lab-tag">Interactive</span><h3><a href="/grid-lab.html">Grid Lab</a></h3><p>Follow power from generation to load in an interactive 3D journey, with the transformer steps explained.</p></section>
+<section class="lab-card"><span class="lab-tag">Designer</span><h3><a href="/country-designer.html">Country-based designer</a></h3><p>Start a design from country practice and ratings; assumptions are shown so you can challenge them.</p></section>
+<section class="lab-card"><span class="lab-tag">Search</span><h3><a href="/search.html">Site search</a></h3><p>Search companies, tenders, intel, events and learning in one place.</p></section>
+</div>
+
+<section id="lab-faq" aria-labelledby="lab-faq-title">
+<h2 id="lab-faq-title">Questions about the AI Lab</h2>
+<details class="faq"><summary>What is the TransformerPath AI Lab?</summary><div>A set of free tools for transformer buyers and engineers: a spec finder, a tender scope classifier, an inquiry checklist drafter, a cited IEC and IEEE question answerer and a supplier matcher. They are rule-based: they apply published engineering rules and TransformerPath's sourced records, and no generative AI model writes the answers.</div></details>
+<details class="faq"><summary>Does the AI Lab send the text I type anywhere?</summary><div>No. The tools run in your browser. With analytics consent, the site records only anonymous counts, such as which tool was used and whether an answer appeared. The notice text, ratings, countries and notes you enter are not sent.</div></details>
+<details class="faq"><summary>How does the tender classifier grade transformer scope?</summary><div>CONFIRMED when the notice itself states transformer supply, INFERRED when only substation context and voltage point to it, and UNKNOWN otherwise. Ratings, quantities and deadlines are copied only when the notice states them; anything missing is shown as not stated.</div></details>
+<details class="faq"><summary>Can I use the inquiry checklist as a final specification?</summary><div>No. It is a drafting aid that marks every field you did not give as TO CONFIRM. A qualified engineer should approve the final specification against the applicable IEC 60076 or IEEE C57 standards before it goes to bidders.</div></details>
+<details class="faq"><summary>Which questions can the IEC and IEEE Q&amp;A answer?</summary><div>Nameplates, cooling codes, vector groups and paralleling, factory and site tests, DGA, insulating oil, loading above nameplate, FRA, tap-changers, bushings, partial discharge, short-circuit impedance and withstand, sound level and losses. Each answer names its standard and links a guide; for anything else it says it has no sourced answer rather than inventing one.</div></details>
+<details class="faq"><summary>Is the AI Lab free to use?</summary><div>Yes. The tools need no account, charge no fee and have no daily limit. Paid items elsewhere on TransformerPath, such as the Tenders CSV at 99 US dollars, are separate and optional.</div></details>
+</section>
+
+<h2>How we label methods</h2>
+<ul class="lead">
+<li><strong>Calculator</strong> — arithmetic from your inputs; formulas and assumed defaults are shown.</li>
+<li><strong>Rule-based interpreter</strong> — published thresholds/ratios applied mechanically; not a learned model.</li>
+<li><strong>Evidence-graded data</strong> — sourced records with dates; unknowns stay unknown.</li>
+<li><strong>Interactive</strong> — illustrative models for learning, not engineering drawings.</li>
+</ul>
+<p class="lab-note">TransformerPath is a directory and intelligence platform, not a transformer factory or buyer, and not a certification body. Payment buys visibility or verification labour, never ranking or evidence. For safety-critical or procurement decisions, verify specifications and standards with qualified professionals and primary documents. Suggest an experiment: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
+</main>
+<footer><div class="container"><p class="lab-note"><a href="/about.html">About</a> · <a href="/methodology.html">Methodology</a> · <a href="/pricing.html">Pricing</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p><nav class="tp-legal" aria-label="Policies"><a href="/contact.html">Contact</a></nav></div></footer>
+<script>
+document.getElementById('spec-finder').addEventListener('submit',function(e){e.preventDefault();
+var mva=document.getElementById('sf-mva').value.trim(),kv=document.getElementById('sf-kv').value.trim(),type=document.getElementById('sf-type').value,country=document.getElementById('sf-country').value.trim();
+var q=[mva?mva+' MVA':'',kv?kv+' kV':'',type,country].filter(Boolean).join(' ');
+var out=document.getElementById('sf-out');
+if(!q){out.textContent='Enter at least one of rating, voltage, type or country.';return;}
+var search='/search.html?q='+encodeURIComponent(q);
+var makers='/manufacturers.html'+(country?'?country='+encodeURIComponent(country):'');
+out.innerHTML='Candidates for <strong></strong>: <a href="'+search+'">search the directory</a> · <a href="'+makers+'">manufacturers'+(country?' in '+country.replace(/</g,'&lt;'):'')+'</a>. Check plant-level evidence before shortlisting.';
+out.querySelector('strong').textContent=q;});
+</script>
+
+<script src="/ai-lab/modules.js"></script>
+<script>
+(function boot(){var L=window.TPAILab;
+/* The build adds defer to external scripts, so modules.js can arrive after this
+   inline block. Wait for it (deferred scripts run before DOMContentLoaded)
+   instead of giving up, which left every tool on the page silent. */
+if(!L){if(document.readyState==='loading'&&!boot.waiting){boot.waiting=1;document.addEventListener('DOMContentLoaded',boot);}return;}
+/* Analytics: controlled dimensions only — mode, prompt id, booleans, counts,
+   scope grade. Query text, ratings entered, country and free-text notes
+   never leave the browser. analytics.js consent/host gates apply. */
+function track(name,props){try{if(window.TP_EVENT)window.TP_EVENT(name,props||{});}catch(e){}}
+var MODES={tender:'tender_intel',inquiry:'inquiry_builder',qa:'iec_ieee_qa',match:'supplier_matcher',spec:'spec_finder'};
+var modeSeen={};
+function modeSelected(kind){if(modeSeen[kind])return;modeSeen[kind]=1;track('ai_lab_mode_selected',{mode:MODES[kind]});}
+function slug(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,60);}
+function feedbackRow(kind,out){var row=document.createElement('div');row.className='lab-chips';row.setAttribute('aria-label','Was this useful?');
+[['helpful','Helpful'],['needs_fix','Needs fix'],['scope_issue','Scope issue'],['missing_data','Missing data']].forEach(function(f){
+var b=document.createElement('button');b.type='button';b.className='lab-chip';b.textContent=f[1];
+b.addEventListener('click',function(){track('ai_lab_feedback_submitted',{mode:MODES[kind],rating:f[0]});row.textContent='Thanks — feedback recorded.';});
+row.appendChild(b);});out.appendChild(row);}
+function rendered(kind,out,links,scope){track('ai_lab_response_rendered',{mode:MODES[kind],citations_count:(links||[]).length,has_scope_tag:!!scope,scope_grade:scope?String(scope).toLowerCase():'unknown',latency_ms:Math.max(0,Math.round(performance.now()-(out._t0||performance.now())))});feedbackRow(kind,out);}
+function render(el,lines,links){el.textContent='';lines.forEach(function(t){var d=document.createElement('div');d.textContent=t;el.appendChild(d);});
+(links||[]).forEach(function(l,i){if(i)el.appendChild(document.createTextNode(' · '));var a=document.createElement('a');a.href=l.href;a.textContent=l.label;el.appendChild(a);});}
+var PROMPTS={
+tender:[['Classify a GSU tender','EPS tenders supply and installation of one 400 MVA, 225/15 kV generator step-up transformer for Nikola Tesla A. Bids due 23 Dec 2026.'],
+['Substation notice — scope?','Tender for construction of a 132/33 kV substation including civil works and switchgear. Closing date 2027-01-15.'],
+['Award with no rating stated','Contract award announced for transformer supply to the national utility. Value and rating were not disclosed.']],
+inquiry:[['50 MVA 132/33 kV inquiry',{mva:50,hv:132,lv:33,cooling:'ONAF',vector:'Dyn11'}],
+['Dry-type inquiry, gaps flagged',{mva:1.6,hv:11,lv:0.4,cooling:'AN'}],
+['GSU inquiry starter',{mva:400,hv:225,lv:15,tests:'Routine tests per IEC 60076-1'}]],
+qa:[['What does one DGA sample prove?','What does one DGA dissolved gas sample actually prove?'],
+['ONAN vs ONAF rating?','How do ONAN and ONAF cooling codes change the rating?'],
+['FAT vs type test?','What is the difference between factory acceptance routine tests and type tests?']],
+match:[['400 kV power, Saudi Arabia',{mva:100,kv:400,type:'power',country:'Saudi Arabia'}],
+['765 kV-class makers',{kv:765,type:'power'}],
+['OLTC suppliers for an RFQ',{type:'oltc'}]]};
+document.querySelectorAll('[data-chips]').forEach(function(box){var kind=box.getAttribute('data-chips');
+PROMPTS[kind].forEach(function(p){var b=document.createElement('button');b.type='button';b.className='lab-chip';b.textContent=p[0];
+b.addEventListener('click',function(){modeSelected(kind);track('ai_lab_starter_prompt_clicked',{mode:MODES[kind],prompt_id:slug(p[0])});run(kind,p[1]);});box.appendChild(b);});});
+function run(kind,val){
+if(kind==='tender'){document.getElementById('tc-text').value=val;classify();}
+if(kind==='qa'){document.getElementById('qa-text').value=val;answer();}
+if(kind==='inquiry'){set('inq-mva',val.mva);set('inq-hv',val.hv);set('inq-lv',val.lv);set('inq-cooling',val.cooling);set('inq-vector',val.vector);set('inq-tests',val.tests);set('inq-country',val.country);draft();}
+if(kind==='match'){set('m-mva',val.mva);set('m-kv',val.kv);set('m-type',val.type);set('m-country',val.country);match();}}
+function set(id,v){document.getElementById(id).value=(v===undefined?'':v);}
+function val(id){return document.getElementById(id).value.trim();}
+function classify(){modeSelected('tender');var out=document.getElementById('tc-out');out._t0=performance.now();track('ai_lab_query_submitted',{mode:MODES.tender,has_rating_inputs:/\d/.test(val('tc-text'))});var r=L.classifyTender(val('tc-text'));
+if(!r.ok){render(out,[r.error]);return;}
+render(out,['Scope: '+r.scope+' — '+r.scopeWhy,'Rating: '+([].concat(r.ratings.mva,r.ratings.kva).join(', ')||'not stated')+' · Voltage: '+([].concat(r.ratings.ratio,r.ratings.kv).join(', ')||'not stated')+' · Type: '+(r.types.join(', ')||'not stated')+' · Deadline: '+r.deadline].concat(r.eligibility).concat([r.guardrail]),r.links);rendered('tender',out,r.links,r.scope);}
+function draft(){modeSelected('inquiry');var out=document.getElementById('inq-out');out._t0=performance.now();track('ai_lab_query_submitted',{mode:MODES.inquiry,has_rating_inputs:!!(val('inq-mva')||val('inq-hv')||val('inq-lv'))});var r=L.draftInquiry({mva:val('inq-mva'),hv:val('inq-hv'),lv:val('inq-lv'),cooling:val('inq-cooling'),vector:val('inq-vector'),impedance:val('inq-uk'),tests:val('inq-tests'),country:val('inq-country'),delivery:val('inq-delivery')});
+render(out,[r.text],r.links);copyButton(out,r.text);rendered('inquiry',out,r.links);}
+function copyButton(out,text){var nav=window.navigator;if(!nav||!nav.clipboard)return;var row=document.createElement('div');row.className='lab-chips';var b=document.createElement('button');b.type='button';b.className='lab-chip';b.textContent='Copy checklist';
+b.addEventListener('click',function(){nav.clipboard.writeText(text).then(function(){b.textContent='Copied';},function(){b.textContent='Select the text to copy';});});row.appendChild(b);out.appendChild(row);}
+function answer(){modeSelected('qa');var out=document.getElementById('qa-out');out._t0=performance.now();track('ai_lab_query_submitted',{mode:MODES.qa,has_rating_inputs:false});var r=L.answerQuestion(val('qa-text'));
+if(!r.ok){render(out,[r.error]);return;}
+render(out,[r.answer].concat(r.citation?['Citation: '+r.citation]:[]).concat(r.guardrail?[r.guardrail]:[]),r.links);rendered('qa',out,r.links);}
+function match(){modeSelected('match');var out=document.getElementById('match-out');out._t0=performance.now();track('ai_lab_query_submitted',{mode:MODES.match,has_rating_inputs:!!(val('m-mva')||val('m-kv'))});var r=L.matchSuppliers({mva:val('m-mva'),kv:val('m-kv'),type:val('m-type'),country:val('m-country')});
+render(out,[r.note],r.links);rendered('match',out,r.links);}
+document.querySelectorAll('.lab-out').forEach(function(out){out.addEventListener('click',function(e){
+var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var href=a.getAttribute('href')||'';
+var cta=/data\.html/.test(href)?'tenders_csv':/pricing\.html/.test(href)?'learning_199':/rfq\.html/.test(href)?'rfq_board':/explorer\.html/.test(href)?'3d_explorer':/calculator\.html/.test(href)?'design_calculator':/verified\.html/.test(href)?'verified_profile':'';
+if(cta)track('ai_lab_cta_clicked',{cta_target:cta});
+else track('ai_lab_source_clicked',{destination_type:/guides\//.test(href)?'guide':/markets\//.test(href)?'market':/manufacturers/.test(href)?'directory':/tenders/.test(href)?'tender':'record'});});});
+document.getElementById('tc-run').addEventListener('click',classify);
+document.getElementById('qa-run').addEventListener('click',answer);
+document.getElementById('inq-form').addEventListener('submit',function(e){e.preventDefault();draft();});
+document.getElementById('match-form').addEventListener('submit',function(e){e.preventDefault();match();});
+})();
+</script>
+</body></html>

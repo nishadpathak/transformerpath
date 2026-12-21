@@ -31,7 +31,7 @@ census.forEach(function (group) {
   });
 });
 check('Sihui and Savio are tagged as instrument transformers', sihui === 'IT' && savio.split(',').indexOf('IT') !== -1, sihui + '/' + savio);
-check('Refortrafo is no longer in the manufacturer census', refor === false);
+check('Refortrafo has a manufacturer profile', refor === true);
 
 const labs = JSON.parse(fs.readFileSync(path.join(root, 'data/laboratories.json'), 'utf8')).laboratories;
 const nemko = labs.find(function (row) { return row.id === 'lab:nemko'; });
@@ -44,10 +44,10 @@ check('Powerstar does not publish the medium voltage or export claim', power.ind
 const core = fs.readFileSync(path.join(root, 'services/core-energy-electromechanical-works/index.html'), 'utf8');
 check('Core Energy is repair and service without medium ratings or UAE', core.indexOf('repair') !== -1 && core.indexOf('250 MVA') === -1 && core.indexOf('400 kV') === -1 && !/\b(Dubai|UAE|United Arab Emirates)\b/.test(core));
 const reforPage = fs.readFileSync(path.join(root, 'services/refortrafo/index.html'), 'utf8');
-check('Refortrafo is described as repair, not manufacture', /repair and reform service/.test(reforPage) && reforPage.indexOf('Manufacturer of') === -1);
+check('Refortrafo service page is not titled as a manufacturer', reforPage.indexOf('Manufacturer of') === -1 && reforPage.indexOf('Unclaimed service listing') !== -1);
 
 const toml = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
-check('old accessory and manufacturer URLs redirect', toml.indexOf('from = "/accessories/powerstar-electricals-limited/"') !== -1 && toml.indexOf('from = "/manufacturers/refortrafo/"') !== -1 && toml.indexOf('to = "/services/core-energy-electromechanical-works/"') !== -1);
+check('old accessory URLs redirect', toml.indexOf('from = "/accessories/powerstar-electricals-limited/"') !== -1 && toml.indexOf('to = "/services/core-energy-electromechanical-works/"') !== -1 && toml.indexOf('from = "/manufacturers/refortrafo/"') === -1);
 const parents = JSON.parse(fs.readFileSync(path.join(root, 'data/company-parents.json'), 'utf8'));
 check('SGB-SMIT Czech cross-links to the group profile', parents.links.some(function (link) {
   return link.child_slug === 'sgb-smit-czech' && link.parent_slug === 'sgb-smit-group' && link.source_url === 'https://www.sgbczechtrafo.cz';

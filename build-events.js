@@ -22,6 +22,7 @@ const tpAff = require('./lib/travelpayouts');
 const paidListings = require('./lib/paid-listings');
 const schema = require('./lib/seo-schema');
 const eventSeo = require('./lib/event-seo');
+const eventAeo = require('./lib/event-aeo');
 const stepLocale = require('./lib/step-locale');
 const { applyEventVisitorSpotlight } = require('./lib/event-visitor-spotlight');
 const enlit = require('./lib/event-enlit-registration');
@@ -57,6 +58,7 @@ function travelBlock(ev) {
   const online = ev.type === 'webinar' || /online/i.test(ev.city || '') || /online/i.test(ev.venue || '');
   return tpAff.eventWidgets({
     slug: ev.id,
+    name: ev.name || ev.n,
     city: ev.city,
     country: ev.country,
     checkIn: ev.start,
@@ -65,6 +67,28 @@ function travelBlock(ev) {
     confirmed: allowsCalendar(ev),
     online: online,
     past: isPast(ev),
+    prefix: '../../',
+    disclosureHref: '../../affiliate-disclosure.html',
+  });
+}
+
+/* The series hub's travel box for its next confirmed edition. Same
+ * eligibility as travelBlock (confirmed, in person, not past, known airport);
+ * links to that edition page's full planner. */
+function hubTravelBlock(ev) {
+  const online = ev.type === 'webinar' || /online/i.test(ev.city || '') || /online/i.test(ev.venue || '');
+  return tpAff.hubTravel({
+    slug: ev.id,
+    name: ev.name || ev.n,
+    city: ev.city,
+    country: ev.country,
+    checkIn: ev.start,
+    checkOut: ev.end,
+    today: TODAY,
+    confirmed: allowsCalendar(ev),
+    online: online,
+    past: isPast(ev),
+    pageHref: '../' + ev.id + '/',
     prefix: '../../',
     disclosureHref: '../../affiliate-disclosure.html',
   });
@@ -101,6 +125,19 @@ function publishedHref(href) {
   if (fs.existsSync(rel + '/index.html') || fs.existsSync(rel + '.html') || fs.existsSync(rel)) return raw;
   return '';
 }
+/* Country market hub for an edition, only when that hub page exists. */
+function marketFor(ev) {
+  const slugs = Array.isArray(ev && ev.markets) ? ev.markets : [];
+  for (let i = 0; i < slugs.length; i++) {
+    const slug = String(slugs[i] || '');
+    if (/^[a-z0-9-]+$/.test(slug) && fs.existsSync('markets/' + slug + '/index.html')) {
+      const label = slug === 'usa' ? 'USA' : slug === 'uae' ? 'UAE'
+        : slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      return { marketHref: '/markets/' + slug + '/', marketName: label };
+    }
+  }
+  return {};
+}
 function directorySection(ev) {
   const block = EVENT_DIRECTORY[ev.id];
   if (!block || !block.entries || !block.entries.length) return '';
@@ -130,6 +167,155 @@ function exhibitorHtml(ev) {
 function programmeHtml(ev) {
   if (!ev.programme || !ev.programme.length) return '<p>' + esc(nullText()) + '</p>';
   return '<ul>' + ev.programme.map((p) => '<li>' + esc(p.title) + ' <span style="color:var(--muted)">(' + esc(p.kind) + ')</span></li>').join('') + '</ul>';
+}
+/* Speakers: organiser-published names only (data/events.json speakers[]).
+   Each row carries its source; checked-but-unpublished editions say so
+   plainly instead of borrowing a previous edition's line-up. Brief speaker
+   profiles aggregate speaking appearances only — not expert profiles. */
+function speakerSlug(name) {
+  return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+function linkedinHref(url) {
+  const u = String(url || '').trim();
+  return /^https:\/\/([a-z]{2}\.|www\.)?linkedin\.com\/in\/[A-Za-z0-9_%-]+\/?$/.test(u) ? u : '';
+}
+function speakersSection(ev) {
+  const rows = Array.isArray(ev.speakers) ? ev.speakers.filter((s) => s && s.name) : [];
+  const checked = ev.speakers_checked_at || '';
+  if (!rows.length && !checked) return '';
+  const heading = '<h2>Who is speaking at ' + esc(ev.name) + '?</h2>';
+  if (!rows.length) {
+    return heading + '<p>' + esc(ev.speakers_note ||
+      ('Speakers are to be announced by the organiser' +
+      (checked ? ' (checked ' + (fmtDay(checked) || checked) + ')' : '') + '.')) + '</p>';
+  }
+  const when = [fmtDay(ev.start), ev.city, ev.country].filter(Boolean).join(', ');
+  const lead = '<p>' + esc(ev.name) + (when ? ' (' + esc(when) + ')' : '') +
+    ' has ' + rows.length + ' organiser-published speaker' + (rows.length === 1 ? '' : 's') +
+    ' listed on TransformerPath, with role, company and session topic as published by the organiser' +
+    (checked ? ' and checked ' + esc(fmtDay(checked) || checked) : '') +
+    '. Each name links to a brief speaker profile aggregating their TransformerPath event appearances; ' +
+    'listing is informational and implies no endorsement or certification.</p>';
+  const items = rows.map((s) => {
+    const slug = speakerSlug(s.name);
+    const name = '<a href="../../speakers/' + esc(slug) + '/">' + esc(s.name) + '</a>';
+    const company = s.company_slug
+      ? '<a href="../../manufacturers/' + esc(s.company_slug) + '/">' + esc(s.company) + '</a>'
+      : esc(s.company || '—');
+    const li = linkedinHref(s.linkedin_url)
+      ? ' <a href="' + esc(linkedinHref(s.linkedin_url)) + '" rel="noopener">LinkedIn</a>' : '';
+    const source = httpHref(s.source_url)
+      ? ' <a href="' + esc(httpHref(s.source_url)) + '" rel="noopener">source</a>' : '';
+    return '<tr><td>' + name + li + '</td><td>' + esc(s.role || '—') + '</td><td>' + company +
+      '</td><td>' + esc(s.talk || '—') + source + '</td></tr>';
+  }).join('');
+  return heading + lead +
+    '<table><thead><tr><th>Speaker</th><th>Role</th><th>Company</th><th>Session / topic</th></tr></thead>' +
+    '<tbody>' + items + '</tbody></table>' +
+    (ev.speakers_note ? '<p>' + esc(ev.speakers_note) + '</p>' : '');
+}
+const SPEAKER_GUIDES = [
+  [/oltc|tap.changer|maintenance|monitoring|diagnostic|asset|condition/i, '/guides/site-tests-before-energization/', 'Site tests before energization guide'],
+  [/dga|dissolved|gas|oil|fluid|ester|insulat/i, '/guides/dissolved-gas-analysis/', 'Dissolved-gas analysis guide'],
+  [/specification|design review|procurement|factory acceptance|fat/i, '/guides/factory-acceptance-tests/', 'Factory acceptance tests guide'],
+  [/cooling|temperature|loading|nameplate/i, '/guides/cooling-and-temperature-rise/', 'Cooling and temperature rise guide'],
+  [/grid|interconnection|transmission|distribution/i, '/guides/us-eu-grid-equipment/', 'US/EU grid equipment guide']
+];
+function speakerProfilePages() {
+  const bySlug = {};
+  ALL.forEach((ev) => {
+    (Array.isArray(ev.speakers) ? ev.speakers : []).forEach((s) => {
+      if (!s || !s.name) return;
+      const slug = speakerSlug(s.name);
+      const rec = bySlug[slug] || (bySlug[slug] = { slug: slug, name: s.name, appearances: [] });
+      rec.appearances.push({ ev: ev, s: s });
+    });
+  });
+  const slugs = Object.keys(bySlug).sort();
+  slugs.forEach((slug) => {
+    const rec = bySlug[slug];
+    const first = rec.appearances[0].s;
+    const url = 'https://transformerpath.com/speakers/' + slug + '/';
+    const roleLine = [first.role, first.company].filter(Boolean).join(', ');
+    const talks = rec.appearances.map((a) => a.s.talk).filter(Boolean);
+    const lead = '<p><strong>' + esc(rec.name) + '</strong>' + (roleLine ? ' (' + esc(roleLine) + ')' : '') +
+      ' is listed by event organisers as a speaker at ' +
+      rec.appearances.map((a) => esc(a.ev.name)).join('; ') +
+      (talks.length ? ', speaking on ' + esc(talks[0]) : '') +
+      '. This brief profile aggregates organiser-published speaking appearances on TransformerPath only; ' +
+      'it is not an endorsement, certification or verified expert profile.</p>';
+    const apps = rec.appearances.map((a) => {
+      const li = linkedinHref(a.s.linkedin_url)
+        ? ' · <a href="' + esc(linkedinHref(a.s.linkedin_url)) + '" rel="noopener">LinkedIn profile</a>' : '';
+      const source = httpHref(a.s.source_url)
+        ? ' · <a href="' + esc(httpHref(a.s.source_url)) + '" rel="noopener">Organiser source</a>' : '';
+      return '<li><a href="../../events/' + esc(a.ev.id) + '/">' + esc(a.ev.name) + '</a>' +
+        (a.ev.start ? ' (' + esc(fmtDay(a.ev.start) || a.ev.start) + ')' : '') +
+        (a.s.talk ? ' — ' + esc(a.s.talk) : '') + li + source + '</li>';
+    }).join('');
+    const topicText = rec.appearances.map((a) => (a.s.talk || '') + ' ' + a.ev.name).join(' ');
+    const guide = SPEAKER_GUIDES.find((g) => g[0].test(topicText));
+    const eco = '<h2>Connected on TransformerPath</h2><ul>' +
+      (first.company_slug ? '<li><a href="../../manufacturers/' + esc(first.company_slug) + '/">' + esc(first.company) + ' directory listing</a></li>' : '') +
+      (guide ? '<li><a href="../..' + guide[1] + '">' + esc(guide[2]) + '</a></li>' : '') +
+      '<li><a href="../../tools/transformer-calculator/">Transformer power loss calculator</a></li>' +
+      '<li><a href="../../rfq.html">RFQ board</a> · <a href="../../events.html">Transformer industry events</a> · ' +
+      '<a href="../../ecosystem.html">TransformerPath ecosystem</a> · <a href="../../students.html">Students hub</a></li>' +
+      (first.company ? '<li>For ' + esc(first.company) + ': <a href="../../claim-listing/">claim the free company listing</a> · ' +
+        '<a href="../../marketing-partner.html">Marketing Partner pilot</a></li>' : '') +
+      '</ul>';
+    const checked = rec.appearances.map((a) => a.ev.speakers_checked_at).filter(Boolean).sort().pop() || '';
+    const body = '<nav style="font-size:.8rem"><a href="../../">Home</a> › <a href="../../events.html">Events</a> › ' +
+      '<a href="../">Speakers</a> › ' + esc(rec.name) + '</nav>' +
+      '<h1>' + esc(rec.name) + ' — event speaker profile</h1>' + lead +
+      '<h2>What will ' + esc(rec.name) + ' speak about?</h2><ul>' + apps + '</ul>' + eco +
+      '<p>Source: organiser-published speaker listings' + (checked ? ', checked ' + esc(fmtDay(checked) || checked) : '') +
+      '. Corrections or removal: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>';
+    const person = { '@type': 'Person', '@id': url + '#person', name: rec.name };
+    if (first.role) person.jobTitle = first.role;
+    if (first.company) person.affiliation = { '@type': 'Organization', name: first.company };
+    const liUrl = rec.appearances.map((a) => linkedinHref(a.s.linkedin_url)).filter(Boolean)[0];
+    if (liUrl) person.sameAs = [liUrl];
+    const ld = '<script type="application/ld+json">' + JSON.stringify(schema.graph([
+      schema.breadcrumbNode(url, [
+        { name: 'Home', item: 'https://transformerpath.com/' },
+        { name: 'Events', item: 'https://transformerpath.com/events.html' },
+        { name: 'Speakers', item: 'https://transformerpath.com/speakers/' },
+        { name: rec.name, item: url }
+      ]), person])) + '</script>';
+    writePage('speakers/' + slug + '/index.html', shell(
+      rec.name + ' — event speaker profile | TransformerPath',
+      rec.name + (roleLine ? ' (' + roleLine + ')' : '') + ' speaking at ' +
+        rec.appearances.map((a) => a.ev.name).join('; ') + '. Organiser-published appearances on TransformerPath.',
+      url, body, ld, '', { role: 'speaker' }));
+  });
+  const indexUrl = 'https://transformerpath.com/speakers/';
+  const indexBody = '<nav style="font-size:.8rem"><a href="../">Home</a> › <a href="../events.html">Events</a> › Speakers</nav>' +
+    '<h1>Transformer industry event speakers</h1>' +
+    '<p>Brief profiles for ' + slugs.length + ' speakers published by organisers of transformer and power-industry events listed on TransformerPath, ' +
+    'each aggregating that person\'s speaking appearances, session topics and organiser sources. Listing implies no endorsement or certification.</p><ul>' +
+    slugs.map((slug) => {
+      const rec = bySlug[slug];
+      const f = rec.appearances[0].s;
+      return '<li><a href="' + esc(slug) + '/">' + esc(rec.name) + '</a>' +
+        ([f.role, f.company].filter(Boolean).length ? ' — ' + esc([f.role, f.company].filter(Boolean).join(', ')) : '') +
+        ' · ' + rec.appearances.map((a) => esc(a.ev.name)).join('; ') + '</li>';
+    }).join('') + '</ul>' +
+    '<p>Part of the <a href="../ecosystem.html">TransformerPath ecosystem</a>. Corrections or removal: ' +
+    '<a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>';
+  const indexLd = '<script type="application/ld+json">' + JSON.stringify(schema.graph([
+    schema.breadcrumbNode(indexUrl, [
+      { name: 'Home', item: 'https://transformerpath.com/' },
+      { name: 'Events', item: 'https://transformerpath.com/events.html' },
+      { name: 'Speakers', item: indexUrl }
+    ])])) + '</script>';
+  /* Shell asset paths assume depth 2; the index sits at depth 1. */
+  const indexHtml = shell('Transformer industry event speakers | TransformerPath',
+    'Brief profiles for organiser-published speakers at transformer and power-industry events, with session topics and sources.',
+    indexUrl, indexBody, indexLd, '', { role: 'speakers' }).split('../../').join('/').replace(/((?:href|src)=")\.\.\//g, '$1/');
+  writePage('speakers/index.html', indexHtml);
+  return slugs.length;
 }
 function deadlineLabel(kind) {
   if (kind === 'call_for_papers') return 'Call for papers';
@@ -258,10 +444,13 @@ function statsHtml(ev) {
 }
 
 function ldScript(pageUrl, crumbs, input) {
+  /* An edition with no firm date or place is a WebPage, not an Event. The SEO
+     pass writes that WebPage into its own graph, so it is left out here to
+     avoid a second copy on the page. */
+  const node = schema.eventNode(pageUrl, input);
   const graph = schema.graph([
-    schema.breadcrumbNode(pageUrl, crumbs),
-    schema.eventNode(pageUrl, input)
-  ]);
+    schema.breadcrumbNode(pageUrl, crumbs)
+  ].concat(node && node['@type'] !== 'WebPage' ? [node] : []));
   return '<script type="application/ld+json">' + JSON.stringify(graph) + '</script>';
 }
 
@@ -293,6 +482,7 @@ function shell(title, desc, canonical, body, ld, eventId, flags) {
     '<link rel="canonical" href="' + canonical + '">' + (flags.alternates || '') +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath">' +
     '<meta property="og:title" content="' + esc(title) + '"><meta property="og:url" content="' + canonical + '">' +
+    (flags.ogDescription ? '<meta property="og:description" content="' + esc(flags.ogDescription) + '">' : '') +
     '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="' + robots + '">' +
     '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="stylesheet" href="../../tp-nav.css?v=' + CSSV + '">' +
     '<link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
@@ -324,25 +514,21 @@ Object.keys(groups).forEach((slug) => {
   const h1 = seriesName;
   const cta = feature.text;
   const hubUrl = 'https://transformerpath.com/events/' + slug + '/';
-  const blurb = eventSeo.hubBlurb(seriesName, list);
+  const blurb = eventAeo.seriesMetaDescription(seriesName, list);
   const onlineSeries = list.length > 0 && list.every(function (ev) { return schema.isOnlineEvent(ev); });
   const hubEvent = onlineSeries ? eventSeo.editionInput(list[0]) : eventSeo.hubInput(seriesName, blurb);
   if (onlineSeries) {
     hubEvent.name = seriesName;
     hubEvent.omitDates = true;
+    hubEvent.seriesHub = true;
+    hubEvent.description = blurb;
   }
-  const editionLinks = '<h2>Editions</h2><ul>' + list.map((ev) => {
-    const place = [ev.city, ev.country].filter(Boolean).join(', ');
-    const summaries = (ev.intel_links || []).map((id) => ' · <a href="../' + esc(id) + '/summary/">post-event summary</a>').join('');
-    return '<li><a href="../' + esc(ev.id) + '/">' + esc(ev.name) + '</a> — ' + esc(dateLine(ev)) +
-      (place ? ', ' + esc(place) : '') + summaries + '</li>';
-  }).join('') + '</ul>';
-  const lead = 'Recorded editions of ' + seriesName + '. This series page lists every edition. Each year has its own page. Dates and venues on this hub are the values stored for that edition.';
   const featured = nxt ? visitorGuideBlock(nxt) : '';
-  const body = '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../events.html">Events</a> › ' + esc(seriesName) + '</nav>' +
+  const hubTrip = nxt && nxt.id !== slug ? hubTravelBlock(nxt) : '';
+  const body = '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../">Home</a> › <a href="../../events.html">Events</a> › ' + esc(seriesName) + '</nav>' +
     '<h1>' + esc(h1) + '</h1>' +
-    '<p class="lead">' + esc(lead) + '</p>' +
-    editionLinks +
+    eventAeo.seriesBlock(seriesName, list, TODAY, nxt ? marketFor(nxt) : {}) +
+    hubTrip +
     featured +
     '<p id="series-cta" data-hub-asof="' + esc(TODAY) + '"><b>' + esc(cta) + '</b></p>';
   const hubCrumbs = [
@@ -371,10 +557,13 @@ Object.keys(groups).forEach((slug) => {
       : '';
     const edUrl = 'https://transformerpath.com/events/' + ev.id + '/';
     const stepGuide = ev.id === stepLocale.ID && !eventSeo.shouldNoindexEdition(ev, TODAY);
-    const edBody = '<nav style="font-size:.8rem"><a href="../../events.html">Events</a> › <a href="../' + esc(slug) + '/">' + esc(seriesName) + '</a> › ' + esc(ev.name) + '</nav>' +
+    const edBody = '<nav style="font-size:.8rem"><a href="../../">Home</a> › <a href="../../events.html">Events</a> › <a href="../' + esc(slug) + '/">' + esc(seriesName) + '</a> › ' + esc(ev.name) + '</nav>' +
       '<h1>' + esc(ev.name) + '</h1>' + (stepGuide ? stepLocale.handoffLink('en') : '') +
       '<p>' + (badge || '') + '</p>' +
-      '<p class="lead">' + esc(dateLine(ev)) + '</p>' +
+      '<h2>' + esc(eventAeo.editionHeading(ev, TODAY)) + '</h2>' +
+      eventAeo.editionLead(ev, TODAY) +
+      eventAeo.confirmedVsPending(ev, TODAY) +
+      (ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-promo').editionPromo(TODAY) : '') +
       deadlineCallout(ev) + visitorCtaHtml(ev) + epFloor.editionBlock(ev.id) + enlit.registration(ev, TODAY, 'edition') +
       '<p>This page is the ' + esc(ev.name) + ' edition. <a href="../' + esc(slug) + '/">All ' + esc(seriesName) + ' editions</a> are listed on the series hub.</p>' +
       '<div class="evmeta"><span><b>Venue</b> ' + esc(ev.venue || nullText()) + '</span>' +
@@ -392,12 +581,16 @@ Object.keys(groups).forEach((slug) => {
       (ev.relevance_reason ? '<p>' + esc(ev.relevance_reason) + '</p>' : '') +
       sectionHtml(ev, 'Deadlines', deadlineHtml(ev), !(ev.deadlines && ev.deadlines.length)) +
       sectionHtml(ev, 'Programme', programmeHtml(ev), !(ev.programme && ev.programme.length)) +
+      speakersSection(ev) +
       postShowHtml(ev) +
       directorySection(ev) +
       sectionHtml(ev, 'Key exhibitors', exhibitorHtml(ev), !(ev.key_exhibitors && ev.key_exhibitors.length)) +
       (ev.stats == null ? '' : '<h2>Stats</h2>' + statsHtml(ev)) +
       (!ev.post_show && (ev.intel_links || []).length ? '<h2>Post-event summary</h2><ul>' + ev.intel_links.map((id) => '<li><a href="../' + esc(id) + '/summary/">' + esc(id) + '</a></li>').join('') + '</ul>' : '') +
       relatedHtml(ev) +
+      eventAeo.relatedBlock(ev, Object.assign({}, marketFor(ev),
+        { seriesSlug: slug, seriesName: seriesName, online: schema.isOnlineEvent(ev),
+          today: TODAY, nextEdition: eventAeo.nextConfirmedEdition(list, TODAY, ev.id) })) +
       siblingHtml +
       (pastEd ? '' : '<p id="series-cta"><b>Meet the industry at ' + esc(ev.name) + '</b></p>');
     const edCrumbs = [
@@ -419,7 +612,8 @@ Object.keys(groups).forEach((slug) => {
       ldScript(edUrl, edCrumbs, eventInput),
       ev.id,
       { role: 'edition', eventId: ev.id, noindex: noindex, online: schema.isOnlineEvent(ev),
-        alternates: stepGuide ? stepLocale.alternateTags() : '' }
+        alternates: stepGuide ? stepLocale.alternateTags() : '',
+        ogDescription: ev.id === 'step-power-transformers-2027' ? eventSeo.editionMetaDescription(ev) : '' }
     ));
     if (stepGuide) {
       writePage(stepLocale.ES_FILE, stepLocale.renderGuide({ event: ev, sponsorLinked: Boolean(publishedHref('/services/reinhausen-brasil/')) }));
@@ -431,6 +625,7 @@ Object.keys(groups).forEach((slug) => {
 
 /* A filtered rebuild writes the named series only. It leaves every other
  * event directory and the shared calendar files where they are. */
+if (!SERIES_FILTER.length) speakerProfilePages();
 const confirmedUpcoming = ALL.filter((ev) => allowsCalendar(ev) && ev.end >= TODAY);
 if (!SERIES_FILTER.length) {
 const eventsHub = fs.readFileSync('events.html', 'utf8');

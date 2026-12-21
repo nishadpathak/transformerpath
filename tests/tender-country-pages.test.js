@@ -77,7 +77,7 @@ const latvia = canonicalCountry('Latvia');
 check('Latvia has tenders', !!groups[slugForCountry('Latvia')]);
 if (groups[slugForCountry('Latvia')]) {
   const latviaHtml = fs.readFileSync('tenders/country/' + slugForCountry('Latvia') + '/index.html', 'utf8');
-  check('Latvia has no invented manufacturers', latviaHtml.indexOf('data-directory-maker=') < 0 && /No manufacturer directory rows are filed under this country/.test(latviaHtml));
+  check('Latvia lists its sourced census manufacturer', latviaHtml.indexOf('data-directory-maker="Rīgas Elektromašīnbūves Rūpnīca AS (RER)"') >= 0);
   check('Latvia canonical country is Latvia', latvia === 'latvia');
 }
 

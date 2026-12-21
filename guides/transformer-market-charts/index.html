@@ -24,7 +24,7 @@
 <legend>Find a benchmark</legend>
 <div class="chart-filter-controls">
 <label><span id="chart-market-label">Market</span><select id="chart-market" aria-labelledby="chart-market-label">
-<option value="">All markets</option><option value="global">Global</option><option value="regional">Regional comparisons</option><option value="country">Country charts</option><option value="brazil">Brazil</option><option value="china">China</option><option value="europe">Europe</option><option value="japan">Japan</option><option value="southeast-asia">Southeast Asia</option><option value="sweden">Sweden</option><option value="united-states">United States</option>
+<option value="">All markets</option><option value="global">Global</option><option value="regional">Regional comparisons</option><option value="country">Country charts</option><option value="brazil">Brazil</option><option value="china">China</option><option value="europe">Europe</option><option value="japan">Japan</option><option value="southeast-asia">Southeast Asia</option><option value="south-africa">South Africa</option><option value="sweden">Sweden</option><option value="united-states">United States</option>
 </select></label>
 <label><span id="chart-topic-label">Topic</span><select id="chart-topic" aria-labelledby="chart-topic-label">
 <option value="">All topics</option><option value="procurement">Transformer lead times</option><option value="grid">Grids and connections</option><option value="demand">Electricity demand and generation</option>
@@ -112,7 +112,7 @@
 </section>
 <section class="chart-group" id="countries" aria-labelledby="countries-title">
 <h2 id="countries-title">Countries</h2>
-<nav class="chart-nav" aria-label="Countries covered"><a href="#brazil">Brazil</a><a href="#china">China</a><a href="#japan">Japan</a><a href="#sweden">Sweden</a><a href="#united-states">United States</a><a href="#us-distribution">US lead times</a></nav>
+<nav class="chart-nav" aria-label="Countries covered"><a href="#brazil">Brazil</a><a href="#china">China</a><a href="#japan">Japan</a><a href="#south-africa">South Africa</a><a href="#sweden">Sweden</a><a href="#united-states">United States</a><a href="#us-distribution">US lead times</a></nav>
 <figure class="data-figure" id="brazil" data-chart="brazil-transmission" data-max="100000" data-market="country brazil" data-topic="grid" aria-labelledby="brazil-title">
 <figcaption><p class="chart-kicker">Planning scenario · Brazil · MVA added</p><h3 id="brazil-title">Brazil: planned additions to transmission transformation capacity</h3><p>The PDE 2036 reference scenario projects 99,600 MVA of additions over 2027–2036. Bars show the two five-year periods, not annual rates.</p></figcaption>
 <dl class="chart-bars">
@@ -141,6 +141,16 @@
 <div class="chart-scale" aria-hidden="true"><span>0</span><span>125</span><span>250 TWh</span></div>
 <p class="chart-note"><strong>How to read it:</strong> These selected countries are not a global ranking. Markets not shown are not zero, and higher electricity use does not establish transformer order volumes. These projections are from the 2025 edition and are not a breakdown of the 2026 global outlook above.</p>
 <p class="chart-source">Source: IEA, <a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai#regional-outlook">Energy and AI (2025), Regional outlook</a>, CC BY 4.0. Chart redrawn by TransformerPath from the values in the report text.</p>
+</figure>
+<figure class="data-figure" id="south-africa" data-chart="south-africa-transmission" data-max="2000" data-market="country south-africa" data-topic="grid" aria-labelledby="south-africa-title">
+<figcaption><p class="chart-kicker">Reported commissioning · South Africa · MVA added</p><h3 id="south-africa-title">South Africa: transmission transformer capacity commissioned</h3><p>Two comparable six-month periods reported by Eskom. The later period ended 30 September 2026.</p></figcaption>
+<dl class="chart-bars">
+<div><dt>Six months to 30 September 2025</dt><dd><span>1,500 MVA</span><span class="bar" aria-hidden="true"><span class="fill" style="--fill:75%"></span></span></dd></div>
+<div><dt>Six months to 30 September 2026</dt><dd><span>1,790 MVA</span><span class="bar" aria-hidden="true"><span class="fill" style="--fill:89.5%"></span></span></dd></div>
+</dl>
+<div class="chart-scale" aria-hidden="true"><span>0</span><span>1,000</span><span>2,000 MVA</span></div>
+<p class="chart-note"><strong>Buyer takeaway:</strong> This is Eskom-reported installed and commissioned capacity, not national transformer sales, orders or an open tender. The separate 6,000 MVA substation-capacity commitment is a full-year target, not part of the bars.</p>
+<p class="chart-source">Source: <a href="https://www.eskom.co.za/wp-content/uploads/2026/11/Eskom-November-2027-Interim-Commentary.pdf#page=3">Eskom interim performance commentary, six months ended 30 September 2026 (p. 2)</a>.</p>
 </figure>
 <figure class="data-figure" id="sweden" data-chart="sweden" data-max="7500" data-market="country europe sweden" data-topic="grid" aria-labelledby="sweden-title">
 <figcaption><p class="chart-kicker">Grid connection · Sweden · MW</p><h3 id="sweden-title">Sweden: capacity in cases exposed to the connection pause</h3><p>Snapshot on 3 December 2026. Svenska kraftnät paused certain decisions through 30 June 2027 for individual electricity users drawing at least 50 MW.</p></figcaption>

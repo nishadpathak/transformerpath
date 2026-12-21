@@ -484,14 +484,18 @@
         "date_label": ""
       },
       {
-        "title": "TAQA / EWEC reach AED 3.6bn financial close on 1 GW Al Dhafra plant for AI data centres",
-        "snippet": "Abu Dhabi's TAQA with EWEC closed AED 3.6bn financing for the 1 GW Al Dhafra gas plant feeding UAE data centres under the National AI Strategy 2031 — fresh primary-transformer, GIS and accessory demand in Abu Dhabi.",
-        "value": "AED 3.6bn",
-        "src": "Utilities Middle East",
-        "url": "https://www.utilities-me.com/utilities/taqa-ewec-power-uae-ai-data-centres",
-        "age_tier": "UNKNOWN",
-        "date_iso": null,
-        "date_label": ""
+        "title": "TAQA and EWEC reach financial close on the 1 GW Al Dhafra gas plant for UAE data centres (already bought)",
+        "snippet": "The National reported on 30 December 2025 that TAQA and EWEC reached financial close on the UAE dirhams 3.6 billion (US dollars 980 million) Al Dhafra gas-fired plant, 1 GW, which will supply UAE data-centre projects. TAQA builds, owns and operates it under a 24-year power purchase agreement, and construction was already under way. With financing closed and building started, the plant's own transformers are treated as already ordered; the article names no equipment supplier. Only the grid connection works remain to watch, and the article does not describe them.",
+        "value": "UAE dirhams 3.6 billion · 1 GW · already bought",
+        "src": "The National · 30 Dec 2025 [en]",
+        "url": "https://www.thenationalnews.com/business/energy/2025/12/30/taqa-and-ewec-complete-980-million-al-dhafra-power-plant-deal",
+        "lang": "en",
+        "tender_watch": false,
+        "already_bought": true,
+        "age_tier": "BACKGROUND",
+        "date_iso": "2025-12-30",
+        "publication_date": "2025-12-30",
+        "date_label": "30 Dec 2025"
       },
       {
         "title": "Bahrain (EWA) takes bids for Sitra 400 kV grid substation cable works; Siemens Energy holds $127m substation EPC",
@@ -1168,7 +1172,7 @@
         "date_label": "27 Oct 2026"
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -1185,7 +1189,9 @@
         "country": "India",
         "evidence_note": "Evidence: CONFIRMED. The POWERGRID PDF at https://www.powergrid.in/sites/default/files/meetings-notices-file/tbcbLOI.pdf was fetched 13 Nov 2026. The letter is dated 11th November, 2026 and states the figures above. A named signatory on the letter is not repeated here.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "POWERGRID cancels Transformer Package TR53T procurement in India",
@@ -1303,7 +1309,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "general-substation",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "5 Dec 2026"
       },
       {
@@ -1321,7 +1327,7 @@
         "evidence_note": "Evidence: SUPPORTED. The fetched page is a local news report dated 5 December 2026. TPSODL’s own release was not the page retrieved.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "5 Dec 2026"
       },
       {
@@ -1444,7 +1450,7 @@
         "src": "martinkaessler.com · 2026 [de]",
         "url": "https://www.martinkaessler.com/leistungstransformatoren-2026-marktprognose/",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -1515,7 +1521,7 @@
         "src": "IWR / windbranche.de · 2026 [de]",
         "url": "https://www.iwr.de/news/neue-2-gw-klasse-fuer-offshore-wind-siemens-energy-baut-konverterplattform-mit-deutscher-wertschoepfung-news39774",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -1526,7 +1532,7 @@
         "url": "https://www.zfk.de/energie/strom/trafos-nadeloehr-netzausbau-stadtwerke-stromnetz-beschaffung",
         "lang": "de",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -1550,7 +1556,7 @@
         "url": "https://www.mitnetz-strom.de/unternehmen/presse/pressemitteilungen/pressemitteilung/investitionen-2026--mitnetz-strom-stellt-531-millionen-euro-f%c3%bcr-netzausbau--digitalisierung-und-resilienz-bereit",
         "lang": "de",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -1678,7 +1684,7 @@
         "url": "https://www.terna.it/it/media/comunicati-stampa/dettaglio/operativo-nuovo-collegamento-rete-elettrica-sicilia-orientale",
         "lang": "it",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -4600,8 +4606,9 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 765641-2026, publication-date 2026-11-04+01:00. The title names three-phase autotransformers of 15/20 kV and 10 MVA. The estimate currency retrieved is EUR. The receipt deadline is the field retrieved for that notice.",
         "equipment_scope": "transformer",
         "transformer_scope_confirmed": true,
-        "is_active": true,
-        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
+        "is_active": false,
+        "current_relevance": "Submission deadline 2026-12-14 has passed. Not an open tender.",
+        "closed_reason": "Submission deadline 2026-12-14 has passed. Not an open tender."
       },
       {
         "age_tier": "BACKGROUND",
@@ -5341,7 +5348,7 @@
         "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5358,10 +5365,12 @@
         "country": "Spain",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 783582-2026 was fetched 13 Nov 2026. publication-date 2026-11-11+01:00, official language SPA. The description names a 66/20 kV GIS substation of 20 MVA. The estimated-value and total-value fields are 10529429.4 and do not name a currency.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5378,10 +5387,12 @@
         "country": "Germany",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 783832-2026 was fetched 13 Nov 2026. publication-date 2026-11-11+01:00, official language DEU. The description names a ventilation system for four large transformers and does not state a transformer rating or a contract value.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5401,7 +5412,7 @@
         "transformer_scope_confirmed": true
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5418,10 +5429,12 @@
         "country": "Romania",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 785656-2026 was fetched 13 Nov 2026. publication-date 2026-11-11+01:00, official language RON. The description states the lei figures. The total-value field retrieved is 9446841 and does not name a currency.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5438,10 +5451,12 @@
         "country": "Croatia",
         "evidence_note": "Evidence: CONFIRMED. TED search API notices 789054-2026 and 779203-2026 were fetched 13 Nov 2026. publication-dates 2026-11-12+01:00 and 2026-11-10+01:00, official language HRV. The title says 35/20 kV and the description says 35/21 kV. The estimated-value field is 2946500 and does not name a currency.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5458,10 +5473,12 @@
         "country": "Poland",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 787204-2026 was fetched 13 Nov 2026. publication-date 2026-11-12+01:00, official language POL. The description says the buyer delivers two HV/MV transformers and the station is adapted for units up to 40 MVA. No value field was retrieved.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5478,10 +5495,12 @@
         "country": "Belgium",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 787594-2026 was fetched 13 Nov 2026. publication-date 2026-11-12+01:00, official languages FRA and NLD. The description names transformers as equipment supplied by Infrabel under a separate contract. No value field was retrieved.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5499,10 +5518,12 @@
         "country": "Austria",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 786449-2026 was fetched 13 Nov 2026. publication-date 2026-11-12+01:00, official language DEU, winner-name TRENCH GERMANY GMBH, contract-conclusion-date 2026-11-09+01:00. The total-value field is 10400000 and the tender-value field is 207558.00. Those fields do not name a currency.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5519,10 +5540,12 @@
         "country": "Slovakia",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 788096-2026 was fetched 13 Nov 2026. publication-date 2026-11-12+01:00, official language SLK. The description names replacement of 3 transformers. The estimated-value field is 649113 and does not name a currency.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5540,10 +5563,12 @@
         "country": "Lithuania",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 786439-2026 was fetched 13 Nov 2026. publication-date 2026-11-12+01:00, official language LIT, winner-name UAB \"TETAS\", contract-conclusion-date 2026-11-06+02:00. The total-value field is 1008656, the tender-value field is 747000 and the estimated-value field is 833600. Those fields do not name a currency.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5560,10 +5585,12 @@
         "country": "Poland",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 789591-2026 was fetched 13 Nov 2026. publication-date 2026-11-13+01:00, official language POL. The description names two 110/15 kV transformer positions and does not state a rating or a contract value.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5580,10 +5607,12 @@
         "country": "Latvia",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 790852-2026 was fetched 13 Nov 2026. publication-date 2026-11-13+01:00, official language LAV. The description names medium-voltage transformers and rectifiers. No value field was retrieved.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5600,10 +5629,12 @@
         "country": "Poland",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 791985-2026 was fetched 13 Nov 2026. publication-date 2026-11-13+01:00, official language POL. The description names a two-transformer 110/15 kV station and does not state a rating or a contract value.",
         "equipment_scope": "transformer",
-        "transformer_scope_confirmed": true
+        "transformer_scope_confirmed": true,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5620,10 +5651,12 @@
         "country": "Slovenia",
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 784363-2026 was fetched 13 Nov 2026. publication-date 2026-11-11+01:00, official language SLV. The description names charging infrastructure at three substations and does not name a transformer.",
         "equipment_scope": "general-substation",
-        "transformer_scope_confirmed": false
+        "transformer_scope_confirmed": false,
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "CONFIRMED",
         "evidence_grade": "CONFIRMED",
@@ -5878,7 +5911,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "4 Dec 2026"
       },
       {
@@ -5896,7 +5929,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 849163-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language ENG. The description names two 63 MVA generator step-up transformers and a tender deadline of 2027-04-08 at 15:00:00Z.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026"
       },
       {
@@ -5914,7 +5947,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 849401-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language POR. Estimated procedure value 4000000 EUR. Tender deadline 2027-01-18 at 19:00:59Z.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026"
       },
       {
@@ -5932,7 +5965,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 847598-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language SLK. Estimated value 4324856.59 EUR. Tender deadline 2026-12-21 at 10:00:00+02:00.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026"
       },
       {
@@ -5950,7 +5983,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 848438-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language NLD. The description names a transformatormodule. Tender deadline 2026-12-18 at 11:00:00+01:00. No estimated value was returned.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026"
       },
       {
@@ -5968,7 +6001,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 849525-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language SWE. Estimated value 50000000 SEK. Request deadline 2026-12-21 at 23:59:59+02:00. The Swedish description names a receiving station and does not name a transformer.",
         "equipment_scope": "general-substation",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026"
       },
       {
@@ -5986,7 +6019,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 850080-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language SLV. The description names replacement of an energetski transformator. Tender deadline 2027-01-13 at 10:00:00+01:00. No estimated value was returned.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026"
       },
       {
@@ -6006,7 +6039,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 849483-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language FIN. Winner Hitachi Energy Finland Oy on three lots. Tender values 700000 EUR each. Result value 2100000 EUR. Contract conclusion dates 2026-10-07, 2026-10-05 and 2026-10-07.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026"
       },
       {
@@ -6026,7 +6059,7 @@
         "tender_watch": false,
         "is_active": false,
         "closed_reason": "The 7 December 2026 result notice closed this competition with no winner. Not an open tender.",
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026",
         "current_relevance": "The 7 December 2026 result notice closed this competition with no winner. Not an open tender."
       },
@@ -6047,7 +6080,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 849934-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language POL. Winner ELEKTROTIM S.A. Result value 254448000 PLN. Contract conclusion date 2026-11-06+01:00. The Polish title names storage units and MV/LV transformer stations.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026"
       },
       {
@@ -6067,7 +6100,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 848172-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language POL. Winner ELEKTROTIM S.A. Result value 77230000 PLN. Contract conclusion date 2026-11-06+01:00. The description says the storage units and transformer stations are powierzonych by the buyer.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026"
       },
       {
@@ -6087,7 +6120,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 848963-2026 was fetched 7 December 2026. publication-date 2026-12-07+01:00, official language RON. Winners EXIMPROD ENGINEERING, INSTAL ITTU and ORIZONT ELECTRIC. Result value 102620000 RON. Description estimated total 121557161.39 RON excluding VAT. Contract conclusion date 2026-10-14+03:00.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "7 Dec 2026"
       },
       {
@@ -6808,7 +6841,7 @@
         "src": "Utility Dive / NEMA · 2026 [en]",
         "url": "https://www.utilitydive.com/news/reshore-electrical-equipment-backlogs-transformer-breaker-nema/749265/",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -7330,7 +7363,7 @@
         "url": "https://www.energiaestrategica.com/strategicenergy/es/notes/coordinador-electrico-de-chile-propone-45-proyectos-de-expansion-de-transmision-por-mas-de-usd-700-millones",
         "lang": "es",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -7352,7 +7385,7 @@
         "url": "https://presidencia.gob.do/noticias/edeeste-pone-en-operacion-nuevo-transformador-de-potencia-en-subestacion-los-minas-138-kv",
         "lang": "es",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -7363,7 +7396,7 @@
         "url": "https://www.celec.gob.ec/hidronacion/uncategorized/gobierno-nacional-incrementa-en-61-la-capacidad-electrica-de-esmeraldas-con-la-instalacion-de-nuevo-transformador/",
         "lang": "es",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -7374,7 +7407,7 @@
         "url": "https://andina.pe/agencia/noticia-minem-optimiza-proyectos-transmision-electrica-para-reforzar-seguridad-y-confiabilidad-1088115.aspx",
         "lang": "es",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -7385,7 +7418,7 @@
         "url": "https://www.anla.gov.co/noticias-anla/anla-aprobo-segunda-modificacion-de-la-licencia-ambiental-de-la-linea-de-transmision-la-loma-sogamoso-a-500-kv",
         "lang": "es",
         "age_tier": "FUTURE_PLANNED",
-        "date_iso": "2026-12-31",
+        "date_iso": "2026-01-01",
         "date_label": "2026"
       },
       {
@@ -8149,7 +8182,7 @@
         "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "tender_watch": false,
         "cls": "SUPPORTED",
         "evidence_grade": "SUPPORTED",
@@ -8275,7 +8308,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "date_label": "13 Nov 2026"
       },
       {
@@ -8585,7 +8618,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "4 Dec 2026"
       },
       {
@@ -8603,7 +8636,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "4 Dec 2026"
       },
       {
@@ -8621,7 +8654,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "4 Dec 2026"
       },
       {
@@ -8638,7 +8671,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "unclear",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "4 Dec 2026"
       },
       {
@@ -8657,7 +8690,7 @@
         "equipment_scope": "transformer",
         "transformer_scope_confirmed": true,
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "6 Dec 2026",
         "is_active": true,
         "current_relevance": "Winning-candidate publicity. Not a signed award."
@@ -8698,7 +8731,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "6 Dec 2026"
       },
       {
@@ -8716,7 +8749,7 @@
         "evidence_note": "Evidence: CONFIRMED. The BAOSEM public bulletin list was fetched on 7 December 2026. Bulletin 2580 is dated 06/12/2026. Reference 2580 098 states one 400/220 kV, 500 MVA three-phase autotransformer in French, English and Arabic. Tender number, announcer name, value and deadline are marked subscriber-only.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "6 Dec 2026"
       },
       {
@@ -8815,6 +8848,7 @@
         "date_label": "10 Dec 2026"
       },
       {
+        "already_bought": true,
         "title": "New Zealand: Datagrid and Transpower sign Makarewa substation agreement with four 120 MVA transformers for 300 MW AI campus",
         "snippet": "Datagrid announced on 9 December 2026 that it and Transpower have signed a development agreement for a new 220/33 kV grid substation at Makarewa, Southland, connecting its planned AI data centre campus (300 MW IT load, up to 350 MW full power load) to the 220 kV Invercargill-North Makarewa line. The substation will use four 120 MVA transformers commissioned in stages (360 MVA at N-1) and will be owned and operated by Transpower. Datagrid says it already paid in full for major equipment including the four high-voltage transformers under a July 2026 pre-purchase agreement, and is funding the further connection works. Transpower construction is due to start in early 2027, first transformer commissioning in late 2027 and full substation completion by 2028. The release does not name the transformer manufacturer.",
         "value": "4 x 120 MVA transformers · 220/33 kV · 360 MVA N-1 · first transformer late 2027",

@@ -62,7 +62,7 @@ const syncLabels = new Set(GRIDS.map((g) => g.sync).filter(Boolean)).size;
    dataset held 300. */
 const EVENTS = readJson('data/events.json', []);
 const { isUpcoming, platformToday } = require('./lib/event-status');
-const { homepageEventsSentence } = require('./lib/homepage-events');
+const { homepageEventsHtml } = require('./lib/homepage-events');
 /* Same predicate as /events: end date is still on or after the Asia/Dubai
    platform date, and the record is discoverable. */
 const todayISO = platformToday();
@@ -72,7 +72,7 @@ const upcomingEvents = EVENTS.filter((e) => isUpcoming(e, todayISO)).length;
    build-event-canonicalization.js earlier in the same build. */
 const CANON = readJson('data/events-canonical.json', {});
 const CANON_EVENTS = (CANON.canonical_editions && CANON.canonical_editions.length) ? CANON.canonical_editions : EVENTS;
-const homepageEventsText = homepageEventsSentence(CANON_EVENTS, todayISO);
+const homepageEventsText = homepageEventsHtml(CANON_EVENTS, todayISO);
 
 // Compute structured database metrics across manufacturers, factories, and capabilities
 const SITES = readJson('data/manufacturer-sites.json', []);
@@ -84,6 +84,7 @@ const ACCS = readJson('data/accessories.json', {}).suppliers || [];
 const SRV = readJson('data/services.json', {}).services || [];
 const LOGI = readJson('data/logistics.json', {}).companies || [];
 const ASC = readJson('data/associations.json', {}).associations || [];
+const RENTAL = readJson('data/rental-emergency-providers.json', {}).companies || [];
 
 let siteCount = 0;
 SITES.forEach(g => { siteCount += (g.sites || []).length; });
@@ -135,6 +136,10 @@ const awardsRegions = Object.keys(AWARDS.reduce((m, a) => { m[a.region] = 1; ret
    preAward, which also includes open and closing-soon rows. */
 const tendersPreAward = TENDERS.filter((t) => t.status === 'EVALUATION' || t.status === 'EXPECTED' || t.status === 'UNDATED').length;
 const tendersAwarded = TENDERS.filter((t) => t.status === 'AWARDED').length;
+/* Remainder so Open + Pre-award + Awarded + Closed/other = total tenders.
+   Without it the tenders.html subcounts summed to far less than the total
+   (closed/framework/plan rows were in no displayed bucket). */
+const tendersClosedOther = TENDERS.length - openTenders - tendersPreAward - tendersAwarded;
 const tendersCountries = new Set(TENDERS.map((t) => t.country).filter(Boolean)).size;
 const DIRECTORY = readJson('data/directory-index.json', {});
 const indexedEntities = (DIRECTORY.companies && DIRECTORY.companies.length) || 0;
@@ -179,6 +184,7 @@ const current = {
   services: SRV.length || num(prev.services, 0),
   logistics: LOGI.length || num(prev.logistics, 0),
   associations: ASC.length || num(prev.associations, 0),
+  rentalProviders: RENTAL.length || num(prev.rentalProviders, 0),
   countries: GRIDS.length || num(prev.countries, 0),
   gridMarkets: GRIDS.length || num(prev.gridMarkets, 151),
   gridOperators: GRIDS.reduce((s, g) => s + (g.grids || []).length, 0) || num(prev.gridOperators, 0),
@@ -190,6 +196,7 @@ const current = {
   preAward: TENDERS.length ? preAward : num(prev.preAward, 0),
   tendersPreAward: TENDERS.length ? tendersPreAward : num(prev.tendersPreAward, 0),
   tendersAwarded: TENDERS.length ? tendersAwarded : num(prev.tendersAwarded, 0),
+  tendersClosedOther: TENDERS.length ? tendersClosedOther : num(prev.tendersClosedOther, 0),
   tendersCountries: TENDERS.length ? tendersCountries : num(prev.tendersCountries, 0),
   awards: awardsTracked,
   awardsConfirmed: awardsConfirmed,
@@ -232,7 +239,7 @@ try {
    drops when an event's start day passes). site-stats.js overwrites these at
    runtime; keep the static digits in lockstep at build. Intel Pro is in this
    list so its project, tender and award fallbacks cannot stay on an old count. */
-const STAT_HTML = ['index.html', 'directory.html', 'pricing.html', 'intel.html', 'intel-pro.html', 'tenders.html', 'awards.html'];
+const STAT_HTML = ['index.html', 'directory.html', 'pricing.html', 'intel.html', 'intel-pro.html', 'intelligence.html', 'ai-lab/index.html', 'tenders.html', 'awards.html', 'workspace-hub/index.html'];
 const stampAsOf = require('./lib/data-as-of').stampHtml;
 let htmlPatched = 0;
 for (let i = 0; i < STAT_HTML.length; i++) {
@@ -268,9 +275,10 @@ for (let i = 0; i < STAT_HTML.length; i++) {
     if (homepageEventsText) {
       html = html.replace(
         /(<h3>Events →<\/h3><p id="home-next-events">)[\s\S]*?(<\/p>)/,
-        '$1' + homepageEventsText + '$2'
+        function (m, open, close) { return open + homepageEventsText + close; }
       );
     }
+    html = require('./lib/event-step-promo').applyHome(html, require('./lib/event-status').platformToday());
     html = html.replace(
       /Explore manufacturing across \d+ countries/g,
       'Explore manufacturing across ' + current.manufacturingCountries + ' countries'

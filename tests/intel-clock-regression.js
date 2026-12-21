@@ -137,6 +137,26 @@ const twoDay = classifyIntelStatus({
 });
 check('2d source keeps DATA CURRENT', twoDay.statusLabel === 'DATA CURRENT', twoDay.statusLabel + ' ' + twoDay.reason);
 
+/* Curated Intel items move the latest-sourced header: content/publication
+ * day and a later source-publication day count; source_checked_at does not.
+ * (Evening items reported 18 Dec 2026 sat behind a 17 Dec header because
+ * curated dates were ignored.) */
+const { computeIntelStatus } = require('../lib/intel-status');
+const curatedStatus = computeIntelStatus({
+  now: new Date('2026-12-19T17:00:00.000Z'),
+  feed: { honesty: { latest_source_iso: '2026-12-17' }, posts: [] },
+  intel: {},
+  gcc: { candidates: [] },
+  adapters: {},
+  curated: [
+    { url: 'https://example.com/a', date_iso: '2026-12-15', publication_date: '2026-12-15', source_publication_date: '2026-12-18', source_checked_at: '2026-12-19' },
+    { url: 'https://example.com/b', date_iso: '2026-12-17', publication_date: '2026-12-17', source_checked_at: '2026-12-19' }
+  ]
+});
+check('curated source-publication day moves latest sourced item', curatedStatus.latest_source_iso === '2026-12-18', curatedStatus.latest_source_iso);
+check('source_checked_at never becomes latest sourced item', curatedStatus.latest_source_iso !== '2026-12-19');
+check('source check clock still tracked separately', curatedStatus.latest_source_checked_at === '2026-12-19', curatedStatus.latest_source_checked_at);
+
 if (failed) {
   console.error('\nINTEL CLOCK REGRESSION: FAIL (' + failed + ')');
   process.exit(1);

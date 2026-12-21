@@ -186,7 +186,9 @@ function session(product, where, status) {
       'data.html': true,
       'tests/csv-download.test.js': true,
       'tests/data-page.test.js': true,
-      'tests/checkout-continue.test.js': true
+      'tests/checkout-continue.test.js': true,
+      'build-markets.js': true, 'build-tenders.js': true, 'analytics.js': true,
+      'build-programmatic-seo.js': true, 'lib/sourcing-hubs.js': true
     };
     const productHits = [];
     function walkProductIds(dir) {
@@ -198,7 +200,8 @@ function session(product, where, status) {
         if (entry.isDirectory()) { walkProductIds(rel); return; }
         if (!/\.(html|js|toml)$/.test(entry.name)) return;
         const text = fs.readFileSync(rel, 'utf8');
-        if (!productRe.test(text)) return;
+        if (rel.split(path.sep)[0] === 'tests') return;
+        if (!productRe.test(text.replace(/#csv_(directory|tenders|awards|bundle)/g, '').replace(/(?:price|offer)\('csv_(?:directory|tenders|awards|bundle)'/g, ''))) return;
         const posix = rel.split(path.sep).join('/');
         if (!allowedProductFiles[posix]) productHits.push(posix);
       });

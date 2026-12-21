@@ -25,18 +25,18 @@ check(listedWhere('—', 'Argentina') === ' in Argentina', 'a dash city is omitt
 check(listedWhere('Apodaca', 'Mexico') === ' in Apodaca, Mexico', 'a real city and country stay');
 
 const nowhere = catalog.manufacturerListingCopy({ name: 'ABB', city: '—', country: '—', types: [] });
-check(nowhere.title === 'ABB | transformer manufacturer', 'missing location title does not use a dash: ' + nowhere.title);
-check(nowhere.description === 'ABB is listed. Sourced fields on file for buyer comparison; missing fields are shown as pending, not guessed.', 'missing location and category description: ' + nowhere.description);
-check(nowhere.title.indexOf('—') === -1 && nowhere.description.indexOf('—') === -1, 'ABB copy prints no dash placeholder');
+check(nowhere.title === 'ABB Transformer Manufacturer Profile | TransformerPath', 'missing location title omits the country: ' + nowhere.title);
+check(nowhere.description.indexOf('Sourced profile for ABB') === 0 && nowhere.description.indexOf('Only sourced census fields are shown') !== -1, 'missing location and category description: ' + nowhere.description);
+check(nowhere.title.indexOf('—') === -1 && nowhere.description.indexOf('in —') === -1, 'ABB copy prints no dash placeholder');
 check(!nowhere.city && !nowhere.country && !nowhere.prods, 'ABB copy has no city, country, or category');
 
 const cityDash = catalog.manufacturerListingCopy({ name: 'Miron', city: '—', country: 'Argentina', types: [] });
-check(cityDash.description === 'Miron is listed in Argentina. Sourced fields on file for buyer comparison; missing fields are shown as pending, not guessed.', 'dash city with a real country: ' + cityDash.description);
+check(cityDash.description.indexOf('Sourced profile for Miron in Argentina') === 0, 'dash city with a real country: ' + cityDash.description);
 check(cityDash.description.indexOf('—') === -1, 'dash city is not printed');
-check(/Argentina/.test(cityDash.title) && cityDash.title.indexOf('—') === -1, 'title keeps the country and drops the dash: ' + cityDash.title);
+check(/Argentina/.test(cityDash.title) && cityDash.title.indexOf('(Argentina)') !== -1, 'title keeps the country in the template: ' + cityDash.title);
 
 const typed = catalog.manufacturerListingCopy({ name: 'Prolec GE', city: 'Apodaca', country: 'Mexico', types: ['PT'] });
-check(typed.description === 'Prolec GE in Mexico is listed for power transformers, Apodaca. Sourced fields on file for buyer comparison; missing fields are shown as pending, not guessed.', 'sourced category and place stay: ' + typed.description);
+check(typed.description.indexOf('Sourced profile for Prolec GE in Mexico') === 0, 'sourced category and place stay: ' + typed.description);
 check(/Mexico/.test(typed.title), 'sourced country stays in the title: ' + typed.title);
 
 const noAddress = schema.entryNode('https://transformerpath.com/manufacturers/abb/', {
@@ -46,11 +46,11 @@ check(!noAddress.address, 'JSON-LD omits the address when city and country are d
 const countryOnly = schema.entryNode('https://transformerpath.com/manufacturers/miron/', {
   name: 'Miron', city: '—', country: 'Argentina', asOrganization: true
 });
-check(countryOnly.address && countryOnly.address.addressCountry === 'Argentina' && !countryOnly.address.addressLocality, 'JSON-LD keeps the country and omits a dash city');
+check(countryOnly.address && countryOnly.address.addressCountry === 'AR' && !countryOnly.address.addressLocality, 'JSON-LD keeps the country and omits a dash city');
 const both = schema.entryNode('https://transformerpath.com/manufacturers/prolec-ge/', {
   name: 'Prolec GE', city: 'Apodaca', country: 'Mexico', asOrganization: true
 });
-check(both.address.addressLocality === 'Apodaca' && both.address.addressCountry === 'Mexico', 'JSON-LD keeps a real city and country');
+check(both.address.addressLocality === 'Apodaca' && both.address.addressCountry === 'MX', 'JSON-LD keeps a real city and country');
 
 const pages = fs.readFileSync(path.join(__dirname, '..', 'build-company-pages.js'), 'utf8');
 check(pages.indexOf('listedWhere(r.city, r.country)') !== -1, 'the profile generator omits a missing place from the lead');
@@ -73,7 +73,7 @@ let stray = 0;
 Object.keys(cat.companies).forEach(function (slug) {
   const copy = catalog.manufacturerListingCopy(cat.companies[slug]);
   const blob = copy.title + ' ' + copy.description;
-  if (/in\s+[—–-](?:\s|\.|$|,)/.test(blob) || /,\s*[—–-](?:\s|\.|$)/.test(blob)) stray++;
+  if (/\bin\s+[—–-](?:\s|\.|$|,)/.test(blob) || /,\s*[—–-](?:\s|\.|$)/.test(blob)) stray++;
   if (copy.city === '—' || copy.country === '—' || copy.city === '–' || copy.country === '–') stray++;
 });
 check(stray === 0, 'no manufacturer listing keeps a dash as a city or country (' + stray + ')');

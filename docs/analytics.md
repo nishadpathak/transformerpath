@@ -1,7 +1,7 @@
 # TransformerPath analytics (GA4)
 
 Measurement is consent-gated and production-only. `analytics.js` loads GA4
-(`G-98Q0V62L72`) only on the canonical `transformerpath.com` host and only
+(`G-SKPXXSB89T and legacy G-98Q0V62L72`) only on the canonical `transformerpath.com` host and only
 after the visitor accepts cookies (`localStorage['tp-cookie-consent'] ===
 'accepted'`, set by `consent.js`). This is basic consent mode: before
 acceptance the Google tag is not loaded at all, so there are no consent-mode
@@ -71,3 +71,63 @@ of payment.
   `sign_up`; today only `signup_started` intent is measurable.
 - Confirmed claim/newsletter conversions need their server/Netlify success
   paths to report back; today only submit attempts are measurable.
+
+## AI Lab / pricing / RFQ funnel taxonomy (2026-12-17)
+
+Shared properties on every event: `page_type` (ai_lab, tenders, markets,
+manufacturers, guides, pricing, rfq, …) and `user_role` — always `unknown`
+unless a page explicitly supplies a known role; role is never inferred from
+behaviour. Enum dimensions (`scope_grade`, `offer_id`, `mode`, `rating`,
+`cta_target`) are validated in `analytics.js`; unknown values are dropped.
+No email, free-text query/inquiry, rating entered, country typed, commercial
+terms, transaction ID or checkout reference is sent. All events go through
+the same production-host + consent gate as above.
+
+| Event | Fires when | Key properties |
+| --- | --- | --- |
+| `ai_lab_opened` | /ai-lab/ viewed after consent | `entry_source` (referring section, external, direct) |
+| `ai_lab_mode_selected` | First use of a module per page view | `mode` |
+| `ai_lab_starter_prompt_clicked` | Starter chip clicked | `prompt_id` (chip label slug), `mode` |
+| `ai_lab_query_submitted` | Module run | `mode`, `has_rating_inputs` (boolean only) |
+| `ai_lab_response_rendered` | Result card rendered | `citations_count`, `has_scope_tag`, `scope_grade`, `latency_ms` |
+| `ai_lab_source_clicked` | Cited record/guide link in a result | `destination_type` |
+| `ai_lab_cta_clicked` | Downstream offer/tool link in a result | `cta_target` |
+| `ai_lab_feedback_submitted` | Helpful / needs-fix / scope / missing-data button | `rating`, `mode` |
+| `pricing_page_viewed` | Pricing viewed (alongside legacy `pricing_view`) | `referrer_page_type` |
+| `offer_card_viewed` | Offer card 40% in viewport, once per card | `offer_id` |
+| `offer_cta_clicked` | Annotated offer link clicked | `offer_id` |
+| `checkout_started` | Checkout/payment-link click (alongside legacy `checkout_start` — never sum both) | `offer_id`, `price_usd` (configured list price only) |
+| `rfq_form_started` | First field focus in the RFQ form, once per view | `entry_source` |
+| `rfq_submitted` | Server accepted the RFQ | `has_kv_mva`, `component_or_type` (controlled category) |
+| `supplier_profile_clicked` | Manufacturer profile clicked from RFQ/AI Lab/directory | `manufacturer` (public slug), `is_verified`, `is_sponsored` |
+| `verified_inquiry_clicked` | Verified-profile CTA from a sourcing context | `offer_id` |
+
+`offer_id` values: `tenders_csv_99` ($99), `data_csvs` (no single price),
+`learning_199` ($199), `engineering_pro_599` ($599), `verified_profile`
+($499), `sponsorship` (no single price). Prices are the configured list
+prices in `lib/paid-listings.js`, never amounts read from a URL.
+
+Not fired client-side, by design: `purchase_completed` and
+`refund_requested` need the Stripe webhook (→ GA4 Measurement Protocol);
+a browser click or return URL cannot prove payment or a refund, and
+`track()` blocks client `*_purchase` events. Refund copy note: the Terms
+allow a refund to be *requested* within 14 days subject to conditions —
+there is no blanket 14-day guarantee to measure against.
+
+### Funnel definitions (GA4 explorations)
+
+- AI Lab query-to-action = (`ai_lab_cta_clicked` + `ai_lab_source_clicked`) / `ai_lab_query_submitted`
+- AI Lab quality issue rate = `ai_lab_feedback_submitted` (rating ≠ helpful) / `ai_lab_response_rendered`
+- Tender-to-CSV = server `purchase_completed` (tenders_csv_99/data_csvs) / tender+market+AI-Lab-intel sessions — needs the webhook above; until then use `checkout_started` as the intent proxy and label it as such
+- Guide/Lab-to-Learn/Pro = server `purchase_completed` (learning_199/engineering_pro_599) / guide+3D+calculator+Q&A sessions — same caveat
+- RFQ completion = `rfq_submitted` / `rfq_form_started`
+- Segment tender views by `scope_grade` (confirmed vs inferred/unknown)
+  and every funnel by `page_type`; `user_role` segmentation only becomes
+  meaningful if a future explicit role picker supplies it.
+
+GA4 admin still needed: register the new parameters as custom dimensions
+(`page_type`, `user_role`, `mode`, `prompt_id`, `scope_grade`, `offer_id`,
+`entry_source`, `cta_target`, `destination_type`, `rating`,
+`component_or_type`) and mark `ai_lab_query_submitted`, `checkout_started`,
+`rfq_submitted` as key events. Until registered, parameters collect but do
+not appear in standard reports.
