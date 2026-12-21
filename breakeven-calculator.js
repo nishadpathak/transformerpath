@@ -40,6 +40,29 @@ function fmtNum(n) {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
+function renderShareCard(root, r) {
+  // Screenshot-friendly result card: visitor's own arithmetic, TP branding,
+  // no company rating/score, disclaimer on the card itself.
+  var card = root.querySelector('[data-be-card]');
+  if (!card) {
+    card = document.createElement('div');
+    card.setAttribute('data-be-card', '1');
+    card.style.cssText = 'margin:18px 0 0;padding:22px;border-radius:16px;background:#0b1f3a;color:#fff;border:2px solid #f5a623;max-width:520px';
+    root.appendChild(card);
+  }
+  if (!r) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  card.innerHTML =
+    '<div style="font-size:.72rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#f5a623">TransformerPath · Break-even check</div>' +
+    '<div style="font-size:1.9rem;font-weight:800;margin:10px 0 4px">' + fmtNum(r.ordersToCoverPilot) + ' orders</div>' +
+    '<div style="line-height:1.55">to cover the $499 Marketing Partner pilot at my numbers — ' +
+    fmtUsd(r.profitPerOrder) + ' gross profit per order' +
+    (r.ordersToCoverPilot < 1 ? ', so one order covers it about ' + fmtNum(r.coversMultiple) + 'x' : '') + '.</div>' +
+    '<div style="font-size:.8rem;line-height:1.55;margin-top:12px;color:#c9d6ea">Arithmetic on numbers I entered. TransformerPath does not guarantee enquiries, orders, ranking or revenue. Payment buys visibility and verification labour.</div>' +
+    '<div style="font-weight:700;margin-top:12px">transformerpath.com/marketing-partner.html</div>' +
+    '<div style="font-size:.82rem;margin-top:4px">Screenshot and share · Claim your free listing</div>';
+}
+
 function wireBreakeven(root) {
   if (!root) return;
   var out = root.querySelector('[data-be-output]');
@@ -56,6 +79,7 @@ function wireBreakeven(root) {
     });
     if (!r) {
       out.textContent = 'Enter your average order value and gross margin to see the arithmetic on your own numbers.';
+      renderShareCard(root, null);
       return;
     }
     var lines = [
@@ -74,6 +98,7 @@ function wireBreakeven(root) {
         fmtNum(r.ordersFromWantedEnquiries) + ' orders per month — your arithmetic, not a TransformerPath forecast.');
     }
     out.textContent = lines.join(' ');
+    renderShareCard(root, r);
   }
   root.addEventListener('input', update);
   update();
