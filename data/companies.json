@@ -4054,10 +4054,10 @@
       ],
       "headquarters": {
         "country": "Myanmar",
-        "city": "",
-        "address": ""
+        "city": "Yangon",
+        "address": "Pyay Road, Kamaryut Township, Yangon"
       },
-      "website": "http://www.asiageneral.com.mm/",
+      "website": "https://agholding.com/",
       "facility_ids": [
         "fac:asia-general-transformer-co-ltd-agt:south-dagon-industrial-zone"
       ],
@@ -4070,12 +4070,12 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-28"
+        "last_verified": "2026-12-21"
       },
       "sources": {
-        "website": "http://www.asiageneral.com.mm/",
+        "website": "https://agholding.com/",
         "capability_source": "",
-        "capability_note": ""
+        "capability_note": "Current official site agholding.com checked 2026-12-21; 66 kV/30 MVA to 230 kV/150 MVA is technical-agreement scope, manufacturer-stated."
       }
     },
     {
@@ -7859,25 +7859,28 @@
       ],
       "headquarters": {
         "country": "Peru",
-        "city": "",
-        "address": ""
+        "city": "Lima",
+        "address": "Calle El Hierro 162, Urb. Infantas, Los Olivos, Lima"
       },
       "website": "https://cea.com.pe",
       "facility_ids": [
         "fac:cea-compania-electro-andina:los-olivos"
       ],
       "factory_count": 1,
-      "capabilities": [],
+      "capabilities": [
+        "TR_DISTRIBUTION",
+        "TR_DRY_CAST"
+      ],
       "commercial_status": "LISTED",
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-12-21"
       },
       "sources": {
         "website": "https://cea.com.pe",
         "capability_source": "",
-        "capability_note": ""
+        "capability_note": "Official pages checked 2026-12-21; founded 1985."
       }
     },
     {
@@ -25072,8 +25075,8 @@
       ],
       "headquarters": {
         "country": "Ecuador",
-        "city": "",
-        "address": ""
+        "city": "Guayaquil",
+        "address": "Km 10.5 via a Daule, Guayaquil"
       },
       "website": "https://inatra.com",
       "facility_ids": [
@@ -25081,18 +25084,20 @@
       ],
       "factory_count": 1,
       "capabilities": [
-        "TR_DISTRIBUTION"
+        "TR_DISTRIBUTION",
+        "TR_POWER",
+        "TR_DRY_CAST"
       ],
       "commercial_status": "LISTED",
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-28"
+        "last_verified": "2026-12-21"
       },
       "sources": {
         "website": "https://inatra.com",
         "capability_source": "",
-        "capability_note": ""
+        "capability_note": "Official power page checked 2026-12-21: 5,000-24,000 kVA, max 73 kV HV, manufacturer-stated."
       }
     },
     {
@@ -32218,10 +32223,10 @@
       ],
       "headquarters": {
         "country": "Morocco",
-        "city": "",
-        "address": ""
+        "city": "Had Soualem",
+        "address": "Had Soualem industrial zone"
       },
-      "website": "",
+      "website": "http://www.ecotransfo.ma/",
       "facility_ids": [
         "fac:maroc-transfo:had-soualem"
       ],
@@ -32233,12 +32238,12 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-12-21"
       },
       "sources": {
-        "website": null,
+        "website": "http://www.ecotransfo.ma/",
         "capability_source": "",
-        "capability_note": ""
+        "capability_note": "Operating company Eco Transfo (Maroc Transfo brand since 1954; Eco Transfo took over 2014) per ecotransfo.ma/history.html, checked 2026-12-21."
       }
     },
     {
@@ -32568,25 +32573,29 @@
       ],
       "headquarters": {
         "country": "South Africa",
-        "city": "",
-        "address": ""
+        "city": "Bloemfontein",
+        "address": "3 Ribblesdale Road, Ribblesdale, Bloemfontein"
       },
       "website": "https://www.matlakse.co.za",
       "facility_ids": [
         "fac:matlakse:bloemfontein"
       ],
       "factory_count": 1,
-      "capabilities": [],
+      "capabilities": [
+        "TR_DISTRIBUTION",
+        "TR_POWER",
+        "TR_DRY_CAST"
+      ],
       "commercial_status": "LISTED",
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-12-21"
       },
       "sources": {
         "website": "https://www.matlakse.co.za",
         "capability_source": "",
-        "capability_note": ""
+        "capability_note": "Official site + company profile PDF checked 2026-12-21; PDF range up to 500 MVA/330 kV is manufacturer-stated, to confirm at claim."
       }
     },
     {
@@ -34662,7 +34671,7 @@
       ],
       "headquarters": {
         "country": "Indonesia",
-        "city": "",
+        "city": "Medan",
         "address": ""
       },
       "website": "",
@@ -34677,12 +34686,12 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-12-21"
       },
       "sources": {
         "website": null,
         "capability_source": "",
-        "capability_note": ""
+        "capability_note": "Third-party sources only, checked 2026-12-21; no official website found. Ratings/email unconfirmed."
       }
     },
     {
@@ -55253,8 +55262,8 @@
       ],
       "headquarters": {
         "country": "Croatia",
-        "city": "",
-        "address": ""
+        "city": "Smokvica",
+        "address": "20272 Smokvica, Croatia"
       },
       "website": "http://www.transformatori.hr/",
       "facility_ids": [
@@ -55268,12 +55277,12 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-28"
+        "last_verified": "2026-12-21"
       },
       "sources": {
         "website": "http://www.transformatori.hr/",
         "capability_source": "",
-        "capability_note": ""
+        "capability_note": "Company site places Transformatori d.o.o. in Smokvica, founded 1980, checked 2026-12-21 (was Zagreb). Slug unchanged."
       }
     },
     {
@@ -56525,8 +56534,8 @@
       ],
       "headquarters": {
         "country": "Tunisia",
-        "city": "",
-        "address": ""
+        "city": "Oued Ellil",
+        "address": "Rue Avicenne, 2021 Oued Ellil-Tunis"
       },
       "website": "https://tunisie-transformateurs.com/",
       "facility_ids": [
@@ -56541,12 +56550,12 @@
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-12-21"
       },
       "sources": {
         "website": "https://tunisie-transformateurs.com/",
         "capability_source": "",
-        "capability_note": ""
+        "capability_note": "Official contact page checked 2026-12-21."
       }
     },
     {
@@ -58126,25 +58135,27 @@
       ],
       "headquarters": {
         "country": "Bangladesh",
-        "city": "",
-        "address": ""
+        "city": "Dhaka",
+        "address": "Banani, Dhaka (office); factory Lohagas, Sreepur, Gazipur"
       },
       "website": "https://vicar.com.bd",
       "facility_ids": [
         "fac:vicar-electricals:ghatail"
       ],
       "factory_count": 1,
-      "capabilities": [],
+      "capabilities": [
+        "TR_DISTRIBUTION"
+      ],
       "commercial_status": "LISTED",
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-12-21"
       },
       "sources": {
         "website": "https://vicar.com.bd",
         "capability_source": "",
-        "capability_note": ""
+        "capability_note": "Factory/office corrected from official site checked 2026-12-21 (was Ghatail, Tangail)."
       }
     },
     {
@@ -59176,25 +59187,27 @@
       ],
       "headquarters": {
         "country": "Ethiopia",
-        "city": "",
-        "address": ""
+        "city": "Addis Ababa",
+        "address": "Bole-Namibia Street, Century Executive Tower, Addis Ababa"
       },
       "website": "https://wagwagoelectric.com",
       "facility_ids": [
         "fac:wagwago-electric:ethiopia"
       ],
       "factory_count": 1,
-      "capabilities": [],
+      "capabilities": [
+        "TR_DISTRIBUTION"
+      ],
       "commercial_status": "LISTED",
       "completeness_score": 50,
       "provenance": {
         "type": "PUBLIC_SOURCE",
-        "last_verified": "2026-08-15"
+        "last_verified": "2026-12-21"
       },
       "sources": {
         "website": "https://wagwagoelectric.com",
         "capability_source": "",
-        "capability_note": ""
+        "capability_note": "Head office/showroom per official contact page checked 2026-12-21; factory location and ratings not stated there."
       }
     },
     {

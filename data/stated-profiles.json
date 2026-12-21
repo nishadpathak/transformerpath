@@ -53,13 +53,29 @@
     "careers_url": "https://www.itesa.com.pe/trabaja-con-nosotros/"
   },
   "cea-compania-electro-andina": {
-    "product_types": "oil-immersed; dry-type",
+    "product_types": "liquid-immersed and dry-type medium-voltage distribution and measurement transformers",
     "founded_year": "1985",
-    "short_description": "Lima transformer maker founded in 1985, with an integrated management system certified to ISO 9001, ISO 14001 and ISO 45001. It has supplied units to Bolivia since 1987 and its TRAFOMIX units to Ecuador since 1995.",
+    "short_description": "Lima transformer maker founded in 1985 (Calle El Hierro 162, Urb. Infantas, Los Olivos), manufacturing medium-voltage distribution and measurement transformers, liquid-immersed and dry-type, with an integrated management system certified to ISO 9001, ISO 14001 and ISO 45001. It has supplied units to Bolivia since 1987 and its TRAFOMIX units to Ecuador since 1995. No kV/kVA range is published here until sourced or confirmed at claim.",
     "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018",
     "city": "Los Olivos, Lima",
     "export_markets": "Bolivia; Ecuador",
-    "careers_url": "https://cea.com.pe/trabaja-con-nosotros/"
+    "careers_url": "https://cea.com.pe/trabaja-con-nosotros/",
+    "plants": "Calle El Hierro 162, Urb. Infantas, Los Olivos, Lima",
+    "legal_note": "Profile rebuilt 2026-12-21 from the company's published pages.",
+    "legal_note_sources": [
+      {
+        "label": "Official contact page",
+        "url": "https://cea.com.pe/contactanos/"
+      },
+      {
+        "label": "Official about page",
+        "url": "https://cea.com.pe/nosotros/"
+      },
+      {
+        "label": "Official products page",
+        "url": "https://cea.com.pe/productos/"
+      }
+    ]
   },
   "custom-transformers-ltd": {
     "product_types": "power",
@@ -103,21 +119,45 @@
   },
   "matlakse": {
     "city": "Bloemfontein",
-    "product_types": "oil-immersed; dry-type; power; distribution; special",
+    "product_types": "miniature substations; distribution; cast-resin; power; traction; special transformers",
     "kva_range": "25 kVA - 30 MVA",
     "max_voltage_kv": "36",
     "founded_year": "2015",
-    "short_description": "Manufacturer of oil-immersed, dry-type power and distribution transformers and special-purpose units; rating 25 kVA - 30 MVA; class up to 36 kV; founded 2015; cites ISO 9001, KEMA, CESI, IEC 60076.",
+    "short_description": "Bloemfontein manufacturer since 2015 of miniature substations and distribution, cast-resin, power, traction and special transformers. The company profile PDF states testing to SANS 780 / IEC 60076 and a range up to 500 MVA, 330 kV — manufacturer-stated only, not TransformerPath-evidenced capability, and flagged for confirmation at claim; the narrower range in the table below is what the company site states elsewhere.",
     "certifications": [
       "ISO 9001",
       "KEMA",
       "CESI",
       "IEC 60076"
+    ],
+    "plants": "3 Ribblesdale Road, Ribblesdale, Bloemfontein (10,000 m2 facility, per company site)",
+    "legal_note": "Profile rebuilt 2026-12-21 from the company site and company profile PDF; rating range to confirm at claim.",
+    "legal_note_sources": [
+      {
+        "label": "Company site",
+        "url": "https://matlakse.co.za/"
+      },
+      {
+        "label": "Company profile PDF",
+        "url": "https://matlakse.co.za/upload/matlakse-company-profile.pdf"
+      }
     ]
   },
   "wagwago-electric": {
-    "product_types": "dry-type; distribution; special",
-    "short_description": "Manufacturer of dry-type distribution transformers and special-purpose units."
+    "city": "Addis Ababa (head office/showroom)",
+    "product_types": "transformer manufacturing; power distribution; machinery installation; renewable systems",
+    "short_description": "Head office and showroom on Bole-Namibia Street, Century Executive Tower, Addis Ababa, per the official contact page. Official scope: transformer manufacturing, power distribution, machinery installation and renewable systems. Factory location and kV/MVA ratings are not stated on the official pages checked, so none are published here — to confirm at claim.",
+    "legal_note": "Profile rebuilt 2026-12-21 from the company's published pages.",
+    "legal_note_sources": [
+      {
+        "label": "Official contact page",
+        "url": "https://wagwagoelectric.com/contact/"
+      },
+      {
+        "label": "Official FAQs",
+        "url": "https://wagwagoelectric.com/faqs/"
+      }
+    ]
   },
   "gec-zimbabwe": {
     "city": "Harare",
@@ -157,11 +197,19 @@
     "plants": "Works on 19 Km Multan Road (Muzammil Town, opposite the WAPDA grid station), Lahore, with an in-house test laboratory"
   },
   "vicar-electricals": {
-    "city": "Ghatail, Tangail",
-    "product_types": "oil-immersed",
-    "short_description": "Manufacturer of oil-immersed transformers; cites ISO 9001.",
+    "city": "Sreepur, Gazipur (factory); Banani, Dhaka (office)",
+    "product_types": "complete range of transformers for utility, industrial and commercial use; life-cycle support",
+    "short_description": "Factory at Lohagas, Sreepur, Gazipur and office in Banani, Dhaka, per the official site (an earlier TransformerPath listing showed Ghatail, Tangail — corrected 2026-12-21). Complete range of transformers for utility, industrial and commercial use with life-cycle support. No kV/MVA rating is published here until sourced from the company catalogue or confirmed at claim.",
     "certifications": [
       "ISO 9001"
+    ],
+    "plants": "Lohagas, Sreepur, Gazipur (factory); Banani, Dhaka (office)",
+    "legal_note": "Profile corrected and rebuilt 2026-12-21 from the company's published pages.",
+    "legal_note_sources": [
+      {
+        "label": "Official company page",
+        "url": "https://vicar.com.bd/electricals-ltd/"
+      }
     ]
   },
   "abb-china-co-ltd": {
@@ -996,9 +1044,16 @@
     "cooling_types": "ONAN (oil-immersed three-phase units)",
     "standards": "IEC 60076 (written on the site as CEI-76)",
     "certifications": "ISO 9001:2015; ISO 14001:2015; ISO 45001:2018; ISO 50001:2018",
-    "plants": "Factory and head office: Rue Avicenne, BP 3, 2021 Oued Ellil, Manouba governorate, Tunis area",
+    "plants": "Rue Avicenne, 2021 Oued Ellil-Tunis",
     "founded_year": "1972",
-    "short_description": "Tunisian manufacturer of distribution transformers, founded in 1972 and based in Oued Ellil, in the Manouba governorate near Tunis. It builds three-phase oil-immersed transformers (cabin and pole-top types, 24 kV and 36 kV classes), single-phase units and cast-resin transformers, tests them in its own laboratory, and holds ISO 9001, 14001, 45001 and 50001 certificates."
+    "short_description": "Tunisian manufacturer of distribution transformers, founded in 1972 and based in Oued Ellil, in the Manouba governorate near Tunis. It builds three-phase oil-immersed transformers (cabin and pole-top types, 24 kV and 36 kV classes), single-phase units and cast-resin transformers, tests them in its own laboratory, and holds ISO 9001, 14001, 45001 and 50001 certificates.",
+    "legal_note": "Address checked 2026-12-21 on the official contact page; ratings above are manufacturer-stated, to confirm at claim.",
+    "legal_note_sources": [
+      {
+        "label": "Official contact page",
+        "url": "https://tunisie-transformateurs.com/contact/"
+      }
+    ]
   },
   "universel-transformateurs": {
     "city": "La Soukra (Ariana)",
@@ -1418,14 +1473,26 @@
   },
   "inatra": {
     "city": "Guayaquil (Km 10.5 vía a Daule)",
-    "product_types": "Conventional, semi-protected, self-protected (CSP) and dual-voltage single-phase distribution transformers; three-phase distribution, pad-mounted and medium-power transformers",
-    "kva_range": "3–333 kVA (single-phase)",
-    "max_voltage_kv": "34.5",
-    "standards": "NTE INEN 2120; IEC 60076; IEEE C57",
-    "plants": "Guayaquil plant, Km 10.5 vía a Daule",
+    "product_types": "Conventional, semi-protected, self-protected (CSP) and dual-voltage single-phase distribution transformers; three-phase distribution, pad-mounted and medium-power transformers; three-phase power transformers 5,000-24,000 kVA (manufacturer-stated)",
+    "kva_range": "3-333 kVA (single-phase distribution); 5,000-24,000 kVA (three-phase power, manufacturer-stated)",
+    "max_voltage_kv": "73 (HV, manufacturer-stated for power range; 34.5 kV distribution)",
+    "standards": "NTE INEN 2120; IEC 60076; ANSI/IEEE C57.12",
+    "plants": "Guayaquil plant, Km 10.5 via a Daule; Quito and Cuenca presence per official contact page",
     "founded_year": "1974",
-    "short_description": "Guayaquil maker of distribution and medium-power transformers since 1974, including conventional, self-protected and pad-mounted units up to 34.5 kV built to NTE INEN 2120, IEC 60076 and IEEE C57.",
-    "careers_url": "https://inatra.com/bolsatrabajo/"
+    "short_description": "Guayaquil maker of distribution and medium-power transformers since 1974. Official power-transformer page states 5,000-24,000 kVA, max 73 kV (HV) / 48 kV (MV), IEC 60076 and ANSI/IEEE C57.12 references, ONAN/ONAF and KNAN/KNAF cooling — manufacturer-stated, checked 2026-12-21, to confirm at claim.",
+    "careers_url": "https://inatra.com/bolsatrabajo/",
+    "cooling_types": "ONAN/ONAF and KNAN/KNAF (power range, manufacturer-stated)",
+    "legal_note": "Power range checked 2026-12-21 on the official product page; manufacturer-stated.",
+    "legal_note_sources": [
+      {
+        "label": "Official power transformer page",
+        "url": "https://inatra.com/transformador/trifasico-potencia/"
+      },
+      {
+        "label": "Official contact page",
+        "url": "https://inatra.com/contactos/"
+      }
+    ]
   },
   "inelpa-transformadores": {
     "city": "Rafaela, Santa Fe",
@@ -1916,5 +1983,69 @@
     "max_voltage_kv": "24",
     "standards": "IEC",
     "short_description": "Lebanese manufacturer and repairer of three-phase oil-filled distribution transformers from 50 kVA to 1,000 kVA at 24 kV, built to IEC standards, based in Aramoun, Aley."
+  },
+  "maroc-transfo": {
+    "city": "Had Soualem",
+    "product_types": "oil-immersed distribution transformers; dry-type (VPI) distribution transformers; prefabricated MV cells",
+    "plants": "Had Soualem industrial zone",
+    "short_description": "Operating company Eco Transfo (Maroc Transfo is the long-standing product brand since 1954; the first entity dates to 1945 and Eco Transfo took over in 2014, per the company history page). Oil-immersed and dry VPI distribution transformers and prefabricated MV cells, per the official product page. No kV/MVA rating is published here until sourced or confirmed by the company at claim.",
+    "legal_note": "Profile rebuilt 2026-12-21 from the company's published pages; ratings to confirm at claim.",
+    "legal_note_sources": [
+      {
+        "label": "Eco Transfo history",
+        "url": "http://www.ecotransfo.ma/history.html"
+      },
+      {
+        "label": "Eco Transfo products",
+        "url": "http://www.ecotransfo.ma/product.html"
+      }
+    ]
+  },
+  "morawa-electric-transbuana": {
+    "city": "Medan (third-party listed)",
+    "product_types": "distribution transformers (third-party listed)",
+    "short_description": "No official company website was found on 2026-12-21, so this profile is built from third-party sources only and labelled as such: Indonesian company directories list a Medan head-office area and a Tanjung Morawa factory road location, and transformer production is corroborated by Pertamina Lubricants (20 Nov 2024). No ratings or contact email are published until the company confirms them at claim.",
+    "legal_note": "Third-party sources checked 2026-12-21; not stated on a company site.",
+    "legal_note_sources": [
+      {
+        "label": "Company directory listing",
+        "url": "https://www.daftarperusahaan.com/bisnis/morawa-electric-transbuana-pt"
+      },
+      {
+        "label": "Pertamina Lubricants, 20 Nov 2024",
+        "url": "https://www.pertaminalubricants.com/news/detail/1470"
+      }
+    ]
+  },
+  "asia-general-transformer-co-ltd-agt": {
+    "city": "Hlaing Tharyar Township, Yangon (factory); Kamaryut Township, Yangon (head office)",
+    "product_types": "oil-immersed power transformers (technical-agreement scope, manufacturer-stated)",
+    "plants": "Shwe Than Lwin Industrial Zone, Hlaing Tharyar Township, Yangon; head office Pyay Road, Kamaryut Township, Yangon",
+    "short_description": "Current official site is agholding.com. Factory in Shwe Than Lwin Industrial Zone, Hlaing Tharyar Township, Yangon; head office on Pyay Road, Kamaryut Township. The official site describes a technical agreement covering 66 kV/30 MVA to 230 kV/150 MVA oil transformers — agreement scope, manufacturer-stated, not evidenced delivered ratings; delivered units to confirm at claim.",
+    "legal_note": "Profile rebuilt 2026-12-21 from the company's current published pages.",
+    "legal_note_sources": [
+      {
+        "label": "Official factory page",
+        "url": "https://agholding.com/factory/"
+      },
+      {
+        "label": "Official about page",
+        "url": "http://agholding.com/about/"
+      }
+    ]
+  },
+  "transformatori-zagreb-d-o-o": {
+    "city": "Smokvica",
+    "product_types": "transformers; inductors (reactors)",
+    "founded_year": "1980",
+    "plants": "20272 Smokvica, Croatia",
+    "short_description": "Transformatori d.o.o., Smokvica, Croatia — founded 1980, manufacturing transformers and inductors (reactors), per the company's own site. An earlier TransformerPath listing named it Transformatori Zagreb and placed it in Zagreb — corrected 2026-12-21; the profile URL slug is unchanged. The company site was last updated 26 Jan 2022 per its homepage. No ratings are published here until sourced or confirmed at claim.",
+    "legal_note": "Profile corrected and rebuilt 2026-12-21 from the company's published pages.",
+    "legal_note_sources": [
+      {
+        "label": "Official company details",
+        "url": "http://www.transformatori.hr/prigusnice/transformatori/detalji-tvrtke.html"
+      }
+    ]
   }
 }
