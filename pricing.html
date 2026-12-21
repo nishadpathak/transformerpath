@@ -478,6 +478,22 @@ table.cmp .n { color:var(--border); }
       </div>
     </div>
 
+
+  <section data-breakeven-calculator id="breakeven-calculator" style="margin:36px 0 0;padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--border)">
+    <h2 style="margin:0 0 8px;font-size:1.3rem">Break-even check — your numbers, not our promise</h2>
+    <p style="color:var(--muted);line-height:1.65;margin:0 0 16px">Enter your own average order value and gross margin. The result is arithmetic on numbers you entered — an estimate from your inputs, not a TransformerPath forecast. Inputs are never stored or sent; the calculation runs in your browser.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+      <label style="font-size:.88rem;color:var(--text)">Average order value ($)<br><input data-be-input="aov" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. your typical order" style="width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)"></label>
+      <label style="font-size:.88rem;color:var(--text)">Gross margin %<br><input data-be-input="margin" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="your margin" style="width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)"></label>
+      <label style="font-size:.88rem;color:var(--text)">Your enquiry close rate % (optional)<br><input data-be-input="close" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="your close rate" style="width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)"></label>
+      <label style="font-size:.88rem;color:var(--text)">Enquiries wanted per month (optional)<br><input data-be-input="wanted" type="number" min="0" step="any" inputmode="decimal" placeholder="your target" style="width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)"></label>
+    </div>
+    <p data-be-output aria-live="polite" style="line-height:1.65;color:var(--text);margin:16px 0 0">Enter your average order value and gross margin to see the arithmetic on your own numbers.</p>
+    <p style="color:var(--muted);font-size:.85rem;line-height:1.6;margin:12px 0 0">This is arithmetic on numbers you entered. TransformerPath does not guarantee enquiries, orders, ranking or revenue. Payment buys visibility and verification labour.</p>
+    <p style="margin:14px 0 0"><a href="/marketing-partner.html">Apply for Marketing Partner</a> · <a href="/claim.html">Claim your free listing</a></p>
+  </section>
+<script defer src="/breakeven-calculator.js"></script>
+
     <!-- INTEL & PROCUREMENT PRO -->
     <div id="procurement" class="section-head" style="margin:36px 0 16px">
       <h2 style="font-size:1.45rem">3. For Market &amp; Procurement Teams (Intel Pro)</h2>
