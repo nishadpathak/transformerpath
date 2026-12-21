@@ -74,7 +74,7 @@ const zoned = schema.eventNode('https://transformerpath.com/events/ep-shanghai-2
   venue: 'Shanghai New International Expo Center', tz: 'Asia/Shanghai',
   organizer: 'Example Organiser'
 });
-assert(zoned.startDate === '2026-12-03+08:00' && zoned.endDate === '2026-12-05+08:00', 'recorded timezone is written on the date ' + zoned.startDate);
+assert(zoned.startDate === '2026-12-03' && zoned.endDate === '2026-12-05', 'date-only event keeps plain dates, no invalid date+offset ' + zoned.startDate);
 assert(zoned.organizer && zoned.organizer.name === 'Example Organiser', 'organizer is copied');
 assert(zoned.eventStatus === 'https://schema.org/EventScheduled', 'upcoming event stays scheduled');
 const past = schema.eventNode('https://transformerpath.com/events/wetex-2025/', {
