@@ -33,6 +33,16 @@ const regionalAlternates = {
   es: schema.ORIGIN + '/es/', 'pt-BR': schema.ORIGIN + '/pt-br/',
   'x-default': schema.ORIGIN + '/'
 };
+/* Bilingual formulas cheat sheet (en/ar reciprocal pair, reviewed set). */
+const formulasPages = {
+  'tools/power-transformer-formulas/index.html': 'en',
+  'ar/power-transformer-formulas/index.html': 'ar'
+};
+const formulasAlternates = {
+  en: schema.ORIGIN + '/tools/power-transformer-formulas/',
+  ar: schema.ORIGIN + '/ar/power-transformer-formulas/',
+  'x-default': schema.ORIGIN + '/tools/power-transformer-formulas/'
+};
 
 const DIST = process.argv[2] || 'dist';
 const problems = [];
@@ -140,7 +150,9 @@ files.forEach(function (file) {
   }
   const regionalLang = regionalHubs[rel];
   if (regionalLang && lang !== regionalLang) fail(rel + ': expected html lang=' + regionalLang);
-  if (!stepLang && !hubLang && !companyLocale && !regionalLang && lang && lang.toLowerCase().indexOf('en') !== 0) {
+  const formulasLang = formulasPages[rel];
+  if (formulasLang && lang !== formulasLang) fail(rel + ': expected html lang=' + formulasLang);
+  if (!stepLang && !hubLang && !companyLocale && !regionalLang && !formulasLang && lang && lang.toLowerCase().indexOf('en') !== 0) {
     fail(rel + ': non-English page outside the reviewed translation map');
   }
 
@@ -228,6 +240,14 @@ files.forEach(function (file) {
           (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === regionalAlternates[l];
       }).length !== 1;
     })) fail(rel + ': invalid regional hub language links');
+  } else if (formulasLang && !noindex) {
+    const expected = Object.keys(formulasAlternates);
+    if (alternateLinks.length !== expected.length || expected.some(function (l) {
+      return alternateLinks.filter(function (tag) {
+        return (tag.match(/\bhreflang=["']([^"']+)["']/i) || [])[1] === l &&
+          (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === formulasAlternates[l];
+      }).length !== 1;
+    })) fail(rel + ': invalid formulas language links');
   } else if (companyLocale && !noindex) {
     checkedCompanyLocales.add(rel);
     const links = Object.entries(companyLocale.alternates);

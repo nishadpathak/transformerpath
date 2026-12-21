@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-20",
-  "note": "Every TransformerPath Facebook/X post reflected here. Scheduled entries are labelled with Dubai date/time and are not claimed published. Append new posts to posts[] and run node build-social-hub.js.",
+  "note": "Every TransformerPath Facebook/X/Instagram/LinkedIn/Quora post reflected here. Scheduled entries labelled date/time (UTC+4), not claimed published. Append posts[] and run node build-social-hub.js.",
   "posts": [
     {
       "id": "day1-claim",
@@ -83,7 +83,7 @@
       "site_label": "Calculator",
       "facebook_url": "https://www.facebook.com/profile.php?id=61597597895899",
       "facebook_post_id": "122099695281586596",
-      "x_url": "https://x.com/Transformerpath",
+      "x_url": "https://x.com/Transformerpath/status/2134567868834660668",
       "thumbnail": "/brand/og-image.png"
     },
     {
@@ -103,7 +103,7 @@
     {
       "id": "day3-rfq",
       "title": "Anonymised RFQ board",
-      "date": "2026-12-20 17:30 Dubai",
+      "date": "2026-12-20 17:30 UTC+4",
       "status": "scheduled",
       "format": "Post",
       "summary": "Spec and deadline only — no company, no contact, no identities.",
@@ -117,7 +117,7 @@
     {
       "id": "coating-reel",
       "title": "Same grey. Same protection?",
-      "date": "2026-12-21 09:00 Dubai",
+      "date": "2026-12-21 09:00 UTC+4",
       "status": "scheduled",
       "format": "Reel",
       "summary": "RAL 7033 is the finish colour, not the corrosion-protection system.",
@@ -131,7 +131,7 @@
     {
       "id": "day4-calculators",
       "title": "Before you specify it, run the numbers",
-      "date": "2026-12-21 13:00 Dubai",
+      "date": "2026-12-21 13:00 UTC+4",
       "status": "scheduled",
       "format": "Post",
       "summary": "Live calculators next to the guides and design book.",
@@ -145,7 +145,7 @@
     {
       "id": "db-reel",
       "title": "Both quotes say 70 dB(A). Tie?",
-      "date": "2026-12-22 09:00 Dubai",
+      "date": "2026-12-22 09:00 UTC+4",
       "status": "scheduled",
       "format": "Reel",
       "summary": "Sound power vs sound pressure: ask both for the same basis.",
@@ -159,7 +159,7 @@
     {
       "id": "day5-guides",
       "title": "Answer first, evidence underneath",
-      "date": "2026-12-22 12:30 Dubai",
+      "date": "2026-12-22 12:30 UTC+4",
       "status": "scheduled",
       "format": "Post",
       "summary": "Practical TransformerPath guides, answer first.",
@@ -173,7 +173,7 @@
     {
       "id": "day6-step",
       "title": "STEP Medellín 2027 — 5% code",
-      "date": "2026-12-23 09:00 Dubai",
+      "date": "2026-12-23 09:00 UTC+4",
       "status": "scheduled",
       "format": "Post",
       "summary": "Code TRANSFORMERPATH takes 5% off STEP registration.",
@@ -186,8 +186,8 @@
     },
     {
       "id": "claim-carousel",
-      "title": "999 manufacturers. 92 countries. One verification system.",
-      "date": "2026-12-23 17:30 Dubai",
+      "title": "1,098 manufacturers. 95 countries. One verification system.",
+      "date": "2026-12-23 17:30 UTC+4",
       "status": "scheduled",
       "format": "Carousel",
       "summary": "Evidence before adjectives: plant evidence is not a group maximum.",
@@ -201,7 +201,7 @@
     {
       "id": "day7-ecosystem",
       "title": "Students hub and ecosystem",
-      "date": "2026-12-24 12:30 Dubai",
+      "date": "2026-12-24 12:30 UTC+4",
       "status": "scheduled",
       "format": "Post",
       "summary": "Claim, learn, or RFQ — where do you start?",
@@ -215,7 +215,7 @@
     {
       "id": "formula-cheat-sheet",
       "title": "Power transformer formulas, one page",
-      "date": "2026-12-25 17:30 Dubai",
+      "date": "2026-12-25 17:30 UTC+4",
       "status": "scheduled",
       "format": "Carousel",
       "summary": "17 formulas with units, assumptions and a worked example, English and Arabic.",
@@ -229,7 +229,7 @@
     {
       "id": "cable-termination",
       "title": "Cable termination mistakes that overheat",
-      "date": "2026-12-27 09:00 Dubai",
+      "date": "2026-12-27 09:00 UTC+4",
       "status": "scheduled",
       "format": "Reel",
       "summary": "Contact resistance, crimp, torque, pig-tailing — checklist before energisation.",
@@ -243,7 +243,7 @@
     {
       "id": "bushing-failure",
       "title": "Tripping stops the arc. Not the oil fire.",
-      "date": "2026-12-28 09:00 Dubai",
+      "date": "2026-12-28 09:00 UTC+4",
       "status": "scheduled",
       "format": "Reel",
       "summary": "Bushing failure chain and the sealed-bushing DGA blind spot.",
@@ -257,7 +257,7 @@
     {
       "id": "distribution-arrangements",
       "title": "Radial vs ring vs interconnected",
-      "date": "2026-12-28 12:30 Dubai",
+      "date": "2026-12-28 12:30 UTC+4",
       "status": "scheduled",
       "format": "Carousel",
       "summary": "What a cable fault does in each distribution arrangement.",
@@ -271,7 +271,7 @@
     {
       "id": "intel-headline-powergrid",
       "title": "Intel: POWERGRID 3×1,500 MVA",
-      "date": "2026-12-28 12:30 Dubai",
+      "date": "2026-12-28 12:30 UTC+4",
       "status": "scheduled",
       "format": "Intel",
       "summary": "Dharamjaigarh 765 kV extension tender, bids due 14 Jan 2027.",
@@ -285,7 +285,7 @@
     {
       "id": "physics-hum",
       "title": "Why does a transformer hum at twice line frequency?",
-      "date": "2026-12-29 12:30 Dubai",
+      "date": "2026-12-29 12:30 UTC+4",
       "status": "scheduled",
       "format": "Physics",
       "summary": "Magnetostriction question-hook into free Physics Foundations.",
@@ -299,7 +299,7 @@
     {
       "id": "speaker-spotlight-step",
       "title": "STEP speaker spotlight",
-      "date": "2026-12-30 12:30 Dubai",
+      "date": "2026-12-30 12:30 UTC+4",
       "status": "scheduled",
       "format": "Speaker",
       "summary": "Named STEP Medellín 2027 speakers and 5% registration code.",
@@ -313,7 +313,7 @@
     {
       "id": "pain-lead-time",
       "title": "128 weeks for a power transformer?",
-      "date": "2026-12-31 12:30 Dubai",
+      "date": "2026-12-31 12:30 UTC+4",
       "status": "scheduled",
       "format": "Pain point",
       "summary": "Work backwards from energisation, not forwards from the purchase order.",
@@ -327,7 +327,7 @@
     {
       "id": "pain-inrush",
       "title": "It trips on energisation, nothing faulted",
-      "date": "2027-01-01 12:30 Dubai",
+      "date": "2027-01-01 12:30 UTC+4",
       "status": "scheduled",
       "format": "Pain point",
       "summary": "Residual flux and closing angle drive magnetising inrush.",
@@ -341,7 +341,7 @@
     {
       "id": "pain-harmonics",
       "title": "Hot below nameplate kVA?",
-      "date": "2027-01-02 12:30 Dubai",
+      "date": "2027-01-02 12:30 UTC+4",
       "status": "scheduled",
       "format": "Pain point",
       "summary": "Harmonics add heating RMS kVA hides; measure, derate or specify K-factor.",
@@ -355,7 +355,7 @@
     {
       "id": "pain-rfq",
       "title": "1,000 kVA, 11 kV to three factories",
-      "date": "2027-01-03 12:30 Dubai",
+      "date": "2027-01-03 12:30 UTC+4",
       "status": "scheduled",
       "format": "Pain point",
       "summary": "Every blank in an RFQ is a guess the factory has to price.",
@@ -369,7 +369,7 @@
     {
       "id": "pain-india-frequency",
       "title": "India at 50 Hz — in band how often?",
-      "date": "2027-01-04 12:30 Dubai",
+      "date": "2027-01-04 12:30 UTC+4",
       "status": "scheduled",
       "format": "Pain point",
       "summary": "January 2026 frequency stayed in band 78.26% of the time.",
@@ -378,6 +378,133 @@
       "facebook_url": "https://www.facebook.com/profile.php?id=61597597895899",
       "facebook_post_id": "122102097489586596",
       "x_url": "https://x.com/Transformerpath",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "instagram-day1-onan-onaf-reel",
+      "title": "25 MVA. With the fans off?",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Reel",
+      "summary": "25 MVA. With the fans off? ONAN vs ONAF rating explained. More engineering learning at transformerpath.com #PowerTransformer #ElectricalEngineering #Substation",
+      "site_url": "/learn.html",
+      "site_label": "Engineering learning",
+      "facebook_url": "https://www.facebook.com/profile.php?id=61597597895899",
+      "facebook_post_id": null,
+      "x_url": "https://x.com/Transformerpath",
+      "instagram_url": "https://www.instagram.com/transformer.path/reel/DhKeL5NBtgj/",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "quora-sizing",
+      "title": "Quora: sizing a transformer for 50 consumers",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Answer",
+      "summary": "How to size a transformer from consumer load (kWh to kVA), with the calculator.",
+      "site_url": "/tools/transformer-calculator/",
+      "site_label": "Transformer calculator",
+      "quora_url": "https://www.quora.com/50-consumer-required-40kWh-electricity-what-will-be-the-rating-of-the-transformer-to-be-installed/answer/TransformerPath",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "quora-dyn11",
+      "title": "Quora: what Dyn11 means",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Answer",
+      "summary": "Vector group Dyn11 explained: delta HV, star LV with neutral, 30 degree shift.",
+      "site_url": "/guides/",
+      "site_label": "Guides",
+      "quora_url": "https://www.quora.com/What-is-the-meaning-of-DYN11-in-a-transformer/answer/TransformerPath",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "quora-dry-oil",
+      "title": "Quora: dry-type or oil-type?",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Answer",
+      "summary": "What decides dry-type vs oil-immersed: location, fire risk, rating and maintenance.",
+      "site_url": "/guides/",
+      "site_label": "Guides",
+      "quora_url": "https://www.quora.com/What-factor-decides-the-transformer-whether-it-is-dry-type-or-oil-type/answer/TransformerPath",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "quora-hum",
+      "title": "Quora: irregular transformer hum",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Answer",
+      "summary": "Irregular deep humming outside a house: normal magnetostriction vs warning signs.",
+      "site_url": "/learn/physics/",
+      "site_label": "Physics Foundations",
+      "quora_url": "https://www.quora.com/Is-it-dangerous-if-the-transformer-outside-my-house-is-making-irregular-deep-humming-noises/answer/TransformerPath",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "linkedin-team-intro-2026-12-20",
+      "title": "LinkedIn: transformer intelligence starts with visibility",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Post",
+      "summary": "First LinkedIn post as TransformerPath Team, same amber grid-path logo: global directory & intelligence for 1,098 manufacturers in 95 countries, following 43+ industry pages and 15+ people; 9 transformer/electrical groups joined, more pending.",
+      "site_url": "/intel.html",
+      "site_label": "Transformer Intel",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7540357231205150721/",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "pain-points-guide-2027-01-08",
+      "title": "5 transformer pain points — which bites hardest?",
+      "date": "2027-01-08",
+      "time": "12:30 UTC+4",
+      "status": "scheduled",
+      "format": "Post",
+      "summary": "Capacity, lead times, procurement, DGA/condition and skills: dated December 2026 evidence and a practical response to each. Scheduled Fri 8 Jan 2027 12:30 UTC+4 on Facebook/X/Instagram/LinkedIn, guide-live gated.",
+      "site_url": "/guides/transformer-industry-pain-points/",
+      "site_label": "Pain points guide",
+      "facebook_url": "https://www.facebook.com/profile.php?id=61597597895899",
+      "x_url": "https://x.com/Transformerpath",
+      "instagram_url": "https://www.instagram.com/transformer.path/",
+      "linkedin_url": "https://www.linkedin.com/in/transformerpath-t-9bb2b9430/",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "linkedin-daily-intel-2026-12-20",
+      "title": "LinkedIn Daily Intel — 20 December 2026",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Post",
+      "summary": "POWERGRID Dharamjaigarh 765 kV GIS extension tied to 3x1,500 MVA ICTs, bids due 14 Jan 2027; Weidmann Dilovasi insulation-component capacity doubled (component capacity, not a transformer factory).",
+      "site_url": "/intel.html",
+      "site_label": "Transformer Intel",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7540358086469836800/",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "linkedin-article-capacity-2026-12-20",
+      "title": "LinkedIn article: Capacity, Procurement and Condition Monitoring",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Article",
+      "summary": "Intel from transformer groups: capacity expansion, procurement/supply-chain hiring, DGA condition monitoring, testing qualification and skills shortage — and what TransformerPath is building for each.",
+      "site_url": "/intel.html",
+      "site_label": "Transformer Intel",
+      "linkedin_url": "https://www.linkedin.com/pulse/transformer-intel-capacity-procurement-condition-monitoring-team-f2s1f/",
+      "thumbnail": "/brand/og-image.png"
+    },
+    {
+      "id": "linkedin-poll-pain-point-2026-12-20",
+      "title": "LinkedIn poll: Biggest transformer pain point right now?",
+      "date": "2026-12-20",
+      "status": "published",
+      "format": "Poll",
+      "summary": "Capacity / lead times, procurement / supply chain, DGA / condition monitoring, or specs / testing / standards — vote in the Power and Distribution Transformer group poll.",
+      "site_url": "/guides/",
+      "site_label": "Guides",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7540364440844734464/",
       "thumbnail": "/brand/og-image.png"
     }
   ]

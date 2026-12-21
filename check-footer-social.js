@@ -138,12 +138,12 @@ function footerProblems(html) {
 }
 
 function selfTest() {
-  const follow = '<a class="tp-li-btn tp-li-follow" data-linkedin-follow href="https://www.linkedin.com/company/transformerpath">Follow us on LinkedIn</a>';
+  const follow = '<a class="tp-li-btn tp-li-follow" data-linkedin-follow href="https://www.linkedin.com/company/transformerpath/">Follow us on LinkedIn</a>';
   const share = '<a class="tp-li-btn tp-li-share" data-linkedin-share href="#">LinkedIn</a>';
   const dup = '<footer><div>' + follow + share + '</div></footer>';
   const one = '<footer><div>' + follow + '</div></footer>';
-  const twoHosts = '<footer><a href="https://www.linkedin.com/company/transformerpath">Follow us on LinkedIn</a><a href="https://linkedin.com/in/someone">LinkedIn</a></footer>';
-  const mixed = '<footer><a href="https://www.linkedin.com/company/transformerpath">Follow us on LinkedIn</a><a href="https://x.com/transformerpath">X</a></footer>';
+  const twoHosts = '<footer><a href="https://www.linkedin.com/company/transformerpath/">Follow us on LinkedIn</a><a href="https://linkedin.com/in/someone">LinkedIn</a></footer>';
+  const mixed = '<footer><a href="https://www.linkedin.com/company/transformerpath/">Follow us on LinkedIn</a><a href="https://x.com/transformerpath">X</a></footer>';
   const outside = share + '<footer>' + follow + '</footer>';
   const twoFooters = '<footer>' + follow + '</footer><footer>' + follow + '</footer>';
   const cases = [

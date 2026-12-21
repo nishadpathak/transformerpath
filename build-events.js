@@ -313,7 +313,7 @@ function speakerProfilePages() {
   /* Shell asset paths assume depth 2; the index sits at depth 1. */
   const indexHtml = shell('Transformer industry event speakers | TransformerPath',
     'Brief profiles for organiser-published speakers at transformer and power-industry events, with session topics and sources.',
-    indexUrl, indexBody, indexLd, '', { role: 'speakers' }).replace(/\.\.\/\.\//g, '../');
+    indexUrl, indexBody, indexLd, '', { role: 'speakers' }).split('../../').join('/').replace(/((?:href|src)=")\.\.\//g, '$1/');
   writePage('speakers/index.html', indexHtml);
   return slugs.length;
 }

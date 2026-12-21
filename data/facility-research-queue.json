@@ -3,7 +3,7 @@
   "purpose": "UAE and Saudi plant queue. SOURCED rows are company pages fetched on 2026-10-14. Every other row stays TO_RESEARCH.",
   "honesty": "Eight UAE plants were marked SOURCED from pages fetched on 2026-10-14. Al Budoor was fetched and left TO_RESEARCH because the page does not state a plant address. Saudi targets and the three retired UAE names were not fetched and stay TO_RESEARCH. No plant was invented.",
   "updated": "2026-12-15",
-  "count": 26,
+  "count": 27,
   "sourced_count": 8,
   "targets": [
     {
@@ -374,6 +374,18 @@
       "status": "TO_RESEARCH",
       "directory_source": "data/manufacturers.json",
       "website": "https://ampstransformers.com/",
+      "note": "Directory listing only. Status is TO_RESEARCH. Not a sourced plant; no official page was fetched for this queue."
+    },
+    {
+      "target_id": "rq:magnetic-control-factory-for-industry:al-kharj",
+      "facility_id": "fac:magnetic-control-factory-for-industry:al-kharj",
+      "company_name": "Magnetic Control Factory for Industry",
+      "site": "Al Kharj",
+      "city": "Al Kharj",
+      "country": "Saudi Arabia",
+      "status": "TO_RESEARCH",
+      "directory_source": "data/manufacturers.json",
+      "website": "https://magneticcontrol.com/product/cast-resin-transformers/",
       "note": "Directory listing only. Status is TO_RESEARCH. Not a sourced plant; no official page was fetched for this queue."
     }
   ]

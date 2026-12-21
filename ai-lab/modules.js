@@ -7,7 +7,7 @@
       type; static snapshots are never presented as real-time feeds.
    3. Non-certification: summaries, listings and standards references do not certify
       equipment, replace routine/type testing, or constitute engineering sign-off.
-   4. Counts come from site-stats (999 manufacturers, 267 tenders, 74 awards,
+   4. Counts come from site-stats (1,098 manufacturers, 267 tenders, 74 awards,
       151 grids at 2026-12-15 build) — never hardcode a larger supplied figure.
    5. Payment never buys ranking or evidence; shortlist order is routing, not ranking. */
 const GUARDRAILS = Object.freeze({
@@ -17,7 +17,7 @@ const GUARDRAILS = Object.freeze({
   nonCertification: 'AI Lab summaries, directory listings and standards references do not certify equipment, replace routine/type testing, or constitute formal engineering sign-off.',
   provenance: 'Source and date travel with every sourced record; snapshots are not real-time feeds.',
   paymentNeverRanking: 'Payment buys visibility or verification labour, never ranking or evidence.',
-  counts: { manufacturers: 999, tenders: 267, awards: 74, awardsConfirmed: 11, awardsInferred: 39, awardsUnknown: 24, grids: 151, statsUpdated: '2026-12-15' },
+  counts: { manufacturers: 1098, tenders: 267, awards: 74, awardsConfirmed: 11, awardsInferred: 39, awardsUnknown: 24, grids: 151, statsUpdated: '2026-12-20' },
 });
 
 const uniq = a => [...new Set(a)];

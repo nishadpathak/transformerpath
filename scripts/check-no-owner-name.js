@@ -113,7 +113,9 @@ function stripExhibitorQuotations(text) {
 /* Named third-party organisations whose legal name contains a banned word.
  * Quoting the company's name is reporting, not TransformerPath offering that
  * service. Only the exact name and its URL slug are removed. */
-const THIRD_PARTY_NAMES = ['PFC Consulting', 'PFC%20Consulting', 'pfc-consulting'];
+const THIRD_PARTY_NAMES = ['PFC Consulting', 'PFC%20Consulting', 'pfc-consulting',
+  'Angenendt Consulting', 'Angenendt%20Consulting', 'angenendt-consulting',
+  'CONSULTINGCO', 'consultingco'];
 function stripThirdPartyNames(text) {
   THIRD_PARTY_NAMES.forEach(function (name) { text = text.split(name).join(' '); });
   return text;

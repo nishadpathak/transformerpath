@@ -40,7 +40,7 @@ const { stampHtml } = require('./adsense-inject');
 const { ensureLegalFooter } = require('./lib/legal-footer');
 const { ensureSiteX, chromeGaps } = require('./lib/site-x');
 const { ensureSkipTarget } = require('./lib/skip-target');
-const { ensureAnalytics } = require('./lib/analytics-stamp');
+const { ensureAnalytics, isExcluded, hasScript } = require('./lib/analytics-stamp');
 const { rootAbsoluteAssets } = require('./lib/shadow-asset-paths');
 
 const DIST = 'dist';
@@ -57,6 +57,7 @@ const DIRS = [
   'components', 'directory', 'events', 'speakers', 'grids', 'intel', 'knowledge', 'machinery', 'manufacturers', 'suppliers',
   'markets', 'materials', 'media', 'parts', 'projects', 'buy-early', 'spare-capacity', 'lead-times', 'bottlenecks', 'factory-capacity', 'commissioning-jobs', 'templates', 'tenders', 'tender-watch', 'data-centre-stages', 'topics', 'utilities',
   'viz', 'vendor', 'workspace-hub',
+  'resources', 'social', 'students',
 ];
 
 // Individual files from directories that are NOT wholly public.
@@ -346,6 +347,7 @@ let stampErrors = 0;
       continue;
     }
     if (next !== html) { fs.writeFileSync(p, next); stamped++; }
+    if (!isExcluded(next, rel) && !(hasScript(next, 'consent.js') && hasScript(next, 'analytics.js'))) { console.error('  ! analytics stamp missing on ' + rel); stampErrors++; }
     const gaps = chromeGaps(next);
     if (gaps.length) {
       console.error('  ! X account link missing on ' + rel + ': ' + gaps.join(', '));

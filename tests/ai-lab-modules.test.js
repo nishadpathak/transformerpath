@@ -5,7 +5,7 @@ const L=require(path.join(root,'ai-lab/modules.js'));
 const lab=read('ai-lab/index.html');
 // Guardrails embedded + counts real (267, never supplied stale 272)
 assert.strictEqual(L.GUARDRAILS.counts.tenders,267);
-assert.strictEqual(L.GUARDRAILS.counts.manufacturers,999);
+assert.strictEqual(L.GUARDRAILS.counts.manufacturers,1098);
 assert.strictEqual(L.GUARDRAILS.counts.awards,74);
 assert.strictEqual(L.GUARDRAILS.counts.grids,151);
 assert(!lab.includes('272'),'no stale 272 count');

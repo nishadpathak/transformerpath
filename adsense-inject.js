@@ -17,6 +17,7 @@
 'use strict';
 
 const cfg = require('./adsense-config');
+const { isExcluded } = require('./lib/analytics-stamp');
 
 const SLOT_RE = /^\d{8,12}$/;
 const LOADER_RE = /<script\b[^>]*\bsrc=["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'][^>]*>\s*<\/script>/gi;
@@ -197,7 +198,7 @@ function stampHtml(html, rel) {
   }
   // The homepage already has the consent controls. The visual-only hero
   // frame must not draw a second banner under the parent's tinted scrim.
-  if (norm(rel) === 'hero-3d.html') return out.replace(CONSENT_SCRIPT_RE, '');
+  if (norm(rel) === 'hero-3d.html' || isExcluded(out, rel)) return out.replace(CONSENT_SCRIPT_RE, '');
   if (!/consent\.js/.test(out)) {
     out = injectBeforeHeadClose(out, '<script src="/consent.js" defer></script>');
   }

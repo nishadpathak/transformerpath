@@ -146,7 +146,8 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
        transaction or checkout reference ever travels in these. */
     'user_role page_type scope_grade offer_id entry_source prompt_id rating ' +
     'destination_type cta_target has_rating_inputs citations_count has_scope_tag latency_ms ' +
-    'price_usd referrer_page_type has_kv_mva component_or_type is_verified is_sponsored').split(' ');
+    'price_usd referrer_page_type has_kv_mva component_or_type is_verified is_sponsored ' +
+    'supplier utility project component_category entity event_id registration_type path').split(' ');
 
   /* Enum dimensions are validated, not trusted: an unknown value is dropped
      rather than reported, so a stray data attribute cannot invent a segment.
@@ -154,7 +155,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
      page explicitly supplies a known role. */
   var ENUMS = {
     user_role: ['utility_epc', 'oem_manufacturer', 'component_supplier', 'engineer_consultant', 'unknown'],
-    page_type: ['ai_lab', 'tenders', 'markets', 'manufacturers', 'guides', 'pricing', 'rfq', 'intel', 'data', 'learn', 'events', 'home', 'other'],
+    page_type: ['ai_lab', 'tenders', 'markets', 'manufacturers', 'guides', 'pricing', 'rfq', 'intel', 'data', 'learn', 'events', 'home', 'checkout', 'claim', 'suppliers', 'tools', 'jobs', 'students', 'other'],
     scope_grade: ['confirmed', 'inferred', 'unknown'],
     offer_id: ['tenders_csv_99', 'data_csvs', 'learning_199', 'engineering_pro_599', 'verified_profile', 'sponsorship'],
     mode: ['tender_intel', 'inquiry_builder', 'iec_ieee_qa', 'supplier_matcher', 'spec_finder'],
@@ -174,6 +175,12 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
     if (/^\/data(?:\.html)?$/.test(path)) return 'data';
     if (/^\/(learn|book|academy|engineer-track)(?:\.html|\/|$)/.test(path)) return 'learn';
     if (/^\/events(?:\.html|\/|$)/.test(path)) return 'events';
+    if (/^\/checkout(?:\/|$)/.test(path)) return 'checkout';
+    if (/^\/claim-listing(?:\/|$)/.test(path)) return 'claim';
+    if (/^\/suppliers(?:\.html|\/|$)/.test(path)) return 'suppliers';
+    if (/^\/tools(?:\.html|\/|$)/.test(path)) return 'tools';
+    if (/^\/jobs(?:\.html|\/|$)/.test(path)) return 'jobs';
+    if (/^\/students(?:\.html|\/|$)/.test(path)) return 'students';
     if (path === '/' || path === '/index.html') return 'home';
     return 'other';
   }
@@ -338,7 +345,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
      the page's Open Graph tags so every link prefills correctly on any page,
      and injects its own lightweight button styles so it needs no stylesheet
      edits. Fires a conversion event through whichever analytics is active. */
-  window.TP_FOLLOW_URL = 'https://www.linkedin.com/company/transformerpath';
+  window.TP_FOLLOW_URL = 'https://www.linkedin.com/company/transformerpath/';
   (function () {
     function meta(name) {
       var el = document.querySelector('meta[property="' + name + '"]') ||
@@ -529,6 +536,11 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
     if (/^\/ai-lab(?:\/|$)/.test(path)) track('ai_lab_opened', { entry_source: entrySource() });
     if (/^\/books(?:\/|\.html|$)/.test(path)) track('book_view', { book: 'series' });
     if (/^\/verified(?:\/|\.html|$)/.test(path)) track('verified_view', {});
+    var claim = /^\/claim-listing\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (claim && claim[1] !== 'received') track('claim_listing_view', { manufacturer: claim[1] });
+    var supplier = /^\/suppliers\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (supplier) track('directory_profile_view', { section: 'suppliers', supplier: supplier[1] });
+    if (path === '/404.html' || /not found/i.test(document.title)) track('page_not_found', { path: path });
     var profile = /^\/manufacturers\/([a-z0-9_-]+)\/?$/.exec(path);
     if (profile) track('manufacturer_view', { manufacturer: profile[1] });
     var lab = /^\/laboratories\/([a-z0-9_-]+)\/?$/.exec(path);
