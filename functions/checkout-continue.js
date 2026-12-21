@@ -167,7 +167,18 @@ async function openSession(opts) {
     err.missing = ['STRIPE_SECRET_KEY'];
     throw err;
   }
-  const price = await checkoutSession.priceForProduct(opts.product, secret, opts.fetchImpl);
+  const spec = require('../lib/paid-listings').PAYMENT_LINKS[opts.product];
+  const isChristmas = !!(spec && spec.christmas);
+  if (isChristmas && !checkoutSession.christmasOpen(spec)) {
+    const err = new Error('christmas_ended');
+    err.code = 'christmas_ended';
+    throw err;
+  }
+  /* Christmas specials use inline price_data (see checkout-session);
+   * no Payment Link price lookup and no full-price fallback. */
+  const price = isChristmas
+    ? { priceId: '', automaticTax: true, billingAddressCollection: 'auto', metadata: {} }
+    : await checkoutSession.priceForProduct(opts.product, secret, opts.fetchImpl);
   if (!price) {
     const err = new Error('price');
     throw err;
@@ -372,7 +383,8 @@ exports.handler = async function (event) {
     }
     const csvProduct = product.indexOf('csv_') === 0;
     const priceLookupFailed = err && (err.message === 'price' || err.step === 'payment_links' || err.step === 'line_items' || err.step === 'prices');
-    if (err && err.code !== 'payment_link_inactive' && (err.step === 'session' || (csvProduct && priceLookupFailed))) {
+    const isChristmas = product.indexOf('_christmas') !== -1;
+    if (!isChristmas && err && err.code !== 'payment_link_inactive' && (err.step === 'session' || (csvProduct && priceLookupFailed))) {
       const fallbackUrl = checkoutSession.paymentLinkFallback(product, {
         placement: placement,
         email: email,
