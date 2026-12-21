@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jobs — TransformerPath</title>
+<title>Transformer Industry Jobs | TransformerPath</title>
 <link rel="canonical" href="https://transformerpath.com/jobs.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TransformerPath">
-<meta property="og:title" content="Jobs — TransformerPath">
-<meta property="og:description" content="Transformer industry jobs worldwide — employer careers pages and listed roles in design, manufacturing, service and sales at GE Vernova, Hitachi Energy, Siemens Energy and more.">
+<meta property="og:title" content="Transformer Industry Jobs | TransformerPath">
+<meta property="og:description" content="Find transformer jobs in design, manufacturing, testing and field service. Check verified openings by employer and location, then apply directly.">
 <meta property="og:url" content="https://transformerpath.com/jobs.html">
 <meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Transformer industry jobs worldwide — employer careers pages and listed roles in design, manufacturing, service and sales at GE Vernova, Hitachi Energy, Siemens Energy and more.">
+<meta name="description" content="Find transformer jobs in design, manufacturing, testing and field service. Check verified openings by employer and location, then apply directly.">
 <link rel="stylesheet" href="/style.css?v=16">
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><link rel="icon" href="/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
@@ -42,6 +42,11 @@
 .controls { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
 .controls input, .controls select { padding:9px 13px; border:1px solid var(--border); border-radius:8px; font-size:.92rem; font-family:inherit; }
 .controls input { flex:1; min-width:180px; }
+#liveFilters[hidden] { display:none; }
+#liveFilters { display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin:0 0 8px; }
+#liveFilters label { flex:1 1 200px; color:var(--ink); }
+#liveFilters input, #liveFilters select { display:block; width:100%; min-width:0; margin-top:4px; background:var(--card); color:var(--ink); }
+#liveResults { color:var(--muted); margin:0 0 12px; }
 .stat-row { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-bottom:26px; }
 .stat-row .s b { display:block; font-size:1.8rem; color:var(--accent); text-align:center; }
 .stat-row .s small { color:var(--muted); font-size:.82rem; }
@@ -149,7 +154,8 @@
 <section class="hero" style="padding:50px 0 40px">
   <div class="container">
     <h1 style="font-size:2.2rem">Transformer Industry <span>Jobs</span></h1>
-    <p>A directory of transformer employers and their careers pages, plus listed roles. Verified live openings appear here once a vacancy check confirms them.</p>
+    <p>Find transformer jobs in design, manufacturing, testing, field service and sales. Start with a specific vacancy checked by TransformerPath, then apply directly through the employer. If there is no matching vacancy, browse employer careers pages separately.</p>
+    <p><a href="#liveBoard">Browse verified transformer job openings</a> · <a href="/students.html">Explore transformer career paths</a></p>
   </div>
 </section>
 
@@ -211,21 +217,141 @@
 
     <div class="stat-row" id="statRow">
 <!--SSR:jobs-stats-->
-<div class="s"><b>0</b><small>Live openings</small></div>
+<div class="s"><b>14</b><small>Live openings</small></div>
      <div class="s"><b>30</b><small>Employers</small></div>
      <div class="s"><b>18</b><small>Countries</small></div>
      <div class="s"><b>90</b><small>typical role types listed by employers</small></div>
 <!--/SSR:jobs-stats-->
 </div>
 
-    <div class="section-head" style="margin-bottom:18px"><h2>Live openings</h2><p>Counted only when an automatic check has recorded a specific vacancy URL, a capture date, and a verification date. A post drops off 30 days after that verification date. FEATURED is a labelled pin above other live openings and is promotional placement, not an editorial recommendation. The automatic check never sets that pin. None are on file. Paylocity job 3846464 (Pennsylvania Transformer Technology) returned HTTP 404 on 14 Oct 2026, so it is not listed as open.</p></div>
+    <div class="section-head" style="margin-bottom:18px"><h2>Live openings</h2><p>Each live opening links to one specific vacancy and shows when its application link was checked. Roles drop off on the employer’s stated closing date or 30 days after verification, whichever comes first. FEATURED marks promotional placement, not an editorial recommendation.</p></div>
+    <div id="liveFilters" class="controls" role="group" aria-label="Filter live openings" hidden>
+      <label for="liveSearch">Search live openings<input id="liveSearch" type="search" placeholder="Job title, employer, city or country" aria-controls="liveBoard"></label>
+      <label for="liveFunction">Job function<select id="liveFunction" aria-controls="liveBoard"><option value="">All functions</option></select></label>
+    </div>
+    <p id="liveResults" role="status" hidden></p>
     <div id="liveBoard">
 <!--SSR:jobs-live-->
-<p class="jobs-empty">0 live openings. No vacancy has passed the check right now. Use the employer careers pages below, or <a href="/subscribe.html">get the Daily Brief</a> for industry news by email.</p>
+<div class="live-row">
+     <span class="lt">Senior Field Service Engineering - Transformers</span>
+     <span class="lc">Hitachi Energy</span>
+     <span class="ll">📍 Abu Dhabi, United Arab Emirates</span>
+     <span class="ld">Service &amp; Field · verified 2026-12-21</span>
+     <a class="lapply" href="https://www.hitachienergy.com/careers/open-jobs/details/JID3-231726" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Engineer 2 – Electrical Component</span>
+     <span class="lc">GE Vernova</span>
+     <span class="ll">📍 Clearwater, Florida, USA</span>
+     <span class="ld">Engineering &amp; Design · verified 2026-12-21</span>
+     <a class="lapply" href="https://careers.gevernova.com/engineer-2-electrical-component/job/R5061950" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Engineer – Electrical Component</span>
+     <span class="lc">GE Vernova</span>
+     <span class="ll">📍 Vadodara, Gujarat, India</span>
+     <span class="ld">Engineering &amp; Design · verified 2026-12-21</span>
+     <a class="lapply" href="https://careers.gevernova.com/engineer-electrical-component/job/R5060408" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Production Quality Control Specialist</span>
+     <span class="lc">GE Vernova</span>
+     <span class="ll">📍 Vadodara, Gujarat / Madhya Pradesh, India</span>
+     <span class="ld">Manufacturing &amp; Quality · verified 2026-12-21</span>
+     <a class="lapply" href="https://careers.gevernova.com/production-quality-control-specialist/job/R5062227" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Lead Electrical Engineer – Transformer</span>
+     <span class="lc">GE Vernova</span>
+     <span class="ll">📍 Haiphong, Vietnam</span>
+     <span class="ld">Engineering &amp; Design · verified 2026-12-21</span>
+     <a class="lapply" href="https://careers.gevernova.com/lead-electrical-engineer-transformer-haiphong-vietnam/job/R5058828" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Lead Engineer – Mechanical Component</span>
+     <span class="lc">GE Vernova</span>
+     <span class="ll">📍 Vadodara, Gujarat, India</span>
+     <span class="ld">Engineering &amp; Design · verified 2026-12-21</span>
+     <a class="lapply" href="https://careers.gevernova.com/lead-engineer-mechanical-component/job/R5052023" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Senior Power Transformer Service Engineer – Center of Excellence</span>
+     <span class="lc">GE Vernova</span>
+     <span class="ll">📍 Dubai, UAE / Saudi Arabia / Türkiye</span>
+     <span class="ld">Service &amp; Field · verified 2026-12-21</span>
+     <a class="lapply" href="https://careers.gevernova.com/senior-power-transformer-service-engineer-center-of-excellence/job/R5057256" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Manufacturing Quality Control Experienced Professional</span>
+     <span class="lc">Hitachi Energy</span>
+     <span class="ll">📍 Hefei, China</span>
+     <span class="ld">Manufacturing &amp; Quality · verified 2026-12-21</span>
+     <a class="lapply" href="https://www.hitachienergy.com/careers/open-jobs/details/JID3-232776" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">R&amp;D Design Engineer – Insulation and Components Global Product Care</span>
+     <span class="lc">Hitachi Energy</span>
+     <span class="ll">📍 Łódź, Poland / Guarulhos, Brazil / Ludvika, Sweden / Vadodara, India</span>
+     <span class="ld">Engineering &amp; Design · verified 2026-12-21</span>
+     <a class="lapply" href="https://www.hitachienergy.com/careers/open-jobs/details/JID3-229951" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Test Supervisor – LPT</span>
+     <span class="lc">Hitachi Energy</span>
+     <span class="ll">📍 South Boston, Virginia, USA</span>
+     <span class="ld">Testing &amp; Diagnostics · verified 2026-12-21</span>
+     <a class="lapply" href="https://www.hitachienergy.com/careers/open-jobs/details/JID3-231939" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Diagnostic and Condition Assessment Engineer</span>
+     <span class="lc">Hitachi Energy</span>
+     <span class="ll">📍 Ludvika, Sweden</span>
+     <span class="ld">Testing &amp; Diagnostics · verified 2026-12-21</span>
+     <a class="lapply" href="https://www.hitachienergy.com/careers/open-jobs/details/JID3-231132" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Production Engineer</span>
+     <span class="lc">Hitachi Energy</span>
+     <span class="ll">📍 Maneja, Gujarat, India</span>
+     <span class="ld">Manufacturing &amp; Quality · verified 2026-12-21</span>
+     <a class="lapply" href="https://www.hitachienergy.com/careers/open-jobs/details/JID3-231126" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Project Manager in Transformer Service</span>
+     <span class="lc">Hitachi Energy</span>
+     <span class="ll">📍 Mont-Saint-Hilaire, Québec, Canada</span>
+     <span class="ld">Service &amp; Field · verified 2026-12-21</span>
+     <a class="lapply" href="https://www.hitachienergy.com/careers/open-jobs/details/JID3-229779" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
+<div class="live-row">
+     <span class="lt">Pintor I</span>
+     <span class="lc">Hitachi Energy Colombia S.A.S.</span>
+     <span class="ll">📍 Dosquebradas, Risaralda, Colombia</span>
+     <span class="ld">Manufacturing &amp; Quality · verified 2026-12-21</span>
+     <a class="lapply" href="https://www.hitachienergy.com/latam/es/careers/open-jobs/details/JID3-229590" target="_blank" rel="noopener">Apply →</a>
+
+   </div>
 <!--/SSR:jobs-live-->
 </div>
 
-    <div class="section-head" style="margin:36px auto 8px"><h2>Listed openings</h2><p>One role per page. These are not the counted live-openings board. Location is shown as published. Apply using the instruction on the role page.</p></div>
+    <details style="margin:16px 0 24px">
+      <summary>How do I apply for a transformer job?</summary>
+      <p>Choose a live opening and select Apply to open the employer’s vacancy page. TransformerPath does not accept applications on behalf of employers. A careers-page link is useful for monitoring a company, but it does not confirm a specific job is open.</p>
+    </details>
+    <div class="section-head" style="margin:36px auto 8px"><h2>Previously listed roles</h2><p>Previously listed roles for reference. These are not counted as live openings; confirm the role is still open with the employer before applying.</p></div>
     <div class="live-row">
       <span class="lt"><a href="/jobs/transformer-factory-manager/">Transformer Factory Manager</a></span>
       <span class="lc">Ameeri Industries W.L.L.</span>
@@ -746,8 +872,34 @@ function rootHref(url) {
 }
 function renderLive(rows){
   liveRows = rows || [];
+  const search = document.getElementById('liveSearch');
+  const functionSelect = document.getElementById('liveFunction');
+  functionSelect.length = 1;
+  [...new Set(liveRows.map(job => job.fn).filter(Boolean))].sort().forEach(fn => {
+    const option = document.createElement('option');
+    option.value = option.textContent = fn;
+    functionSelect.appendChild(option);
+  });
+  const lc = document.getElementById('liveCount'); if (lc) lc.textContent = liveRows.length;
+  const ls = document.getElementById('liveStat'); if (ls) ls.textContent = liveRows.length;
+  document.getElementById('liveFilters').hidden = liveRows.length === 0;
+  document.getElementById('liveResults').hidden = liveRows.length === 0;
+  search.addEventListener('input', renderFilteredLive);
+  functionSelect.addEventListener('change', renderFilteredLive);
+  renderFilteredLive();
+}
+function renderFilteredLive(){
   const board = document.getElementById('liveBoard');
-  board.innerHTML = liveRows.length ? liveRows.map(j=>
+  const search = document.getElementById('liveSearch');
+  const functionValue = document.getElementById('liveFunction').value;
+  const normalize = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+  const filtered = liveRows.filter(job =>
+    (!functionValue || job.fn === functionValue) &&
+    terms.every(term => normalize([job.t, job.co, job.loc, job.fn].join(' ')).includes(term)));
+  document.getElementById('liveResults').textContent =
+    'Showing ' + filtered.length + ' of ' + liveRows.length + ' live openings';
+  board.innerHTML = filtered.length ? filtered.map(j=>
     `<div class="live-row${j.featured?' is-featured':''}">
        <span class="lt">${j.featured?'<span class="job-featured" data-job-featured="1">FEATURED</span> ':''}${escJob(j.t)}</span>
        <span class="lc">${escJob(j.co)}</span>
@@ -755,9 +907,9 @@ function renderLive(rows){
        <span class="ld">${escJob(j.fn||'')} · verified ${escJob(j.last_verified_at)}</span>
        <a class="lapply" href="${rootHref(j.posting_url)}" target="_blank" rel="noopener">Apply →</a>
        ${j.featured?'<p class="job-featured-note">'+escJob(j.featured_note||'')+'</p>':''}
-     </div>`).join("") : '<p class="jobs-empty">0 live openings. No vacancy has passed the check right now. Use the employer careers pages below, or <a href="/subscribe.html">get the Daily Brief</a> for industry news by email.</p>';
-  const lc = document.getElementById('liveCount'); if (lc) lc.textContent = liveRows.length;
-  const ls = document.getElementById('liveStat'); if (ls) ls.textContent = liveRows.length;
+     </div>`).join("") : liveRows.length
+       ? '<p class="jobs-empty">No live openings match these filters. Try another search or choose All functions.</p>'
+       : '<p class="jobs-empty">0 live openings. No vacancy has passed the check right now. Use the employer careers pages below, or <a href="/subscribe.html">get the Daily Brief</a> for industry news by email.</p>';
 }
 function renderSignals(rows){
   const el = document.getElementById('signalBoard');
@@ -772,8 +924,12 @@ function renderSignals(rows){
      </div>`).join('');
 }
 renderSignals(SIGNALS);
-fetch('/data/job-postings.json').then(function(r){ return r.json(); }).then(function(doc){
-  var rows = (window.TPJobBoard ? TPJobBoard.publicOpenings(doc.published || []) : []).map(function(row){ return TPJobBoard.displayRow(row); });
+fetch('/data/job-postings.json').then(function(r){
+  if (!r.ok) throw new Error('Job data unavailable');
+  return r.json();
+}).then(function(doc){
+  if (!window.TPJobBoard || !doc || !Array.isArray(doc.published)) return;
+  var rows = TPJobBoard.publicOpenings(doc.published).map(function(row){ return TPJobBoard.displayRow(row); });
   renderLive(rows);
   if (typeof renderBoard === 'function') renderBoard();
 }).catch(function(){});
