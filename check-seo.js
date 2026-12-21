@@ -332,8 +332,10 @@ files.forEach(function (file) {
           const start = rec.s || rec.start;
           const gotStart = String(n.startDate || '');
           if (gotStart.slice(0, 10) !== start) fail(rel + ': startDate ' + gotStart + ' != ' + start);
-          const off = schema.zoneOffset(start, eventSeo.timezoneFor(rec));
-          if (off && gotStart.indexOf('T') === -1 && gotStart !== start + off) fail(rel + ': startDate missing timezone ' + gotStart);
+          /* A plain calendar date is a valid schema.org Date; date+offset
+           * without a time is invalid ISO 8601, so timezone is only
+           * required when a clock time is actually published. */
+          if (gotStart.indexOf('T') !== -1 && !/T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(gotStart)) fail(rel + ': startDate datetime missing timezone ' + gotStart);
           const clocks = schema.clocksIn((rec.v || rec.venue || '') + ' ' + (rec.d || rec.description || ''));
           if (clocks.length && gotStart.indexOf('T') === -1) fail(rel + ': start time missing ' + gotStart);
           const end = rec.e || rec.end;
