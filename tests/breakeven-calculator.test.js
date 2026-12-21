@@ -35,4 +35,9 @@ assert.ok(pilot.includes('that month extends free until it is delivered'), 'risk
 assert.ok(pilot.includes('We do not guarantee sales, leads, ranking or enquiry volume'), 'no-guarantee wording');
 const dist = fs.readFileSync(path.join(__dirname, '..', 'build-dist.js'), 'utf8');
 assert.ok(dist.includes("'breakeven-calculator.js'"), 'calculator ships in dist allowlist');
+const js = fs.readFileSync(path.join(__dirname, '..', 'breakeven-calculator.js'), 'utf8');
+assert.ok(js.includes('data-be-card'), 'shareable result card rendered');
+assert.ok(js.includes('Screenshot and share'), 'card invites screenshot sharing');
+assert.ok(js.includes('does not guarantee enquiries'), 'disclaimer on card itself');
+assert.ok(!/rating|score/i.test(js.replace(/no company rating\/score/, '')), 'no fake company rating/score');
 console.log('breakeven-calculator.test.js OK');
