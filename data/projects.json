@@ -6825,7 +6825,9 @@
       "last_verified": "2026-09-01"
     },
     {
-      "project": "Nueva Línea HVDC Kimal – Lo Aguirre 500 kV",
+      "project": "Nueva Línea HVDC Kimal – Lo Aguirre ±600 kV",
+      "project_slug": "nueva-linea-hvdc-kimal-lo-aguirre-500-kv",
+      "project_update": "Chile’s system operator identifies NUP 1639 as a ±600 kV DC, 3,000 MW bipole. These are transmission-link ratings, not individual transformer ratings. Its September–October 2026 report records completion of the AC and converter-station equipment purchase-order milestone on 23 June 2026. Major-equipment factory acceptance tests were scheduled for 20 December 2026 to 15 October 2027; the report does not confirm they started. This construction record is not an open tender notice.",
       "country": "Chile",
       "project_country": "Chile",
       "buyer_country": null,
@@ -6835,20 +6837,22 @@
       "utility": "Conexión Kimal–Lo Aguirre (consorcio ISA + Transelec + China Southern Power Grid)",
       "epc": "ESINEL (ingeniería y diseño civil, Tramo N3)",
       "transformer_requirement": "INFERRED",
-      "voltage": "500 kV HVDC",
+      "voltage": "±600 kV HVDC",
       "status": "construction",
       "manufacturer": null,
       "expected": "2029",
       "sources": [
+        "https://www.coordinador.cl/wp-content/uploads/2026/06/Cuenta-Publica-Gestion-2025-CEN.pdf#page=45",
+        "https://www.coordinador.cl/wp-content/uploads/2026/12/RBN9-rev.0.pdf#page=3",
         "https://copesa-la-tercera-prod.web.arc-cdn.net/pulso/noticia/sea-aprueba-megalinea-de-transmision-kimal-lo-aguirre-construccion-se-proyecta-para-2029/",
         "https://www.induambiente.com/secciones/noticias/sea-otorga-permiso-ambiental-a-megalinea-de-transmision-kimal-lo-aguirre",
         "https://esinel.cl/esinel-ingenieros-se-adjudico-la-ingenieria-y-diseno-civil-del-tramo-n3-de-la-linea-hvdc-de-corriente-continua-de-conexion/",
         "https://www.fne.gob.cl/fne-aprueba-consorcio-entre-isa-transelec-y-china-southern-power-grid-para-construir-linea-de-transmision-kimal-lo-aguirre/"
       ],
-      "src_label": "SEA approval (La Tercera); InduAmbiente; ESINEL award; FNE",
+      "src_label": "Coordinador Eléctrico Nacional; other project sources",
       "related_market": "Chile",
       "related_intel": "",
-      "last_verified": "2026-09-01"
+      "last_verified": "2026-12-21"
     },
     {
       "project": "Línea de Transmisión Cardones – Polpaico 2x500 kV",
