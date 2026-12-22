@@ -32,6 +32,21 @@ const SECTIONS = [
   { file: 'data/supplier-listings.json', dir: 'suppliers', hub: 'suppliers.html', title: 'Suppliers, distributors & services', blurb: 'Distributors, representatives, containment and handling-equipment suppliers, and field-service firms around transformers — listed separately from manufacturers so factory capability is never implied. Free unclaimed listings.' }
 ];
 
+const { addGuide, guides } = require('./lib/directory-buying-guide');
+function buyerPanel(section, row) {
+  const guide = guides.find(g => g[0] + '.html' === section.hub);
+  if (!guide || row.directory_publish !== true) return '';
+  const quote = ['manufacturers', 'suppliers', 'monitoring'].includes(section.dir);
+  const action = quote
+    ? '<a class="btn btn-amber" data-track="directory_rfq_start" data-track-section="' + esc(section.dir) + '" data-track-source="' + esc(row.slug) + '" href="/rfq.html?company=' + encodeURIComponent(row.name) + '">Prepare an RFQ</a><p>TransformerPath reviews your request. This supplier is a preference, not a confirmed recipient.</p>'
+    : '';
+  return '<section aria-label="Buyer checklist" style="margin:1.5rem 0;padding:1rem;border:1px solid var(--border);border-radius:12px">' +
+    '<h2 style="font-size:1.2rem;margin-top:0">' + esc(guide[1]) + '</h2><p>' + esc(guide[2]) + '</p>' +
+    '<details><summary>What to confirm with ' + esc(row.name) + '</summary><ul>' +
+    guide[3].split(';').map(item => '<li>' + esc(item) + '</li>').join('') + '</ul></details>' +
+    '<p><a href="/' + section.hub + '" data-track="directory_compare_return" data-track-section="' + esc(section.dir) + '">Compare listings: ' + esc(section.title) + '</a></p>' + action + '</section>';
+}
+
 function profile(section, row) {
   const url = 'https://transformerpath.com/' + section.dir + '/' + row.slug + '/';
   const loc = locOf(row);
@@ -55,6 +70,7 @@ function profile(section, row) {
     '<p>' + esc(metaDesc.visibleText(outreach.scrubPublic(row.description || ''))) + '</p>' +
     (section.dir === 'manufacturers' ? require('./lib/ep-shanghai-floor').standTagHtml(row.slug) : '') +
     require('./lib/stated-profile').extraFacts(row) +
+    buyerPanel(section, row) +
     '<p>Location: ' + esc(loc) + (row.website ? ' · <a href="' + esc(row.website) + '"' + (section.dir === 'manufacturers' ? ' target="_blank" rel="noopener nofollow" data-track="official_website_click" data-track-manufacturer="' + esc(row.name) + '"' : '') + '>Official website</a>' : '') + '</p>' +
     (row.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.source) + '. Checked ' + esc(row.last_verified || '—') + '.</p>' : '') +
     '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +
@@ -75,10 +91,11 @@ function hub(section, rows) {
   });
   const embedded = JSON.stringify(publicRows).replace(/<\/script/gi, '<\\/script');
   if (outreach.leaked(embedded) || outreach.leakedPlace(embedded)) throw new Error('outreach or place flag leaked into ' + section.hub);
-  const cards = publicRows.map(function (row) {
+  const cards = publicRows.map(function (row, index) {
     const loc = row.country === 'GCC' ? 'GCC' : ([row.state, row.country].filter(Boolean).join(', ') || '—');
-    return '<article class="card" style="padding:16px 18px;margin:0 0 12px">' +
-      '<h2 style="margin:0 0 6px;font-size:1.15rem"><a href="/' + section.dir + '/' + esc(row.slug) + '/">' + esc(row.name) + '</a></h2>' +
+    return '<article itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="card" style="padding:16px 18px;margin:0 0 12px">' +
+      '<meta itemprop="position" content="' + (index + 1) + '">' +
+      '<h2 itemprop="name" style="margin:0 0 6px;font-size:1.15rem"><a itemprop="url" href="/' + section.dir + '/' + esc(row.slug) + '/">' + esc(row.name) + '</a></h2>' +
       '<p style="margin:0 0 6px;color:var(--muted);font-size:.88rem">' + esc(loc) + (row.category ? ' · ' + esc(row.category) : '') + '</p>' +
       '<p style="margin:0 0 8px">' + esc(row.description || '') + '</p>' +
       (row.website ? '<a href="' + esc(row.website) + '">Official website</a>' : '') +
@@ -95,10 +112,10 @@ function hub(section, rows) {
     '<h1>' + esc(section.title) + '</h1>' +
     '<p class="lead" style="color:var(--muted)">' + esc(section.blurb) + '</p>' +
     '<p style="font-weight:800;color:var(--accent)">' + rows.length + ' listings</p>' +
-    cards +
+    '<div itemscope itemtype="https://schema.org/ItemList"><meta itemprop="numberOfItems" content="' + publicRows.length + '">' + cards + '</div>' +
     '</main>\n' + FOOT + '\n<script>window.__TP_SECTION__=' + embedded + ';</script>\n</body></html>\n';
   if (outreach.leaked(html) || outreach.leakedPlace(html)) throw new Error('outreach or place flag leaked into ' + section.hub);
-  fs.writeFileSync(section.hub, require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
+  fs.writeFileSync(section.hub, require('./lib/shadow-asset-paths').rootAbsoluteAssets(addGuide(section.hub, html)));
   console.log(section.hub + ' wrote ' + rows.length);
 }
 
