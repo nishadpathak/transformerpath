@@ -341,6 +341,17 @@ console.log('extra utility listings:', extraUtilities.length);
  * resolves (it was 404) and readers can navigate to procurement profiles
  * worldwide. No fabricated data: groups by the existing profile's country and
  * the grid census region. */
+function gridReference() {
+  const records = [];
+  GRIDS.forEach((market, i) => market.grids.forEach(([name, description, voltage, website], j) => {
+    const context = [market.region, market.country, market.freq && market.freq + ' Hz', voltage, market.sync].filter(Boolean).join(' · ');
+    const title = /^https?:\/\//i.test(website || '') ? '<a class="u-name" href="' + esc(website) + '">' + esc(name) + '</a>' : esc(name);
+    records.push('<article class="u-row" data-grid-key="' + i + '-' + j + '" data-search="grid ' + esc(context) + '">' +
+      '<strong>' + esc(market.country) + '</strong> · ' + title + '<div class="u-blurb">' + esc(description) + '</div><div class="u-blurb">' + esc(context) + '</div></article>');
+  }));
+  return '<details class="u-group" id="gridReference"><summary style="cursor:pointer;padding:16px 0">Grid reference · ' + GRIDS.length + ' markets · ' + records.length +
+    ' records</summary><p>Includes interconnected systems and operator groups. Records may overlap utility profiles and are not additional buyers. Grid voltages are not transformer specifications.</p>' + records.join('') + '</details>';
+}
 function filterUtilities() {
   const bar = document.getElementById('utilityFilters');
   const rows = Array.from(document.querySelectorAll('.u-row[data-search]'));
@@ -348,17 +359,18 @@ function filterUtilities() {
   function update() {
     const words = terms(bar.querySelector('[type=search]').value);
     const only = bar.querySelector('[type=checkbox]').checked;
-    let count = 0;
+    let count = 0, grids = 0;
     rows.forEach(row => {
       const text = terms(row.dataset.search + ' ' + row.textContent).join(' ');
       const show = (!only || row.querySelector('[data-track="utility_procurement_click"]')) && words.every(w => text.includes(w));
       row.style.display = show ? '' : 'none';
-      if (show) count++;
+      if (show) row.dataset.gridKey ? grids++ : count++;
     });
     document.querySelectorAll('.u-country,.u-group').forEach(group => {
       group.style.display = Array.from(group.querySelectorAll('.u-row')).some(row => row.style.display !== 'none') ? '' : 'none';
     });
-    bar.querySelector('output').textContent = count ? count + ' of ' + rows.length + ' profiles' : 'No matches. Clear the search or uncheck the filter.';
+    document.getElementById('gridReference').open = Boolean(words[0] && grids);
+    bar.querySelector('output').textContent = count || grids ? count + ' profiles · ' + grids + ' grid records' : 'No matches. Clear the search or uncheck the filter.';
   }
   bar.addEventListener('input',update);
   bar.hidden = false;
@@ -368,6 +380,21 @@ function filterUtilities() {
   const REGION_ORDER = ['Middle East', 'Europe', 'Asia', 'East Asia', 'South Asia', 'North America', 'Latin America', 'Africa', 'Oceania'];
   const regionByCountry = {};
   const countryRegion = {};
+  const additionalRegions = {
+    "Belize": "Caribbean & Central America",
+    "Barbados": "Caribbean & Central America",
+    "Grenada": "Caribbean & Central America",
+    "Dominica": "Caribbean & Central America",
+    "Saint Vincent and the Grenadines": "Caribbean & Central America",
+    "Tonga": "Oceania",
+    "Samoa": "Oceania",
+    "Solomon Islands": "Oceania",
+    "Palau": "Oceania",
+    "Liberia": "Africa",
+    "The Gambia": "Africa",
+    "United States": "North America"
+  };
+  Object.entries(additionalRegions).forEach(([country, region]) => { countryRegion[ci(country)] = region; });
   GRIDS.forEach(function (g) { countryRegion[ci(g.country)] = g.region; regionByCountry[g.region] = regionByCountry[g.region] || []; });
 
   const rows = [];
@@ -415,7 +442,7 @@ function filterUtilities() {
     '<p class="lead">Find electricity utilities, grid operators and purchasing bodies by market. A network operator is not always the contracting authority. Check the named buyer and deadline in the original notice.</p>' +
     '<div class="u-counts" style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px"><div class="s" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;text-align:center;min-width:110px"><b style="color:var(--text);font-size:1.4rem;display:block">' + utilityCount + '</b><small style="color:var(--muted);font-size:.78rem;font-weight:600">Utility profiles</small></div><div class="s" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;text-align:center;min-width:110px"><b style="color:var(--text);font-size:1.4rem;display:block">' + Object.keys(grouped).length + '</b><small style="color:var(--muted);font-size:.78rem;font-weight:600">Regions</small></div><div class="s" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;text-align:center;min-width:110px"><b style="color:var(--text);font-size:1.4rem;display:block">' + new Set(STRATEGIC.map(function (u) { return u.country; }).concat(extraUtilities.map(function (row) { return outreach.publicCountry(row.country); }))).size + '</b><small style="color:var(--muted);font-size:.78rem;font-weight:600">Countries</small></div></div>' +
     '<div id="utilityFilters" hidden style="margin:18px 0"><label>Search utilities <input type="search" placeholder="Name, market or role" style="max-width:100%;padding:8px"></label> <label><input type="checkbox"> Official procurement links only</label> <output aria-live="polite"></output></div>' +
-    blocks +
+    blocks + gridReference() +
     '<script>(' + filterUtilities.toString() + ')()</script>' +
     '<p style="font-size:.8rem;color:var(--muted);margin-top:22px">Profiles are informational and compiled from public utility / operator filings and announcements; coverage grows with the grid census. Report a <a href="mailto:hello@transformerpath.com?subject=Utilities%20correction" style="color:var(--accent)">correction</a>.</p>' +
     '</main>\n' + FOOT + '\n<script src="analytics.js" defer></script>\n</body>\n</html>';
