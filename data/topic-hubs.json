@@ -44,8 +44,29 @@
       "event_keywords": ["transformer", "power", "insulation"]
     },
     {
-      "key": "crgo", "label": "CRGO / electrical steel", "type": "material",
-      "description": "Grain-oriented electrical steel (CRGO) — material intelligence, producers, processors and engineering.",
+      "key": "crgo", "label": "Transformer Electrical Steel Suppliers (CRGO / GOES)", "type": "material",
+      "seo_title": "Transformer Electrical Steel Suppliers | TransformerPath",
+      "seo_description": "Find transformer core steel mills and processors. Compare CRGO/GOES coils, slit strip, cut laminations and assembled cores before requesting a quote.",
+      "description": "Source transformer electrical steel by what you need delivered: mill coil, slit strip, cut laminations or a finished core. CRGO and GOES refer to grain-oriented electrical steel for transformer cores; a mill and a core processor are not interchangeable.",
+      "buyer_questions": [
+        {
+          "question": "Who supplies electrical steel for transformer cores?",
+          "answer": "Mills make grain-oriented electrical steel. Service centres may slit coils or cut laminations, while core manufacturers may supply stacked or wound assemblies. Ask who makes the steel and who performs each processing step; the same company may do more than one."
+        },
+        {
+          "question": "What should a CRGO or GOES RFQ include?",
+          "answer": "Specify the grade or required loss limit and its test conditions, thickness, delivery form, quantity and destination. For cut or assembled cores, include the drawing and applicable tolerances. Ask for the mill identity and lot test certificate, and distinguish steel-sheet loss from any finished-core loss guarantee."
+        }
+      ],
+      "buyer_sources": [
+        { "label": "thyssenkrupp Steel: grain-oriented electrical steel product range", "url": "https://www.thyssenkrupp-steel.com/en/products/electrical-steel/electrical-steel-grain-oriented/electrical-steel-grain-oriented.html" },
+        { "label": "NLMK: grain-oriented transformer steel catalogue", "url": "https://www.nlmk.com/en/products/transformer-steel/" }
+      ],
+      "buyer_links": [
+        { "label": "Read the CRGO price and grade monitor", "url": "/materials/crgo/" },
+        { "label": "Browse transformer component suppliers", "url": "/components.html" },
+        { "label": "Prepare a transformer component RFQ", "url": "/rfq.html" }
+      ],
       "match_directory": { "supplier_label": "CRGO (core steel)" },
       "intel_keywords": ["crgo", "grain-oriented", "electrical steel", "silicon steel", "core steel", "grain oriented"],
       "knowledge_slugs": ["transformer-core-build", "transformer-core-clamping", "transformer-core-annealing", "core-loss-hysteresis-eddy"],

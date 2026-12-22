@@ -103,6 +103,7 @@ function crgoPage() {
     '<h1>CRGO Electrical Steel <span style="color:var(--accent)">Market Monitor</span></h1>' +
     '<p class="lead" id="crgo-why"><b>There is no public daily index for CRGO.</b> Grain-oriented electrical steel is a negotiated, grade-specific material. A single US or China figure with no grade, thickness and basis is not a comparable price — so TransformerPath does not publish a CRGO price. The reference table stays at GRADE NOT SPECIFIED until a verified, grade- and basis-specific reference exists.</p>' +
     '<div class="cr-note"><b style="color:var(--text)">Why prices differ:</b> CRGO price varies according to the factors below. Comparing two prices without matching these is misleading; that is why a single "global CRGO number" is not shown.</div>' +
+    '<p>Buying material rather than tracking prices? <a href="/topics/crgo/">Find transformer electrical steel suppliers and prepare a CRGO RFQ</a>.</p>' +
     '<div class="cr-h2">Factors that determine CRGO price</div>' + factorsHtml +
     '<div class="cr-h2">Reference table <span style="font-size:.9rem;color:var(--muted);font-weight:600;text-transform:none">(grade- and basis-specific verified figures only)</span></div>' +
     table +
