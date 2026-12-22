@@ -13,3 +13,11 @@ for (const row of listings.filter(r => r.directory_publish)) {
   assert(html.includes('utilities/' + row.slug + '/'), row.slug);
   assert(fs.existsSync('utilities/' + row.slug + '/index.html'), row.slug);
 }
+
+const census = require('../data/utility-census.json');
+const section = html.split('<section id="utilityCensus">')[1].split('</section>')[0];
+const total = census.reduce((sum,g) => sum + g.rows.length, 0);
+assert(total >= 2053, 'Investigate census coverage loss');
+assert.equal(section.split('<li ').length - 1, total);
+assert.equal(section.split('data-roster=').length - 1, census.length);
+for (const group of census) assert(section.includes(group.source), group.title);

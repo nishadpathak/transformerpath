@@ -341,6 +341,27 @@ console.log('extra utility listings:', extraUtilities.length);
  * resolves (it was 404) and readers can navigate to procurement profiles
  * worldwide. No fabricated data: groups by the existing profile's country and
  * the grid census region. */
+// Each roster includes its evidence page. Rows: name, location, optional alias.
+function censusIndex() {
+  const groups = JSON.parse(fs.readFileSync('data/utility-census.json','utf8'));
+  const seen = new Set();
+  const sections = groups.map(({title, source, rows}) => {
+    if (!title || !/^https:\/\//.test(source) || !rows.length) throw Error('Invalid roster: ' + title);
+    const items = rows.map(([name, location, alias]) => {
+      const key = [name, location].join('|').toLowerCase();
+      if (!name || !location || seen.has(key)) throw Error('Invalid census entry: ' + key);
+      seen.add(key);
+      return '<li style="padding:5px 0"><strong>' + esc(name) + '</strong>' +
+        (alias && alias !== name ? ' (' + esc(alias) + ')' : '') + ' · ' + esc(location) + '</li>';
+    });
+    return '<details data-roster="' + esc(title) + '" style="padding:8px 0"><summary style="cursor:pointer">' +
+      esc(title) + ' · <span>' + items.length + '</span></summary><a href="' + esc(source) +
+      '">View source list</a><ul>' + items.join('') + '</ul></details>';
+  });
+  return '<section id="utilityCensus"><h2>Worldwide utility census · ' + seen.size +
+    ' listings</h2><p>Search by utility, city, state or market. These source lists cover selected markets and can overlap profiles and grid records. Locations are not service boundaries. Confirm current ownership and purchasing authority before quoting.</p>' +
+    sections.join('') + '</section>';
+}
 function gridReference() {
   const records = [];
   GRIDS.forEach((market, i) => market.grids.forEach(([name, description, voltage, website], j) => {
@@ -356,10 +377,30 @@ function filterUtilities() {
   const bar = document.getElementById('utilityFilters');
   const rows = Array.from(document.querySelectorAll('.u-row[data-search]'));
   const terms = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().split(/\s+/);
+  const census = document.getElementById('utilityCensus');
+  const rosters = Array.from(census.querySelectorAll('details'), section => ({
+    section, counter: section.querySelector('span'),
+    entries: Array.from(section.querySelectorAll('li'), item => ({
+      item, label: terms(section.dataset.roster + ' ' + item.textContent).join(' ')
+    }))
+  }));
   function update() {
     const words = terms(bar.querySelector('[type=search]').value);
     const only = bar.querySelector('[type=checkbox]').checked;
-    let count = 0, grids = 0;
+    let count = 0, grids = 0, listings = 0;
+    rosters.forEach(({section, counter, entries}) => {
+      let matches = 0;
+      entries.forEach(({item, label}) => {
+        const show = !only && words.every(w => label.includes(w));
+        item.hidden = !show;
+        if (show) matches++;
+      });
+      counter.textContent = matches;
+      section.hidden = !matches;
+      section.open = Boolean(words[0] && matches);
+      listings += matches;
+    });
+    census.hidden = !listings;
     rows.forEach(row => {
       const text = terms(row.dataset.search + ' ' + row.textContent).join(' ');
       const show = (!only || row.querySelector('[data-track="utility_procurement_click"]')) && words.every(w => text.includes(w));
@@ -370,7 +411,7 @@ function filterUtilities() {
       group.style.display = Array.from(group.querySelectorAll('.u-row')).some(row => row.style.display !== 'none') ? '' : 'none';
     });
     document.getElementById('gridReference').open = Boolean(words[0] && grids);
-    bar.querySelector('output').textContent = count || grids ? count + ' profiles · ' + grids + ' grid records' : 'No matches. Clear the search or uncheck the filter.';
+    bar.querySelector('output').textContent = listings || count || grids ? listings + ' listings · ' + count + ' profiles · ' + grids + ' grid records' : 'No matches. Clear the search or uncheck the filter.';
   }
   bar.addEventListener('input',update);
   bar.hidden = false;
@@ -441,8 +482,8 @@ function filterUtilities() {
     '<h1>Transformer <span style="color:var(--accent)">Utilities</span> &amp; Grid Operators</h1>' +
     '<p class="lead">Find electricity utilities, grid operators and purchasing bodies by market. A network operator is not always the contracting authority. Check the named buyer and deadline in the original notice.</p>' +
     '<div class="u-counts" style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px"><div class="s" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;text-align:center;min-width:110px"><b style="color:var(--text);font-size:1.4rem;display:block">' + utilityCount + '</b><small style="color:var(--muted);font-size:.78rem;font-weight:600">Utility profiles</small></div><div class="s" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;text-align:center;min-width:110px"><b style="color:var(--text);font-size:1.4rem;display:block">' + Object.keys(grouped).length + '</b><small style="color:var(--muted);font-size:.78rem;font-weight:600">Regions</small></div><div class="s" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;text-align:center;min-width:110px"><b style="color:var(--text);font-size:1.4rem;display:block">' + new Set(STRATEGIC.map(function (u) { return u.country; }).concat(extraUtilities.map(function (row) { return outreach.publicCountry(row.country); }))).size + '</b><small style="color:var(--muted);font-size:.78rem;font-weight:600">Countries</small></div></div>' +
-    '<div id="utilityFilters" hidden style="margin:18px 0"><label>Search utilities <input type="search" placeholder="Name, market or role" style="max-width:100%;padding:8px"></label> <label><input type="checkbox"> Official procurement links only</label> <output aria-live="polite"></output></div>' +
-    blocks + gridReference() +
+    '<div id="utilityFilters" hidden style="margin:18px 0"><label>Search utilities <input type="search" placeholder="Name, city, market or role" style="max-width:100%;padding:8px"></label> <label><input type="checkbox"> Official procurement links only</label> <output aria-live="polite"></output></div>' +
+    censusIndex() + blocks + gridReference() +
     '<script>(' + filterUtilities.toString() + ')()</script>' +
     '<p style="font-size:.8rem;color:var(--muted);margin-top:22px">Profiles are informational and compiled from public utility / operator filings and announcements; coverage grows with the grid census. Report a <a href="mailto:hello@transformerpath.com?subject=Utilities%20correction" style="color:var(--accent)">correction</a>.</p>' +
     '</main>\n' + FOOT + '\n<script src="analytics.js" defer></script>\n</body>\n</html>';
