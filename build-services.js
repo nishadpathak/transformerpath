@@ -232,7 +232,7 @@ window.__TP_SERVICES__ = ${servJson};
         '<div class="srv-types">' + typesHtml + '</div>' +
         '<div class="card-foot">' +
           (d.website ? '<a href="' + esc(d.website) + '" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Official Website ↗</a>' : '<span></span>') +
-          '<a href="rfq.html?company=' + encodeURIComponent(d.company_name) + '" class="btn btn-amber btn-sm">RFQ / Inquiry →</a>' +
+          '<a href="rfq.html?directory=service&amp;company=' + encodeURIComponent(d.company_name) + '" class="btn btn-amber btn-sm">RFQ / Inquiry →</a>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -268,7 +268,7 @@ ${eventBadges.mountHtml()}
     const keepLocation = keepSourceLocation(row);
     const publicRow = keepLocation ? outreach.publicCopy(row, { keepSourceLocation: true }) : row;
     const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
-      '<title>' + esc(row.company_name) + ' — Unclaimed service listing | TransformerPath</title>' +
+      '<title>' + esc(row.company_name) + ' — Transformer repair &amp; services | TransformerPath</title>' +
       '<meta name="description" content="' + esc(metaDesc.metaDescription(publicRow.description, metaDesc.profileFallback({ name: row.company_name, category: (row.service_types || []).slice(0, 2).join(', ') || 'transformer service listing', city: publicRow.city, country: publicRow.country }))) + '">' +
       '<link rel="canonical" href="' + url + '">' +
       '<meta name="robots" content="' + (row.directory_publish === true ? 'index,follow' : listingRichness.robots(listingRichness.stubProfileIndexable())) + '">' +
@@ -280,6 +280,9 @@ ${eventBadges.mountHtml()}
       (id ? '<p style="font-size:.82rem;color:var(--muted)">Permanent company ID <span data-copy-id="' + esc(id) + '">' + esc(id) + '</span> <span style="opacity:.75">(stable directory identity — not a certification)</span></p>' : '') +
       (row.directory_publish === true ? '' : '<p>Unclaimed listing. No service type is claimed.</p>') +
       '<p>' + esc(metaDesc.visibleText(publicRow.description)) + '</p>' +
+      (capabilitySource && row.directory_publish === true && (publicRow.service_types || []).length ? '<h2>Listed service scope</h2><ul>' + publicRow.service_types.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') +
+      '<h2>What should a transformer repair quote include?</h2><p>Provide the site location, nameplate rating and voltages, fault symptoms, available test reports and outage window. Ask for separate prices for field work, workshop repair, transport and return-to-service tests.</p>' +
+      '<p><a class="btn btn-amber" href="/rfq.html?directory=service&amp;company=' + encodeURIComponent(row.company_name) + '">Prepare a service RFQ</a> · <a href="/services.html">Compare service companies</a></p><p>TransformerPath reviews the request. Naming a provider does not contact it or confirm availability.</p>' +
       (row.event_note && String(row.description || '').indexOf(row.event_note) === -1 ? '<p data-event-note="1">' + esc(row.event_note) + '</p>' : '') +
       require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.company_name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
       '<p>' + (row.directory_publish === true ? 'Location: ' : '') + esc((keepLocation || outreach.publicCountry(row.country) !== 'GCC' ? [publicRow.city, publicRow.country].filter(Boolean).join(', ') : 'GCC') || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +

@@ -681,6 +681,15 @@
     }
     if(p.has('country') && document.getElementById('fld_country')){ document.getElementById('fld_country').value = p.get('country'); }
     if(p.has('quantity') && document.getElementById('fld_qty')){ var qty = parseInt(p.get('quantity'), 10); if(qty > 0) document.getElementById('fld_qty').value = qty; }
+    if(p.get('directory') === 'service' && !p.has('parts') && !p.has('spec') && !p.has('path')){
+      var serviceCategory = document.getElementById('fld_category');
+      if(serviceCategory && !serviceCategory.value){
+        serviceCategory.value = 'Testing / Site Services';
+        if(serviceCategory.value) serviceCategory.dispatchEvent(new Event('change', {bubbles:true}));
+      }
+      var serviceDetails = document.getElementById('fld_details');
+      if(serviceDetails) serviceDetails.placeholder = 'Site, transformer MVA and kV, required work, fault symptoms, test reports and outage window';
+    }
     if(p.has('spec')){
       // Category hubs and /parts/ pages link here with ?spec=<part name>.
       var spec = (p.get('spec') || '').replace(/\s+/g, ' ').trim().slice(0, 120);
