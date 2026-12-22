@@ -165,6 +165,21 @@ function applyOne(file, item, fontFiles, cache) {
   source = html.upsertMetaProperty(source, 'og:title', item.title);
   source = html.upsertMetaProperty(source, 'og:description', item.description);
   source = html.upsertMetaProperty(source, 'og:url', item.canonical);
+  source = html.upsertMetaProperty(source, 'og:site_name', 'TransformerPath');
+  source = html.upsertMetaName(source, 'author', 'TransformerPath');
+  source = html.upsertMetaProperty(source, 'og:locale', /^es\\b/i.test(lang) ? 'es_ES' : 'en_US');
+  // Keep page-specific social images, but give pages without one a useful
+  // crawl/share preview and expose accessible alternative text to platforms.
+  if (!/<meta[^>]+property=["']og:image["']/i.test(source)) {
+    source = html.upsertMetaProperty(source, 'og:image', schema.ORIGIN + '/brand/og-image.png');
+  }
+  const socialImage = (source.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) || [])[1] || '';
+  if (socialImage && !/<meta[^>]+property=["']og:image:alt["']/i.test(source)) {
+    source = html.upsertMetaProperty(source, 'og:image:alt', item.title + ' — TransformerPath');
+  }
+  if (socialImage && !/<meta[^>]+name=["']twitter:image:alt["']/i.test(source)) {
+    source = html.upsertMetaName(source, 'twitter:image:alt', item.title + ' — TransformerPath');
+  }
   source = html.setCanonical(source, item.canonical);
   source = ensureHeadReach(source, item);
   const keptFaq = html.visibleSourceFaq(source);
