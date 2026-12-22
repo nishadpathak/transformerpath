@@ -155,7 +155,7 @@
 2054
 <!--/SSR:cntTotal-->
 </div><div class="lbl">Listed organisations</div></div>
-    <div class="stat-box"><div class="num" id="cntOem">
+    <div class="stat-box"><div class="num" id="cntOem" data-public-manufacturers="1098">
 <!--SSR:cntOem-->
 1,000+
 <!--/SSR:cntOem-->
@@ -455,6 +455,10 @@ Transformer OEMs (1,000+)
       DATA = json.companies || [];
       document.getElementById('cntTotal').textContent = DATA.length;
       var oem = DATA.filter(function(c) { return c.kind === 'manufacturer'; }).length;
+      var oemElSeed = document.getElementById('cntOem');
+      var publicOem = oemElSeed && /^\d+$/.test(String(oemElSeed.getAttribute('data-public-manufacturers') || ''))
+        ? Number(oemElSeed.getAttribute('data-public-manufacturers'))
+        : oem;
       var comp = DATA.filter(function(c) { return c.kind === 'component_supplier'; }).length;
       var countries = {};
       DATA.forEach(function(c) {
@@ -467,7 +471,7 @@ Transformer OEMs (1,000+)
         if (n < 1000) return String(n);
         return (Math.floor(n / 1000) * 1000).toLocaleString('en-US') + '+';
       }
-      var oemLabel = publicCountLabel(oem);
+      var oemLabel = publicCountLabel(publicOem);
       var oemEl = document.getElementById('cntOem');
       if (oemEl) oemEl.textContent = oemLabel;
       var compEl = document.getElementById('cntComp');

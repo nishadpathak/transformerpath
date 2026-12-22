@@ -1009,15 +1009,16 @@ function renderVendors(html) {
   const eventBadges = require('./event-badges');
   const view = directorySsr.vendors(index.companies || []);
   html = replaceInnerById(html, 'cntTotal', String(view.total));
-  let siteStats = {};
-  try { siteStats = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8')); } catch (e) { siteStats = {}; }
-  const oemLabel = siteStats.manufacturersPublicLabel || publicCountLabel(siteStats.manufacturers || view.oem);
-  html = replaceInnerById(html, 'cntOem', oemLabel);
+  html = html.replace(/(<div class="num" id="cntOem")([^>]*)(>)/, function (match, start, attrs, end) {
+    const cleaned = String(attrs || '').replace(/\sdata-public-manufacturers="[^"]*"/g, '');
+    return start + cleaned + ' data-public-manufacturers="' + String(view.oem) + '"' + end;
+  });
+  html = replaceInnerById(html, 'cntOem', publicCountLabel(view.oem));
   html = replaceInnerById(html, 'cntComp', String(view.components));
   html = replaceInnerById(html, 'cntCountries', String(view.countries));
   html = replaceInnerById(html, 'vndVisibleCount', String(view.total));
   html = replaceInnerById(html, 'pillAll', 'All categories (' + view.total + ')');
-  html = replaceInnerById(html, 'pillOem', 'Transformer OEMs (' + oemLabel + ')');
+  html = replaceInnerById(html, 'pillOem', 'Transformer OEMs (' + publicCountLabel(view.oem) + ')');
   html = replaceInnerById(html, 'vndCountry', view.countryOptions);
   html = replaceInnerById(html, 'vndList', view.listHtml);
   html = html.replace(/<script type="application\/json" id="tp-event-badges-data">[\s\S]*?<\/script>\s*<script src="\/event-badges\.js"><\/script>\s*/, '');
