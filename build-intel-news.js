@@ -24,7 +24,8 @@
 const fs = require('fs');
 
 // ── The verified international items (single source of truth). ────────────────
-const ITEMS = JSON.parse(fs.readFileSync('data/intel-news.json', 'utf8'));
+const ITEMS = JSON.parse(fs.readFileSync('data/intel-news.json', 'utf8'))
+  .concat(JSON.parse(fs.readFileSync('data/manufacturing-milestones.json', 'utf8')));
 
 // ── JS-escaping for single-quoted object injections into intel.html. ─────────
 function jstr(s) {
