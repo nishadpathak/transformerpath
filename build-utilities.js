@@ -99,6 +99,100 @@ const STRATEGIC = [
   { name: 'EETC', country: 'Egypt', blurb: 'Egyptian Electricity Transmission Company (EETC) — the state transmission monopsonist, procuring 500/220/66 kV power transformers and substation packages.' },
 ];
 
+const routes = {
+  "dewa": [
+    "Vendor registration guide",
+    "https://www.dewa.gov.ae/en/supplier/main-services/procurement.ashx"
+  ],
+  "terna": [
+    "Supplier qualification and registration",
+    "https://www.terna.it/en/suppliers"
+  ],
+  "bc-hydro": [
+    "BC Bid opportunities",
+    "https://www.bchydro.com/work-with-us/suppliers/bid-opportunities.html"
+  ],
+  "hydro-quebec": [
+    "Register a business",
+    "https://hydroquebec.com/suppliers/becoming-supplier/business-registration.html"
+  ],
+  "transgrid": [
+    "Supplier requirements",
+    "https://www.transgrid.com.au/about-us/suppliers"
+  ],
+  "ntpc": [
+    "Tender notices and vendor enlistment",
+    "https://ntpctender.ntpc.co.in/index/"
+  ],
+  "statnett": [
+    "Supplier qualification guidance",
+    "https://www.statnett.no/en/about-statnett/become-a-supplier-to-statnett/"
+  ],
+  "transpower": [
+    "Open tenders via GETS",
+    "https://www.transpower.co.nz/our-work/industry/supplier-information"
+  ],
+  "uetcl": [
+    "Bids and procurement notices",
+    "https://uetcl.go.ug/tenders-bids/"
+  ],
+  "tenaga-nasional-berhad-tnb": [
+    "Online supplier registration",
+    "https://www.tnb.com.my/doing-business-with-tnb/suppliers/register-as-tnb-supplier"
+  ],
+  "amprion": [
+    "Procurement information",
+    "https://www.amprion.net/Suppliers/Procurement/"
+  ],
+  "50hertz": [
+    "Supplier portal and award notices",
+    "https://www.50hertz.com/en/Partners/Suppliers"
+  ],
+  "pse": [
+    "PSE purchasing platform guidance",
+    "https://www.pse.pl/przetargi/"
+  ],
+  "tata-power": [
+    "Tender listings by contracting company",
+    "https://www.tatapower.com/tender"
+  ],
+  "meralco": [
+    "Vendor and procurement information",
+    "https://www.meralco.com.ph/suppliers"
+  ],
+  "svenska-kraftnat": [
+    "Procurement requirements",
+    "https://www.svk.se/en/stakeholders-portal/procurements/"
+  ],
+  "nhpc": [
+    "Tender notices and archives",
+    "https://www.nhpcindia.com/welcome/tender?classification=5"
+  ],
+  "con-edison": [
+    "Small business supplier programme",
+    "https://www.coned.com/en/business-partners/vendor-services/seed"
+  ]
+};
+function routeLink(key) {
+  const route = routes[key];
+  return route ? '<a data-track="utility_procurement_click" data-track-source="' + esc(key) + '" href="' + esc(route[1]) + '">' + esc(route[0]) + ' ↗</a>' : '';
+}
+function summary(text) {
+  return String(text || '').split(/(?<=[.!?])\s+/).filter(s => !/from this box|HTTP 403|timed out|direct fetch|^Official .*confirmed|^Identity was previously|^(Voltage range|Capacity range|Accreditations|Parent group):\s*—/i.test(s)).join(' ');
+}
+function sourcing(key, role) {
+  const link = routeLink(key);
+  const check = /transmission/i.test(role) ? 'Check the substation voltage ratio, insulation levels, transport limits and required witness tests.' :
+    /generation/i.test(role) ? 'Distinguish generator step-up from station auxiliary duty. Confirm the generator interface and outage window.' :
+    /DISCOM|distribution/i.test(role) ? 'Check the distribution rating schedule, loss limits, mounting arrangement and approved factory list.' :
+    /railway/i.test(role) ? 'Confirm the traction specification, approving authority and purchasing railway separately.' :
+    'Confirm the contracting entity, equipment class, delivery site and qualification requirements in the notice.';
+  return '<section><h2>How do I supply this organisation?</h2><p>' +
+    (link ? link + ' · Official source reviewed 22 Dec 2026.' : 'Use the official organisation website to confirm its procurement route.') +
+    '</p><p>' + check + ' Registration does not establish approval or an open tender.</p>' +
+    '<p><a href="/approved-vendors.html">Check vendor lists</a> · <a href="/laboratories.html">Find testing laboratories</a></p></section>';
+}
+
 function buildUtility(u) {
   // Pull live data: find the country grid record + this operator.
   const gridRec = GRIDS.find((c) => ci(c.country).indexOf(ci(u.country)) >= 0);
@@ -171,6 +265,7 @@ function buildUtility(u) {
     '<h1>' + esc(opName) + '</h1>' +
     '<div class="evmeta"><span><b>Country</b> ' + esc(country) + '</span>' + (voltage ? '<span><b>Top voltage</b> ' + esc(voltage) + '</span>' : '') + ((gridRec && gridRec.region) ? '<span><b>Region</b> ' + esc(gridRec.region) + '</span>' : '') + (site ? '<span><a href="' + esc(site) + '" target="_blank" rel="noopener" style="color:var(--accent)">Official site ↗</a></span>' : '') + '</div>' +
     '<p class="lead">' + esc(odesc) + '</p>' +
+    sourcing(slugify(u.slug || u.name), '') +
     '<h2>Overview</h2><p style="line-height:1.7;color:var(--text)">' + esc(u.blurb) + '</p>' +
     '<h2>Grid characteristics</h2><ul>' +
     '<li><b>Operating region:</b> ' + esc(country) + (gridRec && gridRec.region ? ' — ' + esc(gridRec.region) : '') + '</li>' +
@@ -220,14 +315,16 @@ extraUtilities.forEach(function (row) {
   const loc = country === 'GCC' ? 'GCC' : [row.state, country].filter(Boolean).join(', ');
   const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + esc(row.name) + ' — Utility listing | TransformerPath</title>' +
-    '<meta name="description" content="' + esc(metaDesc.metaDescription(outreach.scrubPublic(row.description || ''), metaDesc.profileFallback({ name: row.name, category: 'utility listing', city: row.city, country: country }))) + '">' +
+    '<meta name="description" content="' + esc(metaDesc.metaDescription(outreach.scrubPublic(summary(row.description)), metaDesc.profileFallback({ name: row.name, category: 'utility listing', city: row.city, country: country }))) + '">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta name="robots" content="index,follow">' +
     '<link rel="stylesheet" href="../../style.css"><link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
     '</head><body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap" style="max-width:900px;margin:0 auto;padding:44px 20px 88px">' +
     '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../utilities.html">Utilities</a> › ' + esc(row.name) + '</nav>' +
     '<h1>' + esc(row.name) + '</h1>' +
-    '<p>' + esc(metaDesc.visibleText(outreach.scrubPublic(row.description || ''))) + '</p>' +
+    '<p>' + esc(metaDesc.visibleText(outreach.scrubPublic(summary(row.description)))) + '</p>' +
+    '<p><strong>Directory role:</strong> ' + esc(outreach.scrubPublic(row.category === 'DISCOM' ? 'Distribution utility' : row.category)) + '</p>' +
+    sourcing(row.slug, row.category || '') +
     '<p>Location: ' + esc(loc || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
     (row.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' +
       (/^https?:\/\//i.test(row.source) ? '<a href="' + esc(row.source) + '">Official evidence</a>' : esc(row.source)) +
@@ -244,10 +341,101 @@ console.log('extra utility listings:', extraUtilities.length);
  * resolves (it was 404) and readers can navigate to procurement profiles
  * worldwide. No fabricated data: groups by the existing profile's country and
  * the grid census region. */
+// Each roster includes its evidence page. Rows: name, location, optional alias.
+function censusIndex() {
+  const groups = JSON.parse(fs.readFileSync('data/utility-census.json','utf8'));
+  const seen = new Set();
+  const sections = groups.map(({title, source, rows}) => {
+    if (!title || !/^https:\/\//.test(source) || !rows.length) throw Error('Invalid roster: ' + title);
+    const items = rows.map(([name, location, alias]) => {
+      const key = [name, location].join('|').toLowerCase();
+      if (!name || !location || seen.has(key)) throw Error('Invalid census entry: ' + key);
+      seen.add(key);
+      return '<li style="padding:5px 0"><strong>' + esc(name) + '</strong>' +
+        (alias && alias !== name ? ' (' + esc(alias) + ')' : '') + ' · ' + esc(location) + '</li>';
+    });
+    return '<details data-roster="' + esc(title) + '" style="padding:8px 0"><summary style="cursor:pointer">' +
+      esc(title) + ' · <span>' + items.length + '</span></summary><a href="' + esc(source) +
+      '">View source list</a><ul>' + items.join('') + '</ul></details>';
+  });
+  return '<section id="utilityCensus"><h2>Worldwide utility census · ' + seen.size +
+    ' listings</h2><p>Search by utility, city, state or market. These source lists cover selected markets and can overlap profiles and grid records. Locations are not service boundaries. Confirm current ownership and purchasing authority before quoting.</p>' +
+    sections.join('') + '</section>';
+}
+function gridReference() {
+  const records = [];
+  GRIDS.forEach((market, i) => market.grids.forEach(([name, description, voltage, website], j) => {
+    const context = [market.region, market.country, market.freq && market.freq + ' Hz', voltage, market.sync].filter(Boolean).join(' · ');
+    const title = /^https?:\/\//i.test(website || '') ? '<a class="u-name" href="' + esc(website) + '">' + esc(name) + '</a>' : esc(name);
+    records.push('<article class="u-row" data-grid-key="' + i + '-' + j + '" data-search="grid ' + esc(context) + '">' +
+      '<strong>' + esc(market.country) + '</strong> · ' + title + '<div class="u-blurb">' + esc(description) + '</div><div class="u-blurb">' + esc(context) + '</div></article>');
+  }));
+  return '<details class="u-group" id="gridReference"><summary style="cursor:pointer;padding:16px 0">Grid reference · ' + GRIDS.length + ' markets · ' + records.length +
+    ' records</summary><p>Includes interconnected systems and operator groups. Records may overlap utility profiles and are not additional buyers. Grid voltages are not transformer specifications.</p>' + records.join('') + '</details>';
+}
+function filterUtilities() {
+  const bar = document.getElementById('utilityFilters');
+  const rows = Array.from(document.querySelectorAll('.u-row[data-search]'));
+  const terms = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().split(/\s+/);
+  const census = document.getElementById('utilityCensus');
+  const rosters = Array.from(census.querySelectorAll('details'), section => ({
+    section, counter: section.querySelector('span'),
+    entries: Array.from(section.querySelectorAll('li'), item => ({
+      item, label: terms(section.dataset.roster + ' ' + item.textContent).join(' ')
+    }))
+  }));
+  function update() {
+    const words = terms(bar.querySelector('[type=search]').value);
+    const only = bar.querySelector('[type=checkbox]').checked;
+    let count = 0, grids = 0, listings = 0;
+    rosters.forEach(({section, counter, entries}) => {
+      let matches = 0;
+      entries.forEach(({item, label}) => {
+        const show = !only && words.every(w => label.includes(w));
+        item.hidden = !show;
+        if (show) matches++;
+      });
+      counter.textContent = matches;
+      section.hidden = !matches;
+      section.open = Boolean(words[0] && matches);
+      listings += matches;
+    });
+    census.hidden = !listings;
+    rows.forEach(row => {
+      const text = terms(row.dataset.search + ' ' + row.textContent).join(' ');
+      const show = (!only || row.querySelector('[data-track="utility_procurement_click"]')) && words.every(w => text.includes(w));
+      row.style.display = show ? '' : 'none';
+      if (show) row.dataset.gridKey ? grids++ : count++;
+    });
+    document.querySelectorAll('.u-country,.u-group').forEach(group => {
+      group.style.display = Array.from(group.querySelectorAll('.u-row')).some(row => row.style.display !== 'none') ? '' : 'none';
+    });
+    document.getElementById('gridReference').open = Boolean(words[0] && grids);
+    bar.querySelector('output').textContent = listings || count || grids ? listings + ' listings · ' + count + ' profiles · ' + grids + ' grid records' : 'No matches. Clear the search or uncheck the filter.';
+  }
+  bar.addEventListener('input',update);
+  bar.hidden = false;
+  update();
+}
 (function utilitiesIndex() {
   const REGION_ORDER = ['Middle East', 'Europe', 'Asia', 'East Asia', 'South Asia', 'North America', 'Latin America', 'Africa', 'Oceania'];
   const regionByCountry = {};
   const countryRegion = {};
+  const additionalRegions = {
+    "Belize": "Caribbean & Central America",
+    "Barbados": "Caribbean & Central America",
+    "Grenada": "Caribbean & Central America",
+    "Dominica": "Caribbean & Central America",
+    "Saint Vincent and the Grenadines": "Caribbean & Central America",
+    "Tonga": "Oceania",
+    "Samoa": "Oceania",
+    "Solomon Islands": "Oceania",
+    "Palau": "Oceania",
+    "Liberia": "Africa",
+    "The Gambia": "Africa",
+    "United States": "North America"
+  };
+  Object.entries(additionalRegions).forEach(([country, region]) => { countryRegion[ci(country)] = region; });
   GRIDS.forEach(function (g) { countryRegion[ci(g.country)] = g.region; regionByCountry[g.region] = regionByCountry[g.region] || []; });
 
   const rows = [];
@@ -265,7 +453,7 @@ console.log('extra utility listings:', extraUtilities.length);
     const region = country === 'GCC' ? 'Middle East' : (countryRegion[ci(country)] || 'Other');
     (grouped[region] = grouped[region] || {});
     if (!grouped[region][country]) grouped[region][country] = [];
-    grouped[region][country].push({ name: row.name, country: country, slug: row.slug, blurb: outreach.scrubPublic(row.description || '').slice(0, 120) });
+    grouped[region][country].push({ name: row.name, country: country, slug: row.slug, role: outreach.scrubPublic(row.category === 'DISCOM' ? 'DISCOM distribution utility' : row.category || ''), blurb: outreach.scrubPublic(summary(row.description)).slice(0, 120) });
   });
   const utilityCount = STRATEGIC.length + extraUtilities.length;
 
@@ -278,11 +466,11 @@ console.log('extra utility listings:', extraUtilities.length);
     const countries = Object.keys(grouped[region]).sort();
     const countryRows = countries.map(function (country) {
       const items = grouped[region][country].map(function (p) {
-        return '<div class="u-row"><a class="u-name" href="utilities/' + esc(p.slug) + '/">' + esc(p.name) + '</a><div class="u-blurb">' + esc(p.blurb) + '</div></div>';
+        return '<div class="u-row" data-search="' + esc([region,country,p.name,p.blurb,p.role].join(' ')) + '"><a class="u-name" href="utilities/' + esc(p.slug) + '/">' + esc(p.name) + '</a><div class="u-blurb">' + esc(p.blurb) + (routes[p.slug] ? '<br>' + routeLink(p.slug) : '') + '</div></div>';
       }).join('');
       return '<div class="u-country"><b class="u-cname">' + esc(country) + '</b>' + items + '</div>';
     }).join('');
-    return '<div class="region-h">' + esc(region) + '</div>' + countryRows;
+    return '<div class="u-group"><div class="region-h">' + esc(region) + '</div>' + countryRows + '</div>';
   }).join('');
 
   const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Transformer Utilities &amp; Grid Operators — Global Index | TransformerPath</title>' +
@@ -292,9 +480,11 @@ console.log('extra utility listings:', extraUtilities.length);
     '.u-wrap{max-width:1000px;margin:0 auto;padding:44px 20px 90px}.u-wrap h1{font-size:2rem;color:var(--ink)}.u-wrap .lead{color:var(--muted);font-size:1.02rem;max-width:820px;margin:8px 0 26px}.region-h{font-size:1.05rem;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.05em;margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)}.u-country{margin:8px 0 16px}.u-cname{display:block;font-size:.92rem;font-weight:800;color:var(--accent);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.03em}.u-row{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px}.u-row .u-name{color:var(--text);font-weight:700;font-size:.96rem;text-decoration:none}.u-row .u-name:hover{color:var(--accent)}.u-row .u-blurb{color:var(--muted);font-size:.82rem;margin-top:4px}</style></head><body>\n' +
     HEAD + '\n<main id="main" tabindex="-1" class="u-wrap">' +
     '<h1>Transformer <span style="color:var(--accent)">Utilities</span> &amp; Grid Operators</h1>' +
-    '<p class="lead">A worldwide index of the transmission &amp; distribution utilities, TSOs and grid operators that procure transformers — grouped by region and country. Each profile covers the operator\'s grid characteristics, transformer &amp; substation profile, relevant manufacturers and related projects. Organised from the TransformerPath grid census; only distinguished operators with meaningful procurement data are profiled.</p>' +
+    '<p class="lead">Find electricity utilities, grid operators and purchasing bodies by market. A network operator is not always the contracting authority. Check the named buyer and deadline in the original notice.</p>' +
     '<div class="u-counts" style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px"><div class="s" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;text-align:center;min-width:110px"><b style="color:var(--text);font-size:1.4rem;display:block">' + utilityCount + '</b><small style="color:var(--muted);font-size:.78rem;font-weight:600">Utility profiles</small></div><div class="s" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;text-align:center;min-width:110px"><b style="color:var(--text);font-size:1.4rem;display:block">' + Object.keys(grouped).length + '</b><small style="color:var(--muted);font-size:.78rem;font-weight:600">Regions</small></div><div class="s" style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;text-align:center;min-width:110px"><b style="color:var(--text);font-size:1.4rem;display:block">' + new Set(STRATEGIC.map(function (u) { return u.country; }).concat(extraUtilities.map(function (row) { return outreach.publicCountry(row.country); }))).size + '</b><small style="color:var(--muted);font-size:.78rem;font-weight:600">Countries</small></div></div>' +
-    blocks +
+    '<div id="utilityFilters" hidden style="margin:18px 0"><label>Search utilities <input type="search" placeholder="Name, city, market or role" style="max-width:100%;padding:8px"></label> <label><input type="checkbox"> Official procurement links only</label> <output aria-live="polite"></output></div>' +
+    censusIndex() + blocks + gridReference() +
+    '<script>(' + filterUtilities.toString() + ')()</script>' +
     '<p style="font-size:.8rem;color:var(--muted);margin-top:22px">Profiles are informational and compiled from public utility / operator filings and announcements; coverage grows with the grid census. Report a <a href="mailto:hello@transformerpath.com?subject=Utilities%20correction" style="color:var(--accent)">correction</a>.</p>' +
     '</main>\n' + FOOT + '\n<script src="analytics.js" defer></script>\n</body>\n</html>';
   fs.writeFileSync('utilities.html', require('./lib/shadow-asset-paths').rootAbsoluteAssets(html));
