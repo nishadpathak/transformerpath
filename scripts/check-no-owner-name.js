@@ -48,6 +48,16 @@ function isEventRecord(rel) {
   return cleaned === 'events.html' || cleaned.indexOf('events/') === 0;
 }
 
+/* Intel is reporting third-party news the same way event records list
+ * third-party events: an ENTSO-E consultation webinar mentioned in an
+ * evidence note is not TransformerPath offering a personal webinar.
+ * Only the webinar word is exempted, only on intel pages; every other
+ * banned phrase still applies there. */
+function isIntelRecord(rel) {
+  const cleaned = publicRel(rel);
+  return cleaned === 'intel.html' || cleaned.indexOf('intel/') === 0;
+}
+
 function lineOf(text, index) {
   return text.slice(0, index).split('\n').length;
 }
@@ -130,7 +140,7 @@ function scanText(rel, text) {
     /* Titles first: a later quotation strip removes bare punctuation, which
      * would split an official name and leave the banned word behind. */
     let visible = stripThirdPartyNames(stripExhibitorQuotations(maskAbsoluteUrls(stripEventTitles(text))));
-    if (isEventRecord(rel)) visible = visible.replace(/webinars?/gi, ' ');
+    if (isEventRecord(rel) || isIntelRecord(rel)) visible = visible.replace(/webinars?/gi, ' ');
     const phraseHit = phraseRe.exec(visible);
     phraseRe.lastIndex = 0;
     if (phraseHit) report(rel, visible, phraseHit.index, 'public HTML phrase "' + phraseHit[0] + '"');

@@ -80,6 +80,12 @@ function localRequires(file) {
     const lineStart = src.lastIndexOf('\n', r.index) + 1;
     const prefix = src.slice(lineStart, r.index);
     if (/^\s*(\*|\/\*|\/\/)/.test(prefix) || /(^|[^:])\/\//.test(prefix)) continue;
+    // Skip mentions inside string literals — e.g. a test asserting another
+    // file contains require('./lib/x') is not itself requiring that path
+    // relative to the test. An odd count of unescaped quotes before the
+    // match on the line means the match sits inside a quoted string.
+    const unescaped = (q) => (prefix.match(new RegExp('(?<!\\\\)' + q, 'g')) || []).length;
+    if (unescaped('"') % 2 === 1 || unescaped("'") % 2 === 1 || unescaped('`') % 2 === 1) continue;
     if (!/[A-Za-z0-9]/.test(path.basename(r[1]))) continue;
     let p = path.normalize(path.join(path.dirname(file), r[1]));
     if (!/\.(c?js|mjs|json)$/.test(p)) {

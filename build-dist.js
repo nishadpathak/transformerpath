@@ -92,7 +92,7 @@ const FILES_FROM_MIXED_DIRS = [
 
 // Runtime JavaScript at the root, derived from what pages actually load.
 const ROOT_JS = [
-  'analytics.js', 'checkout-email.js', 'claim-listing.js', 'consent.js', 'course-gate.js', 'data-checkout.js', 'event-badges.js', 'fem-leakage.js',
+  'analytics.js', 'breakeven-calculator.js', 'checkout-email.js', 'claim-listing.js', 'consent.js', 'course-gate.js', 'data-checkout.js', 'event-badges.js', 'fem-leakage.js',
   'follow-button.js', 'form-notify.js', 'intel-feed-ui.js', 'material-latest.js', 'quote-request.js', 'rfq-engine.js',
   'site-stats.js', 'supabase-config.js', 'supabase.js', 'sw.js',
   'directory-nav.js', // header link to directory sections; stamped pages and data.html load it

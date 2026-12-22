@@ -1,14 +1,14 @@
 {
   "schema": "https://transformerpath.com/tenders.schema.json",
   "$comment": "First-class tenders. Derived from source-backed project/intel data; never fabricated. Public metadata + official links only.",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "stats": {
-    "generated_at": "2026-12-21T02:45:46.946Z",
+    "generated_at": "2026-12-22T07:25:00.985Z",
     "total": 267,
     "by_status": {
-      "CLOSING_SOON": 6,
+      "CLOSING_SOON": 5,
       "OPEN": 9,
-      "CLOSED": 78,
+      "CLOSED": 79,
       "UNDATED": 23,
       "EXPECTED": 67,
       "EVALUATION": 4,
@@ -624,9 +624,9 @@
       "project_country": "Germany",
       "supplier_country": null,
       "source_country": null,
-      "status": "CLOSING_SOON",
-      "statusLabel": "Closing soon",
-      "statusGroup": "Open",
+      "status": "CLOSED",
+      "statusLabel": "Closed",
+      "statusGroup": "Closed",
       "deadline": "2026-12-21"
     },
     {
