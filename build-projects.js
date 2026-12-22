@@ -103,7 +103,7 @@ function statusKey(p) { return bidClosed(p) ? 'closed' : p.status; }
 function statusLabel(p) { const k = statusKey(p); return STATUS_LABEL[k] || k; }
 
 function page(p) {
-  const slug = slugify(p.project);
+  const slug = (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.project_slug || '') ? p.project_slug : slugify(p.project));
   const url = 'https://transformerpath.com/projects/' + slug + '/';
   const grade = (p.transformer_requirement || 'UNKNOWN').toUpperCase();
   const vol = p.voltage || '—';
@@ -144,6 +144,7 @@ function page(p) {
     (p.manufacturer ? '<tr><th>Transformer manufacturer</th><td>' + esc(p.manufacturer) + '</td></tr>' : '') +
     '<tr><th>' + (p.expected ? targetLabel(p) : 'Expected') + '</th><td>' + esc(p.expected ? targetText(p) : '—') + '</td></tr>' +
     '</table>' +
+    (p.project_update ? '<h2>Project update</h2><p>' + esc(p.project_update) + '</p>' : '') +
     '<h2>Sources</h2><ul><li>' + esc(p.src_label || 'public announcement') + ' · ' + srcLinks + '</li></ul>' +
     '<h2>Market context</h2><div>' + (marketLink || '<span style="color:var(--muted);font-size:.85rem">Market hub not yet built.</span>') + (utilLink ? ' ' + utilLink : '') + '</div>' +
     '<p style="font-size:.78rem;color:var(--muted);margin-top:8px">Last reviewed: ' + new Date().toISOString().slice(0, 10) + '. Sources: public tender/project announcements and TransformerPath Daily Intel; transformer scope graded per the CONFIRMED / INFERRED / UNKNOWN taxonomy. Report a <a href="mailto:hello@transformerpath.com?subject=Project%20correction" style="color:var(--accent)">correction</a>.</p>' +
@@ -156,7 +157,7 @@ fs.mkdirSync('projects', { recursive: true });
 let built = 0;
 PROJECTS.forEach((p) => {
   try {
-    const slug = slugify(p.project);
+    const slug = (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.project_slug || '') ? p.project_slug : slugify(p.project));
     fs.mkdirSync('projects/' + slug, { recursive: true });
     fs.writeFileSync('projects/' + slug + '/index.html', page(p));
     built++;
@@ -225,7 +226,7 @@ console.log('project entity pages:', built);
       const items = byRegion[region][country].map(function (p) {
         const g = (p.transformer_requirement || 'UNKNOWN').toUpperCase();
         const st = normStat(statusKey(p));
-        const slug = slugify(p.project);
+        const slug = (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.project_slug || '') ? p.project_slug : slugify(p.project));
         return '<div class="pj-card" data-region="' + esc(region.toLowerCase()) + '" data-country="' + esc(countryData) + '" data-status="' + esc(st) + '" data-scope="' + esc(g.toLowerCase()) + '" data-voltage="' + esc(p.voltage || '') + '">' +
           '<h3><a href="projects/' + slug + '/">' + esc(p.project) + '</a></h3>' +
           '<div class="meta"><b>Country</b> ' + esc(p.country) + ' &middot; <b>Voltage</b> ' + esc(p.voltage || '—') + ' &middot; <b>Status</b> ' + esc(STAT_LABEL[st] || label(p.status)) + ' <span class="cls-badge cls-' + g + '">' + g + '</span></div>' +
