@@ -84,6 +84,7 @@ function card(id, title, price, body, product) {
     body +
     trustStrip(product) +
     '<p class="csv-buy">' + payControl(product) + '</p>' +
+    '<p class="csv-checkout-status" role="status" aria-live="polite"></p>' +
     '</section>';
 }
 
@@ -135,13 +136,13 @@ function render(model) {
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark">\n<head>\n' +
     '<meta charset="UTF-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
-    '<title>Directory, tender, and award CSV downloads | TransformerPath</title>\n' +
-    '<meta name="description" content="CSV exports of the TransformerPath directory, tender register, and award register. A free sample shows the first 10 rows of each published file.">\n' +
+    '<title>Transformer Directory and Tender CSVs | TransformerPath</title>\n' +
+    '<meta name="description" content="Download transformer supplier, tender and award CSV snapshots for your spreadsheet. Compare what each file includes and inspect free 10-row samples.">\n' +
     '<link rel="canonical" href="https://transformerpath.com/data.html">\n' +
     '<meta property="og:type" content="website">\n' +
     '<meta property="og:site_name" content="TransformerPath">\n' +
-    '<meta property="og:title" content="Directory, tender, and award CSV downloads | TransformerPath">\n' +
-    '<meta property="og:description" content="CSV exports of the TransformerPath directory, tender register, and award register. A free sample shows the first 10 rows of each published file.">\n' +
+    '<meta property="og:title" content="Transformer Directory and Tender CSVs | TransformerPath">\n' +
+    '<meta property="og:description" content="Download transformer supplier, tender and award CSV snapshots for your spreadsheet. Compare what each file includes and inspect free 10-row samples.">\n' +
     '<meta property="og:url" content="https://transformerpath.com/data.html">\n' +
     '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png">\n' +
     '<link rel="stylesheet" href="/style.css?v=14">\n' +
@@ -207,6 +208,8 @@ function render(model) {
     '</script>\n' +
     '<main id="main" class="csv-page">\n' +
     '<h1>Directory, tender, and award CSV downloads</h1>\n' +
+    '<p>Use the free TransformerPath registers to look up suppliers, open bids and contract awards. Buy a CSV only if you need a dated copy for your spreadsheet. Compare the files and open a free 10-row sample before paying.</p>\n' +
+    '<nav aria-label="Free CSV samples"><a href="#directory-sample">Supplier directory sample</a> · <a href="#tenders-sample">Tender register sample</a> · <a href="#awards-sample">Contract awards sample</a></nav>\n' +
     '<p>Keeping a regional CRM current? <a href="/industry-services.html#directory-updates">See monthly manufacturer directory updates</a>.</p>\n' +
     '<p>Three CSV exports of the registers on this site, plus a bundle of the same three files. Counts and samples below are taken from the directory index, the tender register, and the award register. The sample is the first 10 rows of each export.</p>\n' +
     '<h2>Which file do you need?</h2>\n' +
@@ -227,6 +230,8 @@ function render(model) {
     '</div>\n' +
     '<h2>Licence</h2>\n' +
     '<p id="csv-licence">The public directory dataset record names <a href="' + DIRECTORY_LICENCE + '">' + DIRECTORY_LICENCE + '</a> as its licence. The Terms of Use say: ' + esc(TERMS_SENTENCE) + ' Each row of these CSV files also carries this licence line: ' + esc(csv.LICENCE) + '</p>\n' +
+    '<h2>Are these live feeds or one-time downloads?</h2>\n' +
+    '<p>All four options are one-time purchases, not subscriptions. The bundle contains the same three files sold separately. Use the <a href="/tenders.html">live tender board</a> and the buyer’s original notice to check current deadlines; an export does not update after download.</p>\n' +
     '<h2>Delivery</h2>\n' +
     '<p>Checkout returns to <a href="/data/download">/data/download</a>. When the server can read the Stripe session, the file is sent only after the session is paid. The link lasts 15 minutes. When that check is not configured, the file is not attached. The page says: ' + esc(csv.EMAIL_INSTEAD) + '</p>\n' +
     '<p>Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a></p>\n' +
