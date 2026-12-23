@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Intel publish gate (Nishad, 23 Dec 2026): every company named in Intel
+/* Intel publish gate (owner, 23 Dec 2026): every company named in Intel
  * (buyer/awardee) must also be listed in a directory, or held with a
  * recorded reason in scripts/audit-intel-directory.js. Run before merging
  * any Intel edition; fix gaps with:
