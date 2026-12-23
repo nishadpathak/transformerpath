@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* audit-intel-directory.js — every Intel company must be in a directory.
  *
- * Nishad rule (23 Dec 2026): ensure all Intel companies are also listed in
+ * Owner rule (23 Dec 2026): ensure all Intel companies are also listed in
  * the directories. This script is the publish gate for that rule:
  *
  *   node scripts/audit-intel-directory.js           audit + report (exit 1 if gaps)
