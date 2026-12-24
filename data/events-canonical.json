@@ -12466,10 +12466,10 @@
       "organiser": null,
       "official_url": "https://ish2027.gr/",
       "source_url": "https://ish2027.gr/",
-      "source_checked_at": "2026-10-16",
+      "source_checked_at": "2026-12-22",
       "relevance_tier": "CORE",
       "relevance_reason": null,
-      "description": "International Symposium on High Voltage Engineering. Official page: 29 August–3 September 2027 at the Thessaloniki Concert Hall.",
+      "description": "International Symposium on High Voltage Engineering. Official page: 29 August–3 September 2027 at the Thessaloniki Concert Hall. Deadlines published by the organiser: full paper submission 1 March 2027, full paper acceptance 1 May 2027, early registration 5 June 2027.",
       "research_status": null,
       "stats": {
         "exhibitors": null,
@@ -12480,7 +12480,23 @@
       },
       "key_exhibitors": null,
       "programme": null,
-      "deadlines": null,
+      "deadlines": [
+        {
+          "kind": "Full paper submission",
+          "date": "2027-03-01",
+          "source_url": "https://ish2027.gr/submission"
+        },
+        {
+          "kind": "Full paper acceptance",
+          "date": "2027-05-01",
+          "source_url": "https://ish2027.gr/submission"
+        },
+        {
+          "kind": "Early registration",
+          "date": "2027-06-05",
+          "source_url": "https://mailchi.mp/d4638d13547b/25th-international-symposium-on-high-voltage-engineering-newsletter-10145278"
+        }
+      ],
       "registration": null,
       "markets": null,
       "intel_links": null,
@@ -12493,7 +12509,7 @@
       "r": "Europe",
       "v": "Thessaloniki Concert Hall",
       "u": "https://ish2027.gr/",
-      "d": "International Symposium on High Voltage Engineering. Official page: 29 August–3 September 2027 at the Thessaloniki Concert Hall.",
+      "d": "International Symposium on High Voltage Engineering. Official page: 29 August–3 September 2027 at the Thessaloniki Concert Hall. Deadlines published by the organiser: full paper submission 1 March 2027, full paper acceptance 1 May 2027, early registration 5 June 2027.",
       "status_reason": "confirmed future start date"
     },
     {
@@ -17614,6 +17630,53 @@
       "u": "https://www.indiaenergyweek.com/",
       "d": "India Energy Week 2027, 28-31 January 2027 at the New Town Convention Centre, Kolkata, India. Oil, gas and energy-policy conference with an exhibition. Organised by the Federation of Indian Petroleum Industry (FIPI) under the Ministry of Petroleum and Natural Gas. The official page lists exhibition hours of 09:00-18:00.",
       "status_reason": "confirmed future start date"
+    },
+    {
+      "id": "iesna-midwest-2027",
+      "series_slug": "iesna-midwest",
+      "edition_label": null,
+      "name": "IESNA Midwest 2027",
+      "type": "exhibition",
+      "start": "2027-06-14",
+      "end": "2027-06-16",
+      "date_status": "CONFIRMED",
+      "venue": "Donald E. Stephens Convention Center",
+      "city": "Rosemont",
+      "country": "USA",
+      "region": "Americas",
+      "organiser": "Diversified Communications",
+      "official_url": "https://www.iesna.com/midwest/",
+      "source_url": "https://www.iesna.com/midwest/",
+      "source_checked_at": "2026-12-22",
+      "relevance_tier": "HIGH",
+      "relevance_reason": "Official IESNA Midwest page: 14-16 June 2027 at the Donald E. Stephens Convention Center, Rosemont, IL. Formerly Midwest Solar Expo.",
+      "description": "Intersolar & Energy Storage North America Midwest regional exhibition and conference, 14-16 June 2027 at the Donald E. Stephens Convention Center in Rosemont, IL.",
+      "research_status": null,
+      "stats": {
+        "exhibitors": null,
+        "visitors": null,
+        "area_sqm": null,
+        "countries": null,
+        "speakers": null
+      },
+      "key_exhibitors": null,
+      "programme": null,
+      "deadlines": null,
+      "registration": null,
+      "markets": [
+        "usa"
+      ],
+      "intel_links": null,
+      "lifecycle_status": "CONFIRMED_UPCOMING",
+      "n": "IESNA Midwest 2027",
+      "s": "2027-06-14",
+      "e": "2027-06-16",
+      "c": "Rosemont",
+      "co": "USA",
+      "r": "Americas",
+      "v": "Donald E. Stephens Convention Center",
+      "u": "https://www.iesna.com/midwest/",
+      "d": "Intersolar & Energy Storage North America Midwest regional exhibition and conference, 14-16 June 2027 at the Donald E. Stephens Convention Center in Rosemont, IL."
     }
   ],
   "series": [
@@ -18557,6 +18620,12 @@
       "series_slug": "ieej-national-convention",
       "edition_ids": [
         "ieej-national-convention-2027"
+      ]
+    },
+    {
+      "series_slug": "iesna-midwest",
+      "edition_ids": [
+        "iesna-midwest-2027"
       ]
     },
     {

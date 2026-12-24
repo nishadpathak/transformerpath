@@ -565,6 +565,38 @@ const cutDesc = fitWindow('Bharat Heavy Electricals Ltd. is listed as a transfor
 assert(cutDesc.length >= 140 && cutDesc.length <= 160, 'cut description window ' + cutDesc.length);
 assert(/[.…]$/.test(cutDesc) && !/\btransformer$/.test(cutDesc), 'cut description does not stop mid-phrase ' + cutDesc);
 
+/* Search Console, 19 Dec 2026: Dataset isPartOf must be a URL or a Dataset.
+ * A WebSite object is "Invalid object type for field isPartOf". */
+(function scanDatasetIsPartOf() {
+  const files = ['tenders.html', 'manufacturers.html', 'directory.html', 'grids.html'];
+  files.forEach(function (file) {
+    const source = fs.readFileSync(file, 'utf8');
+    const re = /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g;
+    let m;
+    while ((m = re.exec(source))) {
+      let data;
+      try { data = JSON.parse(m[1]); } catch (e) { continue; }
+      const nodes = [];
+      (function walk(n) {
+        if (Array.isArray(n)) return n.forEach(walk);
+        if (!n || typeof n !== 'object') return;
+        nodes.push(n);
+        Object.values(n).forEach(walk);
+      })(data);
+      nodes.forEach(function (node) {
+        const types = [].concat(node['@type'] || []);
+        if (types.indexOf('Dataset') === -1 || node.isPartOf == null) return;
+        const parts = [].concat(node.isPartOf);
+        parts.forEach(function (v) {
+          const ok = (typeof v === 'string' && /^https:\/\//.test(v)) ||
+            (v && typeof v === 'object' && (v['@type'] === 'Dataset' || (Object.keys(v).length === 1 && v['@id'])));
+          assert(ok, file + ' Dataset isPartOf is a URL or Dataset, not ' + JSON.stringify(v).slice(0, 80));
+        });
+      });
+    }
+  });
+})();
+
 if (failed) {
   console.error('\n' + failed + ' failed');
   process.exit(1);

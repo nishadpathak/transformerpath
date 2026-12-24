@@ -1009,6 +1009,10 @@ function renderVendors(html) {
   const eventBadges = require('./event-badges');
   const view = directorySsr.vendors(index.companies || []);
   html = replaceInnerById(html, 'cntTotal', String(view.total));
+  html = html.replace(/(<div class="num" id="cntOem")([^>]*)(>)/, function (match, start, attrs, end) {
+    const cleaned = String(attrs || '').replace(/\sdata-public-manufacturers="[^"]*"/g, '');
+    return start + cleaned + ' data-public-manufacturers="' + String(view.oem) + '"' + end;
+  });
   html = replaceInnerById(html, 'cntOem', publicCountLabel(view.oem));
   html = replaceInnerById(html, 'cntComp', String(view.components));
   html = replaceInnerById(html, 'cntCountries', String(view.countries));
