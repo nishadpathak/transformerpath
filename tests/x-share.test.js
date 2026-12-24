@@ -113,6 +113,18 @@ check('a script that mentions a footer is not rewritten', function () {
   assert.strictEqual((next.match(/Follow us on X/g) || []).length, 1);
 });
 
+check('legacy company LinkedIn URL normalises to the Team profile', function () {
+  // No Company Page exists yet (/company/transformerpath is a 404, parked
+  // 2026-12-23); swap back in lib/site-x.js if a Page is created.
+  assert.strictEqual(site.LINKEDIN, 'https://www.linkedin.com/in/transformerpath-t-9bb2b9430/');
+  const sample = '<footer><a data-linkedin-follow href="https://www.linkedin.com/company/transformerpath">Follow us on LinkedIn</a>' +
+    '<script type="application/ld+json">{"sameAs":["https://www.linkedin.com/company/transformerpath/"]}</script></footer>';
+  const next = site.ensureSiteX(sample);
+  assert.strictEqual(next.indexOf('linkedin.com/company/transformerpath'), -1);
+  assert.strictEqual((next.match(/linkedin\.com\/in\/transformerpath-t-9bb2b9430\//g) || []).length, 2);
+  assert.strictEqual(site.ensureSiteX(next), next);
+});
+
 check('intel renderers build the intent link from the item id', function () {
   ['intel-feed-ui.js', 'build-intel-feed-ui.js', 'build_ssr.js'].forEach(function (file) {
     const src = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');

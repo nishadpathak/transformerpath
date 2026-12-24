@@ -345,7 +345,7 @@ var META_PIXEL_ID = "";            // Meta Pixel ID, e.g. "1234567890" (optional
      the page's Open Graph tags so every link prefills correctly on any page,
      and injects its own lightweight button styles so it needs no stylesheet
      edits. Fires a conversion event through whichever analytics is active. */
-  window.TP_FOLLOW_URL = 'https://www.linkedin.com/company/transformerpath/';
+  window.TP_FOLLOW_URL = 'https://www.linkedin.com/in/transformerpath-t-9bb2b9430/';
   (function () {
     function meta(name) {
       var el = document.querySelector('meta[property="' + name + '"]') ||
