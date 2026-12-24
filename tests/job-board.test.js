@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* Live openings need a specific vacancy URL, a capture date, and a
  * verification date. Careers-page signals never count. Posts expire after
- * 30 days. Featured rows pin above the others. The published file stays
- * empty until a reviewer adds a real row.
+ * 30 days. Featured rows pin above the others. Published records must
+ * pass the same gates as fixtures.
  */
 'use strict';
 const fs = require('fs');
@@ -60,6 +60,7 @@ function published(over) {
 check('reviewed row is live inside 30 days', jobs.isLiveOpening(published(), '2026-10-15') === true);
 check('row expires on day 30', jobs.isLiveOpening(published(), '2026-10-31') === false);
 check('row is live on the day before expiry', jobs.isLiveOpening(published(), '2026-10-30') === true);
+check('a stated closing date overrides the 30-day freshness window', jobs.isLiveOpening(published({ closes_on: '2026-10-14' }), '2026-10-13') && !jobs.isLiveOpening(published({ closes_on: '2026-10-14' }), '2026-10-14'));
 check('404 is not live', jobs.isLiveOpening(published({ http_status: 404, posting_url: 'https://recruiting.paylocity.com/Recruiting/Jobs/Details/3846464' }), '2026-10-15') === false);
 check('missing dates are not live', jobs.isLiveOpening(published({ captured_at: '', last_verified_at: '' }), '2026-10-15') === false);
 check('careers URL is not live even with dates', jobs.isLiveOpening(published({ posting_url: careers[0] }), '2026-10-15') === false);
@@ -79,10 +80,17 @@ check('signals never count as openings', jobs.signalsLiveCount(signals) === 0);
 check('signal objects are not live openings', jobs.liveCount(signals, '2026-10-15') === 0);
 
 const file = JSON.parse(fs.readFileSync('data/job-postings.json', 'utf8'));
-check('published file has no openings', Array.isArray(file.published) && jobs.liveCount(file.published, '2026-10-15') === 0);
+check('published file has a reviewed vacancy array', Array.isArray(file.published));
+file.published.forEach(function (row) {
+  check('published row qualifies at verification date: ' + row.title,
+    jobs.isLiveOpening(row, row.last_verified_at));
+});
+const hitachi = file.published.find(row => row.posting_url.endsWith('/JID3-231726'));
+check('official Hitachi listing is specific and not featured', !!hitachi && !hitachi.featured &&
+  jobs.isLiveOpening(hitachi, '2026-12-21'));
 
 const html = fs.readFileSync('jobs.html', 'utf8');
-check('jobs page still says 0 live openings', html.indexOf('0 live openings') !== -1);
+check('jobs page has an honest empty-state fallback', html.indexOf('No vacancy has passed the check right now') !== -1 || html.indexOf('No opening is verified right now') !== -1);
 check('jobs page labels careers signals', html.indexOf('Careers page →') !== -1 && html.indexOf('They are not specific vacancies') !== -1);
 check('apply URL is required', /name="apply_url"[^>]*required|required[^>]*name="apply_url"/.test(html) || html.indexOf('name="apply_url" required') !== -1);
 check('one-position attestation is on the form', html.indexOf('name="one_position"') !== -1);
