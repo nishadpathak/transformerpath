@@ -34,6 +34,6 @@ const QUORA='https://www.quora.com/profile/TransformerPath';
 assert.ok(footer.indexOf(QUORA)!==-1,'footer Quora');
 assert.ok(schema.indexOf(QUORA)!==-1,'sameAs Quora');
 const hub=read('social/index.html');
-assert.ok(hub.indexOf('1,098 manufacturers')!==-1 && hub.indexOf('999 manufacturers')===-1,'hub census 1098');
+assert.ok(hub.indexOf('1,139 manufacturers')!==-1 && hub.indexOf('999 manufacturers')===-1,'hub census 1139');
 assert.ok(hub.indexOf('Quora')!==-1 && hub.indexOf('Channel matrix')!==-1,'hub Quora+matrix');
 console.log('REACH SOCIAL OK');
