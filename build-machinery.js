@@ -355,7 +355,7 @@ document.getElementById('catPills').addEventListener('click', function(e) {
       return part && !outreach.leaked(part) && !outreach.leakedPlace(part);
     }).join('');
     const page = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
-      '<title>' + esc(m.name) + ' — Machinery | TransformerPath</title>' +
+      '<title>' + esc(m.name) + ' — Transformer machinery | TransformerPath</title>' +
       '<meta name="description" content="' + esc(metaDesc.metaDescription(m.transformer_application, m.name)) + '">' +
       '<link rel="canonical" href="' + url + '">' +
       '<meta name="robots" content="index,follow">' +
@@ -366,6 +366,11 @@ document.getElementById('catPills').addEventListener('click', function(e) {
       (badge ? '<p class="profile-events" style="margin:8px 0 0">' + badge + '</p>' : '') +
       '<p style="color:var(--muted)">' + esc(m.machine_type || '—') + '</p>' +
       '<p>' + esc(m.transformer_application || '') + '</p>' +
+      '<h2>Which production requirements should I check?</h2>' +
+      '<dl>' + [['Manufacturer', m.manufacturer], ['Listed working range', m.capacity_range], ['Automation', m.automation_level]].filter(pair => pair[1] && !/^(?:—|unknown|not stated|n\/a)$/i.test(pair[1])).map(pair => '<dt><strong>' + pair[0] + '</strong></dt><dd>' + esc(pair[1]) + '</dd>').join('') + '</dl>' +
+      '<p>Ask the supplier to confirm throughput at your material dimensions, not only the maximum machine speed. Compare tooling, installation, operator training and warranty on the same basis.</p>' +
+      '<details><summary>Prepare a machinery quote request</summary><p>Copy this enquiry, fill in the blanks and send it through the supplier’s official website. Nothing is sent automatically.</p><textarea aria-label="Editable machinery enquiry" rows="8" style="width:100%;box-sizing:border-box">' + esc(['Please quote: ' + m.name, 'Material and dimensions: ', 'Target output per shift: ', 'Installation country and required date: ', 'Please itemise tooling, commissioning, training, spare parts and warranty. Include delivery time and acceptance test criteria.'].join('\n')) + '</textarea></details>' +
+      '<p><a href="/machinery.html">Compare transformer machinery</a></p>' +
       (m.event_note && String(m.transformer_application || '').indexOf(m.event_note) === -1 ? '<p data-event-note="1">' + esc(m.event_note) + '</p>' : '') +
       '<p>Location: ' + esc(loc || '—') + (m.website ? ' · <a href="' + esc(m.website) + '">Official website</a>' : '') + '</p>' +
       (m.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(m.source) + '. Checked ' + esc(m.last_verified || '—') + '.</p>' : '') +
