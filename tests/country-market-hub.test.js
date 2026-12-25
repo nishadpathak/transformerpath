@@ -47,13 +47,12 @@ assert.ok(html.includes('data-scope-grade="inferred"'), 'inferred scope tag');
 assert.ok(text.includes('Scope: Inferred'), 'inferred label visible');
 assert.ok(text.includes('rating not stated'), 'missing rating stated, not invented');
 
-/* Riyadh Etimad signal: inferred scope, exact sourced/bid/award dates. */
-assert.ok(text.includes('Tracked procurement signals (Daily Intel)'), 'signals section');
-assert.ok(text.includes('132/13.8 kV main substation for Riyadh security medical complex'), 'Riyadh signal');
-assert.ok(text.includes('Buyer: Saudi Ministry of Interior'), 'Riyadh buyer');
-assert.ok(text.includes('Bids due 16 January 2027'), 'Riyadh bid date');
-assert.ok(text.includes('Expected award 15 March 2027'), 'Riyadh expected award');
-assert.ok(text.includes('inferred from substation context, not confirmed'), 'Riyadh scope honesty');
+/* Riyadh Etimad tender: the Daily Intel item has graduated into the
+ * tender register (build-tenders derives first-class rows from intel),
+ * so the hub lists it as a scope-graded register row, not a signal.
+ * Its scope is never upgraded to Confirmed and its rating stays unstated. */
+assert.ok(text.includes('132/13.8 kV main substation for Riyadh security medical complex'), 'Riyadh tender row');
+assert.ok(text.includes('bids due 16 Jan 2027'), 'Riyadh bid date on the row');
 assert.ok(!/Riyadh[^.]*Scope: Confirmed/.test(text), 'Riyadh never confirmed scope');
 
 /* Events: SASG ended 16 Dec 2026, so it must not show as upcoming;
@@ -82,12 +81,11 @@ assert.ok(text.includes('tracking transformer supply as Confirmed, Inferred, or 
 assert.ok(text.includes('scope graded as Confirmed, Inferred, or Unknown'), 'scope stamp');
 assert.ok(meta.includes('confirmed/inferred/unknown scope grading'), 'meta template scope grading');
 
-/* Scope-graded table: headers, Riyadh row, plain rationale. */
-assert.ok(text.includes('Scope-graded tenders & tracked signals'), 'scope table heading');
-['Record / notice', 'Scope grade', 'Key details & dates', 'Scope rationale']
-  .forEach(h => assert.ok(text.includes(h), 'table header ' + h));
-assert.ok(text.includes('transformer count, MVA rating and manufacturer are not stated in the notice'), 'inferred rationale');
-assert.ok(text.includes('Source date 16 Dec 2026'), 'Riyadh source date in table');
+/* Scope-graded presentation: the open-tender list carries the scope
+ * tags and official-portal caution the signals table used to carry. */
+assert.ok(text.includes('Open tender notices'), 'open tender section');
+assert.ok(html.includes('data-listing="tender"'), 'tender rows listed');
+assert.ok(text.includes('Confirm amendments and eligibility on the official portal before acting'), 'official-portal caution');
 
 /* Grid/supplier/event context counts bound to census, not hard-coded. */
 assert.ok(text.includes('Grid, supplier & event context'), 'context section');

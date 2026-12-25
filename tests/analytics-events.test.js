@@ -15,6 +15,7 @@ function page(href, referrer) {
     querySelector: () => scripts.find(n => n['data-tp-ga4']) || null,
     querySelectorAll: () => [],
     getElementById: () => null,
+    getElementsByTagName: () => [{ parentNode: { insertBefore() {} } }],
     body: { innerText: '' },
     createElement: tag => ({ tag, setAttribute(k, v) { this[k] = v; } }),
     head: { appendChild(n) { if (n.tag === 'script') scripts.push(n); } },
@@ -59,6 +60,21 @@ assert.deepEqual(JSON.parse(JSON.stringify(rendered[1][2])), { page_type: 'ai_la
 assert.equal(site.events().some(r => r[1] === 'purchase_completed'), false);
 assert.ok(!/track\('refund_requested'/.test(code), 'no client refund emitter');
 assert.ok(!/track\('purchase_completed'/.test(code), 'no client purchase emitter');
+
+// Intel item + hub views and the RFQ board view (added 2026-12-25:
+// Intel items previously had no view event at all)
+const intelItem = page('https://transformerpath.com/intel/2026/12/example-item/', '');
+const itemView = intelItem.events().find(r => r[1] === 'intel_view');
+assert.ok(itemView, 'intel_view fires on an Intel item page');
+assert.equal(itemView[2].kind, 'item');
+assert.equal(itemView[2].page_type, 'intel');
+const intelHub = page('https://transformerpath.com/intel.html', '');
+const hubView = intelHub.events().find(r => r[1] === 'intel_view');
+assert.ok(hubView && hubView[2].kind === 'hub', 'intel_view fires on the Intel hub');
+const rfqPage = page('https://transformerpath.com/rfq.html', '');
+const rfqView = rfqPage.events().find(r => r[1] === 'rfq_view');
+assert.ok(rfqView, 'rfq_view fires on the RFQ board');
+assert.equal(rfqView[2].page_type, 'rfq');
 
 // Pricing page viewed + offer taxonomy present in source
 site = page('https://transformerpath.com/pricing.html', 'https://transformerpath.com/tenders.html');
