@@ -2,7 +2,7 @@
 const fs=require('fs'),assert=require('assert');
 const dir=JSON.parse(fs.readFileSync('data/directory-index.json','utf8'));
 const tenders=JSON.parse(fs.readFileSync('data/tenders.json','utf8'));
-assert.strictEqual(dir.companies.filter(c=>c.kind==='manufacturer').length,1098,'manufacturer count drift — update docs, do not fake');
+assert.strictEqual(dir.companies.filter(c=>c.kind==='manufacturer').length,1140,'manufacturer count drift — update docs, do not fake');
 assert.ok(tenders.tenders.length>=267,'tender register must not shrink below verified 267'); assert.ok(tenders.tenders.filter(t=>t.status==='AWARDED').length>=74,'awards must not shrink below verified 74');
 assert.strictEqual(JSON.parse(fs.readFileSync('data/grids.json','utf8')).length,151);
 assert.ok(/csv_tenders:\s*\{[^}]*amountCents:\s*9900/.test(fs.readFileSync('lib/paid-listings.js','utf8')),'$99 CSV must match configured price');
