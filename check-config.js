@@ -372,14 +372,15 @@ if (CFG.assets) {
   check('tool pages reference tp-theme.css?v=' + THEMEV, badTheme === 0, badTheme + ' pages stale');
   // Dark theme must be the CSS default on the html element (no light flash).
   let noDark = 0;
+  const noDarkFiles = [];
   for (const f of pages) {
     const raw = pageContentMap.get(f) || '';
     if (/<html[^>]*data-theme="dark"/.test(raw)) continue;
     // system/redirect stubs and non-nav pages are exempt
     if (/admin\.html|offline\.html|tutorial\.html|tx-design-masterclass\.html$/.test(f)) continue;
-    if (/<html[^>]*lang="en"/.test(raw)) noDark++;
+    if (/<html[^>]*lang="en"/.test(raw)) { noDark++; noDarkFiles.push(f); }
   }
-  check('all served pages default to dark theme (data-theme="dark")', noDark === 0, noDark + ' pages light-flash');
+  check('all served pages default to dark theme (data-theme="dark")', noDark === 0, noDark + ' pages light-flash' + (noDarkFiles.length ? ': ' + noDarkFiles.join(', ') : ''));
   // SW cache name must match config.
   const SW = fs.readFileSync('sw.js', 'utf8');
   check('sw.js cache name = ' + SWC, SW.includes("const CACHE = '" + SWC + "'"));

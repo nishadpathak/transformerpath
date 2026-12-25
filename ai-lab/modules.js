@@ -7,7 +7,7 @@
       type; static snapshots are never presented as real-time feeds.
    3. Non-certification: summaries, listings and standards references do not certify
       equipment, replace routine/type testing, or constitute engineering sign-off.
-   4. Counts come from site-stats (1,098 manufacturers, 267 tenders, 74 awards,
+   4. Counts come from site-stats (1,140 manufacturers, 267 tenders, 74 awards,
       151 grids at 2026-12-15 build) — never hardcode a larger supplied figure.
    5. Payment never buys ranking or evidence; shortlist order is routing, not ranking. */
 const GUARDRAILS = Object.freeze({

@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-12-15",
+  "licence": "Licensed to a single company for its own internal use. No resale, redistribution, or sublicensing.",
+  "directory_scope": "The directory file has 2,054 rows. The site lists 1,140 manufacturers. The manufacturer census file has 1,007 records. This file has 999 manufacturer rows. The other 1,055 rows are not manufacturers: 600 component suppliers, 34 machinery manufacturers, 197 testing laboratories, 125 service and repair firms, 49 logistics firms, 8 buyers, 8 associations, 28 education providers, 6 media publications.",
+  "preview_rows": 10,
+  "files": {
+    "directory": {
+      "stored": "directory.csv",
+      "filename": "transformerpath-directory.csv",
+      "rows": 2054,
+      "columns": [
+        "id",
+        "name",
+        "kind",
+        "roles",
+        "country",
+        "region",
+        "city",
+        "website",
+        "profile_url",
+        "capability_labels",
+        "product_codes",
+        "voltage",
+        "mva",
+        "evidence",
+        "claim_type",
+        "listing_tier",
+        "last_verified",
+        "licence"
+      ],
+      "source_updated": "2026-12-15T12:36:09.212Z"
+    },
+    "tenders": {
+      "stored": "tenders.csv",
+      "filename": "transformerpath-tenders.csv",
+      "rows": 267,
+      "columns": [
+        "tender_id",
+        "title",
+        "full_title",
+        "status",
+        "status_label",
+        "country",
+        "region",
+        "buyer",
+        "utility",
+        "epc",
+        "voltage",
+        "transformer_scope",
+        "deadline",
+        "source",
+        "official_procurement_url",
+        "last_verified",
+        "licence"
+      ],
+      "source_updated": "2026-12-15"
+    },
+    "awards": {
+      "stored": "awards.csv",
+      "filename": "transformerpath-awards.csv",
+      "rows": 74,
+      "columns": [
+        "award_id",
+        "tender_id",
+        "title",
+        "awardee",
+        "buyer",
+        "utility",
+        "epc",
+        "country",
+        "region",
+        "voltage",
+        "transformer_scope",
+        "contract_value",
+        "currency",
+        "confidence",
+        "claim_type",
+        "award_status",
+        "source",
+        "source_urls",
+        "last_verified",
+        "licence"
+      ],
+      "source_updated": "2026-12-15"
+    }
+  }
+}
