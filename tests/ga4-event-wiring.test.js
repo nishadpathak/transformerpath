@@ -49,6 +49,7 @@ function page(href, consent) {
     querySelector: () => scripts.find(n => n['data-tp-ga4']) || null,
     querySelectorAll: () => [],
     getElementById: () => null,
+    getElementsByTagName: () => [{ parentNode: { insertBefore() {} } }],
     body: { innerText: '', scrollHeight: 1000 },
     createElement: tag => ({ tag, setAttribute(k, v) { this[k] = v; } }),
     head: { appendChild(node) { if (node.tag === 'script') scripts.push(node); } },
@@ -136,14 +137,21 @@ setTimeout(() => {
   assert.equal(ws.events()[0][2].method, 'magic_link');
   assert.equal(ws.events()[1][2].method, 'google');
 
+  /* Consent Mode v2: before a decision the tag runs denied-by-default,
+   * so an interaction is counted as a cookieless ping — but the page
+   * dimensions (learn_view etc.) still wait for consent. */
   const noConsent = page('https://transformerpath.com/learn/design/module-1/', null);
+  assert.deepEqual(noConsent.names(), [], 'page dimensions wait for consent');
   noConsent.fire('d:click', { target: el({ tagName: 'A', getAttribute: k => (k === 'href' ? 'https://example.org/' : null) }) });
-  assert.deepEqual(noConsent.names(), [], 'nothing fires before consent');
+  assert.deepEqual(noConsent.names(), ['outbound_click'], 'pre-consent interaction fires as a cookieless ping');
+  const dlRows = Array.from(noConsent.context.dataLayer || [], r => Array.from(r));
+  const consentDefault = dlRows.find(r => r[0] === 'consent' && r[1] === 'default');
+  assert.ok(consentDefault && consentDefault[2].analytics_storage === 'denied', 'tag is denied-by-default before consent');
 
   // Profile view for a previously untracked section.
   const svc = page('https://transformerpath.com/services/actom/', 'accepted');
   assert.deepEqual(svc.names(), ['directory_profile_view']);
   assert.deepEqual(ownParams(svc.events()[0]), { section: 'services', source: 'actom' });
 
-  console.log('GA4 wiring: stamp coverage, delegated events, no PII, consent gate passed.');
+  console.log('GA4 wiring: stamp coverage, delegated events, no PII, Consent Mode gate passed.');
 }, 900);

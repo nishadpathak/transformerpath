@@ -25,7 +25,7 @@ const CODES = [
   '3cI7sE9Og6lndwk0iSfYY0a',
   '00w3co1hKeRT3VK5DcfYY0b',
   '8x28wIgcEh01boc2r0fYY0c',
-  'bJeeV66C4cJL9g4d5EfYY0d'
+  'bJe7sE7G88tv9g4aXwfYY0Y'
 ];
 
 const saved = process.env.TP_JOBS_RFQ_PAYMENTS;
@@ -79,9 +79,9 @@ check('pricing card no longer sells the full operating suite', fs.readFileSync('
 check('job returns land on jobs.html', paid.PAYMENT_LINKS.job_standard.successPath.indexOf('/jobs.html') === 0 && paid.checkoutCancelPath('job_featured') === '/jobs.html#post');
 check('RFQ returns land on rfq.html', paid.PAYMENT_LINKS.rfq_lead.successPath.indexOf('/rfq.html') === 0 && paid.PAYMENT_LINKS.supplier_pro.successPath.indexOf('/rfq.html') === 0 && paid.checkoutCancelPath('supplier_pro') === '/rfq.html');
 check('Supplier Pro checkout is a subscription', paid.PRODUCTS.supplier_pro.mode === 'subscription' && paid.PRODUCTS.job_standard.mode === 'payment');
-check('Supplier Pro link stays at the launch amount', paid.PAYMENT_LINKS.supplier_pro.amountCents === 149900);
+check('Supplier Pro link stays at the launch amount', paid.PAYMENT_LINKS.supplier_pro.amountCents === 99900);
 check('stored Supplier Pro URL has no promo', paid.PAYMENT_LINKS.supplier_pro.url.indexOf('FOUNDING30') === -1);
-check('button href adds FOUNDING30', paid.paymentButtonHref('supplier_pro') === paid.PAYMENT_LINKS.supplier_pro.url + '?prefilled_promo_code=FOUNDING30');
+check('button href adds no promo prefill', paid.paymentButtonHref('supplier_pro') === paid.PAYMENT_LINKS.supplier_pro.url);
 check('other button hrefs stay the stored URL', paid.paymentButtonHref('job_standard') === paid.PAYMENT_LINKS.job_standard.url);
 
 check('pro return is not the standard lead', paid.listingProduct({
@@ -120,7 +120,7 @@ delete process.env.STRIPE_PAYMENT_LINK_JOB_FEATURED;
   check('flag function returns the six buttons', on.statusCode === 200 && onBody.groups.jobs.length === 3 && onBody.groups.rfq.length === 2 && onBody.groups.supplier.length === 1);
   check('on response still hides plink ids', on.body.indexOf('plink_') === -1);
   check('supplier button is the checkout gate', onBody.groups.supplier[0].href === '/checkout/?product=supplier_pro' && on.body.indexOf('buy.stripe.com') === -1);
-  check('stored helper still adds the Supplier Pro promo', paid.paymentButtonHref('supplier_pro').indexOf('prefilled_promo_code=FOUNDING30') !== -1);
+  check('stored helper adds no Supplier Pro promo', paid.paymentButtonHref('supplier_pro').indexOf('prefilled_promo_code') === -1);
   delete process.env.TP_JOBS_RFQ_PAYMENTS;
 
   let called = false;
