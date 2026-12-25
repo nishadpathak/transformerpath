@@ -43,6 +43,18 @@ const formulasAlternates = {
   ar: schema.ORIGIN + '/ar/power-transformer-formulas/',
   'x-default': schema.ORIGIN + '/tools/power-transformer-formulas/'
 };
+/* Bilingual OLTC guide (en/es reciprocal pair, reviewed set — PR #791).
+ * Registered by the 2026-12-25 deep audit (WS1): without this set, this
+ * check fails both guide pages and the Netlify chain dies at this step. */
+const oltcGuidePages = {
+  'guides/oltc-hunting-tap-changer/index.html': 'en',
+  'es/oltc-hunting-tap-changer/index.html': 'es'
+};
+const oltcGuideAlternates = {
+  en: schema.ORIGIN + '/guides/oltc-hunting-tap-changer/',
+  es: schema.ORIGIN + '/es/oltc-hunting-tap-changer/',
+  'x-default': schema.ORIGIN + '/guides/oltc-hunting-tap-changer/'
+};
 
 const DIST = process.argv[2] || 'dist';
 const problems = [];
@@ -152,7 +164,9 @@ files.forEach(function (file) {
   if (regionalLang && lang !== regionalLang) fail(rel + ': expected html lang=' + regionalLang);
   const formulasLang = formulasPages[rel];
   if (formulasLang && lang !== formulasLang) fail(rel + ': expected html lang=' + formulasLang);
-  if (!stepLang && !hubLang && !companyLocale && !regionalLang && !formulasLang && lang && lang.toLowerCase().indexOf('en') !== 0) {
+  const oltcLang = oltcGuidePages[rel];
+  if (oltcLang && lang !== oltcLang) fail(rel + ': expected html lang=' + oltcLang);
+  if (!stepLang && !hubLang && !companyLocale && !regionalLang && !formulasLang && !oltcLang && lang && lang.toLowerCase().indexOf('en') !== 0) {
     fail(rel + ': non-English page outside the reviewed translation map');
   }
 
@@ -248,6 +262,14 @@ files.forEach(function (file) {
           (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === formulasAlternates[l];
       }).length !== 1;
     })) fail(rel + ': invalid formulas language links');
+  } else if (oltcLang && !noindex) {
+    const expected = Object.keys(oltcGuideAlternates);
+    if (alternateLinks.length !== expected.length || expected.some(function (l) {
+      return alternateLinks.filter(function (tag) {
+        return (tag.match(/\bhreflang=["']([^"']+)["']/i) || [])[1] === l &&
+          (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === oltcGuideAlternates[l];
+      }).length !== 1;
+    })) fail(rel + ': invalid OLTC guide language links');
   } else if (companyLocale && !noindex) {
     checkedCompanyLocales.add(rel);
     const links = Object.entries(companyLocale.alternates);
@@ -271,7 +293,7 @@ files.forEach(function (file) {
     return n['@type'] === 'Organization' && n.name === 'TransformerPath' && n.url === schema.ORIGIN + '/';
   });
   if (!siteOrg) fail(rel + ': missing TransformerPath Organization');
-  if (!hasSearchAction(nodes)) fail(rel + ': missing WebSite SearchAction');
+  if (hasSearchAction(nodes)) fail(rel + ': WebSite SearchAction target is the robots-blocked /search.html (removed by the 2026-12-25 AEO pack)');
   if (!breadcrumbsOk(nodes)) fail(rel + ': BreadcrumbList is missing or unordered');
 
   if (rel === 'faq.html') {

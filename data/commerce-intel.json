@@ -1,18 +1,18 @@
 {
   "$schema": "https://transformerpath.com/commerce-intel.schema.json",
-  "generated": "2026-12-15T12:57:01.038Z",
+  "generated": "2026-12-25T14:42:39.989Z",
   "honesty_note": "Revenue and conversion figures are NOT shown because live Stripe/Supabase transaction data is not available in this static build. No revenue, no conversion rate and no pipeline value are fabricated. The figures below are real platform-scale and prospect signals derived from the canonical datasets.",
   "metrics": {
     "platform_scale": {
-      "manufacturers": 999,
+      "manufacturers": 1140,
       "projects": 305,
-      "tenders": 267,
-      "open_tenders": 16,
+      "tenders": 280,
+      "open_tenders": 12,
       "awards": 74,
-      "events": 363
+      "events": 366
     },
     "prospect_signals": {
-      "supplier_prospects_with_website": 966,
+      "supplier_prospects_with_website": 1108,
       "upcoming_events": 149
     }
   },
@@ -162,11 +162,70 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "GISB Electric",
+      "country": "Algeria",
+      "region": "Africa",
+      "city": "Mostaganem",
+      "categories": [
+        "DT",
+        "DRY"
+      ],
+      "website": "https://gisbelectric.com",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "SARL Transfo Électrique Algérie (TEA)",
+      "country": "Algeria",
+      "region": "Africa",
+      "city": "Mostaganem",
+      "categories": [
+        "DT"
+      ],
+      "website": "https://transfo-electrique-algerie.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "United Technology Electric Company (U-Technology)",
+      "country": "Algeria",
+      "region": "Africa",
+      "city": "Aïn Oulmene",
+      "categories": [
+        "PT",
+        "DT"
+      ],
+      "website": "https://u-technology.dz/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "E&A Solar Transformer Co., Ltd.",
+      "country": "Angola",
+      "region": "Africa",
+      "city": "Icolo e Bengo",
+      "categories": [
+        "TX"
+      ],
+      "website": "https://www.sun-transformer.com/p-about",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Argeltra S.A.",
+      "country": "Argentina",
+      "region": "Latin America",
+      "city": "La Tablada",
+      "categories": [
+        "DT",
+        "PT"
+      ],
+      "website": "https://www.argeltrasa.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Artrans",
       "country": "Argentina",
       "region": "Latin America",
       "city": "Mendoza (plants in Luján de Cuyo and Mayor Drummond)",
       "categories": [
+        "PT",
         "DT"
       ],
       "website": "https://www.artrans.com.ar",
@@ -190,7 +249,9 @@
       "region": "Latin America",
       "city": "Buenos Aires (CABA)",
       "categories": [
-        "DT"
+        "PT",
+        "DT",
+        "DRY"
       ],
       "website": "https://fohama.com.ar",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -201,7 +262,8 @@
       "region": "Latin America",
       "city": "Rafaela, Santa Fe",
       "categories": [
-        "DT"
+        "DT",
+        "DRY"
       ],
       "website": "https://www.inelpa.com.ar",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -210,7 +272,7 @@
       "name": "Los Conce Transformadores",
       "country": "Argentina",
       "region": "Latin America",
-      "city": "Buenos Aires",
+      "city": "Esteban Echeverría, Buenos Aires",
       "categories": [
         "PT",
         "DT"
@@ -229,6 +291,18 @@
         "DRY"
       ],
       "website": "https://www.gcmayo.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "MECOM Transformadores",
+      "country": "Argentina",
+      "region": "Latin America",
+      "city": "San Justo",
+      "categories": [
+        "DT",
+        "PT"
+      ],
+      "website": "https://www.mecomtransformadores.com.ar/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -274,7 +348,8 @@
       "city": "Gálvez, Santa Fe",
       "categories": [
         "PT",
-        "DT"
+        "DT",
+        "DRY"
       ],
       "website": "https://www.tadeoczerweny.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -285,6 +360,7 @@
       "region": "Latin America",
       "city": "Carrodilla, Mendoza",
       "categories": [
+        "PT",
         "DT"
       ],
       "website": "https://tecno-electro.com",
@@ -299,6 +375,30 @@
         "DT"
       ],
       "website": "https://trafomen.com.ar",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Trafoper",
+      "country": "Argentina",
+      "region": "Latin America",
+      "city": "Pergamino",
+      "categories": [
+        "DT"
+      ],
+      "website": "https://www.trafoper.com.ar/trafoper2017/transformadores/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "TRAMAQ",
+      "country": "Argentina",
+      "region": "Latin America",
+      "city": "Navarro",
+      "categories": [
+        "DT",
+        "DRY",
+        "CAST"
+      ],
+      "website": "https://tramaq.com.ar/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -330,9 +430,22 @@
       "region": "Latin America",
       "city": "Pilar, Buenos Aires",
       "categories": [
-        "DT"
+        "PT",
+        "DT",
+        "DRY"
       ],
       "website": "https://vasile.com.ar",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Armelectromash",
+      "country": "Armenia",
+      "region": "Eurasia",
+      "city": "Yerevan",
+      "categories": [
+        "DT"
+      ],
+      "website": "http://armelectromash.am/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -360,6 +473,20 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Grant Transformers",
+      "country": "Australia",
+      "region": "Oceania",
+      "city": "Perth",
+      "categories": [
+        "PT",
+        "DT",
+        "CAST",
+        "DRY"
+      ],
+      "website": "https://grant-transformers.com.au/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "RLP Electric",
       "country": "Australia",
       "region": "Oceania",
@@ -381,6 +508,17 @@
         "DRY"
       ],
       "website": "https://www.se.com/au/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Southern Transformers",
+      "country": "Australia",
+      "region": "Oceania",
+      "city": "Melbourne",
+      "categories": [
+        "DRY"
+      ],
+      "website": "https://southerntransformers.com.au/knowledge-hub/southern-electronic-services-is-now-southern-transformers/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -513,6 +651,21 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Adex Engineering Ltd.",
+      "country": "Bangladesh",
+      "region": "South Asia",
+      "city": "Gazipur",
+      "categories": [
+        "PT",
+        "DT",
+        "CAST",
+        "DRY",
+        "TX"
+      ],
+      "website": "https://www.adexbd.com/products/transformer/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Bangla Power",
       "country": "Bangladesh",
       "region": "South Asia",
@@ -521,6 +674,18 @@
         "DT"
       ],
       "website": "https://www.banglapower.org",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Bengal Telecommunication & Electric Corp. (Pvt.) Ltd. (Betelco)",
+      "country": "Bangladesh",
+      "region": "South Asia",
+      "city": "Dhaka",
+      "categories": [
+        "PT",
+        "DT"
+      ],
+      "website": "https://www.betelco.com/company-profile/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -533,6 +698,30 @@
         "DT"
       ],
       "website": "https://energypac.com.bd",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Mampower Ltd",
+      "country": "Bangladesh",
+      "region": "South Asia",
+      "city": "Dhaka",
+      "categories": [
+        "DT"
+      ],
+      "website": "https://www.mampower.net",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Positive Power Bangladesh Ltd",
+      "country": "Bangladesh",
+      "region": "South Asia",
+      "city": "Dhaka",
+      "categories": [
+        "PT",
+        "DT",
+        "DRY"
+      ],
+      "website": "https://positivepowerbd.com/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -573,8 +762,10 @@
       "name": "Vicar Electricals",
       "country": "Bangladesh",
       "region": "South Asia",
-      "city": "Ghatail, Tangail",
-      "categories": [],
+      "city": "Sreepur, Gazipur",
+      "categories": [
+        "DT"
+      ],
       "website": "https://vicar.com.bd",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
@@ -623,6 +814,19 @@
         "DT"
       ],
       "website": "https://mzt.by/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Cotrabel",
+      "country": "Belgium",
+      "region": "Europe",
+      "city": "Landegem",
+      "categories": [
+        "DT",
+        "CAST",
+        "DRY"
+      ],
+      "website": "https://www.cotrabel.com/en/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -685,6 +889,17 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Energoinvest",
+      "country": "Bosnia and Herzegovina",
+      "region": "Europe",
+      "city": "Sarajevo",
+      "categories": [
+        "DT"
+      ],
+      "website": "https://energoinvest.ba/en/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Balteau",
       "country": "Brazil",
       "region": "Latin America",
@@ -701,6 +916,7 @@
       "region": "Latin America",
       "city": "Blumenau, SC",
       "categories": [
+        "PT",
         "DT",
         "DRY"
       ],
@@ -714,16 +930,44 @@
       "city": "Cornélio Procópio, PR",
       "categories": [
         "PT",
-        "DT"
+        "DT",
+        "DRY"
       ],
       "website": "https://www.comtrafo.com.br",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Eletrafo Transformadores",
+      "country": "Brazil",
+      "region": "Latin America",
+      "city": "Goiânia",
+      "categories": [
+        "DT",
+        "PT",
+        "DRY"
+      ],
+      "website": "https://eletrafotransformadores.com.br/sobre-nos/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Grupo STKV",
+      "country": "Brazil",
+      "region": "Latin America",
+      "city": "Osasco",
+      "categories": [
+        "DT",
+        "PT",
+        "DRY",
+        "CAST"
+      ],
+      "website": "https://www.stkv.com.br",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
       "name": "Hitachi Energy Brasil",
       "country": "Brazil",
       "region": "Latin America",
-      "city": "Guarulhos, SP",
+      "city": "Guarulhos + Blumenau, SC",
       "categories": [
         "PT"
       ],
@@ -736,7 +980,9 @@
       "region": "Latin America",
       "city": "Itápolis, SP",
       "categories": [
-        "DT"
+        "PT",
+        "DT",
+        "DRY"
       ],
       "website": "https://itaiputransformadores.com.br",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -748,7 +994,8 @@
       "city": "Manaus, AM",
       "categories": [
         "PT",
-        "DT"
+        "DT",
+        "DRY"
       ],
       "website": "https://www.itam.com.br/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -759,7 +1006,9 @@
       "region": "Latin America",
       "city": "Birigui, SP",
       "categories": [
-        "DT"
+        "PT",
+        "DT",
+        "DRY"
       ],
       "website": "https://www.itb.ind.br",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -771,7 +1020,6 @@
       "city": "Uberlândia, MG",
       "categories": [
         "DT",
-        "PT",
         "DRY"
       ],
       "website": "https://www.iteltransformadores.com.br/",
@@ -783,7 +1031,7 @@
       "region": "Latin America",
       "city": "Jundiaí, SP",
       "categories": [
-        "DT"
+        "DRY"
       ],
       "website": "https://www.jundtrafo.com.br",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -795,7 +1043,7 @@
       "city": "Itupeva, SP",
       "categories": [
         "DT",
-        "DRY"
+        "IT"
       ],
       "website": "https://magnustrafo.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -809,6 +1057,17 @@
         "PT"
       ],
       "website": "https://www.omterra.com/br/pt.html",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Pólux Transformadores",
+      "country": "Brazil",
+      "region": "Latin America",
+      "city": "Jaraguá do Sul",
+      "categories": [
+        "DRY"
+      ],
+      "website": "https://polux.ind.br/institucional/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -829,6 +1088,7 @@
       "region": "Latin America",
       "city": "São Carlos, SP",
       "categories": [
+        "DT",
         "DRY"
       ],
       "website": "https://www.refortrafo.com.br",
@@ -840,7 +1100,9 @@
       "region": "Latin America",
       "city": "Mandaguari, PR",
       "categories": [
-        "DT"
+        "PT",
+        "DT",
+        "DRY"
       ],
       "website": "https://www.romagnole.com.br/en/sobre-nos/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -851,8 +1113,9 @@
       "region": "Latin America",
       "city": "Cuiabá, MT",
       "categories": [
+        "PT",
         "DT",
-        "PT"
+        "DRY"
       ],
       "website": "https://www.trael.com.br/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -874,9 +1137,34 @@
       "region": "Latin America",
       "city": "São Paulo, SP",
       "categories": [
+        "DT",
         "DRY"
       ],
       "website": "https://transformadoresuniao.com.br/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Transfortrafo",
+      "country": "Brazil",
+      "region": "Latin America",
+      "city": "Santana de Parnaíba",
+      "categories": [
+        "DT",
+        "DRY"
+      ],
+      "website": "https://hml.transfortrafo.com.br/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "TRP Transformadores",
+      "country": "Brazil",
+      "region": "Latin America",
+      "city": "Pedranópolis",
+      "categories": [
+        "DT",
+        "PT"
+      ],
+      "website": "http://www.trptransformadores.com.br",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -908,7 +1196,7 @@
       "region": "Latin America",
       "city": "Cajamar, SP",
       "categories": [
-        "DT"
+        "DRY"
       ],
       "website": "https://voltagetransformadores.com.br",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -932,10 +1220,21 @@
       "region": "Latin America",
       "city": "Jaraguá do Sul, SC",
       "categories": [
-        "DT",
         "DRY"
       ],
       "website": "https://www.wisetransformadores.com.br",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Zilmer Ineltec Construções Elétricas Ltda.",
+      "country": "Brazil",
+      "region": "Latin America",
+      "city": "São Paulo",
+      "categories": [
+        "DRY",
+        "CAST"
+      ],
+      "website": "https://www.zilmer.com.br",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1053,6 +1352,28 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "EMAX Electric Co., Ltd",
+      "country": "Cambodia",
+      "region": "Southeast Asia",
+      "city": "Pursat",
+      "categories": [
+        "DT"
+      ],
+      "website": "https://emax.bz/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Saekaraj Transfo",
+      "country": "Cambodia",
+      "region": "Southeast Asia",
+      "city": "Kien Svay",
+      "categories": [
+        "DT"
+      ],
+      "website": "https://saekarajtransfo.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Atlas Transformer",
       "country": "Canada",
       "region": "North America",
@@ -1116,6 +1437,17 @@
         "PT"
       ],
       "website": "https://www.deltastar.com/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "Electric Power Inc.",
+      "country": "Canada",
+      "region": "North America",
+      "city": "Mississauga",
+      "categories": [
+        "DRY"
+      ],
+      "website": "https://www.electpower.com/",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1211,14 +1543,49 @@
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
+      "name": "Transmag Energy",
+      "country": "Canada",
+      "region": "North America",
+      "city": "Quebec City",
+      "categories": [
+        "PT"
+      ],
+      "website": "https://groupesge.ca/en/transmag-energy/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "WR Transformateurs",
+      "country": "Canada",
+      "region": "North America",
+      "city": "Saint-Alphonse-de-Granby",
+      "categories": [
+        "DT",
+        "DRY"
+      ],
+      "website": "https://wrxfo.com/en/solutions/distribution-transformers",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
       "name": "Ingeluz",
       "country": "Chile",
       "region": "Latin America",
       "city": "Estación Central, Santiago (branch in Puerto Montt)",
       "categories": [
+        "DT",
         "DRY"
       ],
       "website": "https://ingeluz.cl/",
+      "commercial_status": "not recorded statically — see Supabase company_claims"
+    },
+    {
+      "name": "RHONA",
+      "country": "Chile",
+      "region": "Latin America",
+      "city": "Viña del Mar",
+      "categories": [
+        "DT"
+      ],
+      "website": "https://www.rhona.cl",
       "commercial_status": "not recorded statically — see Supabase company_claims"
     },
     {
@@ -1228,7 +1595,8 @@
       "city": "Colina, Santiago Metropolitan Region",
       "categories": [
         "PT",
-        "DT"
+        "DT",
+        "DRY"
       ],
       "website": "https://www.transformadores.cl",
       "commercial_status": "not recorded statically — see Supabase company_claims"
@@ -1237,7 +1605,7 @@
       "name": "Transformadores MCD",
       "country": "Chile",
       "region": "Latin America",
-      "city": "",
+      "city": "Paine, Región Metropolitana",
       "categories": [
         "DT",
         "DRY"
@@ -1920,333 +2288,9 @@
       ],
       "website": "https://www.thtransformer.com",
       "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jiangsu Tianwei Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Hai'an, Jiangsu",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://tianweitransformer.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jiangsu VKE Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "—",
-      "categories": [],
-      "website": "https://www.vketransformer.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "JIANGSU XINHONG ELECTRICAL EQUIPMENT CO., LTD.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "—",
-      "categories": [],
-      "website": "https://en.xinhongdianqi.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jiangsu Yangdian Technology",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Jiangyan, Taizhou",
-      "categories": [],
-      "website": "https://www.jsyddq.cn",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jiangsu Yawei Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Jiangsu",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.yaweitransformer.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jiangxi Huawu Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Nanchang, Jiangxi",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "https://www.huawutrans.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jiangxi Mingzheng",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Chongren",
-      "categories": [],
-      "website": "https://www.mzdqgroup.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "JIANGXI TRANSFORMER SCIENCE & TECHNOLOGY CO., LTD.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "—",
-      "categories": [],
-      "website": "https://jxtc-transformer.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jiangxi Yawei Electric Co.Ltd",
-      "country": "China",
-      "region": "East Asia",
-      "city": "—",
-      "categories": [],
-      "website": "https://cn.cnywdq.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jiezou Power",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Suzhou",
-      "categories": [],
-      "website": "https://www.sgjztransformer.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jinguan Electric",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Nanyang, Henan",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.jinguanelectric.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Jinpan Smart Grid (JST)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Haikou, Hainan",
-      "categories": [
-        "DRY",
-        "DT",
-        "PT"
-      ],
-      "website": "https://www.jst.com.cn/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Liaoning-EFACEC Electrical Equipment",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Liaoyang",
-      "categories": [],
-      "website": "https://www.leeec.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Luoyang Aisite Transformers",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Luoyang",
-      "categories": [],
-      "website": "https://www.aisite-ast.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Luoyang Xinghe Special Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Luoyang",
-      "categories": [],
-      "website": "https://en.xinghetb.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Nanjing Liye Power Transformer",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Nanjing",
-      "categories": [],
-      "website": "https://www.china-liye.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Nantong Longxiang Electrical Equipment",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Nantong",
-      "categories": [],
-      "website": "https://www.ntlxdq.com.cn",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "NINGBO TIAN'AN SMART GRID TECHNOLOGY CO., LTD.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "—",
-      "categories": [],
-      "website": "http://en.cntaz.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Ningbo Tianan (Group) Co., Ltd.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Ningbo, Zhejiang",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.tianan.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Pearl Electric Co., Ltd.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Guangzhou",
-      "categories": [],
-      "website": "https://www.pearltransformer.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Qingdao Qingdian Electric Group",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Qingdao, Shandong",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "http://www.qdqb.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Rockwill",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Wenzhou",
-      "categories": [],
-      "website": "https://www.rockwill.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Ryan Transformers (Jiangsu Ryan Electric)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Haian",
-      "categories": [],
-      "website": "https://www.ryantransformers.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Sanbian Science & Technology",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Sanmen, Zhejiang",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "https://www.sanbian.cn/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "SCOTECH (Jiangshan Scotech Electrical)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Jiangshan, Zhejiang",
-      "categories": [
-        "PT",
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.scotech.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "SDEE — Shandong Electrical Eng. & Equip. (State Grid)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Jinan, Shandong",
-      "categories": [
-        "PT",
-        "DT"
-      ],
-      "website": "http://www.sdee.com.cn/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "Sefon Electrical",
-      "country": "China",
-      "region": "East Asia",
-      "city": "—",
-      "categories": [],
-      "website": "https://www.sefon-electric.com",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "SGB Transformer (Changzhou)",
-      "country": "China",
-      "region": "East Asia",
-      "city": "Changzhou, Jiangsu",
-      "categories": [
-        "DT",
-        "DRY"
-      ],
-      "website": "https://www.sgb-smit.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
-    },
-    {
-      "name": "SHAANXI HANZHONG TRANSFORMER CO., LTD.",
-      "country": "China",
-      "region": "East Asia",
-      "city": "—",
-      "categories": [],
-      "website": "https://sec-hb.com/",
-      "commercial_status": "not recorded statically — see Supabase company_claims"
     }
   ],
   "event_prospects": [
-    {
-      "name": "Saudi Arabia Smart Grid Conference 2026 (SASG 26, 14th edition)",
-      "city": "Riyadh",
-      "country": "Saudi Arabia",
-      "region": "Middle East",
-      "date": "2026-12-14",
-      "url": "https://saudi-sg.com/?utm_source=transformerpath"
-    },
-    {
-      "name": "ENEX 2027 (Tokyo) — Global Environment & Energy Exhibition",
-      "city": "Tokyo",
-      "country": "Japan",
-      "region": "Asia",
-      "date": "2026-12-16",
-      "url": "https://en.www.low-cf.jp/east/en/outline.html"
-    },
-    {
-      "name": "Weidmann year-end webinar: transformer insulation and the year ahead",
-      "city": "Online",
-      "country": "",
-      "region": "Global",
-      "date": "2026-12-16",
-      "url": "https://www.weidmann-electrical.com/events/tom-prevost-returns-live-from-florida/"
-    },
     {
       "name": "Doble Life of a Transformer Seminar 2027",
       "city": "",
@@ -2744,6 +2788,14 @@
       "url": "https://www.powerandutilitiesindia.com/"
     },
     {
+      "name": "USMA 2027 Annual Conference (Scottsdale)",
+      "city": "Scottsdale",
+      "country": "USA",
+      "region": "North America",
+      "date": "2027-05-23",
+      "url": "https://usma.com"
+    },
+    {
       "name": "World Utilities Congress 2027",
       "city": "Abu Dhabi",
       "country": "UAE",
@@ -3073,7 +3125,7 @@
     },
     {
       "name": "Power Transmission & Distribution Tech Expo 2027",
-      "city": "Cologne",
+      "city": "Stuttgart",
       "country": "Germany",
       "region": "Europe",
       "date": "2027-10-12",
@@ -3086,6 +3138,14 @@
       "region": "Europe",
       "date": "2027-10-12",
       "url": "https://www.transform.net/"
+    },
+    {
+      "name": "NECA 2027 Convention & Trade Show (Indianapolis)",
+      "city": "Indianapolis",
+      "country": "USA",
+      "region": "Americas",
+      "date": "2027-10-16",
+      "url": "https://www.necanet.org/news-media/detail/news/2026/12/07/call-for-proposals-now-open-for-neca-2027-indy"
     },
     {
       "name": "IEEE PES Transformers Committee — Fall 2027",
@@ -3398,6 +3458,14 @@
       "region": "Europe",
       "date": "2028-11-14",
       "url": "https://www.enlit-europe.com/"
+    },
+    {
+      "name": "electronica 2028",
+      "city": "Munich",
+      "country": "Germany",
+      "region": "Europe",
+      "date": "2028-11-14",
+      "url": "https://electronica.de/en/"
     },
     {
       "name": "EP Shanghai 2028 (35th edition)",
