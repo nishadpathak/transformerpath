@@ -43,6 +43,16 @@ const formulasAlternates = {
   ar: schema.ORIGIN + '/ar/power-transformer-formulas/',
   'x-default': schema.ORIGIN + '/tools/power-transformer-formulas/'
 };
+/* OLTC hunting guide (en/es reciprocal pair, reviewed set, 25 Dec 2026). */
+const oltcPages = {
+  'guides/oltc-hunting-tap-changer/index.html': 'en',
+  'es/oltc-hunting-tap-changer/index.html': 'es'
+};
+const oltcAlternates = {
+  en: schema.ORIGIN + '/guides/oltc-hunting-tap-changer/',
+  es: schema.ORIGIN + '/es/oltc-hunting-tap-changer/',
+  'x-default': schema.ORIGIN + '/guides/oltc-hunting-tap-changer/'
+};
 
 const DIST = process.argv[2] || 'dist';
 const problems = [];
@@ -152,7 +162,9 @@ files.forEach(function (file) {
   if (regionalLang && lang !== regionalLang) fail(rel + ': expected html lang=' + regionalLang);
   const formulasLang = formulasPages[rel];
   if (formulasLang && lang !== formulasLang) fail(rel + ': expected html lang=' + formulasLang);
-  if (!stepLang && !hubLang && !companyLocale && !regionalLang && !formulasLang && lang && lang.toLowerCase().indexOf('en') !== 0) {
+  const oltcLang = oltcPages[rel];
+  if (oltcLang && lang !== oltcLang) fail(rel + ': expected html lang=' + oltcLang);
+  if (!stepLang && !hubLang && !companyLocale && !regionalLang && !formulasLang && !oltcLang && lang && lang.toLowerCase().indexOf('en') !== 0) {
     fail(rel + ': non-English page outside the reviewed translation map');
   }
 
@@ -240,6 +252,14 @@ files.forEach(function (file) {
           (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === regionalAlternates[l];
       }).length !== 1;
     })) fail(rel + ': invalid regional hub language links');
+  } else if (oltcLang && !noindex) {
+    const expected = Object.keys(oltcAlternates);
+    if (alternateLinks.length !== expected.length || expected.some(function (l) {
+      return alternateLinks.filter(function (tag) {
+        return (tag.match(/\bhreflang=["']([^"']+)["']/i) || [])[1] === l &&
+          (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] === oltcAlternates[l];
+      }).length !== 1;
+    })) fail(rel + ': invalid OLTC guide language links');
   } else if (formulasLang && !noindex) {
     const expected = Object.keys(formulasAlternates);
     if (alternateLinks.length !== expected.length || expected.some(function (l) {
