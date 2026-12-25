@@ -1,6 +1,7 @@
 /* TransformerPath cookie consent banner.
-   Google Analytics loads only after Accept (analytics.js listens for
-   tp-consent-changed). The AdSense loader is stamped into <head> by
+   Google Analytics runs in Consent Mode: it counts visits cookielessly
+   before a choice, and only sets analytics cookies after Accept
+   (analytics.js listens for tp-consent-changed and updates consent). The AdSense loader is stamped into <head> by
    build-dist.js on article and learn pages only, so the AdSense crawler
    can see it there without a click. This file does not inject that script
    on any page. Personalized ads for EEA, UK and Switzerland visitors are
@@ -38,7 +39,7 @@
       'font-size:.82rem;line-height:1.4;');
     b.innerHTML =
       '<div class="tp-consent-inner">' +
-      '<div class="tp-consent-copy">We use essential cookies to keep the site working. With your consent we load Google Analytics. Advertising uses Google AdSense; visitors in the EEA, UK and Switzerland get Google&rsquo;s privacy message before personalized ads. <a href="/privacy.html">Privacy policy</a>.</div>' +
+      '<div class="tp-consent-copy">We use essential cookies to keep the site working. We count visits with privacy-respecting, cookieless analytics; Google Analytics cookies load only with your consent. With your consent we also use Microsoft Clarity for behaviour analytics and session replay. Advertising uses Google AdSense; visitors in the EEA, UK and Switzerland get Google&rsquo;s privacy message before personalized ads. <a href="/privacy.html">Privacy policy</a>.</div>' +
       '<div class="tp-consent-actions">' +
       '<button type="button" data-c="accept">Accept</button>' +
       '<button type="button" data-c="essential">Essential only</button>' +

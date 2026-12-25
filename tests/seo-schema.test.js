@@ -23,9 +23,7 @@ const site = schema.siteNodes();
 const org = site.find(function (n) { return n['@type'] === 'Organization'; });
 const web = site.find(function (n) { return n['@type'] === 'WebSite'; });
 assert(org && org.name === 'TransformerPath' && org.url === 'https://transformerpath.com/', 'site Organization');
-assert(web && web.potentialAction['@type'] === 'SearchAction', 'WebSite SearchAction');
-assert(web.potentialAction.target.urlTemplate === 'https://transformerpath.com/search.html?q={search_term_string}', 'search target uses q=');
-assert(web.potentialAction['query-input'] === 'required name=search_term_string', 'query-input name');
+assert(web && !web.potentialAction, 'WebSite carries no SearchAction (its /search.html target is robots-blocked)');
 
 const crumbs = schema.breadcrumbNode('https://transformerpath.com/events/wetex/', [
   { name: 'Home', item: 'https://transformerpath.com/' },
@@ -182,14 +180,15 @@ const article = schema.newsArticleNode('https://transformerpath.com/intel.html',
   sourceUrl: 'https://balkangreenenergynews.com/example'
 });
 assert(article.datePublished === '2026-10-08', 'NewsArticle uses the source date');
-assert(article.publisher.name === 'Balkan Green Energy News', 'publisher is the source outlet');
-assert(article.author['@type'] === 'Organization' && article.author.name === 'Balkan Green Energy News', 'no person author is invented');
+assert(article.publisher['@id'] === 'https://transformerpath.com/#organization', 'publisher is the TransformerPath Organization');
+assert(article.author['@id'] === 'https://transformerpath.com/#organization', 'author is the TransformerPath Organization');
+assert(article.citation === 'https://balkangreenenergynews.com/example' && article.isBasedOn === article.citation, 'source outlet carried as citation only');
 assert(schema.newsArticleNode('https://transformerpath.com/intel.html', { id: 'x', headline: 'No date', publisher: 'Desk' }) === null, 'undated item is not a NewsArticle');
 
 const named = schema.newsArticleNode('https://transformerpath.com/intel.html', {
   id: 'p-by', headline: 'Signed piece', datePublished: '2026-09-02', publisher: 'Utility Dive', author: 'Ada Lovelace'
 });
-assert(named.author['@type'] === 'Person' && named.author.name === 'Ada Lovelace', 'a real author name is kept');
+assert(named.author['@id'] === 'https://transformerpath.com/#organization' && named.author['@type'] !== 'Person', 'a named byline stays on the page; schema authorship is the brand');
 
 assert(sourceDate('8 Oct 2026') === '2026-10-08', 'card date parses to a day');
 assert(sourceDate('Sep 2026') === '2026-09', 'month-only source date does not invent a day');

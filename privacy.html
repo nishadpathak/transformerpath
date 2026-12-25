@@ -29,57 +29,85 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="brand/logo-mark.png" alt="" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="tenders.html">Tenders</a>
+          <a href="projects.html">Projects</a>
+          <a href="markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="machinery.html">Machinery</a>
           <a href="laboratories.html">Testing Labs</a>
-          <a href="services.html">Services &amp; Repair</a>
-          <a href="rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="markets.html">Markets</a>
-          <a href="buyers-guide.html">Buyer's Guide</a>
-          <a href="buy-early/">Buy early</a>
-          <a href="spare-capacity/">Mid-tier makers</a>
+          <a href="services.html">Service &amp; Repair</a>
+          <a href="rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="lead-times/">Lead times</a>
           <a href="bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="projects.html">Projects</a>
-      <a href="tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="tools.html" role="menuitem">Engineering</a>
-          <a href="standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="calculator.html">Design Calculator</a>
+          <a href="explorer.html">3D Explorer</a>
+          <a href="standards.html">Standards &amp; Codes</a>
+          <a href="knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="explorer.html">3D Models</a>
+          <a href="pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="spare-capacity/">Mid-Tier Makers</a>
+          <a href="buy-early/">Buy Early</a>
+          <a href="applications.html">Applications</a>
+          <a href="rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="pricing.html#engineers">Learning ($199)</a>
+          <a href="pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
         <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -118,11 +146,11 @@
 </header><section class="hero" style="padding:48px 0 34px"><div class="container" style="max-width:840px"><h1 style="font-size:2.1rem">Privacy <span>Policy</span></h1><p>Last updated: 10 December 2026.</p></div></section><section class="block"><div class="container legal-body" style="max-width:840px"><p>This policy explains what personal data TransformerPath ("we") collects, why, and your rights. TransformerPath operates this website and is the data controller for personal data collected through it.</p>
  <h2>What we collect</h2><ul><li><b>Daily Brief founding-list sign-ups:</b> your email, and optionally your name, company and interest area. The email edition is in preparation and not yet sending, so no confirmation or newsletter emails are sent yet.</li><li><b>Form submissions:</b> details you provide via the contact, list/claim-company, RFQ or sponsorship forms.</li><li><b>Usage and analytics data:</b> we use Google Analytics (GA4) to understand aggregated visitor interactions (pages visited, session duration, device category, approximate country). IP addresses are anonymized by default.</li><li><b>Advertising &amp; geolocation data:</b> published pages include the Google AdSense tag so ads can run. Google may collect cookie and device data to serve and measure ads. In the EEA, the UK and Switzerland, personalized ads wait for Google&rsquo;s privacy message. Some pages (Daily Intel, Events) also query your approximate country from your IP address so we can show the right regional content.</li><li><b>Google sign-in:</b> if you choose Sign in with Google, we receive your name, email address, and Google account identifier. We keep those only in an HttpOnly session cookie for up to 30 days, and we do not store them in a database. Signing out deletes the cookie. The rest of the site stays open either way. If you use Sync design revisions on the workspace page, the revisions saved in your browser are sent to our server only to verify your sign-in and merge/dedupe them; they are returned to your browser and not stored on the server.</li><li><b>Workspace account:</b> if you create a TransformerPath workspace account (email link or Google via our account provider Supabase), we store your profile (display name, company, role, Student/Engineer/Company choice, Student badge status) and your saved designs and revisions so they follow you across devices. Calculator drafts saved while signed out stay in your browser and import to your account on first sign-in.</li><li><b>Google Drive export (optional):</b> only when you click Save to Google Drive do we ask Google for the drive.file scope, which lets the site create that export file in your Drive. The access token is used for that one upload, revoked after, and never stored. We never request Gmail/inbox access.</li><li><b>Google Calendar (optional):</b> Add to Google Calendar opens a Google template link carrying only the title/date you entered, and only when you click it; no calendar permission is requested.</li></ul>
  <h2>How we use it</h2><ul><li>To hold your founding-list sign-up and, once the email edition launches, to send the briefing you asked for. Until launch we send no newsletter emails; you can ask us to remove you at any time via the contact page, and any email we later send will carry an unsubscribe link.</li><li>To respond to your enquiry or process a listing/sponsorship request.</li><li>To understand, in aggregate, how the site is used.</li></ul>
- <p>We do <b>not</b> sell your personal data. We share it with the service providers below, who process it on our behalf, and with the separate buyer-RFQ exception in <a href="#rfq-contacts">Buyer RFQ contacts</a>. That exception is not a processor relationship.</p>
- <h2>Service providers</h2><p>Our website host Netlify (form submissions, including founding-list sign-ups, + hosting). No email-marketing platform is in use yet; this policy will be updated before any newsletter sending begins, <b>Google</b> (Google Analytics for aggregated site metrics and Google AdSense for advertising, both operating under <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google's Privacy &amp; Terms</a>), and <b>ipapi.co</b> (an approximate country lookup from your IP address for regional content). Each processes data only as needed to provide its service.</p>
- <h2 id="cookies">Cookies &amp; Analytics</h2><p>Essential cookies keep the site working (theme preference, course-access state). Google Analytics (GA4) uses measurement cookies to help us evaluate site traffic and user engagement, and our consent banner loads it only after you choose Accept. Essential only keeps Analytics off. You can also opt out of Google Analytics measurement via the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Add-on</a>.</p><p>Sign in with Google, when it is configured, sets one essential session cookie named tp_session. It is HttpOnly, lasts up to 30 days, is not used for advertising, and is deleted when you sign out.</p><p>The <b>Google AdSense</b> tag is part of every published page so automatic ads can run. That tag is not held back by our banner: Google&rsquo;s crawler has to see it, and a home-made banner is not a certified consent tool for ads. Visitors in the EEA, the UK and Switzerland are shown Google&rsquo;s own privacy message (Funding Choices, from the AdSense Privacy &amp; messaging screen) before personalized ads. You can manage ad personalization in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a> and the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">YourAdChoices</a> opt-out.</p>
+ <p>We do <b>not</b> sell your personal data, except that RFQ contacts are shared with matched suppliers as a paid lead product, only with your consent. We share it with the service providers below, who process it on our behalf, and with the separate buyer-RFQ exception in <a href="#rfq-contacts">Buyer RFQ contacts</a>. That exception is not a processor relationship.</p>
+ <h2>Service providers</h2><p>Our website host Netlify (form submissions, including founding-list sign-ups, + hosting). No email-marketing platform is in use yet; this policy will be updated before any newsletter sending begins, <b>Google</b> (Google Analytics for aggregated site metrics and Google AdSense for advertising, both operating under <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google's Privacy &amp; Terms</a>), <b>Microsoft</b> (Clarity — behaviour analytics and session replay, loaded only after you accept analytics cookies), <b>Supabase</b> (our workspace account provider) and <b>Resend</b> (transactional email delivery, such as receipts and access links), and <b>ipapi.co</b> (an approximate country lookup from your IP address for regional content). Each processes data only as needed to provide its service.</p>
+ <h2 id="cookies">Cookies &amp; Analytics</h2><p>Essential cookies keep the site working (theme preference, course-access state). Google Analytics (GA4) uses measurement cookies to help us evaluate site traffic and user engagement, and the Google tag runs in Consent Mode: it counts visits cookielessly before you choose, and sets measurement cookies only after you choose Accept. Essential only keeps Analytics cookies off. You can also opt out of Google Analytics measurement via the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Add-on</a>.</p><p>Sign in with Google, when it is configured, sets one essential session cookie named tp_session. It is HttpOnly, lasts up to 30 days, is not used for advertising, and is deleted when you sign out.</p><p>The <b>Google AdSense</b> tag is part of article and Learn pages so automatic ads can run. That tag is not held back by our banner: Google&rsquo;s crawler has to see it, and a home-made banner is not a certified consent tool for ads. Visitors in the EEA, the UK and Switzerland are shown Google&rsquo;s own privacy message (Funding Choices, from the AdSense Privacy &amp; messaging screen) before personalized ads. You can manage ad personalization in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a> and the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">YourAdChoices</a> opt-out.</p>
  <h2>Your rights</h2><p>You may request access to, correction of, or deletion of your data, and be removed from the founding list at any time. To exercise any right, <a href="/contact.html">contact us</a>. Depending on your location (e.g. EU/UK GDPR and other applicable data-privacy laws) you may have additional rights, including complaining to a supervisory authority.</p>
- <h2 id="rfq-contacts">Buyer RFQ contacts</h2><p>The public RFQ page does not show a buyer’s email, phone, or full name. If you tick the RFQ consent box, we may send your name, work email, company, and the technical fields in that RFQ to at most 5 matched suppliers so they can respond to that request. That disclosure is to those suppliers. It is not a processor relationship. The consent record stores the time and the text version you accepted.</p><p>A supplier who receives a contact must not resell it or use it for any offer other than that RFQ. You can withdraw consent. Further sends stop. Suppliers who already received the contact are told to delete it. We keep the RFQ record until the deadline, plus 90 days, unless you ask for deletion sooner.</p>
+ <h2 id="rfq-contacts">Buyer RFQ contacts</h2><p>The public RFQ page does not show a buyer’s email, phone, or full name. If you tick the RFQ consent box, we may send your name, work email, company, and the technical fields in that RFQ to at most 5 matched suppliers so they can respond to that request. Suppliers pay TransformerPath for this access. That disclosure is to those suppliers. It is not a processor relationship. The consent record stores the time and the text version you accepted.</p><p>A supplier who receives a contact must not resell it or use it for any offer other than that RFQ. You can withdraw consent. Further sends stop. Suppliers who already received the contact are told to delete it. We keep the RFQ record until the deadline, plus 90 days, unless you ask for deletion sooner.</p>
  <h2>Retention & security</h2><p>We keep data only as long as needed and take reasonable measures to protect it. RFQ contacts follow the deadline-plus-90-days limit above. No online service can be guaranteed 100% secure.</p>
  <h2>Contact</h2><p>TransformerPath operates this website. Questions or data-requests: email <b>hello@transformerpath.com</b>, or <a href="/contact.html">contact us</a>.</p>
  <p class="muted">This policy reflects how TransformerPath operates today and will be updated as the service evolves.</p></div>  <section><h2>Payment processing</h2><p>Where you make a purchase, payment is processed by <b>Stripe</b>, acting as our payment processor. Stripe receives your name and billing details to process your transaction; we do not store your card number. You may review Stripe's own privacy terms for its handling of that data.</p><p>TransformerPath stores the email and optional company name entered at checkout to follow up on incomplete purchases, and questions go to hello@transformerpath.com.</p></section>

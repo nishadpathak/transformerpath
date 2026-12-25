@@ -179,6 +179,75 @@ function safeBullet(label, rel, html) {
   return '';
 }
 
+/* The llms.txt header is hand-maintained copy, but its census figures
+ * are not: they are stamped from the census sources at build time so the
+ * header cannot silently age (the 22 Dec header outlived two censuses).
+ * Sources: data/site-stats.json (build-site-stats.js output),
+ * data/intel-news.json (the Intel register) and
+ * data/supplier-listings.json (the suppliers hub register). Only
+ * anchored numeric tokens are replaced; wording is never touched.
+ * Figures with no single source (speaker profiles, the 159/51 hub
+ * listing counts, the events as-of date) are deliberately left to the
+ * hand copy. */
+function stampHeader(text) {
+  let stats = null;
+  let intelCount = 0;
+  let supplierCount = 0;
+  try { stats = JSON.parse(read('data/site-stats.json') || 'null'); } catch (e) { stats = null; }
+  try { intelCount = (JSON.parse(read('data/intel-news.json') || '[]') || []).length; } catch (e) { intelCount = 0; }
+  try { supplierCount = ((JSON.parse(read('data/supplier-listings.json') || '{}') || {}).companies || []).length; } catch (e) { supplierCount = 0; }
+  if (!stats || !stats.manufacturers) return text;
+  const fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  const updated = /^\d{4}-\d{2}-\d{2}$/.test(String(stats.updated || '')) ? stats.updated : '';
+  const asOf = updated || 'the census date';
+  let out = text;
+  out = out.replace(/\d[\d,]* companies across \d[\d,]* manufacturing countries/,
+    fmt(stats.manufacturers) + ' companies across ' + stats.manufacturingCountries + ' manufacturing countries');
+  out = out.replace(/, \d[\d,]* tenders and \d[\d,]* upcoming events/,
+    ', ' + fmt(stats.tenders) + ' tenders and ' + fmt(stats.upcomingEvents) + ' upcoming events');
+  if (intelCount) {
+    out = out.replace(/Intel register holds \d[\d,]* dated industry items/,
+      'Intel register holds ' + intelCount + ' dated industry items');
+    out = out.replace(/published twice daily \(\d[\d,]* items as of \d{4}-\d{2}-\d{2}\)/,
+      'published twice daily (' + intelCount + ' items as of ' + asOf + ')');
+    out = out.replace(/\d[\d,]* items as of \d{4}-\d{2}-\d{2}, each linked to its primary source/,
+      intelCount + ' items as of ' + asOf + ', each linked to its primary source');
+  }
+  if (supplierCount) {
+    out = out.replace(/services hub \d[\d,]* listings/,
+      'services hub ' + supplierCount + ' listings');
+  }
+  out = out.replace(/\d[\d,]* transformer manufacturing companies across \d[\d,]* manufacturing countries \(census as of \d{4}-\d{2}-\d{2}\)/,
+    fmt(stats.manufacturers) + ' transformer manufacturing companies across ' + stats.manufacturingCountries + ' manufacturing countries (census as of ' + asOf + ')');
+  out = out.replace(/Upcoming transformer industry events \(\d[\d,]* as of/,
+    'Upcoming transformer industry events (' + fmt(stats.upcomingEvents) + ' as of');
+  if (updated) {
+    out = out.replace(/Last updated: \d{4}-\d{2}-\d{2}\./, 'Last updated: ' + updated + '.');
+    out = out.replace(/As of \d{4}-\d{2}-\d{2} the census covers/, 'As of ' + updated + ' the census covers');
+  }
+  return out;
+}
+
+/* Intel section for llms-full.txt: the newest 100 Intel item pages from
+ * the generator register (data/intel-item-pages.json, rel -> source
+ * date), labelled with each page's own title. An item whose title would
+ * put a banned phrase into the file is left out, like every other
+ * section here. */
+function intelLines() {
+  let pages = {};
+  try { pages = (JSON.parse(read('data/intel-item-pages.json') || '{}') || {}).pages || {}; } catch (e) { pages = {}; }
+  const rels = Object.keys(pages).filter(function (rel) {
+    return /^intel\/\d{4}\/\d{2}\/[^/]+\/index\.html$/.test(rel) && /^\d{4}-\d{2}-\d{2}$/.test(String(pages[rel] || ''));
+  }).sort(function (a, b) { return String(pages[b]).localeCompare(String(pages[a])); }).slice(0, 100);
+  return rels.map(function (rel) {
+    const p = page(rel);
+    if (!p || !p.title) return '';
+    const label = p.title.replace(/\s*\|\s*TransformerPath Intel\s*$/, '');
+    const line = '- [' + label + '](' + abs(rel) + '): Daily Intel item, ' + pages[rel] + '.';
+    return banned(line) ? '' : line;
+  });
+}
+
 function main() {
   const countries = countryPages();
   const tenders = page('tenders.html');
@@ -210,6 +279,7 @@ function main() {
   let llms = read('llms.txt');
   const at = llms.indexOf(MARK);
   if (at !== -1) llms = llms.slice(0, at);
+  llms = stampHeader(llms);
   if (!llms.endsWith('\n')) llms += '\n';
   llms += '\n## Tenders, lead times and manufacturers by country\n\n';
   llms += tenderLines.concat(leadLines).concat(countryLines).join('\n') + '\n';
@@ -234,6 +304,7 @@ function main() {
   full.push(section('Tenders', [fullBullet(tenders), fullBullet(tenderCountries)].filter(Boolean)));
   full.push(section('Lead times and factory capacity', [fullBullet(lead), fullBullet(capacity)].filter(Boolean)));
   full.push(section('Events', [fullBullet(events), fullBullet(speakers, 'Event speakers')].filter(Boolean)));
+  full.push(section('Intel', intelLines()));
   full.push(section('Guides', guides().map(function (p) { return fullBullet(p, p.title); })));
   full.push(section('Knowledge: transformer questions answered', [fullBullet(page('knowledge.html'), 'Knowledge library')].concat(knowledgeArticles().map(function (p) {
     return fullBullet(p, p.title);
