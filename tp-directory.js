@@ -237,7 +237,7 @@
   }
 
   // ── State ────────────────────────────────────────────────────────────────
-  var q = '', kind = '', country = '', type = '', minKv = 0, evFilter = '', onlyMultiPlant = false, minComp = 0, shippableOnly = false, slotsOnly = false;
+  var q = '', kind = '', country = '', type = '', minKv = 0, evFilter = '', onlyMultiPlant = false, minComp = 0, shippableOnly = false, slotsOnly = false, programmeOnly = false;
   var AVAIL = Object.create(null);
   var AVAIL_LABELS = { available_now: 'Available now', remanufactured: 'Remanufactured', in_stock: 'In stock' };
   var AVAIL_PRICES = 'Featured $299/yr, Featured + Verified $699/yr, Component Sponsor $199/mo.';
@@ -247,7 +247,7 @@
 
   var STOPWORDS = Object.assign(Object.create(null), { manufacturer:1, manufacturers:1, supplier:1, suppliers:1, company:1, companies:1, transformer:1, transformers:1, factory:1, factories:1, for:1, the:1, a:1, an:1, and:1, make:1, makers:1, of:1, in:1, with:1, need:1 });
 
-  var FILTER_KEYS = ['q', 'kind', 'country', 'type', 'minKv', 'evidence', 'multiPlant', 'shippable', 'slots', 'minComp'];
+  var FILTER_KEYS = ['q', 'kind', 'country', 'type', 'minKv', 'evidence', 'multiPlant', 'shippable', 'slots', 'minComp', 'programme'];
   var TYPE_OPTIONS = ['power', 'distribution', 'dry_type', 'special'];
   var VOLTAGE_OPTIONS = ['110', '220', '400', '765'];
   function readFilterUrl() {
@@ -262,11 +262,12 @@
     shippableOnly = p.get('shippable') === '1';
     slotsOnly = p.get('slots') === '1';
     minComp = p.get('minComp') === '70' ? 70 : 0;
+    programmeOnly = p.get('programme') === 'energy-access-education';
   }
 
   function syncFilterUrl() {
     var url = new URL(window.location.href);
-    var values = [q.trim(), kind, country, type, minKv, evFilter, onlyMultiPlant ? 1 : 0, shippableOnly ? 1 : 0, slotsOnly ? 1 : 0, minComp];
+    var values = [q.trim(), kind, country, type, minKv, evFilter, onlyMultiPlant ? 1 : 0, shippableOnly ? 1 : 0, slotsOnly ? 1 : 0, minComp, programmeOnly ? 'energy-access-education' : ''];
     FILTER_KEYS.forEach(function (key, i) {
       if (values[i]) url.searchParams.set(key, values[i]);
       else url.searchParams.delete(key);
@@ -285,6 +286,7 @@
     words = primaryWords.length ? primaryWords : words;
     var hits = DATA.filter(function (c) {
       if (kind && c.kind !== kind && !(kind === 'service_repair' && isRepairCrossListing(c))) return false;
+      if (programmeOnly && !(Array.isArray(c.programmes) && c.programmes.indexOf('energy-access-education') >= 0)) return false;
       if (country && countryKey(c.country) !== country) return false;
       if (evFilter && c.evidence !== evFilter) return false;
       if (onlyMultiPlant && (c.sourcing_on_hold === true || recordedLocationCount(c) <= 1)) return false;
@@ -323,7 +325,8 @@
     industry_association: 'Industry Association',
     education_provider: 'Education & Training',
     buyer_procurement: 'Buyer & Utility',
-    media_publication: 'Media & Journal'
+    media_publication: 'Media & Journal',
+    charity_ngo: 'Charity & NGO'
   };
 
   var KIND_ICONS = {
@@ -336,7 +339,8 @@
     industry_association: '🏛️',
     education_provider: '🎓',
     buyer_procurement: '🏢',
-    media_publication: '📰'
+    media_publication: '📰',
+    charity_ngo: '🌍'
   };
 
   function profileUrl(c) {
@@ -352,6 +356,7 @@
     if (c.kind === 'education_provider') return '/education.html';
     if (c.kind === 'buyer_procurement') return '/buyers.html';
     if (c.kind === 'media_publication') return '/media.html';
+    if (c.kind === 'charity_ngo') return slug ? '/charities/' + esc(slug) + '/' : '/directory.html?programme=energy-access-education';
     return c.website || '#';
   }
 
@@ -419,6 +424,7 @@
           '<span class="kg-card-loc">' + esc(countryKey(c.country) === 'GCC' ? 'GCC region' : countryKey(c.country)) + (c.region ? ' · ' + esc(c.region) : '') + '</span>' +
           '<span class="dir-tag" style="background:rgba(245,166,35,.12);border-color:var(--amber);color:var(--text);font-weight:700">' + kindIcon + ' ' + esc(kindText) + '</span>' +
           evBadge(c.evidence) +
+          ((Array.isArray(c.programmes) && c.programmes.indexOf('energy-access-education') >= 0) ? '<a class="dir-tag" data-programme="energy-access-education" href="/energy-access.html" style="background:rgba(46,160,90,.14);border-color:#2ea05a;color:var(--text);font-weight:700;text-decoration:none">🌍 Programme listing — Energy Access &amp; Education</a>' : '') +
           (held ? '<span class="dir-tag" data-sourcing-hold="1">Sourcing paused · Operating status unverified</span>' : availabilityMark(c)) +
         '</div>' +
         (!held && c.repair_scope ? '<p class="dir-repair-scope" style="font-size:.82rem;margin:6px 0"><strong>Repair · provider-reported</strong> · ' + esc(c.repair_scope.location) +
@@ -513,7 +519,8 @@
       { key: 'industry_association', label: '🏛️ Associations', count: kindFacets.industry_association || 0 },
       { key: 'education_provider', label: '🎓 Education', count: kindFacets.education_provider || 0 },
       { key: 'buyer_procurement', label: '🏢 Buyers', count: kindFacets.buyer_procurement || 0 },
-      { key: 'media_publication', label: '📰 Media', count: kindFacets.media_publication || 0 }
+      { key: 'media_publication', label: '📰 Media', count: kindFacets.media_publication || 0 },
+      { key: 'charity_ngo', label: '🌍 Charities & NGOs', count: kindFacets.charity_ngo || 0 }
     ].filter(function (t) { return t.key === '' || t.count > 0; });
 
     var existingControls = root.querySelector('.dir-controls');
@@ -530,6 +537,8 @@
           p.classList.toggle('on', !!shippableOnly);
         } else if (p.getAttribute('data-toggle') === 'slots') {
           p.classList.toggle('on', !!slotsOnly);
+        } else if (p.getAttribute('data-toggle') === 'programme') {
+          p.classList.toggle('on', !!programmeOnly);
         } else if (p.hasAttribute('data-set-ev')) {
           p.classList.toggle('on', evFilter === p.getAttribute('data-set-ev'));
         } else if (p.hasAttribute('data-set-mincomp')) {
@@ -609,6 +618,7 @@
         '<button class="kg-quick-pill ' + (onlyMultiPlant ? 'on' : '') + '" data-toggle="multiPlant" title="Listed locations are not proof of operating plants">📍 Multiple listed locations</button>' +
         '<button class="kg-quick-pill ' + (shippableOnly ? 'on' : '') + '" data-toggle="shippable">Shippable units</button>' +
         '<button class="kg-quick-pill ' + (slotsOnly ? 'on' : '') + '" data-toggle="slots">Open production slots</button>' +
+        '<button class="kg-quick-pill ' + (programmeOnly ? 'on' : '') + '" data-toggle="programme" title="Free listings for verified energy-access charities and NGOs">🌍 Energy access &amp; education</button>' +
         '<button class="kg-quick-pill ' + (evFilter === 'CONFIRMED' ? 'on' : '') + '" data-set-ev="CONFIRMED">✅ Confirmed Evidence</button>' +
         '<button class="kg-quick-pill ' + (minComp === 70 ? 'on' : '') + '" data-set-mincomp="70">⭐ ≥70% Profile Completeness</button>' +
       '</div>' +
@@ -736,7 +746,7 @@
 
     var clr = document.getElementById('dirClear');
     function resetFilters() {
-      q = ''; kind = ''; country = ''; type = ''; minKv = 0; evFilter = ''; onlyMultiPlant = false; shippableOnly = false; slotsOnly = false; minComp = 0;
+      q = ''; kind = ''; country = ''; type = ''; minKv = 0; evFilter = ''; onlyMultiPlant = false; shippableOnly = false; slotsOnly = false; minComp = 0; programmeOnly = false;
       var elQ = document.getElementById('dirQ'); if (elQ) elQ.value = '';
       var elC = document.getElementById('dirCountry'); if (elC) elC.value = '';
       var elT = document.getElementById('dirType'); if (elT) elT.value = '';
@@ -802,6 +812,12 @@
     root.querySelectorAll('[data-toggle="slots"]').forEach(function (p) {
       p.addEventListener('click', function () {
         slotsOnly = !slotsOnly;
+        changeFilters();
+      });
+    });
+    root.querySelectorAll('[data-toggle="programme"]').forEach(function (p) {
+      p.addEventListener('click', function () {
+        programmeOnly = !programmeOnly;
         changeFilters();
       });
     });

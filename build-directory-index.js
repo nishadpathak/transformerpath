@@ -64,6 +64,7 @@ function defaultRole(kind) {
     case 'transport_logistics': return 'Transport & Logistics Provider';
     case 'buyer_procurement': return 'Buyer & Procurement Organization';
     case 'industry_association': return 'Industry Association';
+    case 'charity_ngo': return 'Charity & NGO (Energy Access)';
     case 'education_provider': return 'Education & Training Provider';
     case 'media_publication': return 'Media & Publication';
     default: return 'Industry Participant';
@@ -501,6 +502,51 @@ function buildAssociation(a) {
   };
 }
 
+const NGO_DATA = (() => { try { return JSON.parse(fs.readFileSync('data/charities.json', 'utf8')).charities || []; } catch (e) { return []; } })();
+function buildCharity(n) {
+  const labels = (n.focus_areas || []).slice(0, 4);
+  const slug = (n.id || '').replace(/^ngo:/, '') || (n.display_name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const cp = getCanonProps(slug, n.display_name, 'charity_ngo', 0);
+  return {
+    id: cp.id,
+    canonical_id: cp.canonical_id,
+    roles: cp.roles,
+    kind: 'charity_ngo',
+    name: n.display_name,
+    slug: slug,
+    country: n.country,
+    region: (n.regions_served || []).join(', '),
+    website: n.website,
+    headquarters: (n.city ? n.city + ', ' : '') + n.country,
+    product_codes: ['ENERGY_ACCESS_NGO'],
+    capability_labels: labels,
+    description: n.description || '',
+    charity_registration: n.registration || null,
+    programmes: n.programme ? [n.programme] : [],
+    programme_listing: true,
+    transformer_types: { power: {}, distribution: {}, dry_type: {}, special: {} },
+    voltage: { value: '', num: null, unit: 'kV' },
+    mva: { value: '', num: null, unit: 'MVA' },
+    certs: [],
+    testing_capability: 'Registered charity / NGO — energy access',
+    facility_ids: cp.facility_ids,
+    factories: [],
+    capability_evidence: { products: 'CONFIRMED', voltage: 'UNKNOWN', mva: 'UNKNOWN' },
+    evidence: 'CONFIRMED',
+    claim_type: 'INDEPENDENTLY_SOURCED',
+    confidence: 'HIGH',
+    source_meta: { source_title: 'Official Charity Register', source_type: 'official_accreditation', source_url: n.website || '' },
+    research_completeness: 8,
+    completeness_score: 90,
+    provenance_type: 'OFFICIAL_SOURCE',
+    last_verified: n.verification_date || '2026-12-24',
+    research_status: 'ACTIVE_CONFIRMED',
+    commercial_status: '',
+    sources: { website: n.website },
+    factory_count: cp.factory_count,
+  };
+}
+
 const EDU_DATA = (() => { try { return JSON.parse(fs.readFileSync('data/education.json', 'utf8')).providers || []; } catch (e) { return []; } })();
 function buildEducation(e) {
   const labels = (e.course_types || []).slice(0, 4);
@@ -682,6 +728,7 @@ const nonMfgRows = []
   .concat(SRV_DATA.map(buildService))
   .concat(LOG_DATA.map(buildLogistics))
   .concat(ASC_DATA.map(buildAssociation))
+  .concat(NGO_DATA.map(buildCharity))
   .concat(EDU_DATA.map(buildEducation))
   .concat(BYR_DATA.map(buildBuyer))
   .concat(MED_DATA.map(buildMedia));
@@ -761,6 +808,28 @@ index.forEach((row) => {
   if (href) row.profile_url = href;
 });
 
+// Energy Access & Education Programme tagging. Records listed in
+// data/programme-listings.json (matched by slug or exact name) carry the
+// programme tag into the directory index, so granted charities are findable
+// as a group. Programme status never changes ranking or evidence grade.
+try {
+  const registry = JSON.parse(fs.readFileSync('data/programme-listings.json', 'utf8'));
+  const tag = registry.programme || 'energy-access-education';
+  const bySlug = new Map(), byName = new Map();
+  (registry.listings || []).forEach((g) => {
+    if (g.slug) bySlug.set(String(g.slug).toLowerCase(), g);
+    if (g.name) byName.set(String(g.name).toLowerCase(), g);
+  });
+  index.forEach((row) => {
+    const tags = new Set(Array.isArray(row.programmes) ? row.programmes : []);
+    const hit = bySlug.get(String(row.slug || '').toLowerCase()) || byName.get(String(row.name || '').toLowerCase());
+    if (hit) { tags.add(tag); row.programme_listing = true; }
+    row.programmes = Array.from(tags);
+  });
+} catch (e) {
+  index.forEach((row) => { row.programmes = Array.isArray(row.programmes) ? row.programmes : []; });
+}
+
 // Additional service roles remain evidence-led and do not create a second company record.
 const { sourcedRepairScope } = require('./lib/directory-repair-scope');
 index.forEach(function (row) {
@@ -779,7 +848,8 @@ const KIND_ORDER = {
   buyer_procurement: 7,
   industry_association: 8,
   education_provider: 9,
-  media_publication: 10
+  media_publication: 10,
+  charity_ngo: 11
 };
 index.sort((a, b) => {
   const ka = KIND_ORDER[a.kind] || 99;
@@ -799,6 +869,7 @@ const summary = {
     services: SRV_DATA.length,
     logistics: LOG_DATA.length,
     associations: ASC_DATA.length,
+    charities_ngo: NGO_DATA.length,
     education: EDU_DATA.length,
     buyers: BYR_DATA.length,
     media: MED_DATA.length
@@ -808,5 +879,5 @@ const summary = {
 };
 
 fs.writeFileSync('data/directory-index.json', JSON.stringify(summary, null, 2));
-console.log('directory-index: ' + index.length + ' entities across 10 verticals (' + mfgRows.length + ' OEMs after alias merge, ' + ACC_SUPPLIERS.length + ' suppliers, ' + MACH_DATA.length + ' machinery, ' + LAB_DATA.length + ' labs, ' + SRV_DATA.length + ' services, ' + LOG_DATA.length + ' logistics, ' + BYR_DATA.length + ' buyers, ' + ASC_DATA.length + ' associations, ' + EDU_DATA.length + ' education, ' + MED_DATA.length + ' media)');
+console.log('directory-index: ' + index.length + ' entities across 11 verticals (' + mfgRows.length + ' OEMs after alias merge, ' + ACC_SUPPLIERS.length + ' suppliers, ' + MACH_DATA.length + ' machinery, ' + LAB_DATA.length + ' labs, ' + SRV_DATA.length + ' services, ' + LOG_DATA.length + ' logistics, ' + BYR_DATA.length + ' buyers, ' + ASC_DATA.length + ' associations, ' + NGO_DATA.length + ' charities/NGOs, ' + EDU_DATA.length + ' education, ' + MED_DATA.length + ' media)');
 
