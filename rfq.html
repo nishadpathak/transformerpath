@@ -202,7 +202,7 @@
 <section class="block" style="padding-top:48px">
   <div class="container" style="max-width:920px">
     <div class="section-head" style="margin-bottom:28px">
-      <h1>Submit a transformer RFQ to listed manufacturers</h1>
+      <h1>Submit a transformer RFQ for review and supplier matching</h1>
 <!-- citable-core:start -->
 <p data-citable-core="1" style="font-size:1rem;line-height:1.65;color:var(--text);max-width:72ch;margin:0 0 18px"><strong>The TransformerPath RFQ Board publishes reviewed, anonymised inquiry summaries; buyer contact details never go public. Ratings on cards are buyer-stated user-supplied inquiry data, not verified engineering; missing parameters stay To confirm and a reply is not guaranteed. Informational reference, not a product certification; TransformerPath is not a factory or buyer. Check readiness with the <a href="/tools/rfq-readiness/">RFQ Readiness Checker</a> and <a href="/guides/transformer-inquiry/">inquiry guide</a>.</strong></p>
 <!-- citable-core:end -->
@@ -375,6 +375,13 @@
         var host=document.getElementById('liveRfqs');
         var cards=(doc&&doc.cards)||[];
         var rows=cards.map(function(card){ return window.TPRfqBoard?TPRfqBoard.publicRequest(card): (window.TPRfqLeads?TPRfqLeads.redact(card):{}); });
+        var todayIso=new Date().toISOString().slice(0,10);
+        rows.forEach(function(r){
+          if(r && /^\d{4}-\d{2}-\d{2}$/.test(r.deadline||'') && r.deadline<todayIso && r.stage!=='closed'){
+            r.stage='closed';
+            if(String(r.detail||'').indexOf('EXPIRED')!==0) r.detail='EXPIRED - closing date '+r.deadline+' has passed; listed for record only, do not quote. '+(r.detail||'');
+          }
+        });
         if(!rows.length){
           host.innerHTML='<p style="text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:22px;margin-bottom:18px">No public RFQ summaries are listed. Submitting the form does not publish your request here.</p>';
         } else {

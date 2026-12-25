@@ -25,7 +25,7 @@ function banner(html) {
 
 test('Learn banner links See plans to the existing Learning, Engineering Pro, and Engineering Team section', () => {
   const el = banner(learn);
-  assert.match(el, /Start 2027 ahead: 12 months of TransformerPath Learning from \$199\. One payment, no auto-renew\./);
+  assert.match(el, /Start 2027 ahead: 12 months of TransformerPath Learning for \$149 until 31 Dec \(normally \$199\)\. One payment, no auto-renew\./);
   assert.match(el, /<a href="\?utm_campaign=yearend2026#learning-plans">See plans<\/a>/);
   assert.match(learn, /id="learning-plans"/);
   assert.match(learn, /data-track-plan="Learning"/);

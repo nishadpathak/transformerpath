@@ -94,10 +94,22 @@ function page(rel) {
   return { rel: rel, html: html, title: titleText(html), desc: sentence(meta(html), 280) };
 }
 
+/* Country pages that netlify.toml 301s elsewhere (e.g. czech-republic.html ->
+ * czechia.html) are not listed: the file still exists but is never served. */
+function redirectedPaths() {
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  const out = new Set();
+  const re = /from = "([^"]+)"\s*\n\s*to = "[^"]+"\s*\n\s*status = 30[18]/g;
+  let m;
+  while ((m = re.exec(toml))) out.add(m[1]);
+  return out;
+}
+
 function countryPages() {
   const dir = path.join(ROOT, 'manufacturers');
+  const redirected = redirectedPaths();
   return fs.readdirSync(dir).filter(function (name) {
-    return name.endsWith('.html');
+    return name.endsWith('.html') && !redirected.has('/manufacturers/' + name);
   }).sort().map(function (name) {
     return page('manufacturers/' + name);
   }).filter(function (p) {
