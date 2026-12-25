@@ -162,11 +162,15 @@
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
           <a href="laboratories.html">Testing Labs</a>
           <a href="services.html">Service &amp; Repair</a>
           <a href="rental-emergency.html">Rental &amp; Emergency</a>
           <a href="rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
+          <a href="lead-times/">Lead times</a>
+          <a href="bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
@@ -178,6 +182,7 @@
           <a href="explorer.html">3D Explorer</a>
           <a href="standards.html">Standards &amp; Codes</a>
           <a href="knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
         </div>
       </div>
       <div class="tpnav-dropdown">
@@ -185,6 +190,7 @@
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/book/">26-Chapter Design Book</a>
           <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
           <a href="explorer.html">3D Models</a>
           <a href="pricing.html#engineers">Plans ($199 / $599)</a>
         </div>
@@ -193,6 +199,7 @@
         <a href="buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
           <a href="lead-times/">Lead Times &amp; Bottlenecks</a>
           <a href="spare-capacity/">Mid-Tier Makers</a>
           <a href="buy-early/">Buy Early</a>
@@ -214,7 +221,7 @@
         <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -256,8 +263,8 @@
   <p style="margin:0 0 6px;font-weight:800;font-size:1.05rem">🎄 Christmas specials — until 31 Dec 2026</p>
   <p style="margin:0 0 12px;color:#dbe6f2">Learning <s>$199</s> <b style="color:#f5a623">$149</b> for 12 months, no auto-renewal · Featured + Verified <s>$699/yr</s> <b style="color:#f5a623">$599</b> for 12 months plus tax, single payment</p>
   <p style="margin:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-    <a href="mailto:hello@transformerpath.com?subject=Christmas%20special%20Learning%20%24149" style="background:#f5a623;color:#0d1b2e;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none">Claim Learning — $149 by email</a>
-    <a href="mailto:hello@transformerpath.com?subject=Christmas%20special%20Featured%20%2B%20Verified%20%24599" style="background:#fff;color:#0d1b2e;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none">Claim Featured + Verified — $599 by email</a>
+    <a href="/checkout/?product=learning_christmas" style="background:#f5a623;color:#0d1b2e;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none">Claim Learning — $149</a>
+    <a href="/checkout/?product=featured_verified_christmas" style="background:#fff;color:#0d1b2e;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none">Claim Featured + Verified — $599</a>
   </p>
 </section>
 <script>if(Date.now()>Date.parse('2026-12-31T20:00:00Z')){document.querySelectorAll('[data-christmas-special]').forEach(function(e){e.remove()})}</script>
@@ -474,7 +481,7 @@
         <h1>Transformer industry intelligence, supplier directory and tenders</h1>
         <p class="hero-stage__lead">Find suppliers, track tenders and learn transformer design.</p>
         <p class="hero-stage__lead">Search sourced industry records, or go directly to what you need.</p>
-        <p class="hero-stage__lead"><strong><span data-stat="manufacturersPublicLabel">1,000+</span> companies · <span data-stat="manufacturingCountries">102</span> manufacturing countries · <span data-stat="tenders">267</span> tenders</strong> <span>(census as of <time data-stat="updated" datetime="2026-12-25">2026-12-25</time>)</span></p>
+        <p class="hero-stage__lead"><strong><span data-stat="manufacturersPublicLabel">1,000+</span> companies · <span data-stat="manufacturingCountries">102</span> manufacturing countries · <span data-stat="tenders">280</span> tenders</strong> <span>(census as of <time data-stat="updated" datetime="2026-12-25">2026-12-25</time>)</span></p>
         <form action="search.html" method="get" class="home-search" role="search" aria-label="Search TransformerPath">
           <input type="search" name="q" aria-label="Search companies, factories, components, grids, projects and tenders" placeholder="Company, part or tender" autocomplete="off" required>
           <button type="submit">Search</button>
@@ -948,13 +955,13 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="hero-live-pill" id="hero-live-pill" data-intel-status="REFRESH DELAYED" data-intel-source="2026-12-10" data-intel-checked="2026-12-11">
-          <span class="live-dot" id="hero-live-dot" aria-hidden="true" style="background:#e0a800"></span>
-          <span class="live-badge-text" id="hero-live-status">REFRESH DELAYED</span>
+        <div class="hero-live-pill" id="hero-live-pill" data-intel-status="DATA CURRENT" data-intel-source="2026-12-23" data-intel-checked="2026-12-25">
+          <span class="live-dot" id="hero-live-dot" aria-hidden="true" style="background:#1a9d4a"></span>
+          <span class="live-badge-text" id="hero-live-status">DATA CURRENT</span>
           <span class="live-sep">&middot;</span>
-          <span id="hero-live-date">Latest sourced item 10 Dec 2026</span>
+          <span id="hero-live-date">Latest sourced item 23 Dec 2026</span>
           <span class="live-sep">&middot;</span>
-          <span id="hero-live-check">source checked 11 Dec 2026</span>
+          <span id="hero-live-check">source checked 25 Dec 2026</span>
         </div>
         <h2>Transformer market coverage</h2>
         <p class="lead">See the latest sourced briefing and the directory’s worldwide coverage.</p>
@@ -1017,8 +1024,8 @@
           </a>
         </div>
         <div class="stat-strip">
-          <a href="tenders.html" class="strip-item" title="View 267 procurement tenders worldwide">
-            <b data-stat="tenders">267</b>
+          <a href="tenders.html" class="strip-item" title="View 280 procurement tenders worldwide">
+            <b data-stat="tenders">280</b>
             <span>Tenders Tracked</span>
           </a>
           <a href="tenders.html?status=open" class="strip-item is-live" title="12 open tenders accepting bids right now">
@@ -1049,7 +1056,7 @@
 
 <section class="block" aria-label="TransformerPath overview" id="tp-overview">
   <div class="container">
-    <p style="max-width:62rem;margin:0 auto;font-size:1.02rem;line-height:1.65"><strong>TransformerPath is an independent directory and intelligence platform for the transformer industry — not a transformer factory or buyer.</strong> It tracks <span data-stat="manufacturersPublicLabel">1,000+</span> transformer companies across <span data-stat="manufacturingCountries">102</span> manufacturing countries, 21 rental &amp; emergency providers, <span data-stat="countries">151</span> national grids (<span data-stat="gridOperators">166</span> operators), <span data-stat="projects">305</span> projects, <span data-stat="tenders">267</span> tenders and <span data-stat="upcomingEvents">149</span> upcoming events (census data as of <time data-stat="updated" datetime="2026-12-25">2026-12-25</time>), alongside practical IEC/IEEE <a href="/guides/">engineering guides</a>, a free <a href="explorer.html">3D explorer</a> and the free <a href="rfq.html">RFQ Board</a>. Unstated ratings and unconfirmed tender transformer scope stay <em>To confirm</em> rather than guessed; all guides, tools and listings are informational reference only — not a product certification.</p>
+    <p style="max-width:62rem;margin:0 auto;font-size:1.02rem;line-height:1.65"><strong>TransformerPath is an independent directory and intelligence platform for the transformer industry — not a transformer factory or buyer.</strong> It tracks <span data-stat="manufacturersPublicLabel">1,000+</span> transformer companies across <span data-stat="manufacturingCountries">102</span> manufacturing countries, 21 rental &amp; emergency providers, <span data-stat="countries">151</span> national grids (<span data-stat="gridOperators">166</span> operators), <span data-stat="projects">305</span> projects, <span data-stat="tenders">280</span> tenders and <span data-stat="upcomingEvents">149</span> upcoming events (census data as of <time data-stat="updated" datetime="2026-12-25">2026-12-25</time>), alongside practical IEC/IEEE <a href="/guides/">engineering guides</a>, a free <a href="explorer.html">3D explorer</a> and the free <a href="rfq.html">RFQ Board</a>. Unstated ratings and unconfirmed tender transformer scope stay <em>To confirm</em> rather than guessed; all guides, tools and listings are informational reference only — not a product certification.</p>
   </div>
 </section>
 
@@ -1058,14 +1065,14 @@
     <div class="section-head reveal">
       <h2>Transformer Intel — At a Glance</h2>
       <p id="glanceSub"><!--GLANCE:sub-->
-Latest sourced item <b>10 Dec 2026</b>. Dates are on the source, not this visit.
+Latest sourced item <b>23 Dec 2026</b>. Dates are on the source, not this visit.
 <!--/GLANCE:sub--></p>
     </div>
     <div class="grid grid-3" id="glanceCards">
 <!--GLANCE:cards-->
-<a class="card reveal in" data-glance-date="2026-12-10" data-glance-headline="Czechia: SororMos wins Veolia’s design-and-build contract to replace Karviná transformer T4" href="/intel.html#p-grid-ted-europa-eu-en-notice-detail-860449-2026"><span class="g-region">Europe</span><h3 style="font-size:1rem">Czechia: SororMos wins Veolia’s design-and-build contract to replace Karviná transformer T4</h3><p>The notice does not name the manufacturer of the new 63 MVA transformer.</p><p class="g-val" style="margin-top:8px">10 Dec 2026 · Replace 50 MVA 110/22 kV T4 with 63 MVA · result CZK 71,122,433 · design-and-build</p></a>
-<a class="card reveal in" data-glance-date="2026-12-10" data-glance-headline="General substation, not transformer-specific: India: POWERGRID to implement ₹31,427.54 crore Leh transmission scheme to integrate 7.5 GW of renewable power" href="/intel.html#p-grid-www-tndindia-com-powergrid-to-implement-e2-82-b9"><span class="g-region">India</span><h3 style="font-size:1rem">General substation, not transformer-specific: India: POWERGRID to implement ₹31,427.54 crore Leh transmission scheme to integrate 7.5 GW of renewable power</h3><p>The report does not name a transformer or transformer rating.</p><p class="g-val" style="margin-top:8px">10 Dec 2026 · ₹31,427.54 crore estimated · 7.5 GW (3.75 GW solar hours + 3.75 GW non-solar hours) · RTM</p></a>
-<a class="card reveal in" data-glance-date="2026-12-10" data-glance-headline="General substation, not transformer-specific: UK: Balfour Beatty wins c.£400m SSEN Transmission contract for two Netherton Hub substations near Peterhead" href="/intel.html#p-grid-6ix-com-news-balfour-beatty-secures-cpound400m-s"><span class="g-region">Europe</span><h3 style="font-size:1rem">General substation, not transformer-specific: UK: Balfour Beatty wins c.£400m SSEN Transmission contract for two Netherton Hub substations near Peterhead</h3><p>The release does not name a transformer.</p><p class="g-val" style="margin-top:8px">10 Dec 2026 · c.£400 million · 28-bay 400 kV substation · six-bay 132 kV substation expandable to 15 bays · completion 2031</p></a>
+<a class="card reveal in" data-glance-date="2026-12-23" data-glance-headline="Transformer components, not complete transformers: Hungary: Ganz Electric reserves Trench Group HV bushing capacity through 2030, deliveries 2027–2030" href="/intel.html#p-grid-transformer-technology-com-transformer-component"><span class="g-region">Europe</span><h3 style="font-size:1rem">Transformer components, not complete transformers: Hungary: Ganz Electric reserves Trench Group HV bushing capacity through 2030, deliveries 2027–2030</h3><p>Distinct from Trench's planned EUR 40m HSP Türkiye bushing plant (10 Dec) and from Astor Enerji's EUR 63.5m Trench bushing supply agreement (21 Dec).</p><p class="g-val" style="margin-top:8px">23 Dec 2026 · HV bushing capacity reservation through 2030 · deliveries 2027–2030 · signed Berlin · value, quantities and ratings not disclosed · reservation, not a purchase order</p></a>
+<a class="card reveal in" data-glance-date="2026-12-22" data-glance-headline="India: APTRANSCO 21 × 160 MVA auto-transformer LOI disclosed identically by Atlanta Electricals and Indo Tech — separate lots or duplicate unverified" href="/intel.html#p-grid-nsearchives-nseindia-in-corporate-atlantaipo123-"><span class="g-region">India</span><h3 style="font-size:1rem">India: APTRANSCO 21 × 160 MVA auto-transformer LOI disclosed identically by Atlanta Electricals and Indo Tech — separate lots or duplicate unverified</h3><p>Later the same afternoon, Indo Tech Transformers disclosed an LOI from Andhra Pradesh Transmission Corporation Limited on identical quantity, rating, value (Rs 296.54 crore plus applicable taxes) and delivery…</p><p class="g-val" style="margin-top:8px">22 Dec 2026 · 21 × 160 MVA 220/132 kV (3,360 MVA) · Rs 296.54 crore net of GST (Atlanta, Lot-3 PMM21-69/2026) · identical Indo Tech disclosure same day · first unit in 10 months, then 2/month · LOI, not PO</p></a>
+<a class="card reveal in" data-glance-date="2026-12-22" data-glance-headline="Turkiye/Azerbaijan: Beta Enerji signs two power-transformer contracts worth USD 631,400 and EUR 899,600, effective 22 Dec 2026" href="/intel.html#p-grid-www-kap-org-tr-bildirim-1715230"><span class="g-region">Europe</span><h3 style="font-size:1rem">Turkiye/Azerbaijan: Beta Enerji signs two power-transformer contracts worth USD 631,400 and EUR 899,600, effective 22 Dec 2026</h3><p>The customers are not named in the disclosure, and transformer counts, MVA and kV ratings are not disclosed, so none are inferred.</p><p class="g-val" style="margin-top:8px">22 Dec 2026 · Two contracts effective 22 Dec 2026 · USD 631,400 (Azerbaijan customer) + EUR 899,600 (Turkiye customer) = TRY 81,882,871 combined · 1.75% of 2025 sales · production, supply and installation by Beta Enerji · delivery planned within 2027 · ratings/counts/customers undisclosed</p></a>
 <!--/GLANCE:cards-->
     </div>
     <p class="glance-materials" style="margin-top:18px;color:var(--muted);font-size:.9rem"><b style="color:var(--text)">Prices &amp; materials</b> — Copper <b data-m="copper" style="color:var(--accent)">≈$14,170/t</b> (LME 3-month reference); Aluminium <b data-m="aluminium" style="color:var(--accent)">≈$3,182/t</b> (LME reference). <b>Historical market reference</b> — not a live feed. <a href="/materials/crgo/#crgo-why">CRGO: no public daily index — see why</a>. <span data-m-obs="copper">prices as of 20 Aug 2026, updated when a new LME official settlement is recorded</span> · <a href="materials.html" style="color:var(--accent);font-weight:600">Materials &rarr;</a></p>
