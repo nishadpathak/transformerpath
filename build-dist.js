@@ -57,7 +57,7 @@ const DIRS = [
   'components', 'directory', 'events', 'speakers', 'grids', 'intel', 'knowledge', 'machinery', 'manufacturers', 'suppliers',
   'markets', 'materials', 'media', 'parts', 'projects', 'buy-early', 'spare-capacity', 'lead-times', 'bottlenecks', 'factory-capacity', 'commissioning-jobs', 'templates', 'tenders', 'tender-watch', 'data-centre-stages', 'topics', 'utilities',
   'viz', 'vendor', 'workspace-hub',
-  'resources', 'social', 'students',
+  'resources', 'social', 'students', 'charities',
 ];
 
 // Individual files from directories that are NOT wholly public.
