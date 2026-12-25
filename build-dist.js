@@ -217,7 +217,7 @@ fs.mkdirSync(DIST, { recursive: true });
 let count = 0;
 
 // Internal operator/draft pages that must never ship.
-const INTERNAL_ROOT_HTML = new Set(['gcc-weekly-pack.html']);
+const INTERNAL_ROOT_HTML = new Set(['gcc-weekly-pack.html', 'health.html']);
 
 // 1. Every served HTML page at the root.
 for (const f of fs.readdirSync('.')) {

@@ -146,6 +146,33 @@ function writeSitemap() {
     if (capped > today) { capped = today; futureCaps++; }
     unique.push({ rel: r.rel, loc: r.loc, lastmod: capped, section: section });
   });
+  /* Intel item pages: emit from the generator's own register
+   * (data/intel-item-pages.json, rel -> source date) instead of relying
+   * only on the disk walk and the date cache, which left
+   * sitemap-intel.xml holding just the legacy archive URLs. The register
+   * is written by build-intel-item-pages.js earlier in the build chain.
+   * Rows the walk already found are kept; register rows fill the gaps. */
+  try {
+    const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'intel-item-pages.json'), 'utf8'));
+    const have = {};
+    unique.forEach(function (r) { have[r.loc] = 1; });
+    let intelAdded = 0;
+    Object.keys(reg.pages || {}).forEach(function (rel) {
+      if (!/^intel\/\d{4}\/\d{2}\/[^/]+\/index\.html$/.test(rel)) return;
+      const loc = toUrl(rel);
+      if (have[loc]) return;
+      if (redirected.has(publicPath(rel))) return;
+      if (!fs.existsSync(path.join(ROOT, rel))) return;
+      let lastmod = String(reg.pages[rel] || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) return;
+      const today = new Date().toISOString().slice(0, 10);
+      if (lastmod > today) lastmod = today;
+      unique.push({ rel: rel, loc: loc, lastmod: lastmod, section: 'intel' });
+      have[loc] = 1;
+      intelAdded++;
+    });
+    if (intelAdded) console.log('sitemap added ' + intelAdded + ' Intel item pages from the register');
+  } catch (e) { /* no register: walk rows only */ }
   if (omitted.length) {
     console.log('sitemap omitted ' + omitted.length + ' undated tender / past event pages:');
     omitted.forEach(function (m) { console.log('  ' + m); });
