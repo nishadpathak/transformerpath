@@ -20,7 +20,7 @@ const LABELS = {
   job_bundle_5: 'Job bundle, 5 posts ($799)',
   rfq_lead: 'RFQ lead ($249)',
   rfq_lead_pro: 'Supplier Pro extra lead ($149)',
-  supplier_pro: 'Supplier Pro ($1,499 / year)',
+  supplier_pro: 'Supplier Pro ($999 / year)',
   featured_listing: 'Featured Listing ($299/yr plus tax)',
   featured_verified: 'Featured + Verified ($699/yr plus tax)',
   component_sponsor: 'Component Sponsor ($199/mo plus tax)'
