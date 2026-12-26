@@ -7,6 +7,7 @@
 'use strict';
 const fs = require('fs');
 const { selectRows } = require('./lib/lead-time-rows');
+const geoCite = require('./lib/geo-cite');
 
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
@@ -60,6 +61,8 @@ const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta cha
   '</head>\n<body>\n' + HEAD + '\n<main class="c-wrap" data-lead-times="1">' +
   '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="/tenders.html">Tenders</a> · <a href="/tenders/countries.html">Countries</a> · Lead times</nav>' +
   '<h1>Lead times and factory capacity</h1>' +
+  geoCite.answerFaq({ lead: 'As of ' + geoCite.DATE_LONG + ', this tracker publishes ' + rows.length + ' sourced lead-time and factory-capacity records (' + lead.length + ' lead time, ' + capacity.length + ' factory capacity), each copied from its linked source with the check date stored on that record; TransformerPath adds no lead-time figure of its own and records without a source date are left off.', pairs: [{ q: 'What lead-time and capacity figures does this tracker publish?', a: 'As of ' + geoCite.DATE_LONG + ', it publishes ' + rows.length + ' sourced records: ' + lead.length + ' lead-time and ' + capacity.length + ' factory-capacity rows. Every figure is copied from the linked source text; a record with no day or month on file is not shown.' }, { q: 'Where do the lead-time figures come from?', a: 'Each row carries its source URL and the last-checked date stored on that record. For a news item that date is the publication date on the intel record, not a separate factory audit.' }] }).lead +
+  geoCite.answerFaq({ pairs: [{ q: 'What lead-time and capacity figures does this tracker publish?', a: 'As of ' + geoCite.DATE_LONG + ', it publishes ' + rows.length + ' sourced records: ' + lead.length + ' lead-time and ' + capacity.length + ' factory-capacity rows. Every figure is copied from the linked source text; a record with no day or month on file is not shown.' }, { q: 'Where do the lead-time figures come from?', a: 'Each row carries its source URL and the last-checked date stored on that record. For a news item that date is the publication date on the intel record, not a separate factory audit.' }] }).faq +
   '<p class="lead">Free tracker. Every row is a figure already stored with a source URL and a day or a month. Last checked is that stored date. For a news item it is the publication date on the intel record, not a separate factory audit. For the Virginia Transformer capacity row it is the day that company page was read. A month is shown when the source label names a month and no day. Records with only a year, or with no date, are left off.</p>' +
   '<p class="note">' + rows.length + ' rows · ' + lead.length + ' lead time · ' + capacity.length + ' factory capacity. <a href="/article-lead-times.html">Why lead times got longer</a> is a separate guide. Typical lead times by class and region are on the <a href="/lead-times/">grid lead-time tracker</a>.</p>' +
   '<h2>Lead times (' + lead.length + ')</h2>' + table(lead) +
@@ -71,6 +74,7 @@ const html = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta cha
   '<li>Directory lead-time notes, which have no source URL and no check date.</li>' +
   '<li>Census plants whose capacity note says the figure is not publicly disclosed.</li>' +
   '</ul>' +
+  geoCite.citeThis({ title: 'Transformer lead times and factory capacity tracker', url: 'https://transformerpath.com/factory-capacity/', fact: 'This tracker publishes ' + rows.length + ' sourced records (' + lead.length + ' lead time, ' + capacity.length + ' factory capacity), each with its source URL and stored check date.' }) + geoCite.datasetScript('https://transformerpath.com/factory-capacity/', { name: 'TransformerPath lead-time and factory-capacity records', description: 'Sourced lead-time and factory-capacity records for transformer manufacturing, each copied from its linked source with the check date stored on the record.', dateModified: geoCite.DATE_ISO, spatialCoverage: 'Worldwide', variableMeasured: ['lead time', 'factory capacity', 'source', 'last checked date'], license: 'https://transformerpath.com/terms.html', isAccessibleForFree: true }) +
   '</main>\n' + FOOT + '\n<script src="/analytics.js" defer></script>\n</body>\n</html>';
 
 fs.mkdirSync('factory-capacity', { recursive: true });

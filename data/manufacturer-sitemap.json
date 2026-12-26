@@ -2,9 +2,11 @@
   "publicCount": 1140,
   "publishedProfiles": 1100,
   "noindexCompanies": 40,
-  "directoryUrls": 308,
-  "groupPagesOmitted": [],
+  "directoryUrls": 334,
+  "groupPagesOmitted": [
+    "special-transformers"
+  ],
   "hiddenAliases": 8,
-  "manufacturerRedirects": 101,
-  "explanation": "The public company count and the sitemap use the same census. Published profiles are the indexable pages of those companies: a public website is enough. Companies with no public website stay in the count and out of the sitemap. Country and product directory URLs are not additional companies. Redirects and plant aliases are omitted. Group or alias pages that are not census companies are left out of the sitemap."
+  "manufacturerRedirects": 102,
+  "explanation": "The sitemap manufacturer URLs are the census profiles plus the published free listings, the indexable group profiles listed in SITEMAP_INCLUDED_GROUPS, and the country and product directory hubs. The public company count is the census count only: free listings, group profiles and directory hubs are sitemap URLs but are not additional census companies. Census companies with no public website stay in the count and out of the sitemap. Redirects and plant aliases are omitted."
 }

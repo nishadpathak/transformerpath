@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const geo = require('./lib/directory-geo');
+const geoCite = require('./lib/geo-cite');
 
 const ROOT = __dirname;
 
@@ -34,7 +35,8 @@ function writeHub(html) {
   const at = source.indexOf(start);
   const to = source.indexOf(end);
   if (at < 0 || to < at) throw new Error('manufacturers.html is missing GEO hub markers');
-  const next = source.slice(0, at + start.length) + '\n' + html + '\n' + source.slice(to);
+  const cite = geoCite.citeThis({ title: 'Transformer manufacturer census', url: 'https://transformerpath.com/manufacturers.html', fact: 'As of ' + geoCite.DATE_LONG + ', the TransformerPath census lists published manufacturer listings by country and region; counts are directory listings, not estimates.' }) + geoCite.datasetScript('https://transformerpath.com/manufacturers.html', { name: 'TransformerPath transformer manufacturer census', description: 'Published directory census of transformer manufacturers by country and region, with listed types and official websites where published. Counts are published listings; no figure is estimated.', dateModified: geoCite.DATE_ISO, spatialCoverage: 'Worldwide', variableMeasured: ['manufacturer name', 'headquarters country', 'region', 'listed transformer types', 'city', 'official website'], license: 'https://transformerpath.com/terms.html', isAccessibleForFree: true });
+  const next = source.slice(0, at + start.length) + '\n' + cite + '\n' + html + '\n' + source.slice(to);
   if (next !== source) fs.writeFileSync(file, next);
 }
 

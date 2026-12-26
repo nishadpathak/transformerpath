@@ -1,3 +1,9 @@
+# Canonical host: every scheme/host variant lands on https://transformerpath.com/
+# in ONE hop (http://www previously took two: http->https www, then www->apex).
+# Forced (301!) so the rules win over Netlify's automatic alias redirect.
+http://www.transformerpath.com/*  https://transformerpath.com/:splat  301!
+https://www.transformerpath.com/*  https://transformerpath.com/:splat  301!
+http://transformerpath.com/*  https://transformerpath.com/:splat  301!
 /components/oltc-suppliers  /components/oltc/  301
 /components/oltc-suppliers/  /components/oltc/  301
 # Bahrain manufacturer listings awaiting primary evidence
@@ -217,3 +223,5 @@
 /transformerpath/platform-map.html      /map.html       301!
 /transformerpath/checkout-success.html  /               301!
 /transformerpath/*                      /:splat         301!
+/guides/transformer-lead-times/  /lead-times/  301!
+/guides/transformer-lead-times  /lead-times/  301!

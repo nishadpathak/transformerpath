@@ -29,6 +29,7 @@ function slugify(s) { return String(s || '').normalize('NFKD').replace(/[\u0300-
 const ci = (s) => (s || '').toLowerCase();
 
 const { validateAward, awardeeOf } = require('./lib/award-classification');
+const geoCite = require('./lib/geo-cite');
 const TENDERS = (JSON.parse(fs.readFileSync('data/tenders.json', 'utf8')).tenders) || [];
 
 // Build the Award entity from source-confirmed AWARDED tenders.
@@ -139,6 +140,8 @@ console.log('awards.json wrote ' + awards.length + ' awards / ' + stats.countrie
     dataAsOf.html(updated) +
     '<div class="aw-stats"><div class="s"><b data-stat="awards">' + awards.length + '</b><small>Awards tracked</small></div><div class="s"><b data-stat="awardsCountries">' + stats.countries + '</b><small>Countries</small></div><div class="s"><b data-stat="awardsRegions">' + Object.keys(stats.by_region).length + '</b><small>Regions</small></div><div class="s"><b data-stat="awardsConfirmed">' + stats.confirmed_scope + '</b><small>Confirmed transformer scope</small></div></div>' +
     body +
+    geoCite.citeThis({ title: 'Transformer contract awards', url: 'https://transformerpath.com/awards.html', fact: 'As of ' + geoCite.DATE_LONG + ', TransformerPath tracks ' + awards.length + ' transformer contract awards across ' + stats.countries + ' countries; ' + stats.confirmed_scope + ' have confirmed transformer scope and the rest are inferred or unknown scope, graded per source.' }) +
+    geoCite.datasetScript('https://transformerpath.com/awards.html', { name: 'TransformerPath transformer contract awards register', description: awards.length + ' source-tracked transformer contract awards across ' + stats.countries + ' countries. Transformer scope is graded confirmed, inferred or unknown per source; a vendor list or project is never treated as an award.', dateModified: geoCite.DATE_ISO, spatialCoverage: stats.countries + ' countries', variableMeasured: ['awardee', 'buyer', 'country', 'voltage class', 'transformer scope', 'award status', 'source'], license: 'https://transformerpath.com/terms.html', distributionUrl: 'https://transformerpath.com/data.html#csv_awards', encodingFormat: 'text/csv' }) +
     '<p class="aw-note">Award metadata is source-tracked. A vendor list or a project is never treated as an award; a confirmed result requires explicit source evidence. Report a <a href="mailto:hello@transformerpath.com?subject=Award%20correction" style="color:var(--accent)">correction</a>. See the <a href="methodology.html" style="color:var(--accent)">research methodology</a>.</p>' +
     '</main>\n' + FOOT + '\n<script src="site-stats.js?v=9" defer></script>\n<script src="analytics.js" defer></script>\n</body>\n</html>';
   fs.writeFileSync('awards.html', html);
