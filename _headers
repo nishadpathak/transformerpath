@@ -14,6 +14,32 @@
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
 
+
+# BEGIN seo-pack cache rules (2026-12-25)
+# Before this block the file set no Cache-Control at all, so browsers and
+# CDN edges revalidated every stylesheet/script on every page view. Assets
+# are referenced with ?v= version query strings in the markup, so a week of
+# shared caching is safe: a version bump changes the URL readers fetch.
+# HTML is deliberately left to Netlify's default ETag handling — no rule
+# below matches a page path.
+/*.css
+  Cache-Control: public, max-age=604800
+/*.js
+  Cache-Control: public, max-age=604800
+/brand/*
+  Cache-Control: public, max-age=2592000
+/*.png
+  Cache-Control: public, max-age=2592000
+/*.jpg
+  Cache-Control: public, max-age=2592000
+/*.svg
+  Cache-Control: public, max-age=2592000
+/*.ico
+  Cache-Control: public, max-age=2592000
+/*.webp
+  Cache-Control: public, max-age=2592000
+# END seo-pack cache rules
+
 # BEGIN generated calendar download filenames
 /events/ics/amper-central-europes-largest-electrotechnics-fair-2027.ics
   Content-Type: text/calendar; charset=utf-8
@@ -42,10 +68,6 @@
 /events/ics/energetab-polands-flagship-power-fair-2026.ics
   Content-Type: text/calendar; charset=utf-8
   Content-Disposition: attachment; filename="energetab-polands-3a638a-2026.ics"
-
-/events/ics/enex-global-environment-and-energy-exhibition-2027.ics
-  Content-Type: text/calendar; charset=utf-8
-  Content-Disposition: attachment; filename="enex-global-environment-7be1e8-2027.ics"
 
 /events/ics/global-energy-exhibition-and-congress-vietnam-2027.ics
   Content-Type: text/calendar; charset=utf-8

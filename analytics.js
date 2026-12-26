@@ -1,6 +1,13 @@
-/* TransformerPath analytics. Production measurement is consent-gated.
-   Only an existing configured provider receives events. Never put form data,
-   private query parameters, or an unverified purchase into telemetry. */
+/* TransformerPath analytics. Production measurement uses Google Consent
+   Mode v2 (2026-12-25): the Google tag loads on the canonical host in a
+   denied-by-default state, so every visit is counted as a cookieless ping
+   (and modelled by GA4) while NO analytics cookie is set until the visitor
+   accepts in consent.js. Accepting updates consent to granted in place;
+   choosing Essential only, or revoking, returns it to denied and sets the
+   ga-disable flags. Microsoft Clarity stays fully consent-gated and starts
+   the moment consent is granted, including mid-visit. Only an existing
+   configured provider receives events. Never put form data, private query
+   parameters, or an unverified purchase into telemetry. */
 var PLAUSIBLE_DOMAIN = "";
 // Dual-tag: new hello@ property first (the readable one), legacy
 // property second so its history keeps collecting if access is restored.
@@ -61,12 +68,25 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
     } catch (e) { return ''; }
   }
 
-  function startGa4() {
-    if (!GA4_ID || !PROD_HOST || !consentOk()) return;
-    disabledKeys.forEach(function (k) { window[k] = false; });
+  function consentState() {
+    return consentOk() ? 'granted' : 'denied';
+  }
+
+  function bootGa4() {
+    if (!GA4_ID || !PROD_HOST) return;
     if (provider === 'ga4' || document.querySelector('script[data-tp-ga4]')) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
+    // Consent Mode v2 defaults BEFORE the first config: denied unless this
+    // browser already accepted on an earlier visit. Ads-related storage is
+    // always denied (no ad personalisation on this site).
+    window.gtag('consent', 'default', {
+      analytics_storage: consentState(),
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
     window.gtag('js', new Date());
     var config = {
       page_location: baseLocation(),
@@ -90,8 +110,20 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
     provider = 'ga4';
   }
 
+  var clarityStarted = false;
+  function startClarity() {
+    if (clarityStarted || !PROD_HOST || !consentOk() || !CLARITY_ID) return;
+    clarityStarted = true;
+    (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CLARITY_ID);
+  }
+
   function syncConsent() {
-    disabledKeys.forEach(function (k) { window[k] = !PROD_HOST || !consentOk(); });
+    // Explicit opt-out still hard-disables GA4 for this browser; a visitor
+    // who simply has not decided is measured cookielessly instead of being
+    // invisible (that invisibility is what produced the 50-vs-651 gap).
+    var decided = false;
+    try { decided = localStorage.getItem('tp-cookie-consent') !== null; } catch (e) {}
+    disabledKeys.forEach(function (k) { window[k] = !PROD_HOST || (decided && !consentOk()); });
     if (PLAUSIBLE_DOMAIN) {
       if (!PROD_HOST || !consentOk() || provider) return;
       var s = document.createElement('script');
@@ -105,9 +137,12 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
       window.plausible('pageview', { u: baseLocation() });
       provider = 'plausible';
     } else {
-      startGa4();
+      bootGa4();
+      if (provider === 'ga4' && window.gtag) {
+        window.gtag('consent', 'update', { analytics_storage: consentState() });
+      }
     }
-    if (provider && consentOk()) trackPageDimensions();
+    if (provider && consentOk()) { startClarity(); trackPageDimensions(); }
   }
 
   /* ── Optional ad/platform tags (drop-in IDs, silent when blank) ─────────
@@ -134,9 +169,9 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
       !(function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
       window.fbq('init', META_PIXEL_ID); window.fbq('track', 'PageView');
     }
-    if (PROD_HOST && consentOk() && CLARITY_ID) {
-      (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CLARITY_ID);
-    }
+    // Clarity is started by syncConsent()/startClarity() so a visitor who
+    // accepts mid-visit is included; the old one-shot block here only ever
+    // loaded for visitors who had accepted on a PREVIOUS visit.
   } catch (e) { /* ad tags must never break the page */ }
 
   // Only controlled product dimensions, never form data, dynamic URLs,
@@ -219,7 +254,12 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
     return '';
   }
   function track(name, props) {
-    if (!PROD_HOST || !consentOk() || !/^[a-z][a-z0-9_]{0,39}$/.test(name || '')) return;
+    // No consentOk() gate here any more: gtag is loaded in Consent Mode, so
+    // an event from a not-yet-decided visitor travels as a cookieless ping
+    // and GA4 models it; storage is granted only after Accept. An explicit
+    // opt-out sets the ga-disable flags in syncConsent, which stops GA4
+    // client-side regardless of what is pushed to the dataLayer.
+    if (!PROD_HOST || !/^[a-z][a-z0-9_]{0,39}$/.test(name || '')) return;
     // Client-side URL parameters, links and DOM events never prove a sale
     // or a refund: purchase_completed / refund_requested are server-only
     // (Stripe webhook), so the browser refuses to emit them at all.
@@ -423,6 +463,21 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
      DOM interactions are intent events only. RFQ storage calls TP_EVENT
      after server success to report rfq_submitted; Stripe revenue and any other
      confirmed conversions require an authoritative integration, not a click. */
+  /* ── Standard funnel event set (2026-12-25) ────────────────────────────
+     Canonical names are the ones already annotated across the generated
+     pages; do not rename them (8,731 elements carry supplier_claim_started
+     alone). Requested-name mapping:
+       claim_start    -> supplier_claim_started  (data-track on claim CTAs;
+                          claim_listing_view fires on the claim page itself)
+       claim_submit   -> supplier_claim_submitted (form attempt via
+                          data-track-form; confirmed claims are server-side)
+       checkout_click -> checkout_start + checkout_started (same click, two
+                          series — never sum them) + offer_cta_clicked
+       rfq_view       -> rfq_view (added 2026-12-25 in trackPageDimensions;
+                          alongside rfq_form_started and the server-confirmed
+                          rfq_submitted)
+       intel_view     -> intel_view (added 2026-12-25 in trackPageDimensions;
+                          Intel items previously had NO view event at all) */
   window.TP_EVENT = function (name, params) { track(name, params || {}); };
   (function () {
     function paramsFrom(el) {
@@ -567,6 +622,13 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
     // is wired below. Module slug is the public course path, not user data.
     var learn = /^\/(learn|guides|engineer-track)(?:\/([a-z0-9_/-]+?))?\/?$/.exec(path);
     if (learn) track('learn_view', { section: learn[1], module: (learn[2] || 'hub').replace(/\//g, '_') });
+    // Intel: item pages (/intel/YYYY/MM/<slug>/) and the hub previously had
+    // no view event — page_view was the only signal for TP's freshest pages.
+    var intelItem = /^\/intel\/(\d{4})\/(\d{2})\/([a-z0-9_-]+)\/?$/.exec(path);
+    if (intelItem) track('intel_view', { kind: 'item', source: intelItem[3] });
+    else if (path === '/intel.html' || path === '/intel/') track('intel_view', { kind: 'hub' });
+    // RFQ board: a view event next to rfq_form_started / rfq_submitted.
+    if (path === '/rfq.html' || path === '/rfq/') track('rfq_view', { entry_source: entrySource() });
     if (/^\/knowledge(?:\/|$)/.test(path)) track('learn_view', { section: 'knowledge', module: 'article' });
   }
 

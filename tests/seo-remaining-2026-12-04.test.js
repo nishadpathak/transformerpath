@@ -71,7 +71,7 @@ check('duty H1 matches the estimator title', /<h1[^>]*>EU core-duty estimator fo
 check('duty page links the grid-equipment guide and buy-early', duty.indexOf('href="/guides/us-eu-grid-equipment/"') !== -1 && duty.indexOf('href="/buy-early/"') !== -1);
 
 const rfq = fs.readFileSync(path.join(root, 'rfq.html'), 'utf8');
-check('RFQ H1 names the submission', /<h1>Submit a transformer RFQ to listed manufacturers<\/h1>/.test(rfq));
+check('RFQ H1 names the submission', /<h1>Submit a transformer RFQ for review and supplier matching<\/h1>/.test(rfq));
 check('RFQ links the inquiry guide', rfq.indexOf('href="/guides/transformer-inquiry/"') !== -1);
 
 const apps = fs.readFileSync(path.join(root, 'applications.html'), 'utf8');

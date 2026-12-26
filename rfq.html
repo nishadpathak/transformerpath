@@ -46,62 +46,123 @@
 <script src="consent.js" defer></script>
     <link rel="stylesheet" href="tp-nav.css?v=16">
   <link rel="stylesheet" href="tp-feedback.css?v=16">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://transformerpath.com/rfq.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I post a transformer RFQ on TransformerPath?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Requirements received by TransformerPath can be shared anonymised on the RFQ board — specification and deadline only, no company or contact details. TransformerPath is a platform, not a supplier or quoter, and does not guarantee offers or responses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I choose a transformer manufacturer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start from plant-level evidence, not group marketing maximums: demonstrated MVA and kV at the specific factory, test facilities, utility approvals, references and current backlog. The directory at transformerpath.com/manufacturers.html separates sourced evidence from company claims; a listing alone is not proof of capability, certification or utility approval."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a power transformer take to deliver?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lead time varies by rating, voltage class, design complexity and factory backlog, so there is no single honest number. TransformerPath publishes dated lead-time ranges by class and region at transformerpath.com/lead-times/ — check the date beside each range and confirm a slot with the factory before planning around it."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="brand/logo-mark.png" alt="" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="tenders.html">Tenders</a>
+          <a href="projects.html">Projects</a>
+          <a href="markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="machinery.html">Machinery</a>
           <a href="laboratories.html">Testing Labs</a>
-          <a href="services.html">Services &amp; Repair</a>
-          <a href="rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="markets.html">Markets</a>
-          <a href="buyers-guide.html">Buyer's Guide</a>
-          <a href="buy-early/">Buy early</a>
-          <a href="spare-capacity/">Mid-tier makers</a>
+          <a href="services.html">Service &amp; Repair</a>
+          <a href="rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="lead-times/">Lead times</a>
           <a href="bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="projects.html">Projects</a>
-      <a href="tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="tools.html" role="menuitem">Engineering</a>
-          <a href="standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="calculator.html">Design Calculator</a>
+          <a href="explorer.html">3D Explorer</a>
+          <a href="standards.html">Standards &amp; Codes</a>
+          <a href="knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="explorer.html">3D Models</a>
+          <a href="pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="spare-capacity/">Mid-Tier Makers</a>
+          <a href="buy-early/">Buy Early</a>
+          <a href="applications.html">Applications</a>
+          <a href="rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="pricing.html#engineers">Learning ($199)</a>
+          <a href="pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
         <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -141,7 +202,7 @@
 <section class="block" style="padding-top:48px">
   <div class="container" style="max-width:920px">
     <div class="section-head" style="margin-bottom:28px">
-      <h1>Submit a transformer RFQ to listed manufacturers</h1>
+      <h1>Submit a transformer RFQ for review and supplier matching</h1>
 <!-- citable-core:start -->
 <p data-citable-core="1" style="font-size:1rem;line-height:1.65;color:var(--text);max-width:72ch;margin:0 0 18px"><strong>The TransformerPath RFQ Board publishes reviewed, anonymised inquiry summaries; buyer contact details never go public. Ratings on cards are buyer-stated user-supplied inquiry data, not verified engineering; missing parameters stay To confirm and a reply is not guaranteed. Informational reference, not a product certification; TransformerPath is not a factory or buyer. Check readiness with the <a href="/tools/rfq-readiness/">RFQ Readiness Checker</a> and <a href="/guides/transformer-inquiry/">inquiry guide</a>.</strong></p>
 <!-- citable-core:end -->
@@ -314,6 +375,13 @@
         var host=document.getElementById('liveRfqs');
         var cards=(doc&&doc.cards)||[];
         var rows=cards.map(function(card){ return window.TPRfqBoard?TPRfqBoard.publicRequest(card): (window.TPRfqLeads?TPRfqLeads.redact(card):{}); });
+        var todayIso=new Date().toISOString().slice(0,10);
+        rows.forEach(function(r){
+          if(r && /^\d{4}-\d{2}-\d{2}$/.test(r.deadline||'') && r.deadline<todayIso && r.stage!=='closed'){
+            r.stage='closed';
+            if(String(r.detail||'').indexOf('EXPIRED')!==0) r.detail='EXPIRED - closing date '+r.deadline+' has passed; listed for record only, do not quote. '+(r.detail||'');
+          }
+        });
         if(!rows.length){
           host.innerHTML='<p style="text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:22px;margin-bottom:18px">No public RFQ summaries are listed. Submitting the form does not publish your request here.</p>';
         } else {
@@ -370,8 +438,8 @@
         <input type="hidden" name="reference" id="fld_ref" value="">
         <input type="hidden" name="supplier_shortlist" id="fld_supplier_shortlist" value="">
         <input type="hidden" name="form-name" value="rfq">
-        <input type="hidden" name="consent_version" id="fld_consent_version" value="rfq-consent-2026-10-15">
-        <input type="hidden" name="consent_text" id="fld_consent_text" value="I agree that TransformerPath may send my name, work email, company, and the technical fields in this RFQ to at most 5 matched suppliers so they can respond to this request. This disclosure is to those suppliers, not a processor relationship. I can withdraw consent, and further sends will stop.">
+        <input type="hidden" name="consent_version" id="fld_consent_version" value="rfq-consent-2026-12-25">
+        <input type="hidden" name="consent_text" id="fld_consent_text" value="I agree that TransformerPath may send my name, work email, company, and the technical fields in this RFQ to at most 5 matched suppliers so they can respond to this request. Suppliers pay TransformerPath for this access. This disclosure is to those suppliers, not a processor relationship. I can withdraw consent, and further sends will stop.">
         <input type="hidden" name="consent_at" id="fld_consent_at" value="">
         <p style="display:none"><label>Do not fill: <input name="bot-field"></label></p>
         <div class="row">
@@ -462,7 +530,7 @@
           <div style="margin-bottom:16px"><label for="fld_sst_utility">Interconnection or type-test standard the serving utility will accept</label><textarea id="fld_sst_utility" name="sst_utility_standard" rows="2" placeholder="Name the standard the serving utility has accepted, and where that is written."></textarea></div>
         </fieldset>
         <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">Buyers submit free. Enter a rating or a voltage and a quote deadline. Use a non-confidential summary in the form. The check suggests potential suppliers; it does not forward your submission or release your contact details.</p>
-        <label style="display:block;font-weight:600;font-size:.9rem;margin:0 0 14px"><input id="fld_consent" type="checkbox" name="consent" value="yes" required> I agree that TransformerPath may send my name, work email, company, and the technical fields in this RFQ to at most 5 matched suppliers so they can respond to this request. This disclosure is to those suppliers, not a processor relationship. I can withdraw consent, and further sends will stop.</label>
+        <label style="display:block;font-weight:600;font-size:.9rem;margin:0 0 14px"><input id="fld_consent" type="checkbox" name="consent" value="yes" required> I agree that TransformerPath may send my name, work email, company, and the technical fields in this RFQ to at most 5 matched suppliers so they can respond to this request. Suppliers pay TransformerPath for this access. This disclosure is to those suppliers, not a processor relationship. I can withdraw consent, and further sends will stop.</label>
         <p id="rfqFormError" role="alert" style="display:none;color:#b91c1c;font-size:.88rem;margin:0 0 12px"></p>
         <button class="btn btn-amber" type="submit" style="width:100%">Submit RFQ →</button>
         <p style="text-align:center; color:var(--muted); font-size:.85rem; margin-top:12px">Your contact fields are never shown publicly. Any later manual sharing is limited to the consent above. You can withdraw it to stop further sends. <a href="supplier-inbox.html" style="color:var(--accent)">Supplier inbox</a> · <a href="privacy.html#rfq-contacts" style="color:var(--accent)">Privacy</a></p>
@@ -470,6 +538,18 @@
 
       <div id="rfqResult" style="display:none; margin-top:18px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px"></div>
     </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="container" style="max-width:920px">
+    <h2 style="font-size:1.35rem;color:var(--ink);margin:0 0 14px">Transformer RFQ questions</h2>
+    <h3>Can I post a transformer RFQ on TransformerPath?</h3>
+    <p>Yes. Requirements received by TransformerPath can be shared anonymised on the RFQ board — specification and deadline only, no company or contact details. TransformerPath is a platform, not a supplier or quoter, and does not guarantee offers or responses.</p>
+    <h3>How do I choose a transformer manufacturer?</h3>
+    <p>Start from plant-level evidence, not group marketing maximums: demonstrated MVA and kV at the specific factory, test facilities, utility approvals, references and current backlog. The directory at <a href="/manufacturers.html">transformerpath.com/manufacturers.html</a> separates sourced evidence from company claims; a listing alone is not proof of capability, certification or utility approval.</p>
+    <h3>How long does a power transformer take to deliver?</h3>
+    <p>Lead time varies by rating, voltage class, design complexity and factory backlog, so there is no single honest number. TransformerPath publishes dated lead-time ranges by class and region at <a href="/lead-times/">transformerpath.com/lead-times/</a> — check the date beside each range and confirm a slot with the factory before planning around it.</p>
   </div>
 </section>
 
@@ -485,7 +565,7 @@
       <div><p class="footer-col-label">ENGINEERING</p><a href="tools.html">Engineering Hub</a><a href="calculator.html">Design Calculator</a><a href="explorer.html">3D Interactive Models</a><a href="standards.html">Standards &amp; Codes</a><a href="knowledge.html">Knowledge Base</a><a href="case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="learn.html">Learning Hub</a><a href="engineer-track.html">Design Engineer Track</a><a href="academy.html">Academy 3D Tools</a><a href="books.html">Books</a><a href="education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="for-manufacturers.html">For Manufacturers</a><a href="pricing.html">Pricing Plans</a><a href="verified.html">Verified Profiles</a><a href="sponsor.html">Sponsorship</a><a href="associations.html">Associations</a><a href="media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="about.html">About Us</a><a href="workspace.html">Account</a><a href="faq.html">FAQ</a><a href="methodology.html">Methodology</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="methodology.html">Methodology</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>

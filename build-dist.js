@@ -57,7 +57,7 @@ const DIRS = [
   'components', 'directory', 'events', 'speakers', 'grids', 'intel', 'knowledge', 'machinery', 'manufacturers', 'suppliers',
   'markets', 'materials', 'media', 'parts', 'projects', 'buy-early', 'spare-capacity', 'lead-times', 'bottlenecks', 'factory-capacity', 'commissioning-jobs', 'templates', 'tenders', 'tender-watch', 'data-centre-stages', 'topics', 'utilities',
   'viz', 'vendor', 'workspace-hub',
-  'resources', 'social', 'students',
+  'resources', 'social', 'students', 'charities',
 ];
 
 // Individual files from directories that are NOT wholly public.
@@ -217,7 +217,7 @@ fs.mkdirSync(DIST, { recursive: true });
 let count = 0;
 
 // Internal operator/draft pages that must never ship.
-const INTERNAL_ROOT_HTML = new Set(['gcc-weekly-pack.html']);
+const INTERNAL_ROOT_HTML = new Set(['gcc-weekly-pack.html', 'health.html']);
 
 // 1. Every served HTML page at the root.
 for (const f of fs.readdirSync('.')) {

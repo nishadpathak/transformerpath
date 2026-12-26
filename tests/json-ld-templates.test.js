@@ -26,13 +26,13 @@ assert.throws(() => JSON.parse('{“@type”: “Organization”}'));
 const emitted = html.stripReplacedJsonLd('<script type="application/ld+json">{"@type":"WebPage","name":"“x”"}</script>');
 assert(!/[“”]/.test(emitted), 'emitted JSON-LD straightens smart quotes');
 
-/* Organization + WebSite/SearchAction: real search path, not /search. */
+/* Organization + WebSite: no SearchAction — its /search.html target is
+ * robots-blocked, so the action must not be advertised. */
 const site = schema.siteNodes();
 assert.strictEqual(site[0]['@type'], 'Organization');
 assert.strictEqual(site[0].email, 'hello@transformerpath.com');
-const tpl = site[1].potentialAction.target.urlTemplate;
-assert.strictEqual(tpl, 'https://transformerpath.com/search.html?q={search_term_string}');
-assert(existsFor(tpl.split('?')[0]));
+assert.strictEqual(site[1]['@type'], 'WebSite');
+assert(!site[1].potentialAction, 'WebSite advertises no SearchAction');
 assert(!fs.existsSync('search/index.html') && !fs.existsSync('pricing/index.html'));
 
 /* TechArticle: url, proficiency, about, real guide dates (not 2026-12-16),

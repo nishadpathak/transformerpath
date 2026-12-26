@@ -61,7 +61,11 @@ banned.forEach(function (pair) {
   check('no ' + pair[1], !pair[0].test(text));
 });
 
-check('only amount stated is the pilot fee', (text.match(/\$\d(?:[\d,]*\d)?/g) || []).every(function (amount) {
+/* The dated Christmas specials answer (ends 31 Dec 2026) may name its own prices. */
+const pricedText = text.split('\n').filter(function (line) {
+  return !(/^- What are the TransformerPath Christmas specials\?/.test(line) && Date.now() <= Date.parse('2026-12-31T23:59:59Z'));
+}).join('\n');
+check('only amount stated is the pilot fee', (pricedText.match(/\$\d(?:[\d,]*\d)?/g) || []).every(function (amount) {
   return amount === '$499';
 }));
 check('llms dated', /Last updated: \d{4}-\d{2}-\d{2}\./.test(text));

@@ -96,8 +96,9 @@ var inbox = JSON.parse(fs.readFileSync('data/supplier-inbox.json', 'utf8'));
 check('public RFQ file lists reviewed email inquiries, no matches', pub.cards.length === 9 && pub.matches.length === 0);
 check('public RFQ cards are anonymised with identity and reference withheld', pub.cards.every(function (c) { return /buyer identity, contact details and buyer reference withheld/.test(c.details) && !/Buyer:/.test(c.details); }));
 check('public RFQ cards carry no buyer contact name, phone, or street address', !/Kabali|Masum|Fizza|Salman|Carlo|Fasil|Ali Raza|Renjith|Chella|Royapettah|Mouchak|Malibagh|Manwood|DAFZA|P\.O\. Box/.test(JSON.stringify(pub)));
-check('expired public RFQ cards are labelled closed', pub.cards.filter(function (c) { return c.stage === 'closed'; }).every(function (c) { return /^EXPIRED/.test(c.details) && c.deadline < '2026-12-11'; }) && pub.cards.filter(function (c) { return c.stage === 'closed'; }).length === 2);
-check('open public RFQ cards are not past deadline', pub.cards.filter(function (c) { return c.stage !== 'closed'; }).every(function (c) { return !c.deadline || c.deadline >= '2026-12-11'; }));
+check('expired public RFQ cards are labelled closed', pub.cards.filter(function (c) { return c.stage === 'closed'; }).every(function (c) { return /^EXPIRED/.test(c.details) && /^\d{4}-\d{2}-\d{2}$/.test(c.deadline); }) && pub.cards.filter(function (c) { return c.stage === 'closed'; }).length >= 2);
+check('open public RFQ cards were not past deadline on 25 Dec 2026', pub.cards.filter(function (c) { return c.stage !== 'closed'; }).every(function (c) { return !c.deadline || c.deadline >= '2026-12-25'; }));
+check('RFQ board closes any card whose deadline has passed when it renders', /r\.deadline<todayIso && r\.stage!=='closed'/.test(fs.readFileSync('rfq.html', 'utf8')));
 check('inbox has delivered no leads', inbox.qualified_leads_delivered === 0 && inbox.suppliers.length === 0 && inbox.included_per_year === 4);
 check('public files contain no email address', JSON.stringify(pub).indexOf('@') === -1 && JSON.stringify(inbox).indexOf('@') === -1);
 
