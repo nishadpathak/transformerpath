@@ -1,5 +1,11 @@
 (function () {
   'use strict';
+  if (!document.querySelector('script[src*="tp-crosslinks.js"]')) {
+    var cross = document.createElement('script');
+    cross.src = '/tp-crosslinks.js';
+    cross.defer = true;
+    document.head.appendChild(cross);
+  }
   var path = window.location.pathname.replace(/\/+$/, '') || '/';
   // Carry the directory entry point only along the current purchase journey.
   var placement = new URLSearchParams(location.search).get('tp_placement') || '';

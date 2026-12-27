@@ -118,7 +118,7 @@ a.plain:hover { text-decoration:underline; }
   .intel-headline { font-size:14.5px; }
   .intel-desks { margin:0 -12px 8px; }
 }
-</style>
+.tp-alert-bar{max-width:1100px;margin:16px auto;padding:14px 16px;border:1px solid var(--border,#1e3a5c);border-radius:12px;background:var(--card,rgba(8,18,30,.55));box-sizing:border-box}.tp-alert-kicker{margin:0 0 4px;color:var(--amber,#f5a623);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.tp-alert-title{margin:0 0 6px;font-size:1.05rem;color:var(--ink,#f8fafc)}.tp-alert-copy{margin:0 0 10px;color:var(--muted,#94a3b8);font-size:.9rem;line-height:1.5}.tp-alert-label{display:block;font-size:.82rem;font-weight:700;margin:0 0 6px}.tp-alert-row{display:flex;flex-wrap:wrap;gap:8px}.tp-alert-row input{flex:1 1 12rem;min-width:0;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--border,#1e3a5c);background:var(--bg,#0d1b2e);color:var(--text,#fff);box-sizing:border-box}.tp-alert-row button{min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:#f5a623;color:#0d1b2e;font-weight:800;cursor:pointer}.tp-alert-error{margin:8px 0 0;color:#fecaca;font-size:.82rem}.tp-alert-thanks{margin:8px 0 0;color:#bbf7d0;font-size:.82rem}.tp-alert-rss{margin:10px 0 0;font-size:.84rem}.tp-alert-rss a{color:var(--amber,#f5a623);font-weight:700}</style>
 <script src="/consent.js" defer></script>
 <meta property="og:title" content="Daily Transformer Intel — tenders and awards | TransformerPath">
 <meta property="og:description" content="Sourced transformer tenders, awards, factory moves and grid projects, updated daily with dates and caveats — qualification is not an order.">
@@ -275,6 +275,8 @@ a.plain:hover { text-decoration:underline; }
     <a class="btn btn-outline btn-sm" href="/pricing.html#engineers">Learning and Engineering Pro</a>
   </div>
 </aside>
+<aside class="tp-alert-bar" data-tp-alert-bar="1" aria-label="Daily Intel alerts"><p class="tp-alert-kicker">Alerts</p><h2 class="tp-alert-title">Daily Intel alerts</h2><p class="tp-alert-copy">Daily Intel is published on this site now. The email edition is in preparation and not yet sending. Join the founding list — no confirmation email is sent yet.</p><form class="tp-alert-form" id="intelPageAlertForm" name="subscribe" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="newsletter_signup"><input type="hidden" name="form-name" value="subscribe"><p hidden><label>Leave empty: <input name="bot-field"></label></p><input type="hidden" name="name" value=""><input type="hidden" name="company" value=""><input type="hidden" name="interest" value=""><label class="tp-alert-label" for="intelPageAlertForm-email">Email</label><div class="tp-alert-row"><input id="intelPageAlertForm-email" type="email" name="email" required placeholder="you@company.com" autocomplete="email"><button type="submit">Join founding list</button></div><p class="tp-alert-error" hidden>That did not send. Try again, or email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p><p class="tp-alert-thanks" hidden>Thanks — you are on the founding list. No confirmation email is sent yet; the first email will arrive when the email edition launches.</p></form><p class="tp-alert-rss"><a href="/intel-feed.xml">Daily Intel RSS feed</a> · <a href="/subscribe.html">All founding-list fields</a> · <a href="/privacy.html">Privacy</a></p></aside>
+
 
 <div class="wrap intel-app">
   <div class="stamp" id="stamp" data-intel-status="REFRESH DELAYED" data-intel-source="2026-12-10" data-intel-checked="2026-12-11"><span style="color:#e0a800;font-weight:800;letter-spacing:.5px">● REFRESH DELAYED</span> · Latest sourced item: <b style="color:#e5e7eb">10 Dec 2026</b> · source checked 11 Dec 2026 · page built 15 Dec 2026</div>
@@ -3459,5 +3461,6 @@ tabList.forEach((t, idx) => {
   else boot();
 })();
 </script>
+<script src="/tp-alert-bar.js" defer></script>
 </body>
 </html>

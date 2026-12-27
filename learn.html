@@ -580,6 +580,47 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
       <div class="module learn-chapter" id="design-chapter-26"><h3><span class="mod-no">26</span> Engineering Data Appendix</h3><p>Reference tables designers keep open beside the calculator — ratings, insulation levels, impedance bands, temperature-rise limits and insulating liquids.</p><div class="links"><a href="/learn/design/chapter-26/" data-chapter-lesson="26" hidden>Read the lesson</a><a href="/checkout/?product=learning" data-chapter-lock="26" data-upgrade="learning">Unlock this lesson</a><a href="/books/volume-18/">Volume 18 overview</a></div></div>
     </div>
 
+    <!-- Free interactive sample, placed immediately above the paid plans -->
+    <section class="card learn-anchor" id="learn-sample" aria-labelledby="learn-sample-title" style="margin:0 0 18px;padding:22px 24px;border:1px solid var(--amber)">
+      <h2 id="learn-sample-title" style="margin:0 0 8px">Free sample chapter and live calculator</h2>
+      <p style="color:var(--muted);margin:0 0 12px">Read the free first lesson, then run the same first-pass sizing engine used with the design course. Teaching estimates only — not a design approval.</p>
+      <p style="margin:0 0 14px"><a href="/learn/design/module-1/">Open free Module 1 — How a transformer works →</a></p>
+<!-- ── Quick sizing calculator ── -->
+<div class="calc">
+  <div>
+    <h3 style="color:var(--ink);margin:0 0 4px">⚡ Sizing Engine</h3>
+    <p style="font-size:.84rem;color:var(--muted);margin:0 0 14px">First-pass volts-per-turn, net core cross-section, turns per phase, and conductor sizes from winding (phase) current. Defaults match Dyn11.</p>
+    <div class="calc-inputs">
+      <label>Phases <select id="cPh"><option value="3" selected>3-Phase</option><option value="1">1-Phase</option></select></label>
+      <label>Rating (kVA) <input id="cKva" type="number" value="1000" step="50"></label>
+      <label>HV Line kV <input id="cHv" type="number" value="11" step="0.5"></label>
+      <label>LV Line kV <input id="cLv" type="number" value="0.433" step="0.01"></label>
+      <label>Frequency (Hz) <select id="cF"><option value="50" selected>50 Hz</option><option value="60">60 Hz</option></select></label>
+      <label>Peak Flux B (T) <input id="cB" type="number" value="1.65" step="0.05"></label>
+      <label>Current Density (A/mm²) <input id="cD" type="number" value="2.8" step="0.1"></label>
+      <label>K Factor (Et = K√kVA) <input id="cK" type="number" value="0.45" step="0.01"></label>
+      <label>HV connection (3-phase) <select id="cHc"><option value="D" selected>Delta (D)</option><option value="Y">Star (Y)</option></select></label>
+      <label>LV connection (3-phase) <select id="cLc"><option value="Y" selected>Star (y)</option><option value="D">Delta (d)</option></select></label>
+    </div>
+  </div>
+  <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+    <div class="calc-out" id="calcOut">
+      <!-- Sizing output -->
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button type="button" id="btnCopyDesignSheet" class="btn btn-outline btn-sm" style="font-size:.78rem">📋 Copy Design Sheet (MD)</button>
+    </div>
+  </div>
+</div>
+<div class="card" id="sizing-validation" style="margin:0 0 24px;padding:16px 18px;border:1px solid rgba(245,166,35,.35)">
+  <h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--ink)">Validation example</h3>
+  <p style="margin:0 0 8px;font-size:.88rem;color:var(--text)"><b>Inputs.</b> 3-phase, 1,000 kVA, 11 kV / 0.433 kV, Dyn11 (HV delta, LV star), 50 Hz, peak flux 1.65 T, current density 2.8 A/mm², K = 0.45.</p>
+  <p style="margin:0 0 8px;font-size:.88rem;color:var(--text)"><b>Expected.</b> Volts per turn 14.23 V, net core area 388 cm², HV turns 773 (delta, 11,000 V per winding), LV turns 17.6 → 18, HV line current 52.5 A, HV winding current 30.3 A, LV line and winding current 1,333 A, HV conductor 10.8 mm², LV conductor 476 mm². Rounding LV to 18 turns makes the real volts per turn 250.0 / 18 = 13.89 V. The flux density then falls to 1.65 × 13.89 / 14.23 ≈ 1.61 T, and HV becomes 11,000 / 13.89 ≈ 792 turns. A designer fixes the LV turns first and recomputes from there.</p>
+  <p style="margin:0;font-size:.84rem;color:var(--muted)"><b>References.</b> Line current is I = S / (√3 · U) for three phases, the rated-current relation in IEC 60076-1, with U in volts. Winding voltage is the line voltage divided by √3 for star and equal to the line voltage for delta. Winding current equals the line current for star and is the line current divided by √3 for delta. Turns are that phase voltage divided by volts per turn. Net core area uses the sinusoidal EMF equation E = 4.44 · f · N · B · A, rearranged as A = Eₜ / (4.44 · f · B). Conductor area is winding current divided by current density. K√kVA (total kVA) is an empirical starting value for volts per turn, not an IEC constant. K ≈ 0.45 is the value usually quoted for three-phase core-type oil-immersed power transformers (A. K. Sawhney, <i>A Course in Electrical Machine Design</i>, transformer design chapter).</p>
+</div>
+
+    </section>
+
     <!-- Premium: what the paid tiers unlock (Stripe) -->
     <section class="card learn-anchor" id="learning-plans" tabindex="-1" aria-labelledby="learn-plans-title" style="margin-bottom:24px;padding:26px 28px;border:2px solid var(--amber)">
       <div style="display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">
@@ -648,40 +689,6 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
   <div id="quizContainer" style="display:flex; flex-direction:column; gap:16px;">
     <!-- Rendered by JS -->
   </div>
-</div>
-
-<!-- ── Quick sizing calculator ── -->
-<div class="calc">
-  <div>
-    <h3 style="color:var(--ink);margin:0 0 4px">⚡ Sizing Engine</h3>
-    <p style="font-size:.84rem;color:var(--muted);margin:0 0 14px">First-pass volts-per-turn, net core cross-section, turns per phase, and conductor sizes from winding (phase) current. Defaults match Dyn11.</p>
-    <div class="calc-inputs">
-      <label>Phases <select id="cPh"><option value="3" selected>3-Phase</option><option value="1">1-Phase</option></select></label>
-      <label>Rating (kVA) <input id="cKva" type="number" value="1000" step="50"></label>
-      <label>HV Line kV <input id="cHv" type="number" value="11" step="0.5"></label>
-      <label>LV Line kV <input id="cLv" type="number" value="0.433" step="0.01"></label>
-      <label>Frequency (Hz) <select id="cF"><option value="50" selected>50 Hz</option><option value="60">60 Hz</option></select></label>
-      <label>Peak Flux B (T) <input id="cB" type="number" value="1.65" step="0.05"></label>
-      <label>Current Density (A/mm²) <input id="cD" type="number" value="2.8" step="0.1"></label>
-      <label>K Factor (Et = K√kVA) <input id="cK" type="number" value="0.45" step="0.01"></label>
-      <label>HV connection (3-phase) <select id="cHc"><option value="D" selected>Delta (D)</option><option value="Y">Star (Y)</option></select></label>
-      <label>LV connection (3-phase) <select id="cLc"><option value="Y" selected>Star (y)</option><option value="D">Delta (d)</option></select></label>
-    </div>
-  </div>
-  <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
-    <div class="calc-out" id="calcOut">
-      <!-- Sizing output -->
-    </div>
-    <div style="display:flex; justify-content:flex-end; gap:8px;">
-      <button type="button" id="btnCopyDesignSheet" class="btn btn-outline btn-sm" style="font-size:.78rem">📋 Copy Design Sheet (MD)</button>
-    </div>
-  </div>
-</div>
-<div class="card" id="sizing-validation" style="margin:0 0 24px;padding:16px 18px;border:1px solid rgba(245,166,35,.35)">
-  <h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--ink)">Validation example</h3>
-  <p style="margin:0 0 8px;font-size:.88rem;color:var(--text)"><b>Inputs.</b> 3-phase, 1,000 kVA, 11 kV / 0.433 kV, Dyn11 (HV delta, LV star), 50 Hz, peak flux 1.65 T, current density 2.8 A/mm², K = 0.45.</p>
-  <p style="margin:0 0 8px;font-size:.88rem;color:var(--text)"><b>Expected.</b> Volts per turn 14.23 V, net core area 388 cm², HV turns 773 (delta, 11,000 V per winding), LV turns 17.6 → 18, HV line current 52.5 A, HV winding current 30.3 A, LV line and winding current 1,333 A, HV conductor 10.8 mm², LV conductor 476 mm². Rounding LV to 18 turns makes the real volts per turn 250.0 / 18 = 13.89 V. The flux density then falls to 1.65 × 13.89 / 14.23 ≈ 1.61 T, and HV becomes 11,000 / 13.89 ≈ 792 turns. A designer fixes the LV turns first and recomputes from there.</p>
-  <p style="margin:0;font-size:.84rem;color:var(--muted)"><b>References.</b> Line current is I = S / (√3 · U) for three phases, the rated-current relation in IEC 60076-1, with U in volts. Winding voltage is the line voltage divided by √3 for star and equal to the line voltage for delta. Winding current equals the line current for star and is the line current divided by √3 for delta. Turns are that phase voltage divided by volts per turn. Net core area uses the sinusoidal EMF equation E = 4.44 · f · N · B · A, rearranged as A = Eₜ / (4.44 · f · B). Conductor area is winding current divided by current density. K√kVA (total kVA) is an empirical starting value for volts per turn, not an IEC constant. K ≈ 0.45 is the value usually quoted for three-phase core-type oil-immersed power transformers (A. K. Sawhney, <i>A Course in Electrical Machine Design</i>, transformer design chapter).</p>
 </div>
 
 <script>
