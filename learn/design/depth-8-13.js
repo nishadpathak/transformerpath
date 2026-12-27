@@ -62,7 +62,7 @@ var questions = {
     q('State the IEC clock convention in one sentence.', 'The clock number times 30° is the angle by which the low-voltage line-to-neutral vector lags the high-voltage line-to-neutral vector.', 6),
     q('Why is the delta often put on the high-voltage side of a distribution unit?', 'It gives a path for third-harmonic magnetising current, and the star low-voltage winding gives a neutral for a four-wire load. That is a reason Dyn11 is common. It is not a rule that every unit is Dyn11.', 7),
     q('Two units are both Dyn11 and both 11 kV / 0.4 kV. Is the clock match enough to close the second breaker?', 'No. The ratios have to match at the taps in use, the impedances decide sharing, and the phase sequence has to be the same.', 8),
-    q('Clock 12 means what lag?', '12 × 30° = 360°, which is the same position as zero lag. The vectors are in phase.', 9)
+    q('Clock 0 means what lag?', '0 × 30° = 0°. The low-voltage vector is in phase with the high-voltage vector. The clock numbers run 0 to 11, and the in-phase position is number 0.', 9)
   ].join('')
 };
 
@@ -126,13 +126,13 @@ var sections = {
   13: [
     h2('A shared bus fails in degrees before it fails in percent'),
     p('A 300° displacement circulates current through the small impedance between two units as soon as the second breaker closes. The clock check is cheap and it comes first. After the clocks match, ratio, taps, impedance and phase sequence still have to match. A reviewer who only ticks “Dyn11” has not finished.'),
-    h2('Worked example: clock 11 against clock 1, and clock 12'),
-    p('11 × 30 = 330. 1 × 30 = 30. 330 − 30 = 300. Clock 12 is 12 × 30 = 360, which is the same place as 0. Dyn11 and Dyn1 are not in that set. Dyn11 and Yd11 are both 330° and still need the rest of the checks for a shared bus.'),
+    h2('Worked example: clock 11 against clock 1, and clock 0'),
+    p('11 × 30 = 330. 1 × 30 = 30. 330 − 30 = 300. Clock 0 is 0 × 30 = 0, the in-phase position itself. Dyn11 and Dyn1 are not in that set. Dyn11 and Yd11 are both 330° and still need the rest of the checks for a shared bus.'),
     fig('Clock 11 lags by 330 degrees; clock 1 lags by 30 degrees', '<circle cx="90" cy="78" r="40" fill="none" stroke="#9fb0c4"/><text x="90" y="74" fill="#f5a623" font-size="14" text-anchor="middle">11</text><text x="90" y="92" fill="#e8edf4" font-size="12" text-anchor="middle">330°</text><circle cx="250" cy="78" r="40" fill="none" stroke="#9fb0c4"/><text x="250" y="74" fill="#f5a623" font-size="14" text-anchor="middle">1</text><text x="250" y="92" fill="#e8edf4" font-size="12" text-anchor="middle">30°</text>', 'The difference is 300°. That is not zero, so the units do not parallel.'),
     h2('Chapter summary'),
     ul(['Clock number × 30° is the low-voltage lag.', 'Same clock is necessary and not sufficient.', 'Dyn11 and Dyn1 differ by 300° and must not be paralleled.']),
     h2('Key formulas'),
-    ul(['Lag = clock × 30°.', 'Clock 11 → 330°. Clock 1 → 30°. Difference 300°.', 'Clock 12 → 360°, which is in phase.'])
+    ul(['Lag = clock × 30°.', 'Clock 11 → 330°. Clock 1 → 30°. Difference 300°.', 'Clock 0 → 0°, in phase.'])
   ].join('')
 };
 

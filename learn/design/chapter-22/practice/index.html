@@ -59,6 +59,7 @@ if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
 return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
 if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ch 22 part 3: Tap step arithmetic", "isAccessibleForFree": false, "isPartOf": {"@type": "Course", "name": "TransformerPath — Transformer Design Curriculum", "url": "https://transformerpath.com/book/"}}</script>
 </head>
 <body>
 <div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
@@ -76,57 +77,85 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="/machinery.html">Machinery</a>
           <a href="/laboratories.html">Testing Labs</a>
-          <a href="/services.html">Services &amp; Repair</a>
-          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="/markets.html">Markets</a>
-          <a href="/buyers-guide.html">Buyer's Guide</a>
-          <a href="/buy-early/">Buy early</a>
-          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="/lead-times/">Lead times</a>
           <a href="/bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="/projects.html">Projects</a>
-      <a href="/tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
         <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -183,16 +212,16 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </ul>
 <h2>Derivation</h2>
 <p>The example range is 10 percent each side of the principal tap, and the example step is 1.25 percent. Steps each side are 10 / 1.25 = 8. Positions are the 8 above, the 8 below, and the principal tap: 8 + 8 + 1 = 17. Voltage at plus 10 percent of 11 kV is 11000 times 1.10 = 12100 V. Voltage at minus 10 percent is 11000 times 0.90 = 9900 V. Those two voltages are the ends of this example range. They are not a capability limit of every changer. The step voltage is 0.0125 times 11000 = 137.5 V. 137.5 is the course string for that step voltage. It is used only as the voltage across the transition resistor while two taps are bridged.</p>
-<p>The circulating current in the example resistor is that step voltage divided by 5 ohm: 137.5 / 5 = 27.5 A. 27.5 is the course string for that current. It is the current in the resistor during the bridge. It is not a continuous winding rating, and it is not a tap range. The energy is that current, the 5 ohm, and the time the mechanism actually bridges. This page does not have that time, so it does not print an energy. 27.5 A is the same order as the high-voltage winding current of the running unit, 30.303 A. That nearness is a coincidence of the 5 ohm and the 137.5 V chosen here. It is not a design rule, and the two currents are not equal. The 3D model can show the selector and the diverter. The resistor value is still this calculation.</p>
-<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Seventeen positions and the example resistor current" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="20" y="36" fill="#e8edf4" font-size="15">8 + 8 + 1 = 17 positions</text><text x="20" y="70" fill="#f5a623" font-size="15">Step voltage 137.5 V</text><text x="20" y="104" fill="#9fb0c4" font-size="15">27.5 A through 5 ohm</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The range, the 1.25 percent step and the 5 ohm resistor are choices. 137.5 V is the step voltage. 27.5 A is the circulating current while the taps are bridged.</figcaption></figure>
+<p>The circulating current in the example is that step voltage divided by the two transition resistors in series, one in each tap path: 137.5 / (2 × 5) = 13.75 A. 13.75 is the course string for that current. It is the circulating component during the bridge, not the whole current in a resistor: each resistor also carries half the load current, 30.303 / 2 = 15.15 A, plus or minus the circulating current, giving about 28.90 A in one resistor and 1.40 A in the other. It is not a continuous winding rating, and it is not a tap range. The energy in a resistor is the square of the current that resistor carries, times the 5 ohm, times the time the mechanism actually bridges. This page does not have that time, so it does not print an energy. 13.75 A is the same order as the high-voltage winding current of the running unit, 30.303 A. That nearness is a coincidence of the 5 ohm and the 137.5 V chosen here. It is not a design rule, and the two currents are not equal. The 3D model can show the selector and the diverter. The resistor value is still this calculation.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Seventeen positions and the example resistor current" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="20" y="36" fill="#e8edf4" font-size="15">8 + 8 + 1 = 17 positions</text><text x="20" y="70" fill="#f5a623" font-size="15">Step voltage 137.5 V</text><text x="20" y="104" fill="#9fb0c4" font-size="15">13.75 A circulating through two 5 ohm resistors in series</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The range, the 1.25 percent step and the 5 ohm resistor are choices. 137.5 V is the step voltage. 13.75 A is the circulating current while the taps are bridged.</figcaption></figure>
 <h2>Design trade-off</h2>
-<p>A finer step means more positions and a smaller step voltage, so the circulating current in a given resistor falls. A coarser step means fewer positions and a larger step voltage, so the same resistor carries more current during the bridge. The example fixes both the 1.25 percent step and the 5 ohm so the arithmetic can be checked. Changing either number changes 137.5 or 27.5. The trade-off on a real mechanism is regulation smoothness against resistor duty and the number of positions. This page does not pick a winner. It shows one stated combination and stops before inventing the bridging time that would turn current into energy.</p>
+<p>A finer step means more positions and a smaller step voltage, so the circulating current in a given resistor falls. A coarser step means fewer positions and a larger step voltage, so the same resistor carries more current during the bridge. The example fixes both the 1.25 percent step and the 5 ohm so the arithmetic can be checked. Changing either number changes 137.5 or 13.75. The trade-off on a real mechanism is regulation smoothness against resistor duty and the number of positions. This page does not pick a winner. It shows one stated combination and stops before inventing the bridging time that would turn current into energy.</p>
 <h2>The decision</h2>
-<p>Publish 17 positions, 12100 V, 9900 V, step voltage 137.5 V and circulating current 27.5 A for this example only. Use 137.5 only as 0.0125 times 11000. Use 27.5 only as that step voltage divided by 5 ohm, and only for the bridging interval. Do not use either string as a range limit or as the high-voltage winding current. The winding current remains 30.303 A. State that the match in order of magnitude is a coincidence. Leave the bridging time with the manufacturer of the mechanism.</p>
+<p>Publish 17 positions, 12100 V, 9900 V, step voltage 137.5 V and circulating current 13.75 A for this example only. Use 137.5 only as 0.0125 times 11000. Use 13.75 only as that step voltage divided by the two 5 ohm resistors in series (2 × 5 ohm), and only for the bridging interval. Do not use either string as a range limit or as the high-voltage winding current. The winding current remains 30.303 A. State that the match in order of magnitude is a coincidence. Leave the bridging time with the manufacturer of the mechanism.</p>
 <h2>Common mistakes</h2>
 <ul>
 <li>Using 137.5 V as a maximum tap voltage rather than as the step voltage.</li>
-<li>Using 27.5 A as the high-voltage winding current. That current is 30.303 A.</li>
+<li>Using 13.75 A as the high-voltage winding current. That current is 30.303 A.</li>
 <li>Inventing the bridging milliseconds so the resistor energy can be printed.</li>
 </ul>
 <h2>Reviewer's checklist</h2>
@@ -200,7 +229,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li>10 / 1.25 = 8 steps each side, and 8 + 8 + 1 = 17.</li>
 <li>12100 V and 9900 V are plus and minus 10 percent of 11000 V.</li>
 <li>Step voltage is 137.5 V from 0.0125 times 11000.</li>
-<li>Circulating current is 27.5 A from 137.5 / 5, with the time still open.</li>
+<li>Circulating current is 13.75 A from 137.5 / (2 × 5), with the time still open.</li>
 </ul>
 <h2>Worked example: 17 positions and the two end voltages</h2>
 <p class="guide-note">This is a teaching example. It is not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a number depends on the edition or the manufacturer, the lesson says so.</p>
@@ -215,28 +244,28 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <p>Both results use the course strings. Both exist for the bridging interval of this example. The winding current is a different current.</p>
 <ul>
 <li>Step voltage: 0.0125 times 11000 = 137.5 V.</li>
-<li>Circulating current: 137.5 / 5 = 27.5 A.</li>
-<li>High-voltage winding current of the running unit: 30.303 A. The nearness to 27.5 A is a coincidence.</li>
+<li>Circulating current: 137.5 / (2 × 5) = 13.75 A.</li>
+<li>High-voltage winding current of the running unit: 30.303 A. The nearness to 13.75 A is a coincidence.</li>
 </ul>
 <h2>Key formulas</h2>
 <ul>
 <li>Positions = steps above + steps below + the principal tap = 17 in this example.</li>
 <li>Step voltage = 0.0125 times 11000 = 137.5 V.</li>
-<li>Circulating current = 137.5 / 5 ohm = 27.5 A, during the bridge only.</li>
+<li>Circulating current = 137.5 / (2 × 5) ohm = 13.75 A, during the bridge only.</li>
 </ul>
 <h2>Part summary</h2>
 <ul>
 <li>Seventeen positions come from eight steps each side plus the principal tap.</li>
-<li>137.5 V is the step voltage. 27.5 A is the resistor current during the bridge.</li>
+<li>137.5 V is the step voltage. 13.75 A is the resistor current during the bridge.</li>
 <li>The bridging time is not on this page.</li>
 </ul>
 <h2>Quick quiz: check your understanding</h2>
 <p>Try each question before opening the answer. No sign-in or score is required.</p>
 <ol id="design-part-quiz">
-<li><p>How many positions does plus or minus 10 percent in 1.25 percent steps give?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>17. Eight steps each side is 10/1.25, plus the principal tap.</p></details></li>
+<li><p>What is the step voltage on a 33 kV winding with 1.25 percent steps?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>0.0125 × 33 000 = 412.5 V. The drill is the chapter's own: the step voltage is the tap step as a fraction of the winding voltage it acts on — 137.5 V on the 11 kV example, 412.5 V here.</p></details></li>
 <li><p>What is the step voltage on the 11 kV winding?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>0.0125 times 11000 = 137.5 V. That string is only the step voltage of this example.</p></details></li>
-<li><p>What current circulates through 5 ohm at that step voltage?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>27.5 A. 137.5 / 5 = 27.5. The energy also needs the bridging time from the mechanism. This page does not have that time.</p></details></li>
-<li><p>27.5 A is near the high-voltage winding current. Is that a design rule?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>No. It is a coincidence of the 5 ohm and the 137.5 V chosen here. The winding current is 30.303 A. The two are not set equal.</p></details></li>
+<li><p>The transition resistor is halved to 2.5 Ω. What happens to the circulating current at 137.5 V, and what else must be re-checked?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>It doubles: 137.5 / 2.5 = 55 A. And the resistor's energy duty must be re-checked — the same current for the mechanism's bridging time is more energy in a smaller resistor. The current is one line of the calculation; the heating over the bridging time is the other, and this page does not have that time.</p></details></li>
+<li><p>A designer chooses the transition resistor so the circulating current equals the load current, “for balance”. What is wrong with that rule?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>There is no such rule. The circulating current is whatever the step voltage drives through the chosen resistor; the load current is set by the unit's duty. Their near-equality in this chapter's example is a coincidence of the numbers chosen. Designing to a coincidence sizes the resistor by superstition.</p></details></li>
 </ol>
 
 <p class="chapter-move">
@@ -260,7 +289,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
       <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>

@@ -59,6 +59,7 @@ if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
 return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
 if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ch 12 part 3: Open specification lines", "isAccessibleForFree": false, "isPartOf": {"@type": "Course", "name": "TransformerPath — Transformer Design Curriculum", "url": "https://transformerpath.com/book/"}}</script>
 </head>
 <body>
 <div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
@@ -76,57 +77,85 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="/machinery.html">Machinery</a>
           <a href="/laboratories.html">Testing Labs</a>
-          <a href="/services.html">Services &amp; Repair</a>
-          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="/markets.html">Markets</a>
-          <a href="/buyers-guide.html">Buyer's Guide</a>
-          <a href="/buy-early/">Buy early</a>
-          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="/lead-times/">Lead times</a>
           <a href="/bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="/projects.html">Projects</a>
-      <a href="/tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
         <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -183,7 +212,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </ul>
 <h2>Derivation</h2>
 <p>An enquiry that says the transformer shall comply with IEC 60076 and IEEE C57 has named two families and chosen no rule. Count the gaps. There is no edition, so the temperature-rise table is not identified. There is no Um, so the insulation levels in the insulation document are not identified. There is no statement of which family wins if the two differ. There is no test list beyond the family name, so routine, type and special are not yet a list. Closing the gaps is a list of part editions, the Um, and one sentence about conflicts. It is not a search for a typical value. The teaching unit does not fill them either. Its line ratio 27.5 is 11 kV divided by 0.4 kV. Its percent reactance 7.39 is the stated geometry. Neither number is an insulation level or a tolerance the family name implied.</p>
-<p>Practice continues by pointing each remaining question at a subject and stopping. Oil temperature rise points at IEC 60076-2. Dry type points at IEC 60076-11, with IEC 60085 only as the class designation. Short-circuit withstand points at IEC 60076-5, and the teaching current 710.2 A and force ratio 183.1 stay labelled as the infinite-bus arithmetic, not as that document. Loading points at IEC 60076-7 or IEEE C57.91. The ageing expression is in the edition. This page does not copy an exponent. Dissolved gas points at the guide IEEE C57.104, which is not a routine test limit. Bushings, tap-changers and mineral oil point at their own component documents. The edition in the order is the text. A part title is not a permission to invent the table inside it.</p>
+<p>Practice continues by pointing each remaining question at a subject and stopping. Oil temperature rise points at IEC 60076-2. Dry type points at IEC 60076-11, with IEC 60085 only as the class designation. Short-circuit withstand points at IEC 60076-5, and the teaching current 703 A and force ratio 179.5 stay labelled as the infinite-bus arithmetic, not as that document. Loading points at IEC 60076-7 or IEEE C57.91. The ageing expression is in the edition. This page does not copy an exponent. Dissolved gas points at the guide IEEE C57.104, which is not a routine test limit. Bushings, tap-changers and mineral oil point at their own component documents. The edition in the order is the text. A part title is not a permission to invent the table inside it.</p>
 <figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="A family name still leaves four gaps" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="20" y="36" fill="#e8edf4" font-size="15">No edition, no Um</text><text x="20" y="70" fill="#f5a623" font-size="15">No conflict rule</text><text x="20" y="104" fill="#9fb0c4" font-size="15">No test list beyond the name</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">Naming IEC 60076 and IEEE C57 together does not choose a rule.</figcaption></figure>
 <h2>Design trade-off</h2>
 <p>Leaving four gaps on the enquiry is uncomfortable, and it is shorter than a wrong table. Filling Um, a rise and a tolerance from the last contract makes this unit look specified and ties it to another job's edition. The trade-off is a complete-looking sheet against a list the test engineer can open. This practice counts the gaps and stops. The teaching arithmetic stays available so nobody needs to borrow a limit to have a number on the page.</p>
@@ -233,9 +262,9 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <h2>Quick quiz: check your understanding</h2>
 <p>Try each question before opening the answer. No sign-in or score is required.</p>
 <ol id="design-part-quiz">
-<li><p>Name two things still open in "comply with IEC 60076 and IEEE C57".</p><details class="guide-card"><summary>Show answer to question 1</summary><p>The editions, and which family governs if they differ. Um is also open, so insulation levels are not identified. The test list is only the family name.</p></details></li>
+<li><p>An enquiry names IEC 60076-1 and a delivery date, and nothing else. List two design inputs still missing for the insulation design.</p><details class="guide-card"><summary>Show answer to question 1</summary><p>The highest voltage for equipment, Um, which is what the insulation levels are tabulated against, and the edition of the part that tabulates them. A general-requirements citation plus a date designs no insulation at all.</p></details></li>
 <li><p>Where does a loading question go?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>IEC 60076-7 or IEEE C57.91, in the edition the contract names. The ageing expression is in that edition. This page does not copy an exponent.</p></details></li>
-<li><p>Why is 710.2 A not the short-circuit rule?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>It is the infinite-bus estimate from the rounded teaching reactance. IEC 60076-5 adds factors that belong to the edition. 183.1 is the force ratio, not a stress.</p></details></li>
+<li><p>Why is 703 A not the short-circuit rule?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>It is the infinite-bus estimate from the teaching impedance magnitude, z = 7.46%. IEC 60076-5 adds factors that belong to the edition. 179.5 is the force ratio, not a stress.</p></details></li>
 <li><p>What is IEEE C57.12.90 for, next to IEEE C57.12.00?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>IEEE C57.12.00 is the general requirement used for many liquid-immersed units. IEEE C57.12.90 is the test code that pairs with it. Name the editions.</p></details></li>
 </ol>
 
@@ -260,7 +289,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
       <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>
