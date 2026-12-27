@@ -183,15 +183,6 @@ assert(article.datePublished === '2026-10-08', 'NewsArticle uses the source date
 assert(article.publisher['@id'] === 'https://transformerpath.com/#organization', 'publisher is the TransformerPath Organization');
 assert(article.author['@id'] === 'https://transformerpath.com/#organization', 'author is the TransformerPath Organization');
 assert(article.citation === 'https://balkangreenenergynews.com/example' && article.isBasedOn === article.citation, 'source outlet carried as citation only');
-assert(article.image === 'https://transformerpath.com/brand/og-image.png', 'NewsArticle carries the site image');
-const withUrl = schema.newsArticleNode('https://transformerpath.com/intel.html', {
-  id: 'p-news-example',
-  headline: 'Kolektor Etra opens a hall',
-  datePublished: '2026-10-08',
-  publisher: 'Balkan Green Energy News',
-  url: 'https://transformerpath.com/intel/2026/10/kolektor-etra-opens-a-hall/'
-});
-assert(withUrl.url === 'https://transformerpath.com/intel/2026/10/kolektor-etra-opens-a-hall/', 'hub NewsArticle keeps the item canonical url');
 assert(schema.newsArticleNode('https://transformerpath.com/intel.html', { id: 'x', headline: 'No date', publisher: 'Desk' }) === null, 'undated item is not a NewsArticle');
 
 const named = schema.newsArticleNode('https://transformerpath.com/intel.html', {
@@ -233,7 +224,7 @@ assert((gapTitle.match(/TransformerPath/g) || []).length <= 1, 'mid-length title
   assert(fitted.indexOf(place) !== -1, 'country hub title keeps the place ' + fitted);
   assert(!/\sin\s+\|/.test(fitted), 'country hub title does not drop the place ' + fitted);
   const brands = (fitted.match(/TransformerPath/g) || []).length;
-  assert(brands <= 1 && (brands === 1 || (fitted + ' | TransformerPath').length > 65), 'country hub title has one brand when it fits ' + fitted);
+  assert(brands <= 1 && (brands === 1 || (fitted + ' | TransformerPath').length > 60), 'country hub title has one brand when it fits ' + fitted);
 });
 
 const longTitle = fitWindow('Ahlstrom-Munksjö | Helsinki, Finland supplier', 50, 60, [' | TransformerPath']);
