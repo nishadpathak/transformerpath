@@ -22,7 +22,7 @@ function walk(dir, out) {
 
 let changed = 0;
 walk('.', []).forEach(function (file) {
-  if (path.basename(file) === 'fo-verify.html') return;
+  if (path.basename(file) === 'fo-verify.html' || path.basename(file) === 'yandex_3a60c13f0b62b4c1.html') return;
   const html = fs.readFileSync(file, 'utf8');
   const next = ensureLegalFooter(html);
   if (next !== html) {

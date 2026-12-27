@@ -82,7 +82,7 @@ function walk(dir, out) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);
-    else if (e.name.endsWith('.html') && e.name !== 'fo-verify.html') out.push(p);
+    else if (e.name.endsWith('.html') && e.name !== 'fo-verify.html' && e.name !== 'yandex_3a60c13f0b62b4c1.html') out.push(p);
   });
   return out;
 }
@@ -443,14 +443,26 @@ files.forEach(function (file) {
 
   if (rel === 'intel.html') {
     cat.intelArticles.forEach(function (it) {
-      const found = nodes.some(function (n) {
+      const found = nodes.find(function (n) {
         return n['@type'] === 'NewsArticle' &&
           n.headline === it.headline &&
           n.datePublished === it.datePublished &&
           ((n.author && (n.author.name || n.author)) || (n.publisher && n.publisher.name));
       });
       if (!found) fail('intel.html: missing NewsArticle for ' + it.id);
+      else {
+        if (!found.image) fail('intel.html: NewsArticle missing image for ' + it.id);
+        const key = String(it.sourceUrl || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '').split('?')[0].toLowerCase();
+        const canonical = (key && cat.intelPageByUrl && cat.intelPageByUrl[key]) || '';
+        if (canonical && found.url !== canonical) fail('intel.html: NewsArticle missing canonical url for ' + it.id);
+      }
     });
+  }
+
+  if (/^intel\/\d{4}\/\d{2}\/[^/]+\/index\.html$/.test(rel)) {
+    const article = nodes.find(function (n) { return n['@type'] === 'NewsArticle'; });
+    if (!article) fail(rel + ': missing NewsArticle');
+    else if (!article.image) fail(rel + ': NewsArticle missing image');
   }
 
   if (/^manufacturers\/[^/]+\/index\.html$/.test(rel) && cat.companies[rel.split('/')[1]]) {
