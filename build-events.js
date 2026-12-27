@@ -23,6 +23,10 @@ const paidListings = require('./lib/paid-listings');
 const schema = require('./lib/seo-schema');
 const eventSeo = require('./lib/event-seo');
 const eventAeo = require('./lib/event-aeo');
+const eventJsonld = require('./lib/event-jsonld');
+const eventChips = require('./lib/event-chips');
+const eventDerived = require('./lib/event-derived');
+const eventAlerts = require('./lib/event-alerts');
 const stepLocale = require('./lib/step-locale');
 const { applyEventVisitorSpotlight } = require('./lib/event-visitor-spotlight');
 const enlit = require('./lib/event-enlit-registration');
@@ -153,11 +157,18 @@ function directorySection(ev) {
   const source = httpHref(block.source_url);
   let heading = block.section;
   if (ev.id === 'ep-shanghai-2026' && isPast(ev) && heading === 'Exhibiting at EP Shanghai 2026') heading = 'Exhibited at EP Shanghai 2026';
-  return '<h2' + (ev.id === 'ep-shanghai-2026' ? ' id="ep-shanghai-exhibitors"' : '') + '>' + esc(heading) + '</h2><ul>' + items + '</ul>' +
-    (source ? '<p><a href="' + esc(source) + '" rel="noopener">Source: event organiser</a></p>' : '');
+  return '<div class="ev-exhibitors"><h2' + (ev.id === 'ep-shanghai-2026' ? ' id="ep-shanghai-exhibitors"' : '') + '>' + esc(heading) + '</h2><ul>' + items + '</ul>' +
+    (source ? '<p><a href="' + esc(source) + '" rel="noopener">Source: event organiser</a></p>' : '') + '</div>';
 }
 function exhibitorHtml(ev) {
-  if (!ev.key_exhibitors || !ev.key_exhibitors.length) return '<p>' + esc(nullText()) + '</p>';
+  if (!ev.key_exhibitors || !ev.key_exhibitors.length) {
+    /* The directory section above may already list this edition's
+     * exhibitors with booths; point at it instead of claiming the list is
+     * unpublished. */
+    const listed = eventDerived.directoryEntriesFor(EVENT_DIRECTORY, ev.id);
+    if (listed.length) return '<p>' + listed.length + ' exhibiting companies are listed in the exhibitor section above.</p>';
+    return '<p>' + esc(nullText()) + '</p>';
+  }
   return '<ul>' + ev.key_exhibitors.map((x) => {
     const label = esc(x.name);
     const link = x.entity_slug ? '<a href="../../manufacturers/' + esc(x.entity_slug) + '/">' + label + '</a>' : label;
@@ -211,8 +222,8 @@ function speakersSection(ev) {
       '</td><td>' + esc(s.talk || '—') + source + '</td></tr>';
   }).join('');
   return heading + lead +
-    '<table><thead><tr><th>Speaker</th><th>Role</th><th>Company</th><th>Session / topic</th></tr></thead>' +
-    '<tbody>' + items + '</tbody></table>' +
+    '<div class="ev-tablewrap"><table class="ev-table"><thead><tr><th>Speaker</th><th>Role</th><th>Company</th><th>Session / topic</th></tr></thead>' +
+    '<tbody>' + items + '</tbody></table></div>' +
     (ev.speakers_note ? '<p>' + esc(ev.speakers_note) + '</p>' : '');
 }
 const SPEAKER_GUIDES = [
@@ -435,22 +446,84 @@ function postShowHtml(ev) {
 }
 function statsHtml(ev) {
   const s = ev.stats || {};
-  const rows = ['exhibitors', 'visitors', 'area_sqm', 'countries', 'speakers'].map((k) => {
+  /* Self-consistency: when a stats cell is empty but the page itself lists
+   * exhibitors (directory section / key exhibitors) or speakers, show that
+   * listed count labelled as such instead of "Not yet published". Recorded
+   * stats always win; visitors/area/countries are never derived. */
+  const derived = eventDerived.derivedCounts(ev, eventDerived.directoryEntriesFor(EVENT_DIRECTORY, ev.id));
+  /* UI pack (2026-12-26): valued cells render as stat tiles (big number +
+   * label); cells with no value are named once in a muted line instead of
+   * five identical "not yet published" rows. Same values, same labels'
+   * provenance — presentation only. When nothing is valued, the original
+   * per-key list is kept verbatim. */
+  const labels = { exhibitors: 'Exhibitors', visitors: 'Visitors', area_sqm: 'Exhibition area (m\u00b2)', countries: 'Countries', speakers: 'Speakers' };
+  const tiles = [];
+  const missing = [];
+  ['exhibitors', 'visitors', 'area_sqm', 'countries', 'speakers'].forEach((k) => {
     const cell = s[k];
-    const val = cell && cell.value != null ? esc(cell.value) + (cell.as_of_edition ? ' <span style="color:var(--muted)">(edition ' + esc(cell.as_of_edition) + ')</span>' : '') : esc(nullText());
-    return '<li>' + esc(k) + ': ' + val + '</li>';
-  }).join('');
-  return '<ul>' + rows + '</ul>';
+    if (cell && cell.value != null) {
+      tiles.push('<li class="ev-stat"><span class="ev-stat-num">' + esc(cell.value) + '</span>' +
+        '<span class="ev-stat-label">' + labels[k] +
+        (cell.as_of_edition ? ' <span class="ev-stat-note">(edition ' + esc(cell.as_of_edition) + ')</span>' : '') + '</span></li>');
+    } else if (derived[k] != null) {
+      tiles.push('<li class="ev-stat"><span class="ev-stat-num">' + esc(derived[k]) + '</span>' +
+        '<span class="ev-stat-label">' + labels[k] + ' <span class="ev-stat-note">(listed on this page)</span></span></li>');
+    } else {
+      missing.push(labels[k]);
+    }
+  });
+  if (!tiles.length) {
+    return '<ul>' + ['exhibitors', 'visitors', 'area_sqm', 'countries', 'speakers'].map((k) => {
+      return '<li>' + esc(k) + ': ' + esc(nullText()) + '</li>';
+    }).join('') + '</ul>';
+  }
+  return '<ul class="ev-stats">' + tiles.join('') + '</ul>' +
+    (missing.length ? '<p class="ev-stats-missing">' + esc(missing.join(', ')) + ': ' + esc(nullText()) + '</p>' : '');
 }
 
-function ldScript(pageUrl, crumbs, input) {
+/* UI pack (2026-12-26): hero summary panel for edition pages. Every value
+ * shown here is a field the page already rendered further down (dates,
+ * venue/city/country, organiser, hours/format, official site, calendar
+ * file) — the hero replaces those scattered lines, it does not add data.
+ * The develop pack's chips move inside it; the status badge sits in its
+ * top row. */
+function heroHtml(ev, slug, seriesName, badge, pastEd) {
+  const when = (ev.start || ev.s) ? eventAeo.longRange(ev.start || ev.s, ev.end || ev.e) : dateLine(ev);
+  const placeBits = [ev.venue, ev.city, ev.country].filter(Boolean);
+  const place = placeBits.length ? placeBits.join(' \u00b7 ') : nullText();
+  const actions = [];
+  if (ev.official_url) {
+    actions.push('<a class="btn btn-amber" href="' + esc(ev.official_url) + '" rel="noopener">Official site \u2192</a>');
+  }
+  if (allowsCalendar(ev) && ev.end >= TODAY) {
+    actions.push('<a class="btn btn-outline ev-hero-btn" href="../../events/ics/' + esc(ev.id) + '.ics" download="' + esc(ev.id) + '.ics">\u{1F4C5} Add to calendar</a>');
+  }
+  actions.push('<a class="btn btn-outline ev-hero-btn" href="../' + esc(slug) + '/">All ' + esc(seriesName) + ' editions</a>');
+  const meta = [];
+  if (ev.organiser) meta.push('<span><b>Organiser</b> ' + esc(ev.organiser) + '</span>');
+  const hours = hoursHtml(ev);
+  if (hours) meta.push(hours);
+  const attendance = attendanceHtml(ev);
+  if (attendance) meta.push(attendance);
+  return '<section class="ev-hero' + (pastEd ? ' ev-hero-past' : '') + '" aria-label="Event summary">' +
+    '<div class="ev-hero-top">' + (badge || '') + eventChips.chipsHtml(ev, TODAY) + '</div>' +
+    '<p class="ev-hero-dates">' + esc(when) + '</p>' +
+    '<p class="ev-hero-place">\u{1F4CD} ' + esc(place) + '</p>' +
+    (meta.length ? '<div class="ev-hero-meta">' + meta.join('') + '</div>' : '') +
+    '<div class="ev-hero-actions">' + actions.join('') + '</div></section>';
+}
+
+function ldScript(pageUrl, crumbs, input, extraNodes) {
   /* An edition with no firm date or place is a WebPage, not an Event. The SEO
      pass writes that WebPage into its own graph, so it is left out here to
-     avoid a second copy on the page. */
+     avoid a second copy on the page. extraNodes (2026-12-26 AEO pack): the
+     series hub passes its editions ItemList so the hub graph names every
+     edition; edition pages pass nothing. */
   const node = schema.eventNode(pageUrl, input);
   const graph = schema.graph([
     schema.breadcrumbNode(pageUrl, crumbs)
-  ].concat(node && node['@type'] !== 'WebPage' ? [node] : []));
+  ].concat(node && node['@type'] !== 'WebPage' ? [node] : [])
+    .concat((extraNodes || []).filter(Boolean)));
   return '<script type="application/ld+json">' + JSON.stringify(graph) + '</script>';
 }
 
@@ -484,7 +557,7 @@ function shell(title, desc, canonical, body, ld, eventId, flags) {
     '<meta property="og:title" content="' + esc(title) + '"><meta property="og:url" content="' + canonical + '">' +
     (flags.ogDescription ? '<meta property="og:description" content="' + esc(flags.ogDescription) + '">' : '') +
     '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="' + robots + '">' +
-    '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="stylesheet" href="../../tp-nav.css?v=' + CSSV + '">' +
+    '<link rel="stylesheet" href="../../style.css?v=' + CSSV + '"><link rel="stylesheet" href="../../tp-nav.css?v=' + CSSV + '"><link rel="stylesheet" href="../../events-ui.css?v=1">' +
     '<link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg">' +
     '<style>.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 90px}.c-wrap h1{font-size:1.8rem;color:var(--ink)}.c-wrap .lead{color:var(--muted)}.c-wrap h2{font-size:1.2rem;margin-top:22px}.c-wrap p{overflow-wrap:anywhere}.evmeta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.92rem}.event-visit{margin:16px 0 20px;padding:16px 18px;border-inline-start:3px solid var(--accent);scroll-margin-top:6rem}.c-wrap .event-visit h2{margin:0 0 8px}.event-visit p{margin:0 0 12px}.event-visit-actions{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}.event-visit-actions a,.event-visit summary{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;line-height:1.3}.event-visit summary{display:list-item;padding-top:13px;cursor:pointer;color:var(--accent);font-weight:700}.event-visit [hidden]{display:none}.event-visit a:focus-visible,.event-visit summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#ep-shanghai-exhibitors{scroll-margin-top:6rem}@media(max-width:500px){.event-visit-actions{align-items:stretch;flex-direction:column}.event-visit-actions a{justify-content:center;text-align:center}}</style>' +
     (ld || '') +
@@ -527,7 +600,12 @@ Object.keys(groups).forEach((slug) => {
   const hubTrip = nxt && nxt.id !== slug ? hubTravelBlock(nxt) : '';
   const body = '<nav style="font-size:.8rem;color:var(--muted)"><a href="../../">Home</a> › <a href="../../events.html">Events</a> › ' + esc(seriesName) + '</nav>' +
     '<h1>' + esc(h1) + '</h1>' +
-    eventAeo.seriesBlock(seriesName, list, TODAY, nxt ? marketFor(nxt) : {}) +
+    /* UI pack: tag the upcoming-editions table so CSS can emphasise its
+     * first row (the next edition). No-op when a series has no upcoming
+     * table — the replace simply does not match. */
+    '<div class="ev-series">' + eventAeo.seriesBlock(seriesName, list, TODAY, nxt ? marketFor(nxt) : {})
+      .replace('<h3>Upcoming and scheduled editions</h3><div style="overflow-x:auto"><table>',
+        '<h3>Upcoming and scheduled editions</h3><div style="overflow-x:auto"><table class="ev-editions-next">') + '</div>' +
     hubTrip +
     featured +
     '<p id="series-cta" data-hub-asof="' + esc(TODAY) + '"><b>' + esc(cta) + '</b></p>';
@@ -541,7 +619,7 @@ Object.keys(groups).forEach((slug) => {
     blurb,
     hubUrl,
     body,
-    ldScript(hubUrl, hubCrumbs, hubEvent),
+    ldScript(hubUrl, hubCrumbs, hubEvent, [eventJsonld.seriesEditionsList(hubUrl, list)]),
     slug,
     { role: 'hub', online: onlineSeries }
   ));
@@ -557,42 +635,49 @@ Object.keys(groups).forEach((slug) => {
       : '';
     const edUrl = 'https://transformerpath.com/events/' + ev.id + '/';
     const stepGuide = ev.id === stepLocale.ID && !eventSeo.shouldNoindexEdition(ev, TODAY);
+    /* UI pack (2026-12-26): the alerts form and the Other-years list move
+     * into a sticky rail; the old .evmeta run-on line, the standalone
+     * Official-site / Add-to-calendar paragraphs and the badge+chips line
+     * are replaced by the hero panel above the layout. Section order in
+     * the main column: summary table → about → stats → exhibitors →
+     * speakers → deadlines → programme → related. No content is added or
+     * dropped — blocks are repositioned only. */
+    const alertsHtml = pastEd ? '' : eventAlerts.alertsFormHtml({ region: ev.region || '', eventId: ev.id, heading: 'Event alerts \u2014 ' + (ev.region || 'all regions') });
+    const railHtml = '<aside class="ev-rail">' +
+      (alertsHtml ? '<div class="ev-rail-block">' + alertsHtml + '</div>' : '') +
+      (siblingHtml ? '<div class="ev-rail-block ev-rail-years">' + siblingHtml + '</div>' : '') +
+      '</aside>';
     const edBody = '<nav style="font-size:.8rem"><a href="../../">Home</a> › <a href="../../events.html">Events</a> › <a href="../' + esc(slug) + '/">' + esc(seriesName) + '</a> › ' + esc(ev.name) + '</nav>' +
       '<h1>' + esc(ev.name) + '</h1>' + (stepGuide ? stepLocale.handoffLink('en') : '') +
-      '<p>' + (badge || '') + '</p>' +
+      heroHtml(ev, slug, seriesName, badge, pastEd) +
+      '<div class="ev-layout"><div class="ev-main">' +
       '<h2>' + esc(eventAeo.editionHeading(ev, TODAY)) + '</h2>' +
       eventAeo.editionLead(ev, TODAY) +
-      eventAeo.confirmedVsPending(ev, TODAY) +
+      eventAeo.confirmedVsPending(ev, TODAY, { directoryEntries: eventDerived.directoryEntriesFor(EVENT_DIRECTORY, ev.id) }) +
       (ev.id === 'step-power-transformers-2027' ? require('./lib/event-step-promo').editionPromo(TODAY) : '') +
       deadlineCallout(ev) + visitorCtaHtml(ev) + epFloor.editionBlock(ev.id) + enlit.registration(ev, TODAY, 'edition') +
       '<p>This page is the ' + esc(ev.name) + ' edition. <a href="../' + esc(slug) + '/">All ' + esc(seriesName) + ' editions</a> are listed on the series hub.</p>' +
-      '<div class="evmeta"><span><b>Venue</b> ' + esc(ev.venue || nullText()) + '</span>' +
-      '<span><b>City</b> ' + esc(ev.city || nullText()) + '</span>' +
-      '<span><b>Organiser</b> ' + esc(ev.organiser || nullText()) + '</span>' +
-      hoursHtml(ev) + attendanceHtml(ev) + '</div>' +
-      (ev.official_url ? '<p><a href="' + esc(ev.official_url) + '">Official site</a></p>' : '<p>Official site: ' + esc(nullText()) + '</p>') +
-      (allowsCalendar(ev) && ev.end >= TODAY ? '<p><a href="../../events/ics/' + esc(ev.id) + '.ics" download="' + esc(ev.id) + '.ics">Add to calendar</a></p>' : '') +
-      travelBlock(ev) + visitorGuideBlock(ev) +
       '<p>' + esc(ev.description || '') + '</p>' +
       notesHtml(ev) +
       (ev.id === 'oman-sustainability-week-2027' && httpHref(ev.registration && ev.registration.url)
         ? '<p><a href="' + esc(httpHref(ev.registration.url)) + '">Registration page</a></p>'
         : '') +
       (ev.relevance_reason ? '<p>' + esc(ev.relevance_reason) + '</p>' : '') +
-      sectionHtml(ev, 'Deadlines', deadlineHtml(ev), !(ev.deadlines && ev.deadlines.length)) +
-      sectionHtml(ev, 'Programme', programmeHtml(ev), !(ev.programme && ev.programme.length)) +
-      speakersSection(ev) +
-      postShowHtml(ev) +
+      travelBlock(ev) + visitorGuideBlock(ev) +
+      (ev.stats == null ? '' : '<h2>Stats</h2>' + statsHtml(ev)) +
       directorySection(ev) +
       sectionHtml(ev, 'Key exhibitors', exhibitorHtml(ev), !(ev.key_exhibitors && ev.key_exhibitors.length)) +
-      (ev.stats == null ? '' : '<h2>Stats</h2>' + statsHtml(ev)) +
+      speakersSection(ev) +
+      sectionHtml(ev, 'Deadlines', deadlineHtml(ev), !(ev.deadlines && ev.deadlines.length)) +
+      sectionHtml(ev, 'Programme', programmeHtml(ev), !(ev.programme && ev.programme.length)) +
+      postShowHtml(ev) +
       (!ev.post_show && (ev.intel_links || []).length ? '<h2>Post-event summary</h2><ul>' + ev.intel_links.map((id) => '<li><a href="../' + esc(id) + '/summary/">' + esc(id) + '</a></li>').join('') + '</ul>' : '') +
       relatedHtml(ev) +
       eventAeo.relatedBlock(ev, Object.assign({}, marketFor(ev),
         { seriesSlug: slug, seriesName: seriesName, online: schema.isOnlineEvent(ev),
           today: TODAY, nextEdition: eventAeo.nextConfirmedEdition(list, TODAY, ev.id) })) +
-      siblingHtml +
-      (pastEd ? '' : '<p id="series-cta"><b>Meet the industry at ' + esc(ev.name) + '</b></p>');
+      (pastEd ? '' : '<p id="series-cta"><b>Meet the industry at ' + esc(ev.name) + '</b></p>') +
+      '</div>' + railHtml + '</div>';
     const edCrumbs = [
       { name: 'Home', item: 'https://transformerpath.com/' },
       { name: 'Events', item: 'https://transformerpath.com/events.html' },

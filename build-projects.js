@@ -15,6 +15,30 @@ const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|dat
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function cutTitleWord(s, max) {
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const sp = s.lastIndexOf(' ', max);
+  return (sp > 0 ? s.slice(0, sp) : s.slice(0, max)).replace(/[\s,;:—–(-]+$/g, '').trim();
+}
+/* Length as written into the HTML file: esc() expands & < > so a title
+ * that measures 60 in JS can measure 64 in the file. The census counts
+ * file text, so every title budget below is an escaped-length budget. */
+function escTitleLen(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').length;
+}
+/* Title budget is 60 chars (census V4 counts >60 as a defect): drop template
+ * boilerplate first; cut the entity name only at a word edge, only when the
+ * bare name plus brand still exceeds the budget. Full name stays in H1. */
+function fitProjectTitle(name) {
+  const brand = ' | TransformerPath';
+  const full = String(name || '') + ' — Transformer Project' + brand;
+  if (escTitleLen(full) <= 60) return full;
+  const branded = String(name || '') + brand;
+  if (escTitleLen(branded) <= 60) return branded;
+  return cutTitleWord(name, 60 - brand.length) + brand;
+}
+
 function slugify(s) { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/&/g, 'and').replace(/['’´]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
 const ci = (s) => (s || '').toLowerCase();
 
@@ -117,7 +141,7 @@ function page(p) {
   const srcLinks = srcList.map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="color:var(--accent)">source</a>').join(' · ') || 'No source URL on file';
 
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
-    '<title>' + esc(p.project) + ' — Transformer Project | TransformerPath</title>' +
+    '<title>' + esc(fitProjectTitle(p.project)) + '</title>' +
     '<meta name="description" content="' + esc(p.project) + ' (' + esc(p.country) + ') — ' + esc(withArticle(statusLabel(p), false)) + ' transformer-relevant grid/substation project. Voltage ' + esc(vol) + ', ' + esc(grade.toLowerCase()) + ' transformer requirement. Source-tracked by TransformerPath.">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath">' +

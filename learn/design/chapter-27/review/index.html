@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-chapter-locked="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch 27 part 4: Acceptance review | TransformerPath</title>
+<meta name="description" content="Audit the acceptance dossier for coverage, basis and provenance; separate failed tests from failed comparisons; keep undispositioned as its own verdict.">
+<link rel="canonical" href="https://transformerpath.com/learn/design/chapter-27/review/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TransformerPath">
+<meta property="og:title" content="Ch 27 part 4: Acceptance review">
+<meta property="og:description" content="Audit the acceptance dossier for coverage, basis and provenance; separate failed tests from failed comparisons; keep undispositioned as its own verdict.">
+<meta property="og:url" content="https://transformerpath.com/learn/design/chapter-27/review/">
+<meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/style.css?v=14">
+<link rel="stylesheet" href="/tp-nav.css?v=14">
+<link rel="stylesheet" href="/tp-feedback.css?v=14">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1b2e">
+<style>
+.guide-wrap{max-width:820px;margin:0 auto;padding:8px 20px 72px}
+.guide-wrap h2{font-size:1.2rem;margin:28px 0 8px;color:var(--ink)}
+.guide-wrap p,.guide-wrap li{line-height:1.6}
+.guide-wrap ul,.guide-wrap ol{margin:8px 0 16px;padding-left:1.2rem}
+.guide-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.guide-note{background:rgba(245,166,35,.12);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:16px 0}
+.guide-sources{font-size:.92rem}
+.guide-sources li{margin:0 0 10px}
+</style>
+<script src="/consent.js" defer></script>
+<style>
+html[data-chapter-locked="1"]{overflow:hidden}
+html[data-chapter-locked="1"] #tp-chapter-gate{display:flex !important}
+html[data-chapter-locked="1"] body > *:not(#tp-chapter-gate){display:none !important}
+#tp-chapter-gate{display:none;position:fixed;inset:0;z-index:99999;background:#0d1b2e;color:#fff;
+align-items:flex-start;justify-content:center;padding:24px 16px;text-align:center;overflow:auto;
+font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+#tp-chapter-gate .gate-card{max-width:34rem;width:100%;margin:auto}
+#tp-chapter-gate a.gate-buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;
+max-width:100%}
+#tp-chapter-gate p{line-height:1.5}
+#tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+#tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;
+max-width:100%}
+.chapter-move{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.chapter-move a{flex:1 1 16rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+text-align:center;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:800}
+.chapter-move a.btn-amber{background:#f5a623;color:#0d1b2e}
+.chapter-move a.btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--border)}
+</style>
+<script>
+(function(){function paid(){try{var record=JSON.parse(localStorage.getItem("tp-course-access")||"null");
+if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
+return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
+if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ch 27 part 4: Acceptance review", "isAccessibleForFree": false, "isPartOf": {"@type": "Course", "name": "TransformerPath — Transformer Design Curriculum", "url": "https://transformerpath.com/book/"}}</script>
+</head>
+<body>
+<div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
+<div class="gate-card">
+<p style="font-size:1.4rem;margin:0 0 8px">Learning plan lesson</p>
+<p id="tp-chapter-gate-title" style="font-size:1.35rem;font-weight:800;line-height:1.3;margin:0 0 12px">Chapter 27 is part of the Learning plan</p>
+<div class="gate-back">
+<p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p>
+<p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p>
+<p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p>
+</div>
+<p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–27 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>
+<p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
+<p><a href="/learn.html#design-chapter-27" style="color:#f5a623">Back to the chapter card</a></p>
+</div></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <div class="container nav">
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav class="tpnav" id="mainNav" aria-label="Primary">
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/manufacturers.html">Manufacturers</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
+          <a href="/components.html">Components &amp; Materials</a>
+          <a href="/laboratories.html">Testing Labs</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
+          <a href="/lead-times/">Lead times</a>
+          <a href="/bottlenecks/">Bottlenecks</a>
+          <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
+        </div>
+      </div>
+      <span class="tpnav-utils">
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
+        <span class="tp-auth" data-tp-auth hidden></span>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
+        <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
+      </span>
+    </nav>
+  </div>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    // Night mode is the default; light is opt-in via the toggle.
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+
+    if (savedTheme === 'dark') html.setAttribute('data-theme', 'dark');
+    updateThemeIcon();
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateThemeIcon();
+    });
+
+    function updateThemeIcon() {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    }
+  </script>
+  <script src="/google-auth-config.js" defer></script>
+  <script src="/tp-auth.js?v=1" defer></script>
+  <script src="/tp-nav.js?v=7" defer></script>
+  <script src="/tp-pwa.js?v=7" defer></script>
+  <script src="/directory-nav.js?v=1" defer></script>
+</header>
+<section class="hero" style="padding:48px 0 28px"><div class="container"><p style="margin:0 0 8px"><a href="/learn.html#design-curriculum" style="color:var(--accent);font-weight:700">Design curriculum</a></p><p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#8a6a12;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Learning plan</span></p><h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">Chapter 27, part 4 — Acceptance review</h1><p>Chapter 27. The review audits the dossier: coverage, basis, provenance.</p></div></section>
+<main id="main" class="guide-wrap" tabindex="-1" data-design-chapter="27"><p class="guide-note"><strong>Learning plan lesson.</strong> Chapter 1 is free. This chapter opens when Learning access is already on this browser. It does not offer a class or a call. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p><nav aria-label="Parts of chapter 27" style="margin:0 0 18px"><p style="margin:0 0 6px;font-weight:800">Parts of this chapter</p><ol><li><a href="/learn/design/chapter-27/">Part 1. Delivery to energisation</a></li><li><a href="/learn/design/chapter-27/decisions/">Part 2. Commissioning decisions</a></li><li><a href="/learn/design/chapter-27/practice/">Part 3. Site-test arithmetic</a></li><li><a href="/learn/design/chapter-27/review/" aria-current="page">Part 4. Acceptance review</a></li></ol></nav>
+<h2>What you will learn</h2>
+<ul>
+<li>Audit an acceptance dossier line by line against the FAT record it claims to re-verify.</li>
+<li>Distinguish a failed test from a failed comparison, and send each back by a different route.</li>
+<li>Confirm that no acceptance limit entered the dossier without an edition, a contract clause or a record behind it.</li>
+</ul>
+<h2>Derivation</h2>
+<p>The review is the last hold point, and it audits the dossier rather than the transformer. Its first question is completeness of coverage: every FAT line that transport, erection or reconnection could have changed should appear in the site record either as a re-verified value or as a reasoned exclusion. Ratio and vector group, winding resistance, insulation condition, the arrival oil result — if a line is absent, the review asks why before it asks how well the present lines were done. Its second question is basis. Each site value must carry the conditions that make it comparable: tapping, connection, temperature, reference temperature, instrument and date. A value without its basis cannot be reviewed, only believed, and the dossier is not a document for believing.</p>
+<p>Its third question is provenance of limits. Somewhere in most real dossiers a number has hardened into a pass mark that no edition and no contract clause issued: a remembered percentage, a rule of thumb carried from a previous employer, a value copied from a different unit's procedure. The review hunts those numbers specifically. A deviation computed in Part 3 is evidence; the line that declares it acceptable must cite where acceptability comes from — the named edition, the contract, or a disposition signed by the role the programme authorises. Where the citation does not exist, the review does not invent one and does not fail the unit either. It returns the line as undispositioned, which is a different verdict from failed, and the distinction matters commercially as much as technically: a failed unit goes back to the maker, an undispositioned line goes back to the engineer.</p>
+<p>Failed tests and failed comparisons leave by different doors. A failed comparison — wrong tapping, mixed temperature bases, a percentage without a reference — is corrected on paper, from the recorded raw values, without touching the transformer. A failed test — a phase resistance standing away from its sisters on a like-for-like basis, an arrival oil result dispositioned as moisture taken on in transit — goes back to the unit, to investigation and remedy, and the retest after remedy re-enters the dossier as a new line beside the old one, never as a replacement of it. The dossier keeps its history. An acceptance record that shows only final passing values has deleted exactly the evidence that the acceptance was real.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="The review audits coverage, basis and provenance" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="20" y="36" fill="#e8edf4" font-size="15">Coverage: every changeable FAT line</text><text x="20" y="70" fill="#f5a623" font-size="15">Basis: tapping, temperature, connection</text><text x="20" y="104" fill="#9fb0c4" font-size="15">Provenance: every limit cites its source</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">Three questions, in that order. A dossier that fails the third has not failed the unit.</figcaption></figure>
+<h2>Design trade-off</h2>
+<p>A strict review delays the acceptance certificate and can hold an energised, performing unit in contractual limbo over paperwork. A lenient one issues the certificate and leaves the owner holding a dossier that will not support the first warranty argument or the first fault investigation. The trade-off is resolved by separating the verdicts: energisation, acceptance and dossier closure are three different signatures, and the programme may allow the first on hold-point evidence while the third is still being completed — provided the open lines are listed, owned and dated. What the review never trades is provenance: a limit without a source does not become acceptable because the unit is already running.</p>
+<h2>The decision</h2>
+<p>Close the chapter's programme with the review verdicts kept distinct — pass, fail, undispositioned — and with failed comparisons corrected on paper while failed tests return to the unit. Retests sit beside original results. The acceptance dossier is signed only when coverage, basis and provenance have each been answered, and the first DGA baseline from Part 1 is filed in it with its load and temperature, ready to be the first page of the in-service record that Chapter 20 continues.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Reviewing only the lines that are present, and never asking which FAT lines are missing.</li>
+<li>Accepting a pass mark whose source nobody in the room can cite.</li>
+<li>Overwriting an original failed result with its retest.</li>
+<li>Treating an undispositioned line as a failed unit — or as a passed one.</li>
+</ul>
+<h2>Reviewer's checklist</h2>
+<ul>
+<li>Every transport-changeable FAT line re-verified or reasoned out, in writing.</li>
+<li>Every site value carries tapping, connection and temperature basis.</li>
+<li>Every acceptance judgement cites an edition, a contract clause or an authorised disposition.</li>
+<li>Originals and retests both present; the DGA baseline filed with its conditions.</li>
+</ul>
+
+<h2>Worked example: one line, three verdicts available</h2>
+<p class="guide-note">This is a teaching example. Every input is a given teaching value stated in the example, not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a pass value depends on the edition, the contract or the manufacturer, the lesson says so.</p>
+<p>Given, as teaching inputs: a dossier line reads "ratio deviation −0.44% — acceptable", computed as in Part 3 from a site 27.38 against a FAT 27.50 at the same tapping. The review separates the line into its parts. The arithmetic is checkable and correct: (27.38 − 27.50) / 27.50 = −0.44%. The basis is stated: same tapping, FAT reference. The word "acceptable", however, cites nothing — no edition, no contract clause, no signed disposition. Verdict: the measurement passes review; the judgement is undispositioned and returns to the engineer for its citation. The unit is neither failed nor accepted on this line, and the correction costs a reference, not a retest.</p>
+<h2>Worked example: the retest that sits beside the original</h2>
+<p class="guide-note">This is a teaching example. Every input is a given teaching value stated in the example, not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a pass value depends on the edition, the contract or the manufacturer, the lesson says so.</p>
+<p>Given, as teaching inputs: at measured temperature, one phase resistance stands away from its sisters; investigation finds a disturbed connection disturbed in erection; the connection is remade and the phase re-measured in line with the others. The dossier keeps both lines — the original reading with its finding, and the retest with its remedy — because together they are the evidence that transport and erection were actually interrogated. A dossier showing only the retest would read identically to one in which nothing was ever found, and the review marks that absence as a defect of the record, not of the unit.</p>
+<h2>Key formulas</h2>
+<ul>
+<li>Deviation % = (measured − reference) / reference × 100, as computed in Part 3: −0.44% on the stated teaching inputs.</li>
+<li>No formula in this part converts a deviation into a verdict; verdicts cite sources, not arithmetic.</li>
+</ul>
+<h2>Part summary</h2>
+<ul>
+<li>The review audits coverage, basis and provenance — in that order.</li>
+<li>Failed comparisons are corrected on paper; failed tests return to the unit.</li>
+<li>Undispositioned is a verdict of its own, and it is the honest one for a limit without a source.</li>
+</ul>
+<h2>Quick quiz: check your understanding</h2><p>Try each question before opening the answer. No sign-in or score is required.</p><ol id="design-part-quiz"><li><p>A dossier contains every site test the crew ran, neatly based and signed. What does the review ask before any of that?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>Coverage: which FAT lines that transport, erection or reconnection could have changed are missing — each absent line needs a re-verified value or a reasoned, written exclusion.</p></details></li><li><p>A line's arithmetic and basis are correct, but its 'acceptable' cites no edition, clause or disposition. What is the verdict?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>Undispositioned. The measurement stands; the judgement returns to the engineer for its citation. The unit is neither failed nor accepted on that line.</p></details></li><li><p>How do a failed comparison and a failed test leave the review differently?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>A failed comparison is corrected on paper from the recorded raw values. A failed test returns to the unit for investigation and remedy, and its retest enters beside the original result.</p></details></li><li><p>Why must a retest sit beside the original instead of replacing it?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>Because together they prove the acceptance actually interrogated the unit. A dossier of only passing values is indistinguishable from one where nothing was ever found.</p></details></li></ol>
+<p class="chapter-move">
+<a class="btn-ghost" data-tp-prev-lesson="ch-27-practice" href="/learn/design/chapter-27/practice/">Previous lesson: Site-test arithmetic</a>
+<a class="btn-amber" href="/learn.html#design-curriculum">Next: back to the design curriculum</a>
+</p><h2>Continue</h2><ul><li><a href="/learn.html#design-curriculum">Design curriculum</a></li><li><a href="/pricing.html">Plans</a></li></ul></main>
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a href="/index.html" class="logo" style="font-size:1.2rem;display:inline-flex;align-items:center;gap:8px"><svg class="logo-mark" width="26" height="26" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+        <p style="margin-top:12px">Independent transformer industry intelligence, engineering knowledge and data. Built for utilities, transformer manufacturers, component suppliers, EPCs, consultants and engineers.</p>
+      </div>
+      <div><p class="footer-col-label">INTELLIGENCE</p><a href="/intel.html">Daily Intel</a><a href="/archive.html">Intel Archive</a><a href="/projects.html">Projects</a><a href="/tenders.html">Tenders</a><a href="/markets.html">Markets</a><a href="/grids.html">Grids</a><a href="/map.html">Industry Map</a><a href="/events.html">Events</a></div>
+      <div><p class="footer-col-label">DIRECTORY</p><a href="/manufacturers.html">Manufacturers</a><a href="/directory.html">Directory Index</a><a href="/components.html">Components &amp; Materials</a><a href="/machinery.html">Machinery</a><a href="/laboratories.html">Testing Labs</a><a href="/services.html">Service &amp; Repair</a><a href="/logistics.html">Logistics</a><a href="/buyers.html">Buyers &amp; Utilities</a><a href="/rfq.html">RFQ Board</a></div>
+      <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
+      <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
+      <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">CONTACT</p>
+        <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
+        <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>
+        <a class="tp-li-btn tp-li-follow" data-linkedin-follow href="https://www.linkedin.com/company/transformerpath" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg>Follow us on LinkedIn</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 TransformerPath. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/tp-learn.js" defer></script>
+</body>
+</html>

@@ -13,9 +13,9 @@
  *   - RFQ + "claim your profile" conversion loop
  *
  * Indexability (lib/listing-richness.js):
- *   index,follow — public website, and multiple sourced fields (intel score
- *   60+, a sourced tier dossier, or a city plus three product-type codes).
- *   noindex,follow — no website, or a thin listing. The page is still written.
+ *   index,follow — every census manufacturer profile (FIX-ALL 2026-12-26:
+ *   the old no-website / thin-listing noindex hid 136 profiles).
+ *   noindex,follow — alias redirect stubs only (redirects, not pages).
  * Run: node build-company-pages.js  (part of the Netlify build command, BEFORE build-seo).
  */
 'use strict';
@@ -523,9 +523,32 @@ function metaDescription(r, leadText) {
 }
 /* Place-qualified title: same-name companies in different cities/countries
  * no longer share an identical <title>. */
+function cutTitleWord(s, max) {
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const sp = s.lastIndexOf(' ', max);
+  return (sp > 0 ? s.slice(0, sp) : s.slice(0, max)).replace(/[\s,;:—–(-]+$/g, '').trim();
+}
+/* Length as written into the HTML file: esc() expands & < > so a title
+ * that measures 60 in JS can measure 64 in the file. The census counts
+ * file text, so every title budget below is an escaped-length budget. */
+function escTitleLen(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').length;
+}
+/* Title budget is 60 chars (census V4 counts >60 as a defect): drop template
+ * boilerplate first; the company name is cut only at a word edge, only when
+ * the bare name plus brand still exceeds the budget. Full name stays in H1. */
 function profileTitle(r) {
   const where = [statedPlace(r.city), statedPlace(r.country)].filter(Boolean).join(', ');
-  return r.name + (where ? ' (' + where + ')' : '') + ' — Transformer Manufacturer Profile | TransformerPath';
+  const brand = ' | TransformerPath';
+  const candidates = [
+    r.name + (where ? ' (' + where + ')' : '') + ' — Transformer Manufacturer Profile' + brand,
+    r.name + (where ? ' (' + where + ')' : '') + ' — Transformer Manufacturer' + brand,
+    r.name + brand,
+    cutTitleWord(r.name, 60 - brand.length) + brand
+  ];
+  for (let i = 0; i < candidates.length; i++) if (escTitleLen(candidates[i]) <= 60) return candidates[i];
+  return candidates[candidates.length - 1];
 }
 // Upcoming is decided from the event END date against the platform day (Asia/Dubai).
 // A show that opened on 11 Oct and closed on 13 Oct is not upcoming on 15 Oct,
@@ -552,6 +575,7 @@ function intelFor(rec) {
 }
 const fmt = function (d) { try { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
 
+let RELATED_BY_SLUG = {};
 function page(r, slug) {
   const tier = r.tierFile;
   const indexable = listingRichness.manufacturerIndexable(r);
@@ -580,6 +604,8 @@ function page(r, slug) {
   const intelLi = function (it) { return '<li style="margin:6px 0"><b style="color:var(--text);font-size:.9rem">' + esc(it.title) + '</b><p style="color:var(--muted);font-size:.84rem;margin:2px 0 0">' + esc((it.snippet || '').slice(0, 150)) + ((it.snippet || '').length > 150 ? '…' : '') + '</p></li>'; };
   const intelHtml = intel.about.map(intelLi).join('') || '<li style="color:var(--muted)">No published intelligence evidenced as about this company. Curated Daily Intel is refreshed at build — see <a href="../../intel.html">Daily Intel</a> for the latest feed.</li>';
   const regionalHtml = intel.regional.map(intelLi).join('');
+  const relCompanies = RELATED_BY_SLUG[slug] || [];
+  const relatedHtml = relCompanies.length ? '<h2>Related manufacturers</h2><ul>' + relCompanies.map(function (o) { return '<li style="margin:6px 0"><a href="../../manufacturers/' + o.slug + '/" style="color:var(--accent)">' + esc(o.name) + '</a>' + (o.country ? ' <span style="color:var(--muted);font-size:.85rem">\u00b7 ' + esc(o.country) + '</span>' : '') + '</li>'; }).join('') + '</ul>' : '';
   const intelRec = INTEL_BY_SLUG[slug] || INTEL_BY_NAME[norm(r.name)] || null;
   const score = intelRec ? (intelRec.completeness_score || 0) : (r.tierFile ? 65 : (r.url ? 45 : 25));
   const missing = (intelRec && intelRec.missing_fields) ? intelRec.missing_fields : [];
@@ -592,7 +618,12 @@ function page(r, slug) {
     'ESTIMATED': 'Estimated'
   };
   const provLabel = provLabels[provType] || provType;
-  const lastReviewed = (intelRec && intelRec.last_verified) || (STATS.updated || '2026-08-26');
+  /* A stamp prints only a real date from the record (or the site-stats
+   * dataset's own updated field). The old hardcoded '2026-08-26' fallback
+   * fabricated a review date for profiles that carry none (FIX-ALL
+   * 2026-12-26); those now read "not stated", never a date. */
+  const rawReviewed = (intelRec && intelRec.last_verified) || STATS.updated || '';
+  const lastReviewed = /^\d{4}-\d{2}-\d{2}/.test(String(rawReviewed)) ? String(rawReviewed).slice(0, 10) : 'not stated';
   const earnedVerified = paidListings.isVerifiedManufacturer(slug, PAID_LISTINGS);
   const verify = earnedVerified ? 'Verified' : (r.flagV === 'P' ? '★ Supplier Pro' : (r.flagV === 'C' ? 'Claimed' : 'Listed'));
   const provRec = byNameAny(PROV_BY_NAME, r);
@@ -726,6 +757,7 @@ function page(r, slug) {
     '<h2>Latest intelligence about this company</h2><ul>' + intelHtml + '</ul>' +
     (regionalHtml ? '<h2>Regional intel</h2><p style="color:var(--muted);font-size:.84rem;margin:4px 0 8px">Same country, not evidenced as about this company.</p><ul>' + regionalHtml + '</ul>' : '') +
     '<h2 data-upcoming-as-of="' + UPCOMING_AS_OF + '">Upcoming events</h2><ul>' + evHtml + '</ul>' +
+    relatedHtml +
     '<p style="font-size:.72rem;color:var(--muted)">Last reviewed: ' + lastReviewed + '.</p>' +
     (held ? '' : '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:22px"><b style="color:var(--text)">Represent this company?</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Claim and update this profile to keep its capabilities, markets and verification accurate. The free claim is above. Featured and Verified are optional.</p></div>') +
     '<div class="card" style="background:var(--bg);border:1px solid var(--border);padding:16px 18px;text-align:center;margin-top:14px"><b style="color:var(--text)">Find something inaccurate?</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Tell us what and why, with a source where you can. Corrections are reviewed against a source before they are applied — they are never auto-overwritten.</p>' +
@@ -756,6 +788,57 @@ list.forEach(function (r) {
   while (slugsUsed[slug]) { k++; slug = base + '-' + k; }
   slugsUsed[slug] = 1; r.slug = slug;
 });
+// -- Related-manufacturer inlinks (2026-12-26, FIX-ALL Stream D) --
+// Census V4 section 2: 381 profiles sat at <=2 inlinks and 105 at zero, because
+// profile pages never linked to each other (hubs link down, profiles linked
+// nowhere sideways). Each profile now links to up to 8 data-derived peers.
+// Selection is a rotating window, not a top-8: within the same-country group
+// (sorted by name) a profile links to the NEXT 8 companies after itself,
+// wrapping around, so every member of a group of 9+ receives exactly 8
+// profile inlinks from the group; smaller groups are filled from the
+// same-type pool the same way. Peers are real census records sharing the
+// record's own country or capability types -- no invented relationships.
+(function buildRelated() {
+  const byCountry = {};
+  list.forEach(function (r) {
+    if (!r.country) return;
+    (byCountry[ci(r.country)] = byCountry[ci(r.country)] || []).push(r);
+  });
+  Object.keys(byCountry).forEach(function (k) {
+    byCountry[k].sort(function (a, b) { return a.name.localeCompare(b.name); });
+  });
+  const byType = {};
+  list.forEach(function (r) {
+    (r.types || []).forEach(function (t) {
+      (byType[t] = byType[t] || []).push(r);
+    });
+  });
+  Object.keys(byType).forEach(function (k) {
+    byType[k].sort(function (a, b) { return a.name.localeCompare(b.name); });
+  });
+  function windowAfter(pool, self, count, chosen) {
+    if (!pool || pool.length < 2) return;
+    const idx = pool.indexOf(self);
+    if (idx === -1) return;
+    for (let step = 1; step < pool.length && chosen.length < count; step++) {
+      const cand = pool[(idx + step) % pool.length];
+      if (cand !== self && !chosen.some(function (c) { return c.slug === cand.slug; })) {
+        chosen.push({ slug: cand.slug, name: cand.name, country: cand.country });
+      }
+    }
+  }
+  list.forEach(function (r) {
+    const chosen = [];
+    windowAfter(r.country ? byCountry[ci(r.country)] : null, r, 8, chosen);
+    if (chosen.length < 8) {
+      (r.types || []).forEach(function (t) {
+        if (chosen.length < 8) windowAfter(byType[t], r, 8, chosen);
+      });
+    }
+    RELATED_BY_SLUG[r.slug] = chosen;
+  });
+})();
+
 list.forEach(function (r) {
   fs.mkdirSync('manufacturers/' + r.slug, { recursive: true });
   fs.writeFileSync('manufacturers/' + r.slug + '/index.html', page(r, r.slug));

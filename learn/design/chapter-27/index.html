@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-chapter-locked="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 27 — Commissioning &amp; Site Acceptance: From Delivery to Energisation | TransformerPath</title>
+<meta name="description" content="Build a site-acceptance checklist from the FAT report, re-verify the values transport can change, and energise under hold points — method and comparisons, no universal limits.">
+<link rel="canonical" href="https://transformerpath.com/learn/design/chapter-27/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TransformerPath">
+<meta property="og:title" content="Chapter 27 — Commissioning &amp; Site Acceptance: From Delivery to Energisation">
+<meta property="og:description" content="Build a site-acceptance checklist from the FAT report, re-verify the values transport can change, and energise under hold points — method and comparisons, no universal limits.">
+<meta property="og:url" content="https://transformerpath.com/learn/design/chapter-27/">
+<meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/style.css?v=14">
+<link rel="stylesheet" href="/tp-nav.css?v=14">
+<link rel="stylesheet" href="/tp-feedback.css?v=14">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d1b2e">
+<style>
+.guide-wrap{max-width:820px;margin:0 auto;padding:8px 20px 72px}
+.guide-wrap h2{font-size:1.2rem;margin:28px 0 8px;color:var(--ink)}
+.guide-wrap p,.guide-wrap li{line-height:1.6}
+.guide-wrap ul,.guide-wrap ol{margin:8px 0 16px;padding-left:1.2rem}
+.guide-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.guide-note{background:rgba(245,166,35,.12);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:16px 0}
+.guide-sources{font-size:.92rem}
+.guide-sources li{margin:0 0 10px}
+</style>
+<script src="/consent.js" defer></script>
+<style>
+html[data-chapter-locked="1"]{overflow:hidden}
+html[data-chapter-locked="1"] #tp-chapter-gate{display:flex !important}
+html[data-chapter-locked="1"] body > *:not(#tp-chapter-gate){display:none !important}
+#tp-chapter-gate{display:none;position:fixed;inset:0;z-index:99999;background:#0d1b2e;color:#fff;
+align-items:flex-start;justify-content:center;padding:24px 16px;text-align:center;overflow:auto;
+font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+#tp-chapter-gate .gate-card{max-width:34rem;width:100%;margin:auto}
+#tp-chapter-gate a.gate-buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;
+max-width:100%}
+#tp-chapter-gate p{line-height:1.5}
+#tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+#tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;
+max-width:100%}
+.chapter-move{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.chapter-move a{flex:1 1 16rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+text-align:center;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:800}
+.chapter-move a.btn-amber{background:#f5a623;color:#0d1b2e}
+.chapter-move a.btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--border)}
+</style>
+<script>
+(function(){function paid(){try{var record=JSON.parse(localStorage.getItem("tp-course-access")||"null");
+if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
+return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
+if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Chapter 27 — Commissioning &amp; Site Acceptance: From Delivery to Energisation", "isAccessibleForFree": false, "isPartOf": {"@type": "Course", "name": "TransformerPath — Transformer Design Curriculum", "url": "https://transformerpath.com/book/"}}</script>
+</head>
+<body>
+<div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
+<div class="gate-card">
+<p style="font-size:1.4rem;margin:0 0 8px">Learning plan lesson</p>
+<p id="tp-chapter-gate-title" style="font-size:1.35rem;font-weight:800;line-height:1.3;margin:0 0 12px">Chapter 27 is part of the Learning plan</p>
+<div class="gate-back">
+<p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p>
+<p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p>
+<p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p>
+</div>
+<p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–27 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>
+<p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
+<p><a href="/learn.html#design-chapter-27" style="color:#f5a623">Back to the chapter card</a></p>
+</div></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <div class="container nav">
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav class="tpnav" id="mainNav" aria-label="Primary">
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/manufacturers.html">Manufacturers</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
+          <a href="/components.html">Components &amp; Materials</a>
+          <a href="/laboratories.html">Testing Labs</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
+          <a href="/lead-times/">Lead times</a>
+          <a href="/bottlenecks/">Bottlenecks</a>
+          <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
+        </div>
+      </div>
+      <span class="tpnav-utils">
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
+        <span class="tp-auth" data-tp-auth hidden></span>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
+        <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
+      </span>
+    </nav>
+  </div>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    // Night mode is the default; light is opt-in via the toggle.
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+
+    if (savedTheme === 'dark') html.setAttribute('data-theme', 'dark');
+    updateThemeIcon();
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateThemeIcon();
+    });
+
+    function updateThemeIcon() {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    }
+  </script>
+  <script src="/google-auth-config.js" defer></script>
+  <script src="/tp-auth.js?v=1" defer></script>
+  <script src="/tp-nav.js?v=7" defer></script>
+  <script src="/tp-pwa.js?v=7" defer></script>
+  <script src="/directory-nav.js?v=1" defer></script>
+</header>
+<section class="hero" style="padding:48px 0 28px"><div class="container"><p style="margin:0 0 8px"><a href="/learn.html#design-curriculum" style="color:var(--accent);font-weight:700">Design curriculum</a></p><p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#8a6a12;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Learning plan</span></p><h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">Chapter 27 — Commissioning &amp; Site Acceptance: From Delivery to Energisation</h1><p>Chapter 27. From delivery to energisation: what the site must still prove after the factory gate, sequenced against the FAT record.</p></div></section>
+<main id="main" class="guide-wrap" tabindex="-1" data-design-chapter="27"><p class="guide-note"><strong>Learning plan lesson.</strong> Chapter 1 is free. This chapter opens when Learning access is already on this browser. It does not offer a class or a call. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p><nav aria-label="Parts of chapter 27" style="margin:0 0 18px"><p style="margin:0 0 6px;font-weight:800">Parts of this chapter</p><ol><li><a href="/learn/design/chapter-27/" aria-current="page">Part 1. Delivery to energisation</a></li><li><a href="/learn/design/chapter-27/decisions/">Part 2. Commissioning decisions</a></li><li><a href="/learn/design/chapter-27/practice/">Part 3. Site-test arithmetic</a></li><li><a href="/learn/design/chapter-27/review/">Part 4. Acceptance review</a></li></ol></nav>
+<h2>Animation</h2>
+<style>.tp-anim-ui{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.tp-anim-ui button,.tp-anim-ui label{min-height:44px;display:inline-flex;align-items:center;gap:6px}.tp-anim-ui button{background:#f5a623;color:#0d1b2e;font-weight:800;border:0;border-radius:10px;padding:8px 14px}.tp-anim-ui input[type=range]{width:7.5rem;max-width:36vw}.tp-anim svg{display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px}</style><figure class="tp-anim" data-tp-anim="commissioning" data-static-phase="0.25"><svg viewBox="0 0 360 200" role="img" aria-label="Delivery, site tests, energisation and soak, in that order. No acceptance limit is calculated."><rect x="30" y="80" width="60" height="36" fill="#7eb6ff"/><text x="30" y="70" fill="#e8edf4" font-size="13">Delivery</text><rect x="120" y="80" width="60" height="36" fill="#f5a623"/><text x="120" y="70" fill="#e8edf4" font-size="13">Site tests</text><rect x="210" y="80" width="60" height="36" fill="#f5a623"/><text x="205" y="70" fill="#e8edf4" font-size="13">Energise</text><rect x="300" y="80" width="44" height="36" fill="#7eb6ff"/><text x="302" y="70" fill="#e8edf4" font-size="13">Soak</text><text x="30" y="150" fill="#e8edf4" font-size="13">Each stage closes before the next one opens</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The sequence is the lesson. The picture prints no test limit, no inrush multiple and no soak duration; those belong to the contract, the named edition and the procedure for the unit.</figcaption><div class="tp-anim-ui"><button type="button" data-anim="play">Play</button><button type="button" data-anim="pause">Pause</button><label>Speed <input data-anim="speed" type="range" min="50" max="200" value="100" aria-label="Animation speed"></label><label>Position <input data-anim="scrub" type="range" min="0" max="100" value="25" aria-label="Animation position"></label></div></figure>
+<script src="/learn/design/lesson-anim.js" defer></script>
+<h2>What you will learn</h2>
+<ul>
+<li>Build a site-acceptance checklist from a factory acceptance test (FAT) report.</li>
+<li>State which FAT values must be re-verified after transport, and why.</li>
+<li>Sequence a commissioning plan around test-crew availability.</li>
+<li>Run a controlled first energisation, a soak period and a load ramp, and take the first dissolved-gas baseline.</li>
+</ul>
+<h2>Lesson 1 — FAT is not SAT: the factory proved a different unit state</h2>
+<p>Chapter 11 ends at the factory gate. The factory acceptance test proved the transformer as it stood in the test bay: assembled by the maker, filled or prepared exactly as the test programme required, connected to calibrated factory instruments, and measured before it was drained, dismantled for transport, lifted, carried and set down again. Site acceptance testing — SAT — starts from a weaker claim. It does not repeat the factory programme, and it cannot. The applied-voltage and induced-voltage tests and the loss measurements belong to the factory programme for the individual unit, where the test plant, the clearances and the measurement chain exist. The temperature-rise test is different again: it is a type test, performed at the factory on one representative unit of a design — it is design evidence, not a per-unit FAT document, and a delivered unit's FAT report normally holds routine tests only. What the site must prove is narrower and, after transport, more urgent: that the unit which arrived is still the unit the FAT record describes, that its insulation survived the journey dry and intact, and that the protection connected around it will actually trip the breakers it is wired to.</p>
+<p>That difference is contractual as well as technical. Between FAT and SAT sit the hand-over points the contract names: ex-works release, delivery and the transport record, completion of erection, and the energisation certificate. Each point moves risk and evidence from one party to another, so the commissioning engineer reads the FAT report before writing the site programme, not after. The FAT report is the baseline document: routine-test values, oil results at despatch, ratio and vector group as measured, winding resistances at the reference temperature the report states, and any concession or repair agreed at the factory. A checklist built from it asks, line by line, which factory value could transport, erection or reconnection have changed — and tests exactly those lines.</p>
+<p>Three categories organise the whole chapter. Identity checks — ratio, vector group, phasing — prove the reconnected unit is electrically the unit that was ordered and tested. Condition checks — insulation resistance, winding resistance, an oil sample on arrival — test what transport and storage did to the insulation system. System checks — protection secondary injection, trip circuits, cooler and tap-changer controls — prove the installation around the core and windings, most of which was never connected at the factory at all. A result is judged against the FAT record, the nameplate and the standard edition the contract names: the IEC 60076 series for site-test practice in IEC contracts, IEEE C57.93 for installation and IEEE C57.152 for field testing in IEEE contracts. This chapter prints no universal acceptance limit, because none exists outside an edition, a contract and a unit.</p>
+<h2>Lesson 2 — The site test sequence, in the order the evidence decays</h2>
+<p>Sequence matters because some evidence is perishable. The oil sample on arrival is taken before any site processing, topping-up or circulation can change what the oil would have said about the journey: moisture picked up in transit, gas from a mechanical shock, or contamination at an opened seal. Once the oil has been processed, that testimony is gone. The transport record is read at the same moment — the impact recorder download, where one was fitted, and the arrival condition of radiators, bushings and conservator. A shock event does not fail the unit by itself; it raises the weight given to the tests that follow, and it is recorded beside them.</p>
+<p>Ratio and vector group come early because they are cheap, fast and decisive. Transport rarely changes a ratio; erection can. Tappings reconnected on the wrong position, a tap changer left between positions, or phases crossed at the bushings all show up here, before any test puts energy into a wrongly connected unit. The measured ratio is compared with the FAT value at the same tapping, and the vector group with the nameplate. A difference is investigated as a connection or transport finding, not absorbed into a tolerance remembered from another job.</p>
+<p>Insulation resistance and the polarisation index test the insulation system as found. The index is the ratio of two timed readings at two stated times, carried out at a recorded winding temperature, because insulation resistance is strongly temperature-dependent and a bare megohm figure without its temperature cannot be compared with anything. The comparison that matters is against the factory value read in the same spirit: same connections, stated temperature, stated test voltage from the procedure. A site value far below the factory value, once temperature is accounted for by the method the named guide gives, points at moisture or contamination taken on since despatch; a value in line with the record supports — it does not by itself prove — a dry arrival. Winding resistance closes the electrical identity: measured per phase and per tapping used, corrected to the FAT reference temperature, and compared phase against phase and against the record. A disturbed joint or a tap contact left off position reads here as one phase standing away from its sisters.</p>
+<p>Protection is tested as a system, not as relays on a bench. Secondary injection proves each relay measures and decides correctly for injected currents and voltages. It does not prove the current transformers are wired with the right ratio and polarity, that the trip circuit is continuous, or that the breaker opens — those are proved by primary checks where the programme calls for them and by end-to-end trip tests from each protection to each breaker it must open, including the Buchholz, pressure and temperature devices carried over from Chapter 16. Only when identity, condition and system checks are all signed does the unit have an acceptance record worth energising against.</p>
+
+<h2>Worked example: polarisation index from two stated readings</h2>
+<p class="guide-note">This is a teaching example. Every input is a given teaching value stated in the example, not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a pass value depends on the edition, the contract or the manufacturer, the lesson says so.</p>
+<p>Given, as teaching inputs: the 1-minute insulation resistance reads 520 MΩ and the 10-minute reading reads 850 MΩ, both on the same connection, at the same recorded temperature, in one continuous timed test. The polarisation index is the quotient of the two stated readings:</p>
+<ul>
+<li>PI = R at 10 min / R at 1 min = 850 / 520 = 1.63.</li>
+<li>The number 1.63 is an output of these inputs only. Whether it accepts this unit is decided against the FAT record, the procedure and the named edition — this example prints no pass band.</li>
+<li>If the two readings had been taken at different temperatures or on different connections, the quotient would not be an index at all; the method, not the arithmetic, would have failed first.</li>
+</ul>
+<h2>Worked example: winding resistance brought to the FAT reference temperature</h2>
+<p class="guide-note">This is a teaching example. Every input is a given teaching value stated in the example, not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a pass value depends on the edition, the contract or the manufacturer, the lesson says so.</p>
+<p>Given, as teaching inputs: one phase measures 0.184 Ω at a recorded winding temperature of 32 °C; the FAT report states its values at a 75 °C reference; the winding is copper, and the correction uses the temperature constant 235 for copper as the given teaching value in the formula R at T2 = R at T1 × (235 + T2) / (235 + T1).</p>
+<ul>
+<li>Correction factor = (235 + 75) / (235 + 32) = 310 / 267 = 1.161.</li>
+<li>Corrected resistance = 0.184 × 1.161 = 0.214 Ω at 75 °C.</li>
+<li>The FAT record for this phase, as a given teaching value, reads 0.211 Ω at 75 °C. The site value now stands beside it on the same basis — a difference of about 1.3% to be judged against the contract and the edition, not against a limit printed here.</li>
+<li>Without the correction, 0.184 against 0.211 would have looked like a 13% fall and sent the crew hunting for a fault that the temperature difference had invented.</li>
+</ul>
+<h2>Lesson 3 — Energisation: the first switching is a test, not a ceremony</h2>
+<p>First energisation is planned like a test: a written sequence, a named person authorised to close, protection in service, and the first minutes' indications agreed in advance. The unit is energised at no load first, from the side and at the voltage the procedure specifies. Magnetising inrush is expected behaviour, not a fault: as Chapter 14 set out, the flux demanded by the instant of switching can drive the core into saturation for the first cycles, drawing a large, decaying, harmonic-rich current. The site consequence is procedural. Differential protection must ride through inrush by its design and settings, not by being taken out of service for the occasion; a trip on energisation is recorded and diagnosed — inrush, residual flux and switching instant on one side, a genuine internal fault on the other — never simply reclosed against until it holds.</p>
+<p>Once energised, the soak period holds the unit at no load or light load while temperatures, oil level, noise and Buchholz gas settle into their first pattern. Its length comes from the procedure and the contract, not from this page. The load ramp then raises load in stated steps, watching temperature indication, cooler staging and tap-changer operation under load for the first time. The first dissolved-gas sample after energisation is the baseline every later in-service sample will be trended against — Chapter 20 builds on it — so it is filed with the load and temperature at sampling beside it. A baseline without its operating conditions is a number without a denominator.</p>
+<h2>Lesson 4 — Hold points: the signature is part of the test</h2>
+<p>A hold point is a step the programme forbids passing without a recorded release: erection complete, oil result received, trip tests signed, energisation authorised. Hold points exist because the cheapest moment to find a defect is before the next stage buries it. The acceptance dossier is assembled as the work proceeds: FAT report, transport record, site results set against the FAT lines they re-verify, oil results on arrival and after energisation, protection records, and the signed releases. That dossier, not memory, is what the owner accepts and what the first fault investigation in service will open. Part 2 takes up the decision that schedules all of it: the test crew, booked in the same procurement cycle as the transformer itself.</p>
+<h2>Quick quiz: check your understanding</h2><p>Try each question before opening the answer. No sign-in or score is required.</p><ol id="design-chapter-quiz"><li><p>What does SAT prove that FAT, by its setting, could not?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>That the unit which arrived is still the unit the FAT record describes, that its insulation survived transport, and that the protection connected around it trips its breakers. FAT proved the unit in the test bay, before dismantling, transport and erection.</p></details></li><li><p>Why is the oil sample on arrival taken before any site processing or topping-up?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>Because processing changes the oil. The arrival sample is the only one that can testify about the journey — moisture, gas or contamination taken on in transit. A later sample describes processed oil.</p></details></li><li><p>A timed insulation test gives 520 MΩ at 1 minute and 850 MΩ at 10 minutes on the same connection. What is the polarisation index, and what decides whether it accepts the unit?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>PI = 850 / 520 = 1.63. Acceptance is decided against the FAT record, the procedure and the named edition. The example prints no pass band.</p></details></li><li><p>Why must an insulation-resistance result carry its winding temperature beside it?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>Insulation resistance is strongly temperature-dependent. A bare megohm figure without its temperature cannot be compared with the factory value or with any later reading.</p></details></li><li><p>A phase measures 0.184 Ω at 32 °C. Using the given copper constant 235, what is it corrected to a 75 °C reference?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>(235 + 75) / (235 + 32) = 1.161, and 0.184 × 1.161 = 0.214 Ω at 75 °C — the basis on which it can stand beside the FAT value of 0.211 Ω given in the example.</p></details></li><li><p>Secondary injection passes on every relay. What has it not proved?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>It has not proved CT ratio and polarity as wired, trip-circuit continuity, or that the breaker opens. Those need the primary checks in the programme and end-to-end trip tests.</p></details></li><li><p>A differential trip occurs on first energisation. What is the disciplined response?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>Record it and diagnose it: inrush behaviour — switching instant, residual flux, saturation — on one side, a genuine internal fault on the other. The unit is not simply reclosed against the trip until it holds, and protection is not taken out of service to make energisation pass.</p></details></li><li><p>What makes the first dissolved-gas sample after energisation a baseline rather than just another result?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>It is the reference every later in-service sample is trended against, and it is filed with the load and temperature at sampling beside it. Without its operating conditions it cannot carry that role.</p></details></li><li><p>Name the three categories that organise the site test programme.</p><details class="guide-card"><summary>Show answer to question 9</summary><p>Identity checks (ratio, vector group, phasing), condition checks (insulation resistance, winding resistance, arrival oil sample), and system checks (protection injection, trip circuits, controls).</p></details></li></ol>
+<h2>Use with this lesson</h2>
+<ul>
+<li><a href="/learn/volume-13/module-1/">Free module: installation and site work</a></li>
+<li><a href="/explorer.html">3D model</a></li>
+<li><a href="/calculator.html">Design Calculator</a></li>
+</ul>
+<h2>References and citation freshness</h2>
+<ul class="guide-sources">
+<li>IEC 60076 series — site-test practice for power transformers, as the practice basis named in IEC contracts. <strong>Citation checked 26 December 2026 — verify current edition before publication.</strong></li>
+<li>IEEE C57.93 — guide for installation of liquid-immersed power transformers, as the installation practice reference named in IEEE contracts. <strong>Citation checked 26 December 2026 — verify current edition before publication.</strong></li>
+<li>IEEE C57.152 — guide for diagnostic field testing, as the field-testing practice reference. <strong>Citation checked 26 December 2026 — verify current edition before publication.</strong></li>
+</ul>
+<p class="guide-note">Where this chapter and a named edition differ, the edition and the contract govern. This chapter teaches method, categories and comparison against the FAT record; it does not replace the procedure for the unit in front of the crew.</p>
+<h2>Chapter summary</h2>
+<ul>
+<li>FAT proved the unit in the test bay; SAT proves the delivered, erected unit against the FAT record.</li>
+<li>Perishable evidence first: arrival oil sample and transport record before processing.</li>
+<li>Every comparison needs its basis stated — same tapping, same connection, recorded temperature, same reference temperature.</li>
+<li>Energisation is a planned test: no load first, inrush expected and diagnosed if it trips, soak, stepped load ramp, first DGA baseline filed with its conditions.</li>
+<li>Hold points and the acceptance dossier are part of the test, not paperwork after it.</li>
+</ul>
+<h2>Key formulas</h2>
+<ul>
+<li>Polarisation index = R at 10 min / R at 1 min, same connection and temperature. Teaching inputs: 850 / 520 = 1.63.</li>
+<li>Resistance correction (copper, given constant 235): R at T2 = R at T1 × (235 + T2) / (235 + T1). Teaching inputs: 0.184 Ω at 32 °C → 0.214 Ω at 75 °C.</li>
+<li>No acceptance limit, inrush multiple or soak duration is printed in this chapter; each comes from the contract, the named edition or the unit procedure.</li>
+</ul>
+<p class="chapter-move">
+<a class="btn-ghost" data-tp-prev-lesson="ch-26-review" href="/learn/design/chapter-26/review/">Previous lesson: Chapter 26 review</a>
+<a class="btn-amber" data-tp-next-lesson="ch-27-decisions" href="/learn/design/chapter-27/decisions/">Next lesson: Commissioning decisions</a>
+</p><h2>Continue</h2><ul><li><a href="/learn.html#design-curriculum">Design curriculum</a></li><li><a href="/pricing.html">Plans</a></li></ul></main>
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a href="/index.html" class="logo" style="font-size:1.2rem;display:inline-flex;align-items:center;gap:8px"><svg class="logo-mark" width="26" height="26" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+        <p style="margin-top:12px">Independent transformer industry intelligence, engineering knowledge and data. Built for utilities, transformer manufacturers, component suppliers, EPCs, consultants and engineers.</p>
+      </div>
+      <div><p class="footer-col-label">INTELLIGENCE</p><a href="/intel.html">Daily Intel</a><a href="/archive.html">Intel Archive</a><a href="/projects.html">Projects</a><a href="/tenders.html">Tenders</a><a href="/markets.html">Markets</a><a href="/grids.html">Grids</a><a href="/map.html">Industry Map</a><a href="/events.html">Events</a></div>
+      <div><p class="footer-col-label">DIRECTORY</p><a href="/manufacturers.html">Manufacturers</a><a href="/directory.html">Directory Index</a><a href="/components.html">Components &amp; Materials</a><a href="/machinery.html">Machinery</a><a href="/laboratories.html">Testing Labs</a><a href="/services.html">Service &amp; Repair</a><a href="/logistics.html">Logistics</a><a href="/buyers.html">Buyers &amp; Utilities</a><a href="/rfq.html">RFQ Board</a></div>
+      <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
+      <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
+      <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">CONTACT</p>
+        <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
+        <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>
+        <a class="tp-li-btn tp-li-follow" data-linkedin-follow href="https://www.linkedin.com/company/transformerpath" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg>Follow us on LinkedIn</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 TransformerPath. All rights reserved.</div>
+  </div>
+</footer>
+<script src="/tp-learn.js" defer></script>
+</body>
+</html>
