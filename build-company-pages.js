@@ -479,12 +479,15 @@ function censusLead(r, tier, intelRec, sourcedKv) {
   if (tier && tier.mva) {
     const n = Number(tier.mva);
     if (!isNaN(n) && n > 0) capacity = '~' + n.toLocaleString('en-US') + ' MVA/year';
-  } else if (intelRec && intelRec.reported_mva) {
-    capacity = String(intelRec.reported_mva).trim();
+  } else if (intelRec && intelRec.reported_annual_mva) {
+    const raw = String(intelRec.reported_annual_mva).trim();
+    capacity = /\/\s*(?:year|yr)/i.test(raw) ? raw : (raw.replace(/\s*MVA\s*$/i, '') + ' MVA/year');
+    if (capacity && capacity.charAt(0) !== '~' && /^\d/.test(capacity)) capacity = '~' + capacity;
   }
   const sourced = [];
   if (voltage) sourced.push('highest sourced voltage ' + voltage);
   if (capacity) sourced.push('indicative capacity ' + capacity);
+  if (intelRec && intelRec.reported_mva) sourced.push('sourced unit rating ' + String(intelRec.reported_mva).trim());
   const envelope = ((tier && tier.note) || '') + ' ' + ((intelRec && intelRec.sources && intelRec.sources.capability_note) || '');
   const groupEnvelope = /global|network capacity|annual MVA envelope|consolidated|group envelope|\bacross\b|registration document|registration filings/i.test(envelope);
   if (sourced.length && groupEnvelope) {

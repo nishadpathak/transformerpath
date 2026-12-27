@@ -34,6 +34,8 @@ let PROV = []; try { PROV = JSON.parse(fs.readFileSync('data/manufacturer-proven
 let DEV = []; try { DEV = JSON.parse(fs.readFileSync('data/company-developments.json', 'utf8')); } catch (e) {}
 let STATED_PROFILES = {}; try { STATED_PROFILES = JSON.parse(fs.readFileSync('data/stated-profiles.json', 'utf8')); } catch (e) {}
 const { canonicalCountry } = require('./lib/market-country');
+const { resolveCompanyAlias } = require('./lib/company-aliases');
+const unitMva = require('./lib/unit-mva');
 const headOffice = require('./lib/head-office');
 const HEAD_OFFICES = headOffice.load(__dirname);
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9\u3400-\u9fff]+/g, ' ').trim().replace(/\s+/g, ' ');
@@ -69,6 +71,9 @@ let DEEP = []; try { DEEP = JSON.parse(fs.readFileSync('data/deep-research.json'
 let SPEC_FIELDS = []; try { SPEC_FIELDS = JSON.parse(fs.readFileSync('data/sourced-spec-fields.json', 'utf8')).companies || []; } catch (e) {}
 const SPEC_BY_SLUG = {};
 SPEC_FIELDS.forEach(function (row) { if (row && row.slug) SPEC_BY_SLUG[row.slug] = row; });
+let MFG_SPECS = []; try { MFG_SPECS = JSON.parse(fs.readFileSync('data/manufacturer-specs.json', 'utf8')).companies || []; } catch (e) {}
+const MFG_SPEC_BY_SLUG = {};
+MFG_SPECS.forEach(function (row) { if (row && row.slug) MFG_SPEC_BY_SLUG[row.slug] = row; });
 const DEEP_BY = {};
 DEEP.forEach((x) => { DEEP_BY[norm(x.name)] = x; DEEP_BY[norm(x.slug)] = x; });
 [
@@ -229,6 +234,47 @@ function formatSpecNumber(n) {
   return String(n);
 }
 
+function ratingSlug(rec) {
+  if (rec && rec.slug) return rec.slug;
+  const alias = resolveCompanyAlias(rec && rec.name);
+  return (alias && alias.slug) || '';
+}
+
+function applyManufacturerSpecRating(rec, spec) {
+  if (!spec || !spec.mva || spec.mva.max == null) return;
+  if (spec.mva.basis === 'annual' || unitMva.looksLikeAnnualCapacity(spec.mva.quote)) return;
+  if (!unitMva.isVerifiedUnitMva(spec.mva.max, spec.mva.quote)) return;
+  rec.reported_mva = formatSpecNumber(spec.mva.max) + ' MVA';
+  rec.sources = rec.sources || {};
+  if (!rec.sources.capability_source && spec.mva.source_url) rec.sources.capability_source = spec.mva.source_url;
+}
+
+function provenanceAnnual(prov) {
+  const facts = (prov && prov.facts) || [];
+  const hit = facts.find(function (f) {
+    return f && (f.field === 'annual_capacity_mva' || /\/\s*(?:yr|year)/i.test(String(f.unit || '')));
+  });
+  if (!hit || hit.value == null || hit.value === '') return '';
+  const n = unitMva.parseMvaNumber(hit.value);
+  return n ? unitMva.formatAnnualMva(n) : '';
+}
+
+function provenanceUnitMva(prov) {
+  const facts = (prov && prov.facts) || [];
+  const unitFacts = facts.filter(function (f) {
+    if (!f) return false;
+    if (f.field === 'annual_capacity_mva') return false;
+    if (/\/\s*(?:yr|year)/i.test(String(f.unit || ''))) return false;
+    return f.unit === 'MVA' || f.field === 'unit_rating_mva';
+  });
+  if (!unitFacts.length) return '';
+  return unitFacts.map(function (f) {
+    const raw = String(f.value);
+    if (/mva/i.test(raw)) return raw;
+    return raw + ' MVA';
+  }).join(', ');
+}
+
 function applySourcedSpec(rec, spec) {
   if (!spec) return;
   let filledVoltage = false;
@@ -238,8 +284,11 @@ function applySourcedSpec(rec, spec) {
     filledVoltage = true;
   }
   if (!rec.reported_mva && spec.max_mva && spec.max_mva.value != null) {
-    rec.reported_mva = formatSpecNumber(spec.max_mva.value) + ' MVA';
-    filledMva = true;
+    const quote = String(spec.max_mva.quote || '') + ' ' + String(spec.max_mva.shown || '');
+    if (unitMva.isVerifiedUnitMva(spec.max_mva.value, quote)) {
+      rec.reported_mva = formatSpecNumber(spec.max_mva.value) + ' MVA';
+      filledMva = true;
+    }
   }
   // A filled unit rating needs the page it was quoted from. The data-quality
   // gate rejects voltage or MVA with neither capability_source nor capability_note.
@@ -303,10 +352,13 @@ Object.keys(censusByName).forEach((name) => {
   const otherSite = cgOtherPlant || groupCopy;
   const plantPlace = String(primary.city || primary.country || 'this').split(',')[0].trim();
   const provVoltage = prov && prov.facts && prov.facts.some((f) => f.unit === 'kV') ? prov.facts.filter((f) => f.unit === 'kV').map((f) => f.value + ' kV').join(', ') : '';
-  const provMva = prov && prov.facts && prov.facts.some((f) => f.unit === 'MVA') ? prov.facts.filter((f) => f.unit === 'MVA').map((f) => f.value + ' MVA').join(', ') : '';
+  const provMva = provenanceUnitMva(prov);
+  const provAnnual = provenanceAnnual(prov);
   // Reported capability — SEPARATE maxima, never combined.
+  // tier.mva is annual factory output (MVA/year). It must not fill the unit rating.
   const reported_voltage = otherSite ? provVoltage : (tier && tier.kv ? tier.kv + ' kV' : provVoltage);
-  const reported_mva = otherSite ? provMva : (tier && tier.mva ? tier.mva.toLocaleString('en-US') + ' MVA' : provMva);
+  const reported_annual_mva = otherSite ? '' : ((tier && tier.mva) ? unitMva.formatAnnualMva(tier.mva) : provAnnual);
+  const reported_mva = provMva;
   const certs = otherSite ? [] : ((tier && tier.certs) || []);
   const testing = otherSite ? '' : ((tier && tier.note && /test/i.test(tier.note)) ? 'Reported' : '');
   const approvals = []; // not yet sourced; kept empty rather than invented
@@ -322,6 +374,7 @@ Object.keys(censusByName).forEach((name) => {
     products: (primary.types || '').split(',').map((t) => t.trim()).filter(Boolean),
     reported_voltage: reported_voltage || null,
     reported_mva: reported_mva || null,
+    reported_annual_mva: reported_annual_mva || null,
     reported_certs: certs,
     testing_capability: testing || null,
     approvals: approvals,
@@ -368,7 +421,18 @@ Object.keys(censusByName).forEach((name) => {
     else if (!groupCopy && tierMatch && tierMatch.notes) rec.research_notes = tierMatch.notes;
   }
   rec.manufacturing_is_likely = !!rec.website && rec.products.length > 0;
-  if (rec.slug && SPEC_BY_SLUG[rec.slug]) applySourcedSpec(rec, SPEC_BY_SLUG[rec.slug]);
+  const unitSlug = ratingSlug(rec);
+  if (unitSlug && SPEC_BY_SLUG[unitSlug]) applySourcedSpec(rec, SPEC_BY_SLUG[unitSlug]);
+  else if (rec.slug && SPEC_BY_SLUG[rec.slug]) applySourcedSpec(rec, SPEC_BY_SLUG[rec.slug]);
+  if (unitSlug && MFG_SPEC_BY_SLUG[unitSlug]) applyManufacturerSpecRating(rec, MFG_SPEC_BY_SLUG[unitSlug]);
+  if (rec.reported_mva) {
+    const unitNum = unitMva.parseMvaNumber(rec.reported_mva);
+    const annualNum = unitMva.parseMvaNumber(rec.reported_annual_mva);
+    const evidence = String(rec.reported_mva) + ' ' + String((rec.sources && rec.sources.capability_note) || '');
+    if ((annualNum != null && unitNum === annualNum) || unitMva.looksLikeAnnualCapacity(rec.reported_mva) || (unitNum != null && unitNum >= 2000 && !unitMva.isVerifiedUnitMva(unitNum, evidence))) {
+      rec.reported_mva = null;
+    }
+  }
   rec.research_completeness = completeness(rec);
   const compEval = evaluateCompleteness(rec);
   rec.completeness_score = compEval.score;
@@ -425,5 +489,5 @@ fs.mkdirSync('data', { recursive: true });
 fs.writeFileSync('data/manufacturer-intel.json', JSON.stringify(store, null, 2));
 console.log('manufacturer-intel.json wrote', out.length, 'company intelligence records');
 console.log('  research-completeness distribution:', JSON.stringify(scores));
-console.log('  with reported voltage:', out.filter((r) => r.reported_voltage).length, '| with reported MVA:', out.filter((r) => r.reported_mva).length);
+console.log('  with reported voltage:', out.filter((r) => r.reported_voltage).length, '| with reported unit MVA:', out.filter((r) => r.reported_mva).length, '| with annual MVA/year:', out.filter((r) => r.reported_annual_mva).length);
 module.exports = store;

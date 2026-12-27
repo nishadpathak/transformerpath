@@ -25,6 +25,7 @@ function slugify(s) {
     .replace(/&/g, 'and').replace(/['’´]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
 }
 const { resolveCompanyAlias } = require('./lib/company-aliases');
+const unitMva = require('./lib/unit-mva');
 const { accessoryPublicSlug } = require('./lib/accessory-slug');
 const { sourcingOnHold } = require('./lib/sourcing-holds');
 const TAX = JSON.parse(fs.readFileSync('data/industry-taxonomy.json', 'utf8'));
@@ -87,6 +88,27 @@ function getCanonProps(slug, name, fallbackKind, fallbackFacCount) {
 }
 
 const NUM = (s) => { const m = String(s || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : null; };
+
+function annualCapacityField(c) {
+  const raw = c && c.reported_annual_mva;
+  if (!raw) return { value: '', num: null, unit: 'MVA/year' };
+  return { value: String(raw), num: NUM(raw), unit: 'MVA/year' };
+}
+
+function unitMvaField(c) {
+  const raw = c && c.reported_mva;
+  const n = NUM(raw);
+  const annualNum = NUM(c && c.reported_annual_mva);
+  const evidence = String(raw || '') + ' ' + String((c && c.sources && c.sources.capability_note) || '');
+  if (!raw || n == null) return { value: '', num: null, unit: 'MVA' };
+  if (unitMva.looksLikeAnnualCapacity(raw) || (annualNum != null && annualNum === n)) {
+    return { value: '', num: null, unit: 'MVA' };
+  }
+  if (n >= 2000 && !unitMva.isVerifiedUnitMva(n, evidence)) {
+    return { value: '', num: null, unit: 'MVA' };
+  }
+  return { value: raw, num: n, unit: 'MVA' };
+}
 
 // SOURCE > CLAIM. A capability fact is CONFIRMED only when a source is actually
 // attributed; an in-census figure with no source is INFERRED (never CONFIRMED).
@@ -165,7 +187,8 @@ function buildManufacturer(c) {
     capability_labels: p.labels,
     transformer_types: p.types,
     voltage: { value: c.reported_voltage || '', num: NUM(c.reported_voltage), unit: 'kV' },
-    mva: { value: c.reported_mva || '', num: NUM(c.reported_mva), unit: 'MVA' },
+    mva: unitMvaField(c),
+    annual_capacity: annualCapacityField(c),
     certs: c.reported_certs || [],
     testing_capability: c.testing_capability || null,
     facility_ids: cp.facility_ids,
@@ -710,6 +733,7 @@ MFG.forEach((c) => {
     dest.facility_ids = Array.from(new Set((dest.facility_ids || []).concat(row.facility_ids || [])));
     if ((row.voltage && row.voltage.num || 0) > (dest.voltage && dest.voltage.num || 0)) dest.voltage = row.voltage;
     if ((row.mva && row.mva.num || 0) > (dest.mva && dest.mva.num || 0)) dest.mva = row.mva;
+    if ((row.annual_capacity && row.annual_capacity.num || 0) > (dest.annual_capacity && dest.annual_capacity.num || 0)) dest.annual_capacity = row.annual_capacity;
     return;
   }
   row.name = alias.name;
