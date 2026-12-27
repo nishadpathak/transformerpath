@@ -59,6 +59,7 @@ if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
 return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
 if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ch 22 part 4: Tap duty review", "isAccessibleForFree": false, "isPartOf": {"@type": "Course", "name": "TransformerPath — Transformer Design Curriculum", "url": "https://transformerpath.com/book/"}}</script>
 </head>
 <body>
 <div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
@@ -76,57 +77,85 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="/machinery.html">Machinery</a>
           <a href="/laboratories.html">Testing Labs</a>
-          <a href="/services.html">Services &amp; Repair</a>
-          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="/markets.html">Markets</a>
-          <a href="/buyers-guide.html">Buyer's Guide</a>
-          <a href="/buy-early/">Buy early</a>
-          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="/lead-times/">Lead times</a>
           <a href="/bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="/projects.html">Projects</a>
-      <a href="/tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
-        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="tp-li-link" href="https://www.linkedin.com/in/transformerpath-t-9bb2b9430/" target="_blank" rel="noopener" aria-label="TransformerPath on LinkedIn" title="TransformerPath on LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg></a>
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -182,23 +211,23 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li>Keep diverter oil on the tap-changer guidance, not on the main-tank guide.</li>
 </ul>
 <h2>Derivation</h2>
-<p>The review repeats the arithmetic in the order the lesson fixed it. 10 / 1.25 = 8. 8 + 8 + 1 = 17. 11000 times 1.10 = 12100. 11000 times 0.90 = 9900. 0.0125 times 11000 = 137.5 V. 137.5 / 5 = 27.5 A. Any sheet that uses 137.5 for a purpose other than the step voltage, or 27.5 for a purpose other than the circulating current in the 5 ohm resistor during the bridge, has left the lesson. A sheet that then multiplies 27.5 by an invented number of milliseconds has created an energy the mechanism did not supply. The reviewer asks for the mechanism time and leaves the energy blank until it arrives.</p>
-<p>The language around the numbers is the rest of the review. Plus or minus 10 percent is the example range. A sentence that calls it the maximum permitted range has invented a limit. The de-energised changer still requires the transformer to be isolated. The on-load changer still needs the selector and the diverter. Diverter gas still follows the tap-changer guidance. The nearness of 27.5 A to 30.303 A is still a coincidence of this 5 ohm and this step voltage. The review signs the five numerical results for the stated choices and signs nothing else. The 3D model remains a picture of the selector and the diverter. It does not contain the resistor energy.</p>
-<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="What the tap review will sign" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="20" y="36" fill="#e8edf4" font-size="15">Signs: 17 positions</text><text x="20" y="70" fill="#f5a623" font-size="15">Signs: 137.5 V and 27.5 A</text><text x="20" y="104" fill="#9fb0c4" font-size="15">Open: bridging time</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">Seventeen positions, the step voltage and the circulating current can be signed for this example. The bridging time stays with the mechanism.</figcaption></figure>
+<p>The review repeats the arithmetic in the order the lesson fixed it. 10 / 1.25 = 8. 8 + 8 + 1 = 17. 11000 times 1.10 = 12100. 11000 times 0.90 = 9900. 0.0125 times 11000 = 137.5 V. 137.5 / (2 × 5) = 13.75 A. Any sheet that uses 137.5 for a purpose other than the step voltage, or 13.75 for a purpose other than the circulating current during the bridge, has left the lesson. A sheet that then multiplies 13.75 by an invented number of milliseconds has created an energy the mechanism did not supply. The reviewer asks for the mechanism time and leaves the energy blank until it arrives.</p>
+<p>The language around the numbers is the rest of the review. Plus or minus 10 percent is the example range. A sentence that calls it the maximum permitted range has invented a limit. The de-energised changer still requires the transformer to be isolated. The on-load changer still needs the selector and the diverter. Diverter gas still follows the tap-changer guidance. The nearness of 13.75 A to 30.303 A is still a coincidence of this 5 ohm and this step voltage. The review signs the five numerical results for the stated choices and signs nothing else. The 3D model remains a picture of the selector and the diverter. It does not contain the resistor energy.</p>
+<figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="What the tap review will sign" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="20" y="36" fill="#e8edf4" font-size="15">Signs: 17 positions</text><text x="20" y="70" fill="#f5a623" font-size="15">Signs: 137.5 V and 13.75 A</text><text x="20" y="104" fill="#9fb0c4" font-size="15">Open: bridging time</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">Seventeen positions, the step voltage and the circulating current can be signed for this example. The bridging time stays with the mechanism.</figcaption></figure>
 <h2>Design trade-off</h2>
 <p>Publishing a round bridging time makes the resistor energy easy to quote and impossible to defend. Waiting for the mechanism data leaves a blank on the sheet. The review trade-off is the blank. A blank bridging time is the correct result when the manufacturer has not spoken. Filling it teaches a millisecond count the next reader will copy onto a different mechanism. The same trade-off applies to the range: writing the example plus or minus 10 percent as a limit makes the sheet look complete and makes the next contract inherit a number it never chose.</p>
 <h2>The decision</h2>
-<p>Sign 17 positions, 12100 V, 9900 V, 137.5 V and 27.5 A, each with the job the lesson gave it. 137.5 is the step voltage from 0.0125 times 11000. 27.5 is 137.5 divided by 5 ohm during the bridge. Reject an energy that needed an invented time. Reject a sentence that turns the example range into a tap range limit. Reject a diverter-gas reading taken from the main-tank guide. Reject any claim that 27.5 A was chosen to match 30.303 A.</p>
+<p>Sign 17 positions, 12100 V, 9900 V, 137.5 V and 13.75 A, each with the job the lesson gave it. 137.5 is the step voltage from 0.0125 times 11000. 13.75 is 137.5 divided by the two 5 ohm transition resistors in series during the bridge. Reject an energy that needed an invented time. Reject a sentence that turns the example range into a tap range limit. Reject a diverter-gas reading taken from the main-tank guide. Reject any claim that 13.75 A was chosen to match 30.303 A.</p>
 <h2>Common mistakes</h2>
 <ul>
 <li>Inventing the bridging time.</li>
 <li>Promoting the example plus or minus 10 percent into a range limit.</li>
-<li>Setting 27.5 equal to the winding current 30.303 A.</li>
+<li>Setting 13.75 equal to the winding current 30.303 A.</li>
 </ul>
 <h2>Reviewer's checklist</h2>
 <ul>
 <li>Position count is 8 + 8 + 1.</li>
-<li>Step voltage and circulating current use 137.5 and 27.5 only in those roles.</li>
+<li>Step voltage and circulating current use 137.5 and 13.75 only in those roles.</li>
 <li>Bridging time is still blank.</li>
 <li>Diverter gas and main-tank gas are different readings.</li>
 </ul>
@@ -208,20 +237,20 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <ul>
 <li>17 positions, from 8 + 8 + 1.</li>
 <li>Step voltage 137.5 V, from 0.0125 times 11000.</li>
-<li>Circulating current 27.5 A, from 137.5 / 5, bridge interval only.</li>
+<li>Circulating current 13.75 A, from 137.5 / (2 × 5), bridge interval only.</li>
 </ul>
 <h2>Worked example: a coincidence that must stay labelled</h2>
 <p class="guide-note">This is a teaching example. It is not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a number depends on the edition or the manufacturer, the lesson says so.</p>
 <p>The resistor current and the high-voltage winding current of the 1000 kVA unit land in the same order of magnitude for these choices.</p>
 <ul>
-<li>Resistor current during the bridge: 27.5 A.</li>
+<li>Resistor current during the bridge: 13.75 A.</li>
 <li>Winding current: 30.303 A.</li>
 <li>The nearness is a coincidence of 5 ohm and 137.5 V. It is not a design rule.</li>
 </ul>
 <h2>Key formulas</h2>
 <ul>
 <li>Steps each side = 10 / 1.25 = 8. Positions = 17.</li>
-<li>Step voltage = 137.5 V. Circulating current = 27.5 A.</li>
+<li>Step voltage = 137.5 V. Circulating current = 13.75 A.</li>
 <li>Energy needs the mechanism bridging time, which this page does not invent.</li>
 </ul>
 <h2>Part summary</h2>
@@ -233,9 +262,9 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <h2>Quick quiz: check your understanding</h2>
 <p>Try each question before opening the answer. No sign-in or score is required.</p>
 <ol id="design-part-quiz">
-<li><p>Which strings may the review sign, and as what?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>137.5 V as the step voltage, and 27.5 A as the circulating current in 5 ohm during the bridge. Not as a range limit and not as a winding rating.</p></details></li>
+<li><p>Which strings may the review sign, and as what?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>137.5 V as the step voltage, and 13.75 A as the circulating current in 5 ohm during the bridge. Not as a range limit and not as a winding rating.</p></details></li>
 <li><p>Why is resistor energy absent?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>Energy needs the bridging time. That time belongs to the mechanism. A lesson that invents the milliseconds has left the arithmetic.</p></details></li>
-<li><p>Voltage at plus 10 percent and at minus 10 percent of 11 kV?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>12100 V and 9900 V. Those are the ends of this example range. They are not a universal changer limit.</p></details></li>
+<li><p>The review finds the tap range stated as “17 positions” with no voltages anywhere. What does it ask for?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>The range in volts or in percent: the end voltages the changer can reach, and the step between them. A position count says how the range is divided, not what it spans — 17 positions could be ±10 percent in 1.25 steps or a much narrower range in finer ones, and the review cannot sign a correction capability it cannot state.</p></details></li>
 <li><p>What fails if diverter gas is read on the main-tank guide?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>Normal switching gas can be read as a winding problem, or a diverter problem can be missed. The interpretation has to match the compartment.</p></details></li>
 </ol>
 
@@ -260,7 +289,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
       <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>

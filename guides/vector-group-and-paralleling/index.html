@@ -37,57 +37,85 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="/machinery.html">Machinery</a>
           <a href="/laboratories.html">Testing Labs</a>
-          <a href="/services.html">Services &amp; Repair</a>
-          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="/markets.html">Markets</a>
-          <a href="/buyers-guide.html">Buyer's Guide</a>
-          <a href="/buy-early/">Buy early</a>
-          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="/lead-times/">Lead times</a>
           <a href="/bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="/projects.html">Projects</a>
-      <a href="/tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
-        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="tp-li-link" href="https://www.linkedin.com/in/transformerpath-t-9bb2b9430/" target="_blank" rel="noopener" aria-label="TransformerPath on LinkedIn" title="TransformerPath on LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg></a>
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -136,7 +164,7 @@
 <p>The clock number multiplied by 30 degrees is the angle by which the lower-voltage voltage lags the high-voltage voltage. Clock 0 is in phase. Clock 1 is 30 degrees of lag. Clock 11 is 330 degrees of lag, which is 30 degrees of lead. The common distribution symbol Dyn11 and the common transmission symbol YNd1 are not the same displacement. They cannot be substituted because both contain the digit 1.</p>
 <p>IEEE nameplates built to IEEE C57.12.00 commonly show a phasor diagram and an angular displacement in degrees rather than a clock number. Use the diagram on the plate you have. A conversion is safe only when you can point to the same two phasors on both drawings. A table copied from a different pair of windings, or from a tertiary, will be wrong.</p>
 <p>The displacement comes from how the windings are seated on the core and how the terminals are labelled. It is not a setting in a relay. Changing it in the field means reterminating windings, which is a factory or a workshop operation with a new ratio test and a new diagram, not a link on a marshalling panel. Off-circuit links that choose between two factory-provided groups are a different matter: they exist only when the manufacturer provided them, and the plate lists both groups. Do not assume a link exists because a sister utility uses one.</p>
-<p>The neutral brought out, the n in the symbol, is a construction fact. A star winding without the neutral brought out cannot be used as a four-wire distribution winding and cannot be earthed through a resistor at that winding. The inquiry has to say whether the neutral is required. A stabilizing tertiary, often delta, may be brought out to bushings or buried. A buried tertiary still affects zero-sequence behaviour and fault current. The single-line diagram should show it even when there is no external terminal.</p>
+<p>The neutral brought out, the n in the symbol, is a construction fact. A star winding without the neutral brought out cannot be used as a four-wire distribution winding and cannot be earthed through a resistor at that winding. The inquiry has to say whether the neutral is required. A stabilising tertiary, often delta, may be brought out to bushings or buried. A buried tertiary still affects zero-sequence behaviour and fault current. The single-line diagram should show it even when there is no external terminal.</p>
 <h2>Conditions for parallel operation</h2>
 <p>Two transformers can be operated in parallel on both sides only when several conditions are true together. The frequency is the same. The rated voltage ratio is the same, or the tap positions make it the same within a tight band. The vector group has the same phase displacement, or a documented pair of groups that produce the same displacement with the terminals that will actually be joined. The percent impedance is close enough that the circulating current and the load share are acceptable. IEC 60076-1 gives impedance tolerances for a single unit. Those tolerances are not automatically tight enough for two units on one bus. If the units must share, the inquiry should say so and should state the existing unit's tested impedance, ratio, and group.</p>
 <p>Polarity and terminal marking have to agree when the cables are made up. A correct group with H1 landed on H2 is a wiring error, not a nameplate error. The site ratio and polarity test, part of the checks in IEEE C57.152 and of ordinary commissioning against the factory report, is what catches it. Do not close the parallel breaker on the strength of the symbol printed in the inquiry. Close it on the test sheet that matches this serial number.</p>
@@ -144,11 +172,11 @@
 <p>A small ratio difference drives a circulating current around the two transformers, through their impedances, even with no load on the bus. The current heats both units and uses thermal capacity. On-load tap changers that are not on the same tap, or not controlled by one master, will walk apart. The operating instruction should say who follows whom, and what happens when one changer reaches the end of its range. That instruction is an operating rule. It is not fixed by the vector group.</p>
 <p>Impedance mismatch shares the load in inverse proportion to the impedances, for units on the same tap and the same ratio. The unit with the lower percent impedance takes more of the current. If one unit is 10 percent and the other is 15 percent at the same power base, the share is uneven. Put both impedances on the same power base before you compare them. The nameplate percent is quoted at its own rated power. A 20 MVA unit and a 40 MVA unit are not compared by reading the two percents as if the bases matched.</p>
 <h2>Zero-sequence paths and earthing</h2>
-<p>The vector group also says how zero-sequence current can flow. A delta winding is a short circuit to zero-sequence voltage inside the transformer and does not pass zero-sequence current to a star winding's external circuit in the way a star-star unit does. Earthing a star neutral, leaving it isolated, or earthing it through a resistor or a reactor changes the earth-fault current and the overvoltages on an uncleared fault. Those choices belong in the system study. The transformer can only provide the neutral the construction included.</p>
+<p>The vector group also says how zero-sequence current can flow. A delta winding gives zero-sequence currents a circulating path inside the transformer: they circulate in the delta and are not passed to a star winding's external circuit in the way a star-star unit passes them. Earthing a star neutral, leaving it isolated, or earthing it through a resistor or a reactor changes the earth-fault current and the overvoltages on an uncleared fault. Those choices belong in the system study. The transformer can only provide the neutral the construction included.</p>
 <p>A zigzag earthing transformer, often Zn0 or a similar symbol, is specified for earth-fault current and for a short-time rating, not for continuous load power. Do not read its nameplate power as if it were a distribution transformer that can carry that power continuously between phases. The inquiry should state the earth-fault current, the duration, and the continuous rating of any auxiliary winding.</p>
 <h2>Confirming the group on site</h2>
 <p>On the drawing, confirm the letter, the clock or the angle, which winding has the tap changer, and which neutrals are bushings. On the factory report, confirm the measured voltage ratio on the principal tap and on the extreme taps, and the polarity or the phase relation that the test code requires. IEC 60076-1 includes the voltage-ratio and phase-displacement check among routine tests. IEEE C57.12.90 is the IEEE test code for the same class of measurement.</p>
-<p>On site, repeat the ratio and the phase relation before energization, and compare the result with the factory sheet for this serial number, not with the sister unit. After transport, a ratio that has moved is a reason to stop. It can mean a wrong lead, a tap-changer position, or damage. Frequency-response analysis, under IEC 60076-18 with interpretation aided by IEEE C57.149, is the comparison tool for winding movement. Ratio and frequency response answer different questions. Do both when the contract or the transport justifies it. Do not use one as a substitute for the other.</p>
+<p>On site, repeat the ratio and the phase relation before energisation, and compare the result with the factory sheet for this serial number, not with the sister unit. After transport, a ratio that has moved is a reason to stop. It can mean a wrong lead, a tap-changer position, or damage. Frequency-response analysis, under IEC 60076-18 with interpretation aided by IEEE C57.149, is the comparison tool for winding movement. Ratio and frequency response answer different questions. Do both when the contract or the transport justifies it. Do not use one as a substitute for the other.</p>
 <p>Write the symbol, the standard, and the terminal notation in one sentence. For example: vector group Dyn11 to IEC 60076-1, with the low-voltage neutral brought out, terminal marking to the drawing. If the owner uses IEEE angular displacement, write the degrees and attach the required phasor diagram. If two units will share a bus, attach the existing nameplate and the tested impedance, and state the maximum circulating current you will accept at no load or the maximum impedance difference. Leave the manufacturer to propose a group only when the system study has not started. Once the system earthing and the existing units are known, the group is an owner decision.</p>
 <h2>Other guides</h2>
 <ul>
@@ -170,7 +198,7 @@
       <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>

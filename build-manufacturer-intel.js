@@ -384,7 +384,10 @@ Object.keys(censusByName).forEach((name) => {
   } else {
     rec.provenance_type = 'PUBLIC_SOURCE';
   }
-  rec.last_verified = (rec.research_status === 'ACTIVE_CONFIRMED') ? '2026-08-28' : '2026-08-15';
+  /* Keep a real date already on the record; never mint one from research
+   * status (the old line stamped '2026-08-28' / '2026-08-15' by status —
+   * FIX-ALL 2026-12-26). No real date on file reads as the placeholder. */
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(rec.last_verified || ''))) rec.last_verified = '—';
   if (EXHIBITOR_NEW.has(rec.name)) rec.last_verified = '—';
 
   // Commercial status is a separate axis (always LISTED here unless a paid
