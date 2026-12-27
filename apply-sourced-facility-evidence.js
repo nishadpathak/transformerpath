@@ -8,6 +8,7 @@ const fs = require('fs');
 
 const { dedupePublicPlants } = require('./lib/public-plant-count');
 const { sourcingOnHold } = require('./lib/sourcing-holds');
+const { companyScore } = require('./lib/completeness-score');
 const evidence = JSON.parse(fs.readFileSync('data/sourced-facility-evidence.json', 'utf8'));
 const doc = JSON.parse(fs.readFileSync('data/facilities.json', 'utf8'));
 const companiesDoc = JSON.parse(fs.readFileSync('data/companies.json', 'utf8'));
@@ -90,10 +91,11 @@ const missing = [];
       factory_count: 1,
       capabilities: [],
       commercial_status: 'LISTED',
-      completeness_score: 50,
+      completeness_score: 0,
       provenance: { type: 'PUBLIC_SOURCE', last_verified: p.source_checked_at || '' },
       sources: { website: p.source_url || null, capability_source: '', capability_note: '' }
     });
+    companies[companies.length - 1].completeness_score = companyScore(companies[companies.length - 1]);
     companyById[p.company_id] = { name: name, website: p.source_url || '', country: p.country || row.country || '' };
     companiesDoc.count = companies.length;
   }

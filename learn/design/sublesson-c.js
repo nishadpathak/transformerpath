@@ -1079,7 +1079,7 @@ var specs = [
     ],
     derivation: [
       'The letters name the connections. D is delta, y is star, n means the neutral is brought out, and z is zigzag. The digit is the clock. Twelve is the reference mark. Each hour is 30 degrees. In the convention used with IEC 60076-1, the clock number times 30 degrees is the displacement from 12, taken as the lag of the low-voltage line-to-neutral vector behind the high-voltage vector. Dyn11 puts that low-voltage vector at the 11 o\'clock position. On the face, the 11 mark is 30 degrees from 12. The lag sentence of the convention walks eleven steps and ends on that same mark. Eleven steps are not a different group from the 11 o\'clock position. They are the long way of naming it. Say which sentence you are using, and do not shorten eleven steps into one step.',
-      'One step of lag is 30 degrees at the 1 o\'clock position. That is clock 1, Dyn1, on the other side of 12 from Dyn11. The vectors do not coincide. Tie those terminals together and the voltage difference drives a circulating current through the small impedance between the units. Same letters with a different digit are a different unit. The delta on a distribution Dyn11 is a path for third-harmonic magnetising current, and the star brings a neutral out for a four-wire load. Those are reasons the group is common. They are not a rule that every unit is Dyn11. Clock 12 sits on the reference and is in phase with it. A shared digit is necessary before two units operate in parallel. It does not settle ratio, taps, percent impedance or phase sequence.'
+      'One step of lag is 30 degrees at the 1 o\'clock position. That is clock 1, Dyn1, on the other side of 12 from Dyn11. The vectors do not coincide. Tie those terminals together and the voltage difference drives a circulating current through the small impedance between the units. Same letters with a different digit are a different unit. The delta on a distribution Dyn11 is a path for third-harmonic magnetising current, and the star brings a neutral out for a four-wire load. Those are reasons the group is common. They are not a rule that every unit is Dyn11. Clock 0 sits on the reference and is in phase with it. A shared digit is necessary before two units operate in parallel. It does not settle ratio, taps, percent impedance or phase sequence.'
     ],
     svg: {
       label: 'Dyn11 and Dyn1 sit on opposite sides of 12',
@@ -1149,7 +1149,7 @@ var specs = [
       'List the checks that remain after the digits match.'
     ],
     derivation: [
-      'Practice starts on the face, not in a table of groups. Put the high-voltage vector at 12. Count hours. Each hour is 30 degrees. The clock number times that step is the displacement from 12 used as lag with IEC 60076-1. Clock 11 is the eleventh hour, which is the 11 o\'clock position, and that position is 30 degrees from 12 by the short side of the face. Clock 1 is the first hour, 30 degrees of lag, at 1 o\'clock. Writing "30 degrees" without saying which side of 12 is how Dyn11 gets drawn as Dyn1. Clock 12 is the reference itself, in phase, a full set of hours that returns to the same mark. None of these positions is a tolerance. Two positions either coincide or they do not.',
+      'Practice starts on the face, not in a table of groups. Put the high-voltage vector at 12. Count hours. Each hour is 30 degrees. The clock number times that step is the displacement from 12 used as lag with IEC 60076-1. Clock 11 is the eleventh hour, which is the 11 o\'clock position, and that position is 30 degrees from 12 by the short side of the face. Clock 1 is the first hour, 30 degrees of lag, at 1 o\'clock. Writing "30 degrees" without saying which side of 12 is how Dyn11 gets drawn as Dyn1. Clock 0 is the reference itself, in phase: the clock numbers run 0 to 11, and a full count of hours returns to the reference mark — there is no clock 12. None of these positions is a tolerance. Two positions either coincide or they do not.',
       'After the positions are drawn, the terminal numbers of the teaching unit still have to be handled separately. The line-voltage ratio is ' + N.lineName + '. The turns check is ' + N.lineFromTurns + '. They differ because the connection is delta-star and because 231 V was chosen against ' + N.vlv + ' V. A shared bus cares about the line ratio at the taps in use, not about the raw turns. Percent impedance for load sharing is a further line. The teaching value ' + N.pctX + ' percent is the stated geometry, not a required match and not a standard limit. Phase sequence has to be the same. A Yd11 and a Dyn11 share the digit 11 and still need the voltages and the neutral checked, because the letters have put the star on opposite windings. The neutral the system needs may not be the neutral the second unit has.'
     ],
     svg: {
@@ -1176,12 +1176,12 @@ var specs = [
     ],
     examples: [
       {
-        title: 'clock 11, clock 1 and clock 12',
+        title: 'clock 11, clock 1 and clock 0',
         paras: ['The step is 30 degrees. The direction of the lag convention is away from 12 by the clock number times that step. The face also lets you see that 11 is one hour from 12 on the short side. Both descriptions have to name the side.'],
         lines: [
           'Clock 11: 11 o\'clock, 30 degrees from 12. Not clock 1.',
           'Clock 1: 1 o\'clock, a single 30 degree lag.',
-          'Clock 12: on the reference, in phase. A full count of hours returns to 12.'
+          'Clock 0: on the reference, in phase. The clock numbers run 0 to 11.'
         ]
       },
       {
