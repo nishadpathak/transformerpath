@@ -3,7 +3,7 @@
   "selection": "top 50 by (100 - score) x demand, among profiles with >=1 enrichable internal fact",
   "demand_proxy": "country prominence (census manufacturers in HQ country / largest country count) x (0.5 + category prominence = largest transformer-type share among the profile's types)",
   "profiles_enriched": 50,
-  "facts_written": 143,
+  "facts_written": 145,
   "profiles": {
     "marsons-ltd": {
       "name": "Marsons Ltd",
@@ -855,26 +855,6 @@
         }
       ]
     },
-    "beta-enerji": {
-      "name": "Beta Enerji",
-      "score_before": 10,
-      "demand": 0.2937,
-      "priority": 26.43,
-      "facts": [
-        {
-          "kind": "intel",
-          "text": "TransformerPath Intel: Turkiye/Azerbaijan: Beta Enerji signs two power-transformer contracts worth USD 631,400 and EUR 899,600, effective 22 Dec 2026 (22 Dec 2026)",
-          "source_dataset": "data/intel.json",
-          "source_url": "https://www.kap.org.tr/Bildirim/1715230"
-        },
-        {
-          "kind": "development",
-          "text": "Sourced development: Turkiye/Azerbaijan: Beta Enerji signs two power-transformer contracts worth USD 631,400 and EUR 899,600, effective 22 Dec 2026",
-          "source_dataset": "data/company-developments.json",
-          "source_url": "https://www.kap.org.tr/Bildirim/1715230"
-        }
-      ]
-    },
     "ge-vernova-grid-solutions": {
       "name": "GE Vernova (Grid Solutions)",
       "score_before": 10,
@@ -924,6 +904,38 @@
           "text": "Sourced development: Hitachi Energy inaugurates USD 70m power transformer factory and service center in Dilovası, Türkiye",
           "source_dataset": "data/company-developments.json",
           "source_url": "https://www.hitachienergy.com/ch/de/news-and-events/press-releases/2026/06/tr-hitachi-energy-inaugurates-power-transformers-factory-and-service-center-in-dilovas-turkiye"
+        }
+      ]
+    },
+    "beta-enerji": {
+      "name": "Beta Enerji",
+      "score_before": 13,
+      "demand": 0.2937,
+      "priority": 25.55,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Turkiye/Azerbaijan: Beta Enerji signs two power-transformer contracts worth USD 631,400 and EUR 899,600, effective 22 Dec 2026 (22 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.kap.org.tr/Bildirim/1715230"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Turkiye: Beta Enerji ranks first in TEIAS tender for three 80(100) MVA transformers worth TRY 117 million; contract not yet signed (25 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.kap.org.tr/tr/Bildirim/1717139"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Turkiye: Beta Enerji ranks first in TEIAS tender for three 80(100) MVA transformers worth TRY 117 million; contract not yet signed",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.kap.org.tr/tr/Bildirim/1717139"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Turkiye/Azerbaijan: Beta Enerji signs two power-transformer contracts worth USD 631,400 and EUR 899,600, effective 22 Dec 2026",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.kap.org.tr/Bildirim/1715230"
         }
       ]
     },
