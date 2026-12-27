@@ -151,6 +151,36 @@ function dirPages(relDir) {
   }).filter(Boolean);
 }
 
+
+/* Flagship event editions for the llms-full Events section (2026-12-26
+ * events pack): the next confirmed upcoming editions in the top tier of
+ * the events programme, labelled with their recorded dates and city so
+ * an answer engine can cite a date without opening the page. Selection
+ * is data-driven at build time; nothing is hand-picked or invented. */
+const EVENT_TIERS = { CORE: 2, HIGH: 1, ADJACENT: 0 };
+function flagshipEvents(limit) {
+  let raw;
+  try { raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'events.json'), 'utf8')); }
+  catch (e) { return []; }
+  const list = Array.isArray(raw) ? raw : (raw.events || []);
+  const today = new Date(Date.now() + 4 * 3600 * 1000).toISOString().slice(0, 10);
+  return list.filter(function (ev) {
+    return ev && String(ev.date_status || '').toUpperCase() === 'CONFIRMED' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(String(ev.start || '')) && String(ev.start) >= today &&
+      (EVENT_TIERS[String(ev.relevance_tier || '').toUpperCase()] || 0) >= 1 && ev.id;
+  }).sort(function (a, b) {
+    return (EVENT_TIERS[String(b.relevance_tier || '').toUpperCase()] - EVENT_TIERS[String(a.relevance_tier || '').toUpperCase()]) ||
+      String(a.start).localeCompare(String(b.start));
+  }).slice(0, limit || 8);
+}
+function eventDateLabel(ev) {
+  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function f(d) { const p = String(d).split('-'); return M[Number(p[1]) - 1] + ' ' + Number(p[2]) + ', ' + p[0]; }
+  const s = f(ev.start);
+  if (!ev.end || ev.end === ev.start) return s;
+  return s + ' to ' + f(ev.end);
+}
+
 function guides() {
   const dir = path.join(ROOT, 'guides');
   const out = [];
@@ -354,7 +384,17 @@ function main() {
   ].filter(Boolean)));
   full.push(section('Tenders', [fullBullet(tenders), fullBullet(tenderCountries), fullBullet(page('rfq.html'), 'RFQ board')].filter(Boolean)));
   full.push(section('Lead times and factory capacity', [fullBullet(lead), fullBullet(capacity)].filter(Boolean)));
-  full.push(section('Events', [fullBullet(events), fullBullet(speakers, 'Event speakers')].filter(Boolean)));
+  full.push(section('Events', [fullBullet(events), fullBullet(speakers, 'Event speakers')]
+    .concat(dirPages('events/country').map(function (p) { return fullBullet(p, p.title); }))
+    .concat(dirPages('events/type').map(function (p) { return fullBullet(p, p.title); }))
+    .concat(dirPages('events/region').map(function (p) { return fullBullet(p, p.title); }))
+    .concat(flagshipEvents(8).map(function (ev) {
+      const p = page('events/' + ev.id + '/index.html');
+      if (!p) return '';
+      const where = [ev.city, ev.country].filter(Boolean).join(', ');
+      return fullBullet(p, String(ev.name || ev.id) + ' \u2014 ' + eventDateLabel(ev) + (where ? ', ' + where : ''));
+    }))
+    .filter(Boolean)));
   full.push(section('Intel', intelLines()));
   full.push(section('Guides', guides().map(function (p) { return fullBullet(p, p.title); })));
   full.push(section('Knowledge: transformer questions answered', [fullBullet(page('knowledge.html'), 'Knowledge library')].concat(knowledgeArticles().map(function (p) {
