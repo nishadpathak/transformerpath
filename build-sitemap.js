@@ -1,9 +1,25 @@
 #!/usr/bin/env node
 /* build-sitemap.js — sitemap from published HTML on disk.
- * Skips noindex, refresh stubs, iCloud conflict copies, admin/_partials,
- * fo-verify.html (ownership file, served unchanged), and the legacy
- * /transformerpath/ copy (those URLs 301 or noindex).
- * lastmod is the content date from lib/sitemap-dates.js. Never the build clock.
+ * POLICY (2026-12-26, FIX-ALL Stream D): the sitemap set is EVERY built page
+ * that is indexable. A page is offered unless one of these holds:
+ *   - robots meta noindex, or a meta-refresh stub (isIndexable);
+ *   - its URL is a permanent 301 (lib/site-redirects) — a sitemap lists 200s;
+ *   - its canonical points at another URL (aliases consolidate there);
+ *   - it is on the explicit internal list: SKIP_DIR / SKIP_FILE below
+ *     (admin, _partials, functions, archive, 404.html, offline.html,
+ *     admin.html, fo-verify.html ownership file, iCloud conflict copies,
+ *     the legacy /transformerpath/ copy).
+ * Everything else is included — accessories detail, directory listings,
+ * knowledge, and ALL events including ended editions. Ended event pages are
+ * indexable and self-canonical, stay linked from their series hubs, and are
+ * labelled with their real (past) dates on the page; omitting them hid 209
+ * indexable pages from the sitemap (census V4 §2). Their lastmod is the
+ * content date, so nothing about the listing claims they are upcoming.
+ * lastmod is the content date from lib/sitemap-dates.js. The only exception:
+ * a page with no source or cache date is included with the build date as
+ * lastmod and logged by name (fallbackDated) — a page that exists today and
+ * has no recorded date changed no later than today, and failing the whole
+ * build over one undated page (the old behaviour) shipped no sitemap at all.
  * Run: node build-sitemap.js
  */
 'use strict';
@@ -38,6 +54,30 @@ function isIndexable(filePath) {
   return true;
 }
 
+/* Canonical of a built page, normalised the way check-sitemap.js compares
+ * (origin + path, /index.html folded to /). '' when the page has none. */
+function canonicalOf(filePath) {
+  let head = '';
+  try { head = fs.readFileSync(filePath, 'utf8').slice(0, 12000); } catch (e) { return ''; }
+  const m = head.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)
+    || head.match(/<link[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["']/i);
+  if (!m) return '';
+  try {
+    const u = new URL(m[1]);
+    let p = u.pathname;
+    if (p.endsWith('/index.html')) p = p.slice(0, -'index.html'.length);
+    return u.origin + p;
+  } catch (e) { return ''; }
+}
+function normLoc(loc) {
+  try {
+    const u = new URL(loc);
+    let p = u.pathname;
+    if (p.endsWith('/index.html')) p = p.slice(0, -'index.html'.length);
+    return u.origin + p;
+  } catch (e) { return String(loc || ''); }
+}
+
 function toUrl(rel) {
   const posix = rel.split(path.sep).join('/');
   if (posix === 'index.html') return 'https://transformerpath.com/';
@@ -68,10 +108,11 @@ function publicPath(rel) {
   return '/' + rel;
 }
 
-/* Past event editions stay reachable from their series hub but leave the
- * sitemap: only active/upcoming editions and series hubs are submitted.
- * The end date comes from the canonical register, never the page title. */
+/* Past-event lookup, kept for other checks that ask whether an edition has
+ * ended (the end date comes from the canonical register, never the page
+ * title). The sitemap no longer omits past editions — see the header policy. */
 const pastEventSlugsCache = {};
+const eventEndBySlug = {};
 function pastEventSlugs(today) {
   const day = today || require('./lib/event-display').dubaiToday();
   if (pastEventSlugsCache[day]) return pastEventSlugsCache[day];
@@ -80,11 +121,23 @@ function pastEventSlugs(today) {
     const canon = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'events-canonical.json'), 'utf8'));
     (canon.canonical_editions || []).forEach(function (ev) {
       const end = ev && (ev.end || ev.e);
-      if (ev && ev.id && /^\d{4}-\d{2}-\d{2}$/.test(String(end || '')) && end < day) out.add(ev.id);
+      if (ev && ev.id && /^\d{4}-\d{2}-\d{2}$/.test(String(end || ''))) {
+        eventEndBySlug[ev.id] = String(end);
+        if (end < day) out.add(ev.id);
+      }
     });
   } catch (e) { /* no register: omit nothing */ }
   pastEventSlugsCache[day] = out;
   return out;
+}
+/* An event page with no other content date is dated by its edition's end
+ * date from the canonical register — a real date in the page's own record,
+ * not the build clock. */
+function eventEndFor(rel) {
+  const m = String(rel || '').match(/^events\/([a-z0-9-]+)\/index\.html$/);
+  if (!m) return '';
+  pastEventSlugs();
+  return eventEndBySlug[m[1]] || '';
 }
 function isPastEventPage(rel, today) {
   const m = String(rel || '').match(/^events\/([a-z0-9-]+)\/index\.html$/);
@@ -92,10 +145,8 @@ function isPastEventPage(rel, today) {
 }
 
 function rowDecision(rel, lastmod) {
-  if (isPastEventPage(rel)) return 'omit';
   if (lastmod) return 'include';
-  if (String(rel || '').indexOf('tenders/') === 0) return 'omit';
-  return 'missing';
+  return 'fallback';
 }
 
 function writeSitemap() {
@@ -110,7 +161,7 @@ function writeSitemap() {
   const missing = [];
   const omitted = [];
   let redirectSkips = 0;
-  let groupSkips = 0;
+  let canonSkips = 0;
   let futureCaps = 0;
   rows.sort(function (a, b) { return a.loc.localeCompare(b.loc); }).forEach(function (r) {
     if (seen.has(r.loc)) return;
@@ -120,19 +171,21 @@ function writeSitemap() {
       redirectSkips++;
       return;
     }
-    if (manufacturerSitemap.kindForRel(r.rel, published) === 'group') {
-      groupSkips++;
+    const canon = canonicalOf(path.join(ROOT, r.rel));
+    if (!canon || canon !== normLoc(r.loc)) {
+      // No canonical, or the canonical consolidates this page into another
+      // URL: check-sitemap.js would fail the build on either, and the
+      // canonical target is the offerable page. (This replaces the old
+      // manufacturer 'group' skip: group/alias profiles whose canonical is
+      // their own URL are indexable pages and are now offered.)
+      canonSkips++;
       return;
     }
-    const lastmod = dates.dateFor(r.rel, dated, dated.pages);
+    let lastmod = dates.dateFor(r.rel, dated, dated.pages);
     const decision = rowDecision(r.rel, lastmod);
-    if (decision === 'omit') {
-      omitted.push(r.rel);
-      return;
-    }
-    if (decision === 'missing') {
+    if (decision === 'fallback') {
+      lastmod = eventEndFor(r.rel) || new Date().toISOString().slice(0, 10);
       missing.push(r.rel);
-      return;
     }
     var top = r.rel.split('/')[0];
     var section = ['manufacturers','accessories','events','grids','directory','guides','intel','markets','tenders'].indexOf(top) !== -1 ? top
@@ -173,14 +226,9 @@ function writeSitemap() {
     });
     if (intelAdded) console.log('sitemap added ' + intelAdded + ' Intel item pages from the register');
   } catch (e) { /* no register: walk rows only */ }
-  if (omitted.length) {
-    console.log('sitemap omitted ' + omitted.length + ' undated tender / past event pages:');
-    omitted.forEach(function (m) { console.log('  ' + m); });
-  }
   if (missing.length) {
-    console.error('sitemap lastmod missing for ' + missing.length + ' pages (no source date, no cache):');
-    missing.slice(0, 30).forEach(function (m) { console.error('  ' + m); });
-    process.exit(1);
+    console.log('sitemap fallback-dated ' + missing.length + ' pages (no source date, no cache; event pages use their register end date, the rest the build date):');
+    missing.forEach(function (m) { console.log('  ' + m); });
   }
   if (!dated.fromCache) {
     const cachePath = path.join(ROOT, 'data', 'sitemap-content-dates.json');
@@ -203,7 +251,7 @@ function writeSitemap() {
   unique.forEach(function (r) { distinct[r.lastmod] = 1; });
   if (futureCaps) console.log('sitemap capped ' + futureCaps + ' future lastmod dates at today');
   if (redirectSkips) console.log('sitemap skipped ' + redirectSkips + ' URLs that 301');
-  if (groupSkips) console.log('sitemap skipped ' + groupSkips + ' group or alias profiles that are not census companies');
+  if (canonSkips) console.log('sitemap skipped ' + canonSkips + ' pages with no canonical or a canonical pointing at another URL');
   manufacturerSitemap.writeReport(ROOT);
   console.log('sitemap.xml wrote ' + unique.length + ' URLs as ' + planned.kind + ' (' + planned.files.length + ' file' + (planned.files.length === 1 ? '' : 's') + '), ' + Object.keys(distinct).length + ' distinct lastmod dates');
   return unique.length;

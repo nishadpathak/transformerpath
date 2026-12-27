@@ -119,7 +119,7 @@ function getOrCreateCompany(rawName, website, country, region) {
       completeness_score: 50,
       provenance: {
         type: 'PUBLIC_SOURCE',
-        last_verified: '2026-08-28'
+        last_verified: ''
       },
       sources: {
         website: website || null,
@@ -294,7 +294,7 @@ function addFacility(opts) {
     source: opts.source || 'TransformerPath factory inventory',
     source_tier: opts.claim_type === 'INDEPENDENTLY_SOURCED' ? 'Tier A' : 'Tier C',
     source_url: opts.source_url || '',
-    last_checked: opts.last_checked || '2026-08-28',
+    last_checked: opts.last_checked || '',
     confidence: opts.status === 'OPERATIONAL' ? 'HIGH' : 'LIMITED'
   };
   facilitiesList.push(facility);
@@ -356,7 +356,7 @@ INTEL.forEach((c) => {
       claim_type: f.claim_type || '',
       source: f.source_url ? 'Company intelligence store (sourced plant)' : 'Company intelligence store (listed plant city)',
       source_url: f.source_url || f.url || c.website || '',
-      last_checked: c.last_verified || '2026-08-28',
+      last_checked: c.last_verified || '',
       certs: c.reported_certs || [],
       public_count: sourced
     });

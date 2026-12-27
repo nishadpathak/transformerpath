@@ -89,7 +89,8 @@ TENDERS.forEach((t) => {
     // AWARDED tender with real source URLs). This is distinct from the
     // transformer-SCOPE confidence (transformer_scope), which may be INFERRED.
     award_status: 'CONFIRMED',
-    last_verified: t.last_verified || new Date().toISOString().slice(0, 10),
+    /* The build clock is not a verification date (FIX-ALL 2026-12-26). */
+    last_verified: t.last_verified || '',
     _derived: isProjectDerived,
   });
 });
