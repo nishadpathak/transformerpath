@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* SEO title/meta templates: budgets, real counts, no invented fields.
- * Title target 50-62 (65 hard max), meta target 140-155 (160 hard max).
+ * Title target 50-60 (60 hard max — census V4 counts >60 as a defect;
+ * updated by FIX-ALL Stream A, 2026-12-26), meta target 140-155 (160 hard max).
  * Run: node tests/seo-title-meta.test.js */
 'use strict';
 const fs = require('fs');
@@ -13,7 +14,7 @@ function check(cond, msg) {
   else { failed++; console.error('FAIL ' + msg); }
 }
 function budgets(label, copy) {
-  check(copy.title.length <= tm.TITLE_HARD_MAX, label + ' title <=65 (' + copy.title.length + '): ' + copy.title);
+  check(copy.title.length <= tm.TITLE_HARD_MAX, label + ' title <=60 (' + copy.title.length + '): ' + copy.title);
   check(copy.description.length >= tm.META_TARGET_MIN && copy.description.length <= tm.META_TARGET_MAX,
     label + ' meta 140-155 (' + copy.description.length + '): ' + copy.description);
 }
@@ -26,11 +27,11 @@ check(stats.manufacturers === 1140 && stats.tenders === tenderRegister.length &&
   'real counts on file: 1140 manufacturers, tenders = register length, 74 awards');
 
 budgets('capability 765kV', tm.capabilityCopy('765 kV Transformer Manufacturers', 11));
-check(tm.capabilityCopy('765 kV Transformer Manufacturers', 11).title.indexOf('(11 tracked)') !== -1,
-  'capability title keeps real tracked count');
+check(tm.capabilityCopy('765 kV Transformer Manufacturers', 11).title.indexOf('(11)') !== -1,
+  'capability title keeps real tracked count (the word "tracked" no longer fits the 60-char budget; the count itself stays)');
 budgets('company example', tm.companyCopy('Example Transformer Works', 'Germany'));
-check(tm.companyCopy('Example Transformer Works', 'Germany').title === 'Example Transformer Works — Maker (Germany) | TransformerPath',
-  'company title matches supplied example');
+check(tm.companyCopy('Example Transformer Works', 'Germany').title === 'Example Transformer — Maker (Germany) | TransformerPath',
+  'company title matches supplied example (name word-cut to fit the 60-char budget; full name stays in the H1)');
 budgets('tender Serbia', tm.tenderCopy({
   country: 'Serbia', buyer: 'EPS', status: 'OPEN', transformer_scope: 'CONFIRMED',
   rating: '400 MVA, 225/15 kV GSU', deadline: '2026-12-16',
