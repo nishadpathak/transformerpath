@@ -183,6 +183,15 @@ assert(article.datePublished === '2026-10-08', 'NewsArticle uses the source date
 assert(article.publisher['@id'] === 'https://transformerpath.com/#organization', 'publisher is the TransformerPath Organization');
 assert(article.author['@id'] === 'https://transformerpath.com/#organization', 'author is the TransformerPath Organization');
 assert(article.citation === 'https://balkangreenenergynews.com/example' && article.isBasedOn === article.citation, 'source outlet carried as citation only');
+assert(article.image === 'https://transformerpath.com/brand/og-image.png', 'NewsArticle carries the site image');
+const withUrl = schema.newsArticleNode('https://transformerpath.com/intel.html', {
+  id: 'p-news-example',
+  headline: 'Kolektor Etra opens a hall',
+  datePublished: '2026-10-08',
+  publisher: 'Balkan Green Energy News',
+  url: 'https://transformerpath.com/intel/2026/10/kolektor-etra-opens-a-hall/'
+});
+assert(withUrl.url === 'https://transformerpath.com/intel/2026/10/kolektor-etra-opens-a-hall/', 'hub NewsArticle keeps the item canonical url');
 assert(schema.newsArticleNode('https://transformerpath.com/intel.html', { id: 'x', headline: 'No date', publisher: 'Desk' }) === null, 'undated item is not a NewsArticle');
 
 const named = schema.newsArticleNode('https://transformerpath.com/intel.html', {

@@ -711,8 +711,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "general-substation",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "26 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "26 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Oman: DCRP renews Al Jizzi approvals for five oil-filled distribution transformer ratings",
@@ -763,7 +765,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Saudi Press Agency reporting via trade press; no Hitachi Energy primary release found as of 11 Dec 2026, so graded below CONFIRMED. Lead surfaced via user-shared LinkedIn links and verified independently; no LinkedIn text copied.",
         "equipment_scope": "general-substation",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "1 Dec 2026"
       },
       {
         "title": "Oman: Nama PWP launches RfQ for three hydrogen-ready IPPs totalling 3,155 MW (pipeline; transformer scope not stated)",
@@ -778,7 +782,9 @@
         "publication_date": "2026-12-03",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the RfQ launch (primary Oman PWP release). Transformer scope is not stated in the release and none is inferred. Lead surfaced via user-shared LinkedIn links and verified independently.",
-        "equipment_scope": "unclear"
+        "equipment_scope": "unclear",
+        "age_tier": "RECENT",
+        "date_label": "3 Dec 2026"
       },
       {
         "title": "Saudi Arabia: Westinghouse board approves indicative AP1000 offer for first nuclear plant programme (proposal, not award)",
@@ -795,7 +801,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for board approval of the indicative offer (primary Westinghouse release); explicitly not an award. Lead surfaced via user-shared LinkedIn links and verified independently.",
         "equipment_scope": "unclear",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "8 Dec 2026"
       },
       {
         "title": "Saudi Arabia: Interior Ministry tenders 132/13.8 kV main substation for Riyadh security medical complex, bids due 16 Jan 2027",
@@ -810,7 +818,9 @@
         "publication_date": "2026-12-16",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the tender's existence, buyer, voltage, location and dates: official Etimad notice read directly 16 Dec 2026 [ar] (competition 61/26/53/1; enquiries to 27 Dec 2026, bids due 16 Jan 2027, opening 17 Jan 2027, expected award 15 Mar 2027). Transformer scope is INFERRED only: the notice names a 132/13.8 kV main substation and classifies it under power substations, but gives no unit count, MVA, specification or manufacturer, and the SAR 500 figure on the notice is not treated as project value. Open tender, not an award.",
-        "equipment_scope": "general-substation"
+        "equipment_scope": "general-substation",
+        "age_tier": "RECENT",
+        "date_label": "16 Dec 2026"
       }
     ]
   },
@@ -1272,8 +1282,10 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Primary POWERGRID corrigendum marked CANCEL. This is cancellation of an earlier tender, not a newly issued tender.",
         "equipment_scope": "transformer",
-        "age_tier": "RECENT",
-        "date_label": "20 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "20 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "India: POWERGRID tenders 11 single-phase 500 MVA transformers (package 7TR-25-BULK)",
@@ -1289,8 +1301,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "23 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "23 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "India: POWERGRID tenders 13 single-phase 500 MVA transformers (package 7TR-22-BULK)",
@@ -1306,8 +1320,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "23 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "23 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "India: BHEL Bhopal lists revised closing date for pressboard bushing shields",
@@ -1322,8 +1338,10 @@
         "publication_date": "2026-11-25",
         "evidence_grade": "CONFIRMED",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "25 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "25 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "India: TMC files updated plan for 78,000 MVA Halol transformer factory",
@@ -1411,7 +1429,7 @@
         "evidence_note": "Evidence: SUPPORTED. T&D India article published 2026-12-10T10:18:55+00:00 reporting POWERGRID's 9 December 2026 stock-exchange disclosure of the Ministry of Power's 8 December 2026 approval. No primary filing was retrieved. The report does not name a transformer, so equipment scope is general-substation.",
         "equipment_scope": "general-substation",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -1429,7 +1447,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the MoU signing (primary Toshiba India release, 9 Dec 2026); the facilities themselves are planned only. User-flagged lead verified independently against the primary source; no site, schedule or capacity inferred.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "9 Dec 2026"
       },
       {
         "title": "India: Core4 Engineers accepts four KPTCL LoIs worth Rs 34.41 crore for 20 MVA transformer works at four Hassan 66/11 kV substations",
@@ -1446,7 +1466,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. The BSE filing itself (11 Dec 2026, 18:23 IST) was not retrieved directly; its contents are corroborated consistently across multiple independent filing reports quoting the same value (Rs 34,41,28,854.11 incl. GST), dates, consortium and four-work scope. LoI acceptance is not completion; manufacturer and per-work values are undisclosed.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "11 Dec 2026"
       },
       {
         "title": "India: Supreme Power Equipment wins approx. Rs 11.40 crore order for 20 MVA power transformers",
@@ -1462,7 +1484,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Order details read from a report of the company's NSE Regulation 30 disclosure dated 16 Dec 2026 (acceptance 10:34 IST) and corroborated by the company's syndicated 16 Dec press release with matching value, rating and timeline; the NSE filing PDF itself was not retrieved directly, so not graded CONFIRMED. Unit count, voltage, customer identity and delivery sites are undisclosed and are not inferred.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "16 Dec 2026"
       },
       {
         "title": "India: Atlanta Electricals receives GETCO letter of intent for 127 transformers, 2,100 MVA, approx. Rs 305.08 crore",
@@ -1478,7 +1502,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. CNBC-TV18 report read directly 17 Dec 2026 and corroborated by multiple reports of Atlanta Electricals' 16 Dec 2026 Regulation 30 exchange filing and press release with matching buyer, tender E-3100, 127 units, 88x15 + 39x20 MVA at 66/11.55 kV, 2,100 MVA, 119 mineral-oil / 8 natural-ester split, 3- and 6-month delivery commencement and type-test condition for the formal Letter of Award; the filing PDF itself was not retrieved directly, so not graded CONFIRMED. Value tax basis conflicts between the two company documents (net of GST in the intimation, including GST in the press release) and is labelled unresolved, not chosen. LOI only, variable price: not a final contract value.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "16 Dec 2026"
       },
       {
         "title": "India: Atlanta Electricals receives APTRANSCO letter of intent for 95 transformers, 4,750 MVA, approx. Rs 523.21 crore",
@@ -1494,7 +1520,11 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED (primary exchange filing, verified 16 Dec 2026 from the intel queue): Atlanta Electricals Regulation 30 filing dated 25 Nov 2026, APTRANSCO Tender Specification No. PMM23-E-68/2026, 95 x 50 MVA 132/33 kV, 4,750 MVA, approx. Rs 523.21 crore net of GST, delivery commencement within eight months of the LoI and phased thereafter. Exact LoI date, delivery locations and completion date not disclosed and not inferred. Published 17 Dec 2026 evening as correctly-dated backfill; do not present as fresh December news. Distinct from the August 2026 APTRANSCO 12 x 160 MVA order and the 16 Dec 2026 GETCO LOI already in Intel.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "BACKGROUND",
+        "date_label": "25 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "India: Voltamp Transformers receives GETCO letter of intent worth approx. Rs 341.46 crore for power transformers",
@@ -1510,7 +1540,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. CNBC-TV18 report of Voltamp's 17 Dec 2026 BSE/NSE filing read directly 18 Dec 2026, corroborated by Free Press Journal, Moneycontrol and filing-summary reports of the same disclosure: GETCO LOI, approx. Rs 341.46 crore excl. GST, design/manufacture/testing/supply of various ratings, execution within 16 months, domestic, not related-party. Filing PDF not retrieved; unit count, MVA/kV, tender reference, delivery locations and the 16-month start date are undisclosed in reports read and not inferred. Distinct from the Atlanta Electricals GETCO LOI (16 Dec, in Intel) and the TMC Transformers GETCO LOI (17 Dec, same batch); no assumption that all three sit under one tender.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "17 Dec 2026"
       },
       {
         "title": "India: TMC Transformers receives GETCO letter of intent for 44 transformers, 740 MVA, Rs 106.15 crore",
@@ -1526,7 +1558,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED. The issuer's 17 Dec NSE filing confirms the GETCO E-3100 letter of intent, not completed deliveries. Annexure A states 44 units, 740 MVA total, 66/11.55 kV and INR 106.15 crore. Delivery commencement periods are three months for 15 MVA and six for 20 MVA, followed by phased deliveries. No unit split, tax basis or final delivery date is specified.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "17 Dec 2026"
       },
       {
         "title": "India: PFC Consulting qualifies three bidders for Rajouri-II and Akhnoor-II 220/132 kV substations in Jammu and Kashmir",
@@ -1541,7 +1575,9 @@
         "publication_date": "2026-12-17",
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Two independent reports read directly 19 Dec 2026 agree on the three qualified bidders, the 220/132 kV Rajouri-II/Akhnoor-II scope, the Siot downstream network and BOOT structure (Power Peak Digest 17 Dec; The Infra Post 18 Dec). Transformer unit breakdown (2x160 MVA at Rajouri-II; 2x160 MVA + 2x50 MVA at Akhnoor-II) and the 30-month timeline appear in one report only and are labelled reported/unconfirmed. Official PFC Consulting qualification notice not retrieved. Qualification only: no award, winner or manufacturer.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "17 Dec 2026"
       },
       {
         "title": "India: POWERGRID invites bids for Dharamjaigarh 765 kV GIS extension package tied to 3x1,500 MVA ICT augmentation (bids due 14 Jan 2027)",
@@ -1556,7 +1592,9 @@
         "publication_date": "2026-12-17",
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Full IFB text read 20 Dec 2026 via a tender-register reproduction (POWERGRID PRANIT portal itself not read directly) states issuance 17 Dec 2026, package SS 207T, 3x1,500 MVA ICT project context, 27-month completion and 14 Jan 2027 11:00 IST bid deadline; REC's 1 Dec 2026 exchange filing independently corroborates the Dharamjaigarh 3x1,500 MVA project, RECPDCL as bid process coordinator and SPV transfer on TBCB selection. The IFB scope read is substation-extension equipment; ICT supply inclusion is unstated, so transformer_scope_confirmed is false and no equipment order is inferred.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "17 Dec 2026"
       },
       {
         "title": "India: Uttarakhand UPCL tenders 30 × 12.5 MVA 33/11 kV power transformers, est. Rs 55.62 crore, bids due 1 Jan 2027",
@@ -1571,7 +1609,9 @@
         "publication_date": "2026-12-21",
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Detailed reproduction of the Government of Uttarakhand eProcurement portal notice read 22 Dec 2026 gives reference, portal ID, 30 × 33/11 kV 12.5 MVA scope, Rs 55,62,10,000 value, EMD, dates and 210-day period; the official portal tender link is session-bound and was not read directly, hence SUPPORTED not CONFIRMED. Delivery locations are stated only as per specification and are not inferred. Open tender, no award.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "FRESH",
+        "date_label": "21 Dec 2026"
       },
       {
         "title": "India: APTRANSCO 21 × 160 MVA auto-transformer LOI disclosed identically by Atlanta Electricals and Indo Tech — separate lots or duplicate unverified",
@@ -1588,7 +1628,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED that both exchange filings were made on 22 Dec 2026 — Atlanta Electricals NSE filing 13:32 IST (Tender PMM21-69/2026 Lot-3, Rs 296.54 crore net of GST) and Indo Tech Transformers NSE filing 16:42 IST (Rs 296.54 crore plus taxes, no lot reference), both primary PDFs read 22 Dec 2026. UNRESOLVED whether they are separate lots/awards or a duplicate disclosure: identical quantity, rating, value and schedule. Not double-counted; no company silently preferred beyond Atlanta's tender-identified Lot-3. LOI is not a purchase order; LOI issue date not stated in Atlanta filing. Distinct from Atlanta's 25 Nov 2026 APTRANSCO LOI (95 x 50 MVA) and its GETCO LOI.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "22 Dec 2026"
       },
       {
         "title": "India: transformation capacity to rise from 1,541 GVA to 2,345 GVA by 2032 under the National Electricity Plan, Ministry of Power year-end review states",
@@ -1605,7 +1647,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED. The Ministry of Power Year-End Review 2026 (released 21 Dec 2026 via PIB, Release ID 2352234; full text read 24 Dec 2026) states verbatim that under the National Electricity Plan for 2023-2032 the transmission network is targeted to expand from 5.13 lakh circuit kilometres in October 2026 to 5.9 lakh circuit kilometres by 2032, transformation capacity from 1,541 GVA to 2,345 GVA, and inter-regional transmission capacity from 120 GW to 168 GW, and that 14,238 circuit km of lines and 1,33,755 MVA of transformation capacity (220 kV and above) were added during 2026. The 2,345 GVA endpoint and 220 kV-and-above scope are corroborated by the PIB National Electricity Plan release and by a Lok Sabha answer of 30 Jul 2026. Differing base figures (1,398 GVA Nov 2025; 1,478 GVA Jun 2026) are dated snapshots, not a conflict. The +52% is arithmetic on the ministry's own figures (2,345 / 1,541). The lead surfaced via an investor's X post of 23 Dec 2026; the post's figures were not used and no post text was copied.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "21 Dec 2026"
       },
       {
         "title": "India: TARIL announces Rs 1,250 crore Chiyada component plants for bushings up to 800 kV, pressboard and CTC; September order book Rs 7,237 crore",
@@ -1622,7 +1666,49 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED with one flagged discrepancy. TARIL's press release of 27 Oct 2026, filed with BSE/NSE and read directly 24 Dec 2026, announces the Rs 1,250 crore investment, the three Chiyada plants (bushings OIP/RIP/RIF up to 800 kV, pressboard & insulation materials, CTC), the wholly owned ancillary subsidiary, construction commenced December 2025, commercial operations expected Q1 FY2027-28, ~Rs 2,000 crore annual revenue potential and 1,000+ direct jobs; the plants are therefore reported as under construction, not operating, and the revenue figure is labelled a company projection. A later company jobs release (25 Nov 2026) put the Chiyada investment at Rs 1,000 crore; the earlier formal press-release figure is used and the conflict is disclosed rather than resolved silently. The Rs 7,237 crore unexecuted order book at 30 Sep 2026 (+32% YoY, executable over 18-24 months), Rs 1,169 crore Q2 inflows and the 55-60% share of 400 kV-and-above work are from TARIL's Q2 FY27 earnings-call transcript filed with the exchanges on 21 Oct 2026. Installed capacity of ~75,000 MVA and type-tested 765 kV class reactors and generator transformers are from TARIL investor presentations filed on NSE. This is a correctly-dated backfill (announcements of Oct 2026) queued on 24 Dec 2026 after an investor's X post surfaced the lead; no post text or estimates were used. TARIL is already listed in the TransformerPath directory (manufacturers/transformers-and-rectifiers-india-taril), so the Intel-directory gate passes. TARIL's exclusion from TransformerPath outreach does not apply to Intel/directory coverage.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "BACKGROUND",
+        "date_label": "27 Oct 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
+      },
+      {
+        "title": "India: Kanohar Electricals order book reaches Rs 2,711 crore at September 2026; Gangol expansion on track for early FY2029",
+        "snippet": "Kanohar Electricals reported an unexecuted order book of Rs 2,711.2 crore at 30 September 2026, up 34% from Rs 2,026 crore at the end of the June quarter, executable over 24 to 30 months, in its Q2 and H1 FY27 earnings call held on 3 November 2026. Order inflows in the September quarter were Rs 867.3 crore, including a single order exceeding Rs 250 crore from a central public-sector undertaking, which the company did not name. Power transformers account for about 78% of the order book and shunt reactors about 10%. The company put its current installed capacity at 19,200 MVA and said the planned brownfield expansion at its Gangol facility remains on track, with completion expected by the beginning of FY2029; the expansion is planned, not yet operating, and no target capacity figure was stated in the call. First-half FY27 revenue was Rs 345.7 crore, up 109% year on year, with 400 kV products contributing about 56% of revenue, and management reiterated full-year FY27 revenue guidance of about Rs 950 crore, which is company guidance rather than a reported result.",
+        "value": "Order book Rs 2,711.2 crore at 30 Sep 2026 (+34% vs Rs 2,026 crore at end-Q1 FY27), executable 24-30 months · Q2 FY27 inflows Rs 867.3 crore incl. one order >Rs 250 crore from an unnamed central PSU · power transformers ~78% of book, shunt reactors ~10% · installed capacity 19,200 MVA · Gangol brownfield expansion on track, completion expected beginning FY2029 (planned) · H1 FY27 revenue Rs 345.7 crore (+109% YoY), 400 kV ~56% of H1 revenue · FY27 revenue guidance ~Rs 950 crore reiterated (guidance)",
+        "src": "Kanohar Electricals Q2 & H1 FY27 earnings conference call, 3 Nov 2026; transcript filed with the stock exchanges 9 Nov 2026 (filed transcript read via two agreeing reproductions, 25 Dec 2026)",
+        "url": "https://stockanalysis.com/quote/nse/KANOHAR/transcripts/829698-q2-26-27/",
+        "lang": "en",
+        "awardee": "Kanohar Electricals Limited, India",
+        "country": "India",
+        "cls": "SUPPORTED",
+        "date_iso": "2026-11-03",
+        "publication_date": "2026-11-03",
+        "evidence_grade": "SUPPORTED",
+        "evidence_note": "Evidence: SUPPORTED. Every figure used is stated in Kanohar Electricals' Q2/H1 FY27 earnings-call remarks of 3 Nov 2026: order book Rs 2,711.2 crore at 30 Sep 2026 (+34% vs Rs 2,026 crore at end-Q1), Q2 inflows Rs 867.3 crore including a >Rs 250 crore central-PSU order, 24-30 month executability, ~78% power transformers / ~10% shunt reactors, 19,200 MVA installed capacity (Q&A), Gangol brownfield expansion on track for completion by the beginning of FY2029, H1 revenue Rs 345.7 crore (+109%) with 400 kV ~56% of revenue, and reiterated FY27 guidance of ~Rs 950 crore. The transcript was filed with the exchanges on 9 Nov 2026; this run read the transcript directly and confirmed the exchange-filing reproduction agrees verbatim, but did not read the NSE/BSE original PDF, so the grade is SUPPORTED, not CONFIRMED. No expansion target capacity is published because the transcript read states none; an investor post's interpolated 37,200 MVA figure is excluded. This is a correctly-dated backfill (November 2026 disclosure) first surfaced by an investor's X post of 23 Dec 2026; no post text or estimates were used. Kanohar Electricals is already listed in the TransformerPath directory (manufacturers/kanohar-electricals), so the Intel-directory gate passes subject to the overnight audit.",
+        "equipment_scope": "transformer",
+        "tender_watch": false,
+        "age_tier": "BACKGROUND",
+        "date_label": "3 Nov 2026"
+      },
+      {
+        "title": "India: Supreme Power Equipment's Kannur plant lifts capacity to 9,000 MVA and up to 220 kV; order book Rs 565.80 crore",
+        "snippet": "Supreme Power Equipment's H1 FY27 investor presentation, filed with the National Stock Exchange on 21 October 2026, states that its new Kannur facility in Thiruvallur District, Tamil Nadu, commenced operations in 2026 and lifts the company's total manufacturing capacity from about 2,500 MVA to about 9,000 MVA across two facilities, with capability extended to transformers of up to 200 MVA at 220 kV, from up to 25 MVA at 132 kV at its older plant. The Kannur plant itself is rated at 6,000 to 6,500 MVA per year and represents an investment of about Rs 100 crore. The company reported a consolidated order book of Rs 565.80 crore as of 21 October 2026, after securing 11 orders worth Rs 209.24 crore in the first half of FY27 with execution timelines of 7 to 17 months. First-half total income was Rs 135.57 crore, up 79.91% year on year, with net profit of Rs 13.65 crore.",
+        "value": "Total capacity ~2,500 MVA -> ~9,000 MVA across 2 facilities · Kannur plant 6,000-6,500 MVA p.a., ~Rs 100 crore invested, commenced operations 2026 · capability up to 200 MVA / 220 kV (was 25 MVA / 132 kV) · consolidated order book Rs 565.80 crore at 21 Oct 2026 · 11 H1 FY27 orders worth Rs 209.24 crore, execution 7-17 months · H1 FY27 total income Rs 135.57 crore (+79.91% YoY), net profit Rs 13.65 crore",
+        "src": "Supreme Power Equipment H1 FY27 investor presentation filed with the National Stock Exchange under Regulation 30, 21 Oct 2026 (filed deck read directly 25 Dec 2026 via its 6ix reproduction)",
+        "url": "https://6ix.com/deck/60hcbf1r/supreme-power-equipment-h1-fy27-earnings-presentation",
+        "lang": "en",
+        "awardee": "Supreme Power Equipment Limited, India",
+        "country": "India",
+        "cls": "SUPPORTED",
+        "date_iso": "2026-10-21",
+        "publication_date": "2026-10-21",
+        "evidence_grade": "SUPPORTED",
+        "evidence_note": "Evidence: SUPPORTED. All figures are from Supreme Power Equipment's H1 FY27 investor presentation filed with NSE on 21 Oct 2026 and read directly this run: capacity 2,500 MVA to 9,000 MVA, capability up to 200 MVA / 220 kV, Kannur facility 6,000-6,500 MVA per year with about Rs 100 crore invested and operations commenced in 2026, consolidated order book Rs 565.80 crore, 11 H1 orders worth Rs 209.24 crore with 7-17 month execution, H1 total income Rs 135.57 crore (+79.91%) and net profit Rs 13.65 crore. The deck was read via a slide-by-slide reproduction of the filed document rather than the NSE original PDF, so the grade is SUPPORTED, not CONFIRMED. Kannur utilisation figures circulating from the 22 Oct 2026 earnings call are excluded (available transcript is AI-generated and flagged as possibly inaccurate). This is a correctly-dated backfill (October 2026 filing) first surfaced by an investor's X post of 23 Dec 2026; no post text or estimates were used, and the company's Rs 11.40 crore order already in TransformerPath Intel (16 Dec 2026) is not repeated. Supreme Power Equipment is already listed in the TransformerPath directory (manufacturers/supreme-power-equipment-limited), so the Intel-directory gate passes subject to the overnight audit.",
+        "equipment_scope": "transformer",
+        "tender_watch": false,
+        "age_tier": "BACKGROUND",
+        "date_label": "21 Oct 2026"
       }
     ]
   },
@@ -1723,7 +1809,7 @@
         "value": "$32.6bn",
         "src": "martinkaessler.com · 2026 [de]",
         "url": "https://www.martinkaessler.com/leistungstransformatoren-2026-marktprognose/",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
         "date_label": "2026"
       },
@@ -1794,7 +1880,7 @@
         "value": "2 GW",
         "src": "IWR / windbranche.de · 2026 [de]",
         "url": "https://www.iwr.de/news/neue-2-gw-klasse-fuer-offshore-wind-siemens-energy-baut-konverterplattform-mit-deutscher-wertschoepfung-news39774",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
         "date_label": "2026"
       },
@@ -1805,7 +1891,7 @@
         "src": "ZfK · 2026 [de]",
         "url": "https://www.zfk.de/energie/strom/trafos-nadeloehr-netzausbau-stadtwerke-stromnetz-beschaffung",
         "lang": "de",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
         "date_label": "2026"
       },
@@ -1829,7 +1915,7 @@
         "src": "Mitnetz Strom · 2026 [de]",
         "url": "https://www.mitnetz-strom.de/unternehmen/presse/pressemitteilungen/pressemitteilung/investitionen-2026--mitnetz-strom-stellt-531-millionen-euro-f%c3%bcr-netzausbau--digitalisierung-und-resilienz-bereit",
         "lang": "de",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
         "date_label": "2026"
       },
@@ -1957,9 +2043,11 @@
         "src": "Terna / Quotidiano Energia · 2026 [it]",
         "url": "https://www.terna.it/it/media/comunicati-stampa/dettaglio/operativo-nuovo-collegamento-rete-elettrica-sicilia-orientale",
         "lang": "it",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
-        "date_label": "2026"
+        "date_label": "2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Sadales tīkls seeks mobile 630 kVA transformer substations",
@@ -3220,7 +3308,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "transformer_scope_confirmed": true,
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "date_label": "20 Nov 2026",
         "tender_watch": false
       },
@@ -5963,8 +6051,10 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Buyer-posted dgMarket notice confirms the tender ID, power transformer scope and deadline. Germany Trade & Invest reported two 63 MVA, 150/35/10 kV transformers on 20 November 2026: https://www.gtai.de/de/trade/ukraine/ausschreibungen-projekte/leistungstransformatoren-2044476. The buyer-posted notice date is distinct from the GTAI report date.",
         "equipment_scope": "transformer",
-        "age_tier": "RECENT",
-        "date_label": "23 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "23 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Germany: Kassel utility seeks suppliers for medium-voltage transformer framework",
@@ -5980,8 +6070,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "23 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "23 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Switzerland: FMV moves Ernen 65/16.5 kV transformer tender deadline to 14 December",
@@ -5997,8 +6089,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "23 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "23 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Bulgaria: Electricity Distribution North awards power transformer contract to NOARK Electric Europe",
@@ -6015,8 +6109,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "23 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "23 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Poland: PSE moves stage IX transformer renewal Package III deadline to 11 December",
@@ -6032,7 +6128,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "date_label": "23 Nov 2026"
       },
       {
@@ -6049,8 +6145,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "24 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "24 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Switzerland: Groupe E seeks three 23 MVA transformers for Hauterive",
@@ -6066,8 +6164,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "25 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "25 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Slovakia: Joint 110 kV transformer framework amendment confirms 4 December deadline",
@@ -6083,8 +6183,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "25 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "25 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Slovenia: Mrzla Rupa hydro transformer and MV block bids now due 9 December",
@@ -6100,7 +6202,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "date_label": "25 Nov 2026"
       },
       {
@@ -6117,7 +6219,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "date_label": "24 Nov 2026"
       },
       {
@@ -6134,8 +6236,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "25 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "25 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Lithuania: Ignitis procurement seeks 630 kVA oil-filled distribution transformers",
@@ -6151,8 +6255,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "25 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "25 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Bosnia and Herzegovina: ASTA opens Cazin wire plant for its transformer conductor network",
@@ -6412,7 +6518,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 850584-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language SWE. Description: Ny transformator till Götene, T4 till M1. Spänningsnivå 40/10 kV 30 MVA. Estimated value 15000000 SEK. Tender deadline 2027-02-22 at 22:59:59Z.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6432,7 +6538,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 851513-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language POL, notice type can-standard. Result value 237123000 PLN. Winners Fabryka Transformatorów w Żychlinie Sp. z o.o., POWER ENGINEERING Transformatory Sp. z o.o. and ZREW Transformatory S.A. Contract conclusion dates 2026-11-05+01:00 and 2026-11-16+01:00. Thirty lot titles name supply and replacement of transformers. The Polish description says the detail is in the SWZ.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6450,7 +6556,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 851526-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language SLK. Procedure neg-w-call. The description names four 16 MVA oil transformers for VE Dubnica and VE Ilava. Request deadline 2027-01-15 at 12:00:00+01:00. No estimated value was returned.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6470,7 +6576,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 851925-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language LAV, notice type can-standard. Winner Elprom Heavy Industries AD, winner country BGR. Result value 8339812 EUR. Contract conclusion date 2026-12-02+02:00. Description: 330 kV 200 MVA un 125 MVA autotransformatoru un 330 kV 100 MVA transformatora piegāde.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6488,7 +6594,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 852524-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language DEU. Procedure neg-w-call. Description: Lieferung von Leistungstransformatoren für Umformerwerke Karlsruhe und Dresden Lose 1-5, inkl. Planung, Lieferung und Montage. Request deadline 2027-01-07 at 14:00:00+01:00. No estimated value was returned.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6508,7 +6614,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 852540-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language CES, notice type can-standard. Winner ZREW Transformatory S.A., winner country POL. Result value 63986000 CZK. Contract conclusion date 2026-12-01+01:00. The description names 40 MVA 110±8x2%/23/(6,3) kV transformers for TR Plzeň Papírna for delivery by 12/2030 and does not state a unit count.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6526,7 +6632,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 852883-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language RON. Estimated procedure value 900000000 RON. Tender deadline 2027-02-05 at 15:00:00+02:00. Lot 1 names INLOCUIRE TRAFO MT/JT. Lot 2 names replacement of PTM, PTCZ, PA and PTS. The value is the procedure estimate, not a transformer unit price.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6546,7 +6652,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 852061-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language RON, notice type can-standard. Winners ETHGROUP and ELECTROMONTAJ. Estimated value 133985511.56 RON. Result value 154016174.31 RON. Contract conclusion dates 2026-10-19+03:00 and 2026-11-23+02:00. The description names stații de transformare and does not name a transformer rating.",
         "equipment_scope": "general-substation",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6566,7 +6672,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 853144-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language DEU, notice type can-standard. Winner Elektro-Anlagenbau GmbH. Result value 495501 EUR. Contract conclusion date 2026-08-21+02:00. The description names two hermetic oil transformers of 1250 kVA, 20/0.4 kV.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6586,7 +6692,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 853206-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language ITA, notice type can-standard. Description: Fornitura di Bobine di Petersen. Winner ELETTROMECCANICA TIRONI S.R.L. RTI PROTECTA Elektronikai kft. Tender values 13728514, 3061311 and 1124755 EUR. Result value 17914580 EUR. Contract conclusion dates 2026-09-14+01:00, 2026-09-15+01:00 and 2026-10-26+01:00. The description does not name a transformer.",
         "equipment_scope": "unclear",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6604,7 +6710,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 851826-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language POL. The description names expansion of the 400/110 kV Czarna station and busbar bridges and does not name a transformer. Tender deadline 2026-12-15 at 10:00:00+01:00. No estimated value was returned.",
         "equipment_scope": "general-substation",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6624,7 +6730,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 851605-2026 was fetched 8 December 2026. publication-date 2026-12-08+01:00, official language LIT, notice type can-standard. Winner Stiemo UAB. Result value 4809750 EUR. Contract conclusion date 2026-12-04+02:00. The description names 110 kV switchyard reconstruction at the 110/10 kV Suginčiai substation and does not name a transformer.",
         "equipment_scope": "switchgear-only",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -6642,7 +6748,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 854713-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language ENG, notice-type can-standard, notice-subtype 30, form-type result, procedure-type neg-w-call. Estimated value 4000000 EUR. Description: 2 pcs of 40 MVA transformer, HV 112,5 kV reconnectable to 33 kV, LV 11 kV, Stockholm/Perstorp, estimated SAT planed Q3 2028. winner-name, result value and deadline fields were not returned.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6662,7 +6768,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 854833-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language SWE, notice-type can-standard, procedure-type open. Winner Loxia Rail AB, winner country SWE. Estimated value 15000000 SEK. Result value 12901337 SEK. Contract conclusion date 2026-12-02+01:00. Description: 12 st. sugtransformatorutbyten inom södra regionen. Lot title: Byte av sugtransformatorer inom Skåne län.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6682,7 +6788,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 855075-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language SWE, notice-type can-standard, procedure-type open. Winner Loxia Rail AB, winner country SWE. Estimated value 27000000 SEK. Result value 20401337 SEK. Contract conclusion date 2026-12-01+01:00. description-proc says 20 st. sugtransformatorutbyten. description-lot says 22 st. Lot title names Södermanlands län, Örebros län and Östergötlandslän.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6700,7 +6806,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 856231-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language DEU, notice-type cn-standard, notice-subtype 16, form-type competition, procedure-type open. Tender deadline 2027-01-18 at 09:30:00+01:00. Lot description names 160 kVA-Drehstrom-Öltransformator and one 20 kV SF6-free GIS with 4 panels. No estimated value was returned.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6718,7 +6824,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 855103-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language DAN, notice-type cn-standard, notice-subtype 17, form-type competition, procedure-type restricted. Estimated value 35000000 DKK. Request deadline 2027-01-08 at 12:00:00+01:00. Lot title: Anskaffelse af bygge- og anlægsarbejder for transformerstation Storring (SOG) - 26/07998. Description: opførelse af en ny 150 kV højspændingsstation. No transformer rating was returned.",
         "equipment_scope": "general-substation",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6736,7 +6842,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 856203-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language DAN, notice-type cn-standard, notice-subtype 17, form-type competition, procedure-type neg-w-call. Estimated value 24000000 DKK. Request deadline 2027-01-11 at 12:00:00+01:00. Description names a 60 kV indoor AIS for station Videbæk Syd, including skinner, brydere and adskillere, and does not name a transformer.",
         "equipment_scope": "switchgear-only",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6756,7 +6862,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 854448-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language DEU, notice-type can-standard, notice-subtype 30, form-type result, procedure-type neg-w-call. Winner ELPRO Elektroanlagen Behncke GmbH on both lots, winner country DEU. Contract conclusion date 2026-11-06+01:00. result-value-cur-notice EUR. No result amount was returned. Description names two 10 kV air-insulated metal-enclosed switchgear for Umspannwerke in the Hannover area, with Trafo bays, and does not name a transformer rating.",
         "equipment_scope": "switchgear-only",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6774,7 +6880,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 856057-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language POL, notice-type cn-standard, notice-subtype 17, form-type competition, procedure-type open. Tender deadline 2026-12-18 at 10:00:00+01:00. Parts: odłączniki pantografowe; odłączniki poziomoobrotowe and uziemniki wolnostojące; odłączniki sieczne. The description names the 110 kV, 220 kV and 400 kV transmission network and does not name a transformer. No estimated value was returned.",
         "equipment_scope": "switchgear-only",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6792,7 +6898,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 853916-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language HRV, notice-type cn-standard, notice-subtype 17, procedure-type open, CPV 31214510. Estimated value 1827000 EUR. Tender deadline 2026-12-21 at 09:00:00+01:00. Title: Izgradnja RS 35/0,4 kV SE Varaždinske Toplice. change-reason-description changes the civil works manager experience to at least one RS or TS at any voltage and replaces protection 67YN with 67Ns. No MVA rating or winner was returned.",
         "equipment_scope": "switchgear-only",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6811,7 +6917,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 854777-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language RON, notice-type can-modif, notice-subtype 39, form-type cont-modif. modification-description: contract value increased by 14869.52 RON excluding VAT. modification-reason-description: low-value non-substantial changes. Result value 32199925.86 RON. Contract conclusion date 2025-11-26+02:00. Lot text estimated value 42525750.83 RON excluding VAT, including buyer-supplied materials of 13059549.47 RON excluding VAT. The description names modernizare trafo 110/20 kV at statia de transformare Vedea.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6830,7 +6936,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 854149-2026 was fetched 9 December 2026. publication-date 2026-12-09+01:00, official language POR, notice-type can-modif, notice-subtype 39, form-type cont-modif. modification-description: extension from 03/10/2026 by 235 days, completion 25/05/2027. modification-reason-description: 2ª ADENDA N.º 12001485 AO CONTRATO N.º 10015259/DEM/2024. Result value 16749387.14 EUR. Contract conclusion date 2024-07-26+01:00. Description: subestação de tração de Olhão (63 / 25kV - 50 Hz). The modification text does not name a transformer.",
         "equipment_scope": "general-substation",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -6850,7 +6956,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 859763-2026 was fetched 10 December 2026. publication-date 2026-12-10+01:00, official language LIT, notice-type can-standard, notice-subtype 30, form-type result, procedure-type neg-w-call. Winner UAB Ekobana, winner country LTU. Result value 3146000.00 EUR. Estimated value 0 EUR. Contract conclusion date 2026-12-04+02:00. Description: 2026-ESO-786-110/33/10 kV 25 MVA 2 vnt. galios transformatoriai (AUKCIONAS).",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -6870,7 +6976,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 860449-2026 was fetched 10 December 2026. publication-date 2026-12-10+01:00, official language CES, notice-type can-standard, notice-subtype 30, form-type result, procedure-type open. Winner SororMos s.r.o., winner country CZE. Result value 71122433 CZK. Contract conclusion date 2026-12-02+01:00. Description names výměna stávajícího olejového transformátoru T4 (50 MVA, 110/22 kV) za nový transformátor o výkonu 63 MVA, plus instrument transformers, 22 kV reconstruction and the control system, metodou Design & Build, as part of dekarbonizace teplárny Karviná. The notice does not name a transformer manufacturer.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -6888,7 +6994,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 859170-2026 was fetched 10 December 2026. publication-date 2026-12-10+01:00, official language BUL, notice-type cn-standard, notice-subtype 17, form-type competition, procedure-type open, CPV 31171000. Estimated value 2145450.00 EUR. deadline-receipt-request 2027-01-18T23:59:59+02:00. Description: трифазни маслени компенсиращи реактори до 800 kVAr; Реактор 400 kVAr - 8 броя; Реактор 800 kVAr - 33 броя; Реактор 640 - 800 kVAr (регулируем) - 27 броя. The description does not name a transformer.",
         "equipment_scope": "unclear",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -6906,7 +7012,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 859412-2026 was fetched 10 December 2026. publication-date 2026-12-10+01:00, official language FRA, notice-type cn-standard, notice-subtype 17, form-type competition, procedure-type neg-w-call, CPV 31212000. deadline-receipt-request 2027-01-11T11:00:00+01:00 on both lots. Lot 1 maximum 4 M€ HT. Lot 2 about 9 000 pièces. Description names disjoncteurs F3.125 1250A et 400A au pas 500 mm sans SF6 for tableaux HTA Fluair 24F/24H and does not name a transformer.",
         "equipment_scope": "switchgear-only",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -6926,7 +7032,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 858196-2026 was fetched 10 December 2026. publication-date 2026-12-10+01:00, official language DEU, notice-type can-standard, notice-subtype 30, form-type result, procedure-type neg-w-call, CPV 31214000 and 31600000. Winner Omexom Energy Projects GmbH, winner country DEU. Contract conclusion date 2026-11-11+01:00. result-value-cur-notice EUR. No result amount was returned. Description: zwei baugleiche, SF6-freie Mittelspannungs-Schaltanlagen, 12-feeder, container about 3 m by 8 m, for 10 kV and 20 kV. The description does not name a transformer.",
         "equipment_scope": "switchgear-only",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -6946,7 +7052,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 859570-2026 was fetched 10 December 2026. publication-date 2026-12-10+01:00, official language DEU, notice-type can-standard, notice-subtype 30, form-type result, procedure-type neg-w-call. Winner PowerCon A/S, winner country DNK. Result value 0.01 EUR. Contract conclusion date 2026-12-08+01:00. Description is Anlagentechnik for Landstromanlage Unikai, two berths, Umformerstation, MV connection from Hamburger Energienetze. It says Übergabeschaltanlage, CMS and cable routes are not in this call. Acceptance milestone on the notice is 30.11.2028. The description does not name a transformer.",
         "equipment_scope": "unclear",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -6964,7 +7070,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 860071-2026 was fetched 10 December 2026. publication-date 2026-12-10+01:00, official language POL, notice-type cn-standard, notice-subtype 17, form-type competition, procedure-type open, CPV 31170000 and 31151000. deadline-receipt-request 2027-01-12T10:00:00+01:00. Description: Dostawa zespołów prostownikowych SN i WN do podstacji trakcyjnych, part 1 SN and part 2 WN. The Polish description does not use the word transformator. No estimated value or winner was returned.",
         "equipment_scope": "unclear",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -6982,7 +7088,7 @@
         "evidence_note": "Evidence: CONFIRMED. TED search API notice 859012-2026 was fetched 10 December 2026. publication-date 2026-12-10+01:00, official language ENG, notice-type can-standard, notice-subtype 29, form-type result, procedure-type open. Estimated value 6600000000 DKK at procedure and lot level. Description: one offshore wind farm named North Sea I, South, minimum capacity 1 GW, capability-based two-way CfD for 20 years. CPV list includes 31170000 with 45000000, 31121320, 31121330, 31121340, 31160000, 31213400, 31300000, 45244000 and 45244100. winner-name and result value were not returned. The description does not name a transformer.",
         "equipment_scope": "unclear",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -7001,7 +7107,7 @@
         "evidence_note": "Evidence: CONFIRMED. Balfour Beatty news release dated 10 December 2026 issued via RNS, reproduced in full at the source URL. It names 400 kV and 132 kV substations and does not name a transformer, so equipment scope is general-substation.",
         "equipment_scope": "general-substation",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -7020,7 +7126,7 @@
         "evidence_note": "Evidence: CONFIRMED. Lead surfaced in competitor-site monitoring and verified independently against Hitachi Energy's own 8 December 2026 press release, which states the EUR 100 million agreement, both sites, completion years, and that the critical transformers come from the new Vaasa-region factory. Transformer ratings are not disclosed in the primary release.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -7038,7 +7144,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED (Reuters reporting, corroborated by DataCenterDynamics). No transformer or substation procurement detail disclosed; none inferred. Lead surfaced via user-shared LinkedIn links and verified independently.",
         "equipment_scope": "unclear",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "7 Dec 2026"
       },
       {
         "title": "Transformer components, not complete transformers: Türkiye: Trench Group to invest over EUR 40m in HSP dry-type HV bushing plant near Ankara (planned)",
@@ -7055,7 +7163,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the investment announcement (primary Trench Group release via PR Newswire, 10 Dec 2026); the factory itself is planned only. Lead surfaced on Transformer Magazine (11 Dec 2026) and verified independently against the primary release. Bushing component capacity, not plant-demonstrated complete-transformer capability.",
         "equipment_scope": "unclear",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "10 Dec 2026"
       },
       {
         "title": "Transformer components, not complete transformers: Bulgaria: ENPAY EUR 60m Shumen transformerboard and components expansion due to start by end-January 2027",
@@ -7072,7 +7182,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the priority-project certificate and investment figures (Bulgarian economy ministry statement reported by BCCI InfoBusiness, 11 Dec 2026, corroborated by SeeNews reporting the ministry release on 10 Dec); plant start by end-January 2027 is the company's expectation, not yet operating capacity. Lead surfaced on Transformer Technology and verified independently against Bulgarian sources.",
         "equipment_scope": "unclear",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "11 Dec 2026"
       },
       {
         "title": "Switzerland: Repower tenders one 80 MVA, 115/54 kV transformer for new Selfranga substation, Klosters (bids due 29 Jan 2027)",
@@ -7087,7 +7199,9 @@
         "publication_date": "2026-11-27",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the tender's existence and stated terms (official Graubünden cantonal gazette reproduction of the simap.ch notice, read directly 14 Dec 2026). The 27 Nov 2026 date is the start of document availability; the gazette page shows no separate publication date. Open solicitation only: no award, manufacturer or value stated.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "27 Nov 2026"
       },
       {
         "title": "Finland: Fingrid tenders two 250 MVA, 230/120/21 kV transformers for 2030-2035 delivery, three more optional (participation by 15 Jan 2027)",
@@ -7102,7 +7216,9 @@
         "publication_date": "2026-12-14",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED. Official TED notice 866426-2026 (OJ S 242/2026, published 14 Dec 2026) read directly 15 Dec 2026 and cross-checked on Finland's Hilma portal (procedure 41689, competition QQ/26/041689/000); procedure identifier 3fd125c7-586b-4523-95fd-4582e662891c and internal identifier 641110 match. Lead first surfaced via a tender aggregator reproduction. Open procurement only: no award, manufacturer, site list or estimated value stated; 15 Jan 2027 is the participation deadline, not a final tender deadline, and the week-15 final-tender indication is tentative.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "14 Dec 2026"
       },
       {
         "title": "Serbia: EPS tenders one 400 MVA, 225/15 kV generator step-up transformer for Nikola Tesla A, bids due 16 Dec 2026",
@@ -7117,7 +7233,9 @@
         "publication_date": "2026-12-16",
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. KOTRA Belgrade (South Korea's trade agency) notice read directly 16 Dec 2026, identified from the Serbian Public Procurement Portal (jnportal.ujn.gov.rs, ref. JN/3000/0892/2026, JANA 1250/2026) with full rating, estimate, scope, award criteria and deadline. The portal tender documents themselves were not retrieved, so not graded CONFIRMED; KOTRA's approximate USD/KRW conversions are not republished. Open tender only: no award or manufacturer stated, and the 16 Dec 2026 noon deadline is as stated in the notice.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "16 Dec 2026"
       },
       {
         "title": "Croatia: KONCAR plans over EUR 250m 2027 capex including new transformer factories (planned, not operating)",
@@ -7133,7 +7251,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. KONCAR's own release read directly 19 Dec 2026 confirms the 2027 plan, EUR 250m+ capex for new transformer and switchgear factories and capacity expansion, and the EUR 320m EBRD/IFC/PBZ/Zagrebacka banka financing; adoption on Wednesday 16 Dec 2026 is corroborated by Croatian business press and SeeNews. Zapresic instrument/medium-power (up to 220 kV) and Sesvetski Kraljevec site details come from Transformers Magazine (competitor lead, 18 Dec) and are not in the company release read, so they are labelled reported, not confirmed. Planned spending only: no operating capacity, completion date or MVA addition stated.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "16 Dec 2026"
       },
       {
         "title": "Türkiye: Weidmann opens relocated Dilovası plant, doubling transformer insulation component capacity",
@@ -7149,7 +7269,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the opening and doubling claim (Weidmann's own release read directly 20 Dec 2026, published 17 Dec 2026). Opening date 5 Nov 2026 is the event date, distinct from the 17 Dec announcement. No capex, area, jobs or absolute capacity stated in the release read.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "17 Dec 2026"
       },
       {
         "title": "Europe: ENTSO-E draft TYNDP 2026 models up to EUR 4bn/yr extra grid investment saving up to EUR 8bn/yr by 2040 (draft, consultation open)",
@@ -7165,7 +7287,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. ENTSO-E's own 18 Dec 2026 release read directly 20 Dec 2026 confirms draft publication, consultation 18 Dec 2026-29 Jan 2027, webinar 19 Jan 2027, and the modelled up-to EUR 4bn/yr investment / EUR 8bn/yr saving / 61 TWh curtailment figures for 2040. Draft plan and modelled outcomes only: not final, not awards or orders, and no transformer scope, count or MVA is stated in the release read. A secondary EUR 473bn portfolio figure was not verified in the primary release and is not used.",
         "equipment_scope": "unclear",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "18 Dec 2026"
       },
       {
         "title": "Türkiye: Astor Enerji signs EUR 63.5m Trench Group high-voltage bushing supply agreement, deliveries 2027–2030",
@@ -7182,7 +7306,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Full text of KAP disclosure no. 1713979 (Astor Enerji, 21 Dec 2026 08:16 TRT) read 21 Dec 2026 via a KAP-disclosure reproduction, agreeing with a Reuters brief the same day on parties, EUR 63.5m value, TRY equivalent, 2027–2030 deliveries and additional-to-30-Jan-2026 status; the kap.org.tr primary PDF was not retrieved directly, hence SUPPORTED not CONFIRMED. Count, voltage classes and manufacturing plant not stated and not inferred; no cumulative total with the January agreement is claimed.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "21 Dec 2026"
       },
       {
         "title": "Switzerland: SIG Geneva tenders eight 63 MVA 130/18 kV transformers for HV/MV substations, bids due 23 Feb 2027",
@@ -7197,7 +7323,9 @@
         "publication_date": "2026-12-21",
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Two independent reproductions of simap notice 49813-01 read 22 Dec 2026 agree on buyer, eight 130/18 kV 63 MVA units, design-to-commissioning scope, 21 Dec 2026 publication, 27 Jan 2027 questions round and 23 Feb 2027 10:00 deadline; the simap.ch primary page returned no extractable text, hence SUPPORTED not CONFIRMED. Value, delivery dates and substation names not stated in the notice summary and not inferred. Open tender, no award.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "FRESH",
+        "date_label": "21 Dec 2026"
       },
       {
         "title": "Switchgear only: Poland: GE Vernova signs two-year TAURON frame for 200+ SF6-free 145 kV circuit breakers, delivery 2027",
@@ -7214,7 +7342,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED. GE Vernova primary press release dated 21 Dec 2026 read directly 22 Dec 2026: two-year frame agreement, first order 200+ GL312c 145 kV CO2O2 live tank circuit breakers, Noventa di Piave manufacture, booked August 2026, delivery due 2027, value not disclosed. Correctly dated to the 21 Dec announcement with the August 2026 booking stated, not presented as a December order win. Switchgear only — transformer scope not stated and not inferred; 'first large-scale SF6-free deployment in Poland' is GE Vernova's claim, attributed.",
         "equipment_scope": "switchgear-only",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "21 Dec 2026"
       },
       {
         "title": "Cyprus: EAC tenders power, auto and earthing transformers in two groups, est. EUR 33.12m, deadline reported extended to 15 Jan 2027",
@@ -7229,7 +7359,9 @@
         "publication_date": "2026-11-27",
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Full TED notice 824853-2026 text reproduced by a Cyprus tender tracker and read 23 Dec 2026: EAC 568/2025, GROUP A/B power/auto/earthing transformers, EUR 33.12m excl. VAT stated at procedure level and repeated per lot (split unclear, not doubled), 18-month lots, lowest price, 30 Dec 2026 14:00 (UTC+02:00) original deadline. The tracker header reports an extension to 15 Jan 2027 14:00; ted.europa.eu primary returned no readable text on 23 Dec, so the extension is labelled reported/unverified, hence SUPPORTED not CONFIRMED. Correctly dated to the 27 Nov 2026 notice, not presented as December news. Counts/MVA/kV not in notice summary and not inferred. Open tender, no award.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "27 Nov 2026"
       },
       {
         "title": "Poland: Hitachi Energy to invest PLN 168m in new Ciechanów high-voltage instrument transformer plant, phased move from Przasnysz (planned)",
@@ -7246,7 +7378,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the investment announcement. Hitachi Energy primary press release read directly 23 Dec 2026: PLN 168m, new Ciechanów plant with production/warehouse/laboratory/technical/office/social space, phased takeover from Przasnysz (~25 km), staged implementation, Przasnysz instrument transformers installed in 50 countries, 4,100+ Hitachi Energy employees across 9 Polish locations. Polish announcement dated 2 Dec 2026 (corroborated by Poland Insight, 2 Dec); the English release page carries a 14 Dec 2026 publication stamp — correctly dated to the 2 Dec announcement, not presented as 23 Dec news. No capacity, jobs or completion timeline stated and none inferred. Instrument transformers, not power transformers; plant planned, not operating.",
         "equipment_scope": "instrument-transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "2 Dec 2026"
       },
       {
         "title": "Transformer components, not complete transformers: Hungary: Ganz Electric reserves Trench Group HV bushing capacity through 2030, deliveries 2027–2030",
@@ -7263,7 +7397,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Lead surfaced on LinkedIn and corroborated the same day by Transformer Technology, which cites Trench Group via LinkedIn as its source: capacity reservation agreement signed in Berlin by Gergely Gál (Ganz) and Dr. Bahadir Basdere (Trench), deliveries 2027–2030, Ganz2030 doubling aim, ENTSO-E 2,800+ transformers by 2035 context. No standalone Trench/Ganz press release was retrieved, hence SUPPORTED not CONFIRMED. No value, quantities or ratings disclosed and none invented; reservation agreement is not a purchase order and is not double-counted with the Trench Türkiye plant or the Astor–Trench agreement.",
         "equipment_scope": "transformer-components",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "23 Dec 2026"
       },
       {
         "title": "Turkiye/Azerbaijan: Beta Enerji signs two power-transformer contracts worth USD 631,400 and EUR 899,600, effective 22 Dec 2026",
@@ -7280,7 +7416,28 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Full KAP disclosure text for Beta Enerji disclosure 1715230 (22 Dec 2026, 17:12 TRT) read 24 Dec 2026 agrees on the two contracts, USD 631,400 and EUR 899,600 values, 22 Dec 2026 effective date, production/supply/installation scope, delivery planned within 2027, TRY 81,882,871 combined value at TCMB buying rates and 1.75% of 2025 sales. The kap.org.tr primary page itself was not fetched directly, hence SUPPORTED not CONFIRMED. Customers unnamed and ratings/counts/MVA/kV undisclosed in the disclosure and not inferred. The distinct 21 Dec Austrian-company contract (EUR 1,851,760 via Beta Enerji Europe GmbH) is excluded to avoid double-counting. Beta Enerji is already listed in the TransformerPath directory (manufacturers/beta-enerji), so the Intel-directory gate passes.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "22 Dec 2026"
+      },
+      {
+        "title": "Croatia / USA: KONČAR – Instrument Transformers receives MidAmerican Energy order for 362 kV instrument transformers",
+        "snippet": "KONČAR – Instrument Transformers of Croatia has received an order from US utility MidAmerican Energy for several types of 362 kV instrument transformers, including 167 kVA units, current transformers, inductive voltage transformers and capacitive voltage transformers, according to SeeNews citing KONČAR's December newsletter. Delivery is planned for the first quarter of 2028 and no order value was disclosed. KONČAR said the United States remained its instrument-transformer subsidiary's largest export market in 2026. These are instrument transformers, not power transformers.",
+        "value": "Order value not disclosed · 362 kV instrument transformers incl. 167 kVA units, current transformers, inductive and capacitive voltage transformers · delivery planned Q1 2028 · USA stated as the subsidiary's largest export market in 2026",
+        "src": "Transformer Magazine, 24 Dec 2026, via SeeNews citing KONČAR December newsletter",
+        "url": "https://transformer-magazine.com/news/koncar-wins-midamerican-energy-order/",
+        "lang": "en",
+        "awardee": "KONČAR – Instrument Transformers, Croatia",
+        "country": "Croatia",
+        "cls": "SUPPORTED",
+        "date_iso": "2026-12-24",
+        "publication_date": "2026-12-24",
+        "evidence_grade": "SUPPORTED",
+        "evidence_note": "Evidence: SUPPORTED. Transformer Magazine (published 24 Dec 2026, read directly 25 Dec) reports the order via SeeNews citing KONČAR's own December newsletter; no standalone KONČAR press release was retrieved, so the grade is SUPPORTED, not CONFIRMED. Order date is not stated in the source (December newsletter) and is not invented here. Distinct from the KONČAR EUR 250m+ planned 2027 capex item already in TransformerPath Intel (19 Dec 2026).",
+        "equipment_scope": "transformer",
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "24 Dec 2026"
       }
     ]
   },
@@ -7373,7 +7530,7 @@
         "value": "",
         "src": "Utility Dive / NEMA · 2026 [en]",
         "url": "https://www.utilitydive.com/news/reshore-electrical-equipment-backlogs-transformer-breaker-nema/749265/",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
         "date_label": "2026"
       },
@@ -7484,7 +7641,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "date_label": "17 Nov 2026"
       },
       {
@@ -7519,7 +7676,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the company-announced lab demonstration (primary Enphase release via GlobeNewswire, 10 Dec 2026). Reduced-power test; megawatt-scale demonstration and 2027 customer pilots are company expectations, and the estimated 48 GW/year adaptable module capacity is conditional and not committed capacity.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "10 Dec 2026"
       },
       {
         "title": "USA: Pasadena Water and Power tenders two 34.5 kV zigzag grounding transformers for TM Goodrich Receiving Station (bids due 28 Jan 2027)",
@@ -7534,7 +7693,9 @@
         "publication_date": "2026-12-03",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the tender's existence and stated terms (official City of Pasadena OpenGov portal read directly 18 Dec 2026 and queued; aggregator 14 Jan date superseded by the portal's 28 Jan 2027 deadline). Open solicitation only: no award, manufacturer or contract value stated.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "3 Dec 2026"
       },
       {
         "title": "USA: Sunbelt Solomon acquires IOM Components of Tomball, Texas, adding switchgear integration and transformer supply for data centers",
@@ -7551,13 +7712,37 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED. Sunbelt Solomon's own release dated 21 Dec 2026 read directly 24 Dec 2026 states the acquisition of IOM and affiliates, IOM's MV/LV switchgear, transformer supply (liquid-filled and dry-type), battery storage and power system design scope, ~50 staff, two Tomball facilities ~45,000 sq ft on 17 acres, the new Critical Infrastructure Segment based in Greater Houston, the GEIS US investment, founders staying on, and that this is the third acquisition in recent months. Price not disclosed and not inferred. Lead surfaced via LinkedIn on 23 Dec and Transformers Magazine 22 Dec. Sunbelt Solomon is already listed in the TransformerPath directory (manufacturers/sunbelt-solomon), so the Intel-directory gate passes.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "21 Dec 2026"
       }
     ]
   },
   "RoW": {
     "label": "Rest of World (Iraq · Jordan · Asia)",
     "items": [
+      {
+        "title": "Transformer scope not established: Energy-storage shipment benchmark, not a transformer-specific tender or award: InfoLink 1Q26–3Q26 global ESS shipment rankings",
+        "snippet": "InfoLink updated its 1Q26–3Q26 global ESS shipment rankings on 20 November 2026. Global ESS shipments reached 496.4 GWh in 1Q26–3Q26, up 73.3% year on year. Utility-scale ESS shipments reached 432.77 GWh, up 71.3% year on year. Residential ESS shipments reached 57.58 GWh, up 117.78% year on year. InfoLink revised the 2026 global ESS shipment forecast to 693 GWh. The top five integrators overall were Sungrow, BYD, Huawei, Tesla and HyperStrong. InfoLink cited India and Europe as the main growth markets. This is an energy-storage shipment benchmark, not a transformer-specific tender or award. The source does not name transformers.",
+        "value": "496.4 GWh global ESS · 432.77 GWh utility-scale · 57.58 GWh residential · 2026 forecast 693 GWh",
+        "src": "InfoLink · 20 Nov 2026 [en]",
+        "url": "https://www.infolink-group.com/energy-article/energy-storage-topic-q1-q3-global-bess-integrator-shipments-ranking",
+        "lang": "en",
+        "country": "Taiwan",
+        "cls": "CONFIRMED",
+        "date_iso": "2026-11-20",
+        "publication_date": "2026-11-20",
+        "evidence_grade": "CONFIRMED",
+        "evidence_note": "Evidence: CONFIRMED. The InfoLink page titled 1Q26–3Q26 global ESS shipment rankings, updated 20 November 2026, was read directly on 27 December 2026. The page states global ESS shipments of 496.4 GWh in 1Q26-3Q26, up 73.3% YoY; utility-scale ESS shipments of 432.77 GWh, up 71.3% YoY; residential ESS shipments of 57.58 GWh, up 117.78% YoY; a revised 2026 global ESS shipment forecast of 693 GWh; top five overall integrators Sungrow, BYD, Huawei, Tesla and HyperStrong; and India and Europe as the main markets driving growth. The source does not name transformers.",
+        "equipment_scope": "unclear",
+        "transformer_scope_confirmed": false,
+        "source_checked_date": "2026-12-27",
+        "tender_watch": false,
+        "age_tier": "BACKGROUND",
+        "date_label": "20 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
+      },
       {
         "title": "Brazil: Taesa's R$1.55bn takeover of five Energisa transmission companies approved — ANEEL clears transfer",
         "snippet": "Taesa's AGE approved the R$1.545bn acquisition of five Energisa transmission SPCs in Goiás, Pará and Tocantins (aquisição de cinco concessionárias de transmissão) — ~4,494 MVA of transformation, 12 substations and 1,305 km of lines (per Atlas Público); ANEEL prior consent via Despacho 2.609, closing within 120 days — Brazilian transmission assets keep consolidating.",
@@ -7944,7 +8129,7 @@
         "src": "Energía Estratégica · Ene 2026 [es]",
         "url": "https://www.energiaestrategica.com/strategicenergy/es/notes/coordinador-electrico-de-chile-propone-45-proyectos-de-expansion-de-transmision-por-mas-de-usd-700-millones",
         "lang": "es",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
         "date_label": "2026"
       },
@@ -7966,7 +8151,7 @@
         "src": "Presidencia de la República Dominicana · 2026 [es]",
         "url": "https://presidencia.gob.do/noticias/edeeste-pone-en-operacion-nuevo-transformador-de-potencia-en-subestacion-los-minas-138-kv",
         "lang": "es",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
         "date_label": "2026"
       },
@@ -7977,7 +8162,7 @@
         "src": "CELEC Hidronación · 2026 [es]",
         "url": "https://www.celec.gob.ec/hidronacion/uncategorized/gobierno-nacional-incrementa-en-61-la-capacidad-electrica-de-esmeraldas-con-la-instalacion-de-nuevo-transformador/",
         "lang": "es",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
         "date_label": "2026"
       },
@@ -7988,7 +8173,7 @@
         "src": "Andina (Agencia Peruana de Noticias) · 2026 [es]",
         "url": "https://andina.pe/agencia/noticia-minem-optimiza-proyectos-transmision-electrica-para-reforzar-seguridad-y-confiabilidad-1088115.aspx",
         "lang": "es",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
         "date_label": "2026"
       },
@@ -7999,9 +8184,11 @@
         "src": "ANLA (Colombia) · 2026 [es]",
         "url": "https://www.anla.gov.co/noticias-anla/anla-aprobo-segunda-modificacion-de-la-licencia-ambiental-de-la-linea-de-transmision-la-loma-sogamoso-a-500-kv",
         "lang": "es",
-        "age_tier": "FUTURE_PLANNED",
+        "age_tier": "BACKGROUND",
         "date_iso": "2026-01-01",
-        "date_label": "2026"
+        "date_label": "2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "CPFL Paulista invests over R8m to expand and modernize Piracicaba 2 substation",
@@ -8798,8 +8985,10 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Primary municipal-government report; capacity is forward-looking and contingent on completing phase three.",
         "equipment_scope": "transformer",
-        "age_tier": "RECENT",
-        "date_label": "19 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "19 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Mexico CFE solicits power transformers under competition CFE-0001-CAAAA-0015-2026",
@@ -8816,8 +9005,10 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Official Mexican government procurement notice. Microsite publication 11 Nov versus notice 17 Nov distinguished.",
         "equipment_scope": "transformer",
-        "age_tier": "RECENT",
-        "date_label": "17 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "17 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Brazil's TCP commissions second 25 MVA transformer at Paranaguá container terminal",
@@ -8835,8 +9026,10 @@
         "evidence_note": "Primary terminal operator release. The BRL 7 million is the expansion investment, not a disclosed transformer contract price.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "23 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "23 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Argentina: CAMMESA set 20 November bid opening for seven Plomer transformers",
@@ -8853,8 +9046,10 @@
         "evidence_note": "Primary CAMMESA notice gives the scheduled bid-opening date, not a date of publication or award. Argentina's Resolution 218/2026 confirms the equipment scope: https://www.boletinoficial.gob.ar/detalleAviso/primera/346707/20260901.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "20 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "20 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Mexico's CFE tenders 375 MVA transformer repair and commissioning at Villa Reyes",
@@ -8872,8 +9067,10 @@
         "evidence_note": "Official gazette reproduces the CFE notice, distinguishing the microsite and gazette publication dates. The notice names the service scope, rating and deadline, but not a value or award.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "17 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "17 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Changzhou Zhongying Technology completes acquisition of 51% of Yingzhong Electric",
@@ -8908,7 +9105,7 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
+        "age_tier": "BACKGROUND",
         "date_label": "25 Nov 2026"
       },
       {
@@ -8926,8 +9123,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "24 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "24 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Ecuador: CELEC awards interconnector works including a 600 MVA Pasaje substation",
@@ -8944,8 +9143,10 @@
         "evidence_note": "Award is for the interconnector works. No separate transformer equipment award or OEM was disclosed.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "17 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "17 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Australia: Blacksmith mine seeks supplier interest for 46 ester-filled 33 kV transformers",
@@ -8992,8 +9193,10 @@
         "publication_date": "2026-11-26",
         "evidence_grade": "CONFIRMED",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "26 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "26 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Vietnam: Di Linh energizes second 900 MVA transformer and doubles station capacity",
@@ -9078,8 +9281,10 @@
         "evidence_grade": "CONFIRMED",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "RECENT",
-        "date_label": "24 Nov 2026"
+        "age_tier": "BACKGROUND",
+        "date_label": "24 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Brazil: Copel completes both Ponta Grossa Sul transformer replacements",
@@ -9293,7 +9498,7 @@
         "equipment_scope": "transformer",
         "transformer_scope_confirmed": true,
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026",
         "is_active": true,
         "current_relevance": "Winning-candidate publicity. Not a signed award."
@@ -9350,7 +9555,7 @@
         "evidence_note": "Evidence: CONFIRMED. The notice page was fetched on 8 December 2026. HTTP 200. The page is headed 成达公司-E26026-35kV油浸式变压器(第2次采购)成交公告, names 采购项目编号 E26026-INQ-90-001, package 35kV油浸式变压器-标段包01(第2次采购), 成交供应商 成都西电中特电气有限责任公司, 采购人 中国成达工程有限公司, and is dated 2026-12-08. No price or unit count is on the page.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "8 Dec 2026"
       },
       {
@@ -9369,7 +9574,7 @@
         "evidence_note": "Evidence: CONFIRMED. The notice page https://www.bidding.csg.cn/zbhxrgs/1200453901.jhtml was fetched on 10 December 2026. HTTP 200. The page is headed 广东电网公司2026年500kV交流复合绝缘子专项招标中标公告, 发布时间 2026-12-10 11:17:12, 采购编号 CG0300022002422666, 标的 500kV交流复合绝缘子, 标包1, 中标人 长园高能电气股份有限公司, 招标人 广东电网有限责任公司, dated 2026年12月10日. No price or unit count is on the page. The notice does not name a transformer.",
         "equipment_scope": "unclear",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -9388,7 +9593,7 @@
         "evidence_note": "Evidence: SUPPORTED. Kaieteur News article dated 10 December 2026 reporting a GPL release and contract signing on Wednesday (9 December 2026). It names a 69 kV GIS switching substation and 69/13.8 kV substation upgrades and does not name a transformer. No primary GPL release was retrieved.",
         "equipment_scope": "switchgear-only",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -9407,7 +9612,7 @@
         "evidence_note": "Evidence: SUPPORTED. Energy News article published 2026-12-10T07:30:00-06:00 reporting CFE's clarification. It states 875 MVA capacidad de transformación, 7 subestaciones, 12 alimentadores and 5 líneas, award value US$115,534,529.50. No primary CFE notice was retrieved, so the award is not graded CONFIRMED.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -9426,7 +9631,7 @@
         "evidence_note": "Evidence: CONFIRMED. Official Norfolk Island Regional Council page published 10 December 2026. Purchase is endorsed and subject to negotiations, technical assessments and procurement requirements, so class is PIPELINE, not a completed award. Currency is stated as $ on the page without a currency code.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "10 Dec 2026"
       },
       {
@@ -9446,7 +9651,7 @@
         "evidence_note": "Evidence: CONFIRMED. Lead surfaced in competitor-site monitoring and verified independently against Datagrid's own 9 December 2026 media release, which states the signed development agreement, four 120 MVA transformers, prior full payment for major equipment, and the 2027-2028 schedule. Manufacturer not named in the primary release.",
         "equipment_scope": "transformer",
         "tender_watch": false,
-        "age_tier": "FRESH",
+        "age_tier": "RECENT",
         "date_label": "9 Dec 2026"
       },
       {
@@ -9464,7 +9669,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the groundbreaking and stated plans (MozParks release, 10 Dec 2026, the industrial park operator). Ratings and commissioning date not disclosed; output figures are company/park expectations, not demonstrated production.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "10 Dec 2026"
       },
       {
         "title": "Australia: Wilson Transformer 300 MVA natural-ester unit passes FAT for Reeves Plains BESS",
@@ -9481,7 +9688,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED (company-announced FAT completion), corroborated on project scope by Genus (EPC) and ICN project pages. Lead surfaced via user-shared LinkedIn links and verified independently; no LinkedIn text copied. Plant of manufacture and delivery date not stated.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "BACKGROUND",
+        "date_label": "26 Nov 2026"
       },
       {
         "title": "Uzbekistan: NURA Group and Oman's Voltamp Energy sign MoU for planned HV transformer plant up to 220 kV / 250 MVA",
@@ -9498,7 +9707,11 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. NURA Group's own statement for the MoU and unit ratings; annual capacity attributed to association reporting, and conflicting 500 kV reports flagged as unconfirmed rather than published as fact. Lead surfaced via user-shared LinkedIn links and verified independently.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "BACKGROUND",
+        "date_label": "17 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "Egypt: Two 300 MVA Sieyuan main transformers shipped for Nefertiti 500 MW/1,050 MWh Benban battery plant",
@@ -9515,7 +9728,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the shipment milestone (CEEC subsidiary report, 7 Dec 2026, read in the original Chinese; user-flagged lead verified independently). Shipment only: arrival and commissioning unconfirmed, voltage levels not stated. Note: the source site's HTTPS certificate does not match its hostname; the article was read over its HTTP address.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "7 Dec 2026"
       },
       {
         "title": "Zimbabwe: ZETDC tenders supply and commissioning of a 175 MVA, 330/132/11 kV transformer for Alaska substation (bids due 16 Feb 2027)",
@@ -9530,7 +9745,9 @@
         "publication_date": "2026-12-11",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the tender's existence and stated terms (official Zimbabwe eGP portal notice ZETDC/INTER/36/2026, published 11 Dec 2026, read directly). Open solicitation only: no award, manufacturer, contract value or bid-security currency is stated in the portal summary; full documents sit behind the portal preview.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "11 Dec 2026"
       },
       {
         "title": "Zimbabwe: ZETDC tenders supply and commissioning of a 50/75 MVA, 132/33(11) kV transformer for Mutare City substation (bids due 16 Feb 2027)",
@@ -9545,7 +9762,9 @@
         "publication_date": "2026-12-11",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the tender's existence and stated terms (official Zimbabwe eGP portal notice ZETDC/INTER/35/2026, published 11 Dec 2026, read directly). Open solicitation only: no award, manufacturer, contract value or bid-security currency is stated in the portal summary.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "11 Dec 2026"
       },
       {
         "title": "Chile: Celeo and Engie awarded four zonal substations with 30-50 MVA transformers under decree 12 T",
@@ -9562,7 +9781,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Full text of decree 12 T (dated 17 Aug 2026, Diario Oficial edition 44621 of 11 Dec 2026) read via the Boletin Virtual reproduction and corroborated by an independent Diario Oficial summary of the same edition; the Diario Oficial site itself was not read directly. Awards are for substation/line execution and exploitation rights; equipment procurement and manufacturers are not stated, and VATT figures are annual regulated values, not capex.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "11 Dec 2026"
       },
       {
         "title": "Syria: PETDE tenders eight high-voltage substations with 3x300 MVA, 8x125 MVA and 17x30 MVA transformers under World Bank emergency project (bids due 3 Feb 2027)",
@@ -9577,7 +9798,11 @@
         "publication_date": "2026-11-09",
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. The World Bank notice page itself renders empty in text fetch; the full notice text was read in three consistent independent reproductions of World Bank notice OP00480092 (reference, ratings, lots, 24-month terms and 3 Feb 2027 deadline agree). One aggregator headline says 9x125 MVA while the notice body consistently states 8x125 MVA; the body figure is used. Open solicitation only: no award, manufacturer or value stated.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "BACKGROUND",
+        "date_label": "9 Nov 2026",
+        "is_active": true,
+        "current_relevance": "Project under active procurement/construction or multi-year grid framework."
       },
       {
         "title": "China: Shanghai Electric developing CNY 1 billion Foshan T&D park for +/-800 kV converter transformers, SST prototype due",
@@ -9593,7 +9818,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED as a company announcement (Shanghai Electric release via PRNewswire, 14 Dec 2026, read directly). Status is planned/developing: park not operating, SST prototype not yet unveiled, efficiency is a company claim, and no MVA capacity, schedule or customer is stated. Do not use as plant-demonstrated shortlist evidence.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "14 Dec 2026"
       },
       {
         "title": "Argentina: CAMMESA delays AMBA I seven-transformer purchase as technical qualification slips past 9-11 December milestones",
@@ -9608,7 +9835,9 @@
         "publication_date": "2026-12-14",
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Delay and missed 9/11 December milestones reported by El Post Energetico 14 Dec 2026 citing CAMMESA's update to the Energy Secretariat; bidder list, ratings, lots and USD 55m budget consistent with earlier November reporting of the 20 November opening. No CAMMESA primary notice retrieved for the delay, so not graded CONFIRMED. Open procurement only: no award, price or delivery date stated. Update to the 20 Nov 2026 Plomer bid-opening item already in Intel.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "14 Dec 2026"
       },
       {
         "title": "South Korea/US: HD Hyundai Electric plans KRW 591.9bn expansion, new Ulsan EHV transformer plant due June 2029",
@@ -9624,7 +9853,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Company announcement of 15 Dec 2026 reported consistently by The Korea Herald (read directly), Seoul Economic Daily, ChosunBiz and Kukmin Daily with matching figures (KRW 591.9bn total; 265.5/214.7/111.7 split; June/March 2029 targets; up to 100 EHV units/yr). No company primary release or exchange filing retrieved, so not graded CONFIRMED. Planned only: US site, construction start and MVA capacity not stated; do not use as plant-demonstrated shortlist evidence.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "15 Dec 2026"
       },
       {
         "title": "Argentina: Santa Fe tenders new 132 kV, 80 MW Estacion Transformadora Belgrano in Rosario, bid opening 23 Dec 2026",
@@ -9635,11 +9866,13 @@
         "lang": "es",
         "country": "Argentina",
         "cls": "PIPELINE",
-        "date_iso": "2026-12-09",
+        "date_iso": "2026-12-10",
         "publication_date": "2026-12-09",
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. El Ciudadano report read directly 16 Dec 2026, corroborated by La Capital and Santa Fe Diario reports of the same 9 Dec provincial/EPE presentation with matching USD 25m, 80 MW, 132 kV and 23 Dec bid-opening figures; the official EPE tender notice/documents were not retrieved, so not graded CONFIRMED. Press reports loosely write '80 megavoltios/megavatios'; published here as 80 MW added capacity as stated by EPE's president, not as a transformer MVA rating. Open tender only: no award or manufacturer stated.",
-        "equipment_scope": "substation"
+        "equipment_scope": "substation",
+        "age_tier": "RECENT",
+        "date_label": "10 Dec 2026"
       },
       {
         "title": "Syria: Daraa water utility transformers tendered for pumping stations and wells, bids due 23 Dec 2026",
@@ -9654,7 +9887,9 @@
         "publication_date": "2026-12-16",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for tender existence, buyer, purpose, ref. 122-A-2026, 16 Dec 2026 announcement, 23 Dec 2026 closing, 40-day execution, 90-day validity, SYP 1,200,000 initial guarantee and USD 50 file price: official SANA notice read directly 17 Dec 2026 [ar]. Transformer count, ratings and delivery sites are in the tender books, not the notice, and are not inferred. Second urgent re-issue; open tender only, no award or manufacturer stated.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "16 Dec 2026"
       },
       {
         "title": "Latin America: ASTA Brazil signs long-term conductor agreements with Siemens Energy (to 2032) and Voltran/WEG (to end-2031)",
@@ -9670,7 +9905,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED. ASTA Energy Solutions AG corporate news release dated 17 Dec 2026 (EQS News ID 2454528) read directly 17 Dec 2026: ASTA Brazil LTAs with Siemens Energy until 2032 and Voltran (WEG Group) until end-2031, CTC/copper-component scope, European-plant extension through end-2032, and Brazil expansion intent. No values, volumes or capacity figures are disclosed in the release and none are inferred. Component supply agreements, not transformer orders; distinct from the ASTA Cazin plant item dated 30 Nov 2026 already in Intel.",
         "equipment_scope": "component",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "17 Dec 2026"
       },
       {
         "title": "Macao: Hitachi Energy delivers first batch of 11 kV EconiQ natural-ester transformers to CEM, broader deployment planned",
@@ -9686,7 +9923,9 @@
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED as manufacturer announcement (Hitachi Energy primary release published 16 Dec 2026, read directly 18 Dec 2026). Lead first surfaced via Transformers Magazine coverage; facts verified against the primary release. First batch delivered; broader deployment is planned. Count, MVA, value and schedule not disclosed. The 24.5% figure is the manufacturer's life-cycle estimate, labelled as such.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "16 Dec 2026"
       },
       {
         "title": "Zimbabwe: ZETDC tenders supply and commissioning of a 60 MVA, 330/36/12 kV transformer for Kariba substation (bids due 16 Feb 2027)",
@@ -9701,7 +9940,9 @@
         "publication_date": "2026-12-11",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED for the tender's existence and stated terms (official Zimbabwe eGP portal notice ZETDC/INTER/37/2026, published 11 Dec 2026, read directly 18 Dec 2026 from the intel queue). Open solicitation only: no award, manufacturer, contract value or bid-security currency is stated in the portal summary.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "11 Dec 2026"
       },
       {
         "title": "Brazil: ANEEL qualifies winners of Transmission Auction 4/2026 — eight lots, 12,694 MVA transformation capacity, R$8.88bn estimated investment",
@@ -9712,11 +9953,13 @@
         "lang": "en",
         "country": "Brazil",
         "cls": "PIPELINE",
-        "date_iso": "2026-12-15",
+        "date_iso": "2026-12-18",
         "publication_date": "2026-12-15",
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Canal DC read directly 19 Dec 2026 reports ANEEL Despacho 4,798 published in the DOU on 15 Dec 2026 qualifying the eight lot winners and names each winner; the ANEEL despacho itself was not retrieved. Auction totals (30 Oct 2026, 8 lots, R$8.88bn, 1,866 km, 12,694 MVA, 50.10% average discount) are CONFIRMED from the official EPE auction page read directly 19 Dec 2026. Qualification only: contracts, construction and transformer procurement are not yet evidenced; no manufacturer named.",
-        "equipment_scope": "general-substation"
+        "equipment_scope": "general-substation",
+        "age_tier": "RECENT",
+        "date_label": "18 Dec 2026"
       },
       {
         "title": "South Korea: Sanil Electric signs EUR 27.45m contract to supply BESS and renewable-energy transformers in Europe",
@@ -9733,7 +9976,9 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. CBC Globe report of Sanil Electric's 18 Dec 2026 disclosure read directly 21 Dec 2026, corroborated by Korean filing reports (WowTV [ko]) giving the same KRW 39.51bn / 7.87% of revenue / 17 Dec contract date / 24 Nov 2026-31 Mar 2032 period; DART receipt 20261218800369 identified in filing summaries but the DART original was not read directly, hence SUPPORTED not CONFIRMED. Counterparty, unit count, ratings and country undisclosed; correctly dated to the 18 Dec disclosure, not fresh 20-21 Dec news.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "RECENT",
+        "date_label": "18 Dec 2026"
       },
       {
         "title": "China: Tianjin Wuzhuang 500 kV substation rebuild energised, main-transformer capacity raised to 4,800 MVA",
@@ -9744,12 +9989,14 @@
         "lang": "zh",
         "country": "China",
         "cls": "CONFIRMED",
-        "date_iso": "2026-12-20",
+        "date_iso": "2026-12-21",
         "publication_date": "2026-12-21",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED. Tianjin municipal government portal report read directly 21 Dec 2026 [zh] states the 20 Dec 2026 energisation, 3,051 to 4,800 MVA main-transformer capacity, four main transformers, about CNY 990m investment, April 2025 start and 20-month build. Per-unit rating and manufacturer not stated in the report read and not inferred; line cutovers (7x500 kV, 15x220 kV) still to complete, so energisation is not full cutover completion.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "21 Dec 2026"
       },
       {
         "title": "Ecuador: CELEC Transelectric Policentro 225 MVA bank tender — offers closed 21 Dec, award estimated 6 Jan 2027",
@@ -9764,7 +10011,9 @@
         "publication_date": "2026-12-08",
         "evidence_grade": "CONFIRMED",
         "evidence_note": "Evidence: CONFIRMED. Official CELEC notice read directly 21 Dec 2026 [es] confirms process code, 225 MVA bank plus reserve unit, USD 9,341,104.48 excl. VAT and 390-day term; the official cronograma image on the same notice was read 21 Dec 2026 confirming invitation 8 Dec 2026 20:00, offers due 21 Dec 2026 11:00, opening 12:00, estimated adjudication 6 Jan 2027 16:00. Times as stated in the cronograma; voltage ratings not stated and not inferred. No award announced.",
-        "equipment_scope": "transformer"
+        "equipment_scope": "transformer",
+        "age_tier": "RECENT",
+        "date_label": "8 Dec 2026"
       },
       {
         "title": "China: Kelin Electric wins CNY 679m State Grid distribution-equipment framework lots incl. 10 kV and box transformers",
@@ -9781,15 +10030,36 @@
         "evidence_grade": "SUPPORTED",
         "evidence_note": "Evidence: SUPPORTED. Full announcement text reproduced 22 Dec 2026 (board dated 22 Dec, disclosed evening 21 Dec per multiple financial-press reports) agrees on CNY 67,917.11 ten-thousand yuan incl. tax, regional second joint procurement framework scope incl. 10 kV transformers, fifth overall / box-transformer first rankings, CNY 240,112.60 ten-thousand yuan cumulative 2026 State Grid + China Southern Power Grid wins, and bid notice received with no formal contract signed. SSE primary filing not read directly, hence SUPPORTED not CONFIRMED. Transformer-only value, unit counts and MVA are not disclosed and not inferred; framework stock procurement is not one-off revenue.",
         "equipment_scope": "transformer",
-        "tender_watch": false
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "21 Dec 2026"
+      },
+      {
+        "title": "South Korea / USA: Cheryong Electric receives $45.9 million PSE&G purchase order for distribution transformers",
+        "snippet": "South Korea's Cheryong Electric disclosed on 23 December 2026 that it had received a purchase order from US utility Public Service Electric and Gas Company (PSE&G) for distribution transformers worth $45,935,700 (KRW 61.44 billion, 27.4% of the company's 2025 revenue). Single-phase transformers account for $35,892,000 and three-phase units for $10,045,500. The contract period runs from 23 December 2026 to 1 December 2028; Cheryong will manufacture the units in-house and deliver them in batches on DDP terms, with payment due within 30 days of each delivery and no advance payment. The disclosure gives no unit counts or individual ratings, and the company notes the amount and schedule may change during execution.",
+        "value": "$45,935,700 (KRW 61,443,592,320) · 27.4% of 2025 revenue · single-phase $35,892,000 + three-phase $10,045,500 · period 23 Dec 2026 - 1 Dec 2028 · in-house production, batch DDP deliveries, payment within 30 days, no advance · unit counts/ratings not disclosed",
+        "src": "Cheryong Electric disclosure to South Korean securities regulators (DART), 23 Dec 2026, receipt no. 20261223900414; The Grid Times report 24 Dec 2026 (checked against two published copies of the filing); CBC Globe filing report 23 Dec 2026",
+        "url": "https://thegridtimes.com/news/cheryong-pseg-transformers/",
+        "lang": "en",
+        "awardee": "Cheryong Electric Co., Ltd., South Korea",
+        "country": "South Korea",
+        "cls": "SUPPORTED",
+        "date_iso": "2026-12-23",
+        "publication_date": "2026-12-23",
+        "evidence_grade": "SUPPORTED",
+        "evidence_note": "Evidence: SUPPORTED. The Grid Times (24 Dec 2026, read directly 25 Dec) states it checked the terms against two published copies of the Korean DART filing numbered 20261223900414; CBC Globe's 23 Dec filing report (read directly) gives the identical amount (KRW 61,443,592,320 / $45,935,700), the single-phase / three-phase split, the 1,337.60 KRW/USD rate, the 23 Dec 2026 - 1 Dec 2028 period, DDP batch delivery, payment within 30 days, no advance payment and in-house production. The DART original was not read directly, so the grade is SUPPORTED, not CONFIRMED. Dated to the 23 Dec 2026 disclosure, not the 24 Dec reporting.",
+        "equipment_scope": "transformer",
+        "tender_watch": false,
+        "age_tier": "FRESH",
+        "date_label": "23 Dec 2026"
       }
     ]
   },
-  "updated": "2026-12-23T12:00:00.000Z",
+  "updated": "2026-12-24T12:00:00.000Z",
   "refresh_meta": {
     "cadence": "Curated source checks",
     "refreshed_at_build": true,
-    "newest_validated_content_date": "2026-12-23",
+    "newest_validated_content_date": "2026-12-24",
     "note": "updated reflects newest validated CONTENT observation (float/publication/event/update) — not source_checked_at and not a silent redeploy clock. Excludes tender_close_date and future dates. Publication requires gcc-intel-review.json decision=PUBLISH with reviewer and reviewed_at. Held candidates are not auto-published.",
     "gcc_published": [
       "uae-dewa-2122600155",

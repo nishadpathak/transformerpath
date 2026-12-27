@@ -52,17 +52,22 @@ check(read('stamp-intel.js').indexOf('injectIntelSchema') !== -1,
   'stamp-intel refreshes the schema on every build');
 
 /* --- RSS links to the record, source kept in the description ----------- */
+const longSnippet = 'Shown on intel with a sourced summary that is long enough to mint a permanent item page for this dated record so the RSS entry can point at the canonical TransformerPath article rather than the hub page alone for readers.';
 const doc = {
   Europe: { label: 'Europe', items: [
-    { title: 'Anchored item', snippet: 'Shown on intel.', url: 'https://example.com/a', date_iso: '2026-12-04' },
+    { title: 'Anchored item', snippet: longSnippet, url: 'https://example.com/a', date_iso: '2026-12-04' },
     { title: 'Unanchored item', snippet: 'Not in the timeline.', url: 'https://example.com/b', date_iso: '2026-12-03' }
   ] }
 };
 const rss = snap.buildRss(doc, '2026-12-10', { 'https://example.com/a': 'p-news-example-a' });
-check(rss.indexOf('<link>https://transformerpath.com/intel.html#p-news-example-a</link>') !== -1,
-  'RSS item with a rendered anchor links to that anchor');
+check(rss.indexOf('<link>https://transformerpath.com/intel/2026/12/anchored-item/</link>') !== -1,
+  'RSS item with a permanent page links to that canonical article');
+check(rss.indexOf('<guid isPermaLink="true">https://transformerpath.com/intel/2026/12/anchored-item/</guid>') !== -1,
+  'RSS guid matches the canonical article URL');
 check(rss.indexOf('<link>https://transformerpath.com/intel.html</link>') !== -1,
-  'RSS item without an anchor links to intel.html, not off-site');
+  'RSS item without a permanent page links to intel.html, not off-site');
+check(rss.indexOf(longSnippet) !== -1 && rss.indexOf('Not in the timeline.') !== -1,
+  'RSS descriptions keep the full snippet without mid-word truncation');
 check(rss.indexOf('Source: https://example.com/a') !== -1 && rss.indexOf('Source: https://example.com/b') !== -1,
   'RSS descriptions keep the source URL for attribution');
 check(!/<link>https:\/\/example\.com/.test(rss), 'no RSS item link goes straight to the source');
@@ -73,6 +78,30 @@ check(Object.keys(anchors).length > 0 &&
 const feed = read('intel-feed.xml');
 check(!/<link>https:\/\/(?!transformerpath\.com)/.test(feed),
   'published intel-feed.xml item links stay on transformerpath.com');
+const feedItems = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(function (m) { return m[1]; });
+check(feedItems.length === 20, 'published intel-feed.xml lists 20 items');
+const intelDoc = JSON.parse(read('data/intel.json'));
+const snippetsByTitle = {};
+Object.keys(intelDoc).forEach(function (region) {
+  ((intelDoc[region] && intelDoc[region].items) || []).forEach(function (it) {
+    if (it && it.title) snippetsByTitle[it.title] = String(it.snippet || '').replace(/\s+/g, ' ').trim();
+  });
+});
+function unescapeXml(s) {
+  return String(s || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+}
+check(feedItems.every(function (item) {
+  const title = unescapeXml((item.match(/<title>([^<]+)<\/title>/) || [])[1] || '');
+  const link = (item.match(/<link>([^<]+)<\/link>/) || [])[1] || '';
+  const guid = (item.match(/<guid[^>]*>([^<]+)<\/guid>/) || [])[1] || '';
+  const desc = unescapeXml((item.match(/<description>([^<]*)<\/description>/) || [])[1] || '');
+  const snippet = snippetsByTitle[title] || '';
+  return /^https:\/\/transformerpath\.com\/intel\/\d{4}\/\d{2}\/[^/]+\/$/.test(link) &&
+    guid === link &&
+    snippet && desc.indexOf(snippet) === 0;
+}), 'published RSS items use canonical /intel/YYYY/MM/slug/ links, matching guids, and complete descriptions');
+check(!fs.existsSync(path.join(root, 'feed.xml')), 'stale feed.xml is retired');
+check(read('_redirects').indexOf('/feed.xml  /intel-feed.xml  301!') !== -1, 'feed.xml 301s to intel-feed.xml');
 
 /* --- Intel Pro waitlist ------------------------------------------------- */
 const pro = read('intel-pro.html');

@@ -225,3 +225,6 @@ http://transformerpath.com/*  https://transformerpath.com/:splat  301!
 /transformerpath/*                      /:splat         301!
 /guides/transformer-lead-times/  /lead-times/  301!
 /guides/transformer-lead-times  /lead-times/  301!
+# Retired stale blog RSS; Daily Intel is the live feed.
+/feed.xml  /intel-feed.xml  301!
+/feed.xml/  /intel-feed.xml  301!

@@ -70,12 +70,18 @@ check('header and footer partials use the shared anchors', function () {
   const footer = fs.readFileSync(path.join(__dirname, '..', '_partials/footer.html'), 'utf8');
   assert.ok(header.indexOf(site.HEADER_LINK) !== -1);
   assert.ok(standalone.indexOf(site.HEADER_LINK) !== -1);
+  assert.ok(header.indexOf(site.HEADER_LINKEDIN) !== -1);
+  assert.ok(standalone.indexOf(site.HEADER_LINKEDIN) !== -1);
   assert.ok(footer.indexOf(site.FOOTER_LINK) !== -1);
   [header, standalone, footer].forEach(function (html) {
     assert.ok(html.indexOf('href="https://x.com/transformerpath"') !== -1);
     assert.ok(html.indexOf('target="_blank"') !== -1);
     assert.ok(html.indexOf('rel="noopener"') !== -1);
     assert.ok(html.indexOf('aria-label="TransformerPath on X"') !== -1);
+  });
+  [header, standalone].forEach(function (html) {
+    assert.ok(html.indexOf('href="' + site.LINKEDIN + '"') !== -1);
+    assert.ok(html.indexOf('aria-label="TransformerPath on LinkedIn"') !== -1);
   });
 });
 
@@ -93,6 +99,7 @@ check('header insert lands in the utility cluster', function () {
   const sample = '<header><nav class="tpnav"><span class="tpnav-utils"><a href="search.html">Search</a></span></nav></header><footer><p>Hi</p></footer>';
   const next = site.ensureSiteX(sample);
   assert.ok(next.indexOf('<span class="tpnav-utils">' + site.HEADER_LINK) === next.indexOf('<span class="tpnav-utils">'));
+  assert.ok(next.indexOf(site.HEADER_LINKEDIN) !== -1);
   assert.ok(next.indexOf('Follow us on X') > next.indexOf('<footer'));
   assert.strictEqual(site.ensureSiteX(next), next);
 });
@@ -101,6 +108,7 @@ check('a custom header still gets the account link', function () {
   const sample = '<header class="gl-topbar"><div class="gl-top-links"><a href="academy.html">Academy</a></div></header>';
   const next = site.ensureHeaderAccount(sample);
   assert.ok(next.indexOf('<div class="gl-top-links">' + site.HEADER_LINK) !== -1);
+  assert.ok(next.indexOf(site.HEADER_LINKEDIN) !== -1);
   assert.deepStrictEqual(site.chromeGaps(next), []);
 });
 

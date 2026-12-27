@@ -63,7 +63,7 @@ function walk(dir, out) {
 
 const missing = [];
 walk('.', []).forEach(function (file) {
-  if (path.basename(file) === 'fo-verify.html') return;
+  if (path.basename(file) === 'fo-verify.html' || path.basename(file) === 'yandex_3a60c13f0b62b4c1.html') return;
   const html = fs.readFileSync(file, 'utf8');
   if (!/<\/body>/i.test(html)) return;
   const spans = legal.footerSpans(html);
