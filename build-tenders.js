@@ -53,6 +53,30 @@ const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|dat
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function cutTitleWord(s, max) {
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const sp = s.lastIndexOf(' ', max);
+  return (sp > 0 ? s.slice(0, sp) : s.slice(0, max)).replace(/[\s,;:—–(-]+$/g, '').trim();
+}
+/* Length as written into the HTML file: esc() expands & < > so a title
+ * that measures 60 in JS can measure 64 in the file. The census counts
+ * file text, so every title budget below is an escaped-length budget. */
+function escTitleLen(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').length;
+}
+/* Title budget is 60 chars (census V4 counts >60 as a defect): drop template
+ * boilerplate first; cut the entity name only at a word edge, only when the
+ * bare name plus brand still exceeds the budget. Full name stays in H1. */
+function fitTenderTitle(name) {
+  const brand = ' | TransformerPath';
+  const full = String(name || '') + ' — Transformer Tender' + brand;
+  if (escTitleLen(full) <= 60) return full;
+  const branded = String(name || '') + brand;
+  if (escTitleLen(branded) <= 60) return branded;
+  return cutTitleWord(name, 60 - brand.length) + brand;
+}
+
 const slugify = tenderSitemap.slugify;
 function isoDay(v) {
   if (!v) return null;
@@ -516,11 +540,11 @@ function tenderPage(t) {
   const csv = (paidListings.PAYMENT_LINKS || {}).csv_tenders;
   const csvPrice = csv && csv.amountCents ? '$' + Math.round(csv.amountCents / 100) : null;
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
-    '<title>' + esc(t.title) + ' — Transformer Tender | TransformerPath</title>' +
+    '<title>' + esc(fitTenderTitle(t.title)) + '</title>' +
     '<meta name="description" content="' + esc(t.title) + ' — ' + esc(t.country || t.region) + ' procurement opportunity tracked by TransformerPath. Status ' + esc(t.statusLabel) + ', transformer scope ' + esc(t.transformer_scope) + '. Source-tracked.">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath"><meta property="og:title" content="' + esc(t.title) + ' — Transformer Tender"><meta property="og:url" content="' + url + '">' +
-    '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="' + (closed ? 'noindex,follow' : 'index,follow') + '"><meta name="theme-color" content="#0d1b2e">' +
+    '<meta property="og:image" content="https://transformerpath.com/brand/og-image.png"><meta name="robots" content="' + 'index,follow' + '"><meta name="theme-color" content="#0d1b2e">' +
     jsonLdScript(webpageNode(t, url)) + jsonLdScript(Object.assign({ '@context': 'https://schema.org' }, articleNode(t, url))) +
     '<link rel="icon" type="image/svg+xml" href="../../brand/favicon.svg"><link rel="icon" href="../../brand/favicon.ico" sizes="any"><link rel="stylesheet" href="../../style.css?v=13"><style>' +
     '.c-wrap{max-width:900px;margin:0 auto;padding:44px 20px 80px}.c-wrap h1{font-size:1.7rem;color:var(--ink)}.c-wrap .lead{color:var(--muted);font-size:1rem}.cw-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:var(--muted);margin:8px 0 16px}.cw-meta b{color:var(--text)}table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}.cls-badge{display:inline-block;font-weight:700;font-size:.66rem;letter-spacing:.05em;padding:1px 7px;border-radius:8px;text-transform:uppercase}.cls-CONFIRMED{background:#14351f;color:#4ade80;border:1px solid rgba(74,222,128,.35)}.cls-INFERRED{background:#12283f;color:#60a5fa;border:1px solid rgba(96,165,250,.35)}.cls-UNKNOWN{background:#1d2330;color:#9fb0c4;border:1px solid rgba(159,176,196,.35)}.closed-banner{background:#2a1a13;color:#fb923c;border:1px solid rgba(251,146,60,.45);border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 14px}.scope-box{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--card)}</style><link rel="stylesheet" href="../../tp-nav.css?v=14">\n</head><body>\n' +

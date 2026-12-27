@@ -118,7 +118,7 @@ function profileRecord(lab) {
       extras +
       '<p>' + loc + web + '</p>';
   }
-  let html = '<p>Unclaimed directory listing. The facts below are copied from the company\'s public website. Checked ' + esc(rec.checked || lab.last_verified || '') + '.</p>';
+  let html = '<p>Unclaimed directory listing. The facts below are copied from the company\'s public website.' + ((rec.checked || lab.last_verified) ? ' Checked ' + esc(rec.checked || lab.last_verified) + '.' : '') + '</p>';
   html += '<p>' + esc(metaDesc.visibleText(lab.description)) + '</p>';
   if (lab.event_note && String(lab.description || '').indexOf(lab.event_note) === -1) html += '<p data-event-note="1">' + esc(lab.event_note) + '</p>';
   html += extras;
@@ -184,7 +184,7 @@ function renderCardServer(lab) {
     accredHtml +
     '<table class="cap-table"><tbody>' + capRows + '</tbody></table>' +
     '<div class="card-foot">' +
-      '<span style="font-size:.74rem;color:var(--muted)">Reviewed: ' + esc(lab.last_verified || '2026') + '</span>' +
+      (lab.last_verified ? '<span style="font-size:.74rem;color:var(--muted)">Reviewed: ' + esc(lab.last_verified) + '</span>' : '') +
       '<div style="display:flex;gap:6px">' +
         (webUrl ? '<a href="' + webUrl + '" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Website ↗</a>' : '') +
         '<a href="rfq.html?company=' + encodeURIComponent(lab.name || '') + '&service=testing" class="btn btn-amber btn-sm">Inquire →</a>' +
@@ -470,7 +470,7 @@ function renderCards() {
       accredHtml +
       '<table class="cap-table"><tbody>' + capRows + '</tbody></table>' +
       '<div class="card-foot">' +
-        '<span style="font-size:.74rem;color:var(--muted)">Reviewed: ' + esc(lab.last_verified || '2026') + '</span>' +
+        (lab.last_verified ? '<span style="font-size:.74rem;color:var(--muted)">Reviewed: ' + esc(lab.last_verified) + '</span>' : '') +
         '<div style="display:flex;gap:6px">' +
           (webUrl ? '<a href="' + webUrl + '" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Website ↗</a>' : '') +
           '<a href="rfq.html?company=' + encodeURIComponent(lab.name || '') + '&service=testing" class="btn btn-amber btn-sm">Inquire →</a>' +

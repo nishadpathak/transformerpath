@@ -59,6 +59,7 @@ if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
 return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
 if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ch 24 part 2: Fire and bund choices", "isAccessibleForFree": false, "isPartOf": {"@type": "Course", "name": "TransformerPath — Transformer Design Curriculum", "url": "https://transformerpath.com/book/"}}</script>
 </head>
 <body>
 <div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
@@ -76,57 +77,85 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="/machinery.html">Machinery</a>
           <a href="/laboratories.html">Testing Labs</a>
-          <a href="/services.html">Services &amp; Repair</a>
-          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="/markets.html">Markets</a>
-          <a href="/buyers-guide.html">Buyer's Guide</a>
-          <a href="/buy-early/">Buy early</a>
-          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="/lead-times/">Lead times</a>
           <a href="/bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="/projects.html">Projects</a>
-      <a href="/tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
-        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="tp-li-link" href="https://www.linkedin.com/in/transformerpath-t-9bb2b9430/" target="_blank" rel="noopener" aria-label="TransformerPath on LinkedIn" title="TransformerPath on LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg></a>
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -183,7 +212,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </ul>
 <h2>Derivation</h2>
 <p>The fire point of the liquid changes how a fire can start and how it behaves. Mineral oil, natural ester, synthetic ester and silicone liquid are different products with different specifications. IEC 60296 specifies mineral insulating oils. Ester liquids have their own specifications. Choosing a higher fire point does not, by itself, contain a spill, and it does not let a temperature-rise design that was calculated for mineral oil travel onto another liquid without being reopened. Containment, whether a bund, a tank or an oil-water separator, answers where the liquid goes if it leaves the transformer. The decision is to write both lines. This page does not rank causes of fire, does not quote a survey, and does not invent a probability.</p>
-<p>Nitrogen injection, water deluge and pressure relief are different actions. Pressure relief limits tank pressure. A deluge is a fire-protection system designed for the site. Nitrogen injection tries to limit oxygen. Each one is sized by its supplier against the site rule. Naming the systems is the decision this chapter is allowed to take. Sizing a nozzle or a nitrogen cylinder is not. The bund decision is equally narrow. The site rule in the example says the bund must hold the full oil volume. That is this example rule, not a claim about every fire code. Rain, firefighting water and freeboard join the bund only if that same rule says they do.</p>
+<p>Nitrogen injection, water deluge and pressure relief are different actions. Pressure relief limits tank pressure. A deluge is a fire-protection system designed for the site. Nitrogen injection works by drain and stir — draining hot top oil, isolating the conservator, and injecting nitrogen to stir the oil and cool its surface below flash point. Each one is sized by its supplier against the site rule. Naming the systems is the decision this chapter is allowed to take. Sizing a nozzle or a nitrogen cylinder is not. The bund decision is equally narrow. The site rule in the example says the bund must hold the full oil volume. That is this example rule, not a claim about every fire code. Rain, firefighting water and freeboard join the bund only if that same rule says they do.</p>
 <figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Fire behaviour and containment are separate lines" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="20" y="36" fill="#e8edf4" font-size="15">Fire point: how it behaves</text><text x="20" y="70" fill="#f5a623" font-size="15">Bund: where a spill goes</text><text x="20" y="104" fill="#9fb0c4" font-size="15">Expansion is a third line</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">Fire behaviour, spill containment and thermal expansion answer three different questions. The example bund follows one stated site rule.</figcaption></figure>
 <h2>Design trade-off</h2>
 <p>A higher fire point can be the right liquid and still leave a spill to be contained. Specifying the liquid and omitting the bund saves a civil line and leaves the site without an answer for where the oil goes. Specifying a bund sized for mineral oil and then changing the liquid without reopening the thermal design saves a calculation and misstates the temperatures. The trade-off is a shorter specification against two lines that will be argued on site. This course writes both lines and stops. It does not trade a probability of ignition for a smaller bund, because it does not assign that probability.</p>
@@ -208,7 +237,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <ul>
 <li>Pressure relief limits tank pressure.</li>
 <li>A deluge is a fire-protection system for the site.</li>
-<li>Nitrogen injection tries to limit oxygen. This page does not size the cylinder.</li>
+<li>Nitrogen injection works by drain and stir — draining hot top oil, isolating the conservator, and injecting nitrogen to stir the oil and cool its surface below flash point. This page does not size the cylinder.</li>
 </ul>
 <h2>Worked example: the site rule the bund example is allowed to use</h2>
 <p class="guide-note">This is a teaching example. It is not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a number depends on the edition or the manufacturer, the lesson says so.</p>
@@ -233,10 +262,10 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <h2>Quick quiz: check your understanding</h2>
 <p>Try each question before opening the answer. No sign-in or score is required.</p>
 <ol id="design-part-quiz">
-<li><p>Does a higher fire point remove the bund?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>No. Fire behaviour and containment are separate lines. A liquid that is harder to ignite can still spill. The bund stays at the volume the site rule named.</p></details></li>
-<li><p>Which document does this chapter use for mineral insulating oil?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>IEC 60296. Ester liquids have their own specifications. A mineral-oil thermal design is not carried onto an ester without saying so.</p></details></li>
-<li><p>Pressure relief, deluge and nitrogen injection are one system. True or false?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>False. Pressure relief limits tank pressure. A deluge is a fire-protection system. Nitrogen injection tries to limit oxygen. Each is sized by its supplier against the site rule.</p></details></li>
-<li><p>Why does this page not size a nozzle or a nitrogen cylinder?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>Those sizes belong to the supplier and the site rule. Naming the systems is not sizing them. This page also does not rank causes of fire or quote a survey.</p></details></li>
+<li><p>Containment and fire behaviour are argued in the same meeting. What does the decision record keep separate?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>The spill volume from the ignition behaviour. The bund is sized by the site rule applied to the tank's contents; the liquid's fire point speaks to how a spill burns, not to whether it must be held. A record that trades one against the other — a smaller bund because the liquid is reluctant to burn — has merged two decisions that protect against different events.</p></details></li>
+<li><p>An ester fill is proposed, and the file cites IEC 60296 for the liquid. What is wrong with the citation?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>IEC 60296 is the mineral insulating oil specification. An ester is a different liquid with its own specifications, and its file must cite them. The wrong citation is not a clerical slip: the thermal design, the material compatibility and the fire case in this chapter all key off which liquid is actually in the tank.</p></details></li>
+<li><p>Nitrogen injection is fitted to the example unit. Does the pressure-relief device come off?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>No. The two systems answer different events. The relief device limits the tank's internal pressure when a fault generates gas faster than the tank can stand; nitrogen injection works on the fire case: it drains hot top oil, isolates the conservator, and injects nitrogen to stir the oil and cool the surface below flash point. Fitting the second leaves the first's duty exactly where it was.</p></details></li>
+<li><p>Which of this chapter's three protection systems is sized by the tank's internal pressure behaviour, and which by the fire outside it?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>Pressure relief is sized by the internal event — the pressure rise of an internal fault. The deluge is sized by the external fire case it must cool and contain. Nitrogen injection stands between them, acting on the oil itself — draining the hot top layer and stirring the rest with injected nitrogen until the surface is below flash point. Naming which event sizes which system is the whole of this page's claim; the sizes themselves belong to the suppliers and the site rule.</p></details></li>
 </ol>
 
 <p class="chapter-move">
@@ -260,7 +289,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
       <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>

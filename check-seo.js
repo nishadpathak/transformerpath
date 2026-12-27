@@ -171,7 +171,8 @@ files.forEach(function (file) {
   }
 
   const eventProfile = /data-tp-event-role="(?:hub|edition)"/.test(source);
-  const titleMax = 65;
+  const titleMax = 60; /* FIX-ALL 2026-12-26 title budget (was 65) */
+  const escLen = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').length;
   const geoTitle = /^directory\/(?:region|country)\/[^/]+\/index\.html$/.test(rel) &&
     /^.+ transformer manufacturers \| TransformerPath$/.test(title);
   const templatedTitle = /^(?:manufacturers|markets|guides)\//.test(rel) ||
@@ -179,7 +180,7 @@ files.forEach(function (file) {
     /^tenders\/[^/]+\/index\.html$/.test(rel);
   const approvedTitle = templatedTitle ? '' : require('./lib/title-defect-fixes').forRel(rel);
   if (approvedTitle && title !== approvedTitle) fail(rel + ': flagged title differs (' + title + ')');
-  const approvedLong = !!(approvedTitle && title === approvedTitle && title.length > titleMax);
+  const approvedLong = !!(approvedTitle && title === approvedTitle && escLen(title) > titleMax);
   const intelTitle = rel === 'intel.html' &&
     title === 'Daily Transformer Intel — tenders and awards | TransformerPath';
   const sitePrepTitle = rel === 'knowledge/transformer-site-preparation.html' &&
@@ -189,20 +190,20 @@ files.forEach(function (file) {
     /\| Transformer Events \| TransformerPath$/.test(title) &&
     title.length <= 140;
   const hydrogenExpoTitle = rel === 'events/hydrogen-and-carbon-capture-technology-expo-mena-2027/index.html' &&
-    title === 'Hydrogen & CCUS Technology Expo MENA 2027, Abu Dhabi | TransformerPath';
+    title === 'Hydrogen & CCUS Expo MENA 2027, Abu | TransformerPath';
   if (/[—–-]\s+(?:site guide|transformer industry(?: platform)?|guide)\b/i.test(title)) fail(rel + ': template title suffix (' + title + ')');
   if (/[—–-]\s+editions\b/.test(title)) fail(rel + ': em dash editions (' + title + ')');
   if (/[—–-]\s+Transformer (?:Project|Tender)\b/.test(title)) fail(rel + ': cut project or tender title (' + title + ')');
   const keepsBrand = /\|\s*TransformerPath$/.test(title);
   if (!approvedLong && !geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && title.length < 12) fail(rel + ': title length ' + title.length + ' (' + title + ')');
-  if (!approvedLong && !geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && title.length > titleMax && keepsBrand) fail(rel + ': title length ' + title.length + ' (' + title + ')');
-  if (!fullHitachiTitle && !hydrogenExpoTitle && !intelTitle && !sitePrepTitle && title.length + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title) && title.indexOf('TransformerPath') === -1) {
+  if (!approvedLong && !geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && escLen(title) > titleMax && keepsBrand) fail(rel + ': title length ' + escLen(title) + ' (' + title + ')');
+  if (!fullHitachiTitle && !hydrogenExpoTitle && !intelTitle && !sitePrepTitle && escLen(title) + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title) && title.indexOf('TransformerPath') === -1) {
     fail(rel + ': title omits the brand though it fits (' + title + ')');
   }
   if (eventProfile) {
     const brands = title.match(/TransformerPath/g) || [];
     if (brands.length > 1) fail(rel + ': event title brand count ' + brands.length + ' (' + title + ')');
-    if (title.length + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title)) fail(rel + ': event title suffix (' + title + ')');
+    if (escLen(title) + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title)) fail(rel + ': event title suffix (' + title + ')');
     if (/\sprofile\b/i.test(title) || /\| transformer event\b/i.test(title)) {
       fail(rel + ': old event title (' + title + ')');
     }

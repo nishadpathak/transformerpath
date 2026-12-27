@@ -59,6 +59,7 @@ if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
 return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
 if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Chapter 19 — Glossary and self-test", "isAccessibleForFree": false, "isPartOf": {"@type": "Course", "name": "TransformerPath — Transformer Design Curriculum", "url": "https://transformerpath.com/book/"}}</script>
 </head>
 <body>
 <div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
@@ -76,57 +77,85 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="/machinery.html">Machinery</a>
           <a href="/laboratories.html">Testing Labs</a>
-          <a href="/services.html">Services &amp; Repair</a>
-          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="/markets.html">Markets</a>
-          <a href="/buyers-guide.html">Buyer's Guide</a>
-          <a href="/buy-early/">Buy early</a>
-          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="/lead-times/">Lead times</a>
           <a href="/bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="/projects.html">Projects</a>
-      <a href="/tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
-        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="tp-li-link" href="https://www.linkedin.com/in/transformerpath-t-9bb2b9430/" target="_blank" rel="noopener" aria-label="TransformerPath on LinkedIn" title="TransformerPath on LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg></a>
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -191,9 +220,104 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><b>Cooling class.</b> Four letters naming the internal medium, its circulation, the external medium and its circulation. Two ratings are two stages.</li>
 <li><b>Clock number.</b> Low-voltage lag behind the high voltage, in steps of 30°.</li>
 <li><b>Percent resistance.</b> Load loss in kilowatts divided by rated kilovolt-amperes, times 100.</li>
-<li><b>Percent reactance.</b> Leakage reactance voltage as a percent of rated voltage. Not a loss.</li>
+<li><b>Percent reactance.</b> The reactance voltage drop at rated current, as a percent of rated voltage. Not a loss.</li>
 <li><b>Routine, type, special.</b> Categories of test in the general standard. The edition decides which measurement is in which category.</li>
 <li><b>Transformed power.</b> For an autotransformer, through power times (1 − low voltage / high voltage).</li>
+<li><b>Digital twin.</b> A software model of one specific transformer, kept fed with that unit’s own measurements, used to estimate quantities nobody measures directly, such as the winding hot spot. Its output is a model result, not a measurement.</li>
+<li><b>Retrofill.</b> Draining the mineral oil from a transformer in service and refilling it with a different liquid, usually an ester, without changing the windings. Draining is not emptying: oil stays in the windings and pipework and mixes with the new fill, and the thermal design has to be re-checked for the new liquid.</li>
+<li><b>Very fast transient overvoltage (VFTO).</b> A surge whose front is measured in nanoseconds, typically launched by repeated restrikes of a disconnector in gas-insulated switchgear. Its steepness concentrates the stress on the line-end turns, and it is assessed by a system study, not by the factory impulse test.</li>
+<li><b>Life-cycle assessment (LCA).</b> An accounting of a transformer’s environmental cost across its whole life — materials and manufacture, transport, the losses it converts to heat in service, maintenance and end of life. It can only be compared when its boundary and its functional unit are stated.</li>
+<li><b>Relative saturation.</b> The water actually dissolved in an oil, expressed as a percentage of the water that oil could hold in solution at that temperature. Because the holding capacity moves strongly with temperature, a parts-per-million figure alone does not say how close the oil is to giving up free water.</li>
+<li><b>Dynamic rating.</b> A rating that follows the conditions of the moment — load, ambient temperature and the unit’s thermal state — instead of one fixed set of nameplate assumptions. It lets the permitted load move with the weather and the unit’s history; it is not a new nameplate.</li>
+<li><b>Active part.</b> The core and windings together, before they go into the tank. Most of what the factory tests are about is the state of this assembly.</li>
+<li><b>Ageing.</b> The slow, irreversible loss of strength and life in insulation under heat, moisture, oxygen and electrical stress. In this course ageing is always tied to a stated temperature history, never to a calendar alone.</li>
+<li><b>Alpha (α).</b> In Chapter 23's impulse model, the square root of the winding's ground capacitance over its series capacitance. A large alpha concentrates the first instant of a surge on the line-end turns.</li>
+<li><b>Applied-voltage test.</b> A factory test that stresses the insulation between windings, and between windings and earth, with a separate voltage source. It proves the major insulation; it is not the induced test.</li>
+<li><b>Autotransformer.</b> A transformer whose high- and low-voltage windings share a common part, so part of the power is conducted rather than transformed. Sized by its transformed power; nameplated by its through power.</li>
+<li><b>Bias (differential).</b> The restraint built into a percentage-differential relay, rising with through current so that spill and saturation do not trip it. Its slope is a study output, not a printed constant.</li>
+<li><b>Breather.</b> The silica-gel chamber through which a conservator transformer breathes. Air entering the tank is dried by the gel; the gel's colour is the state of that drying.</li>
+<li><b>Buchholz relay.</b> A relay in the pipe between tank and conservator. It alarms on gas collected from a slow fault and trips on a surge of oil from a violent one.</li>
+<li><b>Building factor.</b> The allowance by which a built core's loss exceeds the loss of the steel sheet it was cut from, because of joints, clamping and handling. It belongs to the maker's process, not to the steel curve.</li>
+<li><b>Bushing.</b> The insulated conductor that carries a terminal through the tank wall or cover, grading the voltage between the conductor and the earthed tank.</li>
+<li><b>Capitalisation (of losses).</b> Turning guaranteed losses into money with the buyer's own weights, so offers can be ranked on price plus the cost of their losses. The weights are the buyer's; the losses are the maker's guarantees.</li>
+<li><b>Cellulose.</b> The paper and pressboard insulation made from wood fibre. Its remaining strength, tracked through its degree of polymerisation, is the closest thing a transformer has to a consumed life.</li>
+<li><b>Clearance.</b> The distance through air between a live part and earth or another live part. A geometry, chosen against a voltage and an environment — not a kilovolt rule.</li>
+<li><b>Condenser bushing.</b> A bushing whose insulation is graded by conductive foils, dividing the voltage into controlled shares along its length. Its capacitance is measurable at the test tap, and a change in it is a diagnosis.</li>
+<li><b>Conservator.</b> The vessel above the tank that holds the oil's expansion and contraction, so the main tank stays full. Its size follows the fill volume, the oil's expansion coefficient and the temperature swing.</li>
+<li><b>Converter transformer.</b> A transformer built for converter duty, carrying the harmonic currents and the valve-side stresses of an HVDC or drive converter in addition to its ratio duty.</li>
+<li><b>Core loss.</b> See no-load loss. The two names are used for the same measurement in this course.</li>
+<li><b>Creepage.</b> The distance along an insulating surface between a live part and earth. It is selected against the site's pollution, which is why no single millimetre-per-kilovolt factor appears in this course.</li>
+<li><b>Current density.</b> Conductor current divided by conductor area, in amperes per square millimetre. In this course it is a design choice with a price in loss and window, never a standard's requirement.</li>
+<li><b>Current transformer (CT).</b> The transformer that scales a line current down to a relay- or meter-sized secondary current. Protection comparisons are made between CT secondaries, so their ratios are part of the protection design.</li>
+<li><b>Degree of polymerisation (DP).</b> The average length of the cellulose molecule chains in paper insulation. New paper starts long; heat and moisture shorten it. DP is the measure behind statements about consumed insulation life.</li>
+<li><b>De-energised tap-changer (DETC).</b> A tap-changer that may only be moved with the transformer isolated. It sets a ratio for a season or a system change; it does not regulate voltage day to day.</li>
+<li><b>Dielectric.</b> An insulating material, spoken of by its permittivity and its withstand. In a series stack, the dielectric with the lower permittivity takes the larger share of the voltage.</li>
+<li><b>Differential protection.</b> Protection that compares the currents entering and leaving a zone and trips on their difference. A healthy zone balances; an internal fault does not.</li>
+<li><b>Disc winding.</b> A winding built as a stack of discs, each of a few turns, used where the voltage and the short-circuit forces call for it.</li>
+<li><b>Dissolved-gas analysis (DGA).</b> Reading the fault gases dissolved in a sample of oil against a guide edition, to judge what kind of fault may be developing inside the tank. The gases are measured by a laboratory; the interpretation belongs to the guide.</li>
+<li><b>Diverter switch.</b> The part of an on-load tap-changer that transfers the load current from one tap to the next, through a transition impedance. It does the arcing, in its own oil compartment.</li>
+<li><b>Earthing transformer.</b> A transformer whose duty is to give a system a neutral and to carry the earth-fault current for a stated short time. Unless the contract adds load, it is not sized for continuous throughput.</li>
+<li><b>Eddy currents.</b> Currents induced inside a conductor or a core lamination by the changing flux it carries. They are why cores are laminated and why winding conductors are subdivided and transposed.</li>
+<li><b>Ester.</b> A fire-resistant, biodegradable insulating liquid — natural or synthetic — with its own specifications, distinct from mineral oil's IEC 60296. Changing a unit's liquid reopens its thermal design and material compatibility.</li>
+<li><b>Factory acceptance test (FAT).</b> The witnessing of a unit's tests at the factory against the contract, before dispatch. What is witnessed, and what passes, is what the contract and its named editions say.</li>
+<li><b>Foil winding.</b> A winding wound from sheet or foil instead of round or rectangular wire, common at low voltage and high current. One turn is the full width of the foil.</li>
+<li><b>Furan analysis.</b> Estimating the paper's ageing from furan compounds the paper sheds into the oil. An indirect reading: it estimates the cellulose state without opening the tank.</li>
+<li><b>Furnace transformer.</b> A transformer built for an electric furnace's duty — very large secondary currents, wide tap ranges and repeated mechanical duty from the furnace cycle. Its specification is a duty specification.</li>
+<li><b>Grading foil.</b> A conductive foil inside a condenser bushing, one step of the capacitance stack that divides the voltage along the bushing. It grades; it does not insulate.</li>
+<li><b>Grain-oriented steel (CRGO).</b> Core steel rolled so its crystals favour magnetisation along the sheet. Its loss and permeability are quoted for that direction; the core design lives on the maker's curve for the grade actually bought.</li>
+<li><b>Guarantee (loss).</b> A loss figure a maker can be held to, measured in the stated way at the stated conditions. Only guarantees can be capitalised and ranked; typical figures cannot.</li>
+<li><b>Helical winding.</b> A winding of many parallel strands wound as a helix, used where the current is large — typically the low-voltage side. Its strands are transposed so each carries its share.</li>
+<li><b>Hot spot.</b> The hottest point of a winding, which sets the insulation's ageing rate. It is estimated from the thermal model and the loading guide, not measured by the tank's thermometers.</li>
+<li><b>Hysteresis.</b> The part of core loss spent re-magnetising the steel each cycle. Together with eddy currents it makes up the no-load loss the steel curve reports.</li>
+<li><b>Impulse test.</b> A factory test applying a standard-shaped high-voltage surge to prove the insulation against lightning-type stress. The level belongs to the edition tabulated against Um; the distribution of that surge inside the winding is Chapter 23's subject.</li>
+<li><b>Induced-voltage test.</b> A factory test that raises the winding's own voltage by induction, stressing the turn and section insulation. It runs at raised frequency so the core does not saturate at the higher volts per turn.</li>
+<li><b>Inrush current.</b> The large, decaying current drawn when a transformer is energised, as the core is driven into saturation by the flux offset of the closing instant. Its size belongs to the unit and the bus, not to a universal multiple.</li>
+<li><b>Interleaving.</b> Arranging a disc winding so its sections couple in a way that raises the series capacitance, pulling the initial impulse distribution closer to the final one. It reduces the line-end concentration; it does not cancel the impulse.</li>
+<li><b>Lamination.</b> One thin sheet of core steel. Sheets are stacked, insulated from each other, so eddy currents stay small; at a third of a millimetre thick, a sheet flexes in the hand.</li>
+<li><b>Layer winding.</b> A winding wound in layers along the limb, each layer insulated from the next. Common at lower voltages and smaller ratings.</li>
+<li><b>Leakage reactance.</b> The reactance of the flux that links one winding without the other. With the resistance it makes the percent impedance, and it sets the short-circuit current and the regulation.</li>
+<li><b>Line ratio.</b> The ratio of the nameplate line voltages — 11000/400 = 27.5 on the running example. It is the ratio a line-to-line measurement must match, and it is not the turns ratio of a delta-star unit.</li>
+<li><b>Load loss.</b> The loss measured in the short-circuit test at rated current: the windings' resistance loss plus their stray losses, stated at a reference temperature. It rises with the square of the load.</li>
+<li><b>Loading guide.</b> The standard — IEC 60076-7 or IEEE C57.91 — that turns hot-spot temperatures into relative ageing rates. It publishes rates for stated conditions, never a life in years for a named unit.</li>
+<li><b>Mean turn.</b> The average length of one turn of a winding. Copper mass is area times mean turn times turns times density; a tally without a mean turn is not yet a mass.</li>
+<li><b>Mineral oil.</b> The petroleum insulating liquid specified by IEC 60296, the default fill of the units in this course. Its properties in a design come from the specification and the fill actually delivered.</li>
+<li><b>Moisture (in oil).</b> Water dissolved in the oil, quoted in milligrams per kilogram. Whether a figure is acceptable belongs to the oil specification and the contract; its meaning against temperature is read as relative saturation.</li>
+<li><b>Nameplate.</b> The plate on the tank stating the unit's ratings, connections, impedances and stages. It is the contract's summary of the machine — and the first document a reviewer checks the test results against.</li>
+<li><b>No-load loss.</b> The loss measured at rated voltage with the other winding open: the core's hysteresis and eddy losses. It is drawn whenever the unit is energised, which is why loss evaluations weight it heavily.</li>
+<li><b>On-load tap-changer (OLTC).</b> A tap-changer that moves taps while the unit carries load, through a selector and a diverter switch. Its standard family is IEC 60214; its diverter oil is kept apart from the main tank's.</li>
+<li><b>Partial discharge (PD).</b> A small discharge that bridges part of an insulation system without spanning it. Measured in tests and in service, it is a symptom of voids and defects inside insulation that still holds — for now.</li>
+<li><b>Percent impedance.</b> The impedance voltage as a percentage of rated voltage. It is a ratio, not a loss: it sets the short-circuit current on a stated base and the regulation, and in parallel service it divides the load.</li>
+<li><b>Permittivity.</b> The factor by which a dielectric raises the capacitance of the space it fills. In series layers, voltage divides inversely with it.</li>
+<li><b>Polarisation index.</b> The ratio of insulation resistance read at ten minutes to that at one minute, a shape-of-the-curve judgement on insulation condition. The readings belong to the test; the interpretation belongs to the guide and the unit's history.</li>
+<li><b>Pressboard.</b> Dense cellulose board used for barriers, ducts and winding insulation structure. Specified as a material, like the paper; oil-impregnated, it is a different dielectric from the dry sheet.</li>
+<li><b>Pressure-relief device.</b> The device that opens to limit the tank's internal pressure when a fault generates gas faster than the tank can stand. It answers the internal event; fire systems answer the external one.</li>
+<li><b>Rated current.</b> The current of a winding at its rated power and voltage. On the running example, 52.486 A at high voltage and 1443.376 A at low voltage — line currents, before any delta divides them.</li>
+<li><b>Ratio test.</b> The factory or site test comparing measured voltage ratio with the nameplate line ratio, inside the tolerance the contract names. The turns count is a check of a different kind and is not the comparison.</li>
+<li><b>Regulation.</b> The change in secondary voltage between no load and a stated load and power factor, expressed as a percent. It is computed from the percent resistance and reactance; at leading power factor it can be negative.</li>
+<li><b>Relative ageing rate.</b> Ageing speed at a stated hot spot, expressed against the rate at the loading guide's reference temperature. A ratio between thermal states — not a life, and not a warranty.</li>
+<li><b>Restricted earth fault (REF).</b> Protection watching the current balance of one winding's zone against its neutral, sensitive to earth faults the main differential may see weakly. A different decision from the biased differential, not a smaller copy of it.</li>
+<li><b>Routine test.</b> A test the named edition places on every unit. Type tests prove a design on one unit; special tests happen when the contract asks. The edition decides the lists.</li>
+<li><b>Second-harmonic restraint.</b> The differential relay's use of the second harmonic in an energisation current as the signature of inrush, restraining the trip. The setting it works with comes from the study.</li>
+<li><b>Selector.</b> The part of an on-load tap-changer that chooses the next tap, without breaking the load current. The diverter does the transfer the selector prepares.</li>
+<li><b>Series capacitance.</b> In the impulse model, the capacitance turn-to-turn and section-to-section along a winding. With the ground capacitance it sets alpha, and with it the initial surge distribution.</li>
+<li><b>Short-circuit current.</b> The current a fault draws through the unit, set by the source and the percent impedance. At 7.39 percent on an infinite bus it is the rated current divided by 0.0739 — a multiple the impedance, not a table, decides.</li>
+<li><b>Silica gel.</b> The drying charge in the breather. It takes moisture from the air the conservator breathes in, and changes colour as it loads — the visible state of the tank's driest defence.</li>
+<li><b>Space factor.</b> The fraction of a winding window actually occupied by conductor. It can only be stated against a window, and insulation and build allowances stand between the gross window and the copper.</li>
+<li><b>Step-lap joint.</b> A core joint in which successive lamination layers overlap in steps, softening the flux's turn at the corner and the loss and noise that go with an abrupt one.</li>
+<li><b>Step voltage.</b> The voltage between adjacent taps of a tap-changer — the tap step as a fraction of the winding voltage. On the 11 kV example at 1.25 percent, 137.5 V.</li>
+<li><b>Tank.</b> The steel vessel holding the active part in its oil, carrying the radiators, bushings and fittings. The active part is lowered into it; the lid is bolted; the filling follows under the procedure.</li>
+<li><b>Tap position.</b> One of the discrete ratio settings of a tap-changer. ±10 percent in 1.25 percent steps is seventeen positions: eight each side and the principal tap.</li>
+<li><b>Temperature rise.</b> The amount by which a part's temperature stands above the ambient, at a stated load and cooling stage. Its limits live in the temperature-rise part of the standard series, in the named edition.</li>
+<li><b>Test tap.</b> The terminal on a condenser bushing that gives access to its grading stack, so capacitance and dissipation factor can be measured. A change from the factory values is the finding it exists for.</li>
+<li><b>Thermal time constant.</b> The time in which a temperature rise completes about 63 percent of its journey to a new steady value after a load step. It is why temperatures answer load changes on a schedule of hours, not instants.</li>
+<li><b>Through power.</b> The power an autotransformer delivers at its terminals — 500 MVA on the running example. It is the nameplate figure, and it is not the power its windings transform.</li>
+<li><b>Tolerance.</b> The band around a guaranteed or measured value inside which the contract accepts it. Tolerances live in the named edition or the tighter words of the contract, never in this course's examples.</li>
+<li><b>Transposition.</b> Swapping the positions of parallel strands along a winding so each strand links the same flux and carries its share of the current.</li>
+<li><b>Turns ratio.</b> The ratio of the winding turns themselves — 1000/21 on the running example. On a delta-star unit it differs from the line ratio, and confusing the two fails ratio tests that the unit would pass.</li>
+<li><b>Um.</b> The highest voltage for equipment: the system voltage class a unit's insulation levels are tabulated against. Test voltages are looked up against Um in the named edition, never remembered.</li>
+<li><b>Vector group.</b> The letters and clock number stating how a transformer's windings are connected and displaced — Dyn11, for instance. The letters give the connections; the number gives the displacement in 30° steps of lag.</li>
+<li><b>Window.</b> The opening in the core that the windings occupy. Its area, against the copper that must fit it, is the space-factor question every design has to close.</li>
+<li><b>Yoke.</b> The part of the core that closes the magnetic circuit across the tops and bottoms of the limbs. In a five-limb core the return limbs let the yoke be shorter.</li>
 </ul>
 <h2>What this course will not put a number on</h2>
 <p>Insulation levels for a given Um, temperature-rise limits, impedance tolerances, inrush as a multiple of rated current, relay slopes, moisture limits, and capitalisation prices. Each one is real and each one is in an edition, a datasheet, or a buyer’s enquiry. Chapter 26 lists them again so a reader in a hurry does not turn this glossary into a fake data book.</p>
@@ -244,6 +368,9 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><a href="/learn.html#design-curriculum">Design curriculum</a></li>
 <li><a href="/pricing.html">Plans</a></li>
 </ul>
+<!-- geo-a:glossary-schema:start -->
+<script type="application/ld+json" data-geo-glossary="1">{"@context":"https://schema.org","@type":"DefinedTermSet","@id":"https://transformerpath.com/learn/design/chapter-19/#glossary","name":"TransformerPath Learn — transformer design glossary","url":"https://transformerpath.com/learn/design/chapter-19/","hasDefinedTerm":[{"@type":"DefinedTerm","name":"Volts per turn","description":"Induced RMS volts in one turn for sinusoidal flux, 4.44 f B A, with B the peak density.","inDefinedTermSet":"https://transformerpath.com/learn/design/chapter-19/#glossary"},{"@type":"DefinedTerm","name":"Net core area","description":"Steel area that carries that flux. Gross area is net divided by the stacking factor.","inDefinedTermSet":"https://transformerpath.com/learn/design/chapter-19/#glossary"},{"@type":"DefinedTerm","name":"Cooling class","description":"Four letters naming the internal medium, its circulation, the external medium and its circulation. Two ratings are two stages.","inDefinedTermSet":"https://transformerpath.com/learn/design/chapter-19/#glossary"},{"@type":"DefinedTerm","name":"Clock number","description":"Low-voltage lag behind the high voltage, in steps of 30°.","inDefinedTermSet":"https://transformerpath.com/learn/design/chapter-19/#glossary"},{"@type":"DefinedTerm","name":"Percent resistance","description":"Load loss in kilowatts divided by rated kilovolt-amperes, times 100.","inDefinedTermSet":"https://transformerpath.com/learn/design/chapter-19/#glossary"},{"@type":"DefinedTerm","name":"Percent reactance","description":"Leakage reactance voltage as a percent of rated voltage. Not a loss.","inDefinedTermSet":"https://transformerpath.com/learn/design/chapter-19/#glossary"},{"@type":"DefinedTerm","name":"Routine, type, special (tests)","description":"Categories of test in the general standard. The edition decides which measurement is in which category.","inDefinedTermSet":"https://transformerpath.com/learn/design/chapter-19/#glossary"},{"@type":"DefinedTerm","name":"Transformed power","description":"For an autotransformer, through power times (1 − low voltage / high voltage).","inDefinedTermSet":"https://transformerpath.com/learn/design/chapter-19/#glossary"}]}</script>
+<!-- geo-a:glossary-schema:end -->
 </main>
 <footer>
   <div class="container">
@@ -257,7 +384,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
       <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>

@@ -42,11 +42,7 @@ font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
 #tp-chapter-gate a.gate-buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
 background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;
 max-width:100%}
-#tp-chapter-gate p{line-height:1.5}
-#tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px}
-#tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
-border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;
-max-width:100%}
+#tp-chapter-gate p{line-height:1.5} #tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px} #tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px; border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none; max-width:100%}
 .chapter-move{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
 .chapter-move a{flex:1 1 16rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
 text-align:center;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:800}
@@ -59,74 +55,97 @@ if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
 return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
 if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Chapter 18 — Tenders and loss evaluation", "isAccessibleForFree": false, "isPartOf": {"@type": "Course", "name": "TransformerPath — Transformer Design Curriculum", "url": "https://transformerpath.com/book/"}}</script>
 </head>
 <body>
 <div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
 <div class="gate-card">
 <p style="font-size:1.4rem;margin:0 0 8px">Learning plan lesson</p>
 <p id="tp-chapter-gate-title" style="font-size:1.35rem;font-weight:800;line-height:1.3;margin:0 0 12px">Chapter 18 is part of the Learning plan</p>
-<div class="gate-back">
-<p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p>
-<p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p>
-<p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p>
-</div>
-<p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>
-<p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
+<div class="gate-back"> <p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p> <p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p> <p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p> </div> <p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p> <p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
 <p><a href="/learn.html#design-chapter-18" style="color:#f5a623">Back to the chapter card</a></p>
 </div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="/machinery.html">Machinery</a>
           <a href="/laboratories.html">Testing Labs</a>
-          <a href="/services.html">Services &amp; Repair</a>
-          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="/markets.html">Markets</a>
-          <a href="/buyers-guide.html">Buyer's Guide</a>
-          <a href="/buy-early/">Buy early</a>
-          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="/lead-times/">Lead times</a>
           <a href="/bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="/projects.html">Projects</a>
-      <a href="/tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
-        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="tp-li-link" href="https://www.linkedin.com/in/transformerpath-t-9bb2b9430/" target="_blank" rel="noopener" aria-label="TransformerPath on LinkedIn" title="TransformerPath on LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg></a>
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -189,22 +208,22 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <h2>Worked example: weights, not prices</h2>
 <p class="guide-note">This is a teaching example. It is not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a number depends on the edition or the manufacturer, the lesson says so. The enquiry in this example declares 6 evaluation units per kilowatt of no-load loss and 2 units per kilowatt of load loss. Those weights are the buyer’s. They are not a market price and not a recommendation.</p>
 <ul>
-<li>Offer A: 1.4 kW no-load, 10.5 kW load. Capitalised loss = 1.4 × 6 + 10.5 × 2 = 8.4 + 21 = 29.4 units.</li>
-<li>Offer B: 1.7 kW no-load, 9.0 kW load. Capitalised loss = 1.7 × 6 + 9.0 × 2 = 10.2 + 18 = 28.2 units.</li>
+<li>Offer A: 1.4 kW no-load, 10.5 kW load. Loss evaluation score = 1.4 × 6 + 10.5 × 2 = 8.4 + 21 = 29.4 units. This score is not capitalised loss: capitalised loss is money — the present-worth cost of the losses, A × P0 + B × Pk, with A and B in currency per kilowatt — and the evaluated price is the purchase price plus that money amount.</li>
+<li>Offer B: 1.7 kW no-load, 9.0 kW load. Loss evaluation score = 1.7 × 6 + 9.0 × 2 = 10.2 + 18 = 28.2 units.</li>
 <li>Difference: 29.4 − 28.2 = 1.2 units, in B’s favour on losses alone.</li>
 </ul>
-<p>The purchase price is added by the buyer in the same units. This page has no price to add. If the enquiry had not stated the weights, the two offers could still be ranked on the kilowatts and on price separately. Inventing the weights after the bids are open is a different enquiry. The no-load weight is higher in this example because no-load loss is there whenever the unit is excited. That is a reason a buyer might choose unequal weights. It is not a formula for the weights.</p>
+<p>The purchase price cannot be added to this score: a price is money and the score is dimensionless. To compare offers in money, the buyer first converts the losses with money rates — capitalised cost = A × P0 + B × Pk — and adds that amount to the price. This page has no money rates and no price to add. If the enquiry had not stated the weights, the two offers could still be ranked on the kilowatts and on price separately. Inventing the weights after the bids are open is a different enquiry. The no-load weight is higher in this example because no-load loss is there whenever the unit is excited. That is a reason a buyer might choose unequal weights. It is not a formula for the weights.</p>
 <h2>Quick quiz: check your understanding</h2>
 <p>Try each question before opening the answer. No sign-in or score is required.</p>
 <ol id="design-chapter-quiz">
 <li><p>By how many units does B beat A on the stated weights?</p><details class="guide-card"><summary>Show answer to question 1</summary><p>1.2 units. A is 29.4 and B is 28.2. The price is not in the sum.</p></details></li>
 <li><p>Why can the weights differ between no-load and load loss?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>Because the hours are different. No-load runs whenever the unit is energised. Load loss follows the current squared. The enquiry has to say the weights. The physics does not print them.</p></details></li>
 <li><p>What makes two loss guarantees comparable?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>The same measurement conditions: rated voltage and frequency for no-load, rated current and a stated reference temperature for load loss. Chapter 11 is that measurement.</p></details></li>
-<li><p>Weights are 6 and 2. Offer A is 1.4 kW and 10.5 kW. What is the capitalised loss?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>1.4 × 6 + 10.5 × 2 = 8.4 + 21 = 29.4 units. The price is not in the sum.</p></details></li>
-<li><p>Offer B is 1.7 kW and 9.0 kW. By how many units does it beat A on these weights?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>B is 1.7 × 6 + 9 × 2 = 10.2 + 18 = 28.2. 29.4 − 28.2 = 1.2 units.</p></details></li>
+<li><p>Weights are 6 and 2. Offer A is 1.4 kW and 10.5 kW. What is the loss evaluation score?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>1.4 × 6 + 10.5 × 2 = 8.4 + 21 = 29.4 units. The price is not in the sum.</p></details></li>
+<li><p>Offer A has the lower no-load loss and offer B the lower load loss. The weights are 6 and 2. Unit for unit, which difference moves the ranking more?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>The no-load difference. Each kilowatt of it is multiplied by 6, against 2 for a kilowatt of load loss — and behind the weights sits the duty: the no-load loss is drawn whenever the unit is energised, the load loss only with the square of the load. A kilowatt saved at no load is the heavier kilowatt in this evaluation.</p></details></li>
 <li><p>Why can the no-load weight be higher than the load weight?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>No-load loss runs whenever the unit is energised. Load loss follows the current squared. The enquiry still has to state the weights. The physics does not print them.</p></details></li>
 <li><p>The enquiry did not state weights. What can you still rank?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>The guaranteed kilowatts and the price, separately. Inventing weights after the bids are open is a different enquiry.</p></details></li>
-<li><p>What makes two loss guarantees comparable?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>The same measurement: rated voltage and frequency for no-load, rated current and a stated reference temperature for load loss.</p></details></li>
+<li><p>One offer guarantees its load loss at a reference temperature and the other at its own works temperature. What must happen before the weights are applied?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>Both figures must be corrected to the same reference temperature. Resistance, and with it load loss, moves with temperature, so the two guarantees are unlike quantities until they stand at one temperature. Capitalising them first would rank the thermometers, not the transformers.</p></details></li>
 <li><p>Factory acceptance and site acceptance are defined where?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>In the contract’s list of what is witnessed. This lesson does not add a private checklist.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
@@ -216,8 +235,16 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <h2>Weights are the buyer’s, and they are not a price</h2>
 <p>A capitalisation weight turns a kilowatt into a score so two offers can be ranked. This course uses units the enquiry declares. It does not use a dollar rate, because a made-up price would be a fake. If the enquiry is silent, rank the kilowatts and the price separately.</p>
 <h2>Worked example: 1.2 units, with the price still missing</h2>
-<p>A: 1.4 × 6 + 10.5 × 2 = 29.4. B: 1.7 × 6 + 9.0 × 2 = 28.2. B is lower by 1.2 units on loss alone. The buyer adds the price in the same units. This page still has no price to add.</p>
+<p>A: 1.4 × 6 + 10.5 × 2 = 29.4. B: 1.7 × 6 + 9.0 × 2 = 28.2. B is lower by 1.2 units on loss alone. The buyer cannot add the price to the score — different quantities. The money comparison is price + A × P0 + B × Pk. This page still has no money rates and no price to add.</p>
 <figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Loss score before price" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="50" fill="#e8edf4" font-size="16">A 29.4 units</text><text x="24" y="86" fill="#f5a623" font-size="16">B 28.2 units</text><text x="24" y="120" fill="#9fb0c4" font-size="14">Difference 1.2, price not included</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The weights 6 and 2 are the example enquiry. They are not a market price.</figcaption></figure>
+
+<h2>Supplier qualification and design review: evidence before price</h2>
+<p>A low evaluated price from a factory that has never built the voltage class is not a saving; it is an unpriced risk. Separate three questions that tenders often blur. First, capability: has this plant — not the group, not a sister factory — designed, built and tested units at or above the required voltage and rating together? Ask for type-test reports that name the plant, the rating and the date, and check that the tested design is the design being offered. Second, capacity: can the plant build your unit in the promised slot alongside its existing order book, with the bushings, tap-changer and steel it actually has on order? Third, design review: after award, who checks the calculations — short-circuit withstand, temperature rise, insulation levels, loss guarantees — before metal is cut, and what happens if a calculation fails?</p>
+<p>Write the answers into the enquiry, not into a post-bid negotiation. State which evidence is mandatory at bid stage (plant-level references, test reports, quality system), which is due at design review (calculation package, drawings, component datasheets), and which is witnessed at factory acceptance. A bidder who cannot produce plant evidence at bid stage can still be considered — but the evaluation should record that as a risk with a cost, not discover it after award. Payment buys visibility in a directory; it never buys qualification. The same discipline applies here: a listing is a lead, the evidence file is the qualification.</p>
+<p>Worked check: two offers for a 50 MVA, 132 kV unit. Offer A is 4% cheaper, with group references at 220 kV from another plant and no type test from the bidding plant above 33 kV. Offer B names the bidding plant on a 132 kV type test from three years ago. On price alone A wins; on evidence, A carries a first-of-class risk at this plant that the 4% may not cover. Record both facts in the evaluation — the buyer may still choose A, but knowingly, with extra design-review and witness points priced in.</p>
+<h3>Check yourself — new section</h3><ol><li><p>A group reference at 220 kV from a sister plant proves the bidding plant can build 132 kV. True or false?</p><details class="guide-card"><summary>Show answer</summary><p>False. It proves the group has done it somewhere. Plant-level evidence — same plant, rating and voltage together, with dates — is the qualification question.</p></details></li><li><p>Name the three stages at which evidence should be scheduled.</p><details class="guide-card"><summary>Show answer</summary><p>Bid stage (plant references, type tests, quality system), design review (calculations, drawings, component datasheets), and factory acceptance (witnessed tests). Each stage catches a different failure.</p></details></li><li><p>Offer A is 4% cheaper but first-of-class at the bidding plant. What must the evaluation record?</p><details class="guide-card"><summary>Show answer</summary><p>Both facts: the price advantage and the unproven-plant risk, with any extra design-review or witness cost included — so the choice is made knowingly, not discovered after award.</p></details></li></ol>
+<p>Use with this section: <a href="/tools/bid-evaluator/">Bid evaluator</a> · <a href="/tools/rfq-readiness/">RFQ readiness check</a> · <a href="/manufacturers.html">Manufacturer directory</a> (a listing is a lead, not qualification).</p>
+<p><small>Citation freshness, checked 19 December 2026: supplier qualification and power-transformer design review are active CIGRE Study Committee A2 working-group topics (A2.80 and A2.81, listed as starting in the SC A2 annual report, ELECTRA No. 344, February 2026). Topic names only are cited here; no standard or guide text is reproduced, and the edition named in your contract governs. Source: <a href="https://a2.cigre.org/userfiles/files/Reports/ELECTRA_344-power-transformers-and-reactors.pdf">CIGRE SC A2 annual report (PDF)</a>.</small></p>
 <h2>Chapter summary</h2>
 <ul>
 <li>Comparable offers use the same loss measurements.</li>
@@ -252,7 +279,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
       <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>

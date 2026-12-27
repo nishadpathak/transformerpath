@@ -10,6 +10,54 @@ const { selectItems, renderItem, renderIndex, slugify } = require('./lib/intel-i
 const doc = JSON.parse(fs.readFileSync('data/intel.json', 'utf8'));
 const items = selectItems(doc);
 
+/* Related links (2026-12-26, FIX-ALL Stream D). Census V4 section 2: every
+ * Intel item sat at <=2 inlinks and item pages linked only to generic hubs.
+ * Each item now links (a) to the directory profiles of the companies it
+ * names and (b) to sibling items. Company matches are data-derived only:
+ * the record's own buyer/awardee fields, plus census company names found
+ * verbatim (word-boundary, normalised) in the title or summary, resolved
+ * through data/company-slugs.json and only when the profile page exists.
+ * Siblings: same country first, then same region, nearest in date first. */
+function normName(s) {
+  return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+}
+const companyRows = (function () {
+  try { return JSON.parse(fs.readFileSync('data/company-slugs.json', 'utf8')); }
+  catch (e) { return []; }
+})().filter(function (row) {
+  return row && row.slug && row.name && normName(row.name).length >= 5 &&
+    fs.existsSync('manufacturers/' + row.slug + '/index.html');
+}).map(function (row) { return { slug: row.slug, name: row.name, norm: normName(row.name) }; })
+  .sort(function (a, b) { return b.norm.length - a.norm.length; });
+const rawByUrl = {};
+Object.keys(doc || {}).forEach(function (region) {
+  ((doc[region] || {}).items || []).forEach(function (it) { if (it && it.url) rawByUrl[it.url] = it; });
+});
+function companiesFor(it) {
+  const raw = rawByUrl[it.url] || {};
+  const named = [raw.awardee, raw.buyer].filter(Boolean).map(normName);
+  const text = ' ' + normName(it.title + ' ' + it.snippet) + ' ';
+  const out = [];
+  companyRows.forEach(function (row) {
+    if (out.length >= 6) return;
+    if (named.indexOf(row.norm) !== -1 || text.indexOf(' ' + row.norm + ' ') !== -1) {
+      if (!out.some(function (c) { return c.slug === row.slug; })) out.push({ slug: row.slug, name: row.name });
+    }
+  });
+  return out;
+}
+function siblingsFor(it) {
+  const pool = items.filter(function (o) { return o !== it; });
+  const byProximity = function (a, b) {
+    return Math.abs(new Date(a.date) - new Date(it.date)) - Math.abs(new Date(b.date) - new Date(it.date));
+  };
+  const sameCountry = it.country ? pool.filter(function (o) { return o.country === it.country; }).sort(byProximity) : [];
+  const sameRegion = pool.filter(function (o) { return o.region === it.region && sameCountry.indexOf(o) === -1; }).sort(byProximity);
+  return sameCountry.concat(sameRegion).slice(0, 5)
+    .map(function (o) { return { path: o.path, title: o.title, date: o.date }; });
+}
+
 // Remove previously generated tree, then rewrite (keeps deletions honest).
 fs.rmSync('intel', { recursive: true, force: true });
 const manifest = {};
@@ -18,7 +66,7 @@ items.forEach(function (it) {
   const countryHref = countrySlug && fs.existsSync('manufacturers/' + countrySlug + '.html')
     ? '/manufacturers/' + countrySlug + '.html' : '';
   fs.mkdirSync(path.dirname(it.rel), { recursive: true });
-  fs.writeFileSync(it.rel, renderItem(it, countryHref));
+  fs.writeFileSync(it.rel, renderItem(it, countryHref, { companies: companiesFor(it), items: siblingsFor(it) }));
   manifest[it.rel] = it.date;
 });
 fs.mkdirSync('intel', { recursive: true });
