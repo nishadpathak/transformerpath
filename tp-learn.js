@@ -649,14 +649,16 @@
         ? '<a id="tp-nav-prev" data-tp-prev-lesson="' + esc(previousLesson(location.pathname).id) + '" href="' + esc(previousLesson(location.pathname).href) + '" style="color:#e8edf4;text-decoration:none">Previous lesson: ' + esc(previousLesson(location.pathname).label) + '</a>'
         : '<a id="tp-nav-prev" hidden style="color:#e8edf4;text-decoration:none"></a>')
       + '<a href="/book/" style="color:#f5a623;font-weight:700;text-decoration:none">Book contents</a>'
-      + '<button type="button" id="tp-nav-bookmark" aria-pressed="false" style="background:none;border:1px solid #1e3a5c;border-radius:8px;color:#e8edf4;min-height:36px;cursor:pointer">☆ Bookmark</button>'
-      + '<button type="button" id="tp-nav-font" aria-label="Reading size" style="background:none;border:1px solid #1e3a5c;border-radius:8px;color:#e8edf4;min-height:36px;cursor:pointer">A+</button>'
+      + '<button type="button" id="tp-nav-bookmark" aria-pressed="false" style="background:none;border:1px solid #1e3a5c;border-radius:8px;color:#e8edf4;min-height:44px;cursor:pointer">☆ Bookmark</button>'
+      + '<button type="button" id="tp-nav-font" aria-label="Reading size" style="background:none;border:1px solid #1e3a5c;border-radius:8px;color:#e8edf4;min-height:44px;cursor:pointer">A+</button>'
       + '<a href="/engineer-track.html" style="color:#e8edf4;text-decoration:none">Engineer Track</a>'
       + '<a href="/academy.html" style="color:#e8edf4;text-decoration:none">Tools</a>'
       + '<a href="/learn.html#access-help" style="color:#e8edf4;text-decoration:none">Access help</a>'
       + '<span id="tp-nav-progress" role="status" style="margin-left:auto;color:#9fb0c4">Design path ' + prog.done + '/' + prog.total
       + ' (' + prog.pct + '%)</span>';
-    document.body.insertBefore(nav, document.body.firstChild);
+    var header = document.querySelector('header');
+    if (header && header.parentNode) header.parentNode.insertBefore(nav, header.nextSibling);
+    else document.body.insertBefore(nav, document.body.firstChild);
     var bar=document.createElement('div');bar.id='tp-read-progress';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Reading progress');
     bar.style.cssText='position:fixed;top:0;left:0;height:4px;background:#f5a623;width:0;z-index:9000';
     document.body.appendChild(bar);
