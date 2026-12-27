@@ -122,9 +122,12 @@ CURATED.forEach(function (c) {
 const out = CURATED.map(function (c) {
   return {
     name: c.name,
-    facts: c.facts.map(function (f) { return Object.assign({}, f, { retrieved_at: '2026-08-28', last_verified: '2026-08-28' }); }),
+    /* Dates derive from each fact's own sourced source_date; a fact with
+     * no source_date carries no stamp (was a hardcoded '2026-08-28' on
+     * every fact — FIX-ALL 2026-12-26). */
+    facts: c.facts.map(function (f) { return Object.assign({}, f, { retrieved_at: f.source_date || '', last_verified: f.source_date || '' }); }),
     source: 'TransformerPath Daily Intel / primary news',
-    lastVerified: '2026-08-28',
+    lastVerified: c.facts.map(function (f) { return f.source_date || ''; }).filter(Boolean).sort().pop() || '',
   };
 });
 
