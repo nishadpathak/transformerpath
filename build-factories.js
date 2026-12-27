@@ -104,7 +104,10 @@ const inventory = Object.keys(groups).map(function (url) {
     siteCount: sites.length,
     sites: sites,
     source: 'TransformerPath census (grouped by shared official website; sites verified where independent source exists)',
-    lastVerified: '2026-08-28',
+    /* Newest site-level verification date actually on file; '' when none.
+     * (Was a hardcoded '2026-08-28' stamped on every brand — FIX-ALL
+     * 2026-12-26.) */
+    lastVerified: sites.reduce(function (acc, s) { const d = s.last_verified || s.lastVerified || ''; return d > acc ? d : acc; }, ''),
   };
 }).sort(function (a, b) { return b.siteCount - a.siteCount; });
 

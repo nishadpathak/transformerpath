@@ -1,0 +1,227 @@
+/* events-ui.css — TransformerPath events surface UI layer (2026-12-26).
+ *
+ * Linked ONLY from: events.html (hub), /events/ edition + series pages
+ * (via build-events.js shell) and the AEO country/type/region hubs (via
+ * lib/events-geo.js). Presentation only — no content, data or behaviour
+ * rules live here beyond the sticky filter bar. Everything is built on
+ * the site's existing tokens (--navy, --amber, --accent, --card,
+ * --border, --muted, --ink) and the navy-gradient language of the hub's
+ * up-next cards, so the events surface stays the same site.
+ *
+ * Sticky offsets: the site header is position:sticky with a measured
+ * height of 64px at both 1280px and 390px (2026-12-26 render proof), so
+ * the filter bar sticks at top:64px and the edition rail at top:80px.
+ */
+
+/* ---------- shared focus visibility ---------- */
+.ev-filterbar :focus-visible,
+.ev-hero :focus-visible,
+.ev-rail :focus-visible,
+#grid :focus-visible,
+.c-wrap :focus-visible,
+.geo-wrap :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ================= EVENTS HUB ================= */
+
+/* One panel for search + sort + date + country + region + theme, instead
+ * of five stacked, unlabelled rows floating on the page background. */
+.ev-filterbar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  padding: 16px 16px 8px;
+  margin: 0 auto 22px;
+}
+@media (min-width: 1024px) {
+  .ev-filterbar { position: sticky; top: 64px; z-index: 60; }
+}
+.ev-filterbar .filters { margin-bottom: 0; }
+.ev-filterbar select { min-height: 44px; }
+.ev-filter-group {
+  display: flex; gap: 10px; align-items: flex-start;
+  justify-content: center; flex-wrap: wrap; margin-bottom: 10px;
+}
+.ev-filter-group .filters { flex: 1; justify-content: flex-start; }
+.ev-filter-label {
+  font-size: .78rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .6px; color: var(--muted);
+  padding-top: 13px; min-width: 52px; text-align: right;
+}
+
+/* Card grid: the hub rendered 147 full-width rows (page height 51,822px
+ * at desktop). Two/three-column cards with a tinted date bar, a clamped
+ * description and the action row pinned to the card foot. */
+#grid, .event-split-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px; align-items: start;
+}
+/* Cards size to their content (align-items:start): a card carrying the
+ * travel-affiliate block must not stretch its row neighbours into tall
+ * empty shells. */
+#grid .event-card, .event-split-list .event-card {
+  margin-bottom: 0; display: flex; flex-direction: column;
+}
+#grid .event-group, #grid .ev-month,
+.event-split-list .event-group { grid-column: 1 / -1; }
+.ev-month {
+  font-size: 1.15rem; color: var(--ink);
+  margin: 18px 0 0; padding-bottom: 6px;
+  border-bottom: 2px solid var(--amber);
+}
+#grid .ev-month:first-child { margin-top: 0; }
+.event-card h3 { font-size: 1.08rem; line-height: 1.35; }
+.event-card .dates {
+  background: linear-gradient(90deg, rgba(245,166,35,.16), rgba(245,166,35,.04));
+  border: 1px solid rgba(245,166,35,.35);
+  color: var(--ink);
+  padding: 8px 12px; border-radius: 8px;
+  font-size: .95rem; margin-bottom: 10px;
+}
+.event-card .dates .rel-soon { color: var(--accent); }
+#grid .event-card > p {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#grid .event-card > div:last-of-type { margin-top: auto; }
+.ev-chip-row { margin: 0 0 10px; }
+.ev-empty {
+  grid-column: 1 / -1; text-align: center;
+  padding: 36px 20px; border: 1px dashed var(--border);
+  border-radius: 12px; color: var(--muted);
+}
+.ev-empty p { margin: 0 0 14px; font-size: 1rem; }
+
+/* Alerts capture (develop pack form) — 44px targets. */
+.event-alerts input, .event-alerts select { min-height: 44px; }
+
+/* ================= EDITION PAGES ================= */
+
+/* Hero summary panel: dates, place, organiser and the primary actions
+ * above the fold, in the up-next cards' navy gradient. */
+.ev-hero {
+  background: linear-gradient(180deg, #14253d, #0d1b2e);
+  color: #e8edf4; border: 1px solid #1e3a5c; border-radius: 14px;
+  padding: 20px 22px; margin: 18px 0 26px;
+}
+.ev-hero-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ev-hero-top:empty { display: none; }
+.ev-hero-top .ev-chips { margin: 0; }
+.ev-hero .badge {
+  display: inline-block; background: rgba(245,166,35,.16);
+  border: 1px solid var(--amber); color: var(--amber);
+  font-size: .72rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .5px; padding: 3px 10px; border-radius: 999px;
+}
+.ev-hero-dates {
+  font-size: 1.45rem; font-weight: 800; line-height: 1.25;
+  color: var(--amber); margin: 10px 0 4px;
+}
+.ev-hero-past .ev-hero-dates { color: #c7d0dd; }
+.ev-hero-place { color: #c7d0dd; font-size: 1rem; margin: 0 0 4px; }
+.ev-hero-meta {
+  display: flex; flex-wrap: wrap; gap: 6px 18px;
+  color: #9fb0c4; font-size: .9rem; margin-top: 8px;
+}
+.ev-hero-meta b { color: #e8edf4; }
+.ev-hero-meta a { color: var(--amber); }
+.ev-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+/* Main column + sticky rail (alerts form, other years). */
+.ev-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.ev-rail { display: flex; flex-direction: column; gap: 20px; }
+.ev-rail .event-alerts { margin: 0; }
+.ev-rail-years {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px;
+}
+.ev-rail-years h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.ev-rail-years ul { margin: 0; padding-inline-start: 1.2rem; }
+@media (min-width: 1024px) {
+  /* Edition + series pages widen for the rail (the shell's inline
+   * .c-wrap is 900px; the role-scoped selector outranks it, speaker
+   * pages keep the 900px measure). */
+  main.c-wrap[data-tp-event-role="edition"],
+  main.c-wrap[data-tp-event-role="hub"] { max-width: 1180px; }
+  .ev-layout { grid-template-columns: minmax(0, 1fr) 330px; }
+  .ev-rail { position: sticky; top: 80px; align-self: start; }
+}
+@media (max-width: 1023px) {
+  /* Rail blocks join the single column: alerts first (it is the page's
+   * conversion element), other years after the article. */
+  .ev-rail { display: contents; }
+  .ev-main { order: 2; }
+  .ev-rail > .ev-rail-block:first-child { order: 1; }
+  .ev-rail > .ev-rail-years { order: 3; }
+  .ev-rail-block { margin-bottom: 20px; }
+}
+
+/* Stat tiles replace the snake_case bullet list. */
+.ev-stats {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px; list-style: none; padding: 0; margin: 14px 0;
+}
+.ev-stat {
+  background: var(--card); border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--amber); border-radius: 10px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 2px;
+}
+.ev-stat-num { font-size: 1.35rem; font-weight: 800; color: var(--ink); line-height: 1.15; }
+.ev-stat-label { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.ev-stat-note { font-weight: 400; }
+.ev-stats-missing { color: var(--muted); font-size: .9rem; }
+
+/* Tables on event pages (confirmed-vs-pending, speakers, series
+ * editions): the build emitted bare <table> markup that rendered
+ * centred and unruled. */
+.c-wrap table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: .94rem; }
+.c-wrap th, .c-wrap td {
+  padding: 9px 10px; border-bottom: 1px solid var(--border);
+  text-align: left; vertical-align: top;
+}
+.c-wrap thead th { color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--border); }
+.c-wrap tbody th { color: var(--ink); font-weight: 700; }
+.c-wrap tbody tr:nth-child(even) { background: rgba(127,140,160,.06); }
+.ev-tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Exhibitor directory lists: two columns on wide screens — a 100-row
+ * single column was the longest scroll block on flagship pages. */
+@media (min-width: 720px) {
+  .ev-exhibitors ul { columns: 2; column-gap: 36px; }
+  .ev-exhibitors li { break-inside: avoid; }
+}
+
+/* ================= SERIES HUBS ================= */
+
+/* Editions timeline: a ruled table with a left rail; the next edition
+ * (first row of the upcoming table) is tinted and amber-railed, past
+ * editions recede. */
+.ev-series table { border-inline-start: 3px solid var(--border); }
+.ev-series .ev-editions-next tbody tr:first-child td,
+.ev-series .ev-editions-next tbody tr:first-child th {
+  background: rgba(245,166,35,.10);
+}
+.ev-series .ev-editions-next tbody tr:first-child th {
+  border-inline-start: 4px solid var(--amber);
+  font-weight: 800;
+}
+.ev-series .ev-editions-next tbody tr:first-child th a { color: var(--ink); }
+.ev-series table:not(.ev-editions-next) td { color: var(--muted); }
+
+/* ================= GEO HUBS (AEO pack) ================= */
+.geo-wrap .ev-table tbody tr:nth-child(even) { background: rgba(127,140,160,.05); }
+.geo-wrap .geo-cite { box-shadow: var(--shadow-card); }
+
+/* ================= SMALL SCREENS ================= */
+@media (max-width: 720px) {
+  #grid, .event-split-list { grid-template-columns: 1fr; }
+  .ev-filterbar { padding: 12px 12px 4px; }
+  .ev-filter-group { justify-content: flex-start; }
+  .ev-filter-label { min-width: 0; width: 100%; text-align: left; padding-top: 0; }
+  .ev-hero { padding: 16px; }
+  .ev-hero-dates { font-size: 1.2rem; }
+  .ev-hero-actions .btn { flex: 1 1 auto; }
+  .ev-stats { grid-template-columns: repeat(2, 1fr); }
+  .event-card .btn-sm { flex: 1 1 auto; }
+}

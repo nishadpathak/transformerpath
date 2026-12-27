@@ -419,8 +419,9 @@ TYPE_HUBS.forEach(function (th) {
   fs.writeFileSync(typeDir + '/index.html', globalHtml);
   typeHubCount++;
 
-  // 2. Combination pages: Type + Country (anti-thin content gate: makers >= 3).
-  // Indexed on purpose — they pass the thin-content gate and are linked from the type hub.
+  // 2. Combination pages: Type + Country.
+  // Indexed on purpose (FIX-ALL 2026-12-26: the old list.length < 3 flag
+  // noindexed combo hubs the census counts as manufacturer money pages).
   comboCountries.forEach(function (countryName) {
     const list = byCountry[countryName];
     const cslug = slugify(countryName);
@@ -439,7 +440,7 @@ TYPE_HUBS.forEach(function (th) {
         { name: th.name, url: '/manufacturers/' + th.slug + '/' },
         { name: countryName, url: '/manufacturers/' + th.slug + '/' + cslug + '/' }
       ],
-      list.length < 3
+      false
     );
     fs.writeFileSync(comboDir + '/index.html', comboHtml);
     comboHubCount++;

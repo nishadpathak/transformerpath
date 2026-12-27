@@ -26,7 +26,7 @@ assert.ok(pricing.includes('Transparent intelligence files and engineering plans
 ['Tenders CSV — $99', 'Data CSVs', 'Learning — $199', 'Engineering Pro — $599',
  'Buy Tenders CSV — $99', 'Explore Data CSVs',
  'Start Learning — $199', 'Get Engineering Pro — $599',
- '26-chapter design course', '11 interactive 3D models',
+ '27-chapter design course', '11 interactive 3D models',
  'live IEC 60076 design calculator', '12 months access',
  'not a product certification'].forEach(function (s) {
   assert.ok(pricing.includes(s), 'pricing tier copy missing: ' + s);

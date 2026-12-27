@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /* Tender pages live at /tenders/<full title slug>/. The sitemap date is the
  * notice publication day, else the record's capture day. last_verified is the
- * build clock and does not date a page. An undated tender is left out. */
+ * build clock and does not date a page. An undated page is no longer left out
+ * (2026-12-26 sitemap-completion policy): rowDecision returns 'fallback' and
+ * build-sitemap.js dates it from its register end date (events) or the build
+ * date, logging it by name. */
 'use strict';
 const fs = require('fs');
 const dates = require('../lib/sitemap-dates');
@@ -35,8 +38,9 @@ check('last_verified alone does not date a tender', !pages['tenders/undated-tend
 check('capture date is used when the notice date is absent', pages['tenders/captured-tender/index.html'] === '2026-10-01');
 check('a published status event is a source date', pages['tenders/event-tender/index.html'] === '2026-09-30');
 check('dated tender is included', sitemap.rowDecision('tenders/x/index.html', '2026-10-15') === 'include');
-check('undated tender is omitted', sitemap.rowDecision('tenders/x/index.html', null) === 'omit');
-check('undated non-tender still fails the sitemap', sitemap.rowDecision('knowledge/x.html', null) === 'missing');
+check('undated tender falls back instead of being omitted', sitemap.rowDecision('tenders/x/index.html', null) === 'fallback');
+check('undated non-tender falls back instead of failing the sitemap', sitemap.rowDecision('knowledge/x.html', null) === 'fallback');
+check('past event page is included when dated', sitemap.rowDecision('events/saudi-smart-grid-2026/index.html', '2026-12-01') === 'include');
 
 const filled = {};
 dates.fillTenderSourceDates(filled, [

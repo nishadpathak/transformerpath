@@ -36,57 +36,85 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="/machinery.html">Machinery</a>
           <a href="/laboratories.html">Testing Labs</a>
-          <a href="/services.html">Services &amp; Repair</a>
-          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="/markets.html">Markets</a>
-          <a href="/buyers-guide.html">Buyer's Guide</a>
-          <a href="/buy-early/">Buy early</a>
-          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="/lead-times/">Lead times</a>
           <a href="/bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="/projects.html">Projects</a>
-      <a href="/tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
         <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -132,10 +160,10 @@
 <main id="main" class="guide-wrap">
 <p class="guide-byline">By <a href="/about.html">TransformerPath Team</a> · Published <time datetime="2026-10-20">2026-10-20</time> · Last updated <time datetime="2026-12-12">2026-12-12</time></p>
   <p class="guide-note" id="not-legal-advice"><strong>This is not legal advice.</strong> It does not say whether a transformer, a supplier, or a contract is allowed. Read the cited text, and ask counsel before you rely on it. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
-<section data-aeo-answer class="guide-card"><h2>Do US and EU rules ban imported transformers?</h2><p><strong>No blanket ban is stated in the texts this guide read: US Executive Order 14421 (26 August 2026) can prohibit a covered bulk-power equipment transaction only after the Secretary of Energy makes the section 2(a) findings, including a Covered Foreign Entity connection, for transactions initiated after that date; the EU texts read restrict EU funds for projects using inverters from high-risk suppliers, not power transformers. This is not legal advice — read the cited text and ask counsel.</strong></p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:10px 0"><thead><tr><th scope="col" style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">Jurisdiction</th><th scope="col" style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">What the cited text covers</th><th scope="col" style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">Key caveat</th></tr></thead><tbody><tr><th scope="row" style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">United States</th><td style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">Foreign-produced bulk-power system equipment, including substation and instrument transformers (EO 14421 section 5(b))</td><td style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">Prohibition needs section 2(a) findings; not a blanket ban</td><tr><th scope="row" style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">European Union</th><td style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">EU-funded projects involving inverters from high-risk suppliers (COM(2026) 501 final)</td><td style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">Texts read do not name power transformers; unconfirmed dates stay To confirm</td></tbody></table></div><p>Apply it: <a href="/manufacturers/capability/power-transformers/">Power transformer manufacturers</a> · <a href="/tenders.html">open transformer tenders</a> · <a href="/manufacturers.html">transformer manufacturer directory</a> · <a href="/calculator.html">transformer design calculator</a> · <a href="/rfq.html">post a free transformer RFQ</a></p><p><em>Established engineering practice and standards designations — not a product certification or formal engineering sign-off.</em></p></section>
+<section data-aeo-answer class="guide-card"><h2>Do US and EU rules ban imported transformers?</h2><p><strong>No blanket ban is stated in the texts this guide read: US Executive Order 14421 (26 August 2026) can prohibit a covered bulk-power equipment transaction only after the Secretary of Energy makes the section 2(a) findings, including a Covered Foreign Entity connection, for transactions initiated after that date; the EU texts read restrict EU funds for projects using inverters from high-risk suppliers, not power transformers. This is not legal advice — read the cited text and ask counsel.</strong></p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:10px 0"><thead><tr><th scope="col" style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">Jurisdiction</th><th scope="col" style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">What the cited text covers</th><th scope="col" style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">Key caveat</th></tr></thead><tbody><tr><th scope="row" style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">United States</th><td style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">Foreign-produced bulk-power system equipment, including substation and instrument transformers (EO 14421 section 5(b))</td><td style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">Prohibition needs section 2(a) findings; not a blanket ban</td><tr><th scope="row" style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">European Union</th><td style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">EU-funded projects involving inverters from high-risk suppliers (COM(2026) 501 final)</td><td style="border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top">Texts read do not name power transformers; unconfirmed dates are left unstated</td></tbody></table></div><p>Apply it: <a href="/manufacturers/capability/power-transformers/">Power transformer manufacturers</a> · <a href="/tenders.html">open transformer tenders</a> · <a href="/manufacturers.html">transformer manufacturer directory</a> · <a href="/calculator.html">transformer design calculator</a> · <a href="/rfq.html">post a free transformer RFQ</a></p><p><em>Established engineering practice and standards designations — not a product certification or formal engineering sign-off.</em></p></section>
 
   <h2>What is covered</h2>
-  <p>The United States text that names transformers is Executive Order 14421 of 26 August 2026, published at 91 FR 55995 on 31 August 2026. It covers foreign-produced bulk-power system electric equipment. Section 5(b) names substation transformers and instrument transformers, among other items used in bulk-power system substations, control rooms, or power generating stations. The bulk-power system definition includes transmission lines rated at 69 kV or more and does not include facilities used in the local distribution of electric energy.</p>
+  <p>The United States text that names transformers is Executive Order 14421 of 26 August 2026, published at 91 FR 55995 on 31 August 2026. It covers foreign-produced bulk-power system electric equipment. Section 5(b) names substation transformers, among other items used in bulk-power system substations, control rooms, or power generating stations. The bulk-power system definition includes transmission lines rated at 69 kV or more and does not include facilities used in the local distribution of electric energy.</p>
   <p>The order is not a blanket ban. A transaction (an acquisition, importation, transfer, or installation) can be prohibited only after the Secretary of Energy makes the findings in section 2(a), including a connection to a Covered Foreign Entity and one of the risk findings in that section. The transaction must have been initiated after 26 August 2026. The Department of Energy's own FAQ, updated 6 October 2026, says the same thing and says the FAQ itself creates no legal requirement.</p>
   <p>The European Commission texts that were read speak about inverters from high-risk suppliers on EU-funded projects, not about power transformers. COM(2026) 501 final of 3 June 2026 says the Commission has restricted the use of EU funds for projects involving inverters from high-risk suppliers. Minutes of the InvestEU Advisory Board the same day say the interim guidance applies to EU-funded solar, wind and energy storage projects implemented through direct or indirect management, and that those projects must comply with the latest cybersecurity guidelines.</p>
 
@@ -144,7 +172,7 @@
     <li>EO 14421 is dated 26 August 2026 and was published on 31 August 2026. Its transaction provision looks at transactions initiated after the date of the order. DOE says the order does not define that moment as contract signature, shipment, delivery, title, or installation.</li>
     <li>Equipment acquired or installed before 26 August 2026 is not automatically prohibited. The Secretary may later set conditions, and must consider reliability, safety, replacement, and continuity before directing isolation, disconnection, replacement, or removal.</li>
     <li>Rules or regulations were directed within 120 days of 26 August 2026, as needed. That count lands on 24 December 2026. The order does not print that calendar date. As of 20 October 2026 the Federal Register item is a request for information, not a final rule. Comments were due 9 October 2026.</li>
-    <li>A 2020 DOE prohibition order that did list power transformers and generator step-up transformers at 69 kV, for certain defense-related utility equipment manufactured or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of the People's Republic of China, was revoked effective 20 April 2021. It is not the current rule.</li>
+    <li>A 2020 DOE prohibition order that did list power transformers and generator step-up transformers at 69 kV, for certain defence-related utility equipment manufactured or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of the People's Republic of China, was revoked effective 20 April 2021. It is not the current rule.</li>
   </ul>
 
   <h2>The 1 November 2026 EU date was not confirmed</h2>
@@ -152,7 +180,7 @@
   <p>A proposal for a Cybersecurity Act, COM(2026) 11, is not a regulation in force. A separate, non-binding Commission guidance on Article 28 of the Net-Zero Industry Act (OJ C/2026/123, 7 January 2026) discusses origin documents for net-zero purchase schemes and lists PV inverters under HS heading 8504. That guidance does not name power transformers. Do not read the 8504 row as a rule for a power transformer.</p>
 
   <h2>Who is affected</h2>
-  <p>In the United States, section 2(a) speaks to any person, or property, subject to US jurisdiction, when the other conditions are met. It is not limited to utilities. A distribution transformer used only on the local distribution system is outside the bulk-power definition that was read. Location behind the meter, or at a data center, does not by itself decide coverage.</p>
+  <p>In the United States, section 2(a) speaks to any person, or property, subject to US jurisdiction, when the other conditions are met. It is not limited to utilities. A distribution transformer used only on the local distribution system is outside the bulk-power definition that was read. Location behind the meter, or at a data centre, does not by itself decide coverage.</p>
   <p>In the European Union, the confirmed funding wording is EU-funded solar, wind and energy storage projects, direct or indirect management, and inverters. A transformer buyer whose contract is only a power transformer should not treat that wording as covering the transformer. A project that also buys inverters and uses EU funds should ask the funder.</p>
 
   <h2>Documents buyers may be asked for</h2>
@@ -171,7 +199,7 @@
     <li>Read the Federal Register and EUR-Lex again before award.</li>
   </ul>
 
-<section id="baaja" style="margin:28px 0;padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:var(--card)"><h2 style="font-size:1.25rem;color:var(--ink);margin:0 0 10px">Addendum: BAAJA readiness, signed 3 December 2026</h2><p style="color:var(--text);line-height:1.7"><b>Addendum, 4 December 2026.</b> The note above was checked 20 October 2026 and, on the United States side, covers Executive Order 14421. This addendum does not reopen that check. It is not in the $19 PDF. This is not legal advice.</p><p style="color:var(--text);line-height:1.7">The <a href="https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-2347-signed-into-law/" target="_blank" rel="noopener">White House note of 3 December 2026</a> says the President signed H.R. 2347, the “Bipartisan American Affordability and Jobs Act of 2026,” that day. The checklist below uses the <a href="https://www.congress.gov/bill/119th-congress/house-bill/2347/text/enr" target="_blank" rel="noopener">enrolled text</a> of that bill. A public-law number was not on the Congress.gov public-laws list read the next day, so this page does not invent one. The enrolled text orders later Commission rules. It does not print those rules.</p><ol style="color:var(--text);line-height:1.7;padding-left:1.2rem"><li><b>Is the site a computational load site under the enrolled definitions?</b> Section 229 defines a computational load site as one or more buildings, structures, or installations at a single location that primarily contain information technology infrastructure used for creating, executing, and delivering software applications and services; artificial intelligence training, deployment, and delivery; cryptocurrency mining; or other computational activities at a data center. It does not include computing or data storage equipment that is ancillary to a facility whose primary purpose is another commercial or industrial activity. In the transmission-pricing part of section 2107, the enrolled text also ties the defined site to electrical equipment connected to the bulk-power system in section 215(a) of the Federal Power Act (16 U.S.C. 824o(a)). Section 229’s definition, as enrolled, does not repeat that bulk-power clause. Do not treat the two sentences as one.</li><li><b>Who is an eligible computational load customer?</b> Section 2107 says that term “has the meaning given the term by the Commission by rule or order.” The enrolled text read here does not print a megawatt threshold.</li><li><b>What the transmission-pricing clock says, and what it does not yet charge.</b> Not later than 90 days after enactment, the Commission shall revise the 1994 transmission pricing policy statement to require public utilities and transmitting utilities to charge eligible computational load customers the embedded cost and a reasonable assessment, as determined by the Commission, of the incremental cost of transmission service; to credit incremental costs paid to the annual transmission revenue requirement so other customers are not charged twice; and to provide a lower cost of transmission service for customers that elect non-firm transmission service. A final rule is due not later than 1 year after the notice of proposed rulemaking. The text prints those periods. It does not print a rate. This page does not either.</li><li><b>Retail incremental cost stays with the computational load.</b> Section 229(b) says no portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator. “Retail incremental cost” means a reasonable assessment of costs that would be avoided had that owner or operator not been served, “including all costs to construct, own, and operate power generation or storage resources and electric transmission and distribution services associated with serving the computational load site.” Recovery of that cost continues even if the owner or operator stops taking energy before the cost is recovered. A State may recover more than that cost and credit the excess to other customers. The enrolled text does not say which State has done so.</li><li><b>Financial assurances before the utility builds.</b> “Before constructing, or making an upgrade to, a generation, transmission, or distribution facility necessary to serve a computational load site, an electric utility shall require the computational load owner or computational load operator to provide reasonable financial assurances or contributions sufficient to cover the expected cost of, or upgrade to, the computational load site,” and assurances already given to a public utility or Transmission Organization for the same site or upgrade are credited. The enrolled text does not name a transformer, a bond form, or a marketplace. If the developer is underwriting the interconnection transformer, record that scope on the existing <a href="/rfq.html">RFQ</a>.</li><li><b>Which sites the retail section reaches.</b> Section 229(f) says subsections (b) and (c) apply to any computational load site that interconnects on or after the date of enactment. An arrangement to serve a site that a State approved before that date remains in effect. A State may revise such an arrangement where State law allows, beginning on the effective date of the revision.</li><li><b>What a State may still set.</b> A State may treat these owners and operators as a separate retail class and set interconnection or service priorities less favorable than those for other large loads. It may use an open season or competitive solicitation, and it may condition retail service on new generation resources or on a transmission service category that limits how much energy the site may withdraw, or the conditions under which it may withdraw energy. This page does not say that any named State has used those powers.</li></ol></section>
+<section id="baaja" style="margin:28px 0;padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:var(--card)"><h2 style="font-size:1.25rem;color:var(--ink);margin:0 0 10px">Addendum: BAAJA readiness, signed 3 December 2026</h2><p style="color:var(--text);line-height:1.7"><b>Addendum, 4 December 2026.</b> The note above was checked 20 October 2026 and, on the United States side, covers Executive Order 14421. This addendum does not reopen that check. It is not in the $19 PDF. This is not legal advice.</p><p style="color:var(--text);line-height:1.7">The <a href="https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-2347-signed-into-law/" target="_blank" rel="noopener">White House note of 3 December 2026</a> says the President signed H.R. 2347, the “Bipartisan American Affordability and Jobs Act of 2026,” that day. The checklist below uses the <a href="https://www.congress.gov/bill/119th-congress/house-bill/2347/text/enr" target="_blank" rel="noopener">enrolled text</a> of that bill. A public-law number was not on the Congress.gov public-laws list read the next day, so this page does not invent one. The enrolled text orders later Commission rules. It does not print those rules.</p><ol style="color:var(--text);line-height:1.7;padding-left:1.2rem"><li><b>Is the site a computational load site under the enrolled definitions?</b> Section 229 defines a computational load site as one or more buildings, structures, or installations at a single location that primarily contain information technology infrastructure used for creating, executing, and delivering software applications and services; artificial intelligence training, deployment, and delivery; cryptocurrency mining; or other computational activities at a data centre. It does not include computing or data storage equipment that is ancillary to a facility whose primary purpose is another commercial or industrial activity. In the transmission-pricing part of section 2107, the enrolled text also ties the defined site to electrical equipment connected to the bulk-power system in section 215(a) of the Federal Power Act (16 U.S.C. 824o(a)). Section 229’s definition, as enrolled, does not repeat that bulk-power clause. Do not treat the two sentences as one.</li><li><b>Who is an eligible computational load customer?</b> Section 2107 says that term “has the meaning given the term by the Commission by rule or order.” The enrolled text read here does not print a megawatt threshold.</li><li><b>What the transmission-pricing clock says, and what it does not yet charge.</b> Not later than 90 days after enactment, the Commission shall revise the 1994 transmission pricing policy statement to require public utilities and transmitting utilities to charge eligible computational load customers the embedded cost and a reasonable assessment, as determined by the Commission, of the incremental cost of transmission service; to credit incremental costs paid to the annual transmission revenue requirement so other customers are not charged twice; and to provide a lower cost of transmission service for customers that elect non-firm transmission service. A final rule is due not later than 1 year after the notice of proposed rulemaking. The text prints those periods. It does not print a rate. This page does not either.</li><li><b>Retail incremental cost stays with the computational load.</b> Section 229(b) says no portion of the retail incremental cost may be allocated to, or recovered in the rates of, any customer other than a computational load owner or a computational load operator. “Retail incremental cost” means a reasonable assessment of costs that would be avoided had that owner or operator not been served, “including all costs to construct, own, and operate power generation or storage resources and electric transmission and distribution services associated with serving the computational load site.” Recovery of that cost continues even if the owner or operator stops taking energy before the cost is recovered. A State may recover more than that cost and credit the excess to other customers. The enrolled text does not say which State has done so.</li><li><b>Financial assurances before the utility builds.</b> “Before constructing, or making an upgrade to, a generation, transmission, or distribution facility necessary to serve a computational load site, an electric utility shall require the computational load owner or computational load operator to provide reasonable financial assurances or contributions sufficient to cover the expected cost of, or upgrade to, the computational load site,” and assurances already given to a public utility or Transmission Organization for the same site or upgrade are credited. The enrolled text does not name a transformer, a bond form, or a marketplace. If the developer is underwriting the interconnection transformer, record that scope on the existing <a href="/rfq.html">RFQ</a>.</li><li><b>Which sites the retail section reaches.</b> Section 229(f) says subsections (b) and (c) apply to any computational load site that interconnects on or after the date of enactment. An arrangement to serve a site that a State approved before that date remains in effect. A State may revise such an arrangement where State law allows, beginning on the effective date of the revision.</li><li><b>What a State may still set.</b> A State may treat these owners and operators as a separate retail class and set interconnection or service priorities less favorable than those for other large loads. It may use an open season or competitive solicitation, and it may condition retail service on new generation resources or on a transmission service category that limits how much energy the site may withdraw, or the conditions under which it may withdraw energy. This page does not say that any named State has used those powers.</li></ol></section>
 
   <section class="guide-card" id="buy">
     <h2 style="margin-top:0">$19 PDF</h2>
@@ -190,6 +218,8 @@
     <li><a href="https://www.ecfr.gov/current/title-22/chapter-I/subchapter-M/part-126/section-126.1">22 CFR 126.1</a>, named in the order. List not retrieved on the check date.</li>
     <li><a href="https://www.federalregister.gov/documents/2021/01/06/2020-28773/prohibition-order-securing-critical-defense-facilities">2020 prohibition order</a>, later revoked.</li>
     <li><a href="https://www.federalregister.gov/documents/2021/04/22/2021-08483/revocation-of-prohibition-order-securing-critical-defense-facilities">Revocation, effective 20 April 2021</a></li>
+    <li><a href="https://www.congress.gov/bill/119th-congress/house-bill/2347/text/enr">H.R. 2347, enrolled text</a> (Bipartisan American Affordability and Jobs Act of 2026) — the text the BAAJA addendum above is built from; addendum checked 4 December 2026.</li>
+    <li><a href="https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-2347-signed-into-law/">White House note, 3 December 2026</a>: H.R. 2347 signed into law.</li>
     <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A52026DC0501">COM(2026) 501 final, 3 June 2026</a></li>
     <li><a href="https://webgate.ec.europa.eu/circabc-ewpp/d/d/workspace/SpacesStore/ae385fb1-1097-4486-96dc-5158014c145b/download">InvestEU Advisory Board minutes, 3 June 2026</a></li>
     <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A52025JC0977">JOIN(2025) 977 final, 3 December 2025</a></li>
@@ -209,7 +239,7 @@
       <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>

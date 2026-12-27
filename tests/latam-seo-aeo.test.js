@@ -158,7 +158,7 @@ assert(!latam.regionalBlock('pt-BR').includes('latam-bilingual'), 'pt-BR keeps P
  * config prices, conditional refund, no blanket policy */
 const stepEs = latam.stepSpanishBlock();
 for (const term of ['Seminario de Transformadores de Potencia', '3 al 5 de marzo de 2027',
-  'Hotel InterContinental Medellín', '2026-12-17', 'Aún no publicados', 'Power Transformer Engineering S.A.S. (PTE)',
+  'Hotel InterContinental Medellín', '2026-12-17', 'Consulte el sitio oficial del organizador', 'Power Transformer Engineering S.A.S. (PTE)',
   'no constituye certificación de producto',
   'Tenders CSV ($' + Math.round(PAYMENT_LINKS.csv_tenders.amountCents / 100) + ')',
   'Learning ($' + Math.round(PAYMENT_LINKS.learning.amountCents / 100) + ')',
