@@ -252,8 +252,11 @@ async function main() {
     if (item.eventProfile) eventProfiles.push(item);
     else otherPages.push(item);
   });
-  assignUnique(otherPages, 'title', 12, 65);
-  assignUnique(eventProfiles, 'title', 12, 65);
+  /* Title window max is 60 (census V4 counts >60 as a defect; FIX-ALL
+   * 2026-12-26). Was 65, which let the disambiguator re-lengthen fitted
+   * titles back over the budget. */
+  assignUnique(otherPages, 'title', 12, 60);
+  assignUnique(eventProfiles, 'title', 12, 60);
   items.forEach(function (item) {
     item.draft = item.draftDesc;
     item.pads = item.padsDesc;
