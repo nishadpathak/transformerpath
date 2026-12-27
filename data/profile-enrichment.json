@@ -1,0 +1,1267 @@
+{
+  "wave": 1,
+  "selection": "top 50 by (100 - score) x demand, among profiles with >=1 enrichable internal fact",
+  "demand_proxy": "country prominence (census manufacturers in HQ country / largest country count) x (0.5 + category prominence = largest transformer-type share among the profile's types)",
+  "profiles_enriched": 50,
+  "facts_written": 143,
+  "profiles": {
+    "marsons-ltd": {
+      "name": "Marsons Ltd",
+      "score_before": 5,
+      "demand": 1.2728,
+      "priority": 120.92,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: Marsons gets PGCIL approval to supply up to 132 kV",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://scanx.trade/stock-market-news/companies/marsons-limited-receives-pgcil-approval-for-supply-of-transformers-up-to-132kv-in-powergrid-projects/40388993"
+        }
+      ]
+    },
+    "toshiba-tandd-systems-india-ttdi": {
+      "name": "Toshiba T&D Systems India (TTDI)",
+      "score_before": 5,
+      "demand": 1.2728,
+      "priority": 120.92,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: India: Toshiba TTDI signs Rs 737 crore Telangana MoU for 1200 kV equipment and small power transformers (planned)",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://toshiba-india.com/pr-toshiba-signs-mou-with-government-of-telangana-at-invest-telangana-global-summit-2026-for-strategic-investment-of-rs-737-crores-in-power-transmission-and-distribution-equipment-manufacturing.aspx"
+        }
+      ]
+    },
+    "alfa-transformers": {
+      "name": "Alfa Transformers",
+      "score_before": 8,
+      "demand": 1.2728,
+      "priority": 117.1,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Alfa Transformers wins Rs 63 cr MGVCL order for 12,000 distribution transformers",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://powerpeakdigest.com/power-sector-news-roundup-for-june-2-2026/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Alfa Transformers wins Rs 63 cr MGVCL order for 12,000 distribution transformers",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://powerpeakdigest.com/power-sector-news-roundup-for-june-2-2026/"
+        }
+      ]
+    },
+    "supreme-power-equipment-limited": {
+      "name": "Supreme Power Equipment Limited",
+      "score_before": 8,
+      "demand": 1.2728,
+      "priority": 117.1,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: India: Supreme Power Equipment wins approx. Rs 11.40 crore order for 20 MVA power transformers (16 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://clustermicro.com/news/2026/12/supreme-power-equipment-wins-rs-11-40-crore-transformer-order-f81e9a.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India: Supreme Power Equipment wins approx. Rs 11.40 crore order for 20 MVA power transformers",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://clustermicro.com/news/2026/12/supreme-power-equipment-wins-rs-11-40-crore-transformer-order-f81e9a.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India: Supreme Power Equipment's Kannur plant lifts capacity to 9,000 MVA and up to 220 kV; order book Rs 565.80 crore",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://6ix.com/deck/60hcbf1r/supreme-power-equipment-h1-fy27-earnings-presentation"
+        }
+      ]
+    },
+    "vajra-transpower": {
+      "name": "Vajra Transpower",
+      "score_before": 10,
+      "demand": 1.2728,
+      "priority": 114.55,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: Cook Strait HVDC link upgrade — awardee Transpower, buyer Transpower, New Zealand, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.transpower.co.nz/news/transpower-secures-cables-ship-and-installation-cook-strait-project"
+        }
+      ]
+    },
+    "baoding-tianwei-baobian-electric-btw": {
+      "name": "Baoding Tianwei Baobian Electric (BTW)",
+      "score_before": 5,
+      "demand": 1.1975,
+      "priority": 113.76,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: 保变电气 Baoding Tianwei Baobian Electric wins 500kV main transformer supply for Hebei Lingshou pumped-storage station",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://wap.stockstar.com/detail/RB2026082200008768"
+        }
+      ]
+    },
+    "shanghai-electric-tandd-group": {
+      "name": "Shanghai Electric (T&D Group)",
+      "score_before": 5,
+      "demand": 1.1975,
+      "priority": 113.76,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: China: Shanghai Electric developing CNY 1 billion Foshan T&D park for +/-800 kV converter transformers, SST prototype due",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.channelnewsasia.com/media-release/shanghai-electric-advances-power-solutions-ai-data-centers-and-overseas-grid-upgrades-6714256"
+        }
+      ]
+    },
+    "siemens-energy-india": {
+      "name": "Siemens Energy India",
+      "score_before": 13,
+      "demand": 1.2728,
+      "priority": 110.73,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: 400 kV substation contract — awardee Siemens Energy, buyer Siemens Energy, Bahrain, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.saudigulfprojects.com/2025/09/siemens-energy-awarded-400kv-substation-contract-in-bahrain/"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: PGCIL bulk award: CG Power Rs 3.17bn, Siemens Energy India Rs 3.16bn",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://powerpeakdigest.com/pgcil-awards-rs-6-3-billion-contracts-to-siemens-and-cg-power/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: PGCIL bulk award: CG Power Rs 3.17bn, Siemens Energy India Rs 3.16bn",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://powerpeakdigest.com/pgcil-awards-rs-6-3-billion-contracts-to-siemens-and-cg-power/"
+        }
+      ]
+    },
+    "jiangsu-yawei-transformer": {
+      "name": "Jiangsu Yawei Transformer",
+      "score_before": 8,
+      "demand": 1.1975,
+      "priority": 110.17,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Enefit award names Jiangsu Yawei Transformer for a new 120 MVA power transformer at the Balti power station (9 Nov 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://ted.europa.eu/en/notice/-/detail/776160-2026"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Enefit award names Jiangsu Yawei Transformer for a new 120 MVA power transformer at the Balti power station",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://ted.europa.eu/en/notice/-/detail/776160-2026"
+        }
+      ]
+    },
+    "henan-pinggao-electric-state-grid": {
+      "name": "Henan Pinggao Electric (State Grid)",
+      "score_before": 10,
+      "demand": 1.1975,
+      "priority": 107.78,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: 平高电气 Pinggao Electric: wins CNY 876m of State Grid procurement — awardee 平高电气 Pinggao Electric, buyer 平高电气 Pinggao Electric, China, scope UNKNOWN, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.jiemian.com/article/13829280.html"
+        }
+      ]
+    },
+    "siemens-energy-guangzhou": {
+      "name": "Siemens Energy (Guangzhou)",
+      "score_before": 10,
+      "demand": 1.1975,
+      "priority": 107.78,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: 400 kV substation contract — awardee Siemens Energy, buyer Siemens Energy, Bahrain, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.saudigulfprojects.com/2025/09/siemens-energy-awarded-400kv-substation-contract-in-bahrain/"
+        }
+      ]
+    },
+    "siemens-energy-jinan": {
+      "name": "Siemens Energy (Jinan)",
+      "score_before": 10,
+      "demand": 1.1975,
+      "priority": 107.78,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: 400 kV substation contract — awardee Siemens Energy, buyer Siemens Energy, Bahrain, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.saudigulfprojects.com/2025/09/siemens-energy-awarded-400kv-substation-contract-in-bahrain/"
+        }
+      ]
+    },
+    "hitachi-energy-india": {
+      "name": "Hitachi Energy India",
+      "score_before": 16,
+      "demand": 1.2728,
+      "priority": 106.92,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: Bhadla–Fatehpur ±800 kV HVDC transmission project — awardee Hitachi Energy India–BHEL consortium (HVDC terminals), buyer Adani Energy Solutions Ltd (AESL), India, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.adani.com/newsroom/media-releases/aesl-wins-inr-25000-cr-bhadla-fatehpur-hvdc-project-this-is-its-largest-ever-order-win"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Quality Power arm Mehru bags Rs 15.7 cr Hitachi Energy orders for 400 kV instrument transformers (Jun 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://electricalmirror.net/quality-power-subsidiary-bags-%E2%82%B915-70-crore-orders-from-hitachi-energy-for-400-kv-instrument-transformers/"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Hitachi Energy India wins Rs 6.47bn PGCIL order for 765 kV transformers",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://powerpeakdigest.com/hitachi-energy-wins-rs-6-47-billion-765-kv-transformers-order/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Hitachi Energy eyes more India investments amid global power grid demand surge",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.cnbctv18.com/business/exclusive-hitachi-energy-eyes-more-india-investments-amid-global-power-grid-demand-surge-20011073.htm"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India to open power tenders to China-linked OEMs with local factories — Hitachi Energy, CG Power, GE Vernova T&D shares fall up to 10%",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.business-standard.com/markets/news/hitachi-energy-cg-power-ge-vernova-thermax-tank-up-to-10-here-s-why-126070300450_1.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Hitachi Energy India wins Rs 6.47bn PGCIL order for 765 kV transformers",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://powerpeakdigest.com/hitachi-energy-wins-rs-6-47-billion-765-kv-transformers-order/"
+        }
+      ]
+    },
+    "guangdong-mingyang-electric": {
+      "name": "Guangdong Mingyang Electric",
+      "score_before": 11,
+      "demand": 1.1975,
+      "priority": 106.58,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Guizhou Power Grid awards station-service low-voltage AC distribution switchboards to Guangdong Mingyang Electric (24 Oct 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.bidding.csg.cn/zbhxrgs/1200446981.jhtml"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: China: Guangdong Mingyang Electric wins the Urumqi wind package of 35 kV transformers and ring-main units (4 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.chnenergybidding.com.cn/bidweb/001/001006/001006001/20261204/b7824183-5cc5-410e-8c83-38fedfb2a8c7.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: China: Guangdong Mingyang Electric wins the Urumqi wind package of 35 kV transformers and ring-main units",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.chnenergybidding.com.cn/bidweb/001/001006/001006001/20261204/b7824183-5cc5-410e-8c83-38fedfb2a8c7.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Guizhou Power Grid awards station-service low-voltage AC distribution switchboards to Guangdong Mingyang Electric",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.bidding.csg.cn/zbhxrgs/1200446981.jhtml"
+        }
+      ]
+    },
+    "kanohar-electricals": {
+      "name": "Kanohar Electricals",
+      "score_before": 20,
+      "demand": 1.2728,
+      "priority": 101.82,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: India: Kanohar Electricals order book reaches Rs 2,711 crore at September 2026; Gangol expansion on track for early FY2029 (3 Nov 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://stockanalysis.com/quote/nse/KANOHAR/transcripts/829698-q2-26-27/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India: Kanohar Electricals order book reaches Rs 2,711 crore at September 2026; Gangol expansion on track for early FY2029",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://stockanalysis.com/quote/nse/KANOHAR/transcripts/829698-q2-26-27/"
+        }
+      ]
+    },
+    "voltamp-transformers": {
+      "name": "Voltamp Transformers",
+      "score_before": 20,
+      "demand": 1.2728,
+      "priority": 101.82,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: India: Voltamp Transformers receives GETCO letter of intent worth approx. Rs 341.46 crore for power transformers (17 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.cnbctv18.com/market/stocks/voltamp-transformers-share-price-bags-rs-341-crore-order-from-gujarat-energy-transmission-corporation-20056529.htm"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India: Voltamp Transformers receives GETCO letter of intent worth approx. Rs 341.46 crore for power transformers",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.cnbctv18.com/market/stocks/voltamp-transformers-share-price-bags-rs-341-crore-order-from-gujarat-energy-transmission-corporation-20056529.htm"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Voltamp Transformers starts commercial production at new Unit-III (Jarod) power-transformer plant",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://news.alfafinder.com/news/voltamp-transformers-commences-production-unit-3-vadodara-plant/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Voltamp Transformers plans new Rs 90 cr dry-type plant at Vadodara; Jarod EHV unit slips ~2 months",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.tndindia.com/voltamp-plans-new-dry-type-transformer-unit-at-vadodara/"
+        }
+      ]
+    },
+    "indo-tech-transformers": {
+      "name": "Indo Tech Transformers",
+      "score_before": 21,
+      "demand": 1.2728,
+      "priority": 100.55,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Indo-Tech Transformers secures Rs 91.26 cr NTPC order (Jun 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://scanx.trade/stock-market-news/orders-deals/indo-tech-transformers-secures-inr-91-26-crore-order-for-ntpc-projects/25719475"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: India: APTRANSCO 21 × 160 MVA auto-transformer LOI disclosed identically by Atlanta Electricals and Indo Tech — separate lots or duplicate unverified (22 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://nsearchives.nseindia.in/corporate/ATLANTAIPO123_22122026133232_Intimation_Order_win_22122026.pdf"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Indo-Tech Transformers secures Rs 91.26 cr NTPC order",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://scanx.trade/stock-market-news/orders-deals/indo-tech-transformers-secures-inr-91-26-crore-order-for-ntpc-projects/25719475"
+        }
+      ]
+    },
+    "china-xd-group-xi-an-xd-transformer": {
+      "name": "China XD Group (Xi'an XD Transformer)",
+      "score_before": 17,
+      "demand": 1.1975,
+      "priority": 99.39,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: China XD wins CNY 4.13bn in SGCC third-batch UHV & transmission equipment tenders — awardee China XD, buyer China XD, China, scope UNKNOWN, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.jiemian.com/article/14811421.html"
+        }
+      ]
+    },
+    "ge-vernova-tandd-india": {
+      "name": "GE Vernova T&D India",
+      "score_before": 23,
+      "demand": 1.2728,
+      "priority": 98.01,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: KPS III HVDC transmission — awardee GE Vernova T&D India (HVDC contract), buyer Adani Energy Solutions Ltd (AESL), India, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-awarded-major-contract-deliver-hvdc"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: GE Vernova T&D India wins 'massive' PGCIL order — 70+ EHV transformers & shunt reactors",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.gevernova.com/grid-solutions/news-press/ge-vernova-secures-major-orders-pgcil-accelerate-indias-energy-transition"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: GE Vernova T&D India wins 'massive' PGCIL order — 70+ EHV transformers & shunt reactors",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.gevernova.com/grid-solutions/news-press/ge-vernova-secures-major-orders-pgcil-accelerate-indias-energy-transition"
+        }
+      ]
+    },
+    "transformers-and-rectifiers-india-taril": {
+      "name": "Transformers & Rectifiers India (TARIL)",
+      "score_before": 27,
+      "demand": 1.2728,
+      "priority": 92.91,
+      "facts": [
+        {
+          "kind": "facility",
+          "text": "Facility record: Transformers & Rectifiers India (TARIL) — Changodar, Changodar, India — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.transformerindia.com"
+        },
+        {
+          "kind": "facility",
+          "text": "Facility record: Transformers & Rectifiers India (TARIL) — Moraiya, Moraiya, India — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.transformerindia.com"
+        },
+        {
+          "kind": "facility",
+          "text": "Facility record: Transformers & Rectifiers India (TARIL) — Odhav, Odhav, India — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.transformerindia.com"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: TARIL plans Rs 1,250 crore of bushing, insulation and conductor plants at its Chiyada complex",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://timesofindia.indiatimes.com/city/ahmedabad/taril-to-invest-rs-1250cr-to-set-up-3-plants-in-gujarat/articleshow/135218143.cms"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India: TARIL announces Rs 1,250 crore Chiyada component plants for bushings up to 800 kV, pressboard and CTC; September order book Rs 7,237 crore",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://images.moneycontrol.com/backends/livefeed_pdf/Oct2026/27102026_23.pdf"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: TARIL wins DVC order for 500 MVA & 200 MVA autotransformers",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.constructionworld.in/policy-updates-and-economic-news/taril-bags-dvc-order-for-500-mva-and-200-mva-auto-transformers/98316"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Transformers & Rectifiers India (TARIL) bags a ‘large’ APTRANSCO transformer order — LOI received, delivery in 13 months",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.business-standard.com/markets/capital-market-news/transformers-and-rectifiers-rises-after-bagging-large-order-from-aptransco-126081400821_1.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: TARIL Q1FY27: order inflow trebles to Rs 2,114 cr; record Rs 6,630 cr order book, Rs 23,000 cr enquiry pipeline",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.tndindia.com/taril-order-inflow-more-than-trebles-in-q1fy27/"
+        }
+      ]
+    },
+    "cg-power-and-industrial-solutions": {
+      "name": "CG Power & Industrial Solutions",
+      "score_before": 28,
+      "demand": 1.2728,
+      "priority": 91.64,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: CG Power emerges L1 for NTPC 3×800 MW Telangana STPP Stage-II power-transformer package (23 Jun 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://powerpeakdigest.com/power-sector-news-roundup-for-june-23-2026/"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: CG Power wins major PGCIL bulk EHV order — 765 kV Package 7TR-12",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.tndindia.com/cg-wins-major-bulk-procurement-order-from-pgcil-ehv-transformers/"
+        },
+        {
+          "kind": "facility",
+          "text": "Facility record: CG Power & Industrial Solutions — —, —, — — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.cgglobal.com/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India to open power tenders to China-linked OEMs with local factories — Hitachi Energy, CG Power, GE Vernova T&D shares fall up to 10%",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.business-standard.com/markets/news/hitachi-energy-cg-power-ge-vernova-thermax-tank-up-to-10-here-s-why-126070300450_1.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: CG Power emerges L1 for NTPC 3×800 MW Telangana STPP Stage-II power-transformer package",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://powerpeakdigest.com/power-sector-news-roundup-for-june-23-2026/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: PGCIL bulk award: CG Power Rs 3.17bn, Siemens Energy India Rs 3.16bn",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://powerpeakdigest.com/pgcil-awards-rs-6-3-billion-contracts-to-siemens-and-cg-power/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: CG Power wins major PGCIL bulk EHV order — 765 kV Package 7TR-12",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.tndindia.com/cg-wins-major-bulk-procurement-order-from-pgcil-ehv-transformers/"
+        }
+      ]
+    },
+    "tbea-group-changji-hq-shenyang-hengyang-tianjin-plants": {
+      "name": "TBEA Group (Changji HQ; Shenyang, Hengyang, Tianjin plants)",
+      "score_before": 24,
+      "demand": 1.1975,
+      "priority": 91.01,
+      "facts": [
+        {
+          "kind": "facility",
+          "text": "Facility record: TBEA Group (Changji HQ; Shenyang, Hengyang, Tianjin plants) — —, —, — — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.tbea.com/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: China: TBEA Hengyang listed as candidate for a CSG 500 kV reactor retrofit, not a transformer order",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.bidding.csg.cn/zbhxrgs/1200452999.jhtml"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: 特变电工 TBEA: bid-evaluation result for main transformers of Jinsha River upper-reach Changbo hydropower station",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "http://stock.stockstar.com/RB2026081400017910.shtml"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India grants 2-year public-procurement exemption to four Chinese-owned transformer/equipment subsidiaries (TBEA, Nanjing, New Northeast, Taikai)",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://powerpeakdigest.com/finance-ministry-exempts-4-power-firms-ppo/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: SEC Namria 380 kV substation EPC awarded to EICO + TBEA — $192m",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.saudigulfprojects.com/2026/02/eico-and-tbea-signs-major-contract-for-sec-namria-380kv-substation-project-in-saudi-arabia/"
+        }
+      ]
+    },
+    "atlanta-electricals": {
+      "name": "Atlanta Electricals",
+      "score_before": 34,
+      "demand": 1.2728,
+      "priority": 84,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Atlanta Electricals Q1FY27: revenue +48%, Rs 291.68 cr RRVPNL power-transformer order; order book Rs 3,117 cr (22 Jul 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://powerpeakdigest.com/atlanta-electricals-q1-fy27-revenue-growth/"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Atlanta Electricals wins Rs 285 cr Punjab (PSTCL) transmission order (4 Jun 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.energetica-india.net/news/atlanta-electricals-wins-inr-285-crore-power-transformer-order-from-pstcl"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: India: Atlanta Electricals receives GETCO letter of intent for 127 transformers, 2,100 MVA, approx. Rs 305.08 crore (16 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.cnbctv18.com/market/stocks/atlanta-electricals-share-price-bags-rs-305-crore-gujarat-energy-transmission-order-for-127-power-transformers-20055966.htm"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: India: Atlanta Electricals receives APTRANSCO letter of intent for 95 transformers, 4,750 MVA, approx. Rs 523.21 crore (25 Nov 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/23e058e2-e714-4394-a63f-45af479ccc37.pdf"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: India: Voltamp Transformers receives GETCO letter of intent worth approx. Rs 341.46 crore for power transformers (17 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.cnbctv18.com/market/stocks/voltamp-transformers-share-price-bags-rs-341-crore-order-from-gujarat-energy-transmission-corporation-20056529.htm"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India: APTRANSCO 21 × 160 MVA auto-transformer LOI disclosed identically by Atlanta Electricals and Indo Tech — separate lots or duplicate unverified",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://nsearchives.nseindia.in/corporate/ATLANTAIPO123_22122026133232_Intimation_Order_win_22122026.pdf"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India: Atlanta Electricals receives GETCO letter of intent for 127 transformers, 2,100 MVA, approx. Rs 305.08 crore",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.cnbctv18.com/market/stocks/atlanta-electricals-share-price-bags-rs-305-crore-gujarat-energy-transmission-order-for-127-power-transformers-20055966.htm"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India: Atlanta Electricals receives APTRANSCO letter of intent for 95 transformers, 4,750 MVA, approx. Rs 523.21 crore",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/23e058e2-e714-4394-a63f-45af479ccc37.pdf"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Atlanta Electricals takes a Rs 193.92 cr APTRANSCO letter of intent for twelve 160 MVA, 220/132 kV auto-transformers",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.business-standard.com/markets/capital-market-news/atlanta-electricals-receives-order-of-rs-194-cr-from-aptransco-126081801160_1.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Atlanta Electricals Q1FY27: revenue +48%, Rs 291.68 cr RRVPNL power-transformer order; order book Rs 3,117 cr",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://powerpeakdigest.com/atlanta-electricals-q1-fy27-revenue-growth/"
+        }
+      ]
+    },
+    "tmc-transformers-india": {
+      "name": "TMC Transformers India",
+      "score_before": 11,
+      "demand": 0.8368,
+      "priority": 74.48,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: India: TMC files updated plan for 78,000 MVA Halol transformer factory (30 Nov 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796015464544.pdf#page=136"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: India: TMC Transformers receives GETCO letter of intent for 44 transformers, 740 MVA, Rs 106.15 crore (17 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://nsearchives.nseindia.in/corporate/TMC1234_17122026173739_Reciept_of_Order-sign.pdf"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India: TMC Transformers receives GETCO letter of intent for 44 transformers, 740 MVA, Rs 106.15 crore",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://nsearchives.nseindia.in/corporate/TMC1234_17122026173739_Reciept_of_Order-sign.pdf"
+        }
+      ]
+    },
+    "bhel": {
+      "name": "BHEL",
+      "score_before": 27,
+      "demand": 0.9175,
+      "priority": 66.98,
+      "facts": [
+        {
+          "kind": "facility",
+          "text": "Facility record: BHEL — —, —, — — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.bhel.com"
+        },
+        {
+          "kind": "facility",
+          "text": "Facility record: BHEL — Jhansi, Jhansi, India — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.bhel.com"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India: BHEL Bhopal lists revised closing date for pressboard bushing shields",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://tenders.bhel.com/mouldable-pressboard-insulated-bushing-shield-enclosed-drawing-no-24981900038-rev01-details-1"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: BHEL wins Rs 3,618m 765 kV transformer package from PGCIL",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://powerpeakdigest.com/pgcil-awards-rs-3-6-bn-765-kv-transformer-contract-to-bhel/"
+        }
+      ]
+    },
+    "mehru-electrical-and-mechanical-engineers": {
+      "name": "Mehru Electrical & Mechanical Engineers",
+      "score_before": 8,
+      "demand": 0.6465,
+      "priority": 59.48,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Quality Power arm Mehru bags Rs 15.7 cr Hitachi Energy orders for 400 kV instrument transformers (Jun 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://electricalmirror.net/quality-power-subsidiary-bags-%E2%82%B915-70-crore-orders-from-hitachi-energy-for-400-kv-instrument-transformers/"
+        }
+      ]
+    },
+    "core-transformers": {
+      "name": "CORE Transformers",
+      "score_before": 5,
+      "demand": 0.5046,
+      "priority": 47.94,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: Mission Critical Group and CORE Transformers sign merger agreement — data-centre integrator buys transformer capacity",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.globenewswire.com/news-release/2026/07/24/3332803/0/en/mission-critical-group-and-core-transformers-enter-into-merger-agreement.html"
+        }
+      ]
+    },
+    "ls-electric-america": {
+      "name": "LS Electric America",
+      "score_before": 8,
+      "demand": 0.5046,
+      "priority": 46.42,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: LS Electric discloses a KRW 168.9bn switchboard supply for a 2027 US data-centre project (19 Oct 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.sedaily.com/market/domesticStock/stockNotice/856390"
+        }
+      ]
+    },
+    "sunbelt-solomon": {
+      "name": "Sunbelt Solomon",
+      "score_before": 8,
+      "demand": 0.5046,
+      "priority": 46.42,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: USA: Sunbelt Solomon acquires IOM Components of Tomball, Texas, adding switchgear integration and transformer supply for data centers (21 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://sunbeltsolomon.com/sunbelt-solomon-acquires-iom-components-adding-systems-integration-and-engineered-power-distribution-capabilities/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: USA: Sunbelt Solomon acquires IOM Components of Tomball, Texas, adding switchgear integration and transformer supply for data centers",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://sunbeltsolomon.com/sunbelt-solomon-acquires-iom-components-adding-systems-integration-and-engineered-power-distribution-capabilities/"
+        }
+      ]
+    },
+    "siemens-energy-charlotte": {
+      "name": "Siemens Energy (Charlotte)",
+      "score_before": 10,
+      "demand": 0.5046,
+      "priority": 45.41,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: 400 kV substation contract — awardee Siemens Energy, buyer Siemens Energy, Bahrain, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.saudigulfprojects.com/2025/09/siemens-energy-awarded-400kv-substation-contract-in-bahrain/"
+        }
+      ]
+    },
+    "chengdu-xd-zhongte-electric": {
+      "name": "Chengdu XD Zhongte Electric",
+      "score_before": 8,
+      "demand": 0.4704,
+      "priority": 43.28,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: China: Chengdu XD Zhongte Electric wins Chengda’s 35 kV oil-immersed transformer package (8 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://bid.cncecyc.com/cms/channel/ywgg4hw/627703.htm"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: China: Chengdu XD Zhongte Electric wins Chengda’s 35 kV oil-immersed transformer package",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://bid.cncecyc.com/cms/channel/ywgg4hw/627703.htm"
+        }
+      ]
+    },
+    "chongqing-wangbian-electric": {
+      "name": "Chongqing Wangbian Electric",
+      "score_before": 8,
+      "demand": 0.4704,
+      "priority": 43.28,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: China: Chongqing Wangbian Electric wins the Baiyinhua 110 kV main-transformer package (4 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.chnenergybidding.com.cn/bidweb/001/001006/001006001/20261204/9d3bf225-f31f-404a-82c3-cfee7c13ecd9.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: China: Chongqing Wangbian Electric wins the Baiyinhua 110 kV main-transformer package",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.chnenergybidding.com.cn/bidweb/001/001006/001006001/20261204/9d3bf225-f31f-404a-82c3-cfee7c13ecd9.html"
+        }
+      ]
+    },
+    "emerald-transformer": {
+      "name": "Emerald Transformer",
+      "score_before": 17,
+      "demand": 0.5046,
+      "priority": 41.88,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: Emerald Transformer partners with Texas Transformers & Equipment for US-assembled pad-mount and substation units",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://businesswire.com/news/home/20260805191940/en/Emerald-Transformer-and-Texas-Transformers-Equipment-Partner-to-Deliver-US-Assembled-Transformer-and-Substation-Solutions"
+        }
+      ]
+    },
+    "virginia-transformer-corp": {
+      "name": "Virginia Transformer Corp",
+      "score_before": 19,
+      "demand": 0.5046,
+      "priority": 40.87,
+      "facts": [
+        {
+          "kind": "facility",
+          "text": "Facility record: Virginia Transformer Corp, Roanoke, VA, USA — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.vatransformer.com/about-us/"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Virginia Transformer recognised at the Reinhausen User Summit for a unit carrying Reinhausen's 30,000th OLTC",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.vatransformer.com/vtc-reinhausen-summit-oltc-2026/"
+        }
+      ]
+    },
+    "prolec-ge": {
+      "name": "Prolec GE",
+      "score_before": 28,
+      "demand": 0.5046,
+      "priority": 36.33,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Indo-Tech Transformers secures Rs 91.26 cr NTPC order (Jun 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://scanx.trade/stock-market-news/orders-deals/indo-tech-transformers-secures-inr-91-26-crore-order-for-ntpc-projects/25719475"
+        },
+        {
+          "kind": "facility",
+          "text": "Facility record: Prolec GE — —, —, Mexico — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.prolec.energy"
+        },
+        {
+          "kind": "facility",
+          "text": "Facility record: Prolec GE — Waukesha, Wisconsin, Waukesha, Wisconsin, Mexico — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.prolec.energy"
+        },
+        {
+          "kind": "facility",
+          "text": "Facility record: Prolec GE (GE Vernova), Shreveport, LA, USA — produces — (status UNCLEAR).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.prolec.energy/"
+        }
+      ]
+    },
+    "beta-enerji": {
+      "name": "Beta Enerji",
+      "score_before": 10,
+      "demand": 0.2937,
+      "priority": 26.43,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Turkiye/Azerbaijan: Beta Enerji signs two power-transformer contracts worth USD 631,400 and EUR 899,600, effective 22 Dec 2026 (22 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.kap.org.tr/Bildirim/1715230"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Turkiye/Azerbaijan: Beta Enerji signs two power-transformer contracts worth USD 631,400 and EUR 899,600, effective 22 Dec 2026",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.kap.org.tr/Bildirim/1715230"
+        }
+      ]
+    },
+    "ge-vernova-grid-solutions": {
+      "name": "GE Vernova (Grid Solutions)",
+      "score_before": 10,
+      "demand": 0.2937,
+      "priority": 26.43,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: Switchgear only: Poland: GE Vernova signs two-year TAURON frame for 200+ SF6-free 145 kV circuit breakers, delivery 2027",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-signs-agreement-deploy-sf6-free-technology-across-polands-power-grid"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: GE Vernova wins two Stromnetz Berlin substation contracts — SF₆-free g3 GIS at Wittenau & Neukölln",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-deliver-sf6-free-grid-hubs-stromnetz-berlin"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India to open power tenders to China-linked OEMs with local factories — Hitachi Energy, CG Power, GE Vernova T&D shares fall up to 10%",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.business-standard.com/markets/news/hitachi-energy-cg-power-ge-vernova-thermax-tank-up-to-10-here-s-why-126070300450_1.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: GE Vernova posts $7.1 billion in electrification orders",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000063/gevpressrelease1q26.htm"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: GE Vernova–Seatrium win TenneT North Sea HVDC grid connection",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-seatrium-secure-major-contract-tennet"
+        }
+      ]
+    },
+    "hitachi-energy-turkiye": {
+      "name": "Hitachi Energy Türkiye",
+      "score_before": 10,
+      "demand": 0.2937,
+      "priority": 26.43,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: Hitachi Energy inaugurates USD 70m power transformer factory and service center in Dilovası, Türkiye",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.hitachienergy.com/ch/de/news-and-events/press-releases/2026/06/tr-hitachi-energy-inaugurates-power-transformers-factory-and-service-center-in-dilovas-turkiye"
+        }
+      ]
+    },
+    "hyosung-heavy-industries": {
+      "name": "Hyosung Heavy Industries",
+      "score_before": 41,
+      "demand": 0.3638,
+      "priority": 21.46,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Federal Register publishes preliminary results listing a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries (2 Nov 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22343/large-power-transformers-from-the-republic-of-korea-preliminary-results-of-antidumping-duty"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Hyosung Heavy Industries opens an export ultra-high-voltage circuit-breaker plant in Changwon (16 Oct 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.hyosung.com/kr/newsroom/view/19348"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Financial News reports Korea Customs Service Q3 large-transformer exports of $463.95 million, naming HD Hyundai Electric, Hyosung Heavy Industries and LS Electric capacity plans (27 Oct 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.fnnews.com/news/202610201546252639"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Commerce preliminary results list a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries (30 Oct 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://public-inspection.federalregister.gov/2026-22343.pdf"
+        },
+        {
+          "kind": "facility",
+          "text": "Facility record: Hyosung Heavy Industries — —, —, South Korea — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.hyosungheavyindustries.com"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Federal Register publishes preliminary results listing a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22343/large-power-transformers-from-the-republic-of-korea-preliminary-results-of-antidumping-duty"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Commerce preliminary results list a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://public-inspection.federalregister.gov/2026-22343.pdf"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Financial News reports Korea Customs Service Q3 large-transformer exports of $463.95 million, naming HD Hyundai Electric, Hyosung Heavy Industries and LS Electric capacity plans",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.fnnews.com/news/202610201546252639"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Hyosung Heavy Industries opens an export ultra-high-voltage circuit-breaker plant in Changwon",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.hyosung.com/kr/newsroom/view/19348"
+        }
+      ]
+    },
+    "texas-transformers-and-equipment": {
+      "name": "Texas Transformers and Equipment",
+      "score_before": 5,
+      "demand": 0.1982,
+      "priority": 18.83,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: Emerald Transformer partners with Texas Transformers & Equipment for US-assembled pad-mount and substation units",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://businesswire.com/news/home/20260805191940/en/Emerald-Transformer-and-Texas-Transformers-Equipment-Partner-to-Deliver-US-Assembled-Transformer-and-Substation-Solutions"
+        }
+      ]
+    },
+    "sanil-electric": {
+      "name": "Sanil Electric",
+      "score_before": 8,
+      "demand": 0.1958,
+      "priority": 18.01,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: South Korea: Sanil Electric signs EUR 27.45m contract to supply BESS and renewable-energy transformers in Europe (18 Dec 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://cbcglobe.com/en/articles/2026/12/18/breaking-sanil-electric-signs-395-billion-won-contract-to-su-86d05ccf"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: South Korea: Sanil Electric signs EUR 27.45m contract to supply BESS and renewable-energy transformers in Europe",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://cbcglobe.com/en/articles/2026/12/18/breaking-sanil-electric-signs-395-billion-won-contract-to-su-86d05ccf"
+        }
+      ]
+    },
+    "international-electric-iec": {
+      "name": "International Electric (IEC)",
+      "score_before": 10,
+      "demand": 0.1958,
+      "priority": 17.62,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: Adriatic Link — awardee Terna, buyer Terna, Italy, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.terna.it/it/media/comunicati-stampa/dettaglio/bei-sace-intesa-sanpaolo-adriatic-link-terna"
+        }
+      ]
+    },
+    "omterra-mexico-formerly-siemens-energy": {
+      "name": "Omterra México (formerly Siemens Energy)",
+      "score_before": 5,
+      "demand": 0.1808,
+      "priority": 17.18,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: 400 kV substation contract — awardee Siemens Energy, buyer Siemens Energy, Bahrain, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.saudigulfprojects.com/2025/09/siemens-energy-awarded-400kv-substation-contract-in-bahrain/"
+        }
+      ]
+    },
+    "hitachi-energy-italy": {
+      "name": "Hitachi Energy Italy",
+      "score_before": 5,
+      "demand": 0.1732,
+      "priority": 16.45,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: Hitachi Energy wins €770m Elmed converter-station contract — first Europe–Africa HVDC link (Italy–Tunisia)",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.africamininginsight.co.za/2026/06/30/terna-steg-and-hitachi-energy-e770-million-contract-for-elmed-converter-stations-the-first-direct-current-interconnection-between-europe-and-north-africa/"
+        }
+      ]
+    },
+    "iljin-electric": {
+      "name": "Iljin Electric",
+      "score_before": 19,
+      "demand": 0.1958,
+      "priority": 15.86,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: Shinan Ui offshore wind power project – offshore substation — awardee Iljin Electric, buyer Iljin Electric, South Korea, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.asiae.co.kr/lang/print.htm?idxno=2026062609425927300&lang=en"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Federal Register publishes preliminary results listing a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries (2 Nov 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22343/large-power-transformers-from-the-republic-of-korea-preliminary-results-of-antidumping-duty"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Iljin Electric wins KRW 120bn EHV transformer order for Canadian data centers (6 Apr 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.yna.co.kr/view/AKR20260406033200003"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Commerce preliminary results list a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries (30 Oct 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://public-inspection.federalregister.gov/2026-22343.pdf"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Federal Register publishes preliminary results listing a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22343/large-power-transformers-from-the-republic-of-korea-preliminary-results-of-antidumping-duty"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Commerce preliminary results list a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://public-inspection.federalregister.gov/2026-22343.pdf"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Iljin Electric wins KRW 120bn EHV transformer order for Canadian data centers",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.yna.co.kr/view/AKR20260406033200003"
+        }
+      ]
+    },
+    "ge-vernova-monchengladbach": {
+      "name": "GE Vernova (Mönchengladbach)",
+      "score_before": 5,
+      "demand": 0.1657,
+      "priority": 15.74,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: Switchgear only: Poland: GE Vernova signs two-year TAURON frame for 200+ SF6-free 145 kV circuit breakers, delivery 2027",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-signs-agreement-deploy-sf6-free-technology-across-polands-power-grid"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: GE Vernova wins two Stromnetz Berlin substation contracts — SF₆-free g3 GIS at Wittenau & Neukölln",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-deliver-sf6-free-grid-hubs-stromnetz-berlin"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: India to open power tenders to China-linked OEMs with local factories — Hitachi Energy, CG Power, GE Vernova T&D shares fall up to 10%",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.business-standard.com/markets/news/hitachi-energy-cg-power-ge-vernova-thermax-tank-up-to-10-here-s-why-126070300450_1.html"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: GE Vernova posts $7.1 billion in electrification orders",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000063/gevpressrelease1q26.htm"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: GE Vernova–Seatrium win TenneT North Sea HVDC grid connection",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.gevernova.com/news/press-releases/ge-vernova-seatrium-secure-major-contract-tennet"
+        }
+      ]
+    },
+    "ls-electric": {
+      "name": "LS Electric",
+      "score_before": 20,
+      "demand": 0.1958,
+      "priority": 15.66,
+      "facts": [
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Federal Register publishes preliminary results listing a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries (2 Nov 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22343/large-power-transformers-from-the-republic-of-korea-preliminary-results-of-antidumping-duty"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Korea's power trio keeps landing hyperscaler orders — HD Hyundai Electric ₩1.12tn Big Tech framework, LS Electric ~₩170bn AWS deal (8 Jul 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.investchosun.com/site/data/html_dir/2026/07/08/2026070880065.html"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: LS Electric wins ~KRW 100bn ultra-high-voltage transformer order from US big-tech client (6 Apr 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.yna.co.kr/view/AKR20260406017800003"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: LS Electric discloses a KRW 168.9bn switchboard supply for a 2027 US data-centre project (19 Oct 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.sedaily.com/market/domesticStock/stockNotice/856390"
+        },
+        {
+          "kind": "intel",
+          "text": "TransformerPath Intel: Financial News reports Korea Customs Service Q3 large-transformer exports of $463.95 million, naming HD Hyundai Electric, Hyosung Heavy Industries and LS Electric capacity plans (27 Oct 2026)",
+          "source_dataset": "data/intel.json",
+          "source_url": "https://www.fnnews.com/news/202610201546252639"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: LS Electric agrees to take KEPCO substation diagnostic technology that covers GIS and transformers",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://core.asiae.co.kr/article/2026110508032347034"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Federal Register publishes preliminary results listing a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22343/large-power-transformers-from-the-republic-of-korea-preliminary-results-of-antidumping-duty"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Commerce preliminary results list a 0.00 percent margin for HD Hyundai Electric and Iljin Electric on large power transformers from Korea, and 4.32 percent for LS Electric and Hyosung Heavy Industries",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://public-inspection.federalregister.gov/2026-22343.pdf"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: Financial News reports Korea Customs Service Q3 large-transformer exports of $463.95 million, naming HD Hyundai Electric, Hyosung Heavy Industries and LS Electric capacity plans",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.fnnews.com/news/202610201546252639"
+        },
+        {
+          "kind": "development",
+          "text": "Sourced development: LS Electric discloses a KRW 168.9bn switchboard supply for a 2027 US data-centre project",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://www.sedaily.com/market/domesticStock/stockNotice/856390"
+        }
+      ]
+    },
+    "getra": {
+      "name": "Getra",
+      "score_before": 10,
+      "demand": 0.1732,
+      "priority": 15.59,
+      "facts": [
+        {
+          "kind": "development",
+          "text": "Sourced development: Edyna awards 2026/2027 MV/LV transformers to Končar - Distribution & Special Transformers (D&ST), GETRA Distribution and Zennarotrafo",
+          "source_dataset": "data/company-developments.json",
+          "source_url": "https://ted.europa.eu/en/notice/-/detail/743301-2026"
+        }
+      ]
+    },
+    "tamini-terna-group": {
+      "name": "Tamini (Terna Group)",
+      "score_before": 10,
+      "demand": 0.1732,
+      "priority": 15.59,
+      "facts": [
+        {
+          "kind": "award",
+          "text": "Contract award register: Adriatic Link — awardee Terna, buyer Terna, Italy, scope INFERRED, last verified 2026-10-23.",
+          "source_dataset": "data/awards.json",
+          "source_url": "https://www.terna.it/it/media/comunicati-stampa/dettaglio/bei-sace-intesa-sanpaolo-adriatic-link-terna"
+        }
+      ]
+    },
+    "weg-equipamentos-eletricos": {
+      "name": "WEG Equipamentos Elétricos",
+      "score_before": 24,
+      "demand": 0.2033,
+      "priority": 15.45,
+      "facts": [
+        {
+          "kind": "facility",
+          "text": "Facility record: WEG Equipamentos Elétricos — —, —, — — produces — (status OPERATIONAL).",
+          "source_dataset": "data/facilities.json",
+          "source_url": "https://www.weg.net"
+        }
+      ]
+    }
+  }
+}

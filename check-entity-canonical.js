@@ -146,6 +146,8 @@ function isRefreshStub(slug) {
 }
 function isCategoryHub(slug) {
   if (slug === 'capability') return true; // /manufacturers/capability/<hub>/ namespace, not a company
+  if (slug === 'voltage') return true; // /manufacturers/voltage/<band>/ namespace (build-hub-expansion.js), not a company
+  if (slug === 'application') return true; // /manufacturers/application/<hub>/ namespace (build-hub-expansion.js), not a company
   const html = pageHtml(slug);
   if (!html) return false;
   if (/http-equiv=["']refresh["']/i.test(html)) return false;

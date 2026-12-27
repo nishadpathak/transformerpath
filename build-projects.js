@@ -146,7 +146,11 @@ function page(p) {
     '</table>' +
     '<h2>Sources</h2><ul><li>' + esc(p.src_label || 'public announcement') + ' · ' + srcLinks + '</li></ul>' +
     '<h2>Market context</h2><div>' + (marketLink || '<span style="color:var(--muted);font-size:.85rem">Market hub not yet built.</span>') + (utilLink ? ' ' + utilLink : '') + '</div>' +
-    '<p style="font-size:.78rem;color:var(--muted);margin-top:8px">Last reviewed: ' + new Date().toISOString().slice(0, 10) + '. Sources: public tender/project announcements and TransformerPath Daily Intel; transformer scope graded per the CONFIRMED / INFERRED / UNKNOWN taxonomy. Report a <a href="mailto:hello@transformerpath.com?subject=Project%20correction" style="color:var(--accent)">correction</a>.</p>' +
+    /* Freshness truth (WS-B, 2026-12-25): this line previously printed the
+     * build date, claiming every project was "last reviewed" on deploy day.
+     * It now prints the record's own last_verified date, falling back to
+     * the projects dataset's own "updated" field — never the build clock. */
+    '<p style="font-size:.78rem;color:var(--muted);margin-top:8px">Last reviewed: ' + esc(p.last_verified || DATA.updated || 'not stated') + '. Sources: public tender/project announcements and TransformerPath Daily Intel; transformer scope graded per the CONFIRMED / INFERRED / UNKNOWN taxonomy. Report a <a href="mailto:hello@transformerpath.com?subject=Project%20correction" style="color:var(--accent)">correction</a>.</p>' +
     '<div class="card" style="background:rgba(245,166,35,.06);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px"><b style="color:var(--text)">Supply this project</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a transformer requirement and TransformerPath will match it against the relevant manufacturing base.</p>' +
     '<a class="btn btn-amber" href="../../rfq.html" data-track="rfq_started" data-track-project="' + esc(slug) + '">Submit an RFQ</a></div>' +
     '</main>\n' + FOOT + '\n<script src="../../analytics.js" defer></script>\n<script src="../../follow-button.js" defer></script>\n</body>\n</html>';

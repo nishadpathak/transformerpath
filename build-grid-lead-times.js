@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const copy = require('./lib/buyer-page-copy');
 const grid = require('./lib/grid-lead-times');
+const geoCite = require('./lib/geo-cite');
 
 copy.assertWindows();
 
@@ -79,10 +80,32 @@ function tableHtml() {
   return '<div class="tbl"><table class="sc-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
 }
 
+/* Region-split view for the four most-asked regions. US and EU rows are
+ * generated from grid cells; GCC and India have no sourced figure anywhere
+ * in the repo's lead-time data (lib/grid-lead-times.js FIGURES and
+ * lib/lead-time-rows.js), so they render as explicit no-data rows. */
+function regionSplitHtml() {
+  function figs(regionId) {
+    return grid.FIGURES.filter(function (r) { return r.regionId === regionId; });
+  }
+  function row(label, regionId, note) {
+    const list = figs(regionId);
+    const body = list.length ? list.map(figureHtml).join('') : '— No sourced figure in TransformerPath’s lead-time data for this region. No number is estimated.';
+    return '<tr><td data-label="Region">' + esc(label) + '</td><td data-label="Sourced figures">' + body + (note ? '<p class="src">' + esc(note) + '</p>' : '') + '</td></tr>';
+  }
+  return '<div class="tbl"><table class="sc-table"><thead><tr><th>Region</th><th>Sourced figures (with as-of dates)</th></tr></thead><tbody>' +
+    row('United States (US)', 'us') +
+    row('European Union (EU)', 'europe', 'The grid’s sourced region is “Europe”; the one Europe figure (CWIEME Berlin) is not split by EU member state.') +
+    row('GCC (Gulf)', null, 'No GCC-specific lead-time figure exists in the repo’s lead-time data. The grid’s Middle East region is likewise unsourced for every class.') +
+    row('India', null, 'No India-specific lead-time figure exists in the repo’s lead-time data. The Asia-Pacific large-power figure in the main table is a regional figure and is not presented as an India figure.') +
+    '</tbody></table></div>';
+}
+
 function main() {
   const tally = grid.counts();
   return '<nav class="crumbs"><a href="/manufacturers.html">Manufacturers</a> · <a href="/buy-early/">Buy early</a> · <a href="/spare-capacity/">Mid-tier makers</a> · Lead times</nav>' +
     '<h1>Grid lead-time tracker</h1>' +
+    (function(){ const t = grid.counts(); const af = geoCite.answerFaq({ lead: 'As of ' + geoCite.DATE_LONG + ', the grid lead-time tracker publishes sourced typical lead-time figures in ' + t.sourced + ' of ' + t.cells + ' class-by-region cells; the other ' + t.dashed + ' cells are a dash because no public source in this set states a duration for that class and region, and TransformerPath adds no lead-time number of its own.', pairs: [{ q: 'How many lead-time cells have a sourced figure?', a: 'As of ' + geoCite.DATE_LONG + ', ' + t.sourced + ' of ' + t.cells + ' class-by-region cells carry a figure copied from a linked source with its as-of date. The remaining ' + t.dashed + ' cells are shown as a dash.' }, { q: 'Does TransformerPath estimate lead times?', a: 'No. Every figure on this page is copied from the linked source with that source\'s as-of date; TransformerPath adds no lead-time number of its own.' }] }); return af.lead + af.faq; })() +
     '<p class="lead">Free public summary of typical lead times by transformer class and by region. Each figure is copied from the linked source, with that source\'s as-of date. TransformerPath adds no lead-time number of its own.</p>' +
     '<p>' + tally.sourced + ' of ' + tally.cells + ' cells have a sourced figure. The other ' + tally.dashed + ' are a dash: no public source in this set states a duration for that class and region. Ordering ahead is covered in the <a href="/buy-early/">free buying guide</a>. Makers outside the largest groups are on the <a href="/spare-capacity/">mid-tier list</a>. Row-level records already on file are on the <a href="/factory-capacity/">factory capacity tracker</a>. The <a href="/tools/order-by-date/">order-by-date planner</a> subtracts one of these published figures from a need-on-site date.</p>' +
     '<!--tp-ad-slot-->' +
@@ -95,6 +118,19 @@ function main() {
     '<li>CWIEME Berlin, 17 March 2026, says distribution lead times peaked above 100 weeks in 2023 and have since eased. It does not state the eased figure or a region.</li>' +
     '<li>Medium power has no duration in these sources. Middle East, Africa, Latin America, and Oceania have no duration for any of the three classes in these sources.</li>' +
     '</ul>' +
+    geoCite.citeThis({ title: 'Grid transformer lead-time tracker', url: 'https://transformerpath.com/lead-times/', fact: 'Typical lead times by transformer class and region, each figure copied from its linked source with its as-of date; cells without a sourced figure are shown as a dash.' }) + geoCite.datasetScript('https://transformerpath.com/lead-times/', { name: 'TransformerPath grid lead-time tracker', description: 'Sourced typical transformer lead times by class and region. Each figure is copied from its linked source with its as-of date; unsourced cells are a dash.', dateModified: geoCite.DATE_ISO, spatialCoverage: 'Worldwide', variableMeasured: ['transformer class', 'region', 'typical lead time', 'source as-of date'], license: 'https://transformerpath.com/terms.html', isAccessibleForFree: true }) +
+    /* Workstream B merge (2026-12-25): the standalone guide
+     * /guides/transformer-lead-times/ competed for the same query with its
+     * own class table. It now 301s here; this page is the single canonical
+     * lead-times page. The region-split view below is generated from the
+     * same grid cells — regions with no sourced figure in the repo
+     * (GCC, India) are shown as no-data rows, never filled in. */
+    '<h2>Lead times by region: US, EU, GCC and India</h2>' +
+    '<p>The four regions buyers ask about most, taken from the same sourced cells as the table above. “EU” is the grid’s Europe region. The Asia-Pacific large-power figure is not an India figure and is not shown as one.</p>' +
+    regionSplitHtml() +
+    '<h2>How long does a transformer take to deliver?</h2>' +
+    '<p>Plan on years, not months, for a large unit. In the sourced figures on this page, United States large power and generator step-up units run from about 143 weeks (Wood Mackenzie, 15 October 2025) to 150 weeks, with 36 months commonly quoted for units of 100 MVA or greater (U.S. Department of Energy, July 2024); the 128-week power-transformer average Wood Mackenzie reported for the quarter it calls Q2 is listed under “Figures not placed in a cell” because the article does not split it by class. Distribution units in the United States ran 12 to 30 months in 2023 (U.S. DOE). These are dated source statements, not live quotes: get a dated, written lead time against your frozen specification, and work backwards from the need-on-site date with the <a href="/tools/order-by-date/">order-by-date planner</a>.</p>' +
+    '<p style="color:var(--muted);font-size:.9rem">This page is TransformerPath’s single lead-times page: the former guide at /guides/transformer-lead-times/ redirects here so its class table and this tracker no longer compete for the same query.</p>' +
     '<h2>Paid detail</h2>' +
     '<div class="lt-pay">' +
     '<p>The table above is the whole free summary. A dash stays a dash: this page does not keep a second figure behind a checkout. A manufacturer confirms its own profile with the existing Get Verified checkout: a $499 one-time payment that covers 12 months, with no auto-renewal. Identity and contact details checked. Not a product certification. That is the Verified Manufacturer link already used on the <a href="/spare-capacity/">mid-tier list</a>.</p>' +

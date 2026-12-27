@@ -12,6 +12,7 @@ const {
   slugify, groupTenders, directoryGroupsFor, makerRows
 } = require('./lib/tender-countries');
 const partner = require('./lib/tender-partner');
+const geoCite = require('./lib/geo-cite');
 const { productOf } = require('./lib/tender-products');
 const { isOfficialProcurementUrl } = require('./lib/tender-sources');
 
@@ -211,12 +212,13 @@ slugs.forEach(function (slug) {
     : '';
   const body = '<nav style="font-size:.8rem;color:var(--muted);margin-bottom:12px"><a href="/tenders.html" style="color:var(--accent)">Tenders</a> · <a href="/tenders/countries.html" style="color:var(--accent)">Countries</a> · ' + esc(group.name) + '</nav>' +
     '<h1>' + esc(group.name) + ' transformer tenders</h1>' +
+    geoCite.answerFaq({ lead: 'As of ' + geoCite.DATE_LONG + ', TransformerPath files ' + group.tenders.length + ' transformer tenders under ' + group.name + ', of which ' + awardCount + ' have a sourced award record; each tender links to its official procurement source and manufacturers listed are directory matches for the country, not predictions of who will win any tender.', pairs: [{ q: 'How many transformer tenders are there in ' + group.name + '?', a: 'As of ' + geoCite.DATE_LONG + ', TransformerPath files ' + group.tenders.length + ' tenders under ' + group.name + ', with ' + awardCount + ' linked to a sourced award record. The full list is published on this page.' }, { q: 'Where can I find open transformer tenders in ' + group.name + '?', a: 'The tenders filed under ' + group.name + ' are listed on this page, each linking to its tender page and official procurement source. Check the official notice for the current deadline and qualification rules.' }] }).lead +
     '<p class="lead">' + group.tenders.length + ' tenders are filed under ' + esc(group.name) + '. Each title links to the tender page. Where a sourced award record exists, the awardee links to that award. Manufacturers below are directory matches, not predictions of who will win.</p>' +
     indiaHelp + partner.ctaHtml() +
     '<p class="t-meta">' + esc(modeRegion(group.tenders)) + ' · ' + awardCount + ' with a sourced award · <a href="/factory-capacity/" style="color:var(--accent)">Lead times and factory capacity</a></p>' +
     '<h2>Tenders (' + group.tenders.length + ')</h2>' +
     tenderRows(group.tenders) +
-    directoryHtml(group);
+    directoryHtml(group) + geoCite.answerFaq({ pairs: [{ q: 'How many transformer tenders are there in ' + group.name + '?', a: 'As of ' + geoCite.DATE_LONG + ', TransformerPath files ' + group.tenders.length + ' tenders under ' + group.name + ', with ' + awardCount + ' linked to a sourced award record. The full list is published on this page.' }, { q: 'Where can I find open transformer tenders in ' + group.name + '?', a: 'The tenders filed under ' + group.name + ' are listed on this page, each linking to its tender page and official procurement source. Check the official notice for the current deadline and qualification rules.' }] }).faq;
   const html = shell({
     title: group.name + ' transformer tenders',
     description: description,

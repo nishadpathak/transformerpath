@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const csv = require('./lib/csv-exports');
 const pay = require('./lib/csv-pay');
+const geoCite = require('./lib/geo-cite');
 
 const TERMS_SENTENCE = 'You may view and link to the Site, but may not copy, scrape or republish substantial content without written permission.';
 const DIRECTORY_LICENCE = 'https://transformerpath.com/terms.html';
@@ -150,6 +151,9 @@ function render(model) {
     '<link rel="manifest" href="/manifest.webmanifest">\n' +
     '<meta name="theme-color" content="#0d1b2e">\n' +
     productSchema(model) +
+    geoCite.datasetScript('https://transformerpath.com/data.html', { name: 'TransformerPath directory CSV', description: 'CSV snapshot of the TransformerPath company directory: manufacturers plus component suppliers, laboratories, services and logistics, with evidence and verification fields per row.', dateModified: geoCite.DATE_ISO, spatialCoverage: 'Worldwide', variableMeasured: ['company name', 'country', 'category', 'evidence status', 'last verified'], license: DIRECTORY_LICENCE, distributionUrl: 'https://transformerpath.com/data.html#csv_directory', encodingFormat: 'text/csv' }) +
+    geoCite.datasetScript('https://transformerpath.com/data.html', { name: 'TransformerPath tenders CSV', description: 'CSV snapshot of the TransformerPath transformer tender register: buyer, country, voltage, deadline, transformer scope status, source and last-verified date per row.', dateModified: geoCite.DATE_ISO, spatialCoverage: 'Worldwide', variableMeasured: ['buyer', 'country', 'voltage class', 'deadline', 'transformer scope', 'source', 'last verified'], license: DIRECTORY_LICENCE, distributionUrl: 'https://transformerpath.com/data.html#csv_tenders', encodingFormat: 'text/csv' }) +
+    geoCite.datasetScript('https://transformerpath.com/data.html', { name: 'TransformerPath awards CSV', description: 'CSV snapshot of the TransformerPath transformer contract awards register: awardee, buyer, country, transformer scope and source per row.', dateModified: geoCite.DATE_ISO, spatialCoverage: 'Worldwide', variableMeasured: ['awardee', 'buyer', 'country', 'transformer scope', 'award status', 'source'], license: DIRECTORY_LICENCE, distributionUrl: 'https://transformerpath.com/data.html#csv_awards', encodingFormat: 'text/csv' }) +
     '<style>\n' +
     '.csv-page{max-width:1100px;margin:0 auto;padding:36px 20px 72px;min-width:0}\n' +
     '.csv-page h1{font-size:2rem;margin:0 0 12px}\n' +
@@ -208,6 +212,7 @@ function render(model) {
     '<main id="main" class="csv-page">\n' +
     '<h1>Directory, tender, and award CSV downloads</h1>\n' +
     '<p>Keeping a regional CRM current? <a href="/industry-services.html#directory-updates">See monthly manufacturer directory updates</a>.</p>\n' +
+    geoCite.citeThis({ title: 'TransformerPath data downloads (directory, tenders and awards CSV)', url: 'https://transformerpath.com/data.html', fact: 'Dated CSV snapshots of the TransformerPath directory, tender register and award register; each file is a snapshot on its build date, not a live feed, and rows carry their own last-verified dates.' }) +
     '<p>Three CSV exports of the registers on this site, plus a bundle of the same three files. Counts and samples below are taken from the directory index, the tender register, and the award register. The sample is the first 10 rows of each export.</p>\n' +
     '<h2>Which file do you need?</h2>\n' +
     '<ul>' +

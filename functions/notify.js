@@ -9,9 +9,17 @@
 //                     (default: "TransformerPath <onboarding@resend.dev>")
 //   NOTIFY_TO       — where notifications go (default: hello@transformerpath.com)
 //
-// If RESEND_API_KEY is not set the function does NOT fail the form: it logs the
-// lead and returns { sent:false, reason:'not_configured' } so the visitor still
-// sees success. To flip on real email, set the key and redeploy.
+// If RESEND_API_KEY is not set the function does NOT fail the form: it logs
+// only the form name and reference (never the submitted body — no PII in
+// function logs) and returns { sent:false, reason:'not_configured' } so the
+// visitor still sees success. To flip on real email, set the key and redeploy.
+//
+// Abuse controls (2026-12-25 API closure): browser-origin check + honeypot.
+// TP's own form pages POST here same-origin, so a browser Origin/Referer on
+// a production host is required when one is present; a filled honeypot field
+// is dropped silently. This is a speed bump against scripted mail-relay
+// abuse, not a wall — the recipient is always the fixed site inbox and the
+// body is never logged.
 //
 // Recipients are only NOTIFY_TO (the site inbox). The form's email is a field
 // in the body, never a recipient. An RFQ email is sent only when Netlify's
@@ -57,6 +65,25 @@ function productionDestination(mail, event) {
 
 function previewRfq(data, mail, event) {
   return formName(data) === 'rfq' && !productionDestination(mail, event);
+}
+
+// Browser origin of the request, from Origin (preferred) or Referer.
+// Returns '' when the caller sent neither (e.g. a direct function test).
+function requestOriginHost(event) {
+  const headers = (event && event.headers) || {};
+  const raw = headers.origin || headers.Origin || headers.referer || headers.Referer || '';
+  if (!raw) return '';
+  try { return new URL(String(raw)).hostname.toLowerCase(); } catch (e) { return 'invalid'; }
+}
+
+// True when the request carries a browser origin from a non-production
+// host. Headerless requests are allowed through (direct function tests and
+// server-side callers send no Origin); browser abuse from other sites is
+// blocked because browsers always send Origin on a cross-origin POST.
+function foreignBrowserOrigin(event) {
+  const host = requestOriginHost(event);
+  if (!host) return false;
+  return !PRODUCTION_HOSTS[host];
 }
 
 function fmtVal(field, v, labelOverride) {
@@ -106,6 +133,19 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: JSON.stringify({ error: 'Invalid JSON' }) };
   }
 
+  if (String(data['bot-field'] || data.bot_field || '').trim()) {
+    // Honeypot filled: a bot. Answer like a success, send nothing, log no body.
+    return { statusCode: 200, body: JSON.stringify({ sent: false, reason: 'not_accepted' }) };
+  }
+
+  if (foreignBrowserOrigin(event)) {
+    console.log('Form notification withheld: foreign browser origin. form=' + formName(data) + ' reference=' + (data.reference || ''));
+    return {
+      statusCode: 200,
+      body: JSON.stringify({ sent: false, reason: 'origin_withheld', notification_prepared: true, to: 'site-inbox' })
+    };
+  }
+
   if (previewRfq(data, mail, event)) {
     console.log('RFQ notification withheld on ' + (mail.context || 'unset') + ' host=' + (requestHost(event) || 'none') + ' (no email sent). reference=' + (data.reference || ''));
     return {
@@ -115,7 +155,8 @@ exports.handler = async (event) => {
   }
 
   if (!mail.key) {
-    console.log('Notifying form lead (RESEND_API_KEY not set — email not sent):', event.body || '(no body)');
+    // Never log the submitted body: it carries names, emails and RFQ details.
+    console.log('Notifying form lead (RESEND_API_KEY not set — email not sent). form=' + formName(data) + ' reference=' + (data.reference || ''));
     return { statusCode: 200, body: JSON.stringify({ sent: false, reason: 'not_configured' }) };
   }
 

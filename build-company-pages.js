@@ -800,7 +800,8 @@ Object.keys(require('./lib/company-aliases').ALIASES).forEach(function (k) {
   ['hainan-jinpan-jinpan-group-guilin-yangzhou', 'jinpan-smart-grid-jst'],
   ['transfomax-trafomaks', 'transfomax-transformator'],
   ['tesar-rands-group', 'tesar-s-r-l'],
-  ['itam-industria-de-transformadores-amazonas-ltda', 'itam-industria-de-transformadores-amazonas']
+  ['itam-industria-de-transformadores-amazonas-ltda', 'itam-industria-de-transformadores-amazonas'],
+  ['sneda-transformers-technologies-gh-ltd', 'sneda-transformers-technologies-gh-limited']
 ].forEach(function (pair) { aliasRedirectSlugs[pair[0]] = pair[1]; });
 
 Object.keys(aliasRedirectSlugs).forEach(function (src) {

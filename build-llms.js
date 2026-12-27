@@ -127,6 +127,30 @@ function directoryCountries() {
   }).filter(Boolean);
 }
 
+function directoryRegions() {
+  const dir = path.join(ROOT, 'directory', 'region');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(function (name) {
+    return fs.existsSync(path.join(dir, name, 'index.html'));
+  }).sort().map(function (name) {
+    return page('directory/region/' + name + '/index.html');
+  }).filter(Boolean);
+}
+
+/* Hub families that live as <slug>/index.html directories (markets,
+ * world grids, charity profiles, tools). Enumerated from disk like the
+ * directory countries so llms-full.txt cannot silently lose a family
+ * when a new hub is added. */
+function dirPages(relDir) {
+  const dir = path.join(ROOT, relDir);
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(function (name) {
+    return fs.existsSync(path.join(dir, name, 'index.html'));
+  }).sort().map(function (name) {
+    return page(relDir + '/' + name + '/index.html');
+  }).filter(Boolean);
+}
+
 function guides() {
   const dir = path.join(ROOT, 'guides');
   const out = [];
@@ -298,10 +322,37 @@ function main() {
   full.push(section('Directory by country', directoryCountries().map(function (p) {
     return fullBullet(p, p.title);
   })));
+  full.push(section('Directory by region', directoryRegions().map(function (p) {
+    return fullBullet(p, p.title);
+  })));
   full.push(section('Manufacturers by country', countries.map(function (p) {
     return fullBullet(p, p.title);
   })));
-  full.push(section('Tenders', [fullBullet(tenders), fullBullet(tenderCountries)].filter(Boolean)));
+  full.push(section('Directory verticals', [
+    fullBullet(page('suppliers.html'), 'Suppliers, distributors and services'),
+    fullBullet(page('components.html'), 'Components and materials'),
+    fullBullet(page('accessories.html'), 'Accessories'),
+    fullBullet(page('parts/index.html'), 'Transformer parts suppliers'),
+    fullBullet(page('laboratories.html'), 'Testing laboratories'),
+    fullBullet(page('services.html'), 'Service and repair'),
+    fullBullet(page('epc.html'), 'EPC and substation builders'),
+    fullBullet(page('machinery.html'), 'Machinery'),
+    fullBullet(page('logistics.html'), 'Logistics'),
+    fullBullet(page('utilities.html'), 'Utilities and buyers'),
+    fullBullet(page('directory/supplier-search/index.html'), 'Supplier search'),
+    fullBullet(page('directory/documented-deliveries/index.html'), 'Documented deliveries')
+  ].filter(Boolean)));
+  full.push(section('Markets', [fullBullet(page('markets.html'), 'Markets')].concat(dirPages('markets').map(function (p) {
+    return fullBullet(p, p.title);
+  })).filter(Boolean)));
+  full.push(section('World grids', [fullBullet(page('grids.html'), 'World grids')].concat(dirPages('grids').map(function (p) {
+    return fullBullet(p, p.title);
+  })).filter(Boolean)));
+  full.push(section('Projects and awards', [
+    fullBullet(page('projects.html'), 'Projects'),
+    fullBullet(page('awards.html'), 'Awards')
+  ].filter(Boolean)));
+  full.push(section('Tenders', [fullBullet(tenders), fullBullet(tenderCountries), fullBullet(page('rfq.html'), 'RFQ board')].filter(Boolean)));
   full.push(section('Lead times and factory capacity', [fullBullet(lead), fullBullet(capacity)].filter(Boolean)));
   full.push(section('Events', [fullBullet(events), fullBullet(speakers, 'Event speakers')].filter(Boolean)));
   full.push(section('Intel', intelLines()));
@@ -309,8 +360,20 @@ function main() {
   full.push(section('Knowledge: transformer questions answered', [fullBullet(page('knowledge.html'), 'Knowledge library')].concat(knowledgeArticles().map(function (p) {
     return fullBullet(p, p.title);
   })).filter(Boolean)));
-  full.push(section('Learn', [fullBullet(learn), fullBullet(page('learn/videos/why-protection-relays-operate-unnecessarily/index.html'))].filter(Boolean)));
+  full.push(section('Learn', [
+    fullBullet(learn),
+    fullBullet(page('book/index.html'), 'Design Curriculum book'),
+    fullBullet(page('students.html'), 'Students'),
+    fullBullet(page('learn/videos/why-protection-relays-operate-unnecessarily/index.html'))
+  ].filter(Boolean)));
   full.push(section('Calculators', [fullBullet(calc, 'Design calculator')].filter(Boolean)));
+  full.push(section('Tools', dirPages('tools').map(function (p) { return fullBullet(p, p.title); })));
+  full.push(section('Energy Access & Education Programme', [
+    fullBullet(page('charities.html'), 'Charities and NGOs directory'),
+    fullBullet(page('energy-access.html'), 'Energy Access & Education Programme')
+  ].concat(dirPages('charities').map(function (p) {
+    return fullBullet(p, p.title);
+  })).filter(Boolean)));
   const text = full.filter(function (block) { return block && String(block).trim(); }).join('\n').replace(/\n{3,}/g, '\n\n');
   fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), text.endsWith('\n') ? text : text + '\n');
   console.log('llms.txt citeable links ' + (tenderLines.length + leadLines.length + countryLines.length) + ', llms-full.txt ' + (text.match(/^- \[/gm) || []).length + ' pages');
