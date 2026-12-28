@@ -132,7 +132,7 @@ const projectSummary = PROJECTS.map(function (p) {
     epc: p.epc || '',
     manufacturer: p.manufacturer || '',
     expected: p.expected || '',
-    url: 'https://transformerpath.com/projects/' + slugify(p.project) + '/',
+    url: 'https://transformerpath.com/projects/' + (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.project_slug || '') ? p.project_slug : slugify(p.project)) + '/',
     source_url: (p.sources && p.sources[0]) || '',
     src_label: p.src_label || 'public announcement',
   };
