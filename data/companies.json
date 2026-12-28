@@ -1,7 +1,7 @@
 {
   "$schema": "https://transformerpath.com/companies.schema.json",
-  "generated_at": "2026-12-26T14:54:31.884Z",
-  "count": 2153,
+  "generated_at": "2026-12-27T23:24:25.056Z",
+  "count": 2155,
   "companies": [
     {
       "id": "cmp:shizuki-electric",
@@ -13874,7 +13874,7 @@
         "TR_DRY_CAST"
       ],
       "commercial_status": "LISTED",
-      "completeness_score": 50,
+      "completeness_score": 60,
       "provenance": {
         "type": "PUBLIC_SOURCE",
         "last_verified": "—"
@@ -22721,6 +22721,40 @@
       },
       "sources": {
         "website": "http://hanaka.com.vn/",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:hangzhou-qianjiang-electric-group-co-ltd",
+      "name": "Hangzhou Qianjiang Electric Group Co., Ltd.",
+      "slug": "hangzhou-qianjiang-electric-group-co-ltd",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "headquarters": {
+        "country": "China",
+        "city": "",
+        "address": ""
+      },
+      "website": "https://www.qre.com.cn/",
+      "facility_ids": [
+        "fac:hangzhou-qianjiang-electric-group-co-ltd:hangzhou"
+      ],
+      "factory_count": 1,
+      "capabilities": [
+        "TR_DISTRIBUTION",
+        "TR_DRY_CAST",
+        "TR_POWER"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "—"
+      },
+      "sources": {
+        "website": "https://www.qre.com.cn/",
         "capability_source": "",
         "capability_note": ""
       }
@@ -66056,6 +66090,40 @@
       },
       "sources": {
         "website": "https://zlttdmy.com/",
+        "capability_source": "",
+        "capability_note": ""
+      }
+    },
+    {
+      "id": "cmp:zhejiang-baiyun-zhebian-electrical-equipment-co-ltd",
+      "name": "Zhejiang Baiyun Zhebian Electrical Equipment Co., Ltd.",
+      "slug": "zhejiang-baiyun-zhebian-electrical-equipment-co-ltd",
+      "roles": [
+        "Transformer Manufacturer"
+      ],
+      "headquarters": {
+        "country": "China",
+        "city": "",
+        "address": ""
+      },
+      "website": "http://byzjbyq.com/",
+      "facility_ids": [
+        "fac:zhejiang-baiyun-zhebian-electrical-equipment-co-ltd:zhejiang"
+      ],
+      "factory_count": 1,
+      "capabilities": [
+        "TR_DRY_CAST",
+        "TR_POWER",
+        "TX"
+      ],
+      "commercial_status": "LISTED",
+      "completeness_score": 50,
+      "provenance": {
+        "type": "PUBLIC_SOURCE",
+        "last_verified": "—"
+      },
+      "sources": {
+        "website": "http://byzjbyq.com/",
         "capability_source": "",
         "capability_note": ""
       }
