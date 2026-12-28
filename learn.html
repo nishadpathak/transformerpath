@@ -235,6 +235,10 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
 (function () {
   var link = document.querySelector('.yearend-2026 a');
   if (!link) return;
+  /* The $149 Christmas checkout closes at 2026-12-31T20:00:00Z; drop the offer wording then. */
+  if (Date.now() > Date.parse('2026-12-31T20:00:00Z') && link.previousSibling && link.previousSibling.nodeType === 3) {
+    link.previousSibling.nodeValue = 'Start 2027 ahead: 12 months of TransformerPath Learning from $199. One payment, no auto-renew. ';
+  }
   link.addEventListener('click', function (event) {
     var id = (link.getAttribute('href') || '').split('#')[1];
     var target = id && document.getElementById(id);
