@@ -26,6 +26,10 @@ const { providerLeadPricingEnabled } = require('./lib/feature-flags');
 const { leadOfferMarkup } = require('./lib/urgent-request');
 
 const DASH = '\u2014';
+/* No global "checked" date (FIX-ALL 2026-12-26): a stamp prints only from
+ * the row's own verification_date. CHECKED below is retained solely as the
+ * sitemap/page-dates bookkeeping value this builder already published;
+ * see the ledger note in the FIX-ALL Stream A report. */
 const CHECKED = '2026-10-31';
 const GENERIC_EMAIL = /^(info|sales|enquiry|enquiries|contact|hello|support|service|office|admin)@[a-z0-9.-]+\.[a-z]{2,}$/i;
 const DATA = JSON.parse(fs.readFileSync('data/rental-emergency-providers.json', 'utf8'));
@@ -210,7 +214,7 @@ function profilePage(row) {
     '</dl>' +
     '<p class="rent-links">' + linksHtml(pub) + '</p>' +
     urgentProfileLink(slug) +
-    '<p style="color:var(--muted);font-size:.88rem">Checked ' + esc(CHECKED) + ' · <a href="' + esc(row.verification_source || row.website) + '" target="_blank" rel="noopener">Source page</a></p>' +
+    '<p style="color:var(--muted);font-size:.88rem">' + (row.verification_date ? 'Checked ' + esc(row.verification_date) + ' · ' : '') + '<a href="' + esc(row.verification_source || row.website) + '" target="_blank" rel="noopener">Source page</a></p>' +
     '</main>\n' + FOOT + '\n' +
     '<script src="/lib/provenance-badge.js"></script>\n' +
     '<script src="/tp-nav.js?v=7" defer></script>\n' +

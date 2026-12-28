@@ -20,6 +20,32 @@ const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|dat
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function cutTitleWord(s, max) {
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const sp = s.lastIndexOf(' ', max);
+  return (sp > 0 ? s.slice(0, sp) : s.slice(0, max)).replace(/[\s,;:—–(-]+$/g, '').trim();
+}
+/* Length as written into the HTML file: esc() expands & < > so a title
+ * that measures 60 in JS can measure 64 in the file. The census counts
+ * file text, so every title budget below is an escaped-length budget. */
+function escTitleLen(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').length;
+}
+/* Title budget is 60 chars (census V4 counts >60 as a defect): drop template
+ * boilerplate first; cut the entity name only at a word edge, only when the
+ * bare name plus brand still exceeds the budget. Full name stays in H1. */
+function fitAccessoryTitle(name) {
+  const brand = ' | TransformerPath';
+  const full = String(name || '') + ' — Transformer Accessories Supplier' + brand;
+  if (escTitleLen(full) <= 60) return full;
+  const shorter = String(name || '') + ' — Accessories Supplier' + brand;
+  if (escTitleLen(shorter) <= 60) return shorter;
+  const branded = String(name || '') + brand;
+  if (escTitleLen(branded) <= 60) return branded;
+  return cutTitleWord(name, 60 - brand.length) + brand;
+}
+
 const { directoryBadge, scrubLegacyLabels } = require('./lib/provenance-badge');
 const listingRichness = require('./lib/listing-richness');
 const metaDesc = require('./lib/meta-description');
@@ -97,7 +123,7 @@ function page(s) {
   const loc = [s.city, s.state, s.country].filter(Boolean).join(', ');
   const evidenceUrl = listingRichness.accessoryEvidenceUrl(s);
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
-    '<title>' + esc(s.name) + ' — Transformer Accessories Supplier | TransformerPath</title>' +
+    '<title>' + esc(fitAccessoryTitle(s.name)) + '</title>' +
     '<meta name="description" content="' + esc(metaDesc.metaDescription(s.description, metaDesc.profileFallback({ name: s.name, category: ((s.categories || []).slice(0, 2).join(', ') || 'transformer accessories') + ' supplier listing', city: s.city, country: s.country }))) + '">' +
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="TransformerPath">' +

@@ -5312,15 +5312,27 @@
     "research_status": null,
     "stats": {
       "exhibitors": null,
-      "visitors": null,
+      "visitors": {
+        "value": "300",
+        "as_of_edition": "2027",
+        "source_url": "https://step-latam.com/en/"
+      },
       "countries": null,
       "area_sqm": null,
-      "speakers": null
+      "speakers": {
+        "value": "25",
+        "as_of_edition": "2027",
+        "source_url": "https://step-latam.com/en/"
+      }
     },
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://step-latam.com/en/?utm_source=transformerpath",
+      "cost_note": "USD 600. VAT exempt event under current regulations. Corporate volume discounts available. Registration remains open, and all existing registrations remain valid.",
+      "free_for_qualified": false
+    },
     "markets": [
       "colombia"
     ],
@@ -5389,7 +5401,11 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://www.worldutilitiescongress.com/conferences/delegate-registration/?utm_source=transformerpath",
+      "cost_note": "Delegate registration page: register up to 5 delegates online (group bookings via delegate@worldutilitiescongress.com); All Access, Technical Conference and Strategic Conference delegate passes offered; specific rates not in page text retrieved",
+      "free_for_qualified": null
+    },
     "markets": null,
     "intel_links": null,
     "lifecycle_status": "CONFIRMED_UPCOMING",
@@ -5425,10 +5441,22 @@
     "description": "CIRED 2027, 14-17 June 2027 in Stockholm, Sweden. Registration opens 19 February 2027. The venue is not stated.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
+      "exhibitors": {
+        "value": "over 140 companies",
+        "as_of_edition": "2027",
+        "source_url": "https://2027.cired.net/"
+      },
+      "visitors": {
+        "value": "3000",
+        "as_of_edition": "2027",
+        "source_url": "https://2027.cired.net/"
+      },
       "area_sqm": null,
-      "countries": null,
+      "countries": {
+        "value": "62",
+        "as_of_edition": "2027",
+        "source_url": "https://2027.cired.net/"
+      },
       "speakers": null
     },
     "key_exhibitors": null,
@@ -5568,7 +5596,11 @@
     "description": "Official ENERGETAB page: the 40th edition is 14-16 September 2027 in Bielsko-Biała.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
+      "exhibitors": {
+        "value": "Ponad 500 (over 500)",
+        "as_of_edition": "2026",
+        "source_url": "https://energetab.pl/"
+      },
       "visitors": null,
       "area_sqm": null,
       "countries": null,
@@ -8439,8 +8471,16 @@
     "description": "Technical conference and exhibition on transformer maintenance, diagnostics and service life, under the scientific direction of Leibniz University Hannover’s Schering Institute.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
+      "exhibitors": {
+        "value": "30",
+        "as_of_edition": "2026",
+        "source_url": "https://tlm-konferenz.de/"
+      },
+      "visitors": {
+        "value": "250+",
+        "as_of_edition": "2026",
+        "source_url": "https://tlm-konferenz.de/"
+      },
       "countries": null,
       "area_sqm": null,
       "speakers": null
@@ -8448,7 +8488,11 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://tlm-konferenz.de/?utm_source=transformerpath",
+      "cost_note": "Tickets: 990 EUR; registration open ('Anmeldung offen', 'Jetzt anmelden' / 'Jetzt für die TLM anmelden') on the official site, confirmation by email",
+      "free_for_qualified": false
+    },
     "markets": [
       "germany"
     ],
@@ -9299,7 +9343,7 @@
     "organiser": null,
     "official_url": "https://en.www.low-cf.jp/east/en/outline.html",
     "source_url": "https://en.www.low-cf.jp/east/en/outline.html",
-    "source_checked_at": "2026-12-27",
+    "source_checked_at": "2026-12-28",
     "closes_at": "2026-12-18T17:00:00+09:00",
     "relevance_tier": "CORE",
     "relevance_reason": null,
@@ -9348,7 +9392,7 @@
     "official_url": "https://www.worldfutureenergysummit.com/",
     "languagepath_visit_url": "https://languagepath.org/events/visiting/world-future-energy-summit-2027/",
     "source_url": "https://www.worldfutureenergysummit.com/",
-    "source_checked_at": "2026-12-27",
+    "source_checked_at": "2026-12-28",
     "relevance_tier": "HIGH",
     "relevance_reason": null,
     "description": "Flagship MENA energy summit covering grid, storage, smart utilities and T&D infrastructure.",
@@ -9395,10 +9439,10 @@
     "city": "San Antonio",
     "country": "USA",
     "region": "Americas",
-    "organiser": null,
+    "organiser": "IEEE Power & Energy Society (IEEE PES)",
     "official_url": "https://pestechnical.org/",
     "source_url": "https://ieee-pes.org/trending-tech/data-center-integration-in-transmission-distribution-systems/",
-    "source_checked_at": "2026-12-27",
+    "source_checked_at": "2026-12-28",
     "relevance_tier": "CORE",
     "relevance_reason": null,
     "description": "Joint meeting of IEEE PES Transformers, Substations, Switchgear and Insulated Conductors Committees.",
@@ -9412,8 +9456,37 @@
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
-    "registration": null,
+    "deadlines": [
+      {
+        "kind": "other",
+        "date": "2026-11-25",
+        "note": "All meeting request forms must be submitted by Wednesday, November 25, 2026",
+        "source_url": "https://pestechnical.org/"
+      },
+      {
+        "kind": "other",
+        "date": "2026-12-16",
+        "note": "Schedule changes must be submitted by Wednesday, December 16, 2026",
+        "source_url": "https://pestechnical.org/"
+      },
+      {
+        "kind": "other",
+        "date": "2026-12-28",
+        "note": "Cancellation/substitution requests in writing by December 28, 2026; US$50 administrative fee deducted from refunds",
+        "source_url": "https://pestechnical.org/"
+      },
+      {
+        "kind": "other",
+        "date": "2026-12-30",
+        "note": "Deadline to book reservations in the 2027 JTCM hotel room block is Wednesday, December 30 at 5:00 pm Central Time (year as published in context of the January 2027 meeting)",
+        "source_url": "https://pestechnical.org/"
+      }
+    ],
+    "registration": {
+      "url": "https://pestechnical.org/?utm_source=transformerpath",
+      "cost_note": "Registration is now open (linked from the official meeting site to Cvent); no fee published on the official homepage text retrieved",
+      "free_for_qualified": false
+    },
     "markets": [
       "usa"
     ],
@@ -9430,7 +9503,9 @@
     "d": "Joint meeting of IEEE PES Transformers, Substations, Switchgear and Insulated Conductors Committees.",
     "speakers": [],
     "speakers_checked_at": "2026-12-23",
-    "speakers_note": "Rechecked 23 Dec 2026: committee and working-group standards meeting; the organiser publishes no speaker programme for this edition."
+    "speakers_note": "Rechecked 23 Dec 2026: committee and working-group standards meeting; the organiser publishes no speaker programme for this edition.",
+    "organiser_source_url": "https://pestechnical.org/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "powergen-international-2027",
@@ -9815,9 +9890,25 @@
         "kind": "Registration closes",
         "date": "2027-02-05",
         "source_url": "https://events.omicronenergy.com/website/20283/"
+      },
+      {
+        "kind": "early_bird",
+        "date": "2027-01-29",
+        "note": "Register before January 29, 2027, and save 20%; Early Bird Pricing ends January 29, 2027",
+        "source_url": "https://events.omicronenergy.com/website/20283/"
+      },
+      {
+        "kind": "registration_close",
+        "date": "2027-02-05",
+        "note": "Registration closes on February 5, 2027",
+        "source_url": "https://events.omicronenergy.com/website/20283/"
       }
     ],
-    "registration": null,
+    "registration": {
+      "url": "https://events.omicronenergy.com/website/20283/?utm_source=transformerpath",
+      "cost_note": "$500 — Early Bird Special; $625 — Regular Pricing. Early Bird Pricing ends on January 29, 2027, and registration closes on February 5, 2027.",
+      "free_for_qualified": false
+    },
     "markets": [
       "usa"
     ],
@@ -10061,9 +10152,21 @@
     "description": "ELECRAMA 2027, organised by IEEMA, 20-24 February 2027 at India Expo Mart, Greater Noida, India. Visitor registration is live.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
-      "area_sqm": null,
+      "exhibitors": {
+        "value": "1,000+",
+        "as_of_edition": "2027",
+        "source_url": "https://elecrama.com/"
+      },
+      "visitors": {
+        "value": "500,000+",
+        "as_of_edition": "2027",
+        "source_url": "https://elecrama.com/"
+      },
+      "area_sqm": {
+        "value": "110,000",
+        "as_of_edition": "2027",
+        "source_url": "https://elecrama.com/"
+      },
       "countries": null,
       "speakers": null
     },
@@ -10123,7 +10226,11 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://www.doble.com/event/2027-international-conference-of-doble-clients/?utm_source=transformerpath",
+      "cost_note": "Event page lists Tickets: 0 USD. Doble Service Agreement page states companies with a Doble Service Agreement are eligible to attend the International Conference of Doble Clients at no additional cost.",
+      "free_for_qualified": true
+    },
     "markets": [
       "usa"
     ],
@@ -10349,7 +10456,7 @@
     "city": "Moscow",
     "country": "Russia",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "MVK LLC (MVK International Exhibition Company)",
     "official_url": "https://www.cabex.ru/",
     "source_url": "https://www.cabex.ru/",
     "source_checked_at": "2026-12-06",
@@ -10358,16 +10465,65 @@
     "description": "Russia's key cable & wire industry exhibition — 200+ exhibitors incl. winding wire and conductor for transformer makers.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
+      "exhibitors": {
+        "value": "200+",
+        "as_of_edition": "2026",
+        "source_url": "https://www.cabex.ru/"
+      },
       "visitors": null,
       "area_sqm": null,
       "countries": null,
       "speakers": null
     },
-    "key_exhibitors": null,
+    "key_exhibitors": [
+      {
+        "name": "Spetskabel",
+        "entity_slug": null,
+        "source_url": "https://www.cabex.ru/en-GB/press/news/19332.aspx"
+      },
+      {
+        "name": "Lyudinovokabel",
+        "entity_slug": null,
+        "source_url": "https://www.cabex.ru/en-GB/press/news/19332.aspx"
+      },
+      {
+        "name": "OKB KP",
+        "entity_slug": null,
+        "source_url": "https://www.cabex.ru/en-GB/press/news/19332.aspx"
+      },
+      {
+        "name": "Uncomtech",
+        "entity_slug": null,
+        "source_url": "https://www.cabex.ru/en-GB/press/news/19332.aspx"
+      },
+      {
+        "name": "Chuvashkabel",
+        "entity_slug": null,
+        "source_url": "https://www.cabex.ru/en-GB/press/news/19332.aspx"
+      },
+      {
+        "name": "Akron Holding",
+        "entity_slug": null,
+        "source_url": "https://www.cabex.ru/en-GB/press/news/19332.aspx"
+      },
+      {
+        "name": "Uralelectromed",
+        "entity_slug": null,
+        "source_url": "https://www.cabex.ru/en-GB/press/news/19332.aspx"
+      },
+      {
+        "name": "Xinming",
+        "entity_slug": null,
+        "source_url": "https://www.cabex.ru/en-GB/press/news/19332.aspx"
+      }
+    ],
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://www.cabex.ru/?utm_source=transformerpath",
+      "cost_note": "RUB 600 — e-ticket purchased online; RUB 1,000 — ticket purchased at the exhibition venue; Free admission when registering online with promo code news27 (as published for Cabex-2027)",
+      "free_for_qualified": false
+    },
     "markets": null,
     "intel_links": null,
     "lifecycle_status": "CONFIRMED_UPCOMING",
@@ -10382,7 +10538,9 @@
     "d": "Russia's key cable & wire industry exhibition — 200+ exhibitors incl. winding wire and conductor for transformer makers.",
     "speakers": [],
     "speakers_checked_at": "2026-12-23",
-    "speakers_note": "Organiser states the Cabex 2027 business programme is currently being developed and the speaker list will be published closer to the exhibition, checked 23 Dec 2026."
+    "speakers_note": "Organiser states the Cabex 2027 business programme is currently being developed and the speaker list will be published closer to the exhibition, checked 23 Dec 2026.",
+    "organiser_source_url": "https://www.cabex.ru/en-GB/visitors/terms.aspx",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "t-and-d-africa-conference-and-expo-2027",
@@ -10397,7 +10555,7 @@
     "city": "Cape Town",
     "country": "South Africa",
     "region": "Africa",
-    "organiser": null,
+    "organiser": "Africa Energy Indaba (Pty) Ltd",
     "official_url": "https://africaenergyindaba.com/events/td-africa/",
     "source_url": "https://africaenergyindaba.com/events/td-africa/",
     "source_checked_at": "2026-12-06",
@@ -10415,7 +10573,11 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://africaenergyindaba.com/register-td-africa-conference/?utm_source=transformerpath",
+      "cost_note": "Paid delegate registration for the T&D Africa Conference, 4 March 2027, CTICC; participation fee includes session presentations, networking and post-conference proceedings. Fee amount not published in the official page text retrieved.",
+      "free_for_qualified": false
+    },
     "markets": [
       "south-africa"
     ],
@@ -10432,7 +10594,9 @@
     "d": "Dedicated African transmission & distribution conference & expo — grid, substations and transformer assets (with Africa Energy Indaba).",
     "speakers": [],
     "speakers_checked_at": "2026-12-23",
-    "speakers_note": "Organiser page for this edition names no speakers; its programme section links only to the prior edition's programme, checked 23 Dec 2026."
+    "speakers_note": "Organiser page for this edition names no speakers; its programme section links only to the prior edition's programme, checked 23 Dec 2026.",
+    "organiser_source_url": "https://africaenergyindaba.com/register-td-africa-conference/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "eltefa-2027",
@@ -10593,8 +10757,37 @@
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
-    "registration": null,
+    "deadlines": [
+      {
+        "kind": "registration_opens",
+        "date": "2026-11-05",
+        "note": "General lecture (paper) application acceptance started 2026-11-05, announced on official convention page",
+        "source_url": "https://www.iee.jp/blog/taikai2027/"
+      },
+      {
+        "kind": "early_bird",
+        "date": "2027-02-25",
+        "note": "Listener advance registration period 2027-02-01 to 2027-02-25; advance fees apply until this date",
+        "source_url": "https://www.iee.jp/blog/taikai2027-sanka/"
+      },
+      {
+        "kind": "registration_close",
+        "date": "2027-03-10",
+        "note": "Listener regular registration period 2027-03-01 to 2027-03-10 17:00",
+        "source_url": "https://www.iee.jp/blog/taikai2027-sanka/"
+      },
+      {
+        "kind": "other",
+        "date": "2027-01-31",
+        "note": "Affiliated exhibition application deadline 2027-01-31 (or when booths fill)",
+        "source_url": "https://www.iee.jp/wp-content/uploads/2026/09/taikai2027_tenji.pdf"
+      }
+    ],
+    "registration": {
+      "url": "https://www.iee.jp/blog/taikai2027-sanka/?utm_source=transformerpath",
+      "cost_note": "Listener fees (incl. proceedings download): member regular JPY 11,000 advance (1-25 Feb 2027) / JPY 15,000 regular (1-10 Mar 2027); associate member JPY 8,000/10,000; student member JPY 6,000/7,000; non-member general JPY 23,000/29,000. Listener registration page stated as under preparation at check date.",
+      "free_for_qualified": false
+    },
     "markets": [
       "japan"
     ],
@@ -10626,7 +10819,7 @@
     "city": "Orlando",
     "country": "USA",
     "region": "Americas",
-    "organiser": null,
+    "organiser": "NETA - InterNational Electrical Testing Association",
     "official_url": "https://www.netaworld.org/about/neta-events",
     "source_url": "https://www.netaworld.org/about/neta-events",
     "source_checked_at": "2026-10-15",
@@ -10635,16 +10828,35 @@
     "description": "InterNational Electrical Testing Association — premier conference for transformer/breaker testing technicians.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
+      "exhibitors": {
+        "value": "100+",
+        "as_of_edition": "2027",
+        "source_url": "https://www.powertest.org/event/d9d61ab7-27af-40f8-b245-c667956c20b8"
+      },
+      "visitors": {
+        "value": "1700+",
+        "as_of_edition": "2027",
+        "source_url": "https://www.powertest.org/event/d9d61ab7-27af-40f8-b245-c667956c20b8"
+      },
       "area_sqm": null,
       "countries": null,
       "speakers": null
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
-    "registration": null,
+    "deadlines": [
+      {
+        "kind": "early_bird",
+        "date": "2026-12-31",
+        "note": "Early bird registration: $100 off through Dec. 31 (2026)",
+        "source_url": "https://www.powertest.org/event/d9d61ab7-27af-40f8-b245-c667956c20b8"
+      }
+    ],
+    "registration": {
+      "url": "https://www.powertest.org/event/d9d61ab7-27af-40f8-b245-c667956c20b8?utm_source=transformerpath",
+      "cost_note": "Early Bird Savings: $100 Off Through Dec. 31 - Register Today (full ticket prices not extracted from Cvent page at check date)",
+      "free_for_qualified": false
+    },
     "markets": [
       "usa"
     ],
@@ -10661,7 +10873,9 @@
     "d": "InterNational Electrical Testing Association — premier conference for transformer/breaker testing technicians.",
     "speakers": [],
     "speakers_checked_at": "2026-12-23",
-    "speakers_note": "Organiser's PowerTest27 event site advertises 75+ training sessions but publishes no named speakers or presenters yet, checked 23 Dec 2026."
+    "speakers_note": "Organiser's PowerTest27 event site advertises 75+ training sessions but publishes no named speakers or presenters yet, checked 23 Dec 2026.",
+    "organiser_source_url": "https://www.netaworld.org/about/neta-events",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "powertest-2028",
@@ -10815,7 +11029,7 @@
     "city": "Brno",
     "country": "Czech Republic",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "BVV Trade Fairs Brno (Veletrhy Brno, a.s.)",
     "official_url": "https://www.bvv.cz/en/amper/",
     "source_url": "https://www.bvv.cz/en/amper/",
     "source_checked_at": "2026-10-16",
@@ -10824,16 +11038,39 @@
     "description": "Electrical engineering, electronics and energy trade fair. Official page: 16–18 March 2027 at the Brno Exhibition Centre.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
+      "exhibitors": {
+        "value": "460+",
+        "as_of_edition": "2026",
+        "source_url": "https://www.bvv.cz/en/amper/"
+      },
+      "visitors": {
+        "value": "27 000+",
+        "as_of_edition": "2026",
+        "source_url": "https://www.bvv.cz/en/amper/"
+      },
       "area_sqm": null,
-      "countries": null,
+      "countries": {
+        "value": "20+",
+        "as_of_edition": "2026",
+        "source_url": "https://www.bvv.cz/en/amper/"
+      },
       "speakers": null
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
-    "registration": null,
+    "deadlines": [
+      {
+        "kind": "other",
+        "date": "2027-03-01",
+        "note": "GOLDEN AMPER 2027 competition entry deadline: 1st March 2027; entry fee CZK 5,000 first entry / CZK 4,000 each additional (excl. VAT)",
+        "source_url": "https://www.bvv.cz/veletrhy/amper/2027/pdf/Application%20Form_ZLAT%C3%9D%20AMPER%202027_EN.pdf"
+      }
+    ],
+    "registration": {
+      "url": "https://www.bvv.cz/en/amper/for-exhibitors?utm_source=transformerpath",
+      "cost_note": "Exhibitor registration fee CZK 8,900 per exhibitor/co-exhibitor; exhibition area rental from CZK 3,350/sq m (covered, up to 49 sq m, earliest tier). Visitor tickets for AMPER 2027 go on sale in December (per official news item, no visitor price extracted).",
+      "free_for_qualified": false
+    },
     "markets": null,
     "intel_links": null,
     "lifecycle_status": "CONFIRMED_UPCOMING",
@@ -10845,7 +11082,9 @@
     "r": "Europe",
     "v": "Brno Exhibition Centre (BVV)",
     "u": "https://www.bvv.cz/en/amper/",
-    "d": "Electrical engineering, electronics and energy trade fair. Official page: 16–18 March 2027 at the Brno Exhibition Centre."
+    "d": "Electrical engineering, electronics and energy trade fair. Official page: 16–18 March 2027 at the Brno Exhibition Centre.",
+    "organiser_source_url": "https://www.bvv.cz/en/amper/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "coiltech-2027",
@@ -10924,7 +11163,7 @@
     "city": "Tokyo",
     "country": "Japan",
     "region": "Asia",
-    "organiser": null,
+    "organiser": "RX Japan GK",
     "official_url": "https://www.wsew.jp/spring/en-gb.html",
     "source_url": "https://www.wsew.jp/spring/en-gb.html",
     "source_checked_at": "2026-10-15",
@@ -10933,16 +11172,35 @@
     "description": "Japan's largest energy show — PV, smart grid, batteries, power conversion for utility transformer integrators.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
+      "exhibitors": {
+        "value": "1,500",
+        "as_of_edition": "2027",
+        "source_url": "https://www.wsew.jp/spring/en-gb.html"
+      },
+      "visitors": {
+        "value": "63,000",
+        "as_of_edition": "2027",
+        "source_url": "https://www.wsew.jp/spring/en-gb.html"
+      },
       "area_sqm": null,
       "countries": null,
       "speakers": null
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
-    "registration": null,
+    "deadlines": [
+      {
+        "kind": "registration_close",
+        "date": "2027-03-23",
+        "note": "Free visitor registration deadline Mar 23 (JST); after deadline admission fee JPY 11,000 incl. tax applies",
+        "source_url": "https://www.wsew.jp/spring/en-gb.html"
+      }
+    ],
+    "registration": {
+      "url": "https://www.wsew.jp/spring/en-gb/visit.html?utm_source=transformerpath",
+      "cost_note": "Free registration until Mar, 23 (JST). After the deadline, an admission fee of JPY 11,000 (incl. tax) will apply.",
+      "free_for_qualified": true
+    },
     "markets": [
       "japan"
     ],
@@ -10956,7 +11214,9 @@
     "r": "Asia",
     "v": "Tokyo Big Sight",
     "u": "https://www.wsew.jp/spring/en-gb.html",
-    "d": "Japan's largest energy show — PV, smart grid, batteries, power conversion for utility transformer integrators."
+    "d": "Japan's largest energy show — PV, smart grid, batteries, power conversion for utility transformer integrators.",
+    "organiser_source_url": "https://www.wsew.jp/spring/en-gb/about.html",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "egypes-egypt-energy-show-2027",
@@ -11219,8 +11479,31 @@
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
-    "registration": null,
+    "deadlines": [
+      {
+        "kind": "call_for_papers",
+        "date": "2027-01-15",
+        "note": "Full paper submission deadline",
+        "source_url": "https://pemd.theiet.org/pemd-europe-2027/call-for-submissions/submitting-your-paper"
+      },
+      {
+        "kind": "other",
+        "date": "2027-03-03",
+        "note": "Author notification",
+        "source_url": "https://pemd.theiet.org/pemd-europe-2027/call-for-submissions/submitting-your-paper"
+      },
+      {
+        "kind": "registration_close",
+        "date": "2027-03-22",
+        "note": "Author registration deadline",
+        "source_url": "https://pemd.theiet.org/pemd-europe-2027/call-for-submissions/submitting-your-paper"
+      }
+    ],
+    "registration": {
+      "url": "https://pemd.theiet.org/pemd-europe-2027/registration?utm_source=transformerpath",
+      "cost_note": "Group booking discounts published (10% for 2 delegates, 15% for 3-4, 20% for 5+); buy-one-get-one-half-price until end of super early bird period; start-up package EUR 850. Full delegate price list not in the page text retrieved.",
+      "free_for_qualified": false
+    },
     "markets": null,
     "intel_links": null,
     "lifecycle_status": "CONFIRMED_UPCOMING",
@@ -11247,7 +11530,7 @@
     "city": "Heidelberg",
     "country": "Germany",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "Energietechnische Gesellschaft im VDE (VDE ETG) — Energy Technology Society within VDE",
     "official_url": "https://www.etg-kongress.com/",
     "source_url": "https://www.etg-kongress.com/",
     "source_checked_at": "2026-10-16",
@@ -11264,7 +11547,14 @@
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
+    "deadlines": [
+      {
+        "kind": "call_for_papers",
+        "date": "2026-11-02",
+        "note": "Deadline to submit abstract (Kurzfassung) for ETG Kongress 2027, via EDAS, as published in official Call for Papers PDF",
+        "source_url": "https://www.etg-kongress.com/resource/blob/2389896/7fe45a909ceee28f01fce59489ff4ecc/etgkongress2027-cfp-data.pdf"
+      }
+    ],
     "registration": null,
     "markets": [
       "germany"
@@ -11279,7 +11569,9 @@
     "r": "Europe",
     "v": "Heidelberg Congress Center",
     "u": "https://www.etg-kongress.com/",
-    "d": "VDE ETG power-engineering congress. Official page: 26–27 April 2027 at Heidelberg Congress Center."
+    "d": "VDE ETG power-engineering congress. Official page: 26–27 April 2027 at Heidelberg Congress Center.",
+    "organiser_source_url": "https://www.cigresymposium2027.de/german-energy-society/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "cigre-international-symposium-heidelberg-2027",
@@ -11304,14 +11596,45 @@
     "research_status": null,
     "stats": {
       "exhibitors": null,
-      "visitors": null,
+      "visitors": {
+        "value": "1400+",
+        "as_of_edition": "2027",
+        "source_url": "https://www.cigresymposium2027.de/"
+      },
       "area_sqm": null,
-      "countries": null,
-      "speakers": null
+      "countries": {
+        "value": "30+",
+        "as_of_edition": "2027",
+        "source_url": "https://www.cigresymposium2027.de/"
+      },
+      "speakers": {
+        "value": "400+",
+        "as_of_edition": "2027",
+        "source_url": "https://www.cigresymposium2027.de/"
+      }
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
+    "deadlines": [
+      {
+        "kind": "call_for_papers",
+        "date": "2026-11-02",
+        "note": "Deadline for Synopses in ConfTool",
+        "source_url": "https://www.cigresymposium2027.de/wp-content/uploads/2026/03/CIGRE-Symposium-2027_Call-for-Papers.pdf"
+      },
+      {
+        "kind": "other",
+        "date": "2027-02-07",
+        "note": "Deadline for full papers",
+        "source_url": "https://www.cigresymposium2027.de/wp-content/uploads/2026/03/CIGRE-Symposium-2027_Call-for-Papers.pdf"
+      },
+      {
+        "kind": "other",
+        "date": "2027-03-29",
+        "note": "Final papers to ConfTool",
+        "source_url": "https://www.cigresymposium2027.de/wp-content/uploads/2026/03/CIGRE-Symposium-2027_Call-for-Papers.pdf"
+      }
+    ],
     "registration": null,
     "markets": [
       "germany"
@@ -11341,7 +11664,7 @@
     "city": "Istanbul",
     "country": "Turkey",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "Messe Düsseldorf GmbH",
     "official_url": "https://www.wire-eurasia.com/en/Exhibit/Facts_Figures",
     "source_url": "https://www.wire-eurasia.com/en/Exhibit/Facts_Figures",
     "source_checked_at": "2026-12-06",
@@ -11350,16 +11673,39 @@
     "description": "Wire, cable & winding wire fair — directly relevant to transformer coil & conductor supply chain.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
-      "area_sqm": null,
+      "exhibitors": {
+        "value": "467 exhibitors from 30 countries",
+        "as_of_edition": "2025",
+        "source_url": "https://www.wire-eurasia.com/en/Exhibit/Facts_Figures"
+      },
+      "visitors": {
+        "value": "14,875 visitors from 92 countries",
+        "as_of_edition": "2025",
+        "source_url": "https://www.wire-eurasia.com/en/Exhibit/Facts_Figures"
+      },
+      "area_sqm": {
+        "value": "12,227 sqm",
+        "as_of_edition": "2025",
+        "source_url": "https://www.wire-eurasia.com/en/Exhibit/Facts_Figures"
+      },
       "countries": null,
       "speakers": null
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
-    "registration": null,
+    "deadlines": [
+      {
+        "kind": "other",
+        "date": "2026-10-23",
+        "note": "Registration deadline / start of hall planning, as shown in official exhibitor application form (23 Oct 2026)",
+        "source_url": "https://www.wire-eurasia.com/cgi-bin/md_wiretube/lib/pub/object/downloadfile.cgi/240925_ANM_TBs_wire_Tube_Eurasia_2025_writeable.pdf?oid=2426717&lang=2&ticket=g_u_e_s_t"
+      }
+    ],
+    "registration": {
+      "url": "https://www.wire-eurasia.com/cgi-bin/md_wiretube/lib/pub/object/downloadfile.cgi/240925_ANM_TBs_wire_Tube_Eurasia_2025_writeable.pdf?oid=2426717&lang=2&ticket=g_u_e_s_t&utm_source=transformerpath",
+      "cost_note": "Exhibitor application: Registration fee 720 EUR; space without stand fitting 305 EUR/m2; system stand basic package 390 EUR/m2, superior package 415 EUR/m2 (as published in the official application form linked from wire-eurasia.com)",
+      "free_for_qualified": null
+    },
     "markets": [
       "turkiye"
     ],
@@ -11373,7 +11719,9 @@
     "r": "Europe",
     "v": "Tüyap Istanbul Fair and Congress Center",
     "u": "https://www.wire-eurasia.com/en/Exhibit/Facts_Figures",
-    "d": "Wire, cable & winding wire fair — directly relevant to transformer coil & conductor supply chain."
+    "d": "Wire, cable & winding wire fair — directly relevant to transformer coil & conductor supply chain.",
+    "organiser_source_url": "https://www.messe-duesseldorf.com/en/Trade_Fairs_Events/Trade_fairs_national_international?utd_national=all&utd_country_code=aus%2Ckaz%2Ctr%2Cpe%2Crch%2Cmex%2Chk%2Cvn%2Crp",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "mmec-mozambique-mining-oil-and-gas-energy-conference-2027",
@@ -11433,7 +11781,7 @@
     "city": "Berlin",
     "country": "Germany",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "Hyve Group",
     "official_url": "https://berlin.cwiemeevents.com/",
     "source_url": "https://berlin.cwiemeevents.com/",
     "source_checked_at": "2026-10-14",
@@ -11442,16 +11790,36 @@
     "description": "Official CWIEME Berlin page checked 14 Oct 2026: 27–29 April 2027 at Messe Berlin.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
+      "exhibitors": {
+        "value": "430+",
+        "as_of_edition": "2027",
+        "source_url": "https://berlin.cwiemeevents.com/exhibit/new"
+      },
+      "visitors": {
+        "value": "6,000+",
+        "as_of_edition": "2027",
+        "source_url": "https://berlin.cwiemeevents.com/exhibit/new"
+      },
       "area_sqm": null,
-      "countries": null,
-      "speakers": null
+      "countries": {
+        "value": "83",
+        "as_of_edition": "2027",
+        "source_url": "https://berlin.cwiemeevents.com/exhibit/new"
+      },
+      "speakers": {
+        "value": "175+",
+        "as_of_edition": "2027",
+        "source_url": "https://berlin.cwiemeevents.com/exhibit/new"
+      }
     },
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://berlin.cwiemeevents.com/?utm_source=transformerpath",
+      "cost_note": "Free to attend for visitors",
+      "free_for_qualified": true
+    },
     "markets": [
       "germany"
     ],
@@ -11610,7 +11978,9 @@
       }
     ],
     "speakers_checked_at": "2026-12-20",
-    "speakers_note": "Grid Delivery Summit and C-Suite Club selection from the organiser programme, checked 20 Dec 2026."
+    "speakers_note": "Grid Delivery Summit and C-Suite Club selection from the organiser programme, checked 20 Dec 2026.",
+    "organiser_source_url": "https://berlin.cwiemeevents.com/articles/new-opportunities-for-buyers-at-cwieme-berlin",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "elfack-2027",
@@ -11670,7 +12040,7 @@
     "city": "Glasgow",
     "country": "United Kingdom",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "RX Global (RX)",
     "official_url": "https://www.all-energy.co.uk/",
     "source_url": "https://www.all-energy.co.uk/",
     "source_checked_at": "2026-10-15",
@@ -11679,16 +12049,45 @@
     "description": "UK renewables & grid event — power conversion, substation, offshore-wind transformer focus.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
+      "exhibitors": {
+        "value": "310+",
+        "as_of_edition": "2027",
+        "source_url": "https://www.all-energy.co.uk/"
+      },
+      "visitors": {
+        "value": "13,000+",
+        "as_of_edition": "2027",
+        "source_url": "https://www.all-energy.co.uk/"
+      },
       "area_sqm": null,
       "countries": null,
-      "speakers": null
+      "speakers": {
+        "value": "380+",
+        "as_of_edition": "2027",
+        "source_url": "https://www.all-energy.co.uk/"
+      }
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
-    "registration": null,
+    "deadlines": [
+      {
+        "kind": "call_for_papers",
+        "date": "2026-12-21",
+        "note": "Abstract submissions for show floor theatres close 21 December 2026",
+        "source_url": "https://www.all-energy.co.uk/en-gb/blog/event-news/strategic-committee-call-for-speakers.html"
+      },
+      {
+        "kind": "other",
+        "date": "2027-03-06",
+        "note": "Visitor Delegate price rises to £395 from 6 March 2027 (early price £316 before that date)",
+        "source_url": "https://www.all-energy.co.uk/en-gb/lp/welcome-to-all-energy.html"
+      }
+    ],
+    "registration": {
+      "url": "https://www.all-energy.co.uk/en-gb/lp/welcome-to-all-energy.html?utm_source=transformerpath",
+      "cost_note": "Exhibition Only Visitor £49; Exhibition + Strategic Summit Visitor Delegate £316 (£395 from 6 March 2027); code JAN10 valid 1-31 January 2027 on that page; eligible students complimentary (application, subject to approval)",
+      "free_for_qualified": false
+    },
     "markets": [
       "united-kingdom"
     ],
@@ -11702,7 +12101,9 @@
     "r": "Europe",
     "v": "SEC Glasgow (Scottish Event Campus)",
     "u": "https://www.all-energy.co.uk/",
-    "d": "UK renewables & grid event — power conversion, substation, offshore-wind transformer focus."
+    "d": "UK renewables & grid event — power conversion, substation, offshore-wind transformer focus.",
+    "organiser_source_url": "https://www.all-energy.co.uk/en-gb/blog/event-news/all-energy-2026-record-attendance-clean-energy.html",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "power-uzbekistan-2027",
@@ -11849,7 +12250,11 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://www.powerandutilitiesindia.com/?utm_source=transformerpath",
+      "cost_note": "Homepage promotes 'Book Your Delegate Pass' for the Strategic/Technical conferences; no delegate price published in homepage text retrieved",
+      "free_for_qualified": null
+    },
     "markets": [
       "india"
     ],
@@ -11925,7 +12330,7 @@
     "city": "Osaka",
     "country": "Japan",
     "region": "Asia",
-    "organiser": null,
+    "organiser": "一般社団法人日本電設工業協会 (Japan Electrical Construction Association, JECA)",
     "official_url": "https://www.jecafair.jp/",
     "source_url": "https://www.jecafair.jp/",
     "source_checked_at": "2026-10-16",
@@ -11943,7 +12348,11 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://www.jecafair.jp/?utm_source=transformerpath",
+      "cost_note": "Admission free (入場料 無料) as published in official exhibition information; homepage notes exhibitor applications have closed after planned booths were reached — visitor registration details not yet published on homepage",
+      "free_for_qualified": null
+    },
     "markets": [
       "japan"
     ],
@@ -11957,7 +12366,9 @@
     "r": "Asia",
     "v": "INTEX Osaka",
     "u": "https://www.jecafair.jp/",
-    "d": "Japan's electrical-installation exhibition. Official page: 26–28 May 2027 at INTEX Osaka."
+    "d": "Japan's electrical-installation exhibition. Official page: 26–28 May 2027 at INTEX Osaka.",
+    "organiser_source_url": "https://www.jecafair.jp/pdf/exhibition_information.pdf",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "japan-energy-summit-and-exhibition-2027",
@@ -12121,10 +12532,26 @@
     "description": "International exhibition for electrical equipment, lighting and building automation. Official page: 8–10 June 2027 at Crocus Expo, Moscow.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
-      "area_sqm": null,
-      "countries": null,
+      "exhibitors": {
+        "value": "350",
+        "as_of_edition": "2026",
+        "source_url": "https://www.elektro-expo.ru/en/"
+      },
+      "visitors": {
+        "value": "over 11,000 industry professionals",
+        "as_of_edition": "2026",
+        "source_url": "https://www.elektro-expo.ru/en/media/news/index.php?id4=21348"
+      },
+      "area_sqm": {
+        "value": "14,500",
+        "as_of_edition": "2026",
+        "source_url": "https://www.elektro-expo.ru/en/exhibition/results/"
+      },
+      "countries": {
+        "value": "6",
+        "as_of_edition": "2026",
+        "source_url": "https://www.elektro-expo.ru/en/"
+      },
       "speakers": null
     },
     "key_exhibitors": null,
@@ -12200,7 +12627,7 @@
     "start": "2027-06-16",
     "end": "2027-06-17",
     "date_status": "CONFIRMED",
-    "venue": null,
+    "venue": "Vibe Credit Union Showplace (formerly known as Suburban Collection Showplace)",
     "city": "Novi (Detroit area)",
     "country": "USA",
     "region": "Americas",
@@ -12216,7 +12643,11 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://www.coiltech.us/?utm_source=transformerpath",
+      "cost_note": "Free visitor registration (Registrazione visitatori gratuita); free parking and free airport shuttle also stated on homepage",
+      "free_for_qualified": true
+    },
     "markets": [
       "usa"
     ],
@@ -12646,7 +13077,7 @@
     "city": "Tokyo",
     "country": "Japan",
     "region": "Asia",
-    "organiser": null,
+    "organiser": "Japan Management Association",
     "official_url": "https://tf.jma.or.jp/en/index.html",
     "source_url": "https://tf.jma.or.jp/en/index.html",
     "source_checked_at": "2026-10-15",
@@ -12678,7 +13109,9 @@
     "r": "Asia",
     "v": "Tokyo Big Sight East Hall",
     "u": "https://tf.jma.or.jp/en/index.html",
-    "d": "Japan's transformer, motor & power supply technology fair — key Asian sourcing event."
+    "d": "Japan's transformer, motor & power supply technology fair — key Asian sourcing event.",
+    "organiser_source_url": "https://tf.jma.or.jp/en/index.html",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "cider-seapac-2027",
@@ -12738,7 +13171,7 @@
     "city": "Thessaloniki",
     "country": "Greece",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "High Voltage Laboratory, School of Electrical and Computer Engineering, Faculty of Engineering, Aristotle University of Thessaloniki (host)",
     "official_url": "https://ish2027.gr/",
     "source_url": "https://ish2027.gr/",
     "source_checked_at": "2026-10-16",
@@ -12768,7 +13201,9 @@
     "r": "Europe",
     "v": "Thessaloniki Concert Hall",
     "u": "https://ish2027.gr/",
-    "d": "International Symposium on High Voltage Engineering. Official page: 29 August–3 September 2027 at the Thessaloniki Concert Hall."
+    "d": "International Symposium on High Voltage Engineering. Official page: 29 August–3 September 2027 at the Thessaloniki Concert Hall.",
+    "organiser_source_url": "https://ish2027.gr/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "powergen-india-and-indian-utility-week-2027",
@@ -12964,7 +13399,7 @@
     "city": "São Paulo",
     "country": "Brazil",
     "region": "Americas",
-    "organiser": null,
+    "organiser": "RX",
     "official_url": "https://www.fiee.com.br/",
     "source_url": "https://www.fiee.com.br/",
     "source_checked_at": "2026-10-16",
@@ -12973,7 +13408,11 @@
     "description": "Latin American electrical-industry exhibition. Official page: 14–17 September 2027 at São Paulo Expo.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
+      "exhibitors": {
+        "value": "600+",
+        "as_of_edition": "2025",
+        "source_url": "https://www.fiee.com.br/pt-br/blog/sobre-a-fiee/fiee-2025-cresce-20--em-publico-e-registra-maior-edicao-da-decad.html"
+      },
       "visitors": null,
       "area_sqm": null,
       "countries": null,
@@ -12996,7 +13435,9 @@
     "r": "Americas",
     "v": "São Paulo Expo",
     "u": "https://www.fiee.com.br/",
-    "d": "Latin American electrical-industry exhibition. Official page: 14–17 September 2027 at São Paulo Expo."
+    "d": "Latin American electrical-industry exhibition. Official page: 14–17 September 2027 at São Paulo Expo.",
+    "organiser_source_url": "https://www.fiee.com.br/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "electric-and-power-indonesia-2027",
@@ -13252,7 +13693,7 @@
     "city": "Glasgow",
     "country": "United Kingdom",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "IET (Institution of Engineering and Technology)",
     "official_url": "https://acdc.theiet.org/acdc-global-2027/",
     "source_url": "https://acdc.theiet.org/acdc-global-2027/",
     "source_checked_at": "2026-10-16",
@@ -13269,8 +13710,37 @@
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
-    "registration": null,
+    "deadlines": [
+      {
+        "kind": "call_for_papers",
+        "date": "2026-10-02",
+        "note": "Full paper submission deadline: 2 October 2026",
+        "source_url": "https://acdc.theiet.org/?Page=3"
+      },
+      {
+        "kind": "other",
+        "date": "2026-11-27",
+        "note": "Notification of acceptance: 27 November 2026",
+        "source_url": "https://acdc.theiet.org/?Page=3"
+      },
+      {
+        "kind": "other",
+        "date": "2026-12-21",
+        "note": "Author registration deadline: 21 December 2026; authors must register by this date or the paper will be withdrawn",
+        "source_url": "https://acdc.theiet.org/acdc-global-2027/author-information"
+      },
+      {
+        "kind": "other",
+        "date": "2027-02-15",
+        "note": "PowerPoint presentation submission deadline: Monday, 15 February 2027",
+        "source_url": "https://acdc.theiet.org/acdc-global-2027/author-information"
+      }
+    ],
+    "registration": {
+      "url": "https://acdc.theiet.org/acdc-global-2027/registration?utm_source=transformerpath",
+      "cost_note": "Registration page published on the official site; start-up package £750 as published on that page. Full delegate fee table was not captured in the official page text retrieved before the browser rate limit.",
+      "free_for_qualified": false
+    },
     "markets": [
       "united-kingdom"
     ],
@@ -13336,7 +13806,9 @@
       }
     ],
     "speakers_checked_at": "2026-12-23",
-    "speakers_note": "Speakers published on the organiser's ACDC Global 2027 speakers page; no talk titles are published there, and three further speaker photos appear without published names or roles, checked 23 Dec 2026."
+    "speakers_note": "Speakers published on the organiser's ACDC Global 2027 speakers page; no talk titles are published there, and three further speaker photos appear without published names or roles, checked 23 Dec 2026.",
+    "organiser_source_url": "https://acdc.theiet.org/acdc-global-2027/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "enlit-europe-2027",
@@ -13488,7 +13960,7 @@
     "city": "Vilamoura",
     "country": "Portugal",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "INMR",
     "official_url": "https://www.inmrworldcongress.com/",
     "source_url": "https://www.inmrworldcongress.com/",
     "source_checked_at": "2026-10-16",
@@ -13506,7 +13978,11 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://www.inmrworldcongress.com/registration/general-registration/?utm_source=transformerpath",
+      "cost_note": "Per official 2027 brochure: General Registration €995/person; electric utilities €695/person (group of 3+ from same utility €595/person); OEMs of HV equipment & HV/HP test laboratories €795/person; educational institutions €695/person. Fee includes conference sessions, exhibition, materials, 3 buffet lunches, 6 coffee breaks and 2 evening receptions.",
+      "free_for_qualified": false
+    },
     "markets": null,
     "intel_links": null,
     "lifecycle_status": "CONFIRMED_UPCOMING",
@@ -13518,7 +13994,9 @@
     "r": "Europe",
     "v": "Algarve Congress Centre, Marina Vilamoura",
     "u": "https://www.inmrworldcongress.com/",
-    "d": "Congress and exhibition on transmission and distribution components, including insulators, arresters and bushings. Official page: 7–10 November 2027 at the Algarve Congress Centre, Marina Vilamoura."
+    "d": "Congress and exhibition on transmission and distribution components, including insulators, arresters and bushings. Official page: 7–10 November 2027 at the Algarve Congress Centre, Marina Vilamoura.",
+    "organiser_source_url": "https://www.inmrworldcongress.com/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "adipec-2027",
@@ -13590,15 +14068,60 @@
     "research_status": null,
     "stats": {
       "exhibitors": null,
-      "visitors": null,
+      "visitors": {
+        "value": "2,300+",
+        "as_of_edition": "2025",
+        "source_url": "https://www.cigre.org/event/symposium/2027/TH/bangkok/call-for-papers-cigre-symposium-2027"
+      },
       "area_sqm": null,
       "countries": null,
       "speakers": null
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
-    "registration": null,
+    "deadlines": [
+      {
+        "kind": "other",
+        "date": "2026-09-07",
+        "note": "Opening of the upload for Synopsis (call for papers opens)",
+        "source_url": "https://cigre-thailand.com/2026/en/authors/general-information/"
+      },
+      {
+        "kind": "abstract",
+        "date": "2027-01-11",
+        "note": "Deadline for submission of Synopsis (via website) — synopsis submission deadline, via ConfTool; a new ConfTool account is required",
+        "source_url": "https://cigre-thailand.com/2026/en/authors/general-information/"
+      },
+      {
+        "kind": "registration_opens",
+        "date": "2027-01-11",
+        "note": "Registration Opens (listed on the same deadlines table as the synopsis deadline)",
+        "source_url": "https://cigre-thailand.com/2026/en/authors/general-information/"
+      },
+      {
+        "kind": "other",
+        "date": "2027-02-14",
+        "note": "Notification of Acceptance",
+        "source_url": "https://cigre-thailand.com/2026/en/authors/general-information/"
+      },
+      {
+        "kind": "call_for_papers",
+        "date": "2027-07-25",
+        "note": "Deadline for Submission of Final Papers (6 to 8 page paper in CIGRE format, after synopsis acceptance)",
+        "source_url": "https://cigre-thailand.com/2026/en/authors/general-information/"
+      },
+      {
+        "kind": "other",
+        "date": "2027-09-26",
+        "note": "Deadline for Submission of Final Presentations",
+        "source_url": "https://cigre-thailand.com/2026/en/authors/general-information/"
+      }
+    ],
+    "registration": {
+      "url": "https://cigre-thailand.com/?utm_source=transformerpath",
+      "cost_note": "Registration not yet open at checked date; the official symposium site states 'Registration opening soon' and the authors page lists '11 January 2027 | Deadline for submission of Synopsis (via website) / Registration Opens'. No delegate fee published on the pages checked.",
+      "free_for_qualified": null
+    },
     "markets": [
       "thailand"
     ],
@@ -13627,7 +14150,7 @@
     "city": "Stuttgart",
     "country": "Germany",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "Next Events",
     "official_url": "https://www.powertranstech.com/",
     "source_url": "https://www.powertranstech.com/",
     "source_checked_at": "2026-12-18",
@@ -13636,16 +14159,28 @@
     "description": "Specialised T&D technology trade fair — transformers, switchgear, cables, substations.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
+      "exhibitors": {
+        "value": "225",
+        "as_of_edition": "2026",
+        "source_url": "https://www.powertranstech.com/"
+      },
       "visitors": null,
       "area_sqm": null,
-      "countries": null,
+      "countries": {
+        "value": "70+",
+        "as_of_edition": "2026",
+        "source_url": "https://www.powertranstech.com/"
+      },
       "speakers": null
     },
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://www.powertranstech.com/contact/register-interest-visiting?utm_source=transformerpath",
+      "cost_note": "Page titled 'Register to Visit | Power Transmission Expo 2027' invites visitors to 'Register Your Interest in the Expo'; the official travel/venue page states 'Entrance to all qualifying people is free of charge.'",
+      "free_for_qualified": true
+    },
     "markets": [
       "germany"
     ],
@@ -13659,7 +14194,9 @@
     "r": "Europe",
     "v": "Messe Stuttgart",
     "u": "https://www.powertranstech.com/",
-    "d": "Specialised T&D technology trade fair — transformers, switchgear, cables, substations."
+    "d": "Specialised T&D technology trade fair — transformers, switchgear, cables, substations.",
+    "organiser_source_url": "https://www.powertranstech.com/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "trafotech-global-2027",
@@ -13674,7 +14211,7 @@
     "city": "New Delhi",
     "country": "India",
     "region": "Asia",
-    "organiser": null,
+    "organiser": "IEEMA",
     "official_url": "https://ieema.org/event/trafotech-global-2/",
     "source_url": "https://ieema.org/event/trafotech-global-2/",
     "source_checked_at": "2026-10-15",
@@ -13706,7 +14243,9 @@
     "r": "Asia",
     "v": "Pragati Maidan / India Habitat Centre (TBC)",
     "u": "https://ieema.org/event/trafotech-global-2/",
-    "d": "trafotechglobal.ieema.org checked 15 Oct 2026 loads X2S Tech, an unrelated software site, so it is not the source. The working IEEMA page https://ieema.org/event/trafotech-global-2/ publishes the 13th Trafotech Global as 4–6 December 2025 at The Manekshaw Centre, New Delhi, and does not publish a 2027 edition. The December 2027 dates on this row stay unconfirmed."
+    "d": "trafotechglobal.ieema.org checked 15 Oct 2026 loads X2S Tech, an unrelated software site, so it is not the source. The working IEEMA page https://ieema.org/event/trafotech-global-2/ publishes the 13th Trafotech Global as 4–6 December 2025 at The Manekshaw Centre, New Delhi, and does not publish a 2027 edition. The December 2027 dates on this row stay unconfirmed.",
+    "organiser_source_url": "https://ieema.org/event/trafotech-global-2/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "ep-shanghai-2027",
@@ -13768,7 +14307,7 @@
     "city": "Chennai",
     "country": "India",
     "region": "Asia",
-    "organiser": null,
+    "organiser": "Smart Expos & Fairs (India) Pvt. Ltd.",
     "official_url": "https://elecxpo.com",
     "source_url": "https://elecxpo.com",
     "source_checked_at": "2026-10-16",
@@ -13777,16 +14316,32 @@
     "description": "India electrical, electronics and power exhibition — transformers, T&D, switchgear and electrical equipment. Official page: 10–12 September 2027 at the Chennai Trade Centre.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
-      "area_sqm": null,
+      "exhibitors": {
+        "value": "250+",
+        "as_of_edition": "2026",
+        "source_url": "https://elecxpo.com"
+      },
+      "visitors": {
+        "value": "12,100+",
+        "as_of_edition": "2026",
+        "source_url": "https://elecxpo.com"
+      },
+      "area_sqm": {
+        "value": "10,000+",
+        "as_of_edition": "2026",
+        "source_url": "https://elecxpo.com"
+      },
       "countries": null,
       "speakers": null
     },
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://elecxpo.com?utm_source=transformerpath",
+      "cost_note": "Entry Free for trade visitors",
+      "free_for_qualified": true
+    },
     "markets": [
       "india"
     ],
@@ -13800,7 +14355,9 @@
     "r": "Asia",
     "v": "Chennai Trade Centre",
     "u": "https://elecxpo.com",
-    "d": "India electrical, electronics and power exhibition — transformers, T&D, switchgear and electrical equipment. Official page: 10–12 September 2027 at the Chennai Trade Centre."
+    "d": "India electrical, electronics and power exhibition — transformers, T&D, switchgear and electrical equipment. Official page: 10–12 September 2027 at the Chennai Trade Centre.",
+    "organiser_source_url": "https://elecxpo.com",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "world-future-energy-summit-2028",
@@ -14144,7 +14701,7 @@
     "city": "Berlin",
     "country": "Germany",
     "region": "Europe",
-    "organiser": null,
+    "organiser": "Hyve Group",
     "official_url": "https://berlin.cwiemeevents.com/",
     "source_url": null,
     "source_checked_at": null,
@@ -14176,7 +14733,9 @@
     "r": "Europe",
     "v": "Messe Berlin",
     "u": "https://berlin.cwiemeevents.com/",
-    "d": "Europe's leading coil-winding & electrical manufacturing fair. Date est. (annual, mid-May)."
+    "d": "Europe's leading coil-winding & electrical manufacturing fair. Date est. (annual, mid-May).",
+    "organiser_source_url": "https://berlin.cwiemeevents.com/exhibit/faqs",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "coiltech-2028",
@@ -14191,7 +14750,7 @@
     "city": "Novi (Detroit)",
     "country": "USA",
     "region": "Americas",
-    "organiser": null,
+    "organiser": "QUiCKFairs",
     "official_url": "https://www.coiltech.us/",
     "source_url": null,
     "source_checked_at": null,
@@ -14223,7 +14782,9 @@
     "r": "Americas",
     "v": "Suburban Collection Showplace",
     "u": "https://www.coiltech.us/",
-    "d": "US Coiltech. Date est. (annual, June)."
+    "d": "US Coiltech. Date est. (annual, June).",
+    "organiser_source_url": "https://www.coiltech.us/",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "tenaga-expo-and-forum-2028",
@@ -16037,7 +16598,7 @@
   },
   {
     "edition_label": null,
-    "organiser": null,
+    "organiser": "IEEE PES Switchgear Committee",
     "languagepath_visit_url": null,
     "research_status": null,
     "stats": {
@@ -16079,7 +16640,9 @@
     "r": "Americas",
     "v": "Hyatt Regency Orlando",
     "u": "https://ewh.ieee.org/soc/pes/switchgear/meetings/meetings.html",
-    "d": "IEEE PES Switchgear Committee spring meeting, 4-8 April 2027 at Hyatt Regency Orlando. Committee meeting, not a trade show."
+    "d": "IEEE PES Switchgear Committee spring meeting, 4-8 April 2027 at Hyatt Regency Orlando. Committee meeting, not a trade show.",
+    "organiser_source_url": "https://ewh.ieee.org/soc/pes/switchgear/meetings/meetings.html",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "edition_label": null,
@@ -16147,7 +16710,14 @@
         "source_url": "https://www.doble.com/event/2027-life-of-a-transformer-seminar/"
       }
     ],
-    "deadlines": null,
+    "deadlines": [
+      {
+        "kind": "early_bird",
+        "date": "2026-11-11",
+        "note": "Register by November 11 for lower program pricing (e.g. 5-day program $2,690 by Nov 11, $2,790 after); date as published on Doble's official Cvent registration summary, year inferred from the January 2027 event",
+        "source_url": "https://web.cvent.com/event/4444710b-06c5-4358-8ac6-735b40f1fffe/summary"
+      }
+    ],
     "registration": {
       "cost_note": "Paid training. 5-day $2,790. 1-day from $495.",
       "url": "https://cvent.me/eA2g4z?utm_source=transformerpath"
@@ -16161,13 +16731,13 @@
     "start": "2027-01-11",
     "end": "2027-01-15",
     "date_status": "CONFIRMED",
-    "venue": null,
-    "city": null,
+    "venue": "Hilton New Orleans Riverside",
+    "city": "New Orleans",
     "country": null,
     "region": null,
     "official_url": "https://www.doble.com/event/2027-life-of-a-transformer-seminar/?utm_source=transformerpath",
     "source_url": "https://www.doble.com/event/2027-life-of-a-transformer-seminar/",
-    "source_checked_at": "2026-12-27",
+    "source_checked_at": "2026-12-28",
     "relevance_tier": "CORE",
     "relevance_reason": "Doble Engineering in-person Life of a Transformer seminar, 11-15 January 2027. The city is not published.",
     "description": "Doble Engineering in-person seminar, 11-15 January 2027, with the industry expo on 11-13 January. Paid training: 5-day $2,790, 1-day from $495. The city is not published.",
@@ -16952,19 +17522,27 @@
     "source_checked_at": "2026-12-06",
     "relevance_tier": "HIGH",
     "relevance_reason": null,
-    "description": "ELECS KOREA 2027.",
+    "description": "ELECS KOREA 2027 (Electric Energy Conference & Show), held 2–4 February 2027 at COEX Hall A and B1 in Seoul, is an exhibition and conference for the power and energy industry where, in the organiser's words, 'supply and demand across the power and energy industry connect in one place', with global buyer meetings and technology conferences alongside the exhibition.",
     "research_status": null,
     "stats": {
       "exhibitors": null,
       "visitors": null,
       "area_sqm": null,
-      "countries": null,
+      "countries": {
+        "value": "22",
+        "as_of_edition": "2026",
+        "source_url": "https://elecskorea.org/fairDash.do?hl=ENG"
+      },
       "speakers": null
     },
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://elecskorea.org/fairDash.do?hl=ENG&utm_source=transformerpath",
+      "cost_note": "Visitor pre-registration and exhibitor registration are linked from the official homepage ('Visitor Registration / Pre-registration', 'Exhibitor Registration'); no visitor admission price is stated on the homepage",
+      "free_for_qualified": null
+    },
     "markets": null,
     "intel_links": null,
     "lifecycle_status": "CONFIRMED_UPCOMING",
@@ -17000,7 +17578,7 @@
     "source_checked_at": "2026-12-06",
     "relevance_tier": "HIGH",
     "relevance_reason": null,
-    "description": "Korea Smart Grid Expo 2027.",
+    "description": "Korea Smart Grid Expo 2027, themed 'Powering tomorrow with AI', is held 2–4 February 2027 in COEX Halls A and B, Seoul, and brings together co-located exhibitions for energy storage, distributed energy and e-mobility covering next-generation power-grid technology.",
     "research_status": null,
     "stats": {
       "exhibitors": null,
@@ -17012,7 +17590,11 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://ksgw.or.kr/?utm_source=transformerpath",
+      "cost_note": "Participation application (참가신청) is linked from the official homepage; no admission/participation price is stated on the homepage",
+      "free_for_qualified": null
+    },
     "markets": null,
     "intel_links": null,
     "lifecycle_status": "CONFIRMED_UPCOMING",
@@ -17048,11 +17630,19 @@
     "source_checked_at": "2026-12-06",
     "relevance_tier": "HIGH",
     "relevance_reason": null,
-    "description": "PhilEnergy 2027.",
+    "description": "PhilEnergy is described by its organiser as 'the Philippines' comprehensive energy trade event' and 'the most comprehensive and the most attended energy trade event in the Philippines', covering five profiles — Renewable Energy, Energy Efficiency, Electric and Power, Electric Vehicle and Energy Storage — for trade visitors and delegates, with exhibiting companies, high-level conferences and seminars; the 2027 edition runs 17–19 March 2027 at SMX Convention Center Manila.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
+      "exhibitors": {
+        "value": "70+",
+        "as_of_edition": "2025",
+        "source_url": "https://www.philenergyexpo.com/about-philenergy/"
+      },
+      "visitors": {
+        "value": "4,616",
+        "as_of_edition": "2025",
+        "source_url": "https://www.philenergyexpo.com/about-philenergy/"
+      },
       "area_sqm": null,
       "countries": null,
       "speakers": null
@@ -17060,7 +17650,11 @@
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://www.philenergyexpo.com/about-philenergy/?utm_source=transformerpath",
+      "cost_note": "Admission is FREE for those who pre-registered online with invitation tickets; admission only for Trade and Professional Visitors",
+      "free_for_qualified": true
+    },
     "markets": null,
     "intel_links": null,
     "lifecycle_status": "CONFIRMED_UPCOMING",
@@ -17087,25 +17681,41 @@
     "city": "Johannesburg",
     "country": "South Africa",
     "region": "Africa",
-    "organiser": null,
+    "organiser": "Terrapinn",
     "official_url": "https://www.terrapinn.com/exhibition/solar-storage-live-africa/index.stm",
     "source_url": "https://www.terrapinn.com/exhibition/solar-storage-live-africa/index.stm",
     "source_checked_at": "2026-12-06",
     "relevance_tier": "HIGH",
     "relevance_reason": null,
-    "description": "Solar & Storage Live Africa 2027.",
+    "description": "Solar & Storage Live Africa, organised by Terrapinn, is described on its official site as 'Africa’s largest renewable energy exhibition, celebrating the technologies at the forefront of the transition to a greener, smarter and more decentralised energy system', combining a free-to-attend exhibition of technology providers and start-ups across solar, storage, EVs and the wider energy transition with a 3-day conference and networking for industry leaders.",
     "research_status": null,
     "stats": {
-      "exhibitors": null,
-      "visitors": null,
+      "exhibitors": {
+        "value": "650+",
+        "as_of_edition": "2027",
+        "source_url": "https://www.terrapinn.com/exhibition/solar-storage-live-africa/index.stm"
+      },
+      "visitors": {
+        "value": "20,000+",
+        "as_of_edition": "2027",
+        "source_url": "https://www.terrapinn.com/exhibition/solar-storage-live-africa/index.stm"
+      },
       "area_sqm": null,
       "countries": null,
-      "speakers": null
+      "speakers": {
+        "value": "200",
+        "as_of_edition": "2027",
+        "source_url": "https://www.terrapinn.com/exhibition/solar-storage-live-africa/index.stm"
+      }
     },
     "key_exhibitors": null,
     "programme": null,
     "deadlines": null,
-    "registration": null,
+    "registration": {
+      "url": "https://www.terrapinn.com/exhibition/solar-storage-live-africa/index.stm?utm_source=transformerpath",
+      "cost_note": "Free ticket: 'Your free ticket gives you access to the premium conference, the exhibition and networking'; exhibition and conference are both described as 'Free to attend'",
+      "free_for_qualified": true
+    },
     "markets": null,
     "intel_links": null,
     "lifecycle_status": "CONFIRMED_UPCOMING",
@@ -17117,7 +17727,9 @@
     "r": "Africa",
     "v": "Gallagher Convention Centre",
     "u": "https://www.terrapinn.com/exhibition/solar-storage-live-africa/index.stm",
-    "d": "Regional electricity and power equipment exhibition for Turkey, Caucasus and Central Asia markets."
+    "d": "Regional electricity and power equipment exhibition for Turkey, Caucasus and Central Asia markets.",
+    "organiser_source_url": "https://www.terrapinn.com/exhibition/solar-storage-live-africa/index.stm",
+    "organiser_checked_at": "2026-12-26"
   },
   {
     "id": "iraq-energy-expo-and-conference-2027",
@@ -17782,7 +18394,38 @@
     },
     "key_exhibitors": null,
     "programme": null,
-    "deadlines": null,
+    "deadlines": [
+      {
+        "kind": "abstract",
+        "date": "2026-09-25",
+        "note": "Abstract submission opens (2027 Call for Papers)",
+        "source_url": "https://ieee-eic.org/wp-content/uploads/sites/463/2027-Call-For-Paper_R1.pdf"
+      },
+      {
+        "kind": "abstract",
+        "date": "2026-11-04",
+        "note": "Abstract submission deadline as published in 2027 Call for Papers; abstracts page later announced extension to November 12, 2026",
+        "source_url": "https://ieee-eic.org/wp-content/uploads/sites/463/2027-Call-For-Paper_R1.pdf"
+      },
+      {
+        "kind": "registration_opens",
+        "date": "2027-01-15",
+        "note": "Registration opens",
+        "source_url": "https://ieee-eic.org/wp-content/uploads/sites/463/2027-Call-For-Paper_R1.pdf"
+      },
+      {
+        "kind": "other",
+        "date": "2027-01-25",
+        "note": "Manuscript submission for peer review deadline",
+        "source_url": "https://ieee-eic.org/wp-content/uploads/sites/463/2027-Call-For-Paper_R1.pdf"
+      },
+      {
+        "kind": "registration_close",
+        "date": "2027-02-15",
+        "note": "At least one author of each accepted paper must register for the full conference and pay no later than this date (Authors-EIC 2027 page)",
+        "source_url": "https://ieee-eic.org/authors-eic-2027/"
+      }
+    ],
     "registration": null,
     "markets": [
       "canada"

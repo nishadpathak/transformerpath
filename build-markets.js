@@ -791,8 +791,8 @@ function marketPage(m) {
   const pageTitle = isIndia ? 'India Transformer Hub' : m.name + ' Transformer Market, Grids & Tenders';
   const metaTitle = isIndia ? 'India Transformer Hub: Suppliers, News and Tenders' :
     m.slug === 'china' ? 'China Transformer Market: Suppliers and Tenders' :
-    (pageTitle + ' | TransformerPath').length <= 62 ? pageTitle :
-    (m.name + ' Transformer Market & Tenders | TransformerPath').length <= 62 ? m.name + ' Transformer Market & Tenders' :
+    (pageTitle + ' | TransformerPath').length <= 60 ? pageTitle :
+    (m.name + ' Transformer Market & Tenders | TransformerPath').length <= 60 ? m.name + ' Transformer Market & Tenders' :
     m.name + ' Transformer Market';
   const pageDescription = isIndia
     ? 'India transformer news, buyer tenders with IST submission times, contract awards and sourced supplier clusters across manufacturing, materials, testing and service.'

@@ -42,11 +42,7 @@ font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
 #tp-chapter-gate a.gate-buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
 background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;
 max-width:100%}
-#tp-chapter-gate p{line-height:1.5}
-#tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px}
-#tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
-border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;
-max-width:100%}
+#tp-chapter-gate p{line-height:1.5} #tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px} #tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px; border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none; max-width:100%}
 .chapter-move{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
 .chapter-move a{flex:1 1 16rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
 text-align:center;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:800}
@@ -59,74 +55,97 @@ if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
 return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
 if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Chapter 20 — Service, oil and spares", "isAccessibleForFree": false, "isPartOf": {"@type": "Course", "name": "TransformerPath — Transformer Design Curriculum", "url": "https://transformerpath.com/book/"}}</script>
 </head>
 <body>
 <div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
 <div class="gate-card">
 <p style="font-size:1.4rem;margin:0 0 8px">Learning plan lesson</p>
 <p id="tp-chapter-gate-title" style="font-size:1.35rem;font-weight:800;line-height:1.3;margin:0 0 12px">Chapter 20 is part of the Learning plan</p>
-<div class="gate-back">
-<p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p>
-<p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p>
-<p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p>
-</div>
-<p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>
-<p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
+<div class="gate-back"> <p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p> <p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p> <p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p> </div> <p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p> <p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
 <p><a href="/learn.html#design-chapter-20" style="color:#f5a623">Back to the chapter card</a></p>
 </div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="/machinery.html">Machinery</a>
           <a href="/laboratories.html">Testing Labs</a>
-          <a href="/services.html">Services &amp; Repair</a>
-          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="/markets.html">Markets</a>
-          <a href="/buyers-guide.html">Buyer's Guide</a>
-          <a href="/buy-early/">Buy early</a>
-          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="/lead-times/">Lead times</a>
           <a href="/bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="/projects.html">Projects</a>
-      <a href="/tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
         <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -200,8 +219,8 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Does 13.92 g mean the oil has failed?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>No. 20 mg/kg was an input. The limit is in the specification. The arithmetic only turns the result into a mass.</p></details></li>
 <li><p>A warranty of a stated number of years equals the loading-guide life. True or false?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>False. Warranty is a contract. Thermal life is a calculation in the loading-guide edition, at a stated hot-spot temperature.</p></details></li>
 <li><p>800 L at 0.87 kg/L and 20 mg/kg moisture. How many grams of water is that?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>800 × 0.87 = 696 kg. 696 × 20 mg/kg = 13920 mg = 13.92 g. The 20 mg/kg is an input, not a pass limit.</p></details></li>
-<li><p>Does 13.92 g mean the oil has failed?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>No. Whether 20 mg/kg is acceptable is the oil specification and the contract.</p></details></li>
-<li><p>A warranty period equals the loading-guide life. True or false?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>False. Warranty is a contract. Thermal life is a calculation in the loading-guide edition at a stated hot-spot temperature.</p></details></li>
+<li><p>The same oil reads 40 mg/kg instead of 20 mg/kg. How much water is in it now, and what stayed the same?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>Twice as much: 27.84 g. The oil mass is unchanged at 696 kg — only the concentration input moved. The arithmetic is a product of three stated inputs, and it moves with any one of them; that is all it does.</p></details></li>
+<li><p>Name one thing a warranty can do that a loading guide cannot.</p><details class="guide-card"><summary>Show answer to question 6</summary><p>Promise a remedy. A warranty is a contract term: within its period it can oblige the maker to repair, replace or pay. A loading guide calculates how insulation ages under stated thermal conditions. It promises nothing to anybody, which is why a warranty period can never be read as its output.</p></details></li>
 <li><p>A spares list says “one set of spares”. What is missing?</p><details class="guide-card"><summary>Show answer to question 7</summary><p>The parts. A bushing of a stated type, a fan of a stated duty, a gasket compound. The list has to name them.</p></details></li>
 <li><p>Can a dissolved-gas tool decide that a unit has failed?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>No. It arranges gases a laboratory has already measured. The interpretation limits are in the guide’s edition.</p></details></li>
 <li><p>Why is 0.87 kg/L stated rather than used as a universal density?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>Mineral-oil density varies. The oil specification has the density of the oil in the tank.</p></details></li>
@@ -216,6 +235,14 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <h2>Worked example: 696 kilograms, then 13.92 grams</h2>
 <p>800 × 0.87 = 696 kg. 696 × 20 / 1 000 000 kg = 0.01392 kg = 13.92 g. Change the density or the reported moisture and the grams change. Do not keep 13.92 if the inputs change.</p>
 <figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Moisture as a mass" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="48" fill="#e8edf4" font-size="16">800 L × 0.87 = 696 kg</text><text x="24" y="84" fill="#f5a623" font-size="16">× 20 mg/kg = 13.92 g</text><text x="24" y="118" fill="#9fb0c4" font-size="14">Not a pass or a fail</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">20 mg/kg and 0.87 kg/L are inputs. The limit is the oil specification.</figcaption></figure>
+
+<h2>Online monitoring, moisture and the honest limits of a digital twin</h2>
+<p>Periodic oil sampling gives a photograph; online dissolved-gas and moisture monitoring gives a film. The value is not the sensor — it is the trend. A gas level that is stable for a year and then doubles in a month is a different event from the same level reached slowly, and only continuous measurement shows the difference while there is still time to plan an outage. Moisture is similar: water moves between paper and oil with temperature, so a single moisture reading without the oil temperature at sampling is half a measurement. Online moisture sensors report relative saturation, which tracks the paper condition better than a one-off mg/kg figure — but only if the sensor is calibrated and the temperature is recorded with it.</p>
+<p>A digital twin, stripped of marketing, is a model of the unit fed with its own measurements: load, temperatures, gas and moisture trends, tap-changer operations. It earns its keep when it answers a question the raw data cannot — for example, how much life a planned overload consumes, using the loading-guide thermal model with this unit's measured hot-spot behaviour instead of nameplate assumptions. It does not earn its keep as a dashboard of gauges. Before buying monitoring, write down the decision each measurement will change: alarm limits, who is called, what outage is planned, what spares are held. A sensor with no decision attached is a subscription, not asset management.</p>
+<p>Worked check: an online monitor reports hydrogen rising from 80 to 160 ppm over 30 days on a unit that was stable near 80 ppm for a year. The absolute level may still sit below many guide thresholds, but the rate — roughly 2.7 ppm per day against a flat history — is the signal. The correct response is a confirmatory laboratory sample and a planned investigation, not waiting for a threshold crossing and not an emergency trip on one sensor.</p>
+<h3>Check yourself — new section</h3><ol><li><p>Why can a doubling gas trend matter before any threshold is crossed?</p><details class="guide-card"><summary>Show answer</summary><p>Because rate of change against the unit's own stable history signals a new process. Thresholds are population guides; the trend is this unit's evidence.</p></details></li><li><p>A moisture reading of 20 mg/kg is reported with no oil temperature. What is missing?</p><details class="guide-card"><summary>Show answer</summary><p>The context that makes it interpretable: water partitions between paper and oil with temperature, so the same paper condition gives different mg/kg at different temperatures.</p></details></li><li><p>What makes a digital twin more than a dashboard?</p><details class="guide-card"><summary>Show answer</summary><p>It runs a model of the specific unit on its own measurements to answer a decision question — such as life consumed by a planned overload — rather than only displaying gauges.</p></details></li></ol>
+<p>Use with this section: <a href="/tools/dga/">DGA interpreter</a> · <a href="/tools/duty-checker/">Duty checker</a>.</p>
+<p><small>Citation freshness, checked 19 December 2026: online dissolved-gas monitoring, online moisture monitoring for ageing assessment, breathing systems of liquid-filled transformers, and transformer digital twins are active CIGRE Study Committee A2 working-group topics (A2.67, A2/D1.74, A2/D1.66, A2/D2.65), and a transformer maintenance guide (A2.69) was completed in 2025, per the SC A2 annual report, ELECTRA No. 344, February 2026. Topic names only are cited; no guide text is reproduced. Source: <a href="https://a2.cigre.org/userfiles/files/Reports/ELECTRA_344-power-transformers-and-reactors.pdf">CIGRE SC A2 annual report (PDF)</a>.</small></p>
 <h2>Chapter summary</h2>
 <ul>
 <li>Warranty is a contract. It is not the loading-guide life.</li>
@@ -250,7 +277,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
       <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>

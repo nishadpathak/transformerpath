@@ -68,3 +68,40 @@ for path in ("/checkout", "/checkout/"):
         )
 
 print("netlify.toml OK — [build] parses, [functions] is a separate table, /checkout/?product=learning is not a self-redirect")
+
+# --- Redirect duplication gate (added 2026-12-26, FIX-ALL Stream D) ---
+# Census V4 counted 3,007 "duplicate" blocks by source alone, but 3,008 of the
+# 3,368 blocks carry `query` conditions that make them distinct rules (e.g.
+# /claim-listing/?company=<slug> -> that company's claim page). A duplicate is
+# a block whose ENTIRE parsed table repeats an earlier block. A conflict is
+# two blocks with the same routing key (from + query + conditions) but a
+# different to/status/force: Netlify would silently serve the first.
+import json as _json
+
+def _block_key(rule):
+    return _json.dumps(rule, sort_keys=True, default=str)
+
+def _routing_key(rule):
+    return _json.dumps(
+        {k: v for k, v in rule.items() if k not in ("to", "status", "force")},
+        sort_keys=True, default=str)
+
+_seen_blocks = {}
+_seen_routes = {}
+for _i, _rule in enumerate(redirects):
+    _bk = _block_key(_rule)
+    if _bk in _seen_blocks:
+        sys.exit(
+            "netlify.toml has an exact-duplicate [[redirects]] block at index %d "
+            "(first at index %d): %s" % (_i, _seen_blocks[_bk], _bk))
+    _seen_blocks[_bk] = _i
+    _rk = _routing_key(_rule)
+    _target = (_rule.get("to"), _rule.get("status"), _rule.get("force"))
+    if _rk in _seen_routes and _seen_routes[_rk][1] != _target:
+        sys.exit(
+            "netlify.toml has conflicting [[redirects]] blocks for routing key %s: "
+            "index %d sends to %r, index %d sends to %r (first wins at runtime)"
+            % (_rk, _seen_routes[_rk][0], _seen_routes[_rk][1], _i, _target))
+    _seen_routes.setdefault(_rk, (_i, _target))
+
+print("netlify.toml redirect gate OK — %d blocks, 0 exact duplicates, 0 routing-key conflicts" % len(redirects))

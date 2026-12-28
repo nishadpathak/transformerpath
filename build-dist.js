@@ -108,7 +108,7 @@ const ROOT_JS = [
 
 // Everything else at the root that must ship.
 const ROOT_OTHER = [
-  'robots.txt', 'llms.txt', 'llms-full.txt', 'ads.txt', 'sitemap.xml', 'feed.xml', 'intel-feed.xml',
+  'robots.txt', 'llms.txt', 'llms-full.txt', 'ads.txt', 'sitemap.xml', 'intel-feed.xml',
   '708542dc0d4469cd0eb65a3ffd32300c.txt', // IndexNow key file
   'manifest.webmanifest', 'favicon.ico', 'apple-touch-icon.png',
   '_redirects', '_headers',
@@ -328,8 +328,9 @@ let stampErrors = 0;
     if (e.isDirectory()) { stampWalk(p); continue; }
     if (!e.name.endsWith('.html')) continue;
     const rel = path.relative(DIST, p).split(path.sep).join('/');
-    // Ownership file must be published byte-for-byte (no footer, consent, or ads).
-    if (rel === 'fo-verify.html') continue;
+    // Ownership and webmaster verification files must be published byte-for-byte
+    // (no footer, consent, or ads).
+    if (rel === 'fo-verify.html' || rel === 'yandex_3a60c13f0b62b4c1.html') continue;
     let html;
     try { html = fs.readFileSync(p, 'utf8'); }
     catch (err) { console.error('  ! unreadable ' + rel); stampErrors++; continue; }

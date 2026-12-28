@@ -26,7 +26,7 @@ const rewrites = {
   'transformer-inquiry': 'Why it matters before quoting',
   'cooling-and-temperature-rise': 'IEC vs. IEEE rise limits',
   'vector-group-and-paralleling': 'Risk when mismatched',
-  'site-tests-before-energization': 'Purpose before first energization',
+  'site-tests-before-energization': 'Purpose before first energisation',
   'frequency-response-analysis': 'Factory / commissioning baseline',
   'loading-above-nameplate': 'IEC 60076-7 &amp; IEEE C57.91'
 };

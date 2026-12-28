@@ -40,6 +40,7 @@ const intel = schema.newsArticleNode('https://transformerpath.com/intel/2026/12/
   id: 'item', headline: 'Intel item', datePublished: '2026-12-16', publisher: 'Source Outlet', sourceUrl: 'https://outlet.example/a'
 });
 assert(intel['@type'] === 'NewsArticle' && intel.isPartOf['@type'] === 'WebSite', 'intel NewsArticle isPartOf WebSite');
+assert(intel.image === 'https://transformerpath.com/brand/og-image.png', 'intel NewsArticle carries the site image');
 
 /* Dataset — tenders/census, accurate coverage, no licence claim. */
 const ds = schema.datasetNode('https://transformerpath.com/tenders.html', {

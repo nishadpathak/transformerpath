@@ -31,6 +31,28 @@ const ASSETS = (() => {
 const HEAD = abs(fs.readFileSync('_partials/header.html', 'utf8').trim());
 const FOOT = abs(fs.readFileSync('_partials/footer.html', 'utf8').trim());
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function cutTitleWord(s, max) {
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const sp = s.lastIndexOf(' ', max);
+  return (sp > 0 ? s.slice(0, sp) : s.slice(0, max)).replace(/[\s,;:—–(-]+$/g, '').trim();
+}
+/* Length as written into the HTML file: esc() expands & < > so a title
+ * that measures 60 in JS can measure 64 in the file. The census counts
+ * file text, so every title budget below is an escaped-length budget. */
+function escTitleLen(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').length;
+}
+/* Title budget is 60 chars (census V4 counts >60 as a defect): drop template
+ * boilerplate first; cut the entity name only at a word edge, only when the
+ * bare name plus brand still exceeds the budget. Full name stays in H1. */
+function fitKnowledgeTitle(title) {
+  const brand = ' | TransformerPath';
+  const full = String(title || '') + brand;
+  if (escTitleLen(full) <= 60) return full;
+  return cutTitleWord(title, 60 - brand.length) + brand;
+}
+
 function slugify(s) { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/&/g, 'and').replace(/['’´]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); }
 
 const KSOURCES = JSON.parse(fs.readFileSync('data/knowledge-sources.json', 'utf8')).articles || {};
@@ -2270,10 +2292,11 @@ function toc(secs) { return '<ul>' + secs.map(function (s) { return '<li><a href
 function articlePage(a) {
   const { componentSlugHref } = require('./lib/component-href');
   const compLinks = (a.comps || []).map(function (c) { return '<a class="tpill" href="' + componentSlugHref('../', c) + '">' + esc(COMPONENTS[c] || c) + '</a>'; }).join(' ');
-  const today = '27 Aug 2026';
-  const updated = a.updated ? fmt(a.updated) : '20 Oct 2026'; // default: knowledge technical audit
+  /* No template-hardcoded Published/Updated dates (FIX-ALL 2026-12-26):
+   * a date prints only when the article record itself carries one. */
+  const updated = a.updated ? fmt(a.updated) : '';
   const ct = Math.round((a.minutes * 200 + 40) / 55); // rough words ≈ minutes
-  const meta = '<div class="ameta"><span>Published ' + today + '</span><span>Updated ' + updated + '</span><span>' + a.minutes + ' min read</span><span class="lvl">' + esc(a.level) + '</span><span class="topic">' + esc(a.topic) + '</span></div>';
+  const meta = '<div class="ameta">' + (updated ? '<span>Updated ' + updated + '</span>' : '') + '<span>' + a.minutes + ' min read</span><span class="lvl">' + esc(a.level) + '</span><span class="topic">' + esc(a.topic) + '</span></div>';
   const body = a.sections.map(function (s) {
     if (!Array.isArray(s) || typeof s[0] !== 'string' || typeof s[1] !== 'string' || s[0].length < 2 || s[1].length < 2) {
       throw new Error('knowledge section must be [title, body] in ' + a.slug);
@@ -2298,12 +2321,12 @@ function articlePage(a) {
   const faq = [
     { q: a.question, a: a.quick }];
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(function (f) { return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) };
-  const techSchema = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: a.title, datePublished: '2026-08-27', dateModified: a.updated || '2026-10-20', author: { '@type': 'Organization', name: 'TransformerPath', url: 'https://transformerpath.com/' }, publisher: { '@type': 'Organization', name: 'TransformerPath' }, mainEntityOfPage: 'https://transformerpath.com/knowledge/' + a.slug + '.html' };
+  const techSchema = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: a.title, datePublished: a.updated || undefined, dateModified: a.updated || undefined, author: { '@type': 'Organization', name: 'TransformerPath', url: 'https://transformerpath.com/' }, publisher: { '@type': 'Organization', name: 'TransformerPath' }, mainEntityOfPage: 'https://transformerpath.com/knowledge/' + a.slug + '.html' };
   const schema = '<script type="application/ld+json">' + JSON.stringify(faqSchema) + '</script><script type="application/ld+json">' + JSON.stringify(techSchema) + '</script>';
   const liS = (a.quick.length > 155 ? a.quick.slice(0, 150).replace(/\s+\S*$/, '') + '…' : a.quick);
 
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
-    '<title>' + esc(a.title) + ' | TransformerPath</title>' +
+    '<title>' + esc(fitKnowledgeTitle(a.title)) + '</title>' +
     '<meta name="description" content="' + esc(liS) + '">' +
     '<link rel="canonical" href="https://transformerpath.com/knowledge/' + a.slug + '.html">' +
     '<meta property="og:type" content="article"><meta property="og:site_name" content="TransformerPath">' +

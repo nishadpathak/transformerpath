@@ -421,7 +421,7 @@ var chapters = [
         'List the other conditions displacement does not settle.'
       ]),
       h2('The clock is a lag'),
-      p('The letters say how the windings are connected. D is delta, Y or y is star, n means the neutral is brought out, z is zigzag. The digit is the clock. In the IEC convention used with IEC 60076-1, the clock number times 30° is the angle by which the low-voltage line-to-neutral vector lags the high-voltage line-to-neutral vector. Clock 12 is zero lag. Clock 1 is 30° lag. Clock 11 is 11 × 30° = 330° lag, which is the same position as a 30° lead if you reverse the sentence. Say lag, and the arithmetic stays in one direction.'),
+      p('The letters say how the windings are connected. D is delta, Y or y is star, n means the neutral is brought out, z is zigzag. The digit is the clock. In the IEC convention used with IEC 60076-1, the clock number times 30° is the angle by which the low-voltage line-to-neutral vector lags the high-voltage line-to-neutral vector. Clock 0 is zero lag — the in-phase position, at the top of the clock face. The clock numbers run 0 to 11; there is no clock 12. Clock 1 is 30° lag. Clock 11 is 11 × 30° = 330° lag, which is the same position as a 30° lead if you reverse the sentence. Say lag, and the arithmetic stays in one direction.'),
       p('Dyn11 is a common distribution group: delta high voltage, star low voltage, neutral out, 330° lag. The delta gives a path for third-harmonic magnetising current. The star gives a neutral for four-wire loads. Those are reasons it is common. They are not a rule that every unit is Dyn11.'),
       h2('Worked example: two clocks that do not match'),
       note(SHARED),

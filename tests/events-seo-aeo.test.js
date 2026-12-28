@@ -157,7 +157,10 @@ assert(hubPage.includes('Tracked editions') && hubPage.includes('CollectionPage'
 assert.strictEqual(sitemap.isPastEventPage('events/saudi-smart-grid-2026/index.html', TODAY), true);
 assert.strictEqual(sitemap.isPastEventPage('events/step-power-transformers-2027/index.html', TODAY), false);
 assert.strictEqual(sitemap.isPastEventPage('events/step-power-transformers/index.html', TODAY), false);
-assert.strictEqual(sitemap.rowDecision('events/saudi-smart-grid-2026/index.html', '2026-12-01'), 'omit');
+// 2026-12-26 sitemap-completion policy: past editions are indexable,
+// self-canonical pages and are now OFFERED (dated by their content/register
+// dates); rowDecision no longer omits them. isPastEventPage still detects them.
+assert.strictEqual(sitemap.rowDecision('events/saudi-smart-grid-2026/index.html', '2026-12-01'), 'include');
 
 /* Concluded vs upcoming: Middle East Energy 2026 (concluded) vs 2027.
  * Concluded editions stay indexed historical records with past-tense

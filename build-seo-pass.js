@@ -26,7 +26,7 @@ function walk(dir, out) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);
-    else if (e.name.endsWith('.html') && e.name !== 'fo-verify.html') out.push(p);
+    else if (e.name.endsWith('.html') && e.name !== 'fo-verify.html' && e.name !== 'yandex_3a60c13f0b62b4c1.html') out.push(p);
   });
   return out;
 }
@@ -252,8 +252,11 @@ async function main() {
     if (item.eventProfile) eventProfiles.push(item);
     else otherPages.push(item);
   });
-  assignUnique(otherPages, 'title', 12, 65);
-  assignUnique(eventProfiles, 'title', 12, 65);
+  /* Title window max is 60 (census V4 counts >60 as a defect; FIX-ALL
+   * 2026-12-26). Was 65, which let the disambiguator re-lengthen fitted
+   * titles back over the budget. */
+  assignUnique(otherPages, 'title', 12, 60);
+  assignUnique(eventProfiles, 'title', 12, 60);
   items.forEach(function (item) {
     item.draft = item.draftDesc;
     item.pads = item.padsDesc;

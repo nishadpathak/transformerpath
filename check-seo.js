@@ -82,7 +82,7 @@ function walk(dir, out) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);
-    else if (e.name.endsWith('.html') && e.name !== 'fo-verify.html') out.push(p);
+    else if (e.name.endsWith('.html') && e.name !== 'fo-verify.html' && e.name !== 'yandex_3a60c13f0b62b4c1.html') out.push(p);
   });
   return out;
 }
@@ -171,7 +171,8 @@ files.forEach(function (file) {
   }
 
   const eventProfile = /data-tp-event-role="(?:hub|edition)"/.test(source);
-  const titleMax = 65;
+  const titleMax = 60; /* FIX-ALL 2026-12-26 title budget (was 65) */
+  const escLen = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').length;
   const geoTitle = /^directory\/(?:region|country)\/[^/]+\/index\.html$/.test(rel) &&
     /^.+ transformer manufacturers \| TransformerPath$/.test(title);
   const templatedTitle = /^(?:manufacturers|markets|guides)\//.test(rel) ||
@@ -179,7 +180,7 @@ files.forEach(function (file) {
     /^tenders\/[^/]+\/index\.html$/.test(rel);
   const approvedTitle = templatedTitle ? '' : require('./lib/title-defect-fixes').forRel(rel);
   if (approvedTitle && title !== approvedTitle) fail(rel + ': flagged title differs (' + title + ')');
-  const approvedLong = !!(approvedTitle && title === approvedTitle && title.length > titleMax);
+  const approvedLong = !!(approvedTitle && title === approvedTitle && escLen(title) > titleMax);
   const intelTitle = rel === 'intel.html' &&
     title === 'Daily Transformer Intel — tenders and awards | TransformerPath';
   const sitePrepTitle = rel === 'knowledge/transformer-site-preparation.html' &&
@@ -189,20 +190,20 @@ files.forEach(function (file) {
     /\| Transformer Events \| TransformerPath$/.test(title) &&
     title.length <= 140;
   const hydrogenExpoTitle = rel === 'events/hydrogen-and-carbon-capture-technology-expo-mena-2027/index.html' &&
-    title === 'Hydrogen & CCUS Technology Expo MENA 2027, Abu Dhabi | TransformerPath';
+    title === 'Hydrogen & CCUS Expo MENA 2027, Abu | TransformerPath';
   if (/[—–-]\s+(?:site guide|transformer industry(?: platform)?|guide)\b/i.test(title)) fail(rel + ': template title suffix (' + title + ')');
   if (/[—–-]\s+editions\b/.test(title)) fail(rel + ': em dash editions (' + title + ')');
   if (/[—–-]\s+Transformer (?:Project|Tender)\b/.test(title)) fail(rel + ': cut project or tender title (' + title + ')');
   const keepsBrand = /\|\s*TransformerPath$/.test(title);
   if (!approvedLong && !geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && title.length < 12) fail(rel + ': title length ' + title.length + ' (' + title + ')');
-  if (!approvedLong && !geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && title.length > titleMax && keepsBrand) fail(rel + ': title length ' + title.length + ' (' + title + ')');
-  if (!fullHitachiTitle && !hydrogenExpoTitle && !intelTitle && !sitePrepTitle && title.length + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title) && title.indexOf('TransformerPath') === -1) {
+  if (!approvedLong && !geoTitle && !intelTitle && !sitePrepTitle && !fullHitachiTitle && !hydrogenExpoTitle && escLen(title) > titleMax && keepsBrand) fail(rel + ': title length ' + escLen(title) + ' (' + title + ')');
+  if (!fullHitachiTitle && !hydrogenExpoTitle && !intelTitle && !sitePrepTitle && escLen(title) + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title) && title.indexOf('TransformerPath') === -1) {
     fail(rel + ': title omits the brand though it fits (' + title + ')');
   }
   if (eventProfile) {
     const brands = title.match(/TransformerPath/g) || [];
     if (brands.length > 1) fail(rel + ': event title brand count ' + brands.length + ' (' + title + ')');
-    if (title.length + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title)) fail(rel + ': event title suffix (' + title + ')');
+    if (escLen(title) + ' | TransformerPath'.length <= titleMax && !/\|\s*TransformerPath$/.test(title)) fail(rel + ': event title suffix (' + title + ')');
     if (/\sprofile\b/i.test(title) || /\| transformer event\b/i.test(title)) {
       fail(rel + ': old event title (' + title + ')');
     }
@@ -443,14 +444,26 @@ files.forEach(function (file) {
 
   if (rel === 'intel.html') {
     cat.intelArticles.forEach(function (it) {
-      const found = nodes.some(function (n) {
+      const found = nodes.find(function (n) {
         return n['@type'] === 'NewsArticle' &&
           n.headline === it.headline &&
           n.datePublished === it.datePublished &&
           ((n.author && (n.author.name || n.author)) || (n.publisher && n.publisher.name));
       });
       if (!found) fail('intel.html: missing NewsArticle for ' + it.id);
+      else {
+        if (!found.image) fail('intel.html: NewsArticle missing image for ' + it.id);
+        const key = String(it.sourceUrl || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '').split('?')[0].toLowerCase();
+        const canonical = (key && cat.intelPageByUrl && cat.intelPageByUrl[key]) || '';
+        if (canonical && found.url !== canonical) fail('intel.html: NewsArticle missing canonical url for ' + it.id);
+      }
     });
+  }
+
+  if (/^intel\/\d{4}\/\d{2}\/[^/]+\/index\.html$/.test(rel)) {
+    const article = nodes.find(function (n) { return n['@type'] === 'NewsArticle'; });
+    if (!article) fail(rel + ': missing NewsArticle');
+    else if (!article.image) fail(rel + ': NewsArticle missing image');
   }
 
   if (/^manufacturers\/[^/]+\/index\.html$/.test(rel) && cat.companies[rel.split('/')[1]]) {

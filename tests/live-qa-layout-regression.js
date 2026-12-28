@@ -40,8 +40,8 @@ check('Learn lays out low-width link groups without fixed-size columns',
   /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/.test(learn));
 const chapterIds = (html) => [...html.matchAll(/id="(design-chapter-\d+)"/g)].map((m) => m[1]);
 const chapterAnchors = chapterIds(learn);
-check('Learn provides stable no-JavaScript anchors for all 26 chapters',
-  chapterAnchors.length === 26 && chapterAnchors.every((id, i) => id === 'design-chapter-' + (i + 1)));
+check('Learn provides stable no-JavaScript anchors for all 27 chapters',
+  chapterAnchors.length === 27 && chapterAnchors.every((id, i) => id === 'design-chapter-' + (i + 1)));
 const enhance = (learn.match(/<script>\s*(\/\/ Design curriculum summaries;[\s\S]*?)<\/script>/) || [])[1];
 const elements = {featured:{hidden:true}, curriculum:{}, seriespath:{}};
 try {

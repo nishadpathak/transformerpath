@@ -42,11 +42,7 @@ font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
 #tp-chapter-gate a.gate-buy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
 background:#f5a623;color:#0d1b2e;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;
 max-width:100%}
-#tp-chapter-gate p{line-height:1.5}
-#tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px}
-#tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
-border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;
-max-width:100%}
+#tp-chapter-gate p{line-height:1.5} #tp-chapter-gate .gate-back{border:1px solid #2c3e57;border-radius:10px;padding:14px 16px;margin:0 0 16px} #tp-chapter-gate a.gate-recover{display:inline-flex;align-items:center;justify-content:center;min-height:44px; border:1px solid #f5a623;color:#f5a623;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none; max-width:100%}
 .chapter-move{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
 .chapter-move a{flex:1 1 16rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
 text-align:center;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:800}
@@ -59,74 +55,97 @@ if(record&&Number(record.expiry)>Date.now())return true;}catch(e){}
 return /(?:^|;\s*)tp_ent=[^;]+/.test(document.cookie||"");} 
 if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Chapter 24 — Fire and oil containment", "isAccessibleForFree": false, "isPartOf": {"@type": "Course", "name": "TransformerPath — Transformer Design Curriculum", "url": "https://transformerpath.com/book/"}}</script>
 </head>
 <body>
 <div id="tp-chapter-gate" role="region" aria-label="Learning plan lesson" hidden>
 <div class="gate-card">
 <p style="font-size:1.4rem;margin:0 0 8px">Learning plan lesson</p>
 <p id="tp-chapter-gate-title" style="font-size:1.35rem;font-weight:800;line-height:1.3;margin:0 0 12px">Chapter 24 is part of the Learning plan</p>
-<div class="gate-back">
-<p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p>
-<p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p>
-<p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p>
-</div>
-<p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>
-<p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
+<div class="gate-back"> <p style="margin:0 0 6px;font-weight:800">Already paid? Get back in first</p> <p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p> <p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p> </div> <p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p> <p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>
 <p><a href="/learn.html#design-chapter-24" style="color:#f5a623">Back to the chapter card</a></p>
 </div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
-  <style>
-    @media (min-width: 1024px) {
-      #mainNav > .tpnav-more { display: block; }
-    }
-  </style>
   <div class="container nav">
-    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><svg class="logo-mark" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav class="tpnav" id="mainNav" aria-label="Primary">
-      <a href="/intel.html">Intel</a>
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
       <div class="tpnav-dropdown">
         <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
         <div class="tpnav-dropdown-panel" role="menu">
           <a href="/manufacturers.html">Manufacturers</a>
-          <a href="/map.html">Industry Map</a>
-          <a href="/grids.html">Global Grids</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
           <a href="/components.html">Components &amp; Materials</a>
-          <a href="/machinery.html">Machinery</a>
           <a href="/laboratories.html">Testing Labs</a>
-          <a href="/services.html">Services &amp; Repair</a>
-          <a href="/rental-emergency.html">Rental &amp; emergency providers</a>
-          <a href="/markets.html">Markets</a>
-          <a href="/buyers-guide.html">Buyer's Guide</a>
-          <a href="/buy-early/">Buy early</a>
-          <a href="/spare-capacity/">Mid-tier makers</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
           <a href="/lead-times/">Lead times</a>
           <a href="/bottlenecks/">Bottlenecks</a>
           <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
         </div>
       </div>
-      <a href="/projects.html">Projects</a>
-      <a href="/tenders.html">Tenders</a>
-      <a href="/events.html">Events</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/guides/">Guides</a>
-      <a href="/rfq.html">RFQ</a>
-      <div class="tpnav-more">
-        <button type="button" class="tpnav-more-btn" aria-expanded="false" aria-haspopup="true">More</button>
-        <div class="tpnav-more-panel" role="menu">
-          <a href="/tools.html" role="menuitem">Engineering</a>
-          <a href="/standards.html" role="menuitem">Standards &amp; Codes</a>
-          <a href="/for-manufacturers.html" role="menuitem">For Manufacturers</a>
-          <a href="/pricing.html" role="menuitem">Pricing Plans</a>
-          <a href="/verified.html" role="menuitem">Verified Profiles</a>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
         </div>
       </div>
       <span class="tpnav-utils">
         <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
         <span class="tp-auth" data-tp-auth hidden></span>
-        <a href="/workspace.html" data-tp-account>Account</a>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
         <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
       </span>
     </nav>
@@ -186,7 +205,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 </ul>
 <h2>Two lines on the specification</h2>
 <p>The fire point of the liquid changes how a fire can start and how it behaves. Mineral oil, natural ester, synthetic ester and silicone liquid are different products with different specifications. IEC 60296 specifies mineral insulating oils. Ester liquids have their own specifications. Choosing a higher fire point does not, by itself, contain a spill, and it does not let you keep a temperature-rise design that was calculated for a different liquid. Containment — a bund, a tank, an oil-water separator — answers the question of where the liquid goes if it leaves the transformer. Write both lines.</p>
-<p>Nitrogen injection, water deluge and pressure relief are different actions. Pressure relief limits tank pressure. A deluge is a fire-protection system designed for the site. Nitrogen injection is a system that tries to starve a fire and to limit oxygen. Each one is sized by its supplier against the site rule. This lesson names them so they are not confused with each other. It does not size a nozzle or a nitrogen cylinder.</p>
+<p>Nitrogen injection, water deluge and pressure relief are different actions. Pressure relief limits tank pressure. A deluge is a fire-protection system designed for the site. Nitrogen injection (a nitrogen-injection fire protection system) works by drain and stir: on a fire signal it drains a set quantity of hot oil from the top of the tank, isolates the conservator, and injects nitrogen at the tank bottom so the rising gas stirs the oil and brings the surface oil below its flash point. Cooling the surface is the extinguishing mechanism; the nitrogen blanket over the oil is a secondary effect. Each one is sized by its supplier against the site rule. This lesson names them so they are not confused with each other. It does not size a nozzle or a nitrogen cylinder.</p>
 <h2>Worked example: the bund holds the oil the site rule names</h2>
 <p class="guide-note">This is a teaching example. It is not a rating, a test result, or a limit from IEC 60076 or IEEE C57. Where a number depends on the edition or the manufacturer, the lesson says so. The site rule in the example is: the bund must hold the full oil volume. That is this example’s rule, not a claim about every fire code. 800 L is the same stated volume as Chapter 7.</p>
 <ul>
@@ -202,10 +221,10 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <li><p>Does a higher fire point remove the bund?</p><details class="guide-card"><summary>Show answer to question 2</summary><p>No. Fire behaviour and containment are separate lines. A liquid that is harder to ignite can still spill.</p></details></li>
 <li><p>Is 22.4 L the bund volume?</p><details class="guide-card"><summary>Show answer to question 3</summary><p>No. 22.4 L is thermal expansion of 800 L over 40 K at 0.0007 per kelvin. The bund example is the whole 800 L, under a site rule that asks for the full volume.</p></details></li>
 <li><p>The example site rule says the bund holds the full 800 L. How many cubic metres is that?</p><details class="guide-card"><summary>Show answer to question 4</summary><p>0.800 m³. Rain, firefighting water and freeboard are extra only if the site rule says they are.</p></details></li>
-<li><p>Is 22.4 L the bund volume?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>No. 22.4 L is thermal expansion of 800 L over 40 K at 0.0007 per kelvin. The bund example is the whole 800 L under a stated site rule.</p></details></li>
-<li><p>A higher fire point removes the bund. True or false?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>False. Fire behaviour and containment are separate lines. A liquid that is harder to ignite can still spill.</p></details></li>
+<li><p>The liquid in the example changes from mineral oil to an ester. Which parts of the design reopen, and which calculation stays?</p><details class="guide-card"><summary>Show answer to question 5</summary><p>The thermal design and the material compatibility reopen: an ester is a different product, with its own specification. The bund calculation stays — the spill is still the 800 L in the tank, 0.800 m³ under this example’s site rule.</p></details></li>
+<li><p>The site rule changes from “the full tank volume” to “110 percent of the largest tank”. What happens to the example's 0.800 m³ bund figure?</p><details class="guide-card"><summary>Show answer to question 6</summary><p>It is recomputed under the new rule: 1.10 × 800 L = 880 L = 0.880 m³. The bund volume was never a property of the oil or the transformer — it is the site rule applied to the tank. Change the rule and the figure changes, which is why this chapter always names the rule beside the number.</p></details></li>
 <li><p>Name the IEC specification this chapter uses for mineral insulating oil.</p><details class="guide-card"><summary>Show answer to question 7</summary><p>IEC 60296. Ester liquids have their own specifications. Do not carry a mineral-oil thermal design onto an ester without saying so.</p></details></li>
-<li><p>Pressure relief, deluge and nitrogen injection are one system. True or false?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>False. Pressure relief limits tank pressure. A deluge is a fire-protection system. Nitrogen injection tries to limit oxygen. Each is sized by its supplier against the site rule.</p></details></li>
+<li><p>Pressure relief, deluge and nitrogen injection are one system. True or false?</p><details class="guide-card"><summary>Show answer to question 8</summary><p>False. Pressure relief limits tank pressure. A deluge is a fire-protection system. Nitrogen injection drains hot top oil, isolates the conservator, and stirs the oil with injected nitrogen to bring the surface below flash point. Each is sized by its supplier against the site rule.</p></details></li>
 <li><p>Why does this page not size a nozzle or a nitrogen cylinder?</p><details class="guide-card"><summary>Show answer to question 9</summary><p>Those sizes belong to the supplier and the site rule. Naming the systems is not sizing them.</p></details></li>
 </ol>
 <h2>Use with this lesson</h2>
@@ -218,6 +237,15 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
 <h2>Worked example: 800 litres is 0.800 cubic metres</h2>
 <p>800 L = 0.800 m³. If the site rule adds rain, the bund is larger by whatever that rule says. This arithmetic stops at the oil. A higher fire point does not shrink 0.800 m³.</p>
 <figure style="margin:16px 0"><svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Spill volume is not the expansion volume" style="display:block;max-width:100%;height:auto;background:#0d1b2e;border:1px solid #1e3a5c;border-radius:12px"><text x="24" y="48" fill="#e8edf4" font-size="16">Bund example 0.800 m³</text><text x="24" y="86" fill="#f5a623" font-size="16">Expansion example 22.4 L</text><text x="24" y="120" fill="#9fb0c4" font-size="14">Different duties</text></svg><figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">The site rule in the bund example is “hold the full oil volume”. It is not claimed as every fire code.</figcaption></figure>
+
+<h2>Retrofill and life-cycle assessment: changing the liquid, counting the whole life</h2>
+<p>Retrofill means draining the mineral oil from a transformer in service and refilling it with a different liquid, usually an ester, without changing the windings. The reasons are written on two different lines, and they should not be merged. The fire line: an ester has a higher fire point than mineral oil, so a retrofilled unit can change the fire-protection conversation at a constrained site — the subject of this chapter. The environment line: esters are more readily biodegradable than mineral oil, so a spill that reaches soil or water is a different event. Neither line is a thermal upgrade. An ester is more viscous than mineral oil, it moves heat differently, and it holds far more dissolved water; a unit that was temperature-rise tested on mineral oil has not been temperature-rise tested on ester, and Chapter 6's warning applies unchanged: do not carry a thermal design from one liquid to another without saying so and re-checking it.</p>
+<p>Three facts decide whether a retrofill is a plan or a wish. First, residual oil: draining does not empty a transformer. Oil stays in the windings, the radiators and the conservator system, and that remainder mixes with the new liquid; the more mineral oil remains, the more the fill behaves like the old liquid, including its fire point. The procedure therefore states how the unit is drained, whether it is flushed, and what residual share the supplier accepts — get that share as a number, not as the word "thoroughly". Second, compatibility: gaskets, paints, adhesives and the materials in bushings and the tap-changer were chosen for mineral oil; the retrofill file names each material and its evidence for ester service, for the accessories as well as the main tank. Third, the record: after retrofill the nameplate story changes — oil tests, dissolved-gas interpretation and moisture readings belong to the new liquid's guides, and every future sample has to be read against the liquid actually in the tank.</p>
+<p>Worked check: a unit holds 10,000 L. The retrofill procedure leaves a stated 4% of the old fill in the windings and pipework. That is 0.04 × 10,000 = 400 L of mineral oil mixing into the ester fill. Whether 400 L is acceptable is the supplier's stated limit for this liquid and this purpose — this lesson does not print one. The arithmetic only shows why "drained" is not the same as "empty", and why the residual share belongs in the contract, not in a verbal assurance.</p>
+<p>Life-cycle assessment asks a wider question: what does this transformer cost the environment across its whole life — materials and manufacture, transport, the losses it converts to heat for decades in service, maintenance, and end of life. Two disciplines make an LCA honest. The boundary must be stated: an assessment that stops at the factory gate and one that includes forty years of losses are not two answers to the same question, and in service the loss term is often the largest line, which is why Chapter 18's loss evaluation and an LCA can point the same way. And the functional unit must match: per transformer is meaningless across ratings; per unit of power delivered over a stated life at a stated load is a comparison. An LCA with no stated boundary and no stated load is a brochure, not an assessment.</p>
+<h3>Check yourself — new section</h3><ol><li><p>A retrofill raises the fire point. Does it also re-rate the transformer's temperature rise?</p><details class="guide-card"><summary>Show answer</summary><p>No. The unit was temperature-rise tested on the original liquid. An ester moves heat differently, so the thermal design has to be re-checked and the change stated — a higher fire point is not a thermal upgrade.</p></details></li><li><p>A 10,000 L unit is drained for retrofill and 4% of the old fill remains. How much mineral oil mixes into the new liquid?</p><details class="guide-card"><summary>Show answer</summary><p>0.04 × 10,000 = 400 L. Whether that share is acceptable is the supplier's stated limit; the arithmetic shows why 'drained' is not 'empty' and why the residual share belongs in the contract.</p></details></li><li><p>Two LCAs of similar transformers disagree. What two statements decide whether they can be compared at all?</p><details class="guide-card"><summary>Show answer</summary><p>The boundary (factory gate only, or manufacture plus service losses plus end of life) and the functional unit (per transformer, or per unit of power delivered over a stated life at a stated load). Different boundaries answer different questions.</p></details></li></ol>
+<p>Use with this section: <a href="/learn/volume-21/module-1/">Free module: fire, oil, noise and life</a> · <a href="/explorer.html">3D model</a> · <a href="/tools.html">Tools hub</a>.</p>
+<p><small>Citation freshness, checked 26 December 2026: retrofill of mineral oil in transformers (JWG A2/D1.72), modern insulating liquids qualification for OLTC, bushings and other accessories (JWG A2/D1.71) and life cycle assessment of transformers (JWG A2/C3.70) are listed as active on the <a href="https://a2.cigre.org/GB/technical-activities/working-groups-list">CIGRE SC A2 working-group list</a>. Topic names only are cited here; no guide text is reproduced, and the edition named in your contract governs.</small></p>
 <h2>Chapter summary</h2>
 <ul>
 <li>Fire behaviour and containment are separate specification lines.</li>
@@ -252,7 +280,7 @@ if(paid())document.documentElement.removeAttribute("data-chapter-locked");})();
       <div><p class="footer-col-label">ENGINEERING</p><a href="/tools.html">Engineering Hub</a><a href="/calculator.html">Design Calculator</a><a href="/explorer.html">3D Interactive Models</a><a href="/standards.html">Standards &amp; Codes</a><a href="/knowledge.html">Knowledge Base</a><a href="/case-studies.html">Case Studies</a></div>
       <div><p class="footer-col-label">LEARN</p><a href="/learn.html">Learning Hub</a><a href="/guides/">Practical guides</a><a href="/engineer-track.html">Design Engineer Track</a><a href="/academy.html">Academy 3D Tools</a><a href="/books.html">Books</a><a href="/education.html">Education</a></div>
       <div><p class="footer-col-label">BUSINESS</p><a href="/for-manufacturers.html">For Manufacturers</a><a href="/pricing.html">Pricing Plans</a><a href="/verified.html">Verified Profiles</a><a href="/sponsor.html">Sponsorship</a><a href="/associations.html">Associations</a><a href="/media.html">Media</a></div>
-      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="/about.html">About Us</a><a href="/workspace.html">Account</a><a href="/faq.html">FAQ</a><a href="/methodology.html">Methodology</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a></div>
       <div><p class="footer-col-label">CONTACT</p>
         <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
         <a href="/privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>
