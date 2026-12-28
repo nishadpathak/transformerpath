@@ -36,16 +36,22 @@
     if (!node) return;
     if (event.preventDefault) event.preventDefault();
     var product = node.getAttribute('data-csv-product') || '';
+    var card = node.closest && node.closest('.csv-card');
+    var status = card && card.querySelector ? card.querySelector('.csv-checkout-status') : null;
+    function say(message) { if (status) status.textContent = message; }
+    var failure = 'Checkout could not open. Please try again. If you already paid, do not pay again; contact hello@transformerpath.com.';
     var fetchPlan = pageFetch();
-    if (!fetchPlan) return;
-    fetchPlan('/data/csv-pay-plans.json', { credentials: 'same-origin' })
-      .then(function (res) { return res.ok ? res.json() : {}; })
+    if (!fetchPlan) { say(failure); return; }
+    say('Opening checkout…');
+    return Promise.resolve().then(function () {
+      return fetchPlan('/data/csv-pay-plans.json', { credentials: 'same-origin' });
+    }).then(function (res) { return res.ok ? res.json() : {}; })
       .then(function (doc) {
         var plans = doc && doc.plans && typeof doc.plans === 'object' ? doc.plans : {};
-        if (!plans[product]) return;
-        go('/checkout/?product=' + encodeURIComponent(product));
+        if (!Object.prototype.hasOwnProperty.call(plans, product) || !plans[product]) { say(failure); return; }
+        if (!go('/checkout/?product=' + encodeURIComponent(product))) say(failure);
       })
-      .catch(function () {});
+      .catch(function () { say(failure); });
   }
 
   function boot() {

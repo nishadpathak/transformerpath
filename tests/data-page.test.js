@@ -72,35 +72,44 @@ Object.keys(prices).forEach(function (product) {
   check(product + ' shows its approved price', html.indexOf('$' + prices[product]) !== -1 && pay.LINKS[product].amountUsd === prices[product]);
 });
 
+check('sample navigation precedes checkout and all targets exist',
+  html.indexOf('aria-label="Free CSV samples"') < html.indexOf('id="csv-checkouts"') &&
+  ['directory', 'tenders', 'awards'].every(key => html.includes('href="#' + key + '-sample"') && html.includes('id="' + key + '-sample"')));
+check('pricing leads to the free directory sample before checkout',
+  fs.readFileSync('pricing.html', 'utf8').includes('href="/data.html#directory-sample"'));
+check('checkout has one inline status per product',
+  (html.match(/class="csv-checkout-status" role="status"/g) || []).length === 4);
+check('search answer distinguishes live notices and purchases',
+  html.includes('Are these live feeds or one-time downloads?') && html.includes('an export does not update after download.'));
+
+const assert = require('node:assert/strict');
 const locations = [];
-global.window = {
-  location: {
-    assign: function (url) { locations.push(url); }
-  },
-  fetch: function () {
-    return Promise.resolve({
-      ok: true,
-      json: function () { return Promise.resolve(plans); }
-    });
-  }
-};
-delete require.cache[require.resolve('../data-checkout')];
+const status = { textContent: '' };
+const card = { querySelector: () => status };
+const anchor = { getAttribute: () => 'csv_tenders', closest: () => card };
+const makeEvent = () => ({ target: { closest: () => anchor }, preventDefault() { this.prevented = true; } });
+global.window = { location: { assign: url => locations.push(url) } };
 const click = require('../data-checkout').onClick;
-const anchor = {
-  getAttribute: function (name) { return name === 'data-csv-product' ? 'csv_tenders' : ''; },
-  closest: function () { return anchor; }
-};
-let prevented = false;
-click({
-  target: anchor,
-  preventDefault: function () { prevented = true; }
-});
-setTimeout(function () {
-  check('a click opens checkout-continue for the tenders CSV', prevented && locations.length === 1 && locations[0] === '/checkout/?product=csv_tenders');
-  check('the click does not use the anchor href', html.indexOf('href="' + pay.LINKS.csv_tenders.url) === -1);
-  if (failed) {
-    console.error(failed + ' data page check(s) failed');
-    process.exit(1);
+async function verifyCheckout() {
+  for (const [label, fetch] of [
+    ['offline', () => Promise.reject(new Error('offline'))],
+    ['HTTP 503', async () => ({ ok: false })],
+    ['invalid JSON', async () => ({ ok: true, json: () => Promise.reject(new Error('parse error')) })],
+    ['missing plan', async () => ({ ok: true, json: async () => ({ plans: {} }) })]
+  ]) {
+    global.window.fetch = fetch;
+    const event = makeEvent();
+    await click(event);
+    check(label + ' stays on page and shows an accessible error',
+      event.prevented && locations.length === 0 && /Checkout could not open/.test(status.textContent));
   }
+  global.window.fetch = async () => ({ ok: true, json: async () => plans });
+  const event = makeEvent();
+  await click(event);
+  assert.deepEqual(locations, ['/checkout/?product=csv_tenders']);
+  check('a click opens checkout-continue for the tenders CSV', event.prevented);
+  check('the click does not use the anchor href', html.indexOf('href="' + pay.LINKS.csv_tenders.url) === -1);
+  if (failed) throw new Error(failed + ' data page check(s) failed');
   console.log('data page checks passed');
-}, 20);
+}
+verifyCheckout().catch(error => { console.error(error); process.exitCode = 1; });
