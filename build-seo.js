@@ -213,6 +213,17 @@ function marketLinkHtml(country) {
   return fs.existsSync('markets/' + marketSlug + '/index.html') ? '<a class="btn btn-outline btn-sm" href="/markets/' + marketSlug + '/">Read ' + esc(country) + ' market context →</a>' : '';
 }
 
+function countrySourcingGuideHtml(slug) {
+  if (slug !== 'usa') return '';
+  return '<section class="mk-brief" aria-labelledby="usa-buying-guide">' +
+    '<h2 id="usa-buying-guide">How to shortlist transformer suppliers in the United States</h2>' +
+    '<p class="mk-brief-copy">Filter this directory by power, distribution or dry-type. A U.S. address can be a sales office, warehouse or factory. Before adding a supplier to your shortlist, confirm the plant that will build the unit and ask for evidence that it has supplied the required voltage and MVA together.</p>' +
+    '<ul><li>Compare the same scope: nameplate rating, cooling rating, specified tests and delivery location.</li>' +
+    '<li>Ask for a dated plant reference, the proposed factory acceptance test scope and a delivery window for your order. A past award does not prove current capacity or approval.</li></ul>' +
+    '<p><a href="/tenders/country/united-states/">U.S. transformer tenders and awards</a> · ' +
+    '<a href="/tools/transformer-sizing/">Transformer sizing calculator</a></p></section>';
+}
+
 function localDirectoryToolsHtml(includeType) {
   return '<section class="dir-tools" aria-label="Filter this directory" style="margin:18px 0;padding:14px 16px;border:1px solid var(--border);background:rgba(255,255,255,.025)">' +
     '<div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">' +
@@ -300,7 +311,7 @@ for (const c of MGF) {
 '<div class="mk-brief-actions">' + marketLinkHtml(c.country) + ' <a class="btn btn-amber btn-sm" href="../rfq.html?country=' + encodeURIComponent(c.country) + '">Request a country shortlist →</a></div>\\n' +
 require('./lib/event-step-promo').countryCallout(slug) +
 directoryCoverageHtml(c.country + ' manufacturers', real.map(function (m) { return m[0]; }), real.map(function (m) { const a = resolveCompanyAlias(m[0]); return a.aliased ? a.slug : CSMAP[censusNameKey(m[0])]; })) +
-countryShortlistHtml(c, slug) + localDirectoryToolsHtml(true) + '\n' + comtrade.sectionHtml(c.country) + '\n<p class="avail-filters">' + availability.chipHtml() + '</p>' + availability.emptyHtml() + '\n<div>' + rows + '</div>\n' + paidListings.featuredListingSlotHtml({ scope: 'country', country: c.country }) + paidListings.directoryCtaBlockHtml({ audience: 'manufacturers in ' + c.country }) + '\n<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:16px"><b style="color:var(--text)">Looking for a transformer supplier?</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a requirement and TransformerPath can match it against relevant manufacturers.</p><a class="btn btn-amber" href="../rfq.html" data-track="rfq_started" data-track-country="'+esc(c.country)+'">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../list-company.html" data-track="supplier_claim_started" data-track-country="'+esc(c.country)+'">Listed here? Claim your company →</a></div>\n</main>\n' + FOOT + '\n<script src="../analytics.js?v=2" defer></script>\n' + availability.filterScript() + localDirectoryScript() + '\n</body>\n</html>';
+countrySourcingGuideHtml(slug) + countryShortlistHtml(c, slug) + localDirectoryToolsHtml(true) + '\n' + comtrade.sectionHtml(c.country) + '\n<p class="avail-filters">' + availability.chipHtml() + '</p>' + availability.emptyHtml() + '\n<div>' + rows + '</div>\n' + paidListings.featuredListingSlotHtml({ scope: 'country', country: c.country }) + paidListings.directoryCtaBlockHtml({ audience: 'manufacturers in ' + c.country }) + '\n<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:16px"><b style="color:var(--text)">Looking for a transformer supplier?</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 12px">Submit a requirement and TransformerPath can match it against relevant manufacturers.</p><a class="btn btn-amber" href="../rfq.html" data-track="rfq_started" data-track-country="'+esc(c.country)+'">Submit an RFQ</a> <a class="btn btn-outline btn-sm" href="../list-company.html" data-track="supplier_claim_started" data-track-country="'+esc(c.country)+'">Listed here? Claim your company →</a></div>\n</main>\n' + FOOT + '\n<script src="../analytics.js?v=2" defer></script>\n' + availability.filterScript() + localDirectoryScript() + '\n</body>\n</html>';
   fs.writeFileSync('manufacturers/' + slug + '.html', eventBadges.ensureDefer(html));
   countryIndex.push('<a href="manufacturers/' + slug + '.html">' + esc(c.country) + '</a>');
   if (MGF.indexOf(c) < 5) console.log('OK manufacturers/' + slug + '.html');
