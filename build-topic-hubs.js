@@ -69,6 +69,17 @@ function buildHub(topic) {
   const bits = [];
   bits.push('<h1>' + esc(topic.label) + '</h1><p class="lead">' + esc(topic.description) + '</p>');
 
+  if (Array.isArray(topic.buyer_questions) && topic.buyer_questions.length) {
+    bits.push('<section aria-label="Buyer questions">' + topic.buyer_questions.map((q) =>
+      '<h2>' + esc(q.question) + '</h2><p>' + esc(q.answer) + '</p>').join('') + '</section>');
+    const sources = (topic.buyer_sources || []).filter((source) => /^https:\/\//.test(source.url));
+    if (sources.length) bits.push('<h2>Mill catalogue examples</h2><p>These links document product ranges, not stock, delivery, or supplier qualification.</p><ul>' +
+      sources.map((source) => '<li><a href="' + esc(source.url) + '">' + esc(source.label) + '</a></li>').join('') + '</ul>');
+    const links = (topic.buyer_links || []).filter((link) => /^\/[A-Za-z0-9]/.test(link.url));
+    if (links.length) bits.push('<h2>Next steps</h2><ul>' +
+      links.map((link) => '<li><a href="' + esc(link.url) + '">' + esc(link.label) + '</a></li>').join('') + '</ul>');
+  }
+
   if (tech.length) bits.push('<h2>Technology / product developments</h2><ul>' + tech.map((d) => '<li><b>' + esc(d.company) + ':</b> ' + esc(d.product) + ' <span style="color:var(--muted);font-size:.8rem">· ' + esc(d.confidence) + (d.event ? ' · ' + esc(d.event) : '') + '</span></li>').join('') + '</ul>');
 
   if (manufacturers.length) bits.push('<h2>Manufacturers &amp; suppliers</h2><ul>' + manufacturers.map((m) => '<li><a href="' + (m.kind === 'manufacturer' ? '/manufacturers/' + m.slug + '/' : '/directory.html') + '" style="color:var(--accent)">' + esc(m.name) + '</a> <span style="color:var(--muted);font-size:.82rem">' + esc(m.country) + ' ' + esc(m.voltage) + ' ' + esc(m.mva) + ' · ' + esc(m.evidence) + '</span></li>').join('') + '</ul>');
@@ -86,8 +97,8 @@ function buildHub(topic) {
   bits.push('<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px;text-align:center;margin-top:20px"><b style="color:var(--text)">Sourcing for ' + esc(topic.label.toLowerCase()) + '</b><p style="color:var(--muted);font-size:.9rem;margin:6px 0 10px">Find suppliers, compare and RFQ.</p><a class="btn btn-amber" href="/directory.html">Search the directory</a> <a class="btn btn-outline btn-sm" href="/rfq.html">Create an RFQ</a></div>');
   bits.push('<p style="font-size:.78rem;color:var(--muted);margin-top:14px">Topic Hub — an interface over existing TransformerPath records. Only sections with structured data are shown; nothing here is inferred or invented.</p>');
 
-  const head = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>' + esc(topic.label) + ' — Transformer Industry Intelligence | TransformerPath</title>' +
-    '<meta name="description" content="' + esc(topic.label) + ' — transformer-industry intelligence hub: manufacturers, latest intelligence, projects, tenders, knowledge and sourcing.">' +
+  const head = '<!DOCTYPE html>\n<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>' + esc(topic.seo_title || (topic.label + ' — Transformer Industry Intelligence | TransformerPath')) + '</title>' +
+    '<meta name="description" content="' + esc(topic.seo_description || (topic.label + ' — transformer-industry intelligence hub: manufacturers, latest intelligence, projects, tenders, knowledge and sourcing.')) + '">' +
     '<link rel="canonical" href="https://transformerpath.com/topics/' + esc(topic.key) + '/"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0d1b2e">' +
     '<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><link rel="stylesheet" href="/style.css?v=15"><link rel="stylesheet" href="/tp-nav.css?v=15">' +
     '<style>.t-wrap{max-width:980px;margin:0 auto;padding:42px 20px 90px}.t-wrap h1{font-size:2rem;color:var(--ink)}.t-wrap .lead{color:var(--muted);font-size:1rem;max-width:760px;margin:6px 0 20px}.t-wrap h2{font-size:1.18rem;color:var(--ink);margin-top:26px;border-bottom:1px solid var(--border);padding-bottom:6px}.t-wrap ul{padding-left:20px;line-height:1.7}</style>' +
