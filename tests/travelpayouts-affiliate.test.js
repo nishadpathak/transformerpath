@@ -240,3 +240,5 @@ assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { pageHref: '' })), '
 assert.strictEqual(tp.hubTravel(Object.assign({}, hubOpts, { today: '2027-06-01' })), '');
 
 console.log('travelpayouts-affiliate.test.js OK');
+
+require("./editorial-affiliates.test.js");
