@@ -214,6 +214,23 @@ try {
 const strategicSlugs = {};
 STRATEGIC.forEach(function (u) { strategicSlugs[slugify(u.slug || u.name)] = 1; });
 const extraUtilities = EXTRA_UTILITIES.filter(function (row) { return row && row.slug && !strategicSlugs[row.slug]; });
+const explicitIntelLinks = (function() {
+  const byUrl = {};
+  Object.values(INTEL).forEach(block => ((block && block.items) || []).forEach(it => { if (it.url && Array.isArray(it.related_utility_slugs)) byUrl[it.url] = it.related_utility_slugs; }));
+  const bySlug = {};
+  // The Intel page generator runs earlier, and later feed normalization can alter
+  // date_iso (for example a project disclosure date versus its approval date).
+  // Never recompute article paths from the mutated feed: use exact rendered pages.
+  let generated = [];
+  try { generated = JSON.parse(fs.readFileSync('data/intel-item-pages.json', 'utf8')).source_items || []; } catch (e) {}
+  generated.forEach(it => {
+    if (!it || !/^\/intel\/\d{4}\/\d{2}\/[a-z0-9-]+\/$/.test(it.path) ||
+        !fs.existsSync('.' + it.path + 'index.html')) return;
+    (byUrl[it.url] || []).forEach(slug => { (bySlug[slug] || (bySlug[slug] = [])).push(it); });
+  });
+  return bySlug;
+})();
+
 extraUtilities.forEach(function (row) {
   const url = 'https://transformerpath.com/utilities/' + row.slug + '/';
   const country = outreach.publicCountry(row.country);
@@ -232,6 +249,7 @@ extraUtilities.forEach(function (row) {
     (row.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' +
       (/^https?:\/\//i.test(row.source) ? '<a href="' + esc(row.source) + '">Official evidence</a>' : esc(row.source)) +
       (/^\d{4}-\d{2}-\d{2}/.test(String(row.last_verified || '')) ? '. Checked ' + esc(row.last_verified) + '.' : '.') + '</p>' : '') +
+    ((explicitIntelLinks[row.slug] || []).length ? '<h2>Related Intel</h2><ul>' + explicitIntelLinks[row.slug].map(it => '<li><a href="' + esc(it.path) + '">' + esc(it.title) + '</a> · <time datetime="' + esc(it.date) + '">' + esc(it.date) + '</time></li>').join('') + '</ul>' : '') +
     '</main>\n' + FOOT + '\n</body></html>\n';
   if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into utility profile ' + row.slug);
   fs.mkdirSync('utilities/' + row.slug, { recursive: true });

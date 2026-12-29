@@ -313,7 +313,7 @@ function requestUrgentPage() {
     '.urgent-form form input[type="checkbox"], .urgent-form form input[type="radio"] { width: auto; min-width: 0; padding: 0; margin: 3px 0 0; }' +
     '.urgent-form .consent { display: flex; gap: 9px; align-items: flex-start; font-weight: 500; }' +
     '</style>' +
-    '</head><body>\n' + HEAD + '\n' +
+    '</head><body>\n' + require('./lib/free-tool-nav-scope').headerFor('request-urgent.html', HEAD) + '\n' +
     '<main class="urgent-form" id="main" tabindex="-1" data-lead-offer="' + leadState + '">' +
     '<nav style="font-size:.82rem;color:var(--muted);margin-bottom:12px"><a href="/rental-emergency.html" style="color:var(--accent)">Rental &amp; emergency providers</a> › Urgent replacement</nav>' +
     '<h1>Need a transformer <span style="color:var(--accent)">fast?</span></h1>' +
