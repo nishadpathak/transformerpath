@@ -41,7 +41,13 @@ assert.ok(pricing.includes('href="/checkout/?product=engineering_pro"'));
 /* Real file sizes, snapshot honesty. */
 assert.ok(/<span data-stat="tenders">\d+<\/span> structured tender/.test(pricing), 'tenders CSV count must be data-stat bound, not hard-coded');
 assert.ok(!/\b267 structured tender/.test(pricing), 'stale hard-coded 267 tender count');
-assert.ok(pricing.includes('2,054 rows'));
+{
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'csv-exports', 'manifest.json'), 'utf8'));
+  const dirRows = Number(manifest.files.directory.rows).toLocaleString('en-US');
+  const awardRows = Number(manifest.files.awards.rows).toLocaleString('en-US');
+  assert.ok(pricing.includes('Directory CSV $149 (' + dirRows + ' rows)'), 'pricing directory row count must match the export (' + dirRows + ')');
+  assert.ok(pricing.includes('Awards CSV $49 (' + awardRows + ' rows)'), 'pricing awards row count must match the export (' + awardRows + ')');
+}
 assert.ok(pricing.includes('snapshot'));
 assert.ok(!pricing.includes('272 structured'));
 

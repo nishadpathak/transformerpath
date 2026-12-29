@@ -212,6 +212,13 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var product = q.get('product') || '';
+  /* Christmas 2026 offer links (posts, messages) outlive the offer. After it
+   * ends, send the visitor to the regular plan instead of an "offer ended" error. */
+  var XMAS_NEXT = { learning_christmas: '/pricing.html#engineers', featured_verified_christmas: '/pricing.html#suppliers' };
+  if (XMAS_NEXT[product.trim()] && Date.now() > Date.parse('2026-12-31T20:00:00Z')) {
+    location.replace(XMAS_NEXT[product.trim()]);
+    return;
+  }
   var slug = q.get('slug') || q.get('company_slug') || '';
   if (!slug && q.get('client_reference_id')) {
     /* A lead reference may be '<lead-id>:<slug>'; a bare lead id is not a slug. */

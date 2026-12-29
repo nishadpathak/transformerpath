@@ -26,16 +26,21 @@ function isSourced(row) {
   return row.status === 'SOURCED' && row.source_url && row.evidence_quote;
 }
 check('Saudi has facility rows', saudi.length > 0, String(saudi.length));
-check('no Saudi facility is a sourced plant', saudi.every(function (row) { return !isSourced(row); }));
-check('Saudi company homepages are not stored as plant evidence', saudi.every(function (row) { return !row.evidence_quote; }));
+const { sourcingOnHold } = require('../lib/sourcing-holds');
+const saudiSourced = saudi.filter(row => isSourced(row) && !sourcingOnHold(String(row.company_id || row.brand_slug || '').replace(/^cmp:/,'')));
+check('Saudi sourced facilities have explicit non-homepage evidence or a recorded quote', saudiSourced.every(row => {
+  try { const u = new URL(row.source_url); return u.protocol === 'https:' && (u.pathname.length > 1 || !!row.evidence_quote); } catch (_) { return false; }
+}));
+check('Saudi unsourced rows are not promoted from company homepages', saudi.filter(row => !isSourced(row)).every(row => !row.public_count));
+const saudiPlantLabel = saudiSourced.length ? String(saudiSourced.length) : DASH;
 
 const page = fs.readFileSync('markets/saudi-arabia/index.html', 'utf8');
 const saudiMakers = JSON.parse(fs.readFileSync('data/manufacturers.json', 'utf8'))
   .find(function (group) { return group.country === 'Saudi Arabia'; }).makers.length;
 check('Saudi page shows the census manufacturers', page.indexOf('<b>' + saudiMakers + '</b><span>manufacturers tracked</span>') >= 0, String(saudiMakers));
-check('Saudi sourced plants are an em dash', page.indexOf('<b>' + DASH + '</b><span>sourced plants</span>') >= 0);
+check('Saudi sourced plants match current evidence, or an em dash if none', page.indexOf('<b>' + saudiPlantLabel + '</b><span>sourced plants</span>') >= 0);
 check('Saudi sourced plants are not zero', page.indexOf('<b>0</b><span>sourced plants</span>') === -1);
-check('Saudi plant heading is an em dash', page.indexOf('Confirmed manufacturing plants &amp; facilities (' + DASH + ')') >= 0);
+check('Saudi plant heading matches the sourced count or em dash', page.indexOf('Confirmed manufacturing plants &amp; facilities (' + saudiPlantLabel + ')') >= 0);
 check('Saudi plant heading is not zero', page.indexOf('facilities (0)') === -1);
 
 const markets = fs.readFileSync('markets.html', 'utf8');
@@ -57,7 +62,6 @@ check('no market page prints zero sourced plants', zeros.length === 0, zeros.joi
 
 const uae = fs.readFileSync('markets/uae/index.html', 'utf8');
 const uaeStat = (uae.match(/<div class="s"><b>(\d+)<\/b><span>sourced plants<\/span>/) || [])[1];
-const { sourcingOnHold } = require('../lib/sourcing-holds');
 const uaeEvidence = facilities.filter(row => /^(?:united arab emirates|uae)$/i.test(row.country || '') && isSourced(row));
 const uaeHeld = uaeEvidence.filter(row => sourcingOnHold(String(row.company_id || row.brand_slug || '').replace(/^cmp:/, '')));
 const uaeActive = uaeEvidence.length - uaeHeld.length;

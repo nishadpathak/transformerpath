@@ -50,7 +50,12 @@ check('report matches the census', report.publicCount === doc.publicCount && rep
 check('site-stats uses the same figures', stats.manufacturers === doc.publicCount && stats.manufacturerProfiles === doc.publishedProfiles && stats.manufacturerNoindex === doc.noindexCompanies && stats.manufacturerDirectories === doc.directoryUrls && stats.manufacturerRedirects === doc.manufacturerRedirects && stats.manufacturerHiddenAliases === doc.hiddenAliases);
 const page = fs.readFileSync(path.join(root, 'manufacturers.html'), 'utf8');
 check('manufacturers page explains the sitemap gap', page.indexOf('id="sitemap-companies"') >= 0 && page.indexOf('data-stat="manufacturerProfiles">' + doc.publishedProfiles) >= 0 && page.indexOf('same census') >= 0 && page.indexOf('not additional companies') >= 0 && page.indexOf('plant aliases') >= 0);
-check('builder keeps the same source', fs.readFileSync(path.join(root, 'build-sitemap.js'), 'utf8').indexOf("kindForRel(r.rel, published) === 'group'") >= 0 && fs.readFileSync(path.join(root, 'build-site-stats.js'), 'utf8').indexOf('manufacturerProfiles:') >= 0);
+const sitemapBuilder = fs.readFileSync(path.join(root,'build-sitemap.js'),'utf8');
+const statsBuilder = fs.readFileSync(path.join(root,'build-site-stats.js'),'utf8');
+check('builder keeps the same census source, report and self-canonical gate',
+  sitemapBuilder.includes('manufacturerSitemap.readCensus(ROOT)') && sitemapBuilder.includes('manufacturerSitemap.writeReport(ROOT)') &&
+  sitemapBuilder.includes('canon !== normLoc(r.loc)') && statsBuilder.includes("require('./lib/manufacturer-sitemap').counts(__dirname)") &&
+  statsBuilder.includes('manufacturerProfiles: manufacturerUrls.publishedProfiles'));
 
 if (failed) {
   console.error('MANUFACTURER SITEMAP RECONCILIATION FAILED (' + failed + ')');

@@ -302,18 +302,18 @@ function speakerProfilePages() {
       url, body, ld, '', { role: 'speaker' }));
   });
   const indexUrl = 'https://transformerpath.com/speakers/';
-  const indexBody = '<nav style="font-size:.8rem"><a href="../">Home</a> › <a href="../events.html">Events</a> › Speakers</nav>' +
+  const indexBody = '<nav style="font-size:.8rem"><a href="/">Home</a> › <a href="/events.html">Events</a> › Speakers</nav>' +
     '<h1>Transformer industry event speakers</h1>' +
     '<p>Brief profiles for ' + slugs.length + ' speakers published by organisers of transformer and power-industry events listed on TransformerPath, ' +
     'each aggregating that person\'s speaking appearances, session topics and organiser sources. Listing implies no endorsement or certification.</p><ul>' +
     slugs.map((slug) => {
       const rec = bySlug[slug];
       const f = rec.appearances[0].s;
-      return '<li><a href="' + esc(slug) + '/">' + esc(rec.name) + '</a>' +
+      return '<li><a href="/speakers/' + esc(slug) + '/">' + esc(rec.name) + '</a>' +
         ([f.role, f.company].filter(Boolean).length ? ' — ' + esc([f.role, f.company].filter(Boolean).join(', ')) : '') +
         ' · ' + rec.appearances.map((a) => esc(a.ev.name)).join('; ') + '</li>';
     }).join('') + '</ul>' +
-    '<p>Part of the <a href="../ecosystem.html">TransformerPath ecosystem</a>. Corrections or removal: ' +
+    '<p>Part of the <a href="/ecosystem.html">TransformerPath ecosystem</a>. Corrections or removal: ' +
     '<a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>';
   const indexLd = '<script type="application/ld+json">' + JSON.stringify(schema.graph([
     schema.breadcrumbNode(indexUrl, [

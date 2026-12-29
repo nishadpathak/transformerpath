@@ -75,49 +75,59 @@ function report(rel, text, index, why) {
 /* An official event title can contain "webinar". That is the organiser's
  * name for the event, not TransformerPath offering one. Only titles that
  * themselves contain a banned phrase are removed, and only as a whole title. */
-function stripEventTitles(text) {
-  let events;
-  try {
-    events = JSON.parse(fs.readFileSync(path.join(root, 'data/events.json'), 'utf8'));
-  } catch (e) {
-    return text;
-  }
-  const list = Array.isArray(events) ? events : [];
-  list.forEach(function (ev) {
-    const name = ev && (ev.n || ev.name);
-    if (!name) return;
-    const raw = String(name);
-    if (raw.length < 12 || !phraseRe.test(raw)) return;
-    phraseRe.lastIndex = 0;
-    text = text.split(raw).join(' ');
-    const enc = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    if (enc !== raw) text = text.split(enc).join(' ');
-    [ev.id, ev.series_slug].forEach(function (slug) {
-      const id = String(slug || '');
-      if (id.length >= 8 && phraseRe.test(id)) text = text.split(id).join(' ');
-      phraseRe.lastIndex = 0;
-    });
+// Cache the immutable, ordered quotation tokens once per scan. The previous
+// implementation reparsed both large registers and split for every HTML file.
+// Keep the same exact, case-sensitive replacements in the same order.
+let eventQuotationTokens;
+let exhibitorQuotationTokens;
+function replaceQuotationTokens(text, tokens) {
+  tokens.forEach(function (token) {
+    if (text.indexOf(token) !== -1) text = text.split(token).join(' ');
   });
-  phraseRe.lastIndex = 0;
   return text;
 }
-
-function stripExhibitorQuotations(text) {
-  let doc;
-  try {
-    doc = JSON.parse(fs.readFileSync(path.join(root, 'data/ep-shanghai-2026-exhibitors.json'), 'utf8'));
-  } catch (e) {
-    return text;
-  }
-  (doc.listings || []).forEach(function (row) {
-    [row && row.exhibitor_name, row && row.profile_name, row && row.products, row && row.slug].forEach(function (part) {
-      if (!part) return;
-      text = text.split(part).join(' ');
-      const enc = encodeURIComponent(part);
-      if (enc !== part) text = text.split(enc).join(' ');
+function stripEventTitles(text) {
+  if (!eventQuotationTokens) {
+    eventQuotationTokens = [];
+    let events;
+    try { events = JSON.parse(fs.readFileSync(path.join(root, 'data/events.json'), 'utf8')); }
+    catch (e) { events = []; }
+    const list = Array.isArray(events) ? events : [];
+    list.forEach(function (ev) {
+      const name = ev && (ev.n || ev.name);
+      if (!name) return;
+      const raw = String(name);
+      if (raw.length < 12 || !phraseRe.test(raw)) return;
+      phraseRe.lastIndex = 0;
+      eventQuotationTokens.push(raw);
+      const enc = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      if (enc !== raw) eventQuotationTokens.push(enc);
+      [ev.id, ev.series_slug].forEach(function (slug) {
+        const id = String(slug || '');
+        if (id.length >= 8 && phraseRe.test(id)) eventQuotationTokens.push(id);
+        phraseRe.lastIndex = 0;
+      });
     });
-  });
-  return text;
+  }
+  phraseRe.lastIndex = 0;
+  return replaceQuotationTokens(text, eventQuotationTokens);
+}
+function stripExhibitorQuotations(text) {
+  if (!exhibitorQuotationTokens) {
+    exhibitorQuotationTokens = [];
+    let doc;
+    try { doc = JSON.parse(fs.readFileSync(path.join(root, 'data/ep-shanghai-2026-exhibitors.json'), 'utf8')); }
+    catch (e) { doc = {}; }
+    (doc.listings || []).forEach(function (row) {
+      [row && row.exhibitor_name, row && row.profile_name, row && row.products, row && row.slug].forEach(function (part) {
+        if (!part) return;
+        exhibitorQuotationTokens.push(String(part));
+        const enc = encodeURIComponent(part);
+        if (enc !== part) exhibitorQuotationTokens.push(enc);
+      });
+    });
+  }
+  return replaceQuotationTokens(text, exhibitorQuotationTokens);
 }
 
 /* Named third-party organisations whose legal name contains a banned word.

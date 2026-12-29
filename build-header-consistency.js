@@ -160,7 +160,7 @@ function main() {
     if (!skipHeader) {
       const loc = locateSiteChrome(html);
       if (!loc) { skipped += 1; return; }
-      const nextHead = absChrome ? ABS : REL;
+      const nextHead = require('./lib/free-tool-nav-scope').headerFor(file, absChrome ? ABS : REL);
       html = html.slice(0, loc.start) + nextHead + html.slice(loc.end).replace(/^\s*\n/, '\n');
       html = ensureTpNavCss(html);
       html = dedupeChromeScripts(html);

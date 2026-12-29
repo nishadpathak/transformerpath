@@ -65,7 +65,10 @@ check('page links the OJ text and names the provisional end date', page.indexOf(
 check('origin is a country dropdown', page.indexOf('<select id="duty-origin"') !== -1);
 check('page says the rate is the declared core, not the whole unit', page.indexOf('does not use the weight of the whole unit') !== -1 && page.indexOf('standalone laminations or cores') !== -1);
 check('tools hub links the duty checker', tools.indexOf('href="/tools/duty-checker/"') !== -1);
-check('section sitemap lists the duty checker with its content date', sitemap.indexOf('https://transformerpath.com/tools/duty-checker/') !== -1 && sitemap.indexOf('<loc>https://transformerpath.com/tools/duty-checker/</loc><lastmod>2026-12-11</lastmod>') !== -1);
+const dutyDate = JSON.parse(fs.readFileSync('data/sitemap-content-dates.json','utf8')).pages['tools/duty-checker/index.html'];
+check('section sitemap lists the duty checker with its current evidence-backed content date',
+  /^\d{4}-\d{2}-\d{2}$/.test(dutyDate) && dutyDate >= '2026-12-11' &&
+  sitemap.indexOf('<loc>https://transformerpath.com/tools/duty-checker/</loc><lastmod>' + dutyDate + '</lastmod>') !== -1);
 check('published script is copied', fs.readFileSync('build-dist.js', 'utf8').indexOf("'lib/eu-core-duty.js'") !== -1);
 check('page does not call the end date a decision', page.indexOf('confirmed decision date') !== -1 && page.indexOf('decision date of') === -1);
 
