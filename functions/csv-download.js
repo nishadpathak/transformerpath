@@ -22,6 +22,7 @@ const dgaDownload = require('../lib/dga-download');
 const templateDownload = require('../lib/template-download');
 const jobPostReturn = require('../lib/job-post-return');
 const buyerGuideDownload = require('../lib/buyer-guide-download');
+const bookDownload = require('../lib/book-download');
 const { listingProduct } = require('../lib/paid-listings');
 
 const DIGITAL = {
@@ -29,7 +30,11 @@ const DIGITAL = {
   report_template: templateDownload,
   template_bundle: templateDownload,
   commissioning_job_post: jobPostReturn,
-  buyer_guide_us_eu: buyerGuideDownload
+  buyer_guide_us_eu: buyerGuideDownload,
+  book_pdf_vol1: bookDownload,
+  book_pdf_vol2: bookDownload,
+  book_pdf_vol3: bookDownload,
+  book_pdf_set: bookDownload
 };
 
 function digitalOf(name) {

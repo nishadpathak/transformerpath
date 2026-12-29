@@ -1,20 +1,20 @@
 {
   "schema": "https://transformerpath.com/tenders.schema.json",
   "$comment": "First-class tenders. Derived from source-backed project/intel data; never fabricated. Public metadata + official links only.",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "stats": {
-    "generated_at": "2026-12-26T14:55:21.779Z",
+    "generated_at": "2026-12-29T02:36:44.302Z",
     "total": 281,
     "by_status": {
       "OPEN": 9,
-      "CLOSING_SOON": 3,
+      "CLOSING_SOON": 2,
+      "CLOSED": 91,
       "UNDATED": 28,
       "EXPECTED": 67,
       "EVALUATION": 4,
       "PROCUREMENT_PLAN": 1,
       "FRAMEWORK": 5,
-      "AWARDED": 74,
-      "CLOSED": 90
+      "AWARDED": 74
     },
     "by_region": {
       "Africa": 12,
@@ -563,9 +563,9 @@
       "project_country": "India",
       "supplier_country": null,
       "source_country": null,
-      "status": "CLOSING_SOON",
-      "statusLabel": "Closing soon",
-      "statusGroup": "Open",
+      "status": "CLOSED",
+      "statusLabel": "Closed",
+      "statusGroup": "Closed",
       "deadline": "2026-12-28"
     },
     {
