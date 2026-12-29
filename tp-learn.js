@@ -32,7 +32,7 @@
   ];
 
   /* Full design course, chapter order. Chapter 1 is the free module.
-   * Chapters 2–26 are Learning-plan lessons. The five-step design path
+   * Chapters 2–27 are Learning-plan lessons. The five-step design path
    * above stays a separate practice route. */
   var DESIGN_CHAPTERS = [
     { n: 1, id: 'ch-1', label: 'Fundamentals', href: '/learn/design/module-1/' },
@@ -61,6 +61,7 @@
     { n: 24, id: 'ch-24', label: 'Fire, Containment & Environment', href: '/learn/design/chapter-24/' },
     { n: 25, id: 'ch-25', label: 'Worked 500 MVA Design', href: '/learn/design/chapter-25/' },
     { n: 26, id: 'ch-26', label: 'Engineering Data Appendix', href: '/learn/design/chapter-26/' },
+    { n: 27, id: 'ch-27', label: 'Commissioning & Site Acceptance', href: '/learn/design/chapter-27/' },
   ];
 
   /* Three further parts after each chapter page, in reading order.
@@ -140,7 +141,10 @@
     '25|review|ch-25-review|500 MVA review',
     '26|decisions|ch-26-decisions|Appendix decisions',
     '26|practice|ch-26-practice|Omitted-data arithmetic',
-    '26|review|ch-26-review|Appendix review'
+    '26|review|ch-26-review|Appendix review',
+    '27|decisions|ch-27-decisions|Commissioning decisions',
+    '27|practice|ch-27-practice|Site-test arithmetic',
+    '27|review|ch-27-review|Acceptance review'
   ];
 
   var PAID_CURRICULUM_LEAD = 'All 26 chapters are open in this browser. Open a lesson from its card. Chapter 1 is also free without a plan.';

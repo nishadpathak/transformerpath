@@ -260,3 +260,44 @@ Issue a link (send only to the bound purchase email, record the jti privately):
 TP_PERSONAL_ACCESS_SECRET=... node scripts/issue-personal-access-link.js \
   --email buyer@example.com --plan learning --until 2027-12-14
 ```
+
+## Learn PDF edition (Edition 1, December 2026) — created 2026-12-28, NOT yet linked on any public page
+
+Own-site Stripe products, delivered by `functions/csv-download.js` +
+`lib/book-download.js` (signed 15-minute links, per-buyer email stamp).
+Payment Links redirect after payment to the successPath below. Promo
+codes are OFF on all four links. Prices are one-time USD.
+
+| Product key | Stripe product | Price | Payment Link |
+| --- | --- | --- | --- |
+| `book_pdf_vol1` | `prod_VtAWdPZO0PPIZv` | `price_1UrOBc2YHcFlJstOverDHKaP` ($39) | `plink_1UrOC42YHcFlJstOfoG8OyZG` — https://buy.stripe.com/00w9AM3pS39b4ZOfdMfYY19 |
+| `book_pdf_vol2` | `prod_VtAWUYfurfX5a1` | `price_1UrOBf2YHcFlJstOpzTSJvcn` ($39) | `plink_1UrOC62YHcFlJstOOBeiShZj` — https://buy.stripe.com/3cIcMYe4w6lnbocaXwfYY1a |
+| `book_pdf_vol3` | `prod_VtAWATIzIxnlDK` | `price_1UrOBj2YHcFlJstOugFNTJOt` ($39) | `plink_1UrOC82YHcFlJstOtcYo4hsk` — https://buy.stripe.com/7sY3cof8AdNP1NC7LkfYY1b |
+| `book_pdf_set` | `prod_VtAWS8g4qdUUOF` | `price_1UrOBm2YHcFlJstOIWokUGZS` ($89) | `plink_1UrOCA2YHcFlJstOvBcVrz8c` — https://buy.stripe.com/14AeV69Og9xz77We9IfYY1c |
+
+Optional env overrides follow the house pattern:
+`STRIPE_PRICE_BOOK_PDF_VOL1` / `_VOL2` / `_VOL3` / `_SET` and
+`STRIPE_PAYMENT_LINK_BOOK_PDF_VOL1` / `_VOL2` / `_VOL3` / `_SET`.
+
+Upgrade credit: coupon `322YqX2r` ("PDF Complete Set upgrade credit",
+$110 off, once) is the canonical coupon for the set → Learning upgrade.
+A set buyer emails hello@transformerpath.com with their receipt; the
+team creates a single-use promotion code from this coupon
+(`PostPromotionCodes`, `max_redemptions=1`) and sends it to the buyer,
+who redeems it on the Learning checkout — the upgrade then costs $89.
+NOTE (2026-12-28): the coupon was meant to be restricted in Stripe to
+the Learning product (`prod_UrmfzkU3gzERGG`) via `applies_to`, but the
+connector's write path dropped that field on both creation attempts —
+readback shows no restriction. The control is therefore procedural
+(codes are only issued to verified set buyers, single-use) until the
+restriction is set in the Stripe Dashboard. A duplicate coupon
+`xSwlzOEM` (same terms, created minutes earlier) also exists; its
+deletion was attempted on 2026-12-28 but the approval expired before
+it ran — delete `xSwlzOEM` in the Dashboard and keep `322YqX2r`.
+
+Masters: `data/book-pdfs/*.b64-*` chunked base64 (the push route
+cannot carry binaries), reassembled in memory by `lib/book-download.js`.
+Rebuild with `node scripts/build-book-pdfs.js` (needs a Chromium
+binary, `TP_CHROME_BIN`). The complete set is delivered as the three
+volume files — one merged 457-page response would exceed the function
+response limit.

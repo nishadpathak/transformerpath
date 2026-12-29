@@ -54,7 +54,7 @@
 # Paid CSVs are generated into data/csv-exports/ by build-csv-exports.js.
 # They are not published. The function reads them after a paid Checkout.
 [functions."csv-download"]
-  included_files = ["data/csv-exports/*"]
+  included_files = ["data/csv-exports/*", "data/book-pdfs/*"]
 
 [functions."refresh-data"]
   schedule = "0 * * * *"
@@ -1343,6 +1343,14 @@
 # The full files are bundled into the function, not the CDN.
 [[redirects]]
   from = "/data/csv-exports/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# The PDF edition masters are bundled into the download function as
+# chunked base64 text, not published.
+[[redirects]]
+  from = "/data/book-pdfs/*"
   to = "/404.html"
   status = 404
   force = true

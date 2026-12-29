@@ -64,7 +64,7 @@ function gateDiv(n) {
     '<p style="color:#b8c4d4;margin:0 0 10px">Open the personal access link from your purchase email on this device, or ask for a new one. It goes only to the email you paid with, and this chapter opens again once access is on. You do not pay twice.</p>',
     '<p style="margin:0"><a class="gate-recover" href="/learn.html#access-help">Get my access link</a></p>',
     '</div>',
-    '<p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–26 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>',
+    '<p style="color:#b8c4d4">New to the plan? Chapter 1 is free. Chapters 2–27 open in a browser that already has Learning access, the same check that removes ads on Learn pages. $199, one payment, 12 months, no auto-renewal.</p>',
     '<p><a class="gate-buy" href="/checkout/?product=learning" data-upgrade="learning" data-track="learning_checkout_started" data-track-plan="Learning">Unlock with Learning — $199</a></p>',
     '<p><a href="/learn.html#design-chapter-' + n + '" style="color:#f5a623">Back to the chapter card</a></p>',
     '</div></div>'
@@ -126,7 +126,7 @@ function page(ch, part) {
     '<p style="margin:0 0 8px"><a href="/learn.html#design-curriculum" style="color:var(--accent);font-weight:700">Design curriculum</a></p>' +
     '<p style="margin:0 0 10px"><span class="free-pill" style="display:inline-block;background:#8a6a12;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px">Learning plan</span></p>' +
     '<h1 style="font-size:clamp(1.45rem,4vw,2.05rem)">' + esc(h1) + '</h1>' +
-    '<p>Chapter ' + n + ' of 26. ' + esc(description) + '</p></div></section>\n';
+    '<p>Chapter ' + n + ' of 27. ' + esc(description) + '</p></div></section>\n';
   var sheet = require('../learn/design/design-sheet');
   var anim = require('../learn/design/lesson-anim');
   var main = '<main id="main" class="guide-wrap" tabindex="-1" data-design-chapter="' + n + '">\n' +
