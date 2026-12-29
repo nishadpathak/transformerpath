@@ -270,6 +270,10 @@ function stampHeader(text) {
   if (supplierCount) {
     out = out.replace(/services hub \d[\d,]* listings/,
       'services hub ' + supplierCount + ' listings');
+    /* The Sections entry for the same hub carries its own count; stamp it
+     * from the same register so the two lines cannot disagree. */
+    out = out.replace(/(\[Suppliers, distributors and services\]\([^)]*\):[^\n]*?\()\d[\d,]* listings as of \d{4}-\d{2}-\d{2}\)/,
+      function (m, head) { return head + supplierCount + ' listings as of ' + asOf + ')'; });
   }
   out = out.replace(/\d[\d,]* transformer manufacturing companies across \d[\d,]* manufacturing countries \(census as of \d{4}-\d{2}-\d{2}\)/,
     fmt(stats.manufacturers) + ' transformer manufacturing companies across ' + stats.manufacturingCountries + ' manufacturing countries (census as of ' + asOf + ')');
