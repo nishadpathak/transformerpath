@@ -228,3 +228,24 @@ http://transformerpath.com/*  https://transformerpath.com/:splat  301!
 # Retired stale blog RSS; Daily Intel is the live feed.
 /feed.xml  /intel-feed.xml  301!
 /feed.xml/  /intel-feed.xml  301!
+# 30 Dec 2026 audit: addresses visitors and other sites still request.
+/about-us   /about.html   301
+/about-us/  /about.html   301
+/en/about-us   /about.html   301
+/en/about-us/  /about.html   301
+/exports/tenders_global_2026.csv        /data.html#csv_tenders  301
+/exports/tenders_global_2026_excel.csv  /data.html#csv_tenders  301
+# Removed listings: send visitors to the country directory.
+/manufacturers/magnetron-brasil   /directory/country/brazil/   301
+/manufacturers/magnetron-brasil/  /directory/country/brazil/   301
+/manufacturers/mei-maintenance-des-equipements-industriels-sonelgaz   /directory/country/algeria/   301
+/manufacturers/mei-maintenance-des-equipements-industriels-sonelgaz/  /directory/country/algeria/   301
+# Profile names requested at the site root (old relative speakers links).
+/suhas-donthi    /speakers/suhas-donthi/   301
+/suhas-donthi/   /speakers/suhas-donthi/   301
+/darin-carroll   /speakers/darin-carroll/  301
+/darin-carroll/  /speakers/darin-carroll/  301
+/ieee-pes-transformers-committee-2027-spring   /events/ieee-pes-transformers-committee-2027-spring/  301
+/ieee-pes-transformers-committee-2027-spring/  /events/ieee-pes-transformers-committee-2027-spring/  301
+/matelec   /search.html?q=Matelec  302
+/matelec/  /search.html?q=Matelec  302
