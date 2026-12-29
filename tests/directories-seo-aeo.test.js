@@ -28,9 +28,13 @@ assert.ok(lib.STATS.updated >= '2026-12-15', 'census date bound, not invented');
 assert.strictEqual(lib.UPDATED, lib.STATS.updated, 'UPDATED bound to site-stats.updated');
 assert.ok(lib.CENSUS_LABEL.endsWith(lib.STATS.updated.slice(0, 4)), 'census label year bound');
 assert.ok(!/const (UPDATED|CENSUS_LABEL) = '/.test(read('lib/directories-aeo.js')), 'census date not hard-coded');
-// Directory cards bind to the same site-stats counters as the homepage:
-// manufacturing countries (not the directory-index subset) and rental register.
-assert.ok(read('directory.html').includes('data-stat="manufacturingCountries">' + lib.STATS.manufacturingCountries + '<'), 'directory manufacturer card bound to census countries');
+// Keep the indexed OEM-card geography separate from the broader census.
+const indexedRows = JSON.parse(read('data/directory-index.json')).companies;
+const { countryKey, isCountry } = require('../tp-directory');
+const indexedManufacturerCountries = new Set(indexedRows.filter(row => row.kind === 'manufacturer').map(row => countryKey(row.country)).filter(isCountry)).size;
+const directoryHtml = read('directory.html');
+assert.ok(directoryHtml.includes('data-directory-stat="manufacturerCountries">' + indexedManufacturerCountries + '</span> indexed countries and territories'), 'directory manufacturer card bound to indexed OEM geography');
+assert.ok(directoryHtml.includes(lib.STATS.manufacturers + ' manufacturer companies across ' + lib.STATS.manufacturingCountries + ' manufacturing countries in the census'), 'directory narrative preserves the wider manufacturing census');
 assert.ok(read('directory.html').includes('data-stat="rentalProviders">' + lib.RENTAL.companies.length + '<'), 'directory rental card bound to rental register');
 assert.strictEqual(lib.STATS.rentalProviders, lib.RENTAL.companies.length, 'site-stats rentalProviders equals rental register');
 

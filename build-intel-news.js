@@ -217,6 +217,8 @@ Object.keys(srcByRegion).forEach((region) => {
   (intel[region].items || []).forEach(function (existing) {
     const src = srcByRegion[region].find(function (it) { return it.url && it.url === existing.url; });
     if (src && src.awardee && !existing.awardee) existing.awardee = src.awardee;
+    if (src && Array.isArray(src.related_utility_slugs)) existing.related_utility_slugs = src.related_utility_slugs;
+    if (src && src.source_checked_date) existing.source_checked_date = src.source_checked_date;
     if (src && src.tender_watch === false) existing.tender_watch = false;
     if (src && src.is_active === false) {
       existing.is_active = false;
@@ -229,6 +231,8 @@ Object.keys(srcByRegion).forEach((region) => {
   intel[region].items = intel[region].items.concat(fresh.map((it) => {
     const o = { title: it.title, snippet: it.snippet, value: it.value || '', src: it.src, url: it.url, lang: it.lang || 'en' };
     if (it.awardee) o.awardee = it.awardee;
+    if (Array.isArray(it.related_utility_slugs)) o.related_utility_slugs = it.related_utility_slugs;
+    if (it.source_checked_date) o.source_checked_date = it.source_checked_date;
     if (it.country) o.country = it.country;
     if (it.isNew) o.isNew = true;
     if (it.cls) o.cls = it.cls;

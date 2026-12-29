@@ -39,7 +39,7 @@ tenders.filter(function (t) { return t.status === 'CLOSED'; }).forEach(function 
   check(slug + ' is not in the open index', html.slice(html.indexOf('id="openView"'), html.indexOf('id="pipelineView"')).indexOf(t.title) === -1);
   if (!fs.existsSync(page)) { check(slug + ' page exists', false); return; }
   const entity = fs.readFileSync(page, 'utf8');
-  check(slug + ' is noindex', /noindex/i.test(entity));
+  check(slug + ' closed historical page is indexable but excluded from open listings', /<meta[^>]*name="robots"[^>]*content="index,follow"/.test(entity));
   check(slug + ' has a Closed banner', entity.indexOf('class="closed-banner"') !== -1);
   check(slug + ' is not a JobPosting', entity.indexOf('JobPosting') === -1);
   check(slug + ' is a WebPage', entity.indexOf('"@type":"WebPage"') !== -1);
@@ -62,8 +62,10 @@ notices.forEach(function (notice) {
     page.indexOf('(' + buyerZone + ')') !== -1 && page.indexOf('(Asia/Dubai)') !== -1);
   check(notice.official_reference + ' page links the official URL', page.indexOf(notice.official_source_url) !== -1);
   const closed = expected === 'CLOSED';
-  check(notice.official_reference + (closed ? ' page is not indexable after the close instant' : ' page is indexable'),
-    /noindex/i.test(page) === closed);
+  check(notice.official_reference + ' page remains indexable as a record, not an active bid',
+    /<meta[^>]*name="robots"[^>]*content="index,follow"/.test(page));
+  if (closed) check(notice.official_reference + ' closed page has the closed banner and is not in the open index',
+    page.indexOf('class="closed-banner"') !== -1 && html.slice(html.indexOf('id="openView"'), html.indexOf('id="pipelineView"')).indexOf(row.title) === -1);
 });
 
 check('no aggregator is the listed source', tenders.every(function (t) {
