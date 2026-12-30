@@ -149,4 +149,8 @@ assert(comp.links.some(l => l[0] === '/manufacturers.html') && comp.links.some(l
 const compHtml = read('components.html');
 assert(compHtml.includes('What to confirm before requesting component'), 'components QA visible in source');
 assert(!compHtml.includes('/directory/components/') && !compHtml.includes('14-day refund policy'), 'supplied invented URL/refund not copied');
+assert.strictEqual(lib.qa(byFile['directory.html'])[0][0], 'What does the Transformer Industry Directory cover?');
+assert.ok(directoryHtml.includes('aria-label="About the Transformer Industry Directory"'));
+assert.ok(!directoryHtml.includes('Transformer Industry Directory directory'));
+assert.strictEqual(lib.qa(comp)[0][0], 'What does the ' + comp.name + ' directory cover?');
 console.log('directories-seo-aeo PASS');
