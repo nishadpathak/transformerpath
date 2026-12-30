@@ -13,5 +13,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node build-manufacturer-intel.js && node build-canonical-entities.js && node apply-sourced-facility-evidence.js && node build-directory-index.js && node build-site-stats.js && node build_ssr.js
       - run: node tests/canonical-counts-as-of.js
       - run: node tests/public-manufacturer-label.js

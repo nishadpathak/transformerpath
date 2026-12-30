@@ -284,9 +284,24 @@ function build() {
   fs.writeFileSync(path.join(csv.repoRoot(), 'data.html'), html);
   const plansPath = path.join(csv.repoRoot(), 'data', 'csv-pay-plans.json');
   fs.writeFileSync(plansPath, JSON.stringify(pay.plansDocument(), null, 2) + '\n');
+  stampPricingRows(previews.directory.total, previews.awards.total);
   console.log('data page: directory ' + previews.directory.total +
     ', tenders ' + previews.tenders.total +
     ', awards ' + previews.awards.total);
+}
+
+/* The pricing comparison table names each file's row count. Stamp those
+ * counts from the same exports the data page uses, so the pricing page
+ * cannot keep an old figure (it said 2,054 rows while the file had 2,219). */
+function stampPricingRows(directoryRows, awardRows) {
+  const p = path.join(csv.repoRoot(), 'pricing.html');
+  let text;
+  try { text = fs.readFileSync(p, 'utf8'); } catch (e) { return; }
+  const fmt = function (n) { return Number(n).toLocaleString('en-US'); };
+  const next = text
+    .replace(/Directory CSV \$149 \(\d[\d,]* rows\)/g, 'Directory CSV $149 (' + fmt(directoryRows) + ' rows)')
+    .replace(/Awards CSV \$49 \(\d[\d,]* rows\)/g, 'Awards CSV $49 (' + fmt(awardRows) + ' rows)');
+  if (next !== text) fs.writeFileSync(p, next);
 }
 
 if (require.main === module) build();
