@@ -9,17 +9,130 @@
 <style>.ws-wrap{max-width:980px;margin:0 auto;padding:36px 20px 80px}.ws-eyebrow{color:var(--accent);font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:.78rem}.ws-wrap h1{color:var(--ink);font-size:2rem}.lead{color:var(--muted);line-height:1.6}.ws-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:22px 0}.ws-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}.ws-card h3{margin:.2em 0;color:var(--ink)}.ws-card p,.ws-card li{color:var(--muted);line-height:1.55}.ws-card ul{padding-left:18px}.ws-tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);border-radius:99px;padding:2px 9px}.ws-note{color:var(--muted);font-size:.9rem;line-height:1.6}.ws-disclaimer{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;margin:16px 0;color:var(--muted);line-height:1.6}.ws-disclaimer strong{color:var(--ink)}.ws-table-wrap{overflow-x:auto}.ws-wrap table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}.ws-wrap th,.ws-wrap td{border:1px solid var(--border);padding:9px;text-align:left;vertical-align:top;color:var(--muted);line-height:1.5}.ws-wrap th{color:var(--ink)}.ws-state{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin:18px 0}.ws-state li{color:var(--muted);line-height:1.6}.ws-state a{color:var(--accent)}</style>
 <script src="/consent.js" defer></script><script src="/analytics.js" defer></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header><div class="container nav">
-<a href="/index.html" class="logo">Transformer<span class="accent">Path</span></a>
-<nav class="tpnav" aria-label="Primary"><a href="/intel.html">Intel</a><a href="/directory.html">Directory</a><a href="/tenders.html">Tenders</a><a href="/events.html">Events</a><a href="/learn.html">Learn</a><a href="/book/">Book</a><a href="/tools.html">Engineering</a><a href="/ai-lab/">AI Lab</a><a href="/workspace-hub/" aria-current="page">Workspace</a><a href="/rfq.html">RFQ</a></nav>
-</div></header>
+<header>
+  <div class="container nav">
+    <a href="/index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="/brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav class="tpnav" id="mainNav" aria-label="Primary">
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="/tenders.html">Tenders</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/manufacturers.html">Manufacturers</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
+          <a href="/components.html">Components &amp; Materials</a>
+          <a href="/laboratories.html">Testing Labs</a>
+          <a href="/services.html">Service &amp; Repair</a>
+          <a href="/rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="/rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
+          <a href="/lead-times/">Lead times</a>
+          <a href="/bottlenecks/">Bottlenecks</a>
+          <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="/calculator.html">Design Calculator</a>
+          <a href="/explorer.html">3D Explorer</a>
+          <a href="/standards.html">Standards &amp; Codes</a>
+          <a href="/knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="/explorer.html">3D Models</a>
+          <a href="/pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="/lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="/spare-capacity/">Mid-Tier Makers</a>
+          <a href="/buy-early/">Buy Early</a>
+          <a href="/applications.html">Applications</a>
+          <a href="/rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="/pricing.html#engineers">Learning ($199)</a>
+          <a href="/pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="/verified.html">Verified Profiles</a>
+        </div>
+      </div>
+      <span class="tpnav-utils">
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="tp-li-link" href="https://www.linkedin.com/in/transformerpath-t-9bb2b9430/" target="_blank" rel="noopener" aria-label="TransformerPath on LinkedIn" title="TransformerPath on LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg></a>
+        <a href="/search.html" title="Search" aria-label="Search">&#128269;</a>
+        <span class="tp-auth" data-tp-auth hidden></span>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
+        <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
+      </span>
+    </nav>
+  </div>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    // Night mode is the default; light is opt-in via the toggle.
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+
+    if (savedTheme === 'dark') html.setAttribute('data-theme', 'dark');
+    updateThemeIcon();
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateThemeIcon();
+    });
+
+    function updateThemeIcon() {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    }
+  </script>
+  <script src="/google-auth-config.js" defer></script>
+  <script src="/tp-auth.js?v=1" defer></script>
+  <script src="/tp-nav.js?v=7" defer></script>
+  <script src="/tp-pwa.js?v=7" defer></script>
+  <script src="/directory-nav.js?v=1" defer></script>
+</header>
 <main id="main" class="ws-wrap">
 <p class="ws-eyebrow">TransformerPath · Unified workspace</p>
 <h1>TransformerPath Workspace</h1>
 <aside class="ws-disclaimer" role="note" aria-label="Workspace disclaimer">
 <p><strong>Scope truth is never paywalled.</strong> Tender scope grades (confirmed, inferred, unknown), source dates and non-certification notes stay visible on free responses. Paid options buy bulk export, structured learning and engineering depth — not the truth about a record. TransformerPath is a directory and intelligence platform, not a transformer factory, buyer, broker or certification body.</p>
 </aside>
-<p class="lead">Four repeatable workflows over one sourced dataset: <span data-stat="manufacturers">1140</span> manufacturers across <span data-stat="manufacturingCountries">102</span> manufacturing countries, <span data-stat="tenders">267</span> tracked tenders and <span data-stat="awards">74</span> awards, <span data-stat="countries">151</span> national grids and <span data-stat="upcomingEvents">149</span> upcoming events (site statistics as of <time data-stat="updated" datetime="2026-12-25">2026-12-25</time>). Saved state today is mostly <strong>browser-only on this device</strong> — the panel below shows exactly what this browser holds, and what does and does not sync to an account.</p>
+<p class="lead">Four repeatable workflows over one sourced dataset: <span data-stat="manufacturers">1142</span> manufacturers across <span data-stat="manufacturingCountries">102</span> manufacturing countries, <span data-stat="tenders">283</span> tracked tenders and <span data-stat="awards">74</span> awards, <span data-stat="countries">151</span> national grids and <span data-stat="upcomingEvents">149</span> upcoming events (site statistics as of <time data-stat="updated" datetime="2026-12-30">2026-12-30</time>). Saved state today is mostly <strong>browser-only on this device</strong> — the panel below shows exactly what this browser holds, and what does and does not sync to an account.</p>
 
 <section class="ws-state" aria-label="Saved state on this device">
 <h2>Your saved state on this device</h2>
@@ -46,7 +159,7 @@
 <section class="ws-card"><span class="ws-tag">$199 / $599 · 12 months</span><h3>Design &amp; Engineering Studio</h3>
 <p>Move from practical guides (IEC 60076-1, IEEE C57.12.90, IEC 60076-7, IEEE C57.91, DGA, insulating liquid) to the design book, 3D explorer and live calculators.</p>
 <ul><li>Free: guides, book Chapter 1, calculator previews and progress tracking on this device.</li>
-<li><a href="/pricing.html">Learning — $199</a>: single payment, 12 months, no auto-renewal; 26-chapter design course, 11 interactive 3D models, live IEC 60076 design calculator.</li>
+<li><a href="/pricing.html">Learning — $199</a>: single payment, 12 months, no auto-renewal; 27-chapter design course, 11 interactive 3D models, live IEC 60076 design calculator.</li>
 <li><a href="/pricing.html">Engineering Pro — $599</a>: single payment, 12 months, no auto-renewal; everything in Learning plus BOM/material costing, PDF reports, rating-plate and factory-test drafting, country adapter.</li></ul>
 <p><a href="/book/">Design book</a> · <a href="/learn.html">Learning hub</a> · <a href="/tools.html">Engineering tools</a></p></section>
 
@@ -81,7 +194,7 @@
 <tr><td>4 · Supplier self-serve</td><td>Country/capability hubs, claim, Verified and sponsorship</td><td>Partial: hubs and claim exist; full self-serve profile management not yet — contact <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a></td></tr>
 </tbody></table></div>
 
-<p class="ws-note">Pricing terms: data files and Learning/Pro are one-time checkout (Learning and Pro cover 12 months with no auto-renewal). Refunds are conditional, not a blanket guarantee: you may request a refund within 14 days if the learning material was not substantially accessed; delivered digital files and books may be non-refundable. See <a href="/terms.html">Terms</a> and <a href="/pricing.html">Pricing</a>. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
+<p class="ws-note">Pricing terms: data files and Learning/Pro are one-time checkout (Learning and Pro cover 12 months with no auto-renewal). Refunds are conditional, not a blanket guarantee: you may request a refund within 14 days if the learning material was not substantially accessed; delivered digital files and books may be non-refundable. See <a href="/terms.html">Terms</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a> and <a href="/pricing.html">Pricing</a>. Questions: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>.</p>
 </main>
 <script src="/workspace-hub/workspace.js" defer></script>
 <footer><div class="container"><nav class="tp-legal" aria-label="Policies"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/contact.html">Contact</a></nav><p style="margin:8px 0 0;color:var(--muted);font-size:.85rem">&#169; 2026 TransformerPath. All rights reserved.</p></div></footer>

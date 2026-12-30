@@ -1,4 +1,4 @@
-/* Teaching arithmetic for the 26-chapter design course.
+/* Teaching arithmetic for the 27-chapter design course.
  * Every printed number is produced here. The lessons state the inputs.
  * Nothing in this file is a standard limit, a guarantee, or a test value.
  */

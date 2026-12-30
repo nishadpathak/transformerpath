@@ -81,7 +81,7 @@ for (const file of Object.keys(hub.PAGES)) {
   assert(html.includes('Engineering Pro (' + price('engineering_pro')), file + ' Pro price from config');
   assert(html.includes('Tenders CSV (' + price('csv_tenders')), file + ' CSV price from config');
   assert(html.includes('11 interactive 3D models'), file + ' 11 models claim');
-  assert(html.includes('26-chapter'), file + ' course claim');
+  assert(html.includes('27-chapter'), file + ' course claim');
   assert(html.includes('no auto-renewal'), file + ' no auto-renewal');
   assert(html.includes('not a blanket guarantee'), file + ' conditional refund');
   assert(!/14-day refund policy/.test(html), file + ' no blanket refund phrasing');

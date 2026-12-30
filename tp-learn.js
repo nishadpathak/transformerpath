@@ -147,7 +147,7 @@
     '27|review|ch-27-review|Acceptance review'
   ];
 
-  var PAID_CURRICULUM_LEAD = 'All 26 chapters are open in this browser. Open a lesson from its card. Chapter 1 is also free without a plan.';
+  var PAID_CURRICULUM_LEAD = 'All 27 chapters are open in this browser. Open a lesson from its card. Chapter 1 is also free without a plan.';
 
   /* ── pure helpers (unit-tested in Node) ─────────────────────────── */
   function isPaidRecord(record, now) {
@@ -355,7 +355,7 @@
     var path = stripSlash(normalizePathname(pathname));
     if (path === '/learn/design/sheet') return true;
     var ch = chapterForLocation(pathname);
-    return !!(ch && ch.n >= 2 && ch.n <= 26);
+    return !!(ch && ch.n >= 2 && ch.n <= 27);
   }
   /* A locked chapter is not a lesson the reader finished. Recording it
    * would make Next skip a chapter they only saw the gate for. */

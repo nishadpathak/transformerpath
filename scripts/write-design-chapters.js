@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /* Write learn/design/chapter-2 … chapter-26 from chapter-lessons.js
  * and add unlock links to the static curriculum cards in learn.html.
+ * Chapter 27 is maintained as static pages outside this generator;
+ * the parts loop below skips chapters with no chapter-lessons entry.
  */
 'use strict';
 
@@ -173,7 +175,13 @@ var learnApi = require('../tp-learn');
 learnApi.lessonList().forEach(function (lesson) {
   if (!lesson.slug) return;
   var part = byKey[lesson.n + '/' + lesson.slug];
-  if (!part) throw new Error('missing sub-lesson ' + lesson.n + '/' + lesson.slug);
+  if (!part) {
+    /* Chapters maintained outside chapter-lessons.js (27+) are static
+     * pages; skip them instead of aborting the whole run. */
+    var known = lessons.chapters.some(function (item) { return item.n === lesson.n; });
+    if (!known) return;
+    throw new Error('missing sub-lesson ' + lesson.n + '/' + lesson.slug);
+  }
   part.href = lesson.href;
   var ch = lessons.chapters.filter(function (item) { return item.n === lesson.n; })[0];
   var rel = path.join('learn', 'design', 'chapter-' + lesson.n, lesson.slug, 'index.html');

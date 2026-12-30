@@ -26,7 +26,7 @@ assert(html.includes('id="calculator-aeo"'), 'AEO anchor');
 assert(html.indexOf('id="calculator-aeo"') < html.indexOf('id="calc-mode"'),
   'AEO block above workbench inputs');
 assert(html.includes(aeo.LEAD.replace(/&/g, '&amp;')), 'visible lead matches lib');
-assert(html.includes('26-chapter') && html.includes('11 interactive 3D models'), 'course/models facts');
+assert(html.includes('27-chapter') && html.includes('11 interactive 3D models'), 'course/models facts');
 assert(html.includes('not stamped engineering or product certification'), 'non-certification lead');
 assert(html.includes('Non-Certification &amp; Engineering Scope Notice'), 'scope notice');
 assert(html.includes('To confirm'), 'To-confirm discipline');

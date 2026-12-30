@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 26-chapter design course: pages, paid gate, next/previous, resume.
+/* 27-chapter design course: pages, paid gate, next/previous, resume.
  * The five-step design path stays a separate route. */
 'use strict';
 
@@ -13,20 +13,22 @@ const root = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
 assert.equal(math.closes(), true);
-assert.equal(learn.DESIGN_CHAPTERS.length, 26);
+assert.equal(learn.DESIGN_CHAPTERS.length, 27);
 assert.equal(learn.DESIGN_CHAPTERS[0].href, '/learn/design/module-1/');
 assert.equal(learn.DESIGN_CHAPTERS[25].href, '/learn/design/chapter-26/');
+assert.equal(learn.DESIGN_CHAPTERS[26].href, '/learn/design/chapter-27/');
 assert.equal(learn.PAID_CURRICULUM_LEAD.includes('topic summaries'), false);
 assert.equal(learn.DESIGN_PATH.map((s) => s.id).join(','), 'flux,sizing,losses,cooling,short-circuit');
 
 const lessonList = learn.lessonList();
-assert.equal(lessonList.length, 101);
+assert.equal(lessonList.length, 105);
 for (let i = 0; i < lessonList.length - 1; i++) {
   const next = learn.nextLesson(lessonList[i].href, '', { steps: {}, visited: {}, last: null });
   assert.equal(next.href, lessonList[i + 1].href, 'next after ' + lessonList[i].href);
   assert.equal(learn.previousLesson(lessonList[i + 1].href).href, lessonList[i].href);
 }
-assert.equal(learn.nextLesson('/learn/design/chapter-26/review/', '', {}), null);
+assert.equal(learn.nextLesson('/learn/design/chapter-26/review/', '', {}).href, '/learn/design/chapter-27/');
+assert.equal(learn.nextLesson('/learn/design/chapter-27/review/', '', {}), null);
 assert.equal(learn.previousLesson('/learn/design/module-1/'), null);
 assert.equal(learn.previousLesson('/learn/design/chapter-2/').href, '/learn/design/module-1/');
 assert.equal(learn.nextLesson('/learn/design/chapter-2/', '', {}).href, '/learn/design/chapter-2/decisions/');
@@ -44,6 +46,8 @@ const opened = learn.applyVisit({ steps: {}, visited: {}, last: null }, '/learn/
 assert.equal(learn.chapterOpened(opened, 3), true);
 assert.equal(learn.chapterOpened(opened, 4), false);
 assert.equal(learn.chapterNeedsGate('/learn/design/chapter-26/'), true);
+assert.equal(learn.chapterNeedsGate('/learn/design/chapter-27/'), true);
+assert.equal(learn.chapterNeedsGate('/learn/design/chapter-27/review/'), true);
 assert.equal(learn.chapterNeedsGate('/learn/volume-10/module-1/'), false);
 
 assert.equal(learn.nextLesson('/learn/volume-10/module-1/', '', {}), null, 'design path still ends on its last page');
@@ -68,10 +72,11 @@ const hub = read('learn.html');
 assert.match(hub, /id="design-curriculum-lead"/);
 assert.match(hub, /topic summaries/);
 assert.match(hub, /data-chapter-lock="2"/);
-for (let n = 2; n <= 26; n++) {
+for (let n = 2; n <= 27; n++) {
   assert.equal((hub.match(new RegExp('data-chapter-lock="' + n + '"', 'g')) || []).length, 1, 'one unlock link for chapter ' + n);
 }
 assert.match(hub, /data-chapter-lesson="26" hidden/);
+assert.match(hub, /data-chapter-lesson="27" hidden/);
 assert.match(hub, /href="\/checkout\/\?product=learning"/);
 assert.doesNotMatch(learn.PAID_CURRICULUM_LEAD, /topic summaries/);
 
@@ -112,4 +117,4 @@ assert.match(read('learn/design/chapter-25/index.html'), /power500\.html/);
 assert.match(read('learn/design/chapter-26/index.html'), /does not contain/);
 assert.match(read('learn/design/module-1/index.html'), /href="\/learn\/design\/chapter-2\/"/);
 
-console.log('design-chapters: 26-chapter order, gate, arithmetic markers and resume checks passed');
+console.log('design-chapters: 27-chapter order, gate, arithmetic markers and resume checks passed');

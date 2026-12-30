@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Phone (390) and desktop (1280) checks for the 26-chapter design course.
+/* Phone (390) and desktop (1280) checks for the 27-chapter design course.
  * Free sessions see the Learning gate. Paid sessions read the lesson,
  * walk Next from 1 to 26, and Resume returns to the last chapter.
  */
@@ -134,7 +134,7 @@ async function runWidth(browser, base, width) {
   await page.waitForFunction(function () {
     var lead = document.getElementById('design-curriculum-lead');
     return lead && lead.textContent.indexOf('topic summaries') === -1
-      && lead.textContent.indexOf('All 26 chapters') === 0;
+      && lead.textContent.indexOf('All 27 chapters') === 0;
   });
   assert.equal(await page.locator('[data-chapter-lesson="26"]').isVisible(), true);
   assert.equal(await page.locator('[data-chapter-lock="2"]').isVisible(), false);
