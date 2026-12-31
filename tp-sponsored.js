@@ -16,6 +16,18 @@
     return ALLOWED.test(path);
   }
 
+  function normalizeSlotPath(pathname) {
+    var path = String(pathname || '').trim();
+    path = path.replace(/\/index\.html$/i, '');
+    path = path.replace(/\.html$/i, '');
+    path = path.replace(/\/+$/, '');
+    return path;
+  }
+
+  function sameSlotPath(left, right) {
+    return normalizeSlotPath(left) === normalizeSlotPath(right);
+  }
+
   function slotHtml(sponsor) {
     var name = String(sponsor && sponsor.name || '').trim();
     var href = String(sponsor && sponsor.url || '').trim();
@@ -85,7 +97,7 @@
     for (var i = 0; i < list.length; i++) {
       var row = list[i];
       if (!row || !row.path) continue;
-      if (path === row.path || path.indexOf(row.path) === 0) { match = row; break; }
+      if (sameSlotPath(path, row.path)) { match = row; break; }
     }
     var slots = doc.querySelectorAll('[data-tp-sponsored-slot]');
     if (!slots.length) {
@@ -121,7 +133,7 @@
       .catch(function () { mount(document, []); });
   }
 
-  var api = { allowedPath: allowedPath, mount: mount, slotHtml: slotHtml };
+  var api = { allowedPath: allowedPath, mount: mount, slotHtml: slotHtml, normalizeSlotPath: normalizeSlotPath, sameSlotPath: sameSlotPath };
   if (typeof module === 'object' && module && module.exports) module.exports = api;
   root.tpSponsored = api;
   if (typeof document !== 'undefined') {

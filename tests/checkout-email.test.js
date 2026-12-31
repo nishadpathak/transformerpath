@@ -41,6 +41,13 @@ assert.strictEqual(email.withPrefilledEmail(withSlug, 'buyer@example.com'), clai
 assert.strictEqual(email.validEmail('buyer@example.com'), claim.validEmail('buyer@example.com'));
 assert.strictEqual(email.validEmail('nope'), claim.validEmail('nope'));
 assert.strictEqual(email.priceIdFromUrl(withSlug), 'testCheckoutCode01');
+assert.strictEqual(email.listingSlug(null, withSlug), 'hitachi-energy');
+assert.strictEqual(email.listingSlug(null, withSlug + '~ref_TPAB12CD34'), 'hitachi-energy');
+assert.strictEqual(email.listingSlug(null, base + '?client_reference_id=ref_TPAB12CD34'), '');
+assert.strictEqual(
+  email.listingSlug(null, base + '?client_reference_id=' + encodeURIComponent('11111111-1111-4111-8111-111111111111:hitachi-energy~ref_TPAB12CD34')),
+  'hitachi-energy'
+);
 
 const row = email.leadRow({
   email: ' buyer@example.com ',
