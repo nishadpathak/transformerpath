@@ -17,6 +17,7 @@
 const crypto = require('crypto');
 const { classifyCourse, lineItemCourse } = require('../lib/course-payment');
 const mail = require('./lib/access-link-mail');
+const personal = require('./lib/personal-access');
 const supa = require('./lib/supabase-server');
 
 const HEADERS = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
@@ -158,7 +159,21 @@ async function releaseCooldown(email, now) {
 }
 
 exports.handler = async (event) => {
-  if (event.httpMethod === 'GET') return reply(200, { configured: configured() });
+  if (event.httpMethod === 'GET') {
+    const params = (event && event.queryStringParameters) || {};
+    if (params.probe === '1' || params.probe === 'names') {
+      return reply(200, {
+        configured: configured(),
+        present: {
+          STRIPE_SECRET_KEY: !!stripeKey(),
+          TP_PERSONAL_ACCESS_SECRET: personal.configured(),
+          RESEND_API_KEY: !!String(process.env.RESEND_API_KEY || '').trim(),
+          RESEND_FROM: !!String(process.env.RESEND_FROM || '').trim()
+        }
+      });
+    }
+    return reply(200, { configured: configured() });
+  }
   if (event.httpMethod !== 'POST') return reply(405, { error: 'Method not allowed' });
   if (!configured()) return reply(200, { ok: false, configured: false });
   let body;
