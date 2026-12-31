@@ -64,10 +64,20 @@ function git(repo, args) {
   }).trim();
 }
 
-/* When production first fell behind: the oldest main commit that is not
- * already contained in the live commit. A later main commit must not
- * restart the publish window. */
-function unpublishedSince(repo, liveSha, mainSha) {
+function containsCommit(repo, tip, sha) {
+  if (!tip || !sha) return false;
+  try {
+    git(repo, ['merge-base', '--is-ancestor', sha, tip]);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+/* First mainline commit that production is not yet serving. Side-branch
+ * commits are ignored: their committer dates can predate the merge that
+ * actually moved main. */
+function firstUnpublishedCommit(repo, liveSha, mainSha) {
   const live = normalizeSha(liveSha);
   const main = normalizeSha(mainSha);
   if (!live || !main || shasMatch(live, main)) return '';
@@ -83,18 +93,89 @@ function unpublishedSince(repo, liveSha, mainSha) {
     return '';
   }
   if (!base) return '';
-  let first = '';
   try {
-    first = git(repo, ['rev-list', '--reverse', base + '..' + main]).split('\n').filter(Boolean)[0] || '';
+    return git(repo, ['rev-list', '--first-parent', '--reverse', base + '..' + main]).split('\n').filter(Boolean)[0] || '';
   } catch (e) {
     return '';
   }
+}
+
+function committerDate(repo, sha) {
+  if (!sha) return '';
+  try {
+    return git(repo, ['log', '-1', '--format=%cI', sha]);
+  } catch (e) {
+    return '';
+  }
+}
+
+/* When that mainline commit reached main. Committer date is the wrong
+ * clock: a commit can be created hours before it is pushed or merged. */
+function landingTimeFromActivity(events, repo, commitSha) {
+  const rows = (events || []).slice().sort(function (a, b) {
+    return Date.parse(a.timestamp) - Date.parse(b.timestamp);
+  });
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i] || {};
+    if (!row.after || !row.timestamp) continue;
+    if (!containsCommit(repo, row.after, commitSha)) continue;
+    if (row.before && containsCommit(repo, row.before, commitSha)) continue;
+    return row.timestamp;
+  }
+  return '';
+}
+
+async function listMainActivity() {
+  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
+  const slug = process.env.GITHUB_REPOSITORY || '';
+  if (!token || !slug) return null;
+  const events = [];
+  for (let page = 1; page <= 10; page++) {
+    const url = 'https://api.github.com/repos/' + slug + '/activity?ref=refs/heads/main&per_page=100&page=' + page;
+    const res = await new Promise(function (resolve, reject) {
+      const req = https.get(url, {
+        headers: {
+          'user-agent': 'transformerpath-production-lag/1',
+          accept: 'application/vnd.github+json',
+          authorization: 'Bearer ' + token
+        },
+        timeout: 20000
+      }, function (response) {
+        let body = '';
+        response.setEncoding('utf8');
+        response.on('data', function (c) { body += c; });
+        response.on('end', function () { resolve({ status: response.statusCode, body: body }); });
+      });
+      req.on('timeout', function () { req.destroy(new Error('timeout')); });
+      req.on('error', reject);
+    });
+    if (res.status !== 200) throw new Error('main activity HTTP ' + res.status);
+    const batch = JSON.parse(res.body);
+    if (!Array.isArray(batch) || !batch.length) break;
+    events.push.apply(events, batch);
+    if (batch.length < 100) break;
+  }
+  return events;
+}
+
+async function unpublishedSince(repo, liveSha, mainSha) {
+  const first = firstUnpublishedCommit(repo, liveSha, mainSha);
   if (!first) return '';
+  const committed = committerDate(repo, first);
+  let events = null;
   try {
-    return git(repo, ['log', '-1', '--format=%cI', first]);
+    events = await listMainActivity();
   } catch (e) {
+    events = null;
+  }
+  if (events) {
+    const landed = landingTimeFromActivity(events, repo, first);
+    if (landed) return landed;
+    /* Activity was readable but did not show the landing. An old committer
+     * date must not expire the publish window before main actually moved. */
     return '';
   }
+  return committed;
 }
 
 function evaluate(input) {
@@ -168,7 +249,7 @@ async function main() {
     process.exitCode = 1;
     return;
   }
-  const behindSince = unpublishedSince(repo, liveSha, mainSha);
+  const behindSince = await unpublishedSince(repo, liveSha, mainSha);
   const result = evaluate({
     liveSha: liveSha,
     mainSha: mainSha,
@@ -190,7 +271,13 @@ async function main() {
   if (!result.ok) process.exitCode = 1;
 }
 
-module.exports = { evaluate: evaluate, unpublishedSince: unpublishedSince, shasMatch: shasMatch };
+module.exports = {
+  evaluate: evaluate,
+  unpublishedSince: unpublishedSince,
+  firstUnpublishedCommit: firstUnpublishedCommit,
+  landingTimeFromActivity: landingTimeFromActivity,
+  shasMatch: shasMatch
+};
 
 if (require.main === module) {
   main().catch(function (err) {

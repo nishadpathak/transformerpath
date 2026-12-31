@@ -7,7 +7,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { evaluate, unpublishedSince } = require('../scripts/check-production-lag');
+const { evaluate, unpublishedSince, firstUnpublishedCommit, landingTimeFromActivity } = require('../scripts/check-production-lag');
 
 const now = Date.parse('2026-12-31T12:00:00Z');
 
@@ -72,6 +72,10 @@ const missing = evaluate({
 });
 assert.strictEqual(missing.ok, false);
 
+delete process.env.GITHUB_TOKEN;
+delete process.env.GH_TOKEN;
+
+async function historyChecks() {
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'tp-lag-'));
 function run(args, env) {
   return execFileSync('git', args, {
@@ -108,7 +112,7 @@ run(['commit', '-m', 'newer main'], {
   GIT_COMMITTER_DATE: '2026-12-31T11:30:00Z'
 });
 const mainSha = run(['rev-parse', 'HEAD']);
-const since = unpublishedSince(repo, liveSha, mainSha);
+const since = await unpublishedSince(repo, liveSha, mainSha);
 assert.strictEqual(Date.parse(since), Date.parse('2026-12-30T08:00:00Z'));
 const fromHistory = evaluate({
   liveSha: liveSha,
@@ -126,6 +130,60 @@ assert.match(workflow, /steps\.lag\.outcome == 'failure'/);
 assert.match(workflow, /steps\.lag\.outputs\.matched == 'true'/);
 assert.match(workflow, /github\.paginate/);
 assert.match(workflow, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+assert.match(workflow, /always\(\) && github\.event_name != 'pull_request' && steps\.lag\.outcome == 'failure'/);
 assert.doesNotMatch(workflow, /failure\(\)/);
 
+/* A side-branch commit can be older than the merge that moved main. */
+const mergeRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'tp-lag-merge-'));
+function mergeRun(args, env) {
+  return execFileSync('git', args, {
+    cwd: mergeRepo,
+    encoding: 'utf8',
+    env: Object.assign({}, process.env, env || {}, {
+      GIT_AUTHOR_NAME: 'lag',
+      GIT_AUTHOR_EMAIL: 'lag@example.com',
+      GIT_COMMITTER_NAME: 'lag',
+      GIT_COMMITTER_EMAIL: 'lag@example.com'
+    })
+  }).trim();
+}
+mergeRun(['init']);
+mergeRun(['config', 'user.name', 'lag']);
+mergeRun(['config', 'user.email', 'lag@example.com']);
+fs.writeFileSync(path.join(mergeRepo, 'a.txt'), 'live\n');
+mergeRun(['add', 'a.txt']);
+mergeRun(['commit', '-m', 'live'], {
+  GIT_AUTHOR_DATE: '2026-12-31T10:00:00Z',
+  GIT_COMMITTER_DATE: '2026-12-31T10:00:00Z'
+});
+const mergeLive = mergeRun(['rev-parse', 'HEAD']);
+mergeRun(['checkout', '-b', 'side']);
+fs.writeFileSync(path.join(mergeRepo, 'a.txt'), 'side\n');
+mergeRun(['add', 'a.txt']);
+mergeRun(['commit', '-m', 'old side commit'], {
+  GIT_AUTHOR_DATE: '2026-12-30T01:00:00Z',
+  GIT_COMMITTER_DATE: '2026-12-30T01:00:00Z'
+});
+mergeRun(['checkout', '-']);
+mergeRun(['merge', '--no-ff', 'side', '-m', 'merge side'], {
+  GIT_AUTHOR_DATE: '2026-12-31T11:30:00Z',
+  GIT_COMMITTER_DATE: '2026-12-31T11:30:00Z'
+});
+const mergeMain = mergeRun(['rev-parse', 'HEAD']);
+const firstMainline = firstUnpublishedCommit(mergeRepo, mergeLive, mergeMain);
+assert.strictEqual(firstMainline, mergeMain);
+const mergeSince = await unpublishedSince(mergeRepo, mergeLive, mergeMain);
+assert.strictEqual(Date.parse(mergeSince), Date.parse('2026-12-31T11:30:00Z'));
+
+const landed = landingTimeFromActivity([
+  { before: mergeLive, after: mergeMain, timestamp: '2026-12-31T11:45:00Z' }
+], mergeRepo, firstMainline);
+assert.strictEqual(landed, '2026-12-31T11:45:00Z');
+
 console.log('production-lag.test.js PASS');
+}
+
+historyChecks().catch(function (err) {
+  console.error(err);
+  process.exitCode = 1;
+});
