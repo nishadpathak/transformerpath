@@ -251,3 +251,11 @@ http://transformerpath.com/*  https://transformerpath.com/:splat  301!
 /ieee-pes-transformers-committee-2027-spring/  /events/ieee-pes-transformers-committee-2027-spring/  301
 /matelec   /search.html?q=Matelec  302
 /matelec/  /search.html?q=Matelec  302
+# Doubled manufacturer paths from earlier relative hrefs.
+/manufacturers/manufacturers/*  /manufacturers/:splat  301
+# Paraguay has one census maker, below the country-hub minimum of five.
+/directory/country/paraguay  /manufacturers/paraguay.html  301
+/directory/country/paraguay/  /manufacturers/paraguay.html  301
+# Dead SGB-SMIT slug. The live group profile is /manufacturers/sgb-smit-group/.
+/manufacturers/sgb-smit  /manufacturers/sgb-smit-group/  301
+/manufacturers/sgb-smit/  /manufacturers/sgb-smit-group/  301

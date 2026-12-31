@@ -92,7 +92,7 @@ function listingFor(rec) {
 
 function manufacturerUrl(name) {
   const slug = SLUG_BY_NAME[norm(name)] || slugify(name) || require('./lib/company-aliases').slugify(name);
-  return 'manufacturers/' + slug + '/';
+  return '/manufacturers/' + slug + '/';
 }
 
 function utilityUrl(name, country) {
