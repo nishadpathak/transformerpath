@@ -15,7 +15,7 @@ permissions:
 # Pull-request validation must not cancel a live production check.
 # Production runs share one group and are not cancelled mid-issue update.
 concurrency:
-  group: production-lag-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'live' }}
+  group: production-lag-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main') && 'live' || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -25,7 +25,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -34,7 +33,7 @@ jobs:
         run: node tests/production-lag.test.js
       - name: Compare live production with main
         id: lag
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -50,7 +49,7 @@ jobs:
       - name: Open or update a lag issue
         # A failed compare step makes the job unsuccessful. Without always(),
         # GitHub adds an implicit success() and this alert never runs.
-        if: always() && github.event_name != 'pull_request' && steps.lag.outcome == 'failure'
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && steps.lag.outcome == 'failure'
         uses: actions/github-script@v7
         with:
           script: |
@@ -92,7 +91,7 @@ jobs:
               });
             }
       - name: Close the lag issue when production matches
-        if: github.event_name != 'pull_request' && steps.lag.outputs.matched == 'true'
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && steps.lag.outputs.matched == 'true'
         uses: actions/github-script@v7
         with:
           script: |

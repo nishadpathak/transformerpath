@@ -130,7 +130,9 @@ assert.match(workflow, /steps\.lag\.outcome == 'failure'/);
 assert.match(workflow, /steps\.lag\.outputs\.matched == 'true'/);
 assert.match(workflow, /github\.paginate/);
 assert.match(workflow, /cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
-assert.match(workflow, /always\(\) && github\.event_name != 'pull_request' && steps\.lag\.outcome == 'failure'/);
+assert.match(workflow, /always\(\) && \(github\.event_name == 'schedule'/);
+assert.match(workflow, /steps\.lag\.outcome == 'failure'/);
+assert.doesNotMatch(workflow, /ref: \$\{\{ github\.event_name == 'pull_request'/);
 assert.doesNotMatch(workflow, /failure\(\)/);
 
 /* A side-branch commit can be older than the merge that moved main. */
