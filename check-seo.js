@@ -445,6 +445,8 @@ files.forEach(function (file) {
   if (rel === 'intel.html') {
     cat.intelArticles.forEach(function (it) {
       const found = nodes.find(function (n) {
+        return n['@type'] === 'NewsArticle' && String(n['@id'] || '').indexOf('#' + it.id) !== -1;
+      }) || nodes.find(function (n) {
         return n['@type'] === 'NewsArticle' &&
           n.headline === it.headline &&
           n.datePublished === it.datePublished &&

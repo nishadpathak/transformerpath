@@ -40,7 +40,7 @@ const SKIP_DIRS = new Set([
 
 /* intel/ item pages are sourced news records: a title naming Dubai or
  * the UAE is a fact about the item, like the intel-*.html briefings. */
-const LISTING_DIR = /^(manufacturers|events|markets|tenders|projects|utilities|accessories|grids|knowledge|case-studies|topics|components|machinery|laboratories|services|logistics|rental-emergency|media|applications|buyers|awards|directory|claim-listing|intel)\//;
+const LISTING_DIR = /^(manufacturers|events|speakers|markets|tenders|projects|utilities|accessories|grids|knowledge|case-studies|topics|components|machinery|laboratories|services|logistics|rental-emergency|media|applications|buyers|awards|directory|claim-listing|intel)\//;
 const LISTING_FILE = /^(events|exhibitions|tenders|projects|manufacturers|markets|utilities|awards|jobs|grids|intel|archive|gcc-weekly-pack|buyers|components|standards|map|directory|accessories|machinery|laboratories|services|logistics|rental-emergency|associations|education|books|rfq|search|intelligence|hydrogen)\.html$/;
 
 const EMAIL_FILES = [
@@ -399,6 +399,7 @@ function selfCheck() {
   }
   expect(isListingPage('markets/uae/index.html'), 'UAE market page is a listing');
   expect(isListingPage('events/wetex-2026/index.html'), 'Dubai event page is a listing');
+  expect(isListingPage('speakers/he-suhail-mohamed-al-mazrouei/index.html'), 'speaker profile is a listing');
   expect(isListingPage('manufacturers/beta-transformers-fzco/index.html'), 'UAE company page is a listing');
   expect(isListingPage('tenders.html'), 'tenders index is a listing');
   expect(!isListingPage('about.html'), 'about is brand copy');
