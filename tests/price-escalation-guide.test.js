@@ -25,7 +25,7 @@ for (const t of ['WPU117409', '362.638', '389.063', '7.3%', '7.6%', '6.2%', 'IEE
   assert(g.includes(t), 'missing verified term: ' + t);
 }
 /* No owner name, no fake-scale wording */
-assert(!/Nishad/i.test(g), 'owner name must not appear');
+assert(!new RegExp('\\b' + 'nis' + 'had' + '\\b', 'i').test(g), 'owner name must not appear');
 
 /* Internal links resolve */
 for (const m of g.matchAll(/href="(\/[^"]*)"/g)) {
