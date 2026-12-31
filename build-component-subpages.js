@@ -124,7 +124,7 @@ const PAGES = [
       { title: 'Amorphous Core Alloys', desc: 'Iron-based metallic glass ribbons offering up to 75% lower core losses compared to conventional CRGO in distribution grids.' }
     ],
     deepCatIds: ['crgo-steel', 'ctc-conductors'],
-    accCats: ['CRGO (core steel)', 'Copper / CTC conductors'],
+    accCats: ['CRGO (core steel)', 'CRNGO (E-I laminations)', 'Copper / CTC conductors'],
     faq: [
       { q: 'Why is continuously transposed conductor (CTC) essential above 50 MVA?', a: 'CTC transposes each individual enamelled copper strand through every position in the conductor cross-section along the winding length. This equalizes flux linkages, drastically cutting circulating eddy currents and winding hot-spot temperatures.' }
     ]
@@ -215,7 +215,7 @@ function getSuppliersForPage(config) {
             location: (s.city ? s.city + ', ' : '') + s.country,
             website: s.website,
             desc: s.description || (s.categories || []).join(' · '),
-            source: 'Verified Accessory Census'
+            source: s.company_reported ? 'Company-declared listing' : 'Verified Accessory Census'
           });
         }
       }

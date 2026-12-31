@@ -35,7 +35,7 @@ for(const row of slugs){
 
 for(const row of acc){
  if(/^(inactive|unverified)$/i.test(row.verification_status||''))continue;
- const approved=(approvals.accessories||[]).includes(row.slug);
+ const approved=(approvals.accessories||[]).includes(row.slug)||(json('data/directory-public-approvals.json').accessories||[]).includes(row.slug);
  const hasEvidence=rich.filled(row.website)||(rich.accessoryEvidenceUrl(row)&&rich.filled(row.evidence_source));
  const unclaimed=/unclaimed/i.test(String(row.verification_status||'')+' '+String(row.listing_status||''));
  const eligible=Boolean((approved&&hasEvidence)||(rich.filled(row.website)&&rich.filled(row.city)&&rich.filled(row.standards)&&rich.filled(row.evidence_source)&&(unclaimed?rich.filled(row.categories):['voltage_max_kv','voltage_evidence_kv','max_current_a'].some(k=>rich.filled(row[k])))));

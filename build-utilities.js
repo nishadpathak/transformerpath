@@ -99,6 +99,23 @@ const STRATEGIC = [
   { name: 'EETC', country: 'Egypt', blurb: 'Egyptian Electricity Transmission Company (EETC) — the state transmission monopsonist, procuring 500/220/66 kV power transformers and substation packages.' },
 ];
 
+const explicitIntelLinks = (function() {
+  const byUrl = {};
+  Object.values(INTEL).forEach(block => ((block && block.items) || []).forEach(it => { if (it.url && Array.isArray(it.related_utility_slugs)) byUrl[it.url] = it.related_utility_slugs; }));
+  const bySlug = {};
+  // The Intel page generator runs earlier, and later feed normalization can alter
+  // date_iso (for example a project disclosure date versus its approval date).
+  // Never recompute article paths from the mutated feed: use exact rendered pages.
+  let generated = [];
+  try { generated = JSON.parse(fs.readFileSync('data/intel-item-pages.json', 'utf8')).source_items || []; } catch (e) {}
+  generated.forEach(it => {
+    if (!it || !/^\/intel\/\d{4}\/\d{2}\/[a-z0-9-]+\/$/.test(it.path) ||
+        !fs.existsSync('.' + it.path + 'index.html')) return;
+    (byUrl[it.url] || []).forEach(slug => { (bySlug[slug] || (bySlug[slug] = [])).push(it); });
+  });
+  return bySlug;
+})();
+
 function buildUtility(u) {
   // Pull live data: find the country grid record + this operator.
   const gridRec = GRIDS.find((c) => ci(c.country).indexOf(ci(u.country)) >= 0);
@@ -134,7 +151,8 @@ function buildUtility(u) {
   const intelPool = (INTEL[intelKey] && INTEL[intelKey].items) ? INTEL[intelKey].items : [];
   const intelSplit = splitEntityIntel(intelPool, opName);
   const intelLi = (it) => '<li style="margin:6px 0"><b style="color:var(--text);font-size:.9rem">' + esc(it.title) + '</b><p style="color:var(--muted);font-size:.84rem;margin:2px 0 0">' + esc((it.snippet || '').slice(0, 150)) + ((it.snippet || '').length > 150 ? '…' : '') + '</p></li>';
-  const intelHtml = intelSplit.about.slice(0, 4).map(intelLi).join('') || '<li style="color:var(--muted)">No published intelligence evidenced as about this operator.</li>';
+  const related = explicitIntelLinks[slugify(u.slug || u.name)] || [];
+  const intelHtml = (related.map(it => '<li><a href="' + esc(it.path) + '">' + esc(it.title) + '</a> · <time datetime="' + esc(it.date) + '">' + esc(it.date) + '</time></li>').join('') + intelSplit.about.filter(it => !related.some(r => r.url===it.url)).slice(0, 4).map(intelLi).join('')) || '<li style="color:var(--muted)">No published intelligence evidenced as about this operator.</li>';
   const regionalHtml = intelSplit.regional.slice(0, 4).map(intelLi).join('');
 
   // Events in this country (from events.json).
@@ -214,22 +232,7 @@ try {
 const strategicSlugs = {};
 STRATEGIC.forEach(function (u) { strategicSlugs[slugify(u.slug || u.name)] = 1; });
 const extraUtilities = EXTRA_UTILITIES.filter(function (row) { return row && row.slug && !strategicSlugs[row.slug]; });
-const explicitIntelLinks = (function() {
-  const byUrl = {};
-  Object.values(INTEL).forEach(block => ((block && block.items) || []).forEach(it => { if (it.url && Array.isArray(it.related_utility_slugs)) byUrl[it.url] = it.related_utility_slugs; }));
-  const bySlug = {};
-  // The Intel page generator runs earlier, and later feed normalization can alter
-  // date_iso (for example a project disclosure date versus its approval date).
-  // Never recompute article paths from the mutated feed: use exact rendered pages.
-  let generated = [];
-  try { generated = JSON.parse(fs.readFileSync('data/intel-item-pages.json', 'utf8')).source_items || []; } catch (e) {}
-  generated.forEach(it => {
-    if (!it || !/^\/intel\/\d{4}\/\d{2}\/[a-z0-9-]+\/$/.test(it.path) ||
-        !fs.existsSync('.' + it.path + 'index.html')) return;
-    (byUrl[it.url] || []).forEach(slug => { (bySlug[slug] || (bySlug[slug] = [])).push(it); });
-  });
-  return bySlug;
-})();
+
 
 extraUtilities.forEach(function (row) {
   const url = 'https://transformerpath.com/utilities/' + row.slug + '/';

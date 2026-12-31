@@ -281,7 +281,7 @@ ${eventBadges.mountHtml()}
       (row.directory_publish === true ? '' : '<p>Unclaimed listing. No service type is claimed.</p>') +
       '<p>' + esc(metaDesc.visibleText(publicRow.description)) + '</p>' +
       (row.event_note && String(row.description || '').indexOf(row.event_note) === -1 ? '<p data-event-note="1">' + esc(row.event_note) + '</p>' : '') +
-      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.company_name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
+      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.company_name, omitVerified: row.manufacturer_verification_eligible === false, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
       '<p>' + (row.directory_publish === true ? 'Location: ' : '') + esc((keepLocation || outreach.publicCountry(row.country) !== 'GCC' ? [publicRow.city, publicRow.country].filter(Boolean).join(', ') : 'GCC') || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
       (capabilitySource ? '<p><a href="' + esc(capabilitySource) + '" rel="noopener">Source: published scope of services</a></p>' : '') +
       '</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';

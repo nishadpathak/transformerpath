@@ -199,6 +199,8 @@ function buildManufacturer(c) {
 
 function buildSupplier(s) {
   const labels = (s.categories || []).slice();
+  const siteOnly = s.listing_location_type === 'company_declared_manufacturing_site';
+  const companyReported = s.company_reported === true;
   const evidenceUrl = require('./lib/listing-richness').accessoryEvidenceUrl(s);
   const sourceType = evidenceUrl && ['government_industry_record', 'equipment_oem_project_report'].includes(s.directory_evidence_type)
     ? s.directory_evidence_type : 'company_documentation';
@@ -217,7 +219,7 @@ function buildSupplier(s) {
     country: s.country,
     region: s.state || '',
     website: s.website,
-    headquarters: (s.city ? s.city + ', ' : '') + s.country,
+    headquarters: siteOnly ? '' : (s.city ? s.city + ', ' : '') + s.country,
     product_codes: [],
     capability_labels: labels,
     transformer_types: { power: {}, distribution: {}, dry_type: {}, special: {} },
@@ -227,9 +229,9 @@ function buildSupplier(s) {
     testing_capability: null,
     facility_ids: cp.facility_ids,
     factories: [],
-    capability_evidence: { products: (s.verification_status || '').toLowerCase().indexOf('verified') >= 0 ? 'CONFIRMED' : 'INFERRED', voltage: 'UNKNOWN', mva: 'UNKNOWN' },
-    evidence: (s.verification_status || '').toLowerCase().indexOf('verified') >= 0 ? 'CONFIRMED' : 'INFERRED',
-    claim_type: 'INDEPENDENTLY_SOURCED',
+    capability_evidence: { products: companyReported ? 'COMPANY_REPORTED' : ((s.verification_status || '').toLowerCase().indexOf('verified') >= 0 ? 'CONFIRMED' : 'INFERRED'), voltage: 'UNKNOWN', mva: 'UNKNOWN' },
+    evidence: companyReported ? 'COMPANY_REPORTED' : ((s.verification_status || '').toLowerCase().indexOf('verified') >= 0 ? 'CONFIRMED' : 'INFERRED'),
+    claim_type: companyReported ? 'COMPANY_REPORTED' : 'INDEPENDENTLY_SOURCED',
     confidence: 'MEDIUM',
     source_meta: { source_title: s.directory_source_title || 'website-checked', source_type: sourceType, source_url: evidenceUrl || s.website || '' },
     research_completeness: 0,

@@ -70,6 +70,7 @@ const MANUF = JSON.parse(fs.readFileSync('data/manufacturers.json', 'utf8'));
 const TIERS = JSON.parse(fs.readFileSync('data/manufacturer-tiers.json', 'utf8'));
 const EVENTS = JSON.parse(fs.readFileSync('data/events.json', 'utf8'));
 const INTEL = JSON.parse(fs.readFileSync('data/intel.json', 'utf8'));
+const INTEL_ARTICLE_PATH = (() => { try { const doc = JSON.parse(fs.readFileSync('data/intel-item-pages.json', 'utf8')); return Object.fromEntries((doc.source_items || []).filter(it => it.url && /^\/intel\/\d{4}\/\d{2}\/[a-z0-9-]+\/$/.test(it.path)).map(it => [it.url, it.path])); } catch (e) { return {}; } })();
 const STATS = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8'));
 const CS = require('./data/site-stats.json');
 // Company → Brand → Site inventory (internal; grouped by shared website).
@@ -563,7 +564,7 @@ function eventsFor(rec) {
     .sort(function (a, b) { return String(a.s).localeCompare(String(b.s)); }).slice(0, 5);
 }
 function intelFor(rec) {
-  const regions = { 'Middle East': 'GCC', 'Europe': 'Europe', 'Americas': 'USA', 'Asia': 'India', 'South Asia': 'India', 'East Asia': 'RoW', 'Southeast Asia': 'RoW', 'Eurasia': 'RoW', 'Africa': 'RoW', 'Latin America': 'RoW', 'Oceania': 'RoW' };
+  const regions = { 'Middle East': 'GCC', 'Europe': 'Europe', 'Americas': 'USA', 'North America': 'USA', 'Asia': 'India', 'South Asia': 'India', 'East Asia': 'RoW', 'Southeast Asia': 'RoW', 'Eurasia': 'RoW', 'Africa': 'RoW', 'Latin America': 'RoW', 'Oceania': 'RoW' };
   const reg = INTEL[regions[rec.region] || 'RoW'];
   const items = (reg && reg.items) ? reg.items : [];
   const split = splitEntityIntel(items, rec.name);
@@ -601,7 +602,7 @@ function page(r, slug) {
   const evs = eventsFor(r);
   const evHtml = evs.map(function (ev) { return '<li style="margin:6px 0"><a href="' + esc(ev.u) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(ev.n) + '</a> <span style="color:var(--muted);font-size:.85rem">' + fmt(ev.s) + ' · ' + esc(ev.c) + ', ' + esc(ev.co) + '</span></li>'; }).join('') || '<li style="color:var(--muted)">No confirmed events for this market yet.</li>';
   const intel = intelFor(r);
-  const intelLi = function (it) { return '<li style="margin:6px 0"><b style="color:var(--text);font-size:.9rem">' + esc(it.title) + '</b><p style="color:var(--muted);font-size:.84rem;margin:2px 0 0">' + esc((it.snippet || '').slice(0, 150)) + ((it.snippet || '').length > 150 ? '…' : '') + '</p></li>'; };
+  const intelLi = function (it) { const article = INTEL_ARTICLE_PATH[it.url]; const label = article ? '<a href="' + esc(article) + '" style="color:var(--accent)">' + esc(it.title) + '</a>' : esc(it.title); return '<li style="margin:6px 0"><b style="color:var(--text);font-size:.9rem">' + label + '</b><p style="color:var(--muted);font-size:.84rem;margin:2px 0 0">' + esc((it.snippet || '').slice(0, 150)) + ((it.snippet || '').length > 150 ? '…' : '') + '</p></li>'; };
   const intelHtml = intel.about.map(intelLi).join('') || '<li style="color:var(--muted)">No published intelligence evidenced as about this company. Curated Daily Intel is refreshed at build — see <a href="../../intel.html">Daily Intel</a> for the latest feed.</li>';
   const regionalHtml = intel.regional.map(intelLi).join('');
   const relCompanies = RELATED_BY_SLUG[slug] || [];

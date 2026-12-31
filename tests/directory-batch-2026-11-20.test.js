@@ -104,6 +104,25 @@ check('geography exception does not publish internal flags or embedded contact d
   check(rel + ' is a Bahrain GCC job', html.indexOf('Bahrain (GCC)') !== -1 && !banned.test(html));
 });
 
+// New source-supported provider-only roles may offer featured placement, not manufacturer verification.
+const providerGateSets = [ ['accessories','suppliers','accessories'], ['services','services','services'], ['machinery','machinery','machinery'], ['education','providers','education'], ['logistics','companies','logistics'], ['epc-contractors','companies','epc'], ['supplier-listings','companies','suppliers'] ];
+let providerGateChecked = 0;
+providerGateSets.forEach(([file, listKey, dir]) => {
+  const doc = JSON.parse(read('data/' + file + '.json'));
+  (doc[listKey] || []).filter(row => row.manufacturer_verification_eligible === false).forEach(row => {
+    const slug = file === 'accessories' ? require('../lib/accessory-slug').accessoryPublicSlug(row) : (row.slug || String(row.id || '').replace(/^[a-z]+:/, ''));
+    const rel = dir + '/' + slug + '/index.html';
+    check(rel + ' exists and does not offer manufacturer-only paid verification', exists(rel) && !/data-verified-manufacturer-pay="1"/.test(read(rel)));
+    providerGateChecked++;
+  });
+});
+check('provider-only scope regression exercised', providerGateChecked >= 169);
+check('unreported education delivery mode has a safe fallback', read('build-education.js').includes("String(d.delivery_mode || 'Not stated').split"));
+const hydraulic = 'machinery/hydraulic-technologies-heavy-lift-solutions-hydra-slide-brand/index.html';
+const hydraulicSource = JSON.parse(read('data/machinery.json')).machinery.find(row => row.slug === 'hydraulic-technologies-heavy-lift-solutions-hydra-slide-brand').source;
+check('long primary provenance is a wrapping official source link, not a raw overflow string', exists(hydraulic) && read(hydraulic).includes('overflow-wrap:anywhere\">Source: <a href=\"' + hydraulicSource + '\"') && read(hydraulic).includes('Official evidence</a>'));
+
+
 if (failed) {
   console.error('DIRECTORY BATCH FAILED (' + failed + ')');
   process.exit(1);

@@ -24,6 +24,8 @@ check(!mentionsEntity(secuencia, SEC), 'Puerto Peñasco Secuencia is not an SEC 
 check(!mentionsEntity(sppc, SEC), 'Saudi Power Procurement is not SEC');
 check(mentionsEntity(dewa, 'DEWA'), 'DEWA tender is about DEWA');
 
+check(!mentionsEntity({title:'Hyosung Heavy signs US transformer order'}, 'Daelim Transformer (US)'), 'US market qualifier is not a company match');
+check(mentionsEntity({title:'USA: Daelim Transformer (US) reports Houston plant renovation'}, 'Daelim Transformer (US)'), 'exact Daelim name remains a company match');
 const split = splitEntityIntel([dewa, award, secuencia, sppc], SEC);
 check(split.about.length === 1 && split.about[0] === award, 'SEC split keeps only the SEC award');
 check(split.regional.indexOf(dewa) >= 0, 'DEWA tender stays in the regional block');

@@ -171,14 +171,15 @@ INTEL.forEach((c) => {
 
 // Ingest Component & Material Suppliers from ACC
 ACC.forEach((a) => {
-  const co = getOrCreateCompany(a.name, a.website, a.country, '');
+  const siteOnly = a.listing_location_type === 'company_declared_manufacturing_site';
+  const co = getOrCreateCompany(a.name, a.website, siteOnly ? '' : a.country, '');
   const cats = a.categories || [];
-  const isMaterial = cats.some((c) => /steel|crgo|conductor|copper|pressboard|wood|fluid|oil/i.test(c));
+  const isMaterial = cats.some((c) => /steel|crgo|crngo|conductor|copper|pressboard|wood|fluid|oil/i.test(c));
   if (isMaterial) co.roles.add('Material Supplier');
   const isComponent = cats.some((c) => /bushing|tap changer|oltc|relay|radiator|breather|valve|pump/i.test(c));
   if (isComponent || !isMaterial) co.roles.add('Component Manufacturer');
 
-  if (a.city && !co.headquarters.city) co.headquarters.city = a.city;
+  if (!siteOnly && a.city && !co.headquarters.city) co.headquarters.city = a.city;
   cats.forEach((cat) => co.capabilities.add(cat));
 });
 
