@@ -117,25 +117,6 @@ function numericAmount(value) {
   return isFinite(n) ? n : 0;
 }
 
-function hasRefundList(value) {
-  if (value == null || value === '') return false;
-  if (Array.isArray(value)) return value.length > 0;
-  if (typeof value === 'object') {
-    if (Array.isArray(value.data)) return value.data.length > 0;
-    if (value.total_count != null) return Number(value.total_count) > 0;
-    return Object.keys(value).length > 0;
-  }
-  const raw = String(value).trim().toLowerCase();
-  return raw !== '' && raw !== '0' && raw !== '[]' && raw !== '{}' && raw !== 'null' && raw !== 'false';
-}
-
-function hasDisputeValue(value) {
-  if (value == null || value === '' || value === false) return false;
-  if (typeof value === 'object') return true;
-  const raw = String(value).trim().toLowerCase();
-  return raw !== '' && raw !== 'false' && raw !== '0' && raw !== 'null' && raw !== 'none';
-}
-
 function asObject(value) {
   if (!value) return null;
   if (typeof value === 'object') return value;
@@ -143,6 +124,71 @@ function asObject(value) {
   if (!raw || (raw.charAt(0) !== '{' && raw.charAt(0) !== '[')) return null;
   try { return JSON.parse(raw); }
   catch (e) { return null; }
+}
+
+function emptyToken(value) {
+  const raw = String(value == null ? '' : value).trim().toLowerCase();
+  return raw === '' || raw === '0' || raw === '[]' || raw === '{}' || raw === 'null' || raw === 'false' || raw === 'none';
+}
+
+function refundCounts(item) {
+  if (item == null || item === '') return false;
+  if (typeof item !== 'object') return !emptyToken(item);
+  const status = String(item.status || '').toLowerCase();
+  if (status === 'failed' || status === 'canceled' || status === 'cancelled') return false;
+  return true;
+}
+
+function hasRefundList(value) {
+  if (value == null || value === '') return false;
+  const parsed = asObject(value);
+  if (parsed) value = parsed;
+  if (Array.isArray(value)) return value.some(refundCounts);
+  if (value && typeof value === 'object') {
+    if (Array.isArray(value.data)) return value.data.some(refundCounts);
+    if (value.total_count != null) return Number(value.total_count) > 0;
+    if (value.id || value.status || value.amount != null) return refundCounts(value);
+    return Object.keys(value).length > 0;
+  }
+  return !emptyToken(value);
+}
+
+function disputeWon(status) {
+  const raw = String(status || '').toLowerCase();
+  return raw === 'won' || raw === 'prevented' || raw === 'warning_closed';
+}
+
+function disputeItems(value) {
+  const parsed = asObject(value);
+  if (Array.isArray(parsed)) return parsed;
+  if (parsed && Array.isArray(parsed.data)) return parsed.data;
+  if (parsed && typeof parsed === 'object') return [parsed];
+  return null;
+}
+
+function hasDisputeValue(value) {
+  if (value == null || value === '' || value === false) return false;
+  const items = disputeItems(value);
+  if (items) {
+    if (!items.length) return false;
+    return items.some(function (item) {
+      if (!item || typeof item !== 'object') return !emptyToken(item);
+      return !disputeWon(item.status);
+    });
+  }
+  if (typeof value === 'object') return true;
+  return !emptyToken(value);
+}
+
+function disputeOutcome(value) {
+  const items = disputeItems(value);
+  if (!items || !items.length) return '';
+  const statuses = items.map(function (item) {
+    return item && typeof item === 'object' ? String(item.status || '').toLowerCase() : '';
+  }).filter(Boolean);
+  if (!statuses.length) return '';
+  if (statuses.every(disputeWon)) return 'won';
+  return 'open';
 }
 
 function nestedObjects(row) {
@@ -173,12 +219,16 @@ function refundOrDisputeStatus(row) {
   const keys = Object.keys(row || {});
   let refunded = false;
   let disputed = false;
+  let disputeWonSeen = false;
   objects.forEach(function (obj) {
     if (truthyFlag(obj.refunded) || String(obj.status || '').toLowerCase() === 'refunded') refunded = true;
     if (numericAmount(obj.amount_refunded) > 0) refunded = true;
     if (hasRefundList(obj.refunds) || hasRefundList(obj.refund)) refunded = true;
-    if (truthyFlag(obj.disputed) || String(obj.status || '').toLowerCase() === 'disputed') disputed = true;
-    if (hasDisputeValue(obj.dispute) || hasDisputeValue(obj.disputes)) disputed = true;
+    const outcome = disputeOutcome(obj.dispute) || disputeOutcome(obj.disputes);
+    if (outcome === 'won') disputeWonSeen = true;
+    if (outcome === 'open') disputed = true;
+    if ((truthyFlag(obj.disputed) || String(obj.status || '').toLowerCase() === 'disputed') && outcome !== 'won') disputed = true;
+    if ((hasDisputeValue(obj.dispute) || hasDisputeValue(obj.disputes)) && outcome !== 'won') disputed = true;
   });
   keys.forEach(function (key) {
     const lower = key.toLowerCase();
@@ -186,11 +236,14 @@ function refundOrDisputeStatus(row) {
     if (/(^|_)refunded$/.test(lower) && truthyFlag(value)) refunded = true;
     if (/(^|_)amount_refunded$/.test(lower) && numericAmount(value) > 0) refunded = true;
     if (/(^|_)refunds?$/.test(lower) && hasRefundList(value)) refunded = true;
-    if (/(^|_)disputed$/.test(lower) && truthyFlag(value)) disputed = true;
+    if (/(^|_)dispute_status$/.test(lower) && disputeWon(value)) disputeWonSeen = true;
+    if (/(^|_)dispute_status$/.test(lower) && value && !disputeWon(value) && !emptyToken(value)) disputed = true;
+    if (/(^|_)disputed$/.test(lower) && truthyFlag(value) && !disputeWonSeen) disputed = true;
     if (/(^|_)disputes?$/.test(lower) && hasDisputeValue(value)) disputed = true;
     if (lower === 'status' && String(value || '').toLowerCase() === 'refunded') refunded = true;
-    if (lower === 'status' && String(value || '').toLowerCase() === 'disputed') disputed = true;
+    if (lower === 'status' && String(value || '').toLowerCase() === 'disputed' && !disputeWonSeen) disputed = true;
   });
+  if (disputeWonSeen && !disputed) disputed = false;
   if (disputed) return 'disputed';
   if (refunded) return 'refunded';
   return '';

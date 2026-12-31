@@ -241,6 +241,26 @@ const jsonIntent = reconcile.reconcile([Object.assign({ id: 'cs_json_intent' }, 
 })]);
 assert.strictEqual(jsonIntent[0].status, 'disputed');
 assert.strictEqual(jsonIntent[0].commission_usd, '0.00');
+const emptyRefunds = reconcile.reconcile([Object.assign({ id: 'cs_empty_refunds' }, paidOld, {
+  refunds: JSON.stringify({ object: 'list', data: [], total_count: 0 })
+})]);
+assert.strictEqual(emptyRefunds[0].status, 'payable');
+assert.strictEqual(emptyRefunds[0].commission_usd, '39.80');
+const failedRefund = reconcile.reconcile([Object.assign({ id: 'cs_failed_refund' }, paidOld, {
+  amount_refunded: 0,
+  refunds: { data: [{ id: 're_failed', status: 'failed', amount: 19900 }] }
+})]);
+assert.strictEqual(failedRefund[0].status, 'payable');
+const wonDispute = reconcile.reconcile([Object.assign({ id: 'cs_won_dispute' }, paidOld, {
+  disputed: true,
+  dispute: { id: 'dp_won', status: 'won' }
+})]);
+assert.strictEqual(wonDispute[0].status, 'payable');
+assert.strictEqual(wonDispute[0].commission_usd, '39.80');
+const openDispute = reconcile.reconcile([Object.assign({ id: 'cs_open_dispute' }, paidOld, {
+  dispute: { id: 'dp_open', status: 'needs_response' }
+})]);
+assert.strictEqual(openDispute[0].status, 'disputed');
 
 assert.strictEqual(sponsored.sameSlotPath('/guides/dissolved-gas-analysis/', '/guides/dissolved-gas-analysis'), true);
 assert.strictEqual(sponsored.sameSlotPath('/guides/dissolved-gas-analysis.html', '/guides/dissolved-gas-analysis'), true);
