@@ -59,6 +59,7 @@ function isListingPage(rel) {
   const base = rel.replace(/^dist\//, '');
   if (LISTING_DIR.test(base)) return true;
   if (LISTING_FILE.test(base)) return true;
+  if (/^speakers\/[^\/]+\/index\.html$/.test(base)) return true;
   if (/^intel-/.test(path.basename(base)) && base.endsWith('.html')) return true;
   return false;
 }
@@ -398,6 +399,9 @@ function selfCheck() {
     if (!cond) failures.push(label);
   }
   expect(isListingPage('markets/uae/index.html'), 'UAE market page is a listing');
+  expect(isListingPage('speakers/example/index.html'), 'speaker profile is a listing');
+  expect(isListingPage('dist/speakers/example/index.html'), 'built speaker profile is a listing');
+  expect(!isListingPage('speakers/index.html'), 'speaker hub is brand copy');
   expect(isListingPage('events/wetex-2026/index.html'), 'Dubai event page is a listing');
   expect(isListingPage('speakers/he-suhail-mohamed-al-mazrouei/index.html'), 'speaker profile is a listing');
   expect(isListingPage('manufacturers/beta-transformers-fzco/index.html'), 'UAE company page is a listing');
@@ -410,6 +414,12 @@ function selfCheck() {
   const company = '<script type="application/ld+json">{"@type":"Organization","name":"Beta Transformers","address":{"addressLocality":"Dubai","addressCountry":"UAE"}}</script>';
   const brand = '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://transformerpath.com/#organization","name":"TransformerPath","address":{"addressLocality":"Dubai"},"areaServed":"United Arab Emirates"}]}</script>';
   const before = problems.length;
+  const speakerMeta = '<meta name="description" content="Minister of the United Arab Emirates">';
+  scanMeta('dist/speakers/example/index.html', speakerMeta);
+  expect(problems.length === before, 'speaker profile metadata may name its affiliation');
+  scanMeta('dist/speakers/index.html', speakerMeta);
+  expect(problems.length === before + 1, 'speaker hub metadata remains brand copy');
+  problems.length = before;
   scanBrandOrg('fixture-company.html', company);
   expect(problems.length === before, 'a listed company Organization in Dubai is not brand copy');
   scanBrandOrg('fixture-brand.html', brand);
