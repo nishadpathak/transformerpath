@@ -368,9 +368,9 @@ document.getElementById('catPills').addEventListener('click', function(e) {
       '<p>' + esc(m.transformer_application || '') + '</p>' +
       (m.event_note && String(m.transformer_application || '').indexOf(m.event_note) === -1 ? '<p data-event-note="1">' + esc(m.event_note) + '</p>' : '') +
       '<p>Location: ' + esc(loc || '—') + (m.website ? ' · <a href="' + esc(m.website) + '">Official website</a>' : '') + '</p>' +
-      (m.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(m.source) + '.' + (/^\d{4}-\d{2}-\d{2}/.test(String(m.last_verified || '')) ? ' Checked ' + esc(m.last_verified) + '.' : '') + '</p>' : '') +
+      (m.source ? '<p style="font-size:.85rem;color:var(--muted);overflow-wrap:anywhere">Source: ' + (/^https?:\/\//i.test(m.source) ? '<a href="' + esc(m.source) + '" rel="noopener">Official evidence</a>' : esc(m.source)) + '.' + (/^\d{4}-\d{2}-\d{2}/.test(String(m.last_verified || '')) ? ' Checked ' + esc(m.last_verified) + '.' : '') + '</p>' : '') +
       '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +
-      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: m.slug, trackName: m.name, omitClaimLink: !fs.existsSync('claim-listing/' + m.slug + '/index.html') }) +
+      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: m.slug, trackName: m.name, omitVerified: m.manufacturer_verification_eligible === false, omitClaimLink: !fs.existsSync('claim-listing/' + m.slug + '/index.html') }) +
       '</main>\n' + FOOT + '\n' + (badge ? eventBadges.deferScript() : '') + '</body></html>\n';
     if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into ' + url);
     fs.mkdirSync('machinery/' + m.slug, { recursive: true });

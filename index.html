@@ -259,6 +259,21 @@
   <script src="/directory-nav.js?v=1" defer></script>
 </header>
 <main id="main" tabindex="-1">
+<!-- Seasonal message only: no pricing or entitlement changes. -->
+<template id="tp-new-year-2027">
+  <aside class="tp-new-year-greeting" aria-label="New Year greeting" style="background:linear-gradient(115deg,#0d1b2e,#183653);color:#f3f6fa;border-bottom:1px solid #f5a623;padding:8px 12px;text-align:center;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 10px;line-height:1.3">
+    <strong style="color:#ffc66a;font-size:1rem">Happy New Year 2027!</strong>
+    <span style="font-size:.85rem">Thank you to our members, engineers, manufacturers, suppliers, partners and readers worldwide. Wishing you a safe, successful 2027!</span>
+  </aside>
+</template>
+<script>
+(function(){
+  var t=document.getElementById('tp-new-year-2027'),now=Date.now();
+  if(t&&now>=Date.parse('2026-12-30T20:00:00Z')&&now<Date.parse('2027-01-07T20:00:00Z')){
+    t.parentNode.insertBefore(t.content.cloneNode(true),t);
+  }
+})();
+</script>
 <section data-christmas-special style="background:#0d1b2e;color:#fff;padding:18px 16px;text-align:center;border-bottom:3px solid #f5a623">
   <p style="margin:0 0 6px;font-weight:800;font-size:1.05rem">🎄 Christmas specials — until 31 Dec 2026</p>
   <p style="margin:0 0 12px;color:#dbe6f2">Learning <s>$199</s> <b style="color:#f5a623">$149</b> for 12 months, no auto-renewal · Featured + Verified <s>$699/yr</s> <b style="color:#f5a623">$599</b> for 12 months plus tax, single payment</p>

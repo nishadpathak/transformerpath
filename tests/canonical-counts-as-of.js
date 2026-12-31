@@ -22,10 +22,14 @@ function countStatus(list, statuses) {
   return list.filter(function (row) { return statuses.indexOf(row.status) >= 0; }).length;
 }
 
-/* Open means the deadline had not passed as of the stats build date, not
+/* Open means the deadline had not passed as of the exact stats build instant, not
    just the stored status (a CLOSING_SOON row can expire between builds). */
 const { isPast, publishedDeadline } = require('../lib/deadline');
-const asOfInstant = new Date(String(stats.updated).slice(0, 10) + 'T00:00:00Z');
+const asOfInstant = new Date(stats.countsAsOf);
+const { platformToday } = require('../lib/event-status');
+check('site-stats records the precise count instant', typeof stats.countsAsOf === 'string' && Number.isFinite(asOfInstant.getTime()));
+check('count instant and displayed Dubai date agree', Number.isFinite(asOfInstant.getTime()) && platformToday(asOfInstant.getTime()) === stats.updated);
+check('same-day timed close is excluded at or after the close instant', isPast('2026-12-30T11:00:00Z', new Date('2026-12-30T11:00:00Z')) && !isPast('2026-12-30T11:00:00Z', new Date('2026-12-30T10:59:59Z')));
 function isOpen(row) {
   return (row.status === 'OPEN' || row.status === 'CLOSING_SOON') && !isPast(publishedDeadline(row), asOfInstant);
 }

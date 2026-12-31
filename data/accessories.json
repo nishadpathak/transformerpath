@@ -20,6 +20,7 @@
     "Transformer oil / ester fluids",
     "Pressboard / insulation materials",
     "CRGO (core steel)",
+    "CRNGO (E-I laminations)",
     "Copper / CTC conductors",
     "Laminated wood / insulation wood",
     "DDP / DPE (densified pressboard)",
@@ -60,7 +61,8 @@
     "Electrical steel (non-grain-oriented)",
     "Amorphous core steel",
     "Power cable and conductors",
-    "Transformer explosion and fire prevention"
+    "Transformer explosion and fire prevention",
+    "Electrical steel (grade not stated)"
   ],
   "suppliers": [
     {
@@ -5330,9 +5332,9 @@
       "categories": [
         "Bushings (HV, LV)"
       ],
-      "description": "Listed IEEMA member supplying transformer components or materials. Product line as published in the IEEMA member directory — not a complete catalogue.",
+      "description": "Listed IEEMA member supplying transformer components or materials. Product line as published in the IEEMA member directory — not a complete catalogue. Official group careers page identifies ECS Industries Private Limited Unit 1 as formerly Electrical Controls & Systems at Makarpura, Vadodara; business page attributes instrument and distribution transformer manufacture to ECS, and epoxy-cast components to distinct group units.",
       "verification_status": "Listed — official website recorded",
-      "verification_date": "2026-09-13",
+      "verification_date": "2026-12-30",
       "role": "CONVERTER / PROCESSOR",
       "manufacturer_status": "CONVERTER / PROCESSOR",
       "source_tier": "TIER A",
@@ -5345,8 +5347,10 @@
       "standards": [
         "IS 3347"
       ],
-      "evidence_source": "Electrical Controls & Systems catalog",
-      "slug": "electrical-controls-and-systems"
+      "evidence_source": "https://www.epoxyhouse.com/career/ Checked 2026-12-30.",
+      "slug": "electrical-controls-and-systems",
+      "directory_evidence_url": "https://www.epoxyhouse.com/career/",
+      "source": "https://www.epoxyhouse.com/career/"
     },
     {
       "name": "Emco Electronics LLP",
@@ -5636,9 +5640,9 @@
       "categories": [
         "CRGO (core steel)"
       ],
-      "description": "Listed IEEMA member supplying transformer components or materials. Product line as published in the IEEMA member directory — not a complete catalogue.",
+      "description": "Listed IEEMA member supplying transformer components or materials. Product line as published in the IEEMA member directory — not a complete catalogue. Official company prospectus p229 identifies Unit IV as transformer, CRGO and amorphous core manufacturing and lists annual installed capacity for transformer line; company transformer division directly confirms power/distribution OEM.",
       "verification_status": "Listed — official website recorded",
-      "verification_date": "2026-09-13",
+      "verification_date": "2026-12-30",
       "role": "CONVERTER / PROCESSOR",
       "manufacturer_status": "CONVERTER / PROCESSOR",
       "source_tier": "TIER A",
@@ -5649,8 +5653,10 @@
         "IEC 60404",
         "ISO 9001"
       ],
-      "evidence_source": "Mangal Electrical Industries official technical profile",
-      "slug": "mangal-electrical-industries-limited"
+      "evidence_source": "https://mangals.com/transformers.html Checked 2026-12-30.",
+      "slug": "mangal-electrical-industries-limited",
+      "directory_evidence_url": "https://mangals.com/transformers.html",
+      "source": "https://mangals.com/transformers.html"
     },
     {
       "name": "Massa Izolyator Mehru Private Limited",
@@ -7444,15 +7450,19 @@
       "country": "China",
       "state": "",
       "city": "—",
-      "website": "",
-      "categories": [],
-      "description": "Transformer cores, core column processing, silicon steel coil slitting",
-      "role": "Unclaimed listing",
-      "listing_status": "unclaimed",
-      "verification_status": "Unclaimed",
-      "verification_date": "—",
-      "evidence_source": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
-      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31"
+      "website": "https://www.tl-core.com/",
+      "categories": [
+        "Magnetic cores"
+      ],
+      "description": "Official site identifies Taizhou Tianli Iron Core Manufacturing and transformer cores, silicon-steel slitting.",
+      "role": "Component manufacturer",
+      "listing_status": "listed",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "evidence_source": "https://www.tl-core.com/ Checked 2026-12-30.",
+      "directory_source_title": "EP Shanghai 2026 official Exhibitor List (Partial) PDF, updated 2026-08-31",
+      "source": "https://www.tl-core.com/",
+      "directory_evidence_url": "https://www.tl-core.com/"
     },
     {
       "name": "Tecsystem Shanghai Co.,Ltd.",
@@ -8228,18 +8238,20 @@
     },
     {
       "name": "HARNAWA INSULATIONS PRIVATE LIMITED",
-      "country": "",
+      "country": "India",
       "state": "",
       "city": "—",
-      "website": "",
+      "website": "https://www.harnawainc.com/about-us/",
       "categories": [],
-      "description": "—",
+      "description": "— Company says manufactures and represents insulating materials for transformers, motors and switchgear; pressboard, composite papers, films.",
       "role": "Unclaimed listing",
       "listing_status": "unclaimed",
-      "verification_status": "Unclaimed",
-      "verification_date": "—",
-      "evidence_source": "Unclaimed listing from the event batch. ELECRAMA 2025 (previous exhibitor)",
-      "directory_source_title": "Unclaimed listing from the event batch. ELECRAMA 2025 (previous exhibitor)"
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "evidence_source": "https://www.harnawainc.com/about-us/ Checked 2026-12-30.",
+      "directory_source_title": "Unclaimed listing from the event batch. ELECRAMA 2025 (previous exhibitor)",
+      "source": "https://www.harnawainc.com/about-us/",
+      "directory_evidence_url": "https://www.harnawainc.com/about-us/"
     },
     {
       "name": "INSULATORS & ELECTRICALS COMPANY",
@@ -9673,13 +9685,15 @@
       "city": "Gandhinagar",
       "website": "https://www.veerelectronics.com",
       "categories": [],
-      "description": "Unclaimed listing. The company site describes testing and measuring instruments for electrical equipment, including transformer turns-ratio meters, Epstein testers and oil breakdown testers.",
+      "description": "Unclaimed listing. The company site describes testing and measuring instruments for electrical equipment, including transformer turns-ratio meters, Epstein testers and oil breakdown testers. Company product confirms automatic transformer turns-ratio meter.",
       "role": "Unclaimed listing",
       "listing_status": "unclaimed",
-      "verification_status": "Unclaimed",
-      "verification_date": "—",
-      "evidence_source": "Unclaimed listing. VERIFY. veerelectronics.com describes testing and measuring instruments, including transformer turns-ratio meters, Epstein testers and oil breakdown testers. That is not a power-transformer maker and not a small electronic-transformer maker. The company stays a separate unclaimed accessory in Gandhinagar, India.",
-      "directory_source_title": "Unclaimed listing. VERIFY. veerelectronics.com describes testing and measuring instruments, including transformer turns-ratio meters, Epstein testers and oil breakdown testers. That is not a power-transformer maker and not a small electronic-transformer maker. The company stays a separate unclaimed accessory in Gandhinagar, India."
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "evidence_source": "https://www.veerelectronics.com/1-phase-transformer-turn-ration-meter-vtrm-1d.php Checked 2026-12-30.",
+      "directory_source_title": "Unclaimed listing. VERIFY. veerelectronics.com describes testing and measuring instruments, including transformer turns-ratio meters, Epstein testers and oil breakdown testers. That is not a power-transformer maker and not a small electronic-transformer maker. The company stays a separate unclaimed accessory in Gandhinagar, India.",
+      "source": "https://www.veerelectronics.com/1-phase-transformer-turn-ration-meter-vtrm-1d.php",
+      "directory_evidence_url": "https://www.veerelectronics.com/1-phase-transformer-turn-ration-meter-vtrm-1d.php"
     },
     {
       "name": "Signal Fluid Solutions",
@@ -12789,13 +12803,14 @@
       ],
       "listing_status": "unclaimed",
       "listing_tier": "listed",
-      "verification_status": "Unclaimed",
-      "verification_date": "—",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
       "updated": "2026-12-10",
-      "description": "United States power-industry component supplier headquartered in Fort Mill, South Carolina, publishing insulators, arresters, anchors, hardware and switchgear. A transformer bushing range is unknown and is not claimed here.",
+      "description": "United States power-industry component supplier headquartered in Fort Mill, South Carolina, publishing insulators, arresters, anchors, hardware and switchgear. A transformer bushing range is unknown and is not claimed here. Company press release confirms PGC and MPS merger completed, combined group operates as MacLean Power Systems.",
       "directory_source_title": "MacLean Power Systems company profile",
-      "directory_evidence_url": "https://www.linkedin.com/company/maclean-power-systems/",
-      "evidence_source": "Official domain confirmed via company profile listings checked 10 December 2026; evidence grade is lower than an official product page, so the product description is kept general."
+      "directory_evidence_url": "https://www.macleanpower.com/maclean-power-systems-and-power-grid-components-complete",
+      "evidence_source": "https://www.macleanpower.com/maclean-power-systems-and-power-grid-components-complete Checked 2026-12-30.",
+      "source": "https://www.macleanpower.com/maclean-power-systems-and-power-grid-components-complete"
     },
     {
       "name": "Aditya Birla Insulators",
@@ -13266,8 +13281,8 @@
     {
       "listing_status": "unclaimed",
       "listing_tier": "listed",
-      "verification_status": "Unclaimed",
-      "verification_date": "—",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
       "updated": "2026-12-11",
       "role": "MANUFACTURER",
       "name": "CMSA",
@@ -13281,16 +13296,17 @@
         "CRGO (core steel)",
         "Electrical insulation materials"
       ],
-      "description": "Medellín supplier of enamelled copper and aluminium wire, silicon electrical steel, electrical insulation, and transformer accessories. The official catalogue publishes those product groups. A manufacturing plant rating is not stated here.",
+      "description": "Medellín supplier of enamelled copper and aluminium wire, silicon electrical steel, electrical insulation, and transformer accessories. The official catalogue publishes those product groups. A manufacturing plant rating is not stated here. Official Colombian firm manufactures and markets winding inputs for transformers, motors and lighting.",
       "directory_source_title": "CMSA official site",
-      "directory_evidence_url": "https://cmsa.com.co/",
-      "evidence_source": "Official site checked 11 December 2026."
+      "directory_evidence_url": "https://cmsa.com.co/nosotros/",
+      "evidence_source": "https://cmsa.com.co/nosotros/ Checked 2026-12-30.",
+      "source": "https://cmsa.com.co/nosotros/"
     },
     {
       "listing_status": "unclaimed",
       "listing_tier": "listed",
-      "verification_status": "Unclaimed",
-      "verification_date": "—",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
       "updated": "2026-12-11",
       "role": "MANUFACTURER",
       "name": "RHM International",
@@ -13302,10 +13318,11 @@
       "categories": [
         "Bushings (HV, LV)"
       ],
-      "description": "Brookline, Massachusetts maker of dry-type high-voltage equipment. The official site lists transformer bushings using RIF insulation, wall and special bushings, current transformers, and cable terminators. The contact page gives 280 Clark Road, Brookline, MA. A maximum system voltage is not copied here.",
+      "description": "Brookline, Massachusetts maker of dry-type high-voltage equipment. The official site lists transformer bushings using RIF insulation, wall and special bushings, current transformers, and cable terminators. The contact page gives 280 Clark Road, Brookline, MA. A maximum system voltage is not copied here. Official site describes RIF high-voltage transformer bushings.",
       "directory_source_title": "RHM International official site",
-      "directory_evidence_url": "https://rhmintl.com/",
-      "evidence_source": "Official site and contact page checked 11 December 2026."
+      "directory_evidence_url": "https://rhmintl.com/products-2/transformer-bushings/",
+      "evidence_source": "https://rhmintl.com/products-2/transformer-bushings/ Checked 2026-12-30.",
+      "source": "https://rhmintl.com/products-2/transformer-bushings/"
     },
     {
       "listing_status": "unclaimed",
@@ -13918,6 +13935,851 @@
       ],
       "description": "Electrolink Power Solution Ltd presents high-voltage transformer bushings on its site, including Yash Highvoltage oil-impregnated paper condenser bushings.",
       "role": "SUPPLIER"
+    },
+    {
+      "name": "SRP Global",
+      "slug": "srp-global-steel",
+      "publish_at_slug": true,
+      "country": "India",
+      "state": "Uttar Pradesh",
+      "city": "Meerut",
+      "website": "https://srpglobalsteel.com/",
+      "categories": [
+        "CRNGO (E-I laminations)"
+      ],
+      "description": "SRP Global reports manufacturing cut-to-drawing non-grain-oriented electrical steel E-I laminations in Meerut, India; international enquiries and quotations are handled from Ras Al Khaimah, UAE. Company-declared applications include control, isolation and dry-type transformers. Not a CRGO supplier or complete-transformer OEM listing. Confirm grades, drawing, quality limits, availability and commercial terms with the supplier.",
+      "listing_location_type": "company_declared_manufacturing_site",
+      "company_reported": true,
+      "role": "LAMINATION SUPPLIER (COMPANY-DECLARED MANUFACTURING)",
+      "product_family": "CRNGO E-I laminations",
+      "grades": [
+        "50A470",
+        "50A600"
+      ],
+      "thickness_range_mm": "50–160 mm cut size; 0.50 mm standard material thickness, company-declared",
+      "verification_status": "Listed (company-declared)",
+      "verification_date": "2026-12-31",
+      "source": "https://srpglobalsteel.com/",
+      "evidence_source": "Company product and site description, reviewed 31 Dec 2026. MOQ 10 tonnes stated; written quotation required. No independent plant audit or qualification.",
+      "directory_evidence_url": "https://srpglobalsteel.com/",
+      "directory_source_title": "SRP Global product and site description",
+      "listing_status": "listed",
+      "updated": "2026-12-31"
+    },
+    {
+      "name": "Xuzhou Aluco Metal Co., Ltd.",
+      "slug": "xuzhou-aluco-metal-co-ltd",
+      "country": "China",
+      "state": "",
+      "city": "Suining County, Xuzhou, Jiangsu",
+      "website": "https://www.alucochina.com/about-us/",
+      "categories": [
+        "Copper / CTC conductors"
+      ],
+      "description": "Official company supplies aluminium and copper products including EC-grade winding foil for transformers. LinkedIn showcase page links to Aluco website and same Xuzhou address.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.alucochina.com/about-us/",
+      "evidence_source": "https://www.alucochina.com/about-us/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.alucochina.com/about-us/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Tara Paints Pvt Ltd (TARALAC)",
+      "slug": "tara-paints-pvt-ltd-taralac",
+      "country": "India",
+      "state": "",
+      "city": "Changodar, Ahmedabad, Gujarat",
+      "website": "https://taralac.com/industry/electrical-coating-insulating-varnish/",
+      "categories": [
+        "Industrial coatings"
+      ],
+      "description": "Company describes transformer-radiator protective coatings and winding impregnating varnishes.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://taralac.com/industry/electrical-coating-insulating-varnish/",
+      "evidence_source": "https://taralac.com/industry/electrical-coating-insulating-varnish/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://taralac.com/industry/electrical-coating-insulating-varnish/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Monti, Inc.",
+      "slug": "monti-inc",
+      "country": "USA",
+      "state": "",
+      "city": "",
+      "website": "",
+      "categories": [
+        "Electrical insulation materials"
+      ],
+      "description": "Monti explicitly describes GPO-3 insulating components applicable to dry and ventilated transformers; official location page gives Cincinnati and other factories. List electrical insulation fabricator only, not winding wire or transformer OEM.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://monti-inc.com/blog/what-can-monti-inc-s-gpo-3-fabricating-capabilities-do-for-you",
+      "evidence_source": "https://monti-inc.com/blog/what-can-monti-inc-s-gpo-3-fabricating-capabilities-do-for-you Checked 2026-12-30.",
+      "directory_evidence_url": "https://monti-inc.com/blog/what-can-monti-inc-s-gpo-3-fabricating-capabilities-do-for-you",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Pristine Technologies & Industries",
+      "slug": "pristine-technologies-industries",
+      "country": "India",
+      "state": "",
+      "city": "Jaipur, Rajasthan",
+      "website": "",
+      "categories": [
+        "Transformer sealants / cork composites",
+        "Pressboard / insulation materials"
+      ],
+      "description": "Company manufactures rubberised cork, transformer gaskets, insulating pressboard and paper components.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.pristinetech.in/products/",
+      "evidence_source": "https://www.pristinetech.in/products/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.pristinetech.in/products/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Chauvin Arnoux, Inc. d.b.a. AEMC Instruments",
+      "slug": "chauvin-arnoux-inc-d-b-a-aemc-instruments",
+      "country": "USA",
+      "state": "",
+      "city": "",
+      "website": "",
+      "categories": [
+        "Test equipment"
+      ],
+      "description": "AEMC corporate profile identifies electrical test instrument manufacturing, including transformer ratiometers.",
+      "role": "SUPPLIER",
+      "verification_status": "Listed (source-supported)",
+      "verification_date": "2026-12-30",
+      "source": "https://www.aemc.com/about-us/corporate-profile.cfm",
+      "evidence_source": "https://www.aemc.com/about-us/corporate-profile.cfm Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.aemc.com/about-us/corporate-profile.cfm",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "SETREON AG",
+      "slug": "setreon-ag",
+      "country": "Switzerland",
+      "state": "",
+      "city": "Landquart",
+      "website": "",
+      "categories": [
+        "Transformer oil filtration and online dry-out systems",
+        "Monitoring / diagnostic devices"
+      ],
+      "description": "SETREON product page describes TRANSEC, a transformer drying solution that removes moisture from insulating oil.",
+      "role": "SUPPLIER",
+      "verification_status": "Listed (source-supported)",
+      "verification_date": "2026-12-30",
+      "source": "https://www.setreon-electric.com/transec_product",
+      "evidence_source": "https://www.setreon-electric.com/transec_product Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.setreon-electric.com/transec_product",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Ningbo SIDA New Material Co., Ltd.",
+      "slug": "ningbo-sida-new-material-co-ltd",
+      "country": "China",
+      "state": "",
+      "city": "Ningbo, Zhejiang",
+      "website": "",
+      "categories": [
+        "Pressboard / insulation materials"
+      ],
+      "description": "SIDA website offers transformer pressboard, duct strips and machined components.",
+      "role": "SUPPLIER",
+      "verification_status": "Listed (source-supported)",
+      "verification_date": "2026-12-30",
+      "source": "https://sidanm.com/transformer-pressboard-duct-strips-manufacturer/",
+      "evidence_source": "https://sidanm.com/transformer-pressboard-duct-strips-manufacturer/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://sidanm.com/transformer-pressboard-duct-strips-manufacturer/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Elektro-Isola A/S",
+      "slug": "elektro-isola-a-s",
+      "country": "Denmark",
+      "state": "",
+      "city": "",
+      "website": "https://www.elektro-isola.com/applications/transformers/",
+      "categories": [
+        "Electrical insulation materials"
+      ],
+      "description": "Official product/application page describes engineered thermosetting composite insulation components for transformers.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.elektro-isola.com/applications/transformers/",
+      "evidence_source": "https://www.elektro-isola.com/applications/transformers/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.elektro-isola.com/applications/transformers/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Miles Platts Limited",
+      "slug": "miles-platts-limited",
+      "country": "United Kingdom",
+      "state": "",
+      "city": "",
+      "website": "https://milesplatts.co.uk/markets/transformer-bobbins",
+      "categories": [
+        "Electrical insulation materials"
+      ],
+      "description": "Official site confirms transformer coil bobbins and precision plastic insulation mouldings.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://milesplatts.co.uk/markets/transformer-bobbins",
+      "evidence_source": "https://milesplatts.co.uk/markets/transformer-bobbins Checked 2026-12-30.",
+      "directory_evidence_url": "https://milesplatts.co.uk/markets/transformer-bobbins",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "SEG Dielectriques",
+      "slug": "seg-dielectriques",
+      "country": "France",
+      "state": "",
+      "city": "",
+      "website": "",
+      "categories": [
+        "Electrical insulation materials"
+      ],
+      "description": "Official electrical insulation ranges cover low-, medium- and high-voltage transformers, dry and immersed, including flexible laminates.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://segdielectriques.com/en/energy/",
+      "evidence_source": "https://segdielectriques.com/en/energy/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://segdielectriques.com/en/energy/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "United Engineering Industries Pvt. Ltd.",
+      "slug": "united-engineering-industries-pvt-ltd",
+      "country": "India",
+      "state": "",
+      "city": "Bhopal, Madhya Pradesh",
+      "website": "https://ueiindia.com/",
+      "categories": [
+        "Power transformer tank fabrication"
+      ],
+      "description": "Official company lists transformer tank, roller bracket and bushing head assemblies.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://ueiindia.com/",
+      "evidence_source": "https://ueiindia.com/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://ueiindia.com/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Acrel Co., Ltd.",
+      "slug": "acrel-co-ltd",
+      "country": "China",
+      "state": "",
+      "city": "",
+      "website": "https://www.acrelglobal.com/Current-transformer",
+      "categories": [
+        "Monitoring / diagnostic devices"
+      ],
+      "description": "Official catalogue contains low-voltage split-core and solid-core measurement current transformers.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.acrelglobal.com/Current-transformer",
+      "evidence_source": "https://www.acrelglobal.com/Current-transformer Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.acrelglobal.com/Current-transformer",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Canduct Industries Limited",
+      "slug": "canduct-industries-limited",
+      "country": "Canada",
+      "state": "",
+      "city": "London, Ontario; Boardman, Ohio",
+      "website": "https://www.canduct.com/products",
+      "categories": [
+        "Transformer insulation kits and parts (including pressboard)"
+      ],
+      "description": "Official product site identifies Canduct Industries Limited as producer and stockist of insulation for liquid-filled power and distribution transformers; contact lists Canadian and US locations.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.canduct.com/products",
+      "evidence_source": "https://www.canduct.com/products Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.canduct.com/products",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "IsoTek GmbH (delfort)",
+      "slug": "isotek-gmbh-delfort",
+      "country": "Germany",
+      "state": "",
+      "city": "",
+      "website": "",
+      "categories": [
+        "Electrical insulation materials"
+      ],
+      "description": "Company manufactures individual electrical insulation solutions for transformer construction.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.isotek-gmbh.de/en/company/",
+      "evidence_source": "https://www.isotek-gmbh.de/en/company/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.isotek-gmbh.de/en/company/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Oriental Agencies (unit of Oriental Power Electrical Pvt. Ltd.)",
+      "slug": "oriental-agencies-unit-of-oriental-power-electrical-pvt-ltd",
+      "country": "India",
+      "state": "",
+      "city": "Kolkata, West Bengal",
+      "website": "https://orientalagencies.com/",
+      "categories": [
+        "Pressboard / insulation materials",
+        "Transformer sealants / cork composites"
+      ],
+      "description": "Official company says it supplies electrical pressboard, insulation paper and rubberised cork gasketing for oil-cooled distribution, power and special transformers.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://orientalagencies.com/",
+      "evidence_source": "https://orientalagencies.com/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://orientalagencies.com/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Lamtex Insulation",
+      "slug": "lamtex-insulation",
+      "country": "India",
+      "state": "",
+      "city": "",
+      "website": "https://www.lamtexinsulation.com/insulation_kit.html",
+      "categories": [
+        "Transformer insulation kits and parts (including pressboard)"
+      ],
+      "description": "Official company supplies cellulose pressboard components and complete insulation kits for power and distribution transformers.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.lamtexinsulation.com/insulation_kit.html",
+      "evidence_source": "https://www.lamtexinsulation.com/insulation_kit.html Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.lamtexinsulation.com/insulation_kit.html",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Electrowind Supply Inc.",
+      "slug": "electrowind-supply-inc",
+      "country": "Canada",
+      "state": "",
+      "city": "",
+      "website": "https://www.electro-wind.com/industries/oil-filled-transformers/",
+      "categories": [
+        "Winding wire",
+        "Electrical insulation materials"
+      ],
+      "description": "Company confirms winding wire and insulation material supply, converting/custom kits for oil-filled transformer applications.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.electro-wind.com/industries/oil-filled-transformers/",
+      "evidence_source": "https://www.electro-wind.com/industries/oil-filled-transformers/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.electro-wind.com/industries/oil-filled-transformers/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "JFE Shoji Power Canada Inc. (formerly Cogent Power Canada)",
+      "slug": "jfe-shoji-power-canada-inc-formerly-cogent-power-canada",
+      "country": "Canada",
+      "state": "",
+      "city": "",
+      "website": "https://jfeshojipower.com/products/",
+      "categories": [
+        "Magnetic cores"
+      ],
+      "description": "Company lists silicon-steel cores and power-core assemblies for distribution and power transformers.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://jfeshojipower.com/products/",
+      "evidence_source": "https://jfeshojipower.com/products/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://jfeshojipower.com/products/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Wilec",
+      "slug": "wilec",
+      "country": "South Africa",
+      "state": "",
+      "city": "South Africa",
+      "website": "",
+      "categories": [
+        "Winding wire",
+        "Copper / CTC conductors",
+        "Electrical insulation materials"
+      ],
+      "description": "Electrical division supplies transformer manufacturers and repairers with covered copper/aluminium conductors, CTC and insulation.",
+      "role": "SUPPLIER",
+      "verification_status": "Listed (source-supported)",
+      "verification_date": "2026-12-30",
+      "source": "https://www.wilec.co.za/offerings/electrical",
+      "evidence_source": "https://www.wilec.co.za/offerings/electrical Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.wilec.co.za/offerings/electrical",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "CenturaCores",
+      "slug": "centuracores",
+      "country": "India",
+      "state": "",
+      "city": "Panipat, Haryana",
+      "website": "https://centuracores.com/about/",
+      "categories": [
+        "Magnetic cores",
+        "CRGO (core steel)",
+        "Amorphous core steel"
+      ],
+      "description": "Company lists nanocrystalline, amorphous and CRGO transformer cores and identifies Panipat manufacturing facility.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://centuracores.com/about/",
+      "evidence_source": "https://centuracores.com/about/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://centuracores.com/about/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "SAR POWER (Sar Makina San. ve Tic. A.Ş.)",
+      "slug": "sar-power-sar-makina-san-ve-tic-a-s",
+      "country": "Turkey",
+      "state": "",
+      "city": "Türkiye",
+      "website": "https://www.sarpower.com/",
+      "categories": [
+        "Winding wire",
+        "Paper-insulated copper conductor and transformer conductors"
+      ],
+      "description": "Official site defines SAR POWER Energizing as Sar Makina brand supplying busbars and paper-insulated wire to transformer makers.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.sarpower.com/",
+      "evidence_source": "https://www.sarpower.com/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.sarpower.com/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Aerofin",
+      "slug": "aerofin",
+      "country": "USA",
+      "state": "",
+      "city": "Lynchburg, Virginia (company contact location)",
+      "website": "",
+      "categories": [
+        "Radiators / cooling systems"
+      ],
+      "description": "Company explicitly manufactures heat exchangers including transformer oil cooling systems.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.aerofin.com/about",
+      "evidence_source": "https://www.aerofin.com/about Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.aerofin.com/about",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Pioneer Petro Chem Private Limited",
+      "slug": "pioneer-petro-chem-private-limited",
+      "country": "India",
+      "state": "",
+      "city": "Delhi, India",
+      "website": "https://www.pioneerpetrochem.com/transformer-oil-manufacturer",
+      "categories": [
+        "Transformer oil / ester fluids"
+      ],
+      "description": "Company describes manufacture of naphthenic and paraffinic transformer oils under Pacific brand.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.pioneerpetrochem.com/transformer-oil-manufacturer",
+      "evidence_source": "https://www.pioneerpetrochem.com/transformer-oil-manufacturer Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.pioneerpetrochem.com/transformer-oil-manufacturer",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Polycast Industrial Products Limited (Polycast International)",
+      "slug": "polycast-industrial-products-limited-polycast-international",
+      "country": "Canada",
+      "state": "",
+      "city": "Winnipeg, Manitoba",
+      "website": "https://polycast.ca/product-listing-category/bushings/transformer-bushings",
+      "categories": [
+        "Bushings (HV, LV)",
+        "High voltage insulators / porcelain / composite shells"
+      ],
+      "description": "Company publishes transformer bushing range and CT/insulator catalogue.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://polycast.ca/product-listing-category/bushings/transformer-bushings",
+      "evidence_source": "https://polycast.ca/product-listing-category/bushings/transformer-bushings Checked 2026-12-30.",
+      "directory_evidence_url": "https://polycast.ca/product-listing-category/bushings/transformer-bushings",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "CIRCOR International, Inc. (IMO / Allweiler pump brands)",
+      "slug": "circor-international-inc-imo-allweiler-pump-brands",
+      "country": "USA",
+      "state": "",
+      "city": "",
+      "website": "",
+      "categories": [
+        "Oil-circulation pumps"
+      ],
+      "description": "Official CIRCOR-hosted IMO LPE OptiLine pump brochure explicitly specifies circulation for transformer insulating-oil cooling/filtration; live CIRCOR Pumps IMO catalog currently lists LPE OptiLine pumps. Company HQ Burlington Massachusetts; IMO AB is Swedish unit, not Massachusetts plant.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.circor.com/sites/default/files/imported-files/IMO-Pumps-Brochures-LPE4_1101.01_GB.pdf#page=2",
+      "evidence_source": "https://www.circor.com/sites/default/files/imported-files/IMO-Pumps-Brochures-LPE4_1101.01_GB.pdf#page=2 Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.circor.com/sites/default/files/imported-files/IMO-Pumps-Brochures-LPE4_1101.01_GB.pdf#page=2",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Tranter",
+      "slug": "tranter",
+      "country": "USA",
+      "state": "",
+      "city": "Houston, Texas (HQ)",
+      "website": "https://azure.tranter.com/wp-content/uploads/2018/02/95105-9540_Product-Brochure_Eng_LoRes.pdf#page=4",
+      "categories": [
+        "Radiators / cooling systems"
+      ],
+      "description": "Official company product brochure specifically identifies transformer-oil cooling among double-wall plate heat-exchanger applications; current site still describes double-wall heat-exchanger plates and Houston corporate HQ.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://azure.tranter.com/wp-content/uploads/2018/02/95105-9540_Product-Brochure_Eng_LoRes.pdf#page=4",
+      "evidence_source": "https://azure.tranter.com/wp-content/uploads/2018/02/95105-9540_Product-Brochure_Eng_LoRes.pdf#page=4 Checked 2026-12-30.",
+      "directory_evidence_url": "https://azure.tranter.com/wp-content/uploads/2018/02/95105-9540_Product-Brochure_Eng_LoRes.pdf#page=4",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Champlain Cable Corporation",
+      "slug": "champlain-cable-corporation",
+      "country": "USA",
+      "state": "",
+      "city": "Colchester, Vermont (HQ/main facility; not specific product attribution)",
+      "website": "https://www.champcable.com/",
+      "categories": [
+        "Power cable and conductors"
+      ],
+      "description": "Official product/application page describes motor and transformer internal wire and cable; manufacturer location page identifies Colchester as headquarters and main facility.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.champcable.com/applications/motor-transformer-ul-appliance-wire/",
+      "evidence_source": "https://www.champcable.com/applications/motor-transformer-ul-appliance-wire/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.champcable.com/applications/motor-transformer-ul-appliance-wire/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Apollo Heat Exchangers Pvt. Ltd. (ApolloHX)",
+      "slug": "apollo-heat-exchangers-pvt-ltd-apollohx",
+      "country": "India",
+      "state": "",
+      "city": "Boisar, Maharashtra (factory)",
+      "website": "https://apollohx.com/transformer-oil-cooler-converter-coolant-cooler/",
+      "categories": [
+        "Radiators / cooling systems",
+        "Power transformer tank fabrication"
+      ],
+      "description": "Manufacturer explicitly designs and manufactures traction transformer oil coolers and converter coolant coolers for locomotives; company About also identifies heavy precision fabrication of traction transformer tanks. Factory stated Boisar, Maharashtra.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://apollohx.com/transformer-oil-cooler-converter-coolant-cooler/",
+      "evidence_source": "https://apollohx.com/transformer-oil-cooler-converter-coolant-cooler/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://apollohx.com/transformer-oil-cooler-converter-coolant-cooler/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Grupo ARGA / ARGA Energy LLC",
+      "slug": "grupo-arga-arga-energy-llc",
+      "country": "Mexico",
+      "state": "",
+      "city": "Chihuahua, Mexico; El Paso, Texas commercial office",
+      "website": "https://grupoarga.com/",
+      "categories": [
+        "Power transformer tank fabrication",
+        "Conservator tanks"
+      ],
+      "description": "Official group direct page lists pad-mounted, medium-power, substation and conservator tanks, enclosures and radiators fabricated in Chihuahua. Latest official search-indexed group page identifies ARGA Energy LLC as US commercial arm, supplies transformers built in group plants in Chihuahua.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://grupoarga.com/",
+      "evidence_source": "https://grupoarga.com/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://grupoarga.com/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Anilag Indústria e Comércio Ltda.",
+      "slug": "anilag-industria-e-comercio-ltda",
+      "country": "Brazil",
+      "state": "",
+      "city": "São Gonçalo do Sapucaí, Minas Gerais",
+      "website": "",
+      "categories": [
+        "Buchholz relays",
+        "Pressure-relief devices"
+      ],
+      "description": "Official Portuguese site identifies manufacturer of Buchholz gas relays, pressure relief valves, air dehumidifiers, CT junction boxes, magnetic oil level and other indicators.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://anilag.com/",
+      "evidence_source": "https://anilag.com/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://anilag.com/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Primata Tecnologia Eletrônica",
+      "slug": "primata-tecnologia-eletronica",
+      "country": "Brazil",
+      "state": "",
+      "city": "Curitiba, Paraná",
+      "website": "https://primataeletronica.com.br/produto/p43-tc-entradas-1500a-1000a-500a-200a-saida-5a/",
+      "categories": [
+        "Monitoring / diagnostic devices"
+      ],
+      "description": "Official product page identifies P43 clamp-type current transformers designed for meters, recorders and power quality analyzers; company produces measuring equipment in Brazil.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://primataeletronica.com.br/produto/p43-tc-entradas-1500a-1000a-500a-200a-saida-5a/",
+      "evidence_source": "https://primataeletronica.com.br/produto/p43-tc-entradas-1500a-1000a-500a-200a-saida-5a/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://primataeletronica.com.br/produto/p43-tc-entradas-1500a-1000a-500a-200a-saida-5a/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "TREARCO S.A.",
+      "slug": "trearco-s-a",
+      "country": "Argentina",
+      "state": "",
+      "city": "San Andrés, Buenos Aires Province",
+      "website": "",
+      "categories": [
+        "Winding wire",
+        "Copper / CTC conductors"
+      ],
+      "description": "Official Spanish website states manufacturing and sale of copper winding wire and bars/flat strip for transformer winding; history identifies own drawing and rolling production.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://trearco.com.ar/",
+      "evidence_source": "https://trearco.com.ar/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://trearco.com.ar/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Serta Transformadores",
+      "slug": "serta-transformadores",
+      "country": "Brazil",
+      "state": "",
+      "city": "Santa Luzia, MG",
+      "website": "",
+      "categories": [
+        "Monitoring / diagnostic devices"
+      ],
+      "description": "Portuguese FAQ explicitly says Serta manufactures energy metering sets/systems including current transformers, potential transformers, metering and protective components; products for distribution energy metering, losses and fraud-control. Factory Santa Luzia, MG is stated by company.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://sertatransformadores.com.br/faq/",
+      "evidence_source": "https://sertatransformadores.com.br/faq/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://sertatransformadores.com.br/faq/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Novello Import",
+      "slug": "novello-import",
+      "country": "Brazil",
+      "state": "",
+      "city": "Curitiba",
+      "website": "https://novelloimport.com.br/",
+      "categories": [
+        "CRNGO (E-I laminations)",
+        "Electrical steel (non-grain-oriented)"
+      ],
+      "description": "Brazilian distributor of electrical steel and stamped non-grain-oriented (GNO/CRNGO) E-I laminations for single- and three-phase transformers. Company identifies its Curitiba head office and São Paulo branch.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://novelloimport.com.br/novosite/sobre-nos/",
+      "evidence_source": "https://novelloimport.com.br/novosite/sobre-nos/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://novelloimport.com.br/novosite/sobre-nos/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "RVB Isolantes para Transformadores Ltda.",
+      "slug": "rvb-isolantes-para-transformadores-ltda",
+      "country": "Brazil",
+      "state": "",
+      "city": "Blumenau",
+      "website": "https://rvbisolantes.com.br/",
+      "categories": [
+        "Pressboard / insulation materials"
+      ],
+      "description": "RVB manufactures transformer insulation components in Blumenau, including high-density pressboard, laminated/densified wood, paper and molded insulation parts. Its product portfolio includes winding insulation kits and active-part/core support pieces.",
+      "role": "SUPPLIER",
+      "verification_status": "Listed (source-supported)",
+      "verification_date": "2026-12-30",
+      "source": "https://rvbisolantes.com.br/empresa/",
+      "evidence_source": "https://rvbisolantes.com.br/empresa/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://rvbisolantes.com.br/empresa/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "INGETRAF (Ingeniería en Transformadores S.A.S.)",
+      "slug": "ingetraf-ingenieria-en-transformadores-s-a-s",
+      "country": "Colombia",
+      "state": "",
+      "city": "Dosquebradas",
+      "website": "https://www.ingetraf.com/web/",
+      "categories": [
+        "Transformer service, testing and commissioning",
+        "Transformer fittings"
+      ],
+      "description": "INGETRAF’s company policy confirms transformer assembly, supervision, maintenance and accessory supply. Product and service pages describe engineering retrofits, diagnostics, electrical testing and FR3 ester fluid and accessory supply.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://www.ingetraf.com/web/index.php/politica-de-tratamiento-de-datos-personales",
+      "evidence_source": "https://www.ingetraf.com/web/index.php/politica-de-tratamiento-de-datos-personales Checked 2026-12-30.",
+      "directory_evidence_url": "https://www.ingetraf.com/web/index.php/politica-de-tratamiento-de-datos-personales",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Transformadores y Componentes S.A. de C.V. (TyC)",
+      "slug": "transformadores-y-componentes-s-a-de-c-v-tyc",
+      "country": "Mexico",
+      "state": "",
+      "city": "",
+      "website": "https://tyc.mx/",
+      "categories": [
+        "Transformer fittings",
+        "Power cable and conductors"
+      ],
+      "description": "TyC sells components and accessories for transformers and medium- and high-voltage cables, including technical advice, installation and project support. Its exhibition profile identifies the company as a component seller and switchgear assembler.",
+      "role": "SUPPLIER",
+      "verification_status": "Official Website Checked",
+      "verification_date": "2026-12-30",
+      "source": "https://tyc.mx/nosotros/",
+      "evidence_source": "https://tyc.mx/nosotros/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://tyc.mx/nosotros/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
+    },
+    {
+      "name": "Global Watts",
+      "slug": "global-watts",
+      "country": "Mexico",
+      "state": "",
+      "city": "",
+      "website": "",
+      "categories": [
+        "Electrical steel (grade not stated)"
+      ],
+      "description": "Electrical-steel commercial supplier offering silicon steel in strips and mother coils for transformer manufacturers, with tailored strip widths. A joint supply announcement from EnergeticaHoy identifies a GOES offering; no parent mill, manufacturing plant, grade certification or current stock inferred.",
+      "role": "SUPPLIER",
+      "verification_status": "Listed (source-supported)",
+      "verification_date": "2026-12-30",
+      "source": "https://globalwatts.com/",
+      "evidence_source": "https://globalwatts.com/ Checked 2026-12-30.",
+      "directory_evidence_url": "https://globalwatts.com/",
+      "listing_status": "listed",
+      "directory_publish": true,
+      "manufacturer_verification_eligible": false
     }
   ]
 }

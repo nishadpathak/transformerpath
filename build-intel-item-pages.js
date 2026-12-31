@@ -31,6 +31,12 @@ const companyRows = (function () {
 }).map(function (row) { return { slug: row.slug, name: row.name, norm: normName(row.name) }; })
   .sort(function (a, b) { return b.norm.length - a.norm.length; });
 const utilitiesBySlug = Object.fromEntries((JSON.parse(fs.readFileSync('data/utility-listings.json', 'utf8')).companies || []).filter(row => row && row.slug && row.name && row.directory_publish === true).map(row => [row.slug, row]));
+// Existing strategic profiles have fixed, verified canonical paths but are not
+// extra utility-listings rows. Never create a duplicate utility identity.
+for (const [slug,name] of Object.entries({'senelec':'Senelec','powergrid-grid-india-nldc':'POWERGRID (India)'})) {
+  if (fs.existsSync('utilities/' + slug + '/index.html')) utilitiesBySlug[slug] = {slug,name};
+}
+const epcsBySlug = Object.fromEntries((JSON.parse(fs.readFileSync('data/epc-contractors.json','utf8')).companies || []).filter(row => row && row.slug && row.name && row.directory_publish === true).map(row => [row.slug,row]));
 const rawByUrl = {};
 Object.keys(doc || {}).forEach(function (region) {
   ((doc[region] || {}).items || []).forEach(function (it) { if (it && it.url) rawByUrl[it.url] = it; });
@@ -52,6 +58,10 @@ function companiesFor(it) {
     if (row && /^[a-z0-9-]+$/.test(slug)) {
       out.push({ slug: slug, name: row.name, href: '/utilities/' + slug + '/' });
     }
+  });
+  (Array.isArray(raw.related_epc_slugs) ? raw.related_epc_slugs : []).forEach(function (slug) {
+    const row = epcsBySlug[slug];
+    if (row && /^[a-z0-9-]+$/.test(slug)) out.push({slug:slug,name:row.name,href:'/epc/' + slug + '/'});
   });
   return out;
 }

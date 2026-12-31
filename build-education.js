@@ -189,7 +189,7 @@ window.__TP_EDUCATION__ = ${eduJson};
 
     grid.innerHTML = filtered.map(d => {
       const loc = [d.city, d.state_province, d.country].filter(Boolean).join(', ');
-      const modePill = '<span class="mode-pill">🎓 ' + esc(d.delivery_mode.split('(')[0].trim()) + '</span>';
+      const modePill = '<span class="mode-pill">🎓 ' + esc(String(d.delivery_mode || 'Not stated').split('(')[0].trim()) + '</span>';
       const coursesHtml = (d.course_types || []).map(c => '<span class="course-tag">📚 ' + esc(c) + '</span>').join('');
 
       return '<div class="edu-card">' +
@@ -247,8 +247,8 @@ window.__TP_EDUCATION__ = ${eduJson};
       (row.event_note && String(row.description || '').indexOf(row.event_note) === -1 ? '<p data-event-note="1">' + esc(row.event_note) + '</p>' : '') +
       require('./lib/stated-profile').extraFacts(row) +
       '<p>Location: ' + esc(loc || '—') + (row.website ? ' · <a href="' + esc(row.website) + '">Official website</a>' : '') + '</p>' +
-      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.provider_name, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
-      (row.verification_source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.verification_source) + '.' + (/^\d{4}-\d{2}-\d{2}/.test(String(row.verification_date || '')) ? ' Checked ' + esc(row.verification_date) + '.' : '') + '</p>' : '') +
+      require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: slug, trackName: row.provider_name, omitVerified: row.manufacturer_verification_eligible === false, omitClaimLink: !fs.existsSync('claim-listing/' + slug + '/index.html') }) +
+      (row.verification_source ? '<p style="font-size:.85rem;color:var(--muted);overflow-wrap:anywhere">Source: ' + (/^https?:\/\//i.test(row.verification_source) ? '<a href="' + esc(row.verification_source) + '" rel="noopener">Official evidence</a>' : esc(row.verification_source)) + '.' + (/^\d{4}-\d{2}-\d{2}/.test(String(row.verification_date || '')) ? ' Checked ' + esc(row.verification_date) + '.' : '') + '</p>' : '') +
       '</main>\n' + FOOT + '\n</body></html>\n';
     if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into training profile ' + slug);
     fs.mkdirSync('education/' + slug, { recursive: true });

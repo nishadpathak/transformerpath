@@ -362,6 +362,7 @@ const COMPONENTS = {
   ["Enamelled Wire","For small windings and dry-type transformers."],
   ["Copper Foil & Busbar","LV foil windings and internal connections."],
   ["CRGO Electrical Steel","Grain-oriented core steel — M4 to laser-scribed Hi-B grades."],
+  ["CRNGO E-I Laminations","Non-grain-oriented electrical steel stampings for drawing-specific small and special transformer cores; distinct from CRGO."],
   ["Amorphous Ribbon","Ultra-low-loss core material for distribution transformers."]],
  "Oil, Fluids & Preservation":[
   ["Mineral Transformer Oil","Naphthenic insulating oil to IEC 60296."],

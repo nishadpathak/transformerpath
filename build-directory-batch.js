@@ -32,6 +32,19 @@ const SECTIONS = [
   { file: 'data/supplier-listings.json', dir: 'suppliers', hub: 'suppliers.html', title: 'Suppliers, distributors & services', blurb: 'Distributors, representatives, containment and handling-equipment suppliers, and field-service firms around transformers — listed separately from manufacturers so factory capability is never implied. Free unclaimed listings.' }
 ];
 
+const epcIntelLinks = (() => {
+  const urls = {};
+  const doc = JSON.parse(fs.readFileSync('data/intel.json','utf8'));
+  Object.values(doc).forEach(block => ((block && block.items) || []).forEach(it => { if(it.url && Array.isArray(it.related_epc_slugs)) urls[it.url] = it.related_epc_slugs; }));
+  let generated = [];
+  try { generated = JSON.parse(fs.readFileSync('data/intel-item-pages.json','utf8')).source_items || []; } catch(e) {}
+  const bySlug = {};
+  generated.forEach(it => {
+    if (!it || !/^\/intel\/\d{4}\/\d{2}\/[a-z0-9-]+\/$/.test(it.path) || !fs.existsSync('.' + it.path + 'index.html')) return;
+    (urls[it.url] || []).forEach(slug => (bySlug[slug] ||= []).push(it));
+  });
+  return bySlug;
+})();
 function profile(section, row) {
   const url = 'https://transformerpath.com/' + section.dir + '/' + row.slug + '/';
   const loc = locOf(row);
@@ -56,9 +69,10 @@ function profile(section, row) {
     (section.dir === 'manufacturers' ? require('./lib/ep-shanghai-floor').standTagHtml(row.slug) : '') +
     require('./lib/stated-profile').extraFacts(row) +
     '<p>Location: ' + esc(loc) + (row.website ? ' · <a href="' + esc(row.website) + '"' + (section.dir === 'manufacturers' ? ' target="_blank" rel="noopener nofollow" data-track="official_website_click" data-track-manufacturer="' + esc(row.name) + '"' : '') + '>Official website</a>' : '') + '</p>' +
-    (row.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.source) + '.' + (/^\d{4}-\d{2}-\d{2}/.test(String(row.last_verified || '')) ? ' Checked ' + esc(row.last_verified) + '.' : '') + '</p>' : '') +
+    (row.source ? '<p style="font-size:.85rem;color:var(--muted);overflow-wrap:anywhere">Source: ' + (/^https?:\/\//i.test(row.source) ? '<a href="' + esc(row.source) + '" rel="noopener">Official evidence</a>' : esc(row.source)) + '.' + (/^\d{4}-\d{2}-\d{2}/.test(String(row.last_verified || '')) ? ' Checked ' + esc(row.last_verified) + '.' : '') + '</p>' : '') +
+    (section.dir === 'epc' && (epcIntelLinks[row.slug] || []).length ? '<h2>Related Intel</h2><ul>' + epcIntelLinks[row.slug].map(it => '<li><a href="' + esc(it.path) + '">' + esc(it.title) + '</a> · <time datetime="' + esc(it.date) + '">' + esc(it.date) + '</time></li>').join('') + '</ul>' : '') +
     '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +
-    ((section.dir === 'manufacturers' || section.dir === 'epc' || section.dir === 'suppliers') ? require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: row.slug, trackName: row.name, omitClaimLink: !fs.existsSync('claim-listing/' + row.slug + '/index.html') }) : '') +
+    ((section.dir === 'manufacturers' || section.dir === 'epc' || section.dir === 'suppliers') ? require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: row.slug, trackName: row.name, omitVerified: row.manufacturer_verification_eligible === false, omitClaimLink: !fs.existsSync('claim-listing/' + row.slug + '/index.html') }) : '') +
     (section.dir === 'manufacturers' ? '<p><a href="../../correct-company.html?company=' + encodeURIComponent(row.name) + '" data-track="manufacturer_correction_started" data-track-manufacturer="' + esc(row.name) + '">Suggest a correction →</a></p>' : '') +
     '</main>\n' + FOOT + '\n<script src="../../consent.js" defer></script>\n<script src="../../analytics.js" defer></script>\n</body></html>\n';
   if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into ' + url);

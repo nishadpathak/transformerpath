@@ -135,7 +135,9 @@ function stripExhibitorQuotations(text) {
  * service. Only the exact name and its URL slug are removed. */
 const THIRD_PARTY_NAMES = ['PFC Consulting', 'PFC%20Consulting', 'pfc-consulting',
   'Angenendt Consulting', 'Angenendt%20Consulting', 'angenendt-consulting',
-  'CONSULTINGCO', 'consultingco'];
+  'CONSULTINGCO', 'consultingco',
+  'PSC Consulting', 'PSC%20Consulting', 'psc-consulting',
+  'ERM Consulting', 'ERM%20Consulting', 'erm-consulting-high-voltage-asset-specialists'];
 function stripThirdPartyNames(text) {
   THIRD_PARTY_NAMES.forEach(function (name) { text = text.split(name).join(' '); });
   return text;

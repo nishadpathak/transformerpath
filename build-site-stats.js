@@ -44,7 +44,9 @@ const manufacturerUrls = require('./lib/manufacturer-sitemap').counts(__dirname)
    tenders.json is only re-derived at build, so a CLOSING_SOON row whose
    deadline passed since the last build is not accepting bids. */
 const { isPast, publishedDeadline } = require('./lib/deadline');
-const isOpenTender = (t) => (t.status === 'OPEN' || t.status === 'CLOSING_SOON') && !isPast(publishedDeadline(t));
+// Freeze one precise instant for deadline counts and the Dubai date label.
+const countsAsOf = new Date();
+const isOpenTender = (t) => (t.status === 'OPEN' || t.status === 'CLOSING_SOON') && !isPast(publishedDeadline(t), countsAsOf);
 const openTenders = TENDERS.filter(isOpenTender).length;
 const preAward = TENDERS.filter((t) => ['EXPECTED', 'EVALUATION'].indexOf(t.status) >= 0 || isOpenTender(t)).length;
 const regions = new Set(GRIDS.map((g) => g.region).filter(Boolean)).size;
@@ -65,7 +67,7 @@ const { isUpcoming, platformToday } = require('./lib/event-status');
 const { homepageEventsHtml } = require('./lib/homepage-events');
 /* Same predicate as /events: end date is still on or after the Asia/Dubai
    platform date, and the record is discoverable. */
-const todayISO = platformToday();
+const todayISO = platformToday(countsAsOf.getTime());
 const upcomingEvents = EVENTS.filter((e) => isUpcoming(e, todayISO)).length;
 /* Homepage event dates are the canonical edition records, not a handwritten
    copy. events-canonical.json is produced from events.json by
@@ -163,6 +165,7 @@ const current = {
   /* Asia/Dubai platform day, same clock upcomingEvents is counted on;
      a UTC date here disagreed with the counters near midnight. */
   updated: todayISO,
+  countsAsOf: countsAsOf.toISOString(),
   manufacturers: makers || num(prev.manufacturers, 0),
   manufacturersPublicLabel: publicCountLabel(makers || num(prev.manufacturers, 0)),
   manufacturerProfiles: manufacturerUrls.publishedProfiles,
@@ -332,6 +335,18 @@ if (fs.existsSync('intelligence.html')) {
   html = html.replace(/Manufacturer census: (?:[\d,]+\+|\d[\d,]*) companies/g, 'Manufacturer census: ' + current.manufacturersPublicLabel + ' companies');
   if (html !== before) {
     fs.writeFileSync('intelligence.html', html);
+    htmlPatched++;
+  }
+}
+
+// Synchronize the static 3D ecosystem cards with the rental register.
+for (const file of ['power3d.html', 'explorer.html', 'tools/parametric-3d/index.html']) {
+  if (!fs.existsSync(file)) continue;
+  const before = fs.readFileSync(file, 'utf8');
+  const html = before.replace(/((?:r|R)ental &amp; emergency providers \()\d+( companies\))/g,
+    (_match, prefix, suffix) => prefix + RENTAL.length + suffix);
+  if (html !== before) {
+    fs.writeFileSync(file, html);
     htmlPatched++;
   }
 }
