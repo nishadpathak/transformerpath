@@ -20,7 +20,7 @@ function esc(s) {
 function locOf(row) {
   const country = outreach.publicCountry(row.country);
   if (country === 'GCC') return 'GCC';
-  return [row.state, country].filter(Boolean).join(', ') || '—';
+  return [row.city, row.state, country].filter(Boolean).join(', ') || '—';
 }
 
 const SECTIONS = [
@@ -76,7 +76,7 @@ function hub(section, rows) {
   const embedded = JSON.stringify(publicRows).replace(/<\/script/gi, '<\\/script');
   if (outreach.leaked(embedded) || outreach.leakedPlace(embedded)) throw new Error('outreach or place flag leaked into ' + section.hub);
   const cards = publicRows.map(function (row) {
-    const loc = row.country === 'GCC' ? 'GCC' : ([row.state, row.country].filter(Boolean).join(', ') || '—');
+    const loc = row.country === 'GCC' ? 'GCC' : ([row.city, row.state, row.country].filter(Boolean).join(', ') || '—');
     return '<article class="card" style="padding:16px 18px;margin:0 0 12px">' +
       '<h2 style="margin:0 0 6px;font-size:1.15rem"><a href="/' + section.dir + '/' + esc(row.slug) + '/">' + esc(row.name) + '</a></h2>' +
       '<p style="margin:0 0 6px;color:var(--muted);font-size:.88rem">' + esc(loc) + (row.category ? ' · ' + esc(row.category) : '') + '</p>' +
