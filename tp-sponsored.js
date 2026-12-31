@@ -29,24 +29,37 @@
       '</aside>';
   }
 
+  function ensureChild(aside, selector, tag, className) {
+    var el = aside.querySelector(selector);
+    if (el) return el;
+    el = aside.ownerDocument.createElement(tag);
+    if (className) el.className = className;
+    aside.appendChild(el);
+    return el;
+  }
+
   function fill(aside, sponsor) {
     var name = String(sponsor.name || '').trim();
     var href = String(sponsor.url || '').trim();
     var text = String(sponsor.text || '').trim();
+    if (!name || !href || !/^https:\/\//i.test(href)) return;
     aside.hidden = false;
     aside.removeAttribute('hidden');
     aside.setAttribute('data-tp-sponsored-slot', 'live');
-    var nameEl = aside.querySelector('.tp-sponsored-name');
-    var copyEl = aside.querySelector('.tp-sponsored-copy');
-    var link = aside.querySelector('a');
-    if (nameEl) nameEl.textContent = name;
-    if (copyEl) copyEl.textContent = text;
-    if (link) {
-      link.href = href;
-      link.rel = 'sponsored nofollow';
-      link.target = '_blank';
-      link.textContent = name;
+    var nameEl = ensureChild(aside, '.tp-sponsored-name', 'p', 'tp-sponsored-name');
+    var copyEl = text ? ensureChild(aside, '.tp-sponsored-copy', 'p', 'tp-sponsored-copy') : aside.querySelector('.tp-sponsored-copy');
+    var linkWrap = ensureChild(aside, '.tp-sponsored-link', 'p', 'tp-sponsored-link');
+    var link = linkWrap.querySelector('a') || aside.querySelector('a');
+    if (!link) {
+      link = aside.ownerDocument.createElement('a');
+      linkWrap.appendChild(link);
     }
+    nameEl.textContent = name;
+    if (copyEl) copyEl.textContent = text;
+    link.href = href;
+    link.rel = 'sponsored nofollow';
+    link.target = '_blank';
+    link.textContent = name;
   }
 
   function ensureStyle(doc) {

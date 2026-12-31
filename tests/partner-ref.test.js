@@ -135,10 +135,41 @@ assert.ok(page.indexOf('Supplier Pro</td><td>$1,499') === -1);
 assert.ok(page.indexOf('never affect directory rankings, verification or technical recommendations') !== -1);
 assert.ok(page.indexOf('application/ld+json') !== -1);
 
-const stamped = stamp.stampPartnerNetwork('<html><body><footer><div class="cols"><div><p class="footer-col-label">BUSINESS</p><a href="pricing.html">Pricing Plans</a></div></div></footer></body></html>', 'index.html');
+const stamped = stamp.stampPartnerNetwork('<html><body><header><a href="partners.html">Partner Network</a></header><footer><div class="cols"><div><p class="footer-col-label">BUSINESS</p><a href="pricing.html">Pricing Plans</a></div></div></footer></body></html>', 'index.html');
 assert.ok(stamped.indexOf('/tp-ref.js') !== -1);
-assert.ok(stamped.indexOf('/partners.html') !== -1);
+assert.ok(/<footer[\s\S]*partners\.html/.test(stamped));
 assert.ok(stamped.indexOf('data-tp-sponsored-slot') === -1);
+
+const highAmount = reconcile.reconcile([{
+  id: 'cs_test_growth',
+  created: Math.floor(Date.now() / 1000) - 20 * 86400,
+  amount_total: 149900,
+  payment_status: 'paid',
+  customer_email: 'buyer@example.com',
+  client_reference_id: 'ref_TPAB12CD34',
+  metadata: { product: 'growth_search_answers', partner_ref: 'TPAB12CD34' }
+}]);
+assert.strictEqual(highAmount[0].amount_usd, '1499.00');
+assert.strictEqual(highAmount[0].commission_usd, '149.90');
+
+const missingPay = reconcile.reconcile([{
+  id: 'cs_test_blank',
+  amount_total: 19900,
+  client_reference_id: 'ref_TPAB12CD34',
+  metadata: { product: 'learning', partner_ref: 'TPAB12CD34' }
+}]);
+assert.strictEqual(missingPay[0].status, 'unpaid');
+
+const unlisted = reconcile.reconcile([{
+  id: 'cs_test_team',
+  created: Math.floor(Date.now() / 1000) - 20 * 86400,
+  amount_total: 199900,
+  payment_status: 'paid',
+  client_reference_id: 'ref_TPAB12CD34',
+  metadata: { product: 'engineering_team', partner_ref: 'TPAB12CD34' }
+}]);
+assert.strictEqual(unlisted[0].status, 'unlisted');
+assert.strictEqual(unlisted[0].commission_usd, '0.00');
 
 const guide = stamp.stampPartnerNetwork('<html><body><main><p>Guide</p></main></body></html>', 'guides/dissolved-gas-analysis/index.html');
 assert.ok(guide.indexOf('data-tp-sponsored-slot') !== -1);

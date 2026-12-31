@@ -79,11 +79,15 @@ function loadExport(file) {
 }
 
 function amountUsd(row) {
-  const cents = row.amount_total != null && row.amount_total !== '' ? Number(row.amount_total)
-    : row.amount != null && row.amount !== '' ? Number(row.amount)
-    : NaN;
-  if (!isFinite(cents)) return 0;
-  return cents > 1000 ? cents / 100 : cents;
+  if (row.amount_total != null && row.amount_total !== '') {
+    const cents = Number(row.amount_total);
+    return isFinite(cents) ? cents / 100 : 0;
+  }
+  const raw = row.amount != null && row.amount !== '' ? String(row.amount).trim() : '';
+  const amount = Number(raw);
+  if (!isFinite(amount)) return 0;
+  if (raw.indexOf('.') !== -1) return amount;
+  return amount >= 1000 ? amount / 100 : amount;
 }
 
 function paidAt(row) {
@@ -103,32 +107,67 @@ function productOf(row) {
 
 function statusOf(row, now) {
   const paid = String(row.payment_status || row.status || '').toLowerCase();
-  if (paid && paid !== 'paid' && paid !== 'complete' && paid !== 'succeeded') return 'unpaid';
+  if (!paid || (paid !== 'paid' && paid !== 'complete' && paid !== 'succeeded')) return 'unpaid';
   const when = paidAt(row);
-  if (when && (now - when.getTime()) < HOLD_DAYS * 86400000) return 'refund_hold';
+  if (!when) return 'refund_hold';
+  if ((now - when.getTime()) < HOLD_DAYS * 86400000) return 'refund_hold';
   return 'payable';
+}
+
+function customerKey(row) {
+  return String(row.customer_email || row.customer || row.email || row.customer_details_email || '').trim().toLowerCase();
 }
 
 function reconcile(rows, now) {
   const at = now || Date.now();
-  return rows.map(function (row) {
+  const prepared = rows.map(function (row) {
     const code = partner.cleanPartnerRef(row.partner_ref) ||
       partner.partnerRefFromSession(row) ||
       partner.partnerRefFromReference(row.client_reference_id);
     const product = productOf(row);
-    const spec = RATES[product] || { kind: 'first', rate: 0.2 };
+    const spec = RATES[product] || null;
     const amount = amountUsd(row);
+    const status = !code ? 'no_partner_ref' : !spec ? 'unlisted' : statusOf(row, at);
     return {
       paid_at: paidAt(row) ? paidAt(row).toISOString() : '',
       stripe_session_id: row.id || row.session_id || '',
       partner_ref: code,
       product: product,
       amount_usd: amount.toFixed(2),
-      commission_usd: code ? (amount * spec.rate).toFixed(2) : '0.00',
-      status: code ? statusOf(row, at) : 'no_partner_ref',
-      notes: spec.kind === 'retainer' ? '10% of this paid month' : '20% of this paid amount'
+      commission_usd: code && spec && status !== 'unlisted' ? (amount * spec.rate).toFixed(2) : '0.00',
+      status: status,
+      notes: !spec ? 'Product is not in the published commission table' : spec.kind === 'retainer' ? '10% of this paid month' : '20% of this paid amount',
+      customer_key: customerKey(row),
+      kind: spec ? spec.kind : ''
     };
   }).filter(function (row) { return row.partner_ref; });
+
+  const retainerCounts = {};
+  prepared.slice().sort(function (a, b) {
+    return String(a.paid_at).localeCompare(String(b.paid_at));
+  }).forEach(function (row) {
+    if (row.kind !== 'retainer' || (row.status !== 'payable' && row.status !== 'refund_hold')) return;
+    const key = row.partner_ref + '|' + row.customer_key + '|' + row.product;
+    retainerCounts[key] = (retainerCounts[key] || 0) + 1;
+    if (retainerCounts[key] > 12) {
+      row.status = 'capped';
+      row.commission_usd = '0.00';
+      row.notes = 'Retainer commission stops after 12 paid months';
+    }
+  });
+
+  return prepared.map(function (row) {
+    return {
+      paid_at: row.paid_at,
+      stripe_session_id: row.stripe_session_id,
+      partner_ref: row.partner_ref,
+      product: row.product,
+      amount_usd: row.amount_usd,
+      commission_usd: row.commission_usd,
+      status: row.status,
+      notes: row.notes
+    };
+  });
 }
 
 function toCsv(rows) {
