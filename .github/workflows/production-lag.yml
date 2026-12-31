@@ -1,0 +1,118 @@
+name: production-lag
+
+on:
+  schedule:
+    - cron: "20 * * * *"
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main, "cursor/**"]
+
+permissions:
+  contents: read
+  issues: write
+
+# Pull-request validation must not cancel a live production check.
+# Production runs share one group and are not cancelled mid-issue update.
+concurrency:
+  group: production-lag-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main') && 'live' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Unit-test the lag rule
+        run: node tests/production-lag.test.js
+      - name: Compare live production with main
+        id: lag
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          MAIN_SHA=$(git rev-parse origin/main)
+          node scripts/check-production-lag.js \
+            --live https://transformerpath.com \
+            --main-sha "$MAIN_SHA" \
+            --repo . \
+            --max-lag-hours 2 | tee production-lag.log
+      - name: Open or update a lag issue
+        # A failed compare step makes the job unsuccessful. Without always(),
+        # GitHub adds an implicit success() and this alert never runs.
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && steps.lag.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const title = 'Production deploy lag: live build is behind main';
+            let log = '';
+            try { log = fs.readFileSync('production-lag.log', 'utf8'); } catch (e) { log = String(e.message || e); }
+            const body = [
+              'Live https://transformerpath.com/data/build-provenance.json does not match main, and the first unpublished main commit is older than the 2 hour publish window.',
+              '',
+              'This check exists so a silent publish stall cannot sit unnoticed.',
+              '',
+              '```',
+              log.trim(),
+              '```',
+              '',
+              'Run: ' + context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId
+            ].join('\n');
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100
+            });
+            const found = issues.find(function (issue) { return !issue.pull_request && issue.title === title; });
+            if (found) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: found.number,
+                body: body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: title,
+                body: body
+              });
+            }
+      - name: Close the lag issue when production matches
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && steps.lag.outputs.matched == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = 'Production deploy lag: live build is behind main';
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100
+            });
+            const found = issues.find(function (issue) { return !issue.pull_request && issue.title === title; });
+            if (!found) return;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: found.number,
+              body: 'Live production now matches main. Closing this lag issue.'
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: found.number,
+              state: 'closed'
+            });

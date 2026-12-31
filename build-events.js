@@ -32,6 +32,7 @@ const { applyEventVisitorSpotlight } = require('./lib/event-visitor-spotlight');
 const enlit = require('./lib/event-enlit-registration');
 const organic = require('./lib/event-organic-spotlights');
 const epFloor = require('./lib/ep-shanghai-floor');
+const { speakerSlug } = require('./lib/speaker-slug');
 const PAID_LISTINGS = paidListings.load();
 
 const abs = (html) => html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, '$1="/$2"');
@@ -183,10 +184,6 @@ function programmeHtml(ev) {
    Each row carries its source; checked-but-unpublished editions say so
    plainly instead of borrowing a previous edition's line-up. Brief speaker
    profiles aggregate speaking appearances only — not expert profiles. */
-function speakerSlug(name) {
-  return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-}
 function linkedinHref(url) {
   const u = String(url || '').trim();
   return /^https:\/\/([a-z]{2}\.|www\.)?linkedin\.com\/in\/[A-Za-z0-9_%-]+\/?$/.test(u) ? u : '';
