@@ -244,17 +244,20 @@ function safeBullet(label, rel, html) {
  * their registers too, so a hand-written figure cannot drift from the
  * page it describes. */
 function speakerProfileCount() {
-  let raw = [];
-  try { raw = JSON.parse(read('data/events.json') || '[]'); } catch (e) { raw = []; }
-  const list = Array.isArray(raw) ? raw : (raw.events || []);
-  const names = new Set();
-  list.forEach(function (ev) {
+  /* Same population and identity as build-events.js speakerProfilePages:
+   * loadEvents() drops blocked events, and profiles are unique speakerSlug
+   * values, not raw display names. */
+  const { loadEvents } = require('./lib/events-reader');
+  const { speakerSlug } = require('./lib/speaker-slug');
+  const slugs = new Set();
+  loadEvents().forEach(function (ev) {
     (Array.isArray(ev && ev.speakers) ? ev.speakers : []).forEach(function (speaker) {
-      const name = speaker && String(speaker.name || '').trim();
-      if (name) names.add(name);
+      if (!speaker || !speaker.name) return;
+      const slug = speakerSlug(speaker.name);
+      if (slug) slugs.add(slug);
     });
   });
-  return names.size;
+  return slugs.size;
 }
 
 function listingCount(rel) {

@@ -12,7 +12,20 @@ const text = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
 const stats = JSON.parse(fs.readFileSync(path.join(root, 'data/site-stats.json'), 'utf8'));
 const intel = JSON.parse(fs.readFileSync(path.join(root, 'data/intel-news.json'), 'utf8'));
 const intelCount = Array.isArray(intel) ? intel.length : (intel.items || intel.news || []).length;
+const { loadEvents } = require('../lib/events-reader');
+const { speakerSlug } = require('../lib/speaker-slug');
+const publishedSpeakers = new Set();
+loadEvents().forEach(function (ev) {
+  (Array.isArray(ev && ev.speakers) ? ev.speakers : []).forEach(function (speaker) {
+    if (!speaker || !speaker.name) return;
+    const slug = speakerSlug(speaker.name);
+    if (slug) publishedSpeakers.add(slug);
+  });
+});
 const speakers = llms.speakerProfileCount();
+assert.strictEqual(speakers, publishedSpeakers.size, 'speaker stamp must count published speaker profiles');
+const eventsBuilder = fs.readFileSync(path.join(root, 'build-events.js'), 'utf8');
+assert.match(eventsBuilder, /require\('\.\/lib\/speaker-slug'\)/, 'speakers index must use the shared speaker slug');
 const listings = llms.listingCount('data/manufacturer-listings.json');
 const epc = llms.listingCount('data/epc-contractors.json');
 const suppliers = llms.listingCount('data/supplier-listings.json');
