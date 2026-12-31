@@ -169,8 +169,8 @@ var BLOCKS = {
   22: frame(
     'oltc',
     'On-load tap change through the transition resistor. No bridging time is shown.',
-    'The selector prepares the next tap. The diverter then carries the current through the example 5 ohm resistor. Step voltage 137.5 V gives 27.5 A while the taps are bridged. The 5 ohm value is an example choice. The bridging time belongs to the mechanism.',
-    '<text data-step="1" x="24" y="56" fill="#f5a623" font-size="16">1. On the first tap</text><text data-step="2" x="24" y="100" fill="#9fb0c4" font-size="16">2. Through 5 ohm, 27.5 A</text><text data-step="3" x="24" y="144" fill="#9fb0c4" font-size="16">3. On the next tap</text><text x="24" y="184" fill="#9fb0c4" font-size="13">Bridging time is not shown</text>'
+    'The selector prepares the next tap. The diverter then carries the current through the example 5 ohm resistor. Step voltage 137.5 V gives a circulating current of 13.75 A while the taps are bridged, because the bridge puts two 5 ohm transition resistors in series across the step. The 5 ohm value is an example choice. The bridging time belongs to the mechanism.',
+    '<text data-step="1" x="24" y="56" fill="#f5a623" font-size="16">1. On the first tap</text><text data-step="2" x="24" y="100" fill="#9fb0c4" font-size="16">2. Through two 5 ohm resistors in series, 13.75 A circulating</text><text data-step="3" x="24" y="144" fill="#9fb0c4" font-size="16">3. On the next tap</text><text x="24" y="184" fill="#9fb0c4" font-size="13">Bridging time is not shown</text>'
   ),
   23: frame(
     'alpha-share',
