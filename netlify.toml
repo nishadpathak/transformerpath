@@ -87,6 +87,18 @@
 # slashless form, to the canonical file. Netlify keeps the query string.
 # Listing success URLs use /claim and stay rewrites.
 [[redirects]]
+  from = "/partners"
+  to = "/partners.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/partners/"
+  to = "/partners.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/pricing"
   to = "/pricing.html"
   status = 301
