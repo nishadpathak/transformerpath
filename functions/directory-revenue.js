@@ -8,7 +8,7 @@ const products = new Set(['featured_listing', 'featured_verified', 'verified_man
 const placements = new Set(['directory_claim', 'directory_promotion', 'directory_nav', 'country_directory', 'company_profile', 'specialist_directory']);
 
 function leadId(session) {
-  return cleanLeadId(String(session.client_reference_id || '').split(':')[0]);
+  return cleanLeadId(String(session.client_reference_id || '').replace(/~ref_TP[A-Z0-9]{6,14}$/i, '').split(':')[0]);
 }
 
 async function fallbackLeads(sessions) {

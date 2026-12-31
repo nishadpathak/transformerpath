@@ -208,6 +208,7 @@
 </footer>
 <script src="/supabase-config.js"></script>
 <script src="/checkout-email.js"></script>
+<script src="/tp-ref.js"></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
@@ -222,7 +223,7 @@
   var slug = q.get('slug') || q.get('company_slug') || '';
   if (!slug && q.get('client_reference_id')) {
     /* A lead reference may be '<lead-id>:<slug>'; a bare lead id is not a slug. */
-    var refParts = String(q.get('client_reference_id')).split(':');
+    var refParts = String(q.get('client_reference_id')).replace(/~ref_TP[A-Z0-9]{6,14}$/i, '').split(':');
     slug = refParts.length > 1 ? refParts.slice(1).join(':') : refParts[0];
   }
   var eventId = q.get('event') || q.get('event_id') || '';
@@ -430,7 +431,8 @@
         event: eventId,
         component: component,
         tp_placement: document.getElementById('f-placement').value,
-        from: document.getElementById('f-from').value || ''
+        from: document.getElementById('f-from').value || '',
+        partner_ref: (window.tpPartnerRef && window.tpPartnerRef.current && window.tpPartnerRef.current()) || q.get('partner_ref') || ''
       }).then(function (res) {
         return { res: res, browserSaved: !!(saved && saved.saved === true) };
       });
