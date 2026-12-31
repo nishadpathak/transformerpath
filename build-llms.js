@@ -240,13 +240,41 @@ function safeBullet(label, rel, html) {
  * data/intel-news.json (the Intel register) and
  * data/supplier-listings.json (the suppliers hub register). Only
  * anchored numeric tokens are replaced; wording is never touched.
- * Figures with no single source (speaker profiles, the 159/51 hub
- * listing counts, the events as-of date) are deliberately left to the
- * hand copy. */
+ * Speaker, manufacturer-listing and EPC hub counts are stamped from
+ * their registers too, so a hand-written figure cannot drift from the
+ * page it describes. */
+function speakerProfileCount() {
+  /* Same population and identity as build-events.js speakerProfilePages:
+   * loadEvents() drops blocked events, and profiles are unique speakerSlug
+   * values, not raw display names. */
+  const { loadEvents } = require('./lib/events-reader');
+  const { speakerSlug } = require('./lib/speaker-slug');
+  const slugs = new Set();
+  loadEvents().forEach(function (ev) {
+    (Array.isArray(ev && ev.speakers) ? ev.speakers : []).forEach(function (speaker) {
+      if (!speaker || !speaker.name) return;
+      const slug = speakerSlug(speaker.name);
+      if (slug) slugs.add(slug);
+    });
+  });
+  return slugs.size;
+}
+
+function listingCount(rel) {
+  try {
+    return ((JSON.parse(read(rel) || '{}') || {}).companies || []).length;
+  } catch (e) {
+    return 0;
+  }
+}
+
 function stampHeader(text) {
   let stats = null;
   let intelCount = 0;
   let supplierCount = 0;
+  const speakerCount = speakerProfileCount();
+  const manufacturerListingCount = listingCount('data/manufacturer-listings.json');
+  const epcCount = listingCount('data/epc-contractors.json');
   try { stats = JSON.parse(read('data/site-stats.json') || 'null'); } catch (e) { stats = null; }
   try { intelCount = (JSON.parse(read('data/intel-news.json') || '[]') || []).length; } catch (e) { intelCount = 0; }
   try { supplierCount = ((JSON.parse(read('data/supplier-listings.json') || '{}') || {}).companies || []).length; } catch (e) { supplierCount = 0; }
@@ -266,6 +294,22 @@ function stampHeader(text) {
       'published twice daily (' + intelCount + ' items as of ' + asOf + ')');
     out = out.replace(/\d[\d,]* items as of \d{4}-\d{2}-\d{2}, each linked to its primary source/,
       intelCount + ' items as of ' + asOf + ', each linked to its primary source');
+  }
+  if (speakerCount) {
+    out = out.replace(/speakers index \d[\d,]* profiles/,
+      'speakers index ' + speakerCount + ' profiles');
+  }
+  if (manufacturerListingCount) {
+    out = out.replace(/listings hub shows \d[\d,]* listings/,
+      'listings hub shows ' + manufacturerListingCount + ' listings');
+    out = out.replace(/(\[Manufacturer listings\]\([^)]*\):[^\n]*?\()\d[\d,]* listings as of \d{4}-\d{2}-\d{2}\)/,
+      function (m, head) { return head + manufacturerListingCount + ' listings as of ' + asOf + ')'; });
+  }
+  if (epcCount) {
+    out = out.replace(/EPC and substation builders hub \d[\d,]* listings/,
+      'EPC and substation builders hub ' + epcCount + ' listings');
+    out = out.replace(/(\[EPC and substation builders\]\([^)]*\):[^\n]*?\()\d[\d,]* listings as of \d{4}-\d{2}-\d{2}\)/,
+      function (m, head) { return head + epcCount + ' listings as of ' + asOf + ')'; });
   }
   if (supplierCount) {
     out = out.replace(/services hub \d[\d,]* listings/,
@@ -425,3 +469,6 @@ function main() {
 
 if (require.main === module) main();
 module.exports = main;
+module.exports.stampHeader = stampHeader;
+module.exports.speakerProfileCount = speakerProfileCount;
+module.exports.listingCount = listingCount;

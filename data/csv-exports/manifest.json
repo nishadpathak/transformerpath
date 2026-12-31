@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-25",
+  "generated_at": "2026-12-31T13:48:24.552Z",
   "licence": "Licensed to a single company for its own internal use. No resale, redistribution, or sublicensing.",
-  "directory_scope": "The directory file has 2,217 rows. The site lists 1,140 manufacturers. The manufacturer census file has 1,148 records. This file has 1,140 manufacturer rows. The other 1,077 rows are not manufacturers: 600 component suppliers, 34 machinery manufacturers, 197 testing laboratories, 125 service and repair firms, 49 logistics firms, 8 buyers, 8 associations, 28 education providers, 6 media publications.",
+  "directory_scope": "The directory file has 2,219 rows. The site lists 1,142 manufacturers. The manufacturer census file has 1,007 records. This file has 1,142 manufacturer rows. The other 1,077 rows are not manufacturers: 600 component suppliers, 34 machinery manufacturers, 197 testing laboratories, 125 service and repair firms, 49 logistics firms, 8 buyers, 8 associations, 28 education providers, 6 media publications.",
   "preview_rows": 10,
   "files": {
     "directory": {
       "stored": "directory.csv",
       "filename": "transformerpath-directory.csv",
-      "rows": 2217,
+      "rows": 2219,
       "columns": [
         "id",
         "name",
@@ -28,12 +28,12 @@
         "last_verified",
         "licence"
       ],
-      "source_updated": "2026-12-25T14:42:02.658Z"
+      "source_updated": "2026-12-31T11:32:05.637Z"
     },
     "tenders": {
       "stored": "tenders.csv",
       "filename": "transformerpath-tenders.csv",
-      "rows": 280,
+      "rows": 283,
       "columns": [
         "tender_id",
         "title",
@@ -53,7 +53,7 @@
         "last_verified",
         "licence"
       ],
-      "source_updated": "2026-12-25"
+      "source_updated": "2026-12-31"
     },
     "awards": {
       "stored": "awards.csv",
@@ -81,7 +81,7 @@
         "last_verified",
         "licence"
       ],
-      "source_updated": "2026-12-25"
+      "source_updated": "2026-12-31"
     }
   }
 }
