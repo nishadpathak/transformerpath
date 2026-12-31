@@ -294,6 +294,9 @@ restriction is set in the Stripe Dashboard. A duplicate coupon
 `xSwlzOEM` (same terms, created minutes earlier) also exists; its
 deletion was attempted on 2026-12-28 but the approval expired before
 it ran — delete `xSwlzOEM` in the Dashboard and keep `322YqX2r`.
+Repository checkout refuses both coupon ids and keeps
+`allow_promotion_codes` off. That does not delete or restrict the
+Stripe coupons; those Dashboard steps remain owner-only.
 
 Masters: `data/book-pdfs/*.b64-*` chunked base64 (the push route
 cannot carry binaries), reassembled in memory by `lib/book-download.js`.
