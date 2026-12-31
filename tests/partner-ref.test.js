@@ -11,6 +11,8 @@ const session = require('../lib/checkout-session');
 const listings = require('../lib/paid-listings');
 const reconcile = require('../scripts/reconcile-partner-commissions');
 const stamp = require('../lib/partner-stamp');
+const email = require('../checkout-email');
+const sponsored = require('../tp-sponsored');
 
 const root = path.join(__dirname, '..');
 
@@ -80,12 +82,30 @@ assert.strictEqual(later.api.capture(), 'TPAB12CD34');
 assert.strictEqual(JSON.parse(later.store.getItem('tp_partner_ref')).exp, stored.exp);
 
 const checkoutPage = fs.readFileSync(path.join(root, 'checkout/index.html'), 'utf8');
-assert.ok(checkoutPage.indexOf("if (!/^ref_TP[A-Z0-9]{6,14}$/i.test(rawRef))") !== -1);
+assert.ok(checkoutPage.indexOf("if (!/^ref_TP[A-Z0-9]{6,14}$/i.test(rawRef) && !leadUuid.test(rawRef))") !== -1);
+
+function checkoutSlugFromSearch(search) {
+  const start = checkoutPage.indexOf("  var slug = q.get('slug')");
+  const end = checkoutPage.indexOf("  var eventId =", start);
+  assert.ok(start !== -1 && end !== -1);
+  const context = { q: new URLSearchParams(search), slug: '' };
+  vm.createContext(context);
+  vm.runInContext(checkoutPage.slice(start, end), context);
+  return context.slug;
+}
+
+assert.strictEqual(checkoutSlugFromSearch('slug=ormazabal'), 'ormazabal');
+assert.strictEqual(checkoutSlugFromSearch('client_reference_id=ormazabal'), 'ormazabal');
+assert.strictEqual(checkoutSlugFromSearch('client_reference_id=ormazabal~ref_TPAB12CD34'), 'ormazabal');
+assert.strictEqual(checkoutSlugFromSearch('client_reference_id=ref_TPAB12CD34'), '');
 
 const stripe = browser.api.attachToUrl('https://buy.stripe.com/8x27sE3pS4dfak8c1AfYY0p?client_reference_id=ormazabal', 'TPAB12CD34');
 assert.strictEqual(new URL(stripe).searchParams.get('client_reference_id'), 'ormazabal~ref_TPAB12CD34');
 
 const lead = '11111111-1111-4111-8111-111111111111';
+assert.strictEqual(checkoutSlugFromSearch('client_reference_id=' + lead), '');
+assert.strictEqual(checkoutSlugFromSearch('client_reference_id=' + lead + '~ref_TPAB12CD34'), '');
+assert.strictEqual(checkoutSlugFromSearch('client_reference_id=' + lead + ':ormazabal~ref_TPAB12CD34'), 'ormazabal');
 const fields = session.sessionFields({
   product: 'learning',
   email: 'buyer@example.com',
@@ -178,5 +198,54 @@ assert.ok(guide.indexOf('hidden') !== -1);
 
 const slots = JSON.parse(fs.readFileSync(path.join(root, 'data/sponsored-slots.json'), 'utf8'));
 assert.deepStrictEqual(slots.slots, []);
+
+assert.strictEqual(email.listingSlug(null, 'https://buy.stripe.com/test?client_reference_id=hitachi-energy'), 'hitachi-energy');
+assert.strictEqual(email.listingSlug(null, 'https://buy.stripe.com/test?client_reference_id=hitachi-energy~ref_TPAB12CD34'), 'hitachi-energy');
+assert.strictEqual(email.listingSlug(null, 'https://buy.stripe.com/test?client_reference_id=ref_TPAB12CD34'), '');
+assert.strictEqual(email.listingSlug(null, 'https://buy.stripe.com/test?client_reference_id=' + encodeURIComponent(lead + ':hitachi-energy~ref_TPAB12CD34')), 'hitachi-energy');
+assert.strictEqual(email.listingSlug(null, 'https://buy.stripe.com/test?client_reference_id=' + lead + '~ref_TPAB12CD34'), '');
+
+const paidOld = {
+  created: Math.floor(Date.now() / 1000) - 20 * 86400,
+  amount_total: 19900,
+  payment_status: 'paid',
+  client_reference_id: 'ref_TPAB12CD34',
+  metadata: { product: 'learning', partner_ref: 'TPAB12CD34' }
+};
+const refundedFlag = reconcile.reconcile([Object.assign({ id: 'cs_refund_flag' }, paidOld, { refunded: true })]);
+assert.strictEqual(refundedFlag[0].status, 'refunded');
+assert.strictEqual(refundedFlag[0].commission_usd, '0.00');
+const refundedAmount = reconcile.reconcile([Object.assign({ id: 'cs_refund_amount' }, paidOld, { amount_refunded: 19900 })]);
+assert.strictEqual(refundedAmount[0].status, 'refunded');
+assert.strictEqual(refundedAmount[0].commission_usd, '0.00');
+const refundedCharge = reconcile.reconcile([Object.assign({ id: 'cs_refund_charge' }, paidOld, {
+  charge: { refunded: true, amount_refunded: 19900, refunds: { data: [{ id: 're_1' }] } }
+})]);
+assert.strictEqual(refundedCharge[0].status, 'refunded');
+const disputedIntent = reconcile.reconcile([Object.assign({ id: 'cs_dispute_intent' }, paidOld, {
+  payment_intent: { latest_charge: { disputed: true, dispute: 'dp_123' } }
+})]);
+assert.strictEqual(disputedIntent[0].status, 'disputed');
+assert.strictEqual(disputedIntent[0].commission_usd, '0.00');
+const csvRefund = reconcile.reconcile([Object.assign({ id: 'cs_csv_refund' }, paidOld, {
+  charge_amount_refunded: '5000',
+  payment_intent_dispute: ''
+})]);
+assert.strictEqual(csvRefund[0].status, 'refunded');
+const jsonCharge = reconcile.reconcile([Object.assign({ id: 'cs_json_charge' }, paidOld, {
+  charge: JSON.stringify({ amount_refunded: 100, refunds: { data: [{ id: 're_json' }] } })
+})]);
+assert.strictEqual(jsonCharge[0].status, 'refunded');
+const jsonIntent = reconcile.reconcile([Object.assign({ id: 'cs_json_intent' }, paidOld, {
+  payment_intent: JSON.stringify({ latest_charge: { disputed: true, dispute: 'dp_json' } })
+})]);
+assert.strictEqual(jsonIntent[0].status, 'disputed');
+assert.strictEqual(jsonIntent[0].commission_usd, '0.00');
+
+assert.strictEqual(sponsored.sameSlotPath('/guides/dissolved-gas-analysis/', '/guides/dissolved-gas-analysis'), true);
+assert.strictEqual(sponsored.sameSlotPath('/guides/dissolved-gas-analysis.html', '/guides/dissolved-gas-analysis'), true);
+assert.strictEqual(sponsored.sameSlotPath('/calculator.html', '/calculator'), true);
+assert.strictEqual(sponsored.sameSlotPath('/guides/dissolved-gas-analysis-extra', '/guides/dissolved-gas-analysis'), false);
+assert.strictEqual(sponsored.sameSlotPath('/intel/daily-brief', '/intel'), false);
 
 console.log('partner-ref tests OK');

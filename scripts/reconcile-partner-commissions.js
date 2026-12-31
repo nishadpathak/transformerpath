@@ -105,7 +105,100 @@ function productOf(row) {
   return String(meta.product || row.product || row.metadata_product || '').trim();
 }
 
+function truthyFlag(value) {
+  if (value === true || value === 1) return true;
+  const raw = String(value == null ? '' : value).trim().toLowerCase();
+  return raw === 'true' || raw === '1' || raw === 'yes';
+}
+
+function numericAmount(value) {
+  if (value == null || value === '') return 0;
+  const n = Number(value);
+  return isFinite(n) ? n : 0;
+}
+
+function hasRefundList(value) {
+  if (value == null || value === '') return false;
+  if (Array.isArray(value)) return value.length > 0;
+  if (typeof value === 'object') {
+    if (Array.isArray(value.data)) return value.data.length > 0;
+    if (value.total_count != null) return Number(value.total_count) > 0;
+    return Object.keys(value).length > 0;
+  }
+  const raw = String(value).trim().toLowerCase();
+  return raw !== '' && raw !== '0' && raw !== '[]' && raw !== '{}' && raw !== 'null' && raw !== 'false';
+}
+
+function hasDisputeValue(value) {
+  if (value == null || value === '' || value === false) return false;
+  if (typeof value === 'object') return true;
+  const raw = String(value).trim().toLowerCase();
+  return raw !== '' && raw !== 'false' && raw !== '0' && raw !== 'null' && raw !== 'none';
+}
+
+function asObject(value) {
+  if (!value) return null;
+  if (typeof value === 'object') return value;
+  const raw = String(value).trim();
+  if (!raw || (raw.charAt(0) !== '{' && raw.charAt(0) !== '[')) return null;
+  try { return JSON.parse(raw); }
+  catch (e) { return null; }
+}
+
+function nestedObjects(row) {
+  const out = [];
+  function push(value) {
+    const obj = asObject(value);
+    if (!obj) return;
+    out.push(obj);
+    if (Array.isArray(obj)) obj.forEach(push);
+    else if (Array.isArray(obj.data)) obj.data.forEach(push);
+  }
+  push(row);
+  push(row && row.charge);
+  push(row && row.charges);
+  push(row && row.latest_charge);
+  push(row && row.payment_intent);
+  const intent = asObject(row && row.payment_intent);
+  if (intent) {
+    push(intent.latest_charge);
+    push(intent.charges);
+    push(intent.charge);
+  }
+  return out;
+}
+
+function refundOrDisputeStatus(row) {
+  const objects = nestedObjects(row || {});
+  const keys = Object.keys(row || {});
+  let refunded = false;
+  let disputed = false;
+  objects.forEach(function (obj) {
+    if (truthyFlag(obj.refunded) || String(obj.status || '').toLowerCase() === 'refunded') refunded = true;
+    if (numericAmount(obj.amount_refunded) > 0) refunded = true;
+    if (hasRefundList(obj.refunds) || hasRefundList(obj.refund)) refunded = true;
+    if (truthyFlag(obj.disputed) || String(obj.status || '').toLowerCase() === 'disputed') disputed = true;
+    if (hasDisputeValue(obj.dispute) || hasDisputeValue(obj.disputes)) disputed = true;
+  });
+  keys.forEach(function (key) {
+    const lower = key.toLowerCase();
+    const value = row[key];
+    if (/(^|_)refunded$/.test(lower) && truthyFlag(value)) refunded = true;
+    if (/(^|_)amount_refunded$/.test(lower) && numericAmount(value) > 0) refunded = true;
+    if (/(^|_)refunds?$/.test(lower) && hasRefundList(value)) refunded = true;
+    if (/(^|_)disputed$/.test(lower) && truthyFlag(value)) disputed = true;
+    if (/(^|_)disputes?$/.test(lower) && hasDisputeValue(value)) disputed = true;
+    if (lower === 'status' && String(value || '').toLowerCase() === 'refunded') refunded = true;
+    if (lower === 'status' && String(value || '').toLowerCase() === 'disputed') disputed = true;
+  });
+  if (disputed) return 'disputed';
+  if (refunded) return 'refunded';
+  return '';
+}
+
 function statusOf(row, now) {
+  const blocked = refundOrDisputeStatus(row);
+  if (blocked) return blocked;
   const paid = String(row.payment_status || row.status || '').toLowerCase();
   if (!paid || (paid !== 'paid' && paid !== 'complete' && paid !== 'succeeded')) return 'unpaid';
   const when = paidAt(row);
@@ -134,9 +227,9 @@ function reconcile(rows, now) {
       partner_ref: code,
       product: product,
       amount_usd: amount.toFixed(2),
-      commission_usd: code && spec && status !== 'unlisted' ? (amount * spec.rate).toFixed(2) : '0.00',
+      commission_usd: code && spec && status !== 'unlisted' && status !== 'refunded' && status !== 'disputed' ? (amount * spec.rate).toFixed(2) : '0.00',
       status: status,
-      notes: !spec ? 'Product is not in the published commission table' : spec.kind === 'retainer' ? '10% of this paid month' : '20% of this paid amount',
+      notes: status === 'refunded' ? 'Refunded sessions are not payable' : status === 'disputed' ? 'Disputed sessions are not payable' : !spec ? 'Product is not in the published commission table' : spec.kind === 'retainer' ? '10% of this paid month' : '20% of this paid amount',
       customer_key: customerKey(row),
       kind: spec ? spec.kind : ''
     };
