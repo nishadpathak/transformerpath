@@ -222,9 +222,13 @@
   }
   var slug = q.get('slug') || q.get('company_slug') || '';
   if (!slug && q.get('client_reference_id')) {
-    /* A lead reference may be '<lead-id>:<slug>'; a bare lead id is not a slug. */
-    var refParts = String(q.get('client_reference_id')).replace(/~ref_TP[A-Z0-9]{6,14}$/i, '').split(':');
-    slug = refParts.length > 1 ? refParts.slice(1).join(':') : refParts[0];
+    /* A lead reference may be '<lead-id>:<slug>'; a bare lead id is not a slug.
+     * A partner-only reference is not a listing slug. */
+    var rawRef = String(q.get('client_reference_id')).replace(/~ref_TP[A-Z0-9]{6,14}$/i, '');
+    if (!/^ref_TP[A-Z0-9]{6,14}$/i.test(rawRef)) {
+      var refParts = rawRef.split(':');
+      slug = refParts.length > 1 ? refParts.slice(1).join(':') : refParts[0];
+    }
   }
   var eventId = q.get('event') || q.get('event_id') || '';
   var component = q.get('component') || '';

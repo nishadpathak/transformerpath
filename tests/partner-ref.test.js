@@ -72,6 +72,16 @@ const checkout = browser.api.attachToUrl('https://transformerpath.com/checkout/?
 assert.strictEqual(new URL(checkout).searchParams.get('partner_ref'), 'TPAB12CD34');
 assert.strictEqual(new URL(checkout).searchParams.get('client_reference_id'), 'ref_TPAB12CD34');
 
+const stored = JSON.parse(browser.store.getItem('tp_partner_ref'));
+const later = loadBrowserScript('');
+later.store.setItem('tp_partner_ref', JSON.stringify(stored));
+later.document.cookie = 'tp_partner_ref=TPAB12CD34';
+assert.strictEqual(later.api.capture(), 'TPAB12CD34');
+assert.strictEqual(JSON.parse(later.store.getItem('tp_partner_ref')).exp, stored.exp);
+
+const checkoutPage = fs.readFileSync(path.join(root, 'checkout/index.html'), 'utf8');
+assert.ok(checkoutPage.indexOf("if (!/^ref_TP[A-Z0-9]{6,14}$/i.test(rawRef))") !== -1);
+
 const stripe = browser.api.attachToUrl('https://buy.stripe.com/8x27sE3pS4dfak8c1AfYY0p?client_reference_id=ormazabal', 'TPAB12CD34');
 assert.strictEqual(new URL(stripe).searchParams.get('client_reference_id'), 'ormazabal~ref_TPAB12CD34');
 

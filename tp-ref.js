@@ -85,9 +85,7 @@
   function capture() {
     var incoming = fromQuery();
     if (incoming) return remember(incoming);
-    var stored = current();
-    if (stored) remember(stored);
-    return stored;
+    return current();
   }
 
   function attachToUrl(url, code) {
