@@ -196,6 +196,7 @@ ${HEAD}
     </div>
   </div>
 
+  ${require('./lib/factory-planner').render()}
   <section class="factory-blueprint" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:28px">
     <div style="font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);font-weight:700">Factory Engineering Blueprint</div>
     <h2 style="font-size:1.35rem;color:var(--ink);margin:4px 0 10px">400 kV / EHV Power Transformer Plant: Process &amp; Machinery Roadmap</h2>
