@@ -36,7 +36,9 @@
   .auth-card input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: .95rem; font-family: inherit; }
   .auth-card .btn { width: 100%; margin-top: 18px; }
   .auth-note { font-size: .8rem; color: var(--muted); margin-top: 14px; line-height: 1.5; }
-  #tpMsg { min-height: 20px; margin-top: 14px; font-size: .9rem; }
+  #tpMsg { min-height: 20px; margin-top: 14px; font-size: .95rem; font-weight: 700; }
+  #tpMsg:not(:empty) { border: 1px solid currentColor; border-radius: 8px; padding: 10px 12px; }
+  #tpRoleChoice.needs-role { border: 2px solid var(--amber, #f5a623); }
   .ws-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
   .ws-head h2 { font-size: 1.3rem; color: var(--ink); margin: 0; }
   .ws-sec { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
@@ -315,7 +317,8 @@ document.addEventListener('DOMContentLoaded', function () {
   function show(el, on) { if (el) el.hidden = !on; }
   function setMsg(t, ok) {
     msg.textContent = t || '';
-    msg.style.color = ok ? '#16a34a' : '#b91c1c';
+    var dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    msg.style.color = ok ? (dark ? '#4ade80' : '#15803d') : (dark ? '#fca5a5' : '#b91c1c');
   }
   var roleChoice = document.getElementById('tpRoleChoice');
   var roleNote = document.getElementById('tpRoleNote');
@@ -341,6 +344,15 @@ document.addEventListener('DOMContentLoaded', function () {
     var picked = document.querySelector('input[name="signup_role"]:checked');
     return picked ? picked.value : '';
   }
+  function askForRole() {
+    setMsg('Choose Student, Engineer, or Company above, then press the button again.', false);
+    roleChoice.classList.add('needs-role');
+    roleChoice.scrollIntoView({ block: 'center' });
+  }
+  roleChoice.addEventListener('change', function () {
+    roleChoice.classList.remove('needs-role');
+    setMsg('', true);
+  });
   function signedInUser(user) {
     return user && user.email ? user : null;
   }
@@ -369,7 +381,7 @@ document.addEventListener('DOMContentLoaded', function () {
     e.preventDefault();
     var email = magic.elements.email.value.trim();
     var role = chosenRole();
-    if (!role) { setMsg('Choose Student, Engineer, or Company.', false); return; }
+    if (!role) { askForRole(); return; }
     try { sessionStorage.setItem('tp_signup_role', role); } catch (err) {}
     setMsg('Sending a sign-in link…', true);
     TP.signInWithMagicLink(email, role).then(function () {
@@ -380,7 +392,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   google.addEventListener('click', function () {
     var role = chosenRole();
-    if (!role) { setMsg('Choose Student, Engineer, or Company.', false); return; }
+    if (!role) { askForRole(); return; }
     try { sessionStorage.setItem('tp_signup_role', role); } catch (err) {}
     setMsg('', true);
     TP.signInWithGoogle(role).catch(function (err) {
