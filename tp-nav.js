@@ -245,3 +245,59 @@
     }
   });
 })();
+
+/* One path across the TransformerPath sites, plus the Daily Brief founding list
+   on the homepage, Daily Intel and part pages. */
+(function () {
+  'use strict';
+  function run() {
+    var nav = document.getElementById('mainNav') || document.querySelector('.nav-links');
+    if (nav && !nav.querySelector('[data-tp-eco]')) {
+      var utils = nav.querySelector('.tpnav-utils');
+      [['https://sourcing.transformerpath.com/', 'Sourcing'], ['https://services.transformerpath.com/', 'Services']].forEach(function (l) {
+        var a = document.createElement('a');
+        a.href = l[0]; a.textContent = l[1]; a.setAttribute('data-tp-eco', '1');
+        if (utils && utils.parentNode === nav) nav.insertBefore(a, utils); else nav.appendChild(a);
+      });
+    }
+
+    var footer = document.querySelector('footer');
+    if (!footer || document.getElementById('tp-path')) return;
+    var path = document.createElement('nav');
+    path.id = 'tp-path';
+    path.setAttribute('aria-label', 'From search to service');
+    path.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;padding:16px;font-weight:700;font-size:.92rem;border-top:1px solid var(--border,rgba(127,127,127,.3))';
+    path.innerHTML = '<a href="/directory.html">1. Find suppliers</a><span aria-hidden="true">&rarr;</span>' +
+      '<a href="https://sourcing.transformerpath.com/#request">2. Request a quote</a><span aria-hidden="true">&rarr;</span>' +
+      '<a href="https://services.transformerpath.com/">3. Get service help</a>';
+    footer.parentNode.insertBefore(path, footer);
+
+    var p = location.pathname;
+    if (!/^\/(index(\.html)?|intel(\.html)?|find-a-part(\.html)?|parts(\/.*)?)?$/.test(p)) return;
+    var box = document.createElement('section');
+    box.id = 'tp-brief';
+    box.style.cssText = 'max-width:640px;margin:28px auto;padding:20px;border:1px solid var(--border,rgba(127,127,127,.3));border-radius:12px;box-sizing:border-box;width:calc(100% - 32px)';
+    var field = 'display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:11px 12px;font:inherit;font-size:16px;border-radius:8px;border:1px solid #8a94a6';
+    box.innerHTML = '<h2 style="margin:0 0 6px;font-size:1.2rem">Join the Daily Brief founding list</h2>' +
+      '<p style="margin:0 0 12px;font-size:.9rem">A daily email of transformer tenders, grid updates and market intelligence. It has not launched yet, so no emails arrive until it does.</p>' +
+      '<form name="subscribe"><input type="hidden" name="form-name" value="subscribe"><p hidden><input name="bot-field"></p>' +
+      '<input type="email" name="email" required placeholder="Work email" aria-label="Work email" style="' + field + '">' +
+      '<input type="text" name="company" placeholder="Company (optional)" aria-label="Company (optional)" style="' + field + '">' +
+      '<select name="interest" aria-label="Interest area (optional)" style="' + field + '"><option value="">Interest area (optional)</option><option value="Manufacturing">Manufacturing &amp; OEMs</option><option value="Utilities">Utilities &amp; Grid</option><option value="EPC">EPC &amp; Engineering</option><option value="Supply">Supply Chain &amp; Materials</option><option value="Market">Market Intelligence</option><option value="Other">Other</option></select>' +
+      '<button type="submit" class="btn btn-amber" style="width:100%">Join the founding list</button>' +
+      '<p data-msg role="status" style="margin:10px 0 0;font-size:.85rem">Ask to be removed at any time: hello@transformerpath.com</p></form>';
+    path.parentNode.insertBefore(box, path);
+    var form = box.querySelector('form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button'), msg = form.querySelector('[data-msg]');
+      btn.disabled = true;
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+        .then(function (r) { if (!r.ok) throw new Error('failed'); msg.textContent = 'You are on the founding list. No confirmation email is sent yet.'; })
+        .catch(function () { btn.disabled = false; msg.textContent = 'That did not send. Try again, or email hello@transformerpath.com.'; });
+    });
+  }
+  if (typeof document === 'undefined') return;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
