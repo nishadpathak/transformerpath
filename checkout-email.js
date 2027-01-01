@@ -107,8 +107,15 @@
     if (slug) return String(slug).trim();
     var match = String(url || '').match(/[?&]client_reference_id=([^&#]+)/);
     if (!match) return '';
-    try { return decodeURIComponent(match[1]); }
-    catch (e) { return match[1]; }
+    var raw = match[1];
+    try { raw = decodeURIComponent(raw); }
+    catch (e) {}
+    raw = String(raw || '').replace(/~ref_TP[A-Z0-9]{6,14}$/i, '');
+    if (!raw || /^ref_TP[A-Z0-9]{6,14}$/i.test(raw)) return '';
+    var parts = raw.split(':');
+    if (parts.length > 1) raw = parts.slice(1).join(':');
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(raw)) return '';
+    return raw;
   }
 
   function productName(el) {

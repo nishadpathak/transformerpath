@@ -23,6 +23,7 @@ const { isConfigured, client } = require('./lib/supabase-server');
 const gate = require('../lib/checkout-gate');
 const emailGate = require('../checkout-email');
 const checkoutSession = require('../lib/checkout-session');
+const { cleanPartnerRef } = require('../lib/partner-ref');
 
 const STRIPE_API = 'https://api.stripe.com/v1/checkout/sessions';
 
@@ -333,6 +334,7 @@ exports.handler = async function (event) {
   const token = String(body.tp_placement || query.tp_placement || '');
   const placement = /^(directory_promotion|directory_claim|directory_nav|country_directory|company_profile|specialist_directory)$/.test(token) ? token : '';
   const from = String(body.from || query.from || '').trim();
+  const partnerRef = cleanPartnerRef(body.partner_ref || query.partner_ref);
   if (!emailGate.validEmail(email)) return json(400, { error: 'email required' });
 
   /* A lead id is the Stripe client_reference_id. Products with no directory
@@ -367,7 +369,8 @@ exports.handler = async function (event) {
       from: from,
       placement: placement,
       leadId: leadId,
-      company: company
+      company: company,
+      partnerRef: partnerRef
     });
   } catch (err) {
     const step = safeToken(err && (err.missing ? 'config' : (err.step || (err.message === 'price' ? 'price' : ''))));
@@ -392,7 +395,8 @@ exports.handler = async function (event) {
         event: eventId,
         component: component,
         leadId: leadId,
-        company: company
+        company: company,
+        partnerRef: partnerRef
       });
       if (fallbackUrl.indexOf('https://buy.stripe.com/') === 0) {
         const reason = status === '403' ? 'stripe_403' : (stripeCode === 'more_permissions_required' ? 'more_permissions_required' : (status ? 'stripe_' + status : 'stripe_error'));

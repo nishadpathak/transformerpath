@@ -245,7 +245,7 @@ function renderIntelligence() {
     // logistics firms and subsidiary aliases can match an Intel title without
     // having a profile, and a chip must not point at a missing URL.
     if (slug && fs.existsSync('manufacturers/' + slug + '/index.html')) {
-      return '<span class="chip"><a href="manufacturers/' + esc(slug) + '/">' + label + '</a></span>';
+      return '<span class="chip"><a href="/manufacturers/' + esc(slug) + '/">' + label + '</a></span>';
     }
     return '<span class="chip">' + label + '</span>';
   });
