@@ -100,6 +100,7 @@ exports.handler = async (event) => {
       // not a query param) so gated content delivery can be verified server-side.
       const ent = require('./lib/entitlement');
       const entitlement_token = ent.issue(tier, 365 * 24 * 3600);
+      await require('./lib/delivery-mark').markDelivered(session);
       return { statusCode: 200, body: JSON.stringify({ valid: true, paid: true, tier, entitlement_token }) };
     }
     return { statusCode: 200, body: JSON.stringify({ valid: false, paid: false, payment_status: session.payment_status }) };
