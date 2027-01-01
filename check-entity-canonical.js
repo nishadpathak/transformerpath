@@ -23,6 +23,8 @@ function fail(msg) {
 }
 
 const slugs = JSON.parse(fs.readFileSync('data/company-slugs.json', 'utf8'));
+const retiredSlugs = new Set((JSON.parse(fs.readFileSync('data/manufacturer-retirements.json', 'utf8')).retired || [])
+  .map(function (r) { return require('./lib/company-aliases').slugify(r.name); }));
 const bySlug = {};
 slugs.forEach(function (r) {
   if (!r || !r.slug) return;
@@ -189,6 +191,8 @@ function walkHref(dir, inDist) {
           fail(path.relative('.', p) + ' links to alias stub /manufacturers/' + slug + '/');
           continue;
         }
+        // Retired rows: source pages are rewritten later in the build; --dist stays strict.
+        if (!slugSet[slug] && retiredSlugs.has(slug) && process.argv.indexOf('--dist') < 0) continue;
         if (!slugSet[slug] && !isCategoryHub(slug)) {
           fail(path.relative('.', p) + ' links to /manufacturers/' + slug + '/ which is not in company-slugs.json');
         }
