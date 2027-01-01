@@ -280,7 +280,7 @@ const ringGrp=new THREE.Group();
 const ring=new THREE.Mesh(new THREE.TorusGeometry(11.5,2.2,12,44),M.press);ring.rotation.x=Math.PI/2;ring.position.y=Y0+5+ (LIMB_H-10)+3;
 const ringCore=new THREE.Mesh(new THREE.TorusGeometry(11.5,1.0,10,44),M.steel);ringCore.rotation.x=Math.PI/2;ringCore.position.y=ring.position.y;
 ringGrp.add(ring,ringCore);root.add(ringGrp);
-reg(ringGrp,'ring','Static (stress) ring','A floating metal ring at line potential, insulation-wrapped, sitting just above the first disc. It supplies the ground-capacitance current that would otherwise flow through the winding, <b>relieving the line-end turns</b> — the single most important impulse-grading part.');
+reg(ringGrp,'ring','Static (stress) ring','An insulated metal ring, open so it is not a shorted turn, connected to the line end and sitting just above the first disc. It supplies the ground-capacitance current that would otherwise flow through the winding, <b>relieving the line-end turns</b> — the single most important impulse-grading part.');
 
 /* ===== modes ===== */
 const DESC={
