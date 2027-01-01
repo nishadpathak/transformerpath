@@ -224,7 +224,7 @@ def render(checked, rows):
 
     employers = len({r['employer'] for r in rows})
     countries = len({r['country'] for r in rows})
-    page = open('scripts/jobs-board.template.html', encoding='utf-8').read()
+    page = open('scripts/jobs-board.tpl', encoding='utf-8').read()
     for key, val in {'HEADER': part('header'), 'FOOTER': part('footer'), 'ROWS': '\n'.join(items), 'COUNT': str(len(rows)),
                      'EMPLOYERS': str(employers), 'COUNTRIES': str(countries), 'CHECKED': when(checked), 'CHECKED_ISO': checked,
                      'OPT_C': options('country'), 'OPT_F': options('function'), 'OPT_E': options('employer')}.items():
