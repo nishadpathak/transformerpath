@@ -16,6 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const desk = require('../lib/sourcing-desk');
+const route = require('../functions/lib/sourcing-route');
 
 const root = path.join(__dirname, '..');
 const inputPath = process.argv[2];
@@ -75,7 +76,8 @@ rows.forEach(function (row, index) {
   };
   const check = desk.validateBuyer(rfq);
   const matched = desk.matchRfq({ items: check.items }, accessories.suppliers || [], paid);
-  queue.push({
+  const routed = route.queueRoute(rfq.country);
+  const queued = {
     id: rfq.id,
     created_at: rfq.created_at,
     status: check.ok ? 'pending_review' : 'incomplete',
@@ -87,19 +89,25 @@ rows.forEach(function (row, index) {
     attachment_name: rfq.attachment_name,
     items: check.items,
     matches: matched.items
-  });
-  teasers.push(Object.assign({ id: rfq.id, status: 'pending_review' }, desk.maskForUnverified(rfq)));
-  matched.items.forEach(function (item) {
-    item.verified.forEach(function (supplier) {
-      verifiedPackets.push({
-        rfq_id: rfq.id,
-        supplier_name: supplier.name,
-        supplier_href: supplier.href,
-        hold_for_manual_send: true,
-        rfq: desk.fullForVerified(rfq)
+  };
+  if (routed.tag) queued.routing_tag = routed.tag;
+  queue.push(queued);
+  if (routed.public_teaser) {
+    teasers.push(Object.assign({ id: rfq.id, status: 'pending_review' }, desk.maskForUnverified(rfq)));
+  }
+  if (routed.verified_distribution) {
+    matched.items.forEach(function (item) {
+      item.verified.forEach(function (supplier) {
+        verifiedPackets.push({
+          rfq_id: rfq.id,
+          supplier_name: supplier.name,
+          supplier_href: supplier.href,
+          hold_for_manual_send: true,
+          rfq: desk.fullForVerified(rfq)
+        });
       });
     });
-  });
+  }
 });
 
 const outDir = path.join(root, '_private', 'sourcing-queue');

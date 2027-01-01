@@ -78,6 +78,7 @@ fs.writeFileSync('sourcing/index.html', page({
     '<label>Notes (optional) <textarea name="notes" maxlength="2000" rows="4"></textarea></label>\n' +
     '<p><button class="btn btn-amber" id="sd-send" type="submit">Submit RFQ for review</button></p>\n' +
     '</form>\n' +
+    '<p class="sd-note">Your request is reviewed by TransformerPath and shared only with selected suppliers or service providers relevant to your delivery country.</p>\n' +
     '<p id="sd-status" class="sd-note" role="status"></p>\n' +
     '<div id="sd-matches"></div>\n' +
     '<p class="sd-note">Listed accessory suppliers can open <a href="/sourcing/suppliers/">sourcing RFQ teasers</a>. Full matched RFQs, when available, are held for Verified suppliers after review.</p>',
