@@ -11,7 +11,11 @@ assert.match(src, /separate, redacted request summaries, not the form you submit
 assert.match(src, /The RFQ consent below covers the listed form fields, not emailed files\./);
 assert.match(src, /For confidential or restricted documents, ask how to share them before attaching anything/);
 assert.match(src, /mailto:hello@transformerpath\.com\?subject='\+encodeURIComponent\(refNo\)/);
-assert.doesNotMatch(src, /<input[^>]+type="file"/i);
+assert.equal((src.match(/<input[^>]+type="file"/gi) || []).length, 1);
+assert.match(src, /name="spec_file"/);
+assert.match(src, /not posted to the board or sent to suppliers unless you agree separately/);
+assert.match(src, /enctype="multipart\/form-data"/);
+assert.match(src, /specFile\.size > 7\*1024\*1024/);
 assert.match(src, /if\(stage!=='offered' && stage!=='reply in' && stage!=='closed'\)/);
 assert.doesNotMatch(src, /qualifiedMatchTrack\('offered'\)|Matched automatically\./);
 assert.match(src, /TP_EVENT\('rfq_submitted', \{\}\)/);
