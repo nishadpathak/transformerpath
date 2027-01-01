@@ -224,13 +224,24 @@
     /* ── Account label reflects sign-in state when accounts are on ─────── */
     var acct = document.querySelector('[data-tp-account]');
     if (acct) {
-      try {
-        var cfg = window.TP_SUPABASE;
-        /* The link ships hidden. Show it only when sign-in is configured, so
-           visitors never land on a page that says accounts are not open. */
-        if (cfg && cfg.url && cfg.anon) acct.removeAttribute('hidden');
-        else acct.style.display = 'none';
-      } catch (e) { /* never let this break the header */ }
+      var showAccount = function () {
+        try {
+          var cfg = window.TP_SUPABASE;
+          /* The link ships hidden. Show it only when sign-in is configured, so
+             visitors never land on a page that says accounts are not open. */
+          if (cfg && cfg.url && cfg.anon) acct.removeAttribute('hidden');
+          else acct.style.display = 'none';
+        } catch (e) { /* never let this break the header */ }
+      };
+      /* Most pages do not load the account settings themselves, so fetch them
+         here; without this the header has no way to reach sign-in. */
+      if (window.TP_SUPABASE) showAccount();
+      else {
+        var cfgScript = document.createElement('script');
+        cfgScript.src = '/supabase-config.js';
+        cfgScript.onload = showAccount;
+        document.body.appendChild(cfgScript);
+      }
     }
   });
 })();
