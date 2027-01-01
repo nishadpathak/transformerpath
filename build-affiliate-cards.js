@@ -31,6 +31,14 @@ const PARTNERS = {
     text: 'Volza is an external provider of export-import shipment data.',
     button: 'Search shipment data on Volza',
     verb: 'subscribe'
+  },
+  ctc: {
+    name: 'Commissioning Training Center',
+    url: 'https://www.commissioningtrainingcenter.com/a/8955/uYz5ZyVt',
+    title: 'Online commissioning training',
+    text: 'Commissioning Training Center is an external provider of online courses on plant commissioning. It is general plant commissioning training, not a transformer test certification.',
+    button: 'See the commissioning course',
+    verb: 'buy'
   }
 };
 
@@ -42,7 +50,8 @@ const PAGES = [
   ['knowledge/transformer-maintenance-checklist.html', 'pdh_pro', 'knowledge', 'knowledge_maintenance_checklist_pdh_pro'],
   ['knowledge/oltc-maintenance.html', 'pdh_pro', 'knowledge', 'knowledge_oltc_maintenance_pdh_pro'],
   ['knowledge/transformer-cooling-maintenance.html', 'pdh_pro', 'knowledge', 'knowledge_cooling_maintenance_pdh_pro'],
-  ['markets.html', 'volza', 'markets', 'markets_index_volza']
+  ['markets.html', 'volza', 'markets', 'markets_index_volza'],
+  ['guides/site-tests-before-energization/index.html', 'ctc', 'guides', 'guides_site_tests_ctc']
 ];
 
 function card(key, placement, subId) {

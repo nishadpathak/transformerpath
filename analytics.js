@@ -286,7 +286,7 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
       // Keep the existing report breakdown for this event only.
       // Live KKday buttons use the activities slug; kkday is accepted too.
       if (name === 'affiliate_click' && props) {
-        if (/^(?:(?:event|trip)_[a-z][a-z0-9_]{1,80}_(?:hotel|flight|insurance|esim|transfer|car|kkday|activities)|(?:learn|academy|jobs)_pdh_pro|for_manufacturers_postiz|for_manufacturers_pandadoc|for_manufacturers_volza|buyers_guide_qima|(?:guides|knowledge|markets)_[a-z0-9_]{1,80}_(?:qima|pdh_pro|volza))$/.test(props.sub_id || '') &&
+        if (/^(?:(?:event|trip)_[a-z][a-z0-9_]{1,80}_(?:hotel|flight|insurance|esim|transfer|car|kkday|activities)|(?:learn|academy|jobs)_pdh_pro|for_manufacturers_postiz|for_manufacturers_pandadoc|for_manufacturers_volza|buyers_guide_qima|(?:guides|knowledge|markets)_[a-z0-9_]{1,80}_(?:qima|pdh_pro|volza|ctc))$/.test(props.sub_id || '') &&
             !/\d{5}/.test(props.sub_id)) p.sub_id = props.sub_id;
         if (/^(?:hotel|flight|insurance|esim|learn|academy|jobs|for_manufacturers|buyers_guide|transfer|car|kkday|activities|guides|knowledge|markets)$/.test(props.placement || '')) p.placement = props.placement;
       }
