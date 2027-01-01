@@ -363,6 +363,7 @@ function partPage(part, list) {
     '<p class="ph-note">A listing is not a product approval, and no price or stock is checked here.</p>\n' +
     '<div class="ph-cta"><a class="btn btn-amber" href="' + rfqHref(part, { suppliers: top }) + '" data-track="rfq_part_hub" data-track-category="' + esc(part.slug) + '">Request quotes for ' + esc(lowerPart(part.plural)) + '</a>' +
     '<a class="btn btn-outline btn-sm" href="' + knowledgeHref + '">How it works</a>' +
+    '<a class="btn btn-outline btn-sm" href="/sourcing/">Sourcing Desk</a>' +
     '<a class="btn btn-outline btn-sm" href="/list-company.html" data-track="supplier_join">Supply this part? List free</a></div></section>\n' +
     '<h2>How a quote request works</h2>\n<ol class="ph-steps">' +
     '<li>Tell us the part, rating, quantity and delivery place. The form starts with ' + esc(lowerPart(part.plural)) + ' filled in.</li>' +
@@ -443,7 +444,7 @@ function indexPage(built) {
     '<h1>Transformer parts and accessories suppliers</h1>\n' +
     '<p class="ph-lead">Pick a part to see who supplies it, what to put in your request, and a free quote request that goes to TransformerPath for review.</p>\n' +
     '<ul class="ph-stats"><li><b>' + built.length + '</b><span>part types</span></li><li><b>' + total + '</b><span>supplier listings</span></li><li><b>Free</b><span>quote request</span></li></ul>\n' +
-    '<div class="ph-cta"><a class="btn btn-amber" href="/rfq.html" data-track="rfq_parts_index">Request a quote</a><a class="btn btn-outline btn-sm" href="/find-a-part.html">Find a part by specification</a></div></section>\n' +
+    '<div class="ph-cta"><a class="btn btn-amber" href="/rfq.html" data-track="rfq_parts_index">Request a quote</a><a class="btn btn-outline btn-sm" href="/find-a-part.html">Find a part by specification</a><a class="btn btn-outline btn-sm" href="/sourcing/">Sourcing Desk</a></div></section>\n' +
     '<div class="ph-grid">' + cards + '</div>\n' +
     '<h2>Larger components and materials</h2>\n<p>' +
     ['bushings', 'oltc', 'radiators', 'protection-monitoring'].map(function (s) {

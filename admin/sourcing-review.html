@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sourcing RFQ review | TransformerPath</title>
+<meta name="description" content="Review queue for mixed transformer accessory RFQs. Requests stay stored for review and are not emailed to suppliers from this admin review page.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://transformerpath.com/admin/sourcing-review.html">
+<link rel="stylesheet" href="/style.css?v=16">
+</head>
+<body>
+<main id="main" class="sd-wrap" style="max-width:860px;margin:0 auto;padding:40px 20px">
+<h1>Sourcing RFQ review</h1>
+<p>Intake is the Netlify form <code>sourcing-rfq</code>. Submissions stay in Netlify Forms until they are reviewed. This page does not email suppliers.</p>
+<ol>
+<li>Open Netlify Forms and export <code>sourcing-rfq</code> as JSON.</li>
+<li>Run <code>node scripts/export-sourcing-queue.js path/to/export.json</code>.</li>
+<li>The script writes a private queue, masked teasers, and Verified packets under <code>_private/sourcing-queue/</code>.</li>
+<li>Sending a full RFQ to a Verified supplier is a later manual step after review.</li>
+</ol>
+<p>Unverified listed suppliers see only part type, quantity band and region. Buyer email and company stay off public pages.</p>
+<p><a href="/admin.html">Admin</a> · <a href="/sourcing/">Sourcing Desk</a></p>
+</main>
+</body>
+</html>

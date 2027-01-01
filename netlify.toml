@@ -78,6 +78,9 @@
 [functions."verified-dashboard"]
   included_files = ["data/rfq-public.json", "data/supplier-inbox.json"]
 
+[functions."sourcing-match"]
+  included_files = ["data/accessories.json", "data/paid-listings.json"]
+
 # ── Keep internal docs off the public site ──────────────────────────────
 # publish = "." deploys the whole folder, so the internal strategy/setup
 # markdown and the stale archive/ copies would otherwise be fetchable
@@ -107,6 +110,24 @@
 [[redirects]]
   from = "/pricing/"
   to = "/pricing.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sourcing"
+  to = "/sourcing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sourcing-desk"
+  to = "/sourcing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sourcing-desk/"
+  to = "/sourcing/"
   status = 301
   force = true
 
