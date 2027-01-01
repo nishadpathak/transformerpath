@@ -110,6 +110,9 @@ exports.handler = async function (event) {
   if ((product === 'featured_event' || product === 'featured_exhibitor') && !paid.knownEventId(eventId)) {
     return json(400, { error: 'unknown event' });
   }
+  if (product === 'featured_event' && paid.eventEnded(eventId)) {
+    return json(400, { error: 'event ended' });
+  }
 
   const missing = missingConfig(product);
   if (missing.length) return json(503, { configured: false, missing: missing });
