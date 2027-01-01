@@ -1,6 +1,6 @@
 {
   "$schema": "https://transformerpath.com/commerce.schema.json",
-  "generated": "2026-12-26T14:55:42.242Z",
+  "generated": "2027-01-01T21:03:05.569Z",
   "currency": "USD",
   "neutral_principle": "Payment never influences research quality, technical capability, factory classification, project/award relationships, organic technical matching, Intel conclusions or source confidence. A free Listed manufacturer may be technically more relevant than a paying Supplier Pro.",
   "features": [
@@ -377,7 +377,7 @@
     },
     {
       "id": "featured_exhibitor_card",
-      "label": "Featured exhibitor card",
+      "label": "Featured exhibitor card with logo and booth number",
       "delivery": "coming_soon",
       "products": [
         "featured_exhibitor"
@@ -796,15 +796,14 @@
           "name": "Featured Exhibitor",
           "price": 399,
           "cadence": "per event",
-          "cta": "Ask about Featured Exhibitor",
-          "cta_url": "/sponsor.html#featured-exhibitor",
-          "checkout_available": false,
-          "outcome": "Planned promotional exhibitor placement. Checkout is not open.",
+          "cta": "Feature your company",
+          "cta_url": "/checkout/?product=featured_exhibitor",
+          "outcome": "Company name and website on one event page, labelled FEATURED EXHIBITOR, shown after review.",
           "neutrality": "FEATURED is promotional placement. It never implies an editorial recommendation.",
           "features": [
             {
               "id": "featured_exhibitor_card",
-              "label": "Featured exhibitor card",
+              "label": "Featured exhibitor card with logo and booth number",
               "delivery": "coming_soon"
             }
           ]
