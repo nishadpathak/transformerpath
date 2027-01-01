@@ -36,6 +36,8 @@ for (const id of equipment) {
   assert(!/elin|distributor|authori[sz]ed partner|\bagent\b/i.test(card));
 }
 assert(fs.existsSync('education/energy-support/index.html'));
+assert(page.includes('src="/tp-parts.js?v=2"'));
+assert(fs.readFileSync('rfq.html', 'utf8').includes('src="tp-parts.js?v=2"'));
 assert(parts.filterMatch('RD11 on-load tap changer · 11 kV', 'rd11 11kV'));
 assert(parts.filterMatch('Amorim Nitrile gasket material', 'nitrile gasket'));
 assert(!parts.filterMatch('Nitrile gasket', '150 A'));

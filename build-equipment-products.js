@@ -76,9 +76,10 @@ function page(product, profile) {
     '<link rel="stylesheet" href="/style.css?v=16">\n' +
     '<link rel="stylesheet" href="/tp-nav.css?v=16">\n' +
     '<link rel="stylesheet" href="/find-a-part.css?v=2">\n' +
+    '<script src="/tp-theme.js?v=15" defer></script>\n' +
     '</head>\n<body>\n' +
     '<a class="skip-link" href="#main">Skip to main content</a>\n' +
-    '<header class="site-header"><div class="part-nav"><a href="/">TransformerPath</a><nav aria-label="Primary"><a href="/find-a-part.html">Find a part</a><a href="/directory.html">Directory</a><a href="/rfq.html">RFQ</a></nav></div></header>\n' +
+    '<header class="site-header"><div class="part-nav"><a href="/">TransformerPath</a><nav aria-label="Primary" role="navigation"><a href="/find-a-part.html">Find a part</a><a href="/directory.html">Directory</a><a href="/rfq.html">RFQ</a></nav></div></header>\n' +
     '<main id="main" class="part-main">\n' +
     '<p class="part-kicker">' + esc(product.category_label) + ' · ' + esc(product.kind) + '</p>\n' +
     '<h1>' + esc(product.name) + '</h1>\n' +

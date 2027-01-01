@@ -14,6 +14,8 @@ for (const product of data.products) {
   assert.match(page, new RegExp('rel="canonical" href="https://transformerpath.com/find-a-part/' + product.slug + '/"'));
   assert(page.includes(product.source_url), product.slug);
   assert(page.includes('/education/energy-support/'), product.slug);
+  assert(page.includes('src="/tp-theme.js?v=15"'), product.slug);
+  assert(page.includes('role="navigation"'), product.slug);
   assert(page.includes(product.image), product.slug);
   assert(page.includes('alt="' + product.image_alt + '"'), product.slug);
   assert(!/elin|distributor|authori[sz]ed partner|\bagent\b|dubai|\buae\b/i.test(page), product.slug);
