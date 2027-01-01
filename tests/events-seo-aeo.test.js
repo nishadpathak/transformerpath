@@ -52,7 +52,7 @@ for (const term of [
   'Engineering Pro (' + price('engineering_pro') + ')', '/rfq.html',
   'not a blanket guarantee',
   'Featured Event (' + price('featured_event') + ') placement is shown only after review',
-  'Featured Exhibitor is planned at ' + price('featured_exhibitor') + ' and checkout is not open'
+  'Featured Exhibitor is ' + price('featured_exhibitor') + ' per event'
 ]) assert(stepBlock.includes(term), 'STEP block missing ' + term);
 assert(!stepBlock.includes('14-day refund policy'), 'no blanket refund phrasing');
 for (const href of [...stepBlock.matchAll(/href="([^"]+)"/g)].map((m) => m[1])) {
