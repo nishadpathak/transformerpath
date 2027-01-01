@@ -687,13 +687,13 @@
       <div class="card">
         <h2>19 · Acoustic Noise &amp; Sound Power Level <span class="tag">IEC 60076-10 / NEMA TR-1</span></h2>
         <div class="table-wrap"><table class="res" id="t_noise"></table></div>
-        <div class="note" style="margin-top:10px"><b>Method:</b> Core magnetostriction sound power $L_{WA} \approx 45 + 10\log_{10}(W_{\text{core}}) + 20\log_{10}(B_m/1.7) + \Delta L_{\text{fans}}$. Sound pressure $L_p$ is calculated over the measurement surface contour at 1 m/2 m distance per IEC 60076-10.</div>
+        <div class="note" style="margin-top:10px"><b>Method:</b> Core magnetostriction sound power L<sub>WA</sub> ≈ 45 + 10 log<sub>10</sub>(core mass, kg) + 20 log<sub>10</sub>(B<sub>m</sub>/1.7) + fan allowance. Sound pressure L<sub>p</sub> is calculated over the measurement surface contour at 1 m/2 m distance per IEC 60076-10.</div>
       </div>
 
       <div class="card">
         <h2>20 · Harmonic Loading, K-Factor &amp; Inverter Derating <span class="tag">IEEE C57.110 / IEC 61378-1</span></h2>
         <div class="table-wrap"><table class="res" id="t_harmonic"></table></div>
-        <div class="note" style="margin-top:10px"><b>Method:</b> Harmonic currents from solar inverters, wind converters and data center UPS rectifiers increase winding eddy-current losses ($P_{\text{EC}} \propto h^2$). Harmonic Loss Factor $F_{\text{HL}}$ evaluates maximum permissible continuous loading to prevent premature insulation thermal degradation.</div>
+        <div class="note" style="margin-top:10px"><b>Method:</b> Harmonic currents from solar inverters, wind converters and data center UPS rectifiers increase winding eddy-current losses (P<sub>EC</sub> ∝ h²). Harmonic Loss Factor F<sub>HL</sub> evaluates maximum permissible continuous loading to prevent premature insulation thermal degradation.</div>
       </div>
 
       <footer>
@@ -2607,11 +2607,11 @@ function calcExtendedModules(r) {
   const margin = nemaLimit - lp1m;
 
   let noiseHtml = `
-    <tr><td>Core Sound Power Level ($L_{WA,\text{core}}$)</td><td>${fmt(lwa_core, 1)} dBA</td></tr>
+    <tr><td>Core Sound Power Level (L<sub>WA</sub> core)</td><td>${fmt(lwa_core, 1)} dBA</td></tr>
     ${isOnaf ? `<tr><td>Cooling Fan Noise Contribution</td><td>+${fmt(fanNoiseAdder, 1)} dBA</td></tr>` : ``}
-    <tr class="hl"><td>Total Sound Power ($L_{WA}$)</td><td>${fmt(lwa_total, 1)} dBA</td></tr>
-    <tr><td>Sound Pressure Level @ 1 m contour ($L_{pA, 1\text{m}}$)</td><td>${fmt(lp1m, 1)} dBA</td></tr>
-    <tr><td>Sound Pressure Level @ 2 m contour ($L_{pA, 2\text{m}}$)</td><td>${fmt(lp2m, 1)} dBA</td></tr>
+    <tr class="hl"><td>Total Sound Power (L<sub>WA</sub>)</td><td>${fmt(lwa_total, 1)} dBA</td></tr>
+    <tr><td>Sound Pressure Level @ 1 m contour (L<sub>pA</sub> 1 m)</td><td>${fmt(lp1m, 1)} dBA</td></tr>
+    <tr><td>Sound Pressure Level @ 2 m contour (L<sub>pA</sub> 2 m)</td><td>${fmt(lp2m, 1)} dBA</td></tr>
     <tr><td>NEMA TR-1 Maximum Allowable Limit</td><td>${nemaLimit} dBA</td></tr>
     <tr class="hl" style="color:${margin >= 0 ? '#10b981' : 'var(--bad)'}">
       <td>NEMA TR-1 Compliance Margin</td>
@@ -2658,7 +2658,7 @@ function calcExtendedModules(r) {
 
   let harmHtml = `
     <tr><td>Application Profile</td><td>${profLabel}</td></tr>
-    <tr><td>Harmonic Loss Factor ($F_{\text{HL}}$, IEEE C57.110)</td><td>${fmt(fhl, 2)}</td></tr>
+    <tr><td>Harmonic Loss Factor (F<sub>HL</sub>, IEEE C57.110)</td><td>${fmt(fhl, 2)}</td></tr>
     <tr><td>Fundamental Eddy Loss (base)</td><td>${fmt(basePec_kW, 2)} kW</td></tr>
     <tr><td>Harmonic Eddy Loss under Spectrum</td><td>${fmt(harmPec_kW, 2)} kW (+${fmt(extraEddy_kW, 2)} kW)</td></tr>
     <tr><td>Total Load Loss under Harmonic Spectrum</td><td>${fmt(totalHarmPk_kW, 2)} kW</td></tr>
