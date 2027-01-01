@@ -462,6 +462,14 @@
   <p><button type="button" class="btn btn-amber" id="jbMore" hidden>Show more</button></p>
   <p class="jb-muted">TransformerPath is not the recruiter and does not take applications. You apply on the employer's site. Looking for more employers? See <a href="https://transformerpath.com/jobs.html">careers pages and other listed roles</a>.</p>
 
+  <section class="card" id="micro1" style="margin-top:36px;padding:22px">
+    <h2>Remote AI-training work at micro1 (referral link)</h2>
+    <p class="jb-muted">These are not transformer-industry jobs and are not in the count above. <strong>Referral link:</strong> we may earn a referral payment from micro1 if you apply through it and are placed, at no cost to you. We are not micro1 or its recruiter, and we cannot promise work or pay. See the <a href="https://transformerpath.com/affiliate-disclosure.html">affiliate disclosure</a>.</p>
+    <ul class="jb-list">
+      <li class="jb-row jb-extra" style="margin-top:12px"><div><h3>Derivatives Counsel (ISDA Specialist)</h3><p><strong>micro1</strong> · Remote · Contractor</p><p class="jb-src">Listed as open on micro1 on 2 Jan 2027 · source: jobs.micro1.ai</p></div><a class="btn btn-amber btn-sm" href="https://jobs.micro1.ai/post/ca43d8de-7ded-4a6d-a8e1-bfc294d42914?referralCode=3f5deaff-178b-4507-bb84-dd6e9c0b9832&amp;utm_source=referral&amp;utm_medium=share&amp;utm_campaign=job_referral" target="_blank" rel="sponsored nofollow noopener" data-track="affiliate_click" data-track-partner="micro1" data-track-context="jobs">View role (referral link)</a></li>
+    </ul>
+  </section>
+
   <section class="card" id="post" style="margin-top:36px;padding:22px">
     <h2>Post a job, free</h2>
     <p class="jb-muted">One vacancy per post. Sending the form does not publish it. The apply link and role are checked first.</p>
@@ -514,7 +522,7 @@
       if (a && a.getAttribute('href').charAt(1) !== '/') a.href = 'https://transformerpath.com' + a.getAttribute('href');
     }, true);
   }
-  var rows = [].slice.call(document.querySelectorAll('.jb-row')), limit = 40;
+  var rows = [].slice.call(document.querySelectorAll('#jbList .jb-row')), limit = 40;
   var q = document.getElementById('jbQ'), c = document.getElementById('jbC'), f = document.getElementById('jbF'), em = document.getElementById('jbE');
   var more = document.getElementById('jbMore'), count = document.getElementById('jbCount');
   var stale = Date.now() > Date.parse('2027-01-02') + 31 * 86400000;
