@@ -3836,7 +3836,25 @@ tabList.forEach((t, idx) => {
     document.documentElement.classList.add('tp-intel-m');
     var intro=document.querySelector('.intel-hero [data-citable-core]');
     if(intro) toggle(intro,intro,'Read more','Read less');
-    document.querySelectorAll('.intel-post .intel-evidence-note').forEach(function(n){ toggle(n,n,'Show evidence','Hide evidence'); });
+    // The timeline is re-rendered after load, so buttons are added again and clicks are delegated.
+    function notes(){
+      document.querySelectorAll('.intel-post .intel-evidence-note').forEach(function(n){
+        if(n.nextElementSibling && n.nextElementSibling.hasAttribute('data-evidence')) return;
+        var b=document.createElement('button'); b.type='button'; b.className='tp-m-toggle'; b.setAttribute('data-evidence','');
+        var on=n.classList.contains('tp-open'); b.textContent=on?'Hide evidence':'Show evidence'; b.setAttribute('aria-expanded',on?'true':'false');
+        n.parentNode.insertBefore(b,n.nextSibling);
+      });
+    }
+    notes();
+    var tl=document.getElementById('intel-timeline');
+    if(tl){
+      new MutationObserver(notes).observe(tl,{childList:true,subtree:true});
+      tl.addEventListener('click',function(e){
+        var b=e.target.closest('[data-evidence]'); if(!b) return;
+        var on=b.previousElementSibling.classList.toggle('tp-open');
+        b.textContent=on?'Hide evidence':'Show evidence'; b.setAttribute('aria-expanded',on?'true':'false');
+      });
+    }
     var list=document.querySelector('section[aria-label="Latest Intel item pages"]');
     if(list && list.querySelectorAll('li').length>8){ list.classList.add('tp-latest-items'); toggle(list,list.querySelector('ul'),'Show more items','Show fewer items'); }
   }
