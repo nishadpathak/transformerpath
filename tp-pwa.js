@@ -150,6 +150,7 @@
   function chromeInstall() {
     if (installShown || standalone() || document.getElementById('tpInstall')) return;
     if (!deferredPrompt) return;
+    if (document.getElementById('tp-consent')) return; // one bottom banner at a time
     if (stillDismissed(DISMISS_INSTALL, LEGACY_INSTALL)) return;
     if (!engagementReady()) return;
 
@@ -203,7 +204,7 @@
     if (!/iPhone/.test(ua) || !/Safari/.test(ua) || /CriOS|FxiOS|EdgiOS/.test(ua)) return;
     if (stillDismissed(DISMISS_IOS, LEGACY_IOS)) return;
     if (!engagementReady()) return;
-    if (document.getElementById('tpIosHint')) return;
+    if (document.getElementById('tpIosHint') || document.getElementById('tp-consent')) return;
 
     iosShown = true;
     var bar = document.createElement('div');
@@ -260,7 +261,6 @@
       }
     }, { passive: true });
 
-    window.addEventListener('tp-consent-changed', function () { bumpEngage(1, 'consent'); });
     window.addEventListener('tp-3d-state', function (ev) {
       if (ev && ev.detail && ev.detail.state === 'READY') bumpEngage(2, '3d_ready');
     });
