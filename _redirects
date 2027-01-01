@@ -1,3 +1,6 @@
+# jobs.transformerpath.com (domain alias) shows the job board at its root
+http://jobs.transformerpath.com/*  https://jobs.transformerpath.com/:splat  301!
+https://jobs.transformerpath.com/  /jobs/board/index.html  200!
 # Canonical host: every scheme/host variant lands on https://transformerpath.com/
 # in ONE hop (http://www previously took two: http->https www, then www->apex).
 # Forced (301!) so the rules win over Netlify's automatic alias redirect.

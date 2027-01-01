@@ -39,7 +39,7 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
   // gates AdSense; we gate GA4 on the SAME choice so no non-essential
   // measurement cookie is set until the visitor opts in).
   // The apex plus the two TransformerPath subdomains that include this file.
-  var PROD_HOST = /^(?:(?:sourcing|services)\.)?transformerpath\.com$/i.test(location.hostname);
+  var PROD_HOST = /^(?:(?:sourcing|services|jobs)\.)?transformerpath\.com$/i.test(location.hostname);
   // One consent choice across those hosts. localStorage is per host, so the
   // choice is mirrored in a first-party cookie on .transformerpath.com.
   function syncSharedConsent() {
@@ -218,7 +218,7 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
   };
   function pageType() {
     var path = cleanPath(location.pathname);
-    var sub = /^(sourcing|services)\./i.exec(location.hostname || '');
+    var sub = /^(sourcing|services|jobs)\./i.exec(location.hostname || '');
     if (sub) return sub[1].toLowerCase();
     if (/^\/ai-lab(?:\/|$)/.test(path)) return 'ai_lab';
     if (/^\/pricing(?:\.html)?$/.test(path)) return 'pricing';
