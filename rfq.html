@@ -915,8 +915,12 @@
       var html='';
       if(refNo){
         html += '<div id="rfqStored" data-rfq-stored="1" style="font-size:.9rem;color:var(--text);margin-bottom:8px">Stored. Your RFQ reference is <b style="color:var(--accent)">'+esc(refNo)+'</b>.';
-        if(note && note.reason==='preview_withheld') html += ' This preview recorded the owner notification and did not send an email.';
-        else if(note && note.sent===true) html += ' The TransformerPath inbox was notified.';
+        // On the live site the form host emails the inbox, so the function's
+        // own send status says nothing a buyer needs.
+        var live = /(^|\.)transformerpath\.com$/.test(window.location.hostname);
+        if(note && note.sent===true) html += ' The TransformerPath inbox was notified.';
+        else if(live) html += ' It is saved for TransformerPath review.';
+        else if(note && note.reason==='preview_withheld') html += ' This preview recorded the owner notification and did not send an email.';
         else html += ' The inbox notification was not confirmed.';
         html += ' Suppliers are not emailed from this form.';
         html += '</div><p style="font-size:.85rem;color:var(--muted);margin:0 0 12px">If you have an authorized file to share, <a href="mailto:hello@transformerpath.com?subject='+encodeURIComponent(refNo)+'">email TransformerPath with this reference</a>. See the <a href="#rfq-files">file instructions</a>.</p>';
