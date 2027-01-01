@@ -162,7 +162,7 @@
 <p>Related: <a href="/guides/bushing-failure-oil-fire/">Bushing failure and oil fire</a> · <a href="/knowledge/">Knowledge library</a></p>
 </section>
 <!-- aeo-answer-pack:end -->
-    <p>Enter the laboratory ppm values. The page screens them with four published methods. The tool is free. A PDF of the same result is $19.</p>
+    <p>Type in the gas values from your oil lab report, in ppm. You get a plain answer first: how worried to be and what to do next. The tool is free. A PDF of the same result is $19.</p>
   </div>
 </section>
 <main id="main" class="dga-wrap">
@@ -195,15 +195,19 @@
       <div><label for="asset">Asset label (optional, for the PDF)</label><input id="asset" name="asset" maxlength="80"></div>
       <div><label for="sampled">Sample date (optional)</label><input id="sampled" name="sampled" maxlength="80" placeholder="YYYY-MM-DD"></div>
     </div>
-    <button class="btn btn-amber" type="submit">Interpret</button>
+    <button class="btn btn-amber" type="submit">Check my results</button> <button class="btn" type="button" id="dga-example">Fill in an example</button>
   </form>
   <p id="dga-error" hidden></p>
   <div id="dga-out" hidden>
-    <article class="dga-card"><h2>Plain-language reading</h2><p id="dga-narrative"></p></article>
+    <article class="dga-card" aria-live="polite"><h2 id="dga-headline"></h2><p id="dga-meaning"></p><p id="dga-urgent" hidden style="font-weight:700;border-left:4px solid #c0262d;padding-left:10px"></p><h3>What to do next</h3><ul id="dga-steps"></ul>
+      <p><strong>Need an oil test lab?</strong> <a href="https://www.vpsveritas.com/transformer-oil-testing-contact-us" rel="noopener" target="_blank">VPS oil testing (Singapore)</a> · <a href="https://geoillab.com.au/" rel="noopener" target="_blank">GE oil testing lab (Australia)</a> · <a href="/laboratories.html">all listed test labs</a></p></article>
+    <details><summary style="cursor:pointer;font-weight:700;margin:12px 0">Show the technical working</summary>
+    <article class="dga-card"><h2>Summary of the four methods</h2><p id="dga-narrative"></p></article>
     <article class="dga-card"><h2>Duval Triangle 1</h2><p id="dga-duval"></p></article>
     <article class="dga-card"><h2>Rogers ratios</h2><p id="dga-rogers"></p></article>
     <article class="dga-card"><h2>IEEE C57.104 status</h2><p id="dga-ieee"></p></article>
     <article class="dga-card"><h2>Key-gas method</h2><p id="dga-key"></p></article>
+    </details>
   </div>
   <section class="dga-card">
     <h2>Optional $19 PDF report</h2>
@@ -242,7 +246,7 @@
     <div class="copyright">© 2026 TransformerPath. All rights reserved.</div>
   </div>
 </footer>
-<script src="/lib/dga-interpret.js"></script>
+<script src="/lib/dga-interpret.js?v=2"></script>
 <script>
 (function () {
   var KEY = 'tp-dga-inputs';
@@ -274,6 +278,19 @@
     }
     err.hidden = true;
     out.hidden = false;
+    var easy = window.TPDga.plain(result);
+    document.getElementById('dga-headline').textContent = easy.headline;
+    document.getElementById('dga-meaning').textContent = easy.meaning;
+    var urgent = document.getElementById('dga-urgent');
+    urgent.hidden = !easy.urgent;
+    urgent.textContent = easy.urgent;
+    var list = document.getElementById('dga-steps');
+    list.textContent = '';
+    easy.steps.forEach(function (step) {
+      var li = document.createElement('li');
+      li.textContent = step;
+      list.appendChild(li);
+    });
     document.getElementById('dga-narrative').textContent = result.narrative;
     document.getElementById('dga-duval').textContent = result.duval.summary;
     document.getElementById('dga-rogers').textContent = result.rogers.summary;
@@ -297,6 +314,10 @@
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    run();
+  });
+  document.getElementById('dga-example').addEventListener('click', function () {
+    fill({ h2: '120', ch4: '160', c2h6: '60', c2h4: '210', c2h2: '1', co: '500', co2: '4000' });
     run();
   });
   var buy = document.getElementById('dga-buy');
