@@ -11,6 +11,10 @@ const index = fs.readFileSync('index.html', 'utf8');
 const pricing = fs.readFileSync('pricing.html', 'utf8');
 
 assert.ok(verified.indexOf('Free vs Verified vs Featured') !== -1);
+const featuredCard = verified.slice(verified.indexOf('<h2>Featured Listing</h2>'), verified.indexOf('</div>', verified.indexOf('Featured Listing — $299/yr plus tax')));
+assert.ok(featuredCard.indexOf('Coming soon') === -1);
+assert.ok(verified.indexOf('data-feature="featured_placement"') !== -1);
+assert.ok(verified.indexOf('not part of Featured Listing') !== -1);
 assert.ok(list.indexOf('Free vs Verified vs Featured') !== -1);
 assert.ok(verified.indexOf('href="/checkout/?product=verified_manufacturer"') !== -1);
 assert.ok(verified.indexOf(paid.PAYMENT_LINKS.verified_manufacturer.url) === -1);
