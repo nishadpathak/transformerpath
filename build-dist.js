@@ -42,6 +42,7 @@ const { ensureSiteX, chromeGaps } = require('./lib/site-x');
 const { ensureSkipTarget } = require('./lib/skip-target');
 const { ensureAnalytics, isExcluded, hasScript } = require('./lib/analytics-stamp');
 const { stampPartnerNetwork } = require('./lib/partner-stamp');
+const { ensureSourcingFooter } = require('./lib/sourcing-desk-link');
 const { rootAbsoluteAssets } = require('./lib/shadow-asset-paths');
 
 const DIST = 'dist';
@@ -338,7 +339,7 @@ let stampErrors = 0;
     catch (err) { console.error('  ! unreadable ' + rel); stampErrors++; continue; }
     let next;
     try {
-      next = stampPartnerNetwork(ensureAnalytics(ensureSkipTarget(ensureSiteX(ensureLegalFooter(stampHtml(html, rel)))), rel), rel);
+      next = ensureSourcingFooter(stampPartnerNetwork(ensureAnalytics(ensureSkipTarget(ensureSiteX(ensureLegalFooter(stampHtml(html, rel)))), rel), rel));
       // Netlify also serves published root files at /name/, even without an
       // explicit rewrite or sibling directory. Their links still belong to
       // the site root. Preserve intentional local links in real subdirectories.
