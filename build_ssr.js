@@ -1064,6 +1064,12 @@ for (const [file, fn, label] of jobs) {
       ? require('./lib/shadow-asset-paths').rootAbsoluteAssets(out.page)
       : out.page;
     fs.writeFileSync(file, page, 'utf8');
+    if (file === 'jobs.html') {
+      const indexHtml = page
+        .replace(/<link rel="canonical" href="https:\/\/transformerpath.com\/jobs\/?">/, '<link rel="canonical" href="https://transformerpath.com/jobs.html">')
+        .replace(/<meta property="og:url" content="https:\/\/transformerpath.com\/jobs\/?">/, '<meta property="og:url" content="https://transformerpath.com/jobs.html">');
+      fs.writeFileSync('jobs/index.html', indexHtml, 'utf8');
+    }
     console.log('OK  ' + file.padEnd(18) + ' pre-rendered ' + String(out.records).padStart(6) + ' records');
   } catch (e) {
     console.error('!! ' + file + ' failed: ' + e.message + '\n   ' + (e.stack || '').split('\n').slice(1, 3).join('\n   '));

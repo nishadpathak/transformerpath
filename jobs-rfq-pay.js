@@ -46,6 +46,8 @@
     if (doc.groups.jobs && doc.groups.jobs.length) {
       var heading = document.getElementById('jobPostHeading');
       if (heading) heading.textContent = 'Submit a vacancy';
+      var closed = document.getElementById('jobCheckoutClosed');
+      if (closed) closed.hidden = true;
     }
   }
 
