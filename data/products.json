@@ -111,7 +111,7 @@
       "id": "featured_exhibitor", "name": "Featured Exhibitor", "customer": "Exhibitors",
       "purpose": "Promoted exhibitor visibility", "price": 399, "cadence": "per_event",
       "price_status": "REFERENCE",
-      "outcome": "Planned promotional exhibitor placement. Checkout is not open.",
+      "outcome": "Company name and website on one event page, labelled FEATURED EXHIBITOR, shown after review.",
       "neutrality": "FEATURED is promotional placement. It never implies an editorial recommendation."
     },
     "sponsorship": {
@@ -177,7 +177,7 @@
     { "id": "csv_json_exports", "label": "CSV/JSON dataset exports", "delivery": "coming_soon", "products": ["intel_team", "intel_pro"] },
     { "id": "featured_event_label", "label": "FEATURED event label after review", "delivery": "built", "products": ["featured_event"] },
     { "id": "featured_event_extras", "label": "Event logo, banner and analytics", "delivery": "coming_soon", "products": ["featured_event"] },
-    { "id": "featured_exhibitor_card", "label": "Featured exhibitor card", "delivery": "coming_soon", "products": ["featured_exhibitor"] }
+    { "id": "featured_exhibitor_card", "label": "Featured exhibitor card with logo and booth number", "delivery": "coming_soon", "products": ["featured_exhibitor"] }
   ],
   "feature_matrix": {
     "daily_intel":            { "free": true,  "learning": true, "professional": true, "team": true },

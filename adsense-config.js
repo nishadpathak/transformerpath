@@ -16,8 +16,8 @@
 const CLIENT = 'ca-pub-5646978915498298';
 const PUBLISHER = 'pub-5646978915498298';
 
-/** Replace with the numeric ad unit id (Ads → By ad unit). */
-const INCONTENT_SLOT = 'placeholder';
+/** Display unit "TransformerPath in-content" (AdSense, Ads → By ad unit). */
+const INCONTENT_SLOT = '6365173619';
 
 /* defer, not async: on article and learn pages the tag stays in <head> for
  * the AdSense crawler, and adsbygoogle.push in the in-content slot still

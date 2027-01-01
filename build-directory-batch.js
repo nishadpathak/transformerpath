@@ -65,7 +65,7 @@ function profile(section, row) {
     '<p>Location: ' + esc(loc) + (row.website && !row.affiliate_url ? ' · <a href="' + esc(row.website) + '"' + (section.dir === 'manufacturers' ? ' target="_blank" rel="noopener nofollow" data-track="official_website_click" data-track-manufacturer="' + esc(row.name) + '"' : '') + '>Official website</a>' : '') + '</p>' +
     (row.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.source) + '.' + (/^\d{4}-\d{2}-\d{2}/.test(String(row.last_verified || '')) ? ' Checked ' + esc(row.last_verified) + '.' : '') + '</p>' : '') +
     '<p style="font-size:.78rem;color:var(--muted)">Unclaimed directory listing. It is not a certification or an endorsement.</p>' +
-    ((section.dir === 'manufacturers' || section.dir === 'epc' || section.dir === 'suppliers') ? require('./lib/paid-listings').profileClaimBlockHtml({ companySlug: row.slug, trackName: row.name, omitClaimLink: !fs.existsSync('claim-listing/' + row.slug + '/index.html') }) : '') +
+    ((section.dir === 'manufacturers' || section.dir === 'epc' || section.dir === 'suppliers') ? require('./lib/paid-listings').profileClaimBlockHtml({ compact: !!row.affiliate_url, omitVerified: !!row.affiliate_url, companySlug: row.slug, trackName: row.name, omitClaimLink: !fs.existsSync('claim-listing/' + row.slug + '/index.html') }) : '') +
     (section.dir === 'manufacturers' ? '<p><a href="../../correct-company.html?company=' + encodeURIComponent(row.name) + '" data-track="manufacturer_correction_started" data-track-manufacturer="' + esc(row.name) + '">Suggest a correction →</a></p>' : '') +
     '</main>\n' + FOOT + '\n<script src="../../consent.js" defer></script>\n<script src="../../analytics.js" defer></script>\n</body></html>\n';
   if (outreach.leaked(page) || outreach.leakedPlace(page)) throw new Error('outreach or place flag leaked into ' + url);
@@ -82,7 +82,9 @@ function hub(section, rows) {
   });
   const embedded = JSON.stringify(publicRows).replace(/<\/script/gi, '<\\/script');
   if (outreach.leaked(embedded) || outreach.leakedPlace(embedded)) throw new Error('outreach or place flag leaked into ' + section.hub);
-  const cards = publicRows.map(function (row) {
+  /* Affiliate partners are listed first; the rest keep their order. */
+  const ordered = publicRows.slice().sort(function (a, b) { return (b.affiliate_url ? 1 : 0) - (a.affiliate_url ? 1 : 0); });
+  const cards = ordered.map(function (row) {
     const loc = row.country === 'GCC' ? 'GCC' : ([row.city, row.state, row.country].filter(Boolean).join(', ') || '—');
     return '<article class="card" style="padding:16px 18px;margin:0 0 12px">' +
       '<h2 style="margin:0 0 6px;font-size:1.15rem"><a href="/' + section.dir + '/' + esc(row.slug) + '/">' + esc(row.name) + '</a></h2>' +

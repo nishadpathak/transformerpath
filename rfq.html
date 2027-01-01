@@ -40,6 +40,11 @@
 .rfq-kind { font-size:.78rem; color:var(--muted); margin:8px 0 0; }
 .stage-list { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:8px 0 0; }
 .stage-list li { border:1px solid var(--border); border-radius:999px; padding:4px 10px; font-size:.82rem; font-weight:700; }
+.rfq-steps { list-style:none; padding:0; margin:0 0 18px; display:grid; gap:6px; font-size:.86rem; color:var(--muted); }
+.rfq-steps b { color:var(--ink); }
+.rfq-more { border:1px solid var(--border); border-radius:10px; padding:0 14px; margin:0 0 16px; }
+.rfq-more > summary { cursor:pointer; font-weight:700; color:var(--ink); padding:12px 0; }
+.rfq-more[open] { padding-bottom:6px; }
 #request-path label { font-weight: 600; }
 #request-path input[type="radio"] { width: auto; padding: 0; margin: 0 8px 0 0; vertical-align: -2px; }
 </style>
@@ -434,6 +439,12 @@
 
     <div class="card">
       <h3 id="part-rfq-form" style="color:var(--ink);margin-bottom:14px;scroll-margin-top:96px">Submit an RFQ for review</h3>
+      <ol class="rfq-steps" aria-label="How a request works">
+        <li><b>1. Send your requirement.</b> Free for buyers. A rating or a voltage and a quote date are enough to start.</li>
+        <li><b>2. TransformerPath reviews it.</b> Nothing goes to suppliers from the form itself.</li>
+        <li><b>3. With your consent,</b> it may go to at most 5 matched suppliers. A reply is not guaranteed.</li>
+        <li><b>4. Compare replies</b> line by line with the free <a href="/tools/quote-equalizer/">quote comparison tool</a>.</li>
+      </ol>
       <p id="listingPayNote" style="display:none;color:var(--muted);font-size:.9rem;margin:0 0 12px"></p>
       <div data-jobs-rfq-pay="rfq" hidden style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px"></div>
       <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px">Save the RFQ reference shown on this page after the request is stored. Use it in any follow-up.</p>
@@ -441,7 +452,7 @@
       <p id="shortlistContext" style="display:none;font-size:.82rem;color:var(--accent);margin:0 0 12px"></p>
 <details class="sst-note" style="margin:6px 0 20px;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:12px 16px"><summary style="cursor:pointer;font-weight:700;color:var(--ink)">Ordering a solid-state transformer (SST) or 800 V DC design? Read this sourced note first</summary>
 <section id="sst-800v" style="margin:12px 0 0;padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:var(--card)"><h2 style="font-size:1.25rem;color:var(--ink);margin:0 0 10px">Does an SST or 800 V DC design cancel the conventional order?</h2><p style="color:var(--text);line-height:1.7">No. <a href="https://newsletter.wattanalysis.com/the-transformer-sets-the-date/" target="_blank" rel="noopener">WattAnalysis, 28 November 2026</a> says solid-state transformers and 800-volt distribution “rearrange everything downstream of the substation.” The same briefing says industry tracking puts solid-state transformers in pilot through 2026 and at commercial scale from 2028, and that no product had been publicly listed under the new UL 2877 certification programme as of late November 2026. It says 800 V DC and solid-state transformers “redistribute cost and losses downstream. Neither manufactures a large transformer faster, and neither allocates a grid connection.” It also says that through 2027, while 800-volt deployments scale from pilot toward commercial, Wood Mackenzie’s step-up transformer lead times will remain at or above 140 weeks.</p><p style="color:var(--text);line-height:1.7">A 2027 first-unit date is a plan, not a published lead time. A public post on 30 November 2026 described a 7.4 MW solid-state transformer, inverter and breaker in one box, due in 2027, with no price or lead time (<a href="https://x.com/r_davidjones/status/2127133477703225807" target="_blank" rel="noopener">post</a>). <a href="https://www.datacenterdynamics.com/en/news/tesla-unveils-powercore-solid-state-transformer-platform-aimed-at-data-centers/" target="_blank" rel="noopener">Data Center Dynamics</a> reported Tesla Powercore units “expected to begin operating sometime next year,” and described conventional transformer supply chains as having stretched up to four years. That article does not publish a lead time.</p><p style="color:var(--text);line-height:1.7">Record these five points on the order. A marketing label is not a listing status.</p><ol style="color:var(--text);line-height:1.7;padding-left:1.2rem"><li><b>Architecture.</b> Conventional MV/LV, 800 V DC rack or row conversion, or SST. Record which one the quote is.</li><li><b>Monopolar 800 V or ±400 V.</b> Record which arrangement the quote uses. This page does not choose one.</li><li><b>What still needs a power or GSU unit.</b> Record the power or generator step-up unit that is still on the order. The briefing says an 800 V DC design and an SST do not manufacture a large transformer faster, and do not allocate a grid connection.</li><li><b>Listing or certification status, sourced.</b> Record the maker’s published status under UL 2877, IEEE P3105, and OCP, and the public page that states it. <a href="https://newsletter.wattanalysis.com/the-transformer-sets-the-date/" target="_blank" rel="noopener">WattAnalysis, 28 November 2026</a> states that no product had been publicly listed under UL 2877 as of late November 2026. This page does not add a later count.</li><li><b>Interconnection or type-test standard the serving utility will accept.</b> <a href="https://www.energy-storage.news/ai-data-centre-boom-fuels-interest-in-emerging-solid-state-transformer-technologies-bnef-panel-hears/" target="_blank" rel="noopener">Energy-Storage.news, 4 December 2026</a> reports that there are no unified, mandatory grid-interconnection standards for SST, and that insulation and partial-discharge testing still rely on legacy specifications written for line-frequency transformers. Record the standard the serving utility will accept. This page does not name one for them.</li></ol><p style="color:var(--text);line-height:1.7">The factory-slot checklist on the <a href="/rfq.html#factory-slot">RFQ form</a> is a separate record. This note does not replace it.</p></section></details>
-      <form name="rfq" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-track-form="rfq_submitted">
+      <form name="rfq" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" enctype="multipart/form-data" data-track-form="rfq_submitted">
         <input type="hidden" name="reference" id="fld_ref" value="">
         <input type="hidden" name="supplier_shortlist" id="fld_supplier_shortlist" value="">
         <input type="hidden" name="form-name" value="rfq">
@@ -449,20 +460,13 @@
         <input type="hidden" name="consent_text" id="fld_consent_text" value="I agree that TransformerPath may send my name, work email, company, and the technical fields in this RFQ to at most 5 matched suppliers so they can respond to this request. Suppliers pay TransformerPath for this access. This disclosure is to those suppliers, not a processor relationship. I can withdraw consent, and further sends will stop.">
         <input type="hidden" name="consent_at" id="fld_consent_at" value="">
         <p style="display:none"><label>Do not fill: <input name="bot-field"></label></p>
-        <div class="row">
-          <div><label for="fld_name">Your Name *</label><input id="fld_name" type="text" name="name" required placeholder="Full name"></div>
-          <div><label for="fld_company">Company *</label><input id="fld_company" type="text" name="company" required placeholder="Company name"></div>
-        </div>
-        <div class="row" style="grid-template-columns:1fr">
-          <div><label for="fld_email">Email *</label><input id="fld_email" type="email" name="email" required placeholder="you@company.com"></div>
-        </div>
         <fieldset id="request-path" style="border:1px solid var(--border);border-radius:12px;padding:14px 14px 4px;margin:0 0 16px">
           <legend style="font-weight:700;color:var(--ink);padding:0 6px">Request path</legend>
           <label style="display:block;margin:0 0 8px"><input type="radio" name="request_path" value="equipment" checked> New or listed equipment</label>
           <label style="display:block;margin:0 0 8px"><input type="radio" name="request_path" value="part_or_surplus"> Part or surplus unit (not in a public stock list)</label>
           <p id="partPathNote" hidden style="font-size:.82rem;color:var(--muted);margin:0 0 12px">This path uses the component categories already on this form. It is for a part or a surplus unit that is not on a public stock list. TransformerPath does not publish that unit as stock, adds no price, and takes no commission.</p>
         </fieldset>
-        <div class="row">
+                <div class="row">
           <div><label for="fld_country">Country *</label><input id="fld_country" type="text" name="country" required placeholder="Delivery country"></div>
           <div><label for="fld_category">Category *</label><select id="fld_category" name="category" required>
               <option value="">Select…</option>
@@ -475,26 +479,36 @@
           </div>
         </div>
         <div class="row">
-          <div><label for="fld_qty">Quantity</label><input id="fld_qty" type="number" name="quantity" min="1" placeholder="e.g. 3"></div>
           <div><label for="fld_rating">Rating (MVA / kVA)</label><input id="fld_rating" type="text" name="rating" placeholder="e.g. 100 MVA"><small style="display:block;margin-top:4px;color:var(--muted);font-size:.78rem">Not sure of the rating? Work it out from your load with the <a href="/tools/transformer-sizing/">sizing calculator</a>.</small></div>
+          <div><label for="fld_voltage">Voltage class (kV)</label><input id="fld_voltage" type="text" name="voltage" placeholder="e.g. 400 / 132 / 33"></div>
         </div>
         <div class="row">
-          <div><label for="fld_voltage">Voltage class (kV)</label><input id="fld_voltage" type="text" name="voltage" placeholder="e.g. 400 / 132 / 33"></div>
+          <div><label for="fld_qty">Quantity</label><input id="fld_qty" type="number" name="quantity" min="1" placeholder="e.g. 3"></div>
+          <div><label for="fld_deadline">Quote by *</label><input id="fld_deadline" type="date" name="deadline" aria-describedby="rfqQuoteByHelp" required><p id="rfqQuoteByHelp" style="font-size:.78rem;color:var(--muted);margin:6px 0 0">Your requested deadline for quotes, not a promise of a supplier reply.</p></div>
+        </div>
+        <div style="margin-bottom:16px"><label for="fld_details">Requirement Details *</label><textarea id="fld_details" rows="5" name="details" required placeholder="Specs, quantity, standards (IEC/ANSI), delivery location, timeline…"></textarea>
+        </div>
+        <div id="rfq-files" style="font-size:.86rem;color:var(--muted);margin:0 0 16px">
+          <label for="fld_spec_file">Attach your specification (optional, one file, up to 7 MB)</label>
+          <input id="fld_spec_file" type="file" name="spec_file" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.zip" aria-describedby="specFileHelp">
+          <p id="specFileHelp" style="margin:6px 0 0">The file is stored with this request for TransformerPath review. It is not posted to the board or sent to suppliers unless you agree separately. Send only documents you are authorized to share. For confidential or restricted documents, ask how to share them before attaching anything, at <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>. The RFQ consent below covers the listed form fields, not emailed files. It does not cover the attached file either.</p>
+        </div>
+        <details class="rfq-more">
+          <summary>Add standard, delivery and budget (optional)</summary>
+        <div class="row">
           <div><label for="fld_standard">Applicable standard</label><select id="fld_standard" name="standard">
               <option value="">Select…</option>
               <option>IEC 60076</option><option>ANSI / IEEE C57</option><option>Both</option><option>Other / client spec</option>
             </select></div>
-        </div>
-        <div style="margin-bottom:16px"><label for="fld_details">Requirement Details *</label><textarea id="fld_details" rows="5" name="details" required placeholder="Specs, quantity, standards (IEC/ANSI), delivery location, timeline…"></textarea>
-        </div>
-        <div class="row">
-          <div><label for="fld_deadline">Quote by *</label><input id="fld_deadline" type="date" name="deadline" aria-describedby="rfqQuoteByHelp" required><p id="rfqQuoteByHelp" style="font-size:.78rem;color:var(--muted);margin:6px 0 0">Your requested deadline for quotes, not a promise of a supplier reply.</p></div>
           <div><label for="fld_delivery_by">Delivery needed by (optional)</label><input id="fld_delivery_by" type="date" name="delivery_by" aria-describedby="rfqDeliveryByHelp"><p id="rfqDeliveryByHelp" style="font-size:.78rem;color:var(--muted);margin:6px 0 0">When the equipment needs to arrive, not when it ships. This is a request, not a confirmed delivery date.</p></div>
         </div>
         <div class="row">
           <div><label for="fld_dest">Required delivery destination</label><input id="fld_dest" type="text" name="destination" placeholder="City / country, e.g. Riyadh, Saudi Arabia"></div>
           <div><label for="fld_budget">Budget (optional)</label><input id="fld_budget" type="text" name="budget" placeholder="USD / EUR"></div>
         </div>
+        </details>
+        <details class="rfq-more">
+          <summary>Factory slot and 800 V / SST checklists (optional)</summary>
         <fieldset id="factory-slot" style="border:1px solid var(--border);border-radius:12px;padding:14px 14px 4px;margin:0 0 16px;min-width:0;width:100%;max-width:100%;box-sizing:border-box">
           <legend style="font-weight:700;color:var(--ink);padding:0 6px">Factory slot checklist (optional)</legend>
           <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">How buyers reserve a slot and freeze a specification is on the <a href="/buy-early/">buy-early guide</a>. This checklist records the supplier's written terms. It does not repeat that guide. A design change after the freeze does not, by itself, decide whether the slot stays. The effect on price, and the effect on delivery or the slot, depend on the supplier's terms.</p>
@@ -513,10 +527,6 @@
           <div style="margin-bottom:16px"><label for="fld_price_impact">Price impact if the design changes after the freeze</label><textarea id="fld_price_impact" name="price_impact_after_freeze" rows="3" placeholder="What the supplier says happens to price. Get this in writing."></textarea></div>
           <div style="margin-bottom:16px"><label for="fld_delivery_impact">Delivery or slot impact if the design changes after the freeze</label><textarea id="fld_delivery_impact" name="delivery_impact_after_freeze" rows="3" placeholder="What the supplier says happens to delivery or the slot. The impact depends on the supplier's terms. Get this in writing."></textarea></div>
         </fieldset>
-        <div id="rfq-files" style="font-size:.86rem;color:var(--muted);margin:0 0 16px">
-          <p style="margin:0 0 4px"><strong>Have a specification file?</strong> This form does not upload files.</p>
-          <p style="margin:0">After storage is confirmed, use the RFQ reference in the subject to email <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a> separately. Send only documents you are authorized to share with TransformerPath. Emailing a file does not post it to the board or send it to suppliers. For confidential or restricted documents, ask how to share them before attaching anything. The RFQ consent below covers the listed form fields, not emailed files.</p>
-        </div>
         <fieldset id="sst-800v-record" style="border:1px solid var(--border);border-radius:12px;padding:14px 14px 4px;margin:0 0 16px;min-width:0;width:100%;max-width:100%;box-sizing:border-box">
           <legend style="font-weight:700;color:var(--ink);padding:0 6px">SST / 800 V checklist (optional)</legend>
           <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">The note above this form is the sourced checklist. These fields only record what the quote says. They are optional. They do not replace the factory-slot checklist, and they do not certify a product.</p>
@@ -536,7 +546,15 @@
           <div style="margin-bottom:16px"><label for="fld_sst_listing">Listing or certification status (UL 2877 / IEEE P3105 / OCP), with the public source</label><textarea id="fld_sst_listing" name="sst_listing_status" rows="2" placeholder="The maker’s published status and the page that states it. A marketing label is not a status."></textarea></div>
           <div style="margin-bottom:16px"><label for="fld_sst_utility">Interconnection or type-test standard the serving utility will accept</label><textarea id="fld_sst_utility" name="sst_utility_standard" rows="2" placeholder="Name the standard the serving utility has accepted, and where that is written."></textarea></div>
         </fieldset>
-        <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">Buyers submit free. Enter a rating or a voltage and a quote deadline. Use a non-confidential summary in the form. The check suggests potential suppliers; it does not forward your submission or release your contact details.</p>
+        </details>
+<div class="row">
+          <div><label for="fld_name">Your Name *</label><input id="fld_name" type="text" name="name" required placeholder="Full name"></div>
+          <div><label for="fld_company">Company *</label><input id="fld_company" type="text" name="company" required placeholder="Company name"></div>
+        </div>
+        <div class="row" style="grid-template-columns:1fr">
+          <div><label for="fld_email">Email *</label><input id="fld_email" type="email" name="email" required placeholder="you@company.com"></div>
+        </div>
+                <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">Buyers submit free. Enter a rating or a voltage and a quote deadline. Use a non-confidential summary in the form. The check suggests potential suppliers; it does not forward your submission or release your contact details.</p>
         <label style="display:block;font-weight:600;font-size:.9rem;margin:0 0 14px"><input id="fld_consent" type="checkbox" name="consent" value="yes" required> I agree that TransformerPath may send my name, work email, company, and the technical fields in this RFQ to at most 5 matched suppliers so they can respond to this request. Suppliers pay TransformerPath for this access. This disclosure is to those suppliers, not a processor relationship. I can withdraw consent, and further sends will stop.</label>
         <p id="rfqFormError" role="alert" style="display:none;color:#b91c1c;font-size:.88rem;margin:0 0 12px"></p>
         <button class="btn btn-amber" type="submit" style="width:100%">Submit RFQ →</button>
@@ -897,8 +915,12 @@
       var html='';
       if(refNo){
         html += '<div id="rfqStored" data-rfq-stored="1" style="font-size:.9rem;color:var(--text);margin-bottom:8px">Stored. Your RFQ reference is <b style="color:var(--accent)">'+esc(refNo)+'</b>.';
-        if(note && note.reason==='preview_withheld') html += ' This preview recorded the owner notification and did not send an email.';
-        else if(note && note.sent===true) html += ' The TransformerPath inbox was notified.';
+        // On the live site the form host emails the inbox, so the function's
+        // own send status says nothing a buyer needs.
+        var live = /(^|\.)transformerpath\.com$/.test(window.location.hostname);
+        if(note && note.sent===true) html += ' The TransformerPath inbox was notified.';
+        else if(live) html += ' It is saved for TransformerPath review.';
+        else if(note && note.reason==='preview_withheld') html += ' This preview recorded the owner notification and did not send an email.';
         else html += ' The inbox notification was not confirmed.';
         html += ' Suppliers are not emailed from this form.';
         html += '</div><p style="font-size:.85rem;color:var(--muted);margin:0 0 12px">If you have an authorized file to share, <a href="mailto:hello@transformerpath.com?subject='+encodeURIComponent(refNo)+'">email TransformerPath with this reference</a>. See the <a href="#rfq-files">file instructions</a>.</p>';
@@ -943,6 +965,7 @@
     if(selected && selected.disabled) categoryEl.value='';
   }
   f.addEventListener('change', function(ev){ if(ev.target && ev.target.name==='request_path') applyPath(); });
+  f.addEventListener('invalid', function(ev){ var d=ev.target && ev.target.closest && ev.target.closest('details'); if(d) d.open=true; }, true);
   applyPath();
   f.addEventListener("submit",function(e){
     e.preventDefault();
@@ -967,9 +990,14 @@
     var request = rfqPayload();
     var dest = val('fld_dest');
     var data=new FormData(f);
+    var specInput=document.getElementById('fld_spec_file');
+    var specFile=specInput && specInput.files && specInput.files[0];
+    if(specFile && specFile.size > 7*1024*1024){ if(err){ err.style.display='block'; err.textContent='The attached file is over 7 MB. Attach a smaller file or remove it.'; } return; }
+    if(!specFile) data.delete('spec_file');
     var button=f.querySelector('button[type="submit"]');
     if(button) button.disabled=true;
-    var stored=fetch('/', {
+    // A file needs multipart; the browser sets that header itself.
+    var stored=fetch('/', specFile ? { method: 'POST', body: data } : {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams(data).toString()
@@ -988,7 +1016,8 @@
         sst_upstream_unit: val('fld_sst_upstream'), sst_listing_status: val('fld_sst_listing'),
         sst_utility_standard: val('fld_sst_utility'),
         consent: 'yes', consent_version: val('fld_consent_version'),
-        consent_at: val('fld_consent_at')
+        consent_at: val('fld_consent_at'),
+        spec_file: specFile ? specFile.name + ' (attached to the Netlify form submission)' : ''
       });
     function notifyInbox(){ return fetch('/.netlify/functions/notify', {
       method: 'POST',

@@ -55,6 +55,8 @@ check('Rogers normal-ageing case', normal.rogers.codes.ch4_h2 === 0 && normal.ro
 
 const quiet = dga.interpret(gases());
 check('low gases are IEEE status 1', quiet.ieee.level === 1);
+check('plain wording for normal gases names no fault', dga.plain(quiet).headline === 'Gas levels look normal' && !dga.plain(quiet).urgent && !/points to/.test(dga.plain(quiet).meaning));
+check('plain wording flags acetylene as urgent', !!dga.plain(dga.interpret(gases({ c2h2: 30 }))).urgent);
 check('acetylene at the Table 1 norm stays status 1', dga.interpret(gases({ c2h2: 1 })).ieee.level === 1);
 check('acetylene between the tables is status 2', dga.interpret(gases({ c2h2: 1.5 })).ieee.level === 2);
 check('acetylene above Table 2 is status 3', dga.interpret(gases({ c2h2: 3 })).ieee.level === 3);

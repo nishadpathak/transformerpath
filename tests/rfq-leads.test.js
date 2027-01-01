@@ -106,7 +106,7 @@ var html = fs.readFileSync('rfq.html', 'utf8');
 check('RFQ form asks for consent', html.indexOf('name="consent"') !== -1 && html.indexOf(leads.CONSENT_VERSION) !== -1);
 check('RFQ deadline is a calendar date', html.indexOf('type="date"') !== -1 && html.indexOf('Q2 2027') === -1);
 check('quote date keeps the legacy required field and has separate optional delivery date', /label for="fld_deadline">Quote by/.test(html) && /<input id="fld_deadline" type="date" name="deadline"[^>]+required>/.test(html) && /<input id="fld_delivery_by" type="date" name="delivery_by"[^>]*>/.test(html) && !/<input id="fld_delivery_by"[^>]+required/.test(html));
-check('file instructions describe email follow-up, not a form upload', html.includes('This form does not upload files.') && !html.includes('id="fld_att"'));
+check('one optional spec file, not forwarded to suppliers', html.includes('id="fld_spec_file"') && html.includes('not posted to the board or sent to suppliers unless you agree separately'));
 check('the buyer reference is shown after successful storage, not emailed', html.includes('Save the RFQ reference shown on this page') && !html.includes('confirmed by email'));
 check('public RFQ copy stays redacted', html.indexOf('never shown publicly') !== -1);
 check('RFQ page has no new buy button', html.indexOf('buy.stripe.com/00w3co') === -1 && html.indexOf('plink_1UQhNR') === -1);

@@ -288,7 +288,7 @@ function fromCurated(it, desk, regionKey, regionLabel, defaultCls) {
     lang: it.lang || ''
   };
   if (it.evidence_grade) post.evidenceGrade = it.evidence_grade;
-  if (it.evidence_note) post.evidenceNote = it.evidence_note;
+  if (it.evidence_note) post.evidenceNote = String(it.evidence_note).replace(/\s*No competitor-site text (was|is) copied\./gi, '');
   if (it.already_bought) post.alreadyBought = true;
   if (it.equipment_scope) post.equipment_scope = it.equipment_scope;
   if (it.transformer_scope_confirmed != null) post.transformer_scope_confirmed = it.transformer_scope_confirmed;
