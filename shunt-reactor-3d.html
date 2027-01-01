@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="tp-dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shunt Reactor in 3D: Gapped Core and Windings</title>
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg"><link rel="icon" href="brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1b2e">
+<meta name="description" content="Rotate and take apart an illustrative oil-immersed shunt reactor: gapped core limbs, ceramic spacers, windings, tank and bushings, with each part explained.">
+<link rel="canonical" href="https://transformerpath.com/shunt-reactor-3d.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TransformerPath">
+<meta property="og:title" content="Shunt Reactor in 3D">
+<meta property="og:description" content="Rotate and take apart an illustrative oil-immersed shunt reactor: gapped core limbs, ceramic spacers, windings, tank and bushings, with each part explained.">
+<meta property="og:url" content="https://transformerpath.com/shunt-reactor-3d.html">
+<meta property="og:image" content="https://transformerpath.com/brand/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--panel:#14253d;--panel2:#0d1b2e;--bg:#0a1624;--ink:#e8edf4;--mut:#94a3b8;--acc:#f5a623;--acc2:#fbbf24;--line:#1e3a5c}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}
+body{font-family:var(--font-sans);background:#08121e;color:var(--ink)}
+#c3d{position:absolute;inset:0;cursor:grab}#c3d.dragging{cursor:grabbing}
+#topbar{position:absolute;top:0;left:0;right:0;height:52px;background:linear-gradient(180deg,rgba(8,18,30,.95),rgba(8,18,30,.78) 70%,transparent);display:flex;align-items:center;gap:12px;padding:0 18px;z-index:10;pointer-events:none}
+#topbar h1{font-size:1rem;font-weight:600;white-space:nowrap}
+#topbar a{pointer-events:auto;color:var(--acc);text-decoration:none;font-size:.8rem;border:1px solid var(--line);padding:4px 10px;border-radius:6px;background:rgba(14,28,44,.7);white-space:nowrap}
+#topbar a:hover{background:var(--panel2)}
+#modeswitch{pointer-events:auto;margin-left:auto;display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#modeswitch button{background:rgba(14,28,44,.8);color:var(--mut);border:0;padding:7px 11px;font-size:.78rem;font-weight:600;cursor:pointer}
+#modeswitch button.active{background:var(--acc);color:#0d1b2e;font-weight:700}
+#panel{position:absolute;top:60px;right:12px;width:300px;max-height:calc(100% - 80px);overflow-y:auto;background:rgba(14,28,44,.92);border:1px solid var(--line);border-radius:12px;padding:14px 16px;z-index:10;backdrop-filter:blur(6px)}
+#panel h2{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin:12px 0 6px}#panel h2:first-child{margin-top:0}
+.tgl{display:flex;align-items:center;gap:8px;font-size:.83rem;padding:2.5px 0;cursor:pointer;user-select:none}.tgl input{accent-color:var(--acc)}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+#info{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;font-size:.83rem;line-height:1.5;min-height:110px}#info b{color:var(--acc)}#info .hint{color:var(--mut);font-size:.78rem}
+.btnrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btnrow button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:6px 4px;font-size:.77rem;cursor:pointer;white-space:nowrap}
+.btnrow button:hover{border-color:var(--acc)}.btnrow button.on{background:var(--acc);color:#0d1b2e;font-weight:700}
+#note{font-size:.72rem;color:var(--mut);margin-top:10px;line-height:1.45}#spec{font-size:.78rem;color:var(--mut);line-height:1.5}#spec b{color:var(--acc)}#explode{width:100%;accent-color:var(--acc)}
+#help{position:absolute;left:14px;bottom:12px;z-index:10;font-size:.74rem;color:var(--mut);background:rgba(14,28,44,.75);border:1px solid var(--line);border-radius:8px;padding:7px 11px;line-height:1.6;pointer-events:none}
+.lbl{position:absolute;transform:translate(-50%,-130%);background:rgba(10,22,36,.88);border:1px solid var(--line);color:#dbe7f3;font-size:11px;padding:2px 7px;border-radius:5px;pointer-events:auto;cursor:pointer;white-space:nowrap;z-index:5}
+.lbl::after{content:"";position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--line)}
+@media(max-width:760px){#topbar{height:auto;flex-wrap:wrap;padding:8px 10px;gap:6px}#topbar h1{font-size:.8rem}#modeswitch{margin-left:0}#modeswitch button{padding:6px 7px;font-size:.7rem}}
+</style>
+<script src="consent.js" defer></script>
+    <link rel="stylesheet" href="tp-theme.css?v=7">
+    <link rel="stylesheet" href="tp-nav.css?v=16">
+  <link rel="stylesheet" href="tp-feedback.css?v=16">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <div class="container nav">
+    <a href="index.html" class="logo" style="display:inline-flex;align-items:center;gap:9px"><img class="logo-mark" loading="eager" src="brand/logo-mark.png" alt="TransformerPath" width="34" height="34" style="flex:none;border-radius:6px"><span class="word">Transformer<span class="accent">Path</span></span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav class="tpnav" id="mainNav" aria-label="Primary">
+      <div class="tpnav-dropdown">
+        <a href="/intel.html" class="tpnav-dropdown-btn">Intel</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/intel.html">Daily Intel</a>
+          <a href="tenders.html">Tenders</a>
+          <a href="projects.html">Projects</a>
+          <a href="markets.html">Markets</a>
+          <a href="/grids.html">World Grids</a>
+          <a href="/events.html">Events</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/directory.html" class="tpnav-dropdown-btn">Directory</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/manufacturers.html">Manufacturers</a>
+          <a href="/parts/">Transformer Parts &amp; Suppliers</a>
+          <a href="/components.html">Components &amp; Materials</a>
+          <a href="laboratories.html">Testing Labs</a>
+          <a href="services.html">Service &amp; Repair</a>
+          <a href="rental-emergency.html">Rental &amp; Emergency</a>
+          <a href="rfq.html">RFQ Board</a>
+          <a href="/ecosystem.html">Ecosystem</a>
+          <a href="lead-times/">Lead times</a>
+          <a href="bottlenecks/">Bottlenecks</a>
+          <a href="/directory.html" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:8px;font-weight:700;color:var(--amber)">All Directory Verticals →</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="tools.html" class="tpnav-dropdown-btn">Engineering</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/guides/">Practical Guides (IEC/IEEE)</a>
+          <a href="calculator.html">Design Calculator</a>
+          <a href="explorer.html">3D Explorer</a>
+          <a href="standards.html">Standards &amp; Codes</a>
+          <a href="knowledge.html">Knowledge Base</a>
+          <a href="/ai-lab/">AI Lab</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="/learn.html" class="tpnav-dropdown-btn">Learn</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/book/">26-Chapter Design Book</a>
+          <a href="/learn.html">Learning Hub</a>
+          <a href="/students.html">Students</a>
+          <a href="explorer.html">3D Models</a>
+          <a href="pricing.html#engineers">Plans ($199 / $599)</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="buyers-guide.html" class="tpnav-dropdown-btn">For Buyers</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="buyers-guide.html">Buyer's Guide</a>
+          <a href="/parts/">Find Parts &amp; Get Quotes</a>
+          <a href="lead-times/">Lead Times &amp; Bottlenecks</a>
+          <a href="spare-capacity/">Mid-Tier Makers</a>
+          <a href="buy-early/">Buy Early</a>
+          <a href="applications.html">Applications</a>
+          <a href="rfq.html">RFQ Board</a>
+        </div>
+      </div>
+      <div class="tpnav-dropdown">
+        <a href="pricing.html" class="tpnav-dropdown-btn">Pricing</a>
+        <div class="tpnav-dropdown-panel" role="menu">
+          <a href="/data.html#csv_tenders">Tenders CSV ($99)</a>
+          <a href="/data.html">Data CSVs</a>
+          <a href="pricing.html#engineers">Learning ($199)</a>
+          <a href="pricing.html#engineers">Engineering Pro ($599)</a>
+          <a href="verified.html">Verified Profiles</a>
+        </div>
+      </div>
+      <span class="tpnav-utils">
+        <a class="tp-x-link" href="https://x.com/transformerpath" target="_blank" rel="noopener" aria-label="TransformerPath on X" title="TransformerPath on X"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="search.html" title="Search" aria-label="Search">&#128269;</a>
+        <span class="tp-auth" data-tp-auth hidden></span>
+        <a href="/workspace.html" data-tp-account hidden>Account</a>
+        <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode" style="background:none;border:none;color:#fff;font-size:1.15rem;cursor:pointer;padding:8px;display:inline-flex;align-items:center">&#127769;</button>
+      </span>
+    </nav>
+  </div>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    // Night mode is the default; light is opt-in via the toggle.
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+
+    if (savedTheme === 'dark') html.setAttribute('data-theme', 'dark');
+    updateThemeIcon();
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateThemeIcon();
+    });
+
+    function updateThemeIcon() {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+    }
+  </script>
+  <script src="google-auth-config.js" defer></script>
+  <script src="tp-auth.js?v=1" defer></script>
+  <script src="tp-nav.js?v=9" defer></script>
+  <script src="tp-pwa.js?v=9" defer></script>
+  <script src="/directory-nav.js?v=1" defer></script>
+</header>
+<div id="c3d"></div>
+<div id="labelLayer"></div>
+<div id="topbar">
+  <h1>Shunt Reactor</h1>
+  <a href="academy.html">🏠 Hub</a>
+  <a href="learn.html">← design course</a>
+  
+</div>
+<div id="panel">
+  <div id="spec"></div>
+  <h2>Exploded view</h2>
+  <input type="range" id="explode" min="0" max="100" value="0" aria-label="Exploded view">
+  <h2>Components</h2>
+  <div id="toggles"></div>
+  <h2>View</h2>
+  <div class="btnrow"><button id="bRotate">⟳ Rotate</button><button id="bLabels" class="on">🏷 Labels</button><button id="bReset">⌂ Reset</button></div>
+  <h2>Selected part</h2>
+  <div id="info" aria-live="polite"></div>
+  <p id="note">Illustrative schematic for learning. Not to scale, not a manufacturing drawing; ratings are examples and construction varies by maker.</p>
+</div>
+<div id="help">🖱 drag = orbit · wheel = zoom · right-drag = pan · click = identify</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="tp-canvas-scroll.js"></script>
+<script>
+const container=document.getElementById('c3d');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+container.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x102842);scene.fog=new THREE.Fog(0x102842,450,1000);
+const camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,0.5,1200);
+scene.add(new THREE.HemisphereLight(0xbcd4ea,0x16202c,.95));
+const sun=new THREE.DirectionalLight(0xffffff,1);sun.position.set(80,150,100);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+const sc=sun.shadow.camera;sc.left=-120;sc.right=120;sc.top=160;sc.bottom=-40;sc.far=420;scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:0x0b1b2d,roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const std=(color,metal,rough,extra)=>new THREE.MeshStandardMaterial(Object.assign({color:color,metalness:metal,roughness:rough,side:THREE.DoubleSide},extra||{}));
+const M={core:std(0x566579,.7,.38),cu:std(0xc97a3d,.65,.42),sec:std(0x2f9e6a,.4,.5),paper:std(0xd9c596,0,.85),porc:std(0x8a4b34,.05,.35),
+ alu:std(0xcdd0d4,.85,.35),steel:std(0x8f9aa3,.6,.45),dark:std(0x343c44,.5,.5),tank:std(0xb9c1c2,.3,.5),cer:std(0xf1ede2,0,.5),
+ oil:std(0xd9a93a,0,.2,{transparent:true,opacity:.18,depthWrite:false}),ghost:std(0xb9c1c2,.3,.5,{transparent:true,opacity:.25,depthWrite:false})};
+/* builders: cutaway cylinders open toward the default camera */
+const CUT=.75;
+function add(g,geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);m.castShadow=!mat.transparent;m.receiveShadow=true;g.add(m);return m;}
+const box=(g,w,h,d,mat,x,y,z)=>add(g,new THREE.BoxGeometry(w,h,d),mat,x,y,z);
+const cyl=(g,r,h,mat,x,y,z,open)=>add(g,new THREE.CylinderGeometry(r,r,h,48,1,!!open,open?CUT+open/2:0,open?Math.PI*2-open:Math.PI*2),mat,x,y,z);
+const ring=(g,r,t,mat,x,y,z)=>{const m=add(g,new THREE.TorusGeometry(r,t,12,56),mat,x,y,z);m.rotation.x=Math.PI/2;return m;};
+function sheds(g,y0,y1,r,mat){const n=Math.floor((y1-y0)/3.4);for(let i=0;i<=n;i++){const y=y0+i*(y1-y0)/n;
+ add(g,new THREE.CylinderGeometry(r+.4,r+(i%2?2.2:3.2),.8,48,1,true,CUT+.8,Math.PI*2-1.6),mat,0,y,0);}
+ cyl(g,r,y1-y0,mat,0,(y0+y1)/2,0,1.6);}
+function tube(g,pts,r,mat){return add(g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]))),60,r,10,false),mat);}
+
+const info=document.getElementById('info'),toggles=document.getElementById('toggles'),layer=document.getElementById('labelLayer');
+let MODE=null,parts=[],explode=0,labelsOn=true,rotating=false,sph={r:200,th:CUT,ph:1.18};const target=new THREE.Vector3();
+function applyCam(){sph.ph=Math.max(.16,Math.min(1.52,sph.ph));sph.r=Math.max(50,Math.min(500,sph.r));
+ camera.position.set(target.x+sph.r*Math.sin(sph.ph)*Math.sin(sph.th),target.y+sph.r*Math.cos(sph.ph),target.z+sph.r*Math.sin(sph.ph)*Math.cos(sph.th));camera.lookAt(target);}
+function select(p){info.innerHTML='<b>'+p.name+'</b><br>'+p.desc;}
+function part(spec){const g=new THREE.Group();spec.build(g);g.traverse(o=>{o.userData.part=spec;});spec.g=g;return spec;}
+function setMode(key){
+ parts.forEach(p=>{scene.remove(p.g);p.el.remove();});toggles.innerHTML='';
+ MODE=MODES[key];parts=MODE.parts().map(part);
+ parts.forEach(p=>{scene.add(p.g);
+  const e=document.createElement('div');e.className='lbl';e.textContent=p.name;e.onclick=()=>select(p);layer.appendChild(e);p.el=e;
+  const l=document.createElement('label');l.className='tgl';l.innerHTML='<input type="checkbox" checked><span class="sw" style="background:'+p.sw+'"></span>'+p.name;
+  l.querySelector('input').onchange=ev=>{p.g.visible=ev.target.checked;};toggles.appendChild(l);});
+ document.getElementById('spec').innerHTML=MODE.spec;info.innerHTML=MODE.intro;
+ document.querySelectorAll('#modeswitch button').forEach(b=>b.classList.toggle('active',b.dataset.mode===key));
+ reset();applyExplode();}
+function reset(){sph={r:MODE.r,th:CUT,ph:1.18};target.set(0,MODE.cy,0);applyCam();}
+function applyExplode(){parts.forEach(p=>{const o=p.ex||[0,0,0];p.g.position.set(o[0]*explode,o[1]*explode,o[2]*explode);});}
+document.getElementById('explode').oninput=e=>{explode=e.target.value/100;applyExplode();};
+document.getElementById('bReset').onclick=reset;
+document.getElementById('bLabels').onclick=function(){labelsOn=!labelsOn;this.classList.toggle('on',labelsOn);};
+document.getElementById('bRotate').onclick=function(){rotating=!rotating;this.classList.toggle('on',rotating);};
+document.querySelectorAll('#modeswitch button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+const el=renderer.domElement;let dragging=false,panning=false,moved=0,px=0,py=0;
+el.addEventListener('contextmenu',e=>e.preventDefault());
+el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){moved=0;px=e.clientX;py=e.clientY;return;}dragging=true;moved=0;panning=(e.button===2||e.shiftKey);px=e.clientX;py=e.clientY;container.classList.add('dragging');});
+el.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+ if(panning){const s=sph.r*.0016,right=new THREE.Vector3().subVectors(camera.position,target).cross(camera.up).normalize();target.addScaledVector(right,-dx*s);target.y+=dy*s;}
+ else{sph.th-=dx*.005;sph.ph-=dy*.005;}applyCam();});
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+el.addEventListener('pointerup',e=>{dragging=false;container.classList.remove('dragging');
+ if(moved>=6||(e.pointerType==='touch'&&Math.abs(e.clientX-px)+Math.abs(e.clientY-py)>8))return;
+ mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,camera);
+ const hit=ray.intersectObjects(parts.filter(p=>p.g.visible).map(p=>p.g),true).find(h=>!h.object.material.transparent);
+ if(hit)select(hit.object.userData.part);});
+TPCanvasScroll.setPanY(el);
+TPCanvasScroll.bindWheel(el,e=>{sph.r*=1+Math.sign(e.deltaY)*.09;applyCam();});
+TPCanvasScroll.bindTwoFinger(el,g=>{if(g.zoom&&isFinite(g.zoom))sph.r*=g.zoom;if(g.dAngle)sph.th+=g.dAngle;applyCam();});
+TPCanvasScroll.bindZoomHint(container);
+const v=new THREE.Vector3();
+function tick(){requestAnimationFrame(tick);if(rotating){sph.th+=.004;applyCam();}
+ parts.forEach(p=>{if(!labelsOn||!p.g.visible){p.el.style.display='none';return;}
+  v.set(p.at[0],p.at[1],p.at[2]).add(p.g.position).project(camera);
+  if(v.z>1){p.el.style.display='none';return;}p.el.style.display='block';p.el.style.left=(v.x*.5+.5)*innerWidth+'px';p.el.style.top=(-v.y*.5+.5)*innerHeight+'px';});
+ renderer.render(scene,camera);}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+
+const PH=[-30,0,30], CUTW=1.9;
+const OIL={r:285,cy:55,
+ spec:'<b>Shunt reactor</b> · example 420 kV, 100 Mvar, three-phase, oil-immersed, gapped core · IEC 60076-6',
+ intro:'A shunt reactor absorbs the capacitive reactive power of long or lightly loaded lines and cables, holding voltage down. It has <b>one winding per phase and no secondary</b>. Example: 100 Mvar at 420 kV is about 137 A per phase (about 1,760 ohm per phase).',
+ parts:()=>[
+ {name:'Gapped core limbs',sw:'#566579',at:[-30,30,7],ex:[0,0,50],desc:'Each wound limb is a stack of short core blocks (often radially laminated discs) separated by non-magnetic gaps. Most of the magnetic energy is stored in the gaps, which keeps the reactor linear.',build:g=>{PH.forEach(x=>{for(let i=0;i<7;i++)cyl(g,6,5.4,M.core,x,17+i*6.8,0);});}},
+ {name:'Core gap spacers (ceramic)',sw:'#f1ede2',at:[0,47,7],ex:[0,14,50],desc:'Stiff ceramic spacers set the air (oil) gaps. The gaps pull together at twice supply frequency, so the stack is clamped hard to limit vibration and noise.',build:g=>{PH.forEach(x=>{for(let i=0;i<8;i++)cyl(g,5.2,1.4,M.cer,x,13.6+i*6.8,0);});}},
+ {name:'Yokes and side limbs',sw:'#8091a6',at:[46,36,6],ex:[0,0,-40],desc:'Top and bottom yokes plus two unwound side limbs (a five-limb frame) give the flux a return path, including zero-sequence flux.',build:g=>{[7,68].forEach(y=>box(g,102,11,13,M.core,0,y,0));[-46,46].forEach(x=>box(g,10,50,13,M.core,x,37.5,0));}},
+ {name:'Windings (star connected)',sw:'#c97a3d',at:[30,44,13],ex:[0,48,0],desc:'One high-voltage disc winding per limb. The three are star connected. One winding is shown cut away to expose its gapped limb.',build:g=>{PH.forEach((x,ph)=>{const cut=ph===0?2.4:.001;for(let i=0;i<22;i++){const m=add(g,new THREE.TorusGeometry(11.4,1,10,56,Math.PI*2-cut),M.cu,x,16+i*2.1,0);m.rotation.x=Math.PI/2;m.rotation.z=Math.PI/2-CUT+cut/2;}
+   [13,13.5].forEach(r=>cyl(g,r,1,M.paper,x,14,0,cut));cyl(g,8.2,50,M.paper,x,38,0,ph===0?3.6:.001);});}},
+ {name:'Clamping and tie rods',sw:'#d9c596',at:[-15,68,8],ex:[0,30,0],desc:'Frames and tie rods hold core and windings under pressure against vibration and through-fault forces.',build:g=>{[-7.6,7.6].forEach(z=>{[7,68].forEach(y=>box(g,106,5,2,M.steel,0,y,z));[-38,-15,15,38].forEach(x=>cyl(g,.9,62,M.alu,x,37.5,z));});}},
+ {name:'HV bushings (line)',sw:'#8a4b34',at:[-30,120,0],ex:[0,62,0],desc:'One condenser bushing per phase connects each winding to the line.',build:g=>{PH.forEach(x=>{cyl(g,3.4,6,M.steel,x,84,0);cyl(g,1.6,34,M.porc,x,104,0);for(let i=0;i<10;i++)add(g,new THREE.CylinderGeometry(2,4.2,1,32),M.porc,x,90+i*3,0);cyl(g,1,6,M.alu,x,124,0);tube(g,[[x,82,0],[x,73,-4],[x,62,-10],[x,40,-11]],.5,M.cu);});}},
+ {name:'Neutral bushing',sw:'#b5764a',at:[48,96,-8],ex:[30,56,0],desc:'The star point is brought out and earthed, either solidly or through a neutral grounding reactor used to help single-pole auto-reclosing.',build:g=>{cyl(g,1.2,14,M.porc,46,88,-9);for(let i=0;i<3;i++)add(g,new THREE.CylinderGeometry(1.6,3,.9,24),M.porc,46,85+i*3.4,-9);cyl(g,.7,4,M.alu,46,97,-9);
+   tube(g,[[-30,14,-12],[0,12,-13],[30,14,-12],[46,40,-11],[46,81,-9]],.5,M.steel);}},
+ {name:'Tank and magnetic shields',sw:'#b9c1c2',at:[-56,60,18],ex:[0,0,-70],desc:'Oil-filled tank (see-through here). Shields on the walls catch stray flux from the gapped limbs to limit heating and losses.',build:g=>{box(g,118,78,44,M.ghost,0,41,0);box(g,120,3,46,M.tank,0,1.5,0);[-40,-20,0,20,40].forEach(x=>box(g,9,58,1,M.core,x,38,-21));}},
+ {name:'Conservator and Buchholz relay',sw:'#9ea8aa',at:[70,100,0],ex:[46,30,0],desc:'Takes up oil expansion. The Buchholz relay in the connecting pipe detects gas and oil surges.',build:g=>{const c=cyl(g,8,34,M.tank,70,98,0);c.rotation.x=Math.PI/2;tube(g,[[56,80,0],[62,84,0],[68,91,0]],1.4,M.steel);box(g,5,4,4,M.cu,62,84,0);box(g,2,90,2,M.steel,72,45,0);}},
+ {name:'Radiators (ONAN)',sw:'#8094a5',at:[0,66,-38],ex:[0,0,-130],desc:'Losses leave through detachable radiators. Many units are natural oil, natural air; fans may be added on larger ratings.',build:g=>{[-1,1].forEach(s=>{if(s>0)return;[-36,-12,12,36].forEach(x=>{for(let i=0;i<7;i++)box(g,18,50,.9,M.steel,x,40,s*(27+i*2.2));[62,18].forEach(y=>box(g,3,3,20,M.dark,x,y,s*31));});});}}
+]};
+const MODES={oil:OIL};
+setMode('oil');tick();
+</script>
+<script src="tp-theme.js?v=1" defer></script>
+<script src="analytics.js?v=9" defer></script>
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a href="index.html" class="logo" style="font-size:1.2rem;display:inline-flex;align-items:center;gap:8px"><svg class="logo-mark" width="26" height="26" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#f5a623"><rect x="1" y="1" width="4" height="4"/><rect x="11" y="1" width="4" height="4"/><rect x="1" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/><rect x="5" y="2" width="6" height="2"/><rect x="12" y="5" width="2" height="6"/><rect x="5" y="12" width="6" height="2"/></g></svg><span class="word">Transformer<span class="accent">Path</span></span></a>
+        <p style="margin-top:12px">Independent transformer industry intelligence, engineering knowledge and data. Built for utilities, transformer manufacturers, component suppliers, EPCs, consultants and engineers.</p>
+      </div>
+      <div><p class="footer-col-label">INTELLIGENCE</p><a href="intel.html">Daily Intel</a><a href="archive.html">Intel Archive</a><a href="projects.html">Projects</a><a href="tenders.html">Tenders</a><a href="markets.html">Markets</a><a href="grids.html">Grids</a><a href="map.html">Industry Map</a><a href="events.html">Events</a></div>
+      <div><p class="footer-col-label">DIRECTORY</p><a href="manufacturers.html">Manufacturers</a><a href="directory.html">Directory Index</a><a href="components.html">Components &amp; Materials</a><a href="machinery.html">Machinery</a><a href="laboratories.html">Testing Labs</a><a href="services.html">Service &amp; Repair</a><a href="logistics.html">Logistics</a><a href="buyers.html">Buyers &amp; Utilities</a><a href="rfq.html">RFQ Board</a></div>
+      <div><p class="footer-col-label">ENGINEERING</p><a href="tools.html">Engineering Hub</a><a href="calculator.html">Design Calculator</a><a href="explorer.html">3D Interactive Models</a><a href="standards.html">Standards &amp; Codes</a><a href="knowledge.html">Knowledge Base</a><a href="case-studies.html">Case Studies</a></div>
+      <div><p class="footer-col-label">LEARN</p><a href="learn.html">Learning Hub</a><a href="engineer-track.html">Design Engineer Track</a><a href="academy.html">Academy 3D Tools</a><a href="books.html">Books</a><a href="education.html">Education</a></div>
+      <div><p class="footer-col-label">BUSINESS</p><a href="for-manufacturers.html">For Manufacturers</a><a href="pricing.html">Pricing Plans</a><a href="verified.html">Verified Profiles</a><a href="sponsor.html">Sponsorship</a><a href="associations.html">Associations</a><a href="media.html">Media</a></div>
+      <div><p class="footer-col-label">COMPANY</p><a href="about.html">About Us</a><a href="faq.html">FAQ</a><a href="methodology.html">Methodology</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="affiliate-disclosure.html">Affiliate disclosure</a></div>
+      <div><p class="footer-col-label">CONTACT</p>
+        <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a>
+        <a href="privacy.html#cookies" onclick="if(window.tpResetConsent){window.tpResetConsent();return false}">Cookie settings</a>
+        <a class="tp-li-btn tp-li-follow" data-linkedin-follow href="https://www.linkedin.com/company/transformerpath" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.1 2.5 2.5 0 0 1 0-5.1zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4z"/></svg>Follow us on LinkedIn</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 TransformerPath. All rights reserved.</div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.getElementById('theme-toggle');if(!b)return;var html=document.documentElement;
+function upd(){var d=html.getAttribute('data-theme')==='dark';b.textContent=d?'☀️':'🌙';}
+if((localStorage.getItem('theme')||'dark')==='dark')html.setAttribute('data-theme','dark');upd();
+b.addEventListener('click',function(){var d=html.getAttribute('data-theme')==='dark';
+if(d){html.removeAttribute('data-theme');localStorage.setItem('theme','light');}else{html.setAttribute('data-theme','dark');localStorage.setItem('theme','dark');}upd();});
+})();
+</script>
+<script src="tp-freshness.js?v=9" defer></script>
+<script src="tp-feedback.js?v=9" defer></script>
+</body>
+</html>
