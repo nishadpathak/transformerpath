@@ -329,3 +329,14 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
+
+/* Automated site assistant (tp-chat.js): prepared answers and quote requests. */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined' || document.getElementById('tp-chat-js')) return;
+  var s = document.createElement('script');
+  s.id = 'tp-chat-js';
+  s.src = '/tp-chat.js?v=1';
+  s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
