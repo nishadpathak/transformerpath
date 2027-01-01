@@ -787,8 +787,8 @@ async function main() {
     const verified = fs.readFileSync('verified.html', 'utf8');
     return start > 0 && card.indexOf('>Coming soon<') >= 0 && card.indexOf('$1,499') < 0
       && card.indexOf(link) < 0 && card.indexOf('buy.stripe.com') < 0
-      && verified.indexOf('<h2>Supplier Pro</h2>') >= 0
-      && verified.indexOf('<div class="price">Coming soon</div>') >= 0
+      && verified.indexOf('<h2>Featured Listing</h2>') >= 0
+      && /coming soon/i.test(verified)
       && verified.indexOf('$1,499') < 0 && verified.indexOf(link) < 0
       && pricingPage.indexOf('$49/mo') < 0 && pricingPage.indexOf('$49 / month') < 0;
   })());
@@ -830,17 +830,16 @@ async function main() {
       && hiddenPrice(intelProProduct(intel))
       && noPrice(card) && noPrice(intel);
   })());
-  check('verified founding offer uses the Verified Manufacturer name and is coming soon', (function () {
+  check('verified page sells the live $499 checkout and does not revive the founding offer', (function () {
     const html = fs.readFileSync('verified.html', 'utf8');
-    const at = html.indexOf('Verified Manufacturer founding offer');
-    const block = at < 0 ? '' : html.slice(at, html.indexOf('</p>', at));
-    return at >= 0 && block.indexOf('$199') >= 0 && block.indexOf('Coming soon') >= 0
-      && block.indexOf('buy.stripe.com') < 0 && block.indexOf('$499') >= 0
+    return html.indexOf('Verified Manufacturer founding offer') < 0
       && html.indexOf('Pay $499 one-time payment · covers 12 months') >= 0
       && html.indexOf('no auto-renewal') >= 0
       && html.indexOf('href="/checkout/?product=verified_manufacturer"') >= 0
       && html.indexOf(paid.PAYMENT_LINKS.verified_manufacturer.url) < 0
-      && paid.PAYMENT_LINKS.verified_manufacturer.amountCents === 49900;
+      && paid.PAYMENT_LINKS.verified_manufacturer.amountCents === 49900
+      && html.indexOf('Free vs Verified vs Featured') >= 0
+      && html.indexOf('never buys ranking') >= 0;
   })());
 
   delete process.env.STRIPE_PAYMENT_LINK_LEARNING;
