@@ -158,20 +158,12 @@ const VERIFIED = fs.readFileSync('verified.html', 'utf8');
 check('verified.Verified = $' + bp.verifiedSupplier.price, new RegExp('\\$' + bp.verifiedSupplier.price + '\\b').test(VERIFIED));
 check('verified Supplier Pro has no uncheckouted price',
   !new RegExp('\\$' + bp.proVerifiedSupplier.price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',?') + '\\b').test(VERIFIED)
-  && /<h2>Supplier Pro<\/h2>\s*<div class="price">Coming soon<\/div>/.test(VERIFIED)
   && VERIFIED.indexOf('bJe7sE7G88tv9g4aXwfYY0Y') < 0
   && !/mailto:hello@transformerpath\.com\?subject=Supplier%20Pro/.test(VERIFIED));
-check('verified has Listed (free) tier', /<h2>Listed<\/h2>[\s\S]*?<div class="price">Free<\/div>/.test(VERIFIED));
-check('verified founding offer is Verified Manufacturer, priced, and coming soon', (function () {
-  const price = String(bp.foundingVerified.price);
-  const at = VERIFIED.indexOf('Verified Manufacturer founding offer');
-  if (at < 0) return false;
-  const window = VERIFIED.slice(Math.max(0, at - 500), at + 800);
-  return window.indexOf('Verified Manufacturer founding offer') >= 0
-    && window.indexOf('Coming soon') >= 0
-    && window.indexOf('buy.stripe.com') < 0
-    && VERIFIED.indexOf('Pay $' + price) < 0;
-})());
+check('verified has a free listed tier', /<h2>(?:Listed|Free)<\/h2>[\s\S]*?<div class="price">Free<\/div>/.test(VERIFIED));
+check('verified founding offer is withdrawn and has no checkout', VERIFIED.indexOf('Verified Manufacturer founding offer') < 0
+  && VERIFIED.indexOf('Pay $' + String(bp.foundingVerified.price)) < 0
+  && VERIFIED.indexOf('Free vs Verified vs Featured') >= 0);
 
 // ── 3. Intel cadence + classification ─────────────────────────────────────
 const INTEL = fs.readFileSync('intel.html', 'utf8');
