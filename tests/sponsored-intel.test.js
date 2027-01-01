@@ -27,10 +27,14 @@ const intel = read('intel.html');
 const subscribe = read('subscribe.html');
 assert.ok(intel.indexOf('data-tp-sponsored-slot="empty"') !== -1);
 assert.ok(intel.indexOf('hidden') !== -1);
+assert.ok(intel.indexOf('display:flex;flex-wrap:wrap;gap:10px">\n    <aside class="tp-sponsored-slot"') === -1);
 assert.ok(subscribe.indexOf('data-tp-sponsored-slot="empty"') !== -1);
 assert.ok(/Sponsored/.test(intel) && /Sponsored/.test(subscribe));
 
 const kit = read('media-kit.html');
+assert.ok(kit.indexOf('data-mk="manufacturers"') !== -1);
+assert.ok(read('netlify.toml').indexOf('node build-media-kit.js') !== -1);
+assert.strictEqual(JSON.parse(read('data/sponsor-checkout.json')).products.brief_sponsor.label, 'Daily Brief preview Sponsored slot');
 const stats = JSON.parse(read('data/site-stats.json'));
 const intelDoc = JSON.parse(read('data/intel.json'));
 assert.ok(kit.indexOf(String(stats.manufacturers.toLocaleString('en-US'))) !== -1);

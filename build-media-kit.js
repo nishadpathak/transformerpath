@@ -33,12 +33,18 @@ function stamp(html, stats, intelItems) {
     intelItems: fmt(intelItems),
     statsUpdated: String(stats.updated || '')
   };
-  return html.replace(/\{\{([a-zA-Z]+)\}\}/g, function (_, key) {
+  let next = html.replace(/\{\{([a-zA-Z]+)\}\}/g, function (_, key) {
     if (!Object.prototype.hasOwnProperty.call(replacements, key)) {
       throw new Error('unknown media-kit token ' + key);
     }
     return replacements[key];
   });
+  Object.keys(replacements).forEach(function (key) {
+    const re = new RegExp('(data-mk="' + key + '">)([^<]*)(</)', 'g');
+    if (!re.test(next)) throw new Error('media-kit.html missing data-mk=' + key);
+    next = next.replace(new RegExp('(data-mk="' + key + '">)([^<]*)(</)', 'g'), '$1' + replacements[key] + '$3');
+  });
+  return next;
 }
 
 function build() {
