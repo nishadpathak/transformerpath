@@ -135,7 +135,7 @@ function response(status, location) {
       rating: '100 MVA',
       voltage: '132 kV',
       details: 'Supply one 100 MVA 132/33 kV power transformer to IEC 60076 for a substation extension.',
-      deadline: '2026-12-31',
+      deadline: new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10),
       consent: true,
       consent_version: leads.CONSENT_VERSION,
       consent_at: new Date().toISOString()
