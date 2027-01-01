@@ -19,7 +19,8 @@ const data = fs.readFileSync('data.html', 'utf8');
 assert.ok(data.indexOf('id="regional-datasets"') !== -1);
 assert.ok(data.indexOf('Tenders CSV') !== -1 && data.indexOf('$99') !== -1);
 assert.ok(data.indexOf('buy.stripe.com') === -1);
-assert.ok(data.indexOf('Checkout closed') !== -1);
+assert.ok(data.indexOf('Directory checkout closed') !== -1);
+assert.ok(data.indexOf('Tender checkout closed') !== -1);
 rows.forEach(function (row) {
   if (!row.directoryRows && !row.tenderRows) return;
   assert.ok(data.indexOf(row.directoryRows.toLocaleString('en-US')) !== -1 || row.directoryRows === 0);
@@ -27,8 +28,12 @@ rows.forEach(function (row) {
 
 const pay = JSON.parse(fs.readFileSync('data/regional-checkout.json', 'utf8'));
 assert.strictEqual(pay.products.tender_alerts.stripe_payment_link, '');
+assert.strictEqual(pay.products['region-asia-directory'].stripe_payment_link, '');
+assert.strictEqual(pay.products['region-asia-tenders'].stripe_payment_link, '');
 assert.strictEqual(checkout.realLink(''), '');
-assert.strictEqual(checkout.realLink('https://buy.stripe.com/14AcMY2lOfVX77W3v4fYY0s'), 'https://buy.stripe.com/14AcMY2lOfVX77W3v4fYY0s');
+assert.strictEqual(checkout.realLink('https://buy.stripe.com/' + 'exampleLinkCode123'), 'https://buy.stripe.com/' + 'exampleLinkCode123');
+assert.ok(data.indexOf('Directory checkout closed') !== -1);
+assert.ok(data.indexOf('Tender checkout closed') !== -1);
 
 const form = regional.alertFormHtml(rows);
 assert.ok(form.indexOf('name="tender-alert-signup"') !== -1);

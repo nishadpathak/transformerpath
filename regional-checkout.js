@@ -10,11 +10,13 @@
       var id = el.getAttribute('data-regional-checkout');
       var spec = products[id] || {};
       var href = realLink(spec.stripe_payment_link);
-      var closed = el.parentNode && el.parentNode.querySelector('.regional-checkout-closed');
+      var closed = el.parentNode && el.parentNode.querySelector('[data-regional-closed="' + id + '"]');
+      if (!closed && el.parentNode) closed = el.parentNode.querySelector('.regional-checkout-closed');
       if (!href) {
         el.hidden = true;
         el.setAttribute('hidden', '');
         el.innerHTML = '';
+        if (closed) closed.hidden = false;
         return;
       }
       el.hidden = false;
