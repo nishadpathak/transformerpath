@@ -55,6 +55,9 @@ ${assets}
 .ta-card input[type=email],.ta-card input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font:inherit;margin:6px 0 14px}
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:8px 0 14px}
 .ta-c{display:flex;gap:8px;align-items:center}
+.ta-card .ta-c input{width:auto;flex:none;margin:0}
+.ta-card .ta-c{justify-content:flex-start;text-align:left;font-weight:400}
+.ta-card legend{margin-bottom:4px}
 .ta-list{list-style:none;padding:0;margin:0}
 .ta-row{display:grid;gap:3px;padding:12px 0;border-bottom:1px solid var(--border)}
 .ta-row[hidden]{display:none}
