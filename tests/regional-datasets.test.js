@@ -15,6 +15,8 @@ assert.strictEqual(tenderTotal, tenders.tenders.length);
 assert.ok(rows.length <= 10);
 assert.strictEqual(regional.regionForRow({ region: 'Maharashtra', country: 'India' }), 'Asia');
 assert.strictEqual(regional.regionForRow({ region: 'Bavaria', country: 'Germany' }), 'Europe');
+assert.strictEqual(regional.regionForRow({ region: 'Rhineland-Palatinate', country: 'Germany' }), 'Europe');
+assert.strictEqual(regional.regionForRow({ region: 'East Asia', country: 'China' }), 'Asia');
 assert.strictEqual(regional.regionForRow({ region: '', country: 'China' }), 'Asia');
 assert.strictEqual(regional.regionForRow({ region: 'Eurasia', country: 'Türkiye' }), 'Eurasia');
 assert.strictEqual(regional.regionForRow({ region: '', country: '' }), 'Region not recorded');
