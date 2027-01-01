@@ -60,7 +60,7 @@ delete process.env.TP_JOBS_RFQ_PAYMENTS;
   });
 });
 check('button script does not embed a Stripe URL', fs.readFileSync('jobs-rfq-pay.js', 'utf8').indexOf('buy.stripe.com') === -1);
-check('jobs heading stays free until the flag paints it', fs.readFileSync('jobs.html', 'utf8').indexOf('Hiring? Post a Job — Free') !== -1);
+check('jobs heading stays unpaid until the flag paints checkout', fs.readFileSync('jobs.html', 'utf8').indexOf('Hiring? Post a job') !== -1 && fs.readFileSync('jobs.html', 'utf8').indexOf('Checkout is closed') !== -1);
 check('flag-on heading is only in the button script', fs.readFileSync('jobs-rfq-pay.js', 'utf8').indexOf('Submit a vacancy') !== -1);
 
 const products = JSON.parse(fs.readFileSync('data/products.json', 'utf8'));

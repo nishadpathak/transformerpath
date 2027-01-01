@@ -1252,10 +1252,18 @@
   status = 301
   force = true
 
+# A 301 from /jobs to /jobs/ loops: Netlify matches both paths as the same
+# rule, so /jobs/ redirects to itself. Rewrite to the board file instead.
 [[redirects]]
   from = "/jobs"
-  to = "/jobs.html"
-  status = 301
+  to = "/jobs/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/jobs/"
+  to = "/jobs/index.html"
+  status = 200
   force = true
 
 [[redirects]]

@@ -135,7 +135,7 @@ function response(status, location) {
       rating: '100 MVA',
       voltage: '132 kV',
       details: 'Supply one 100 MVA 132/33 kV power transformer to IEC 60076 for a substation extension.',
-      deadline: '2026-12-31',
+      deadline: '2027-12-31',
       consent: true,
       consent_version: leads.CONSENT_VERSION,
       consent_at: new Date().toISOString()
@@ -150,7 +150,7 @@ function response(status, location) {
     body: JSON.stringify({
       email: 'amina@acmetransformers.com', company: 'Acme Transformers', category: 'Power Transformer',
       rating: '100 MVA', details: 'Supply one 100 MVA 132/33 kV power transformer to IEC 60076 for a substation extension.',
-      deadline: '2026-12-31', consent: 'yes', consent_version: leads.CONSENT_VERSION, consent_at: new Date().toISOString(),
+      deadline: '2027-12-31', consent: 'yes', consent_version: leads.CONSENT_VERSION, consent_at: new Date().toISOString(),
       qualified_by_payment: true
     })
   })).body);
@@ -159,7 +159,7 @@ function response(status, location) {
   const offer = leads.autoMatch({
     email: 'amina@acmetransformers.com', company: 'Acme Transformers', category: 'Power Transformer',
     rating: '100 MVA', details: 'Supply one 100 MVA 132/33 kV power transformer to IEC 60076 for a substation extension.',
-    deadline: '2026-12-31', consent: true, consent_version: leads.CONSENT_VERSION, consent_at: '2026-10-15T08:00:00Z'
+    deadline: '2027-12-31', consent: true, consent_version: leads.CONSENT_VERSION, consent_at: '2026-10-15T08:00:00Z'
   }, [1, 2, 3, 4, 5, 6].map(function (n) { return { slug: 's' + n, name: 'S' + n, research_completeness: 6 - n }; }), '2026-10-15');
   check('automatic offer preserves matcher order', offer.offered.length === 5 && offer.offered[0].slug === 's1' && offer.offered[4].slug === 's5');
   check('job rules still reject a careers signal', jobs.isSpecificVacancyUrl('https://careers.gevernova.com/jobs?keywords=transformer') === false);
