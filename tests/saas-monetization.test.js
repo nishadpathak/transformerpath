@@ -12,5 +12,5 @@ for(const s of ['Tenders CSV — $99','Directory $149','Awards $49','Bundle $249
 assert(!/14-day (money-back )?guarantee/i.test(pricing.replace(/not a blanket (money-back )?guarantee/gi,'').replace(/no blanket 14-day guarantee/gi,'')),'no blanket guarantee');
 assert(data.includes('id="focused-data-packs"')&&data.includes('interest only, not on sale')&&data.includes('no price and no checkout'));
 assert(!/focused[^<]*\$\d/i.test(data.split('focused-data-packs')[1].split('</section>')[0]),'no invented pack price');
-assert(data.includes('id="regional-datasets"')&&data.includes('Checkout closed')&&data.includes('buy.stripe.com')===false);
+assert(data.includes('id="regional-datasets"')&&data.includes('Directory checkout closed')&&data.includes('Tender checkout closed')&&data.includes('buy.stripe.com')===false);
 console.log('saas-monetization PASS');
