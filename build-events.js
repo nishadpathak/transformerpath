@@ -543,6 +543,11 @@ function shell(title, desc, canonical, body, ld, eventId, flags) {
   const offerLine = flags.online
     ? 'Feature this event on TransformerPath — Featured Event is $299 per event.'
     : 'Feature your company on TransformerPath — Featured Event is $299 per event. Featured Exhibitor is planned at $399 per event; checkout is not open.';
+  /* Nothing is sold against an event that has ended. */
+  const offerBlock = flags.ended
+    ? '<div style="font-size:.85rem;color:var(--muted);margin-bottom:12px">This event has ended, so Featured Event checkout is closed for it.</div>' +
+      '<a class="btn btn-outline btn-sm" href="../../events.html">See upcoming events</a>'
+    : '<div style="font-size:.8rem;color:var(--muted);margin-bottom:12px">' + offerLine + '</div>' + pay + exhibitorInquiry;
   const robots = flags.noindex ? 'noindex,follow' : 'index,follow';
   const role = flags.role ? ' data-tp-event-role="' + esc(flags.role) + '"' : '';
   const eid = flags.eventId ? ' data-tp-event-id="' + esc(flags.eventId) + '"' : '';
@@ -560,9 +565,7 @@ function shell(title, desc, canonical, body, ld, eventId, flags) {
     (ld || '') +
     '</head>\n<body>\n' + HEAD + '\n<main id="main" tabindex="-1" class="c-wrap"' + role + eid + '>' + withBadge +
     '<div class="card" style="background:rgba(245,166,35,.08);border-color:var(--accent);padding:16px 18px;text-align:center;margin-top:24px">' +
-    '<div style="font-size:.8rem;color:var(--muted);margin-bottom:12px">' + offerLine + '</div>' +
-    pay +
-    exhibitorInquiry + '</div>' +
+    offerBlock + '</div>' +
     '<p style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:12px"><a href="../../events.html">Events</a> · <a href="../../exhibitions.html">Exhibitions</a></p>' +
     '</main>\n' + FOOT + '\n<script src="../../analytics.js?v=2" defer></script>\n</body>\n</html>';
 }
@@ -618,7 +621,7 @@ Object.keys(groups).forEach((slug) => {
     body,
     ldScript(hubUrl, hubCrumbs, hubEvent, [eventJsonld.seriesEditionsList(hubUrl, list)]),
     slug,
-    { role: 'hub', online: onlineSeries }
+    { role: 'hub', ended: list.every(isPast), online: onlineSeries }
   ));
 
   list.forEach((ev) => {
@@ -693,7 +696,7 @@ Object.keys(groups).forEach((slug) => {
       edBody,
       ldScript(edUrl, edCrumbs, eventInput),
       ev.id,
-      { role: 'edition', eventId: ev.id, noindex: noindex, online: schema.isOnlineEvent(ev),
+      { role: 'edition', ended: pastEd, eventId: ev.id, noindex: noindex, online: schema.isOnlineEvent(ev),
         alternates: stepGuide ? stepLocale.alternateTags() : '',
         ogDescription: ev.id === 'step-power-transformers-2027' ? eventSeo.editionMetaDescription(ev) : '' }
     ));
