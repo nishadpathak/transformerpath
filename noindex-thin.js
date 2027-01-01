@@ -46,6 +46,10 @@ function exemptSlugs() {
   return out;
 }
 
+/* Pages that already earn search clicks, impressions or visits stay indexed. */
+const keep = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'noindex-keep.json'), 'utf8')).paths);
+const urlPath = (rel) => '/' + rel.replace(/(^|\/)index\.html$/, '$1');
+
 const files = walk(root, []);
 const seen = new Map();
 const docs = files.map((file) => {
@@ -56,11 +60,14 @@ const docs = files.map((file) => {
 
 const exempt = exemptSlugs();
 const dropped = new Set();
+let kept = 0;
 for (const d of docs) {
   const parts = d.rel.split('/');
   /* Family hubs (family/index.html, family/usa.html) stay as they are. */
   if (parts.length < 3 || !FAMILIES.has(parts[0])) continue;
   if (parts.some((p) => exempt.has(p.replace(/\.html$/, '').toLowerCase()))) continue;
+  const url = urlPath(d.rel);
+  if (keep.has(url) || keep.has(url.replace(/\.html$/, ''))) { kept++; continue; }
   const own = d.list.reduce((n, s) => n + (seen.get(s) <= 3 ? s.split(/\s+/).length : 0), 0);
   if (own >= MIN) continue;
   let html = fs.readFileSync(d.file, 'utf8');
@@ -70,7 +77,7 @@ for (const d of docs) {
     ? html.replace(/<meta[^>]+name=["']robots["'][^>]*>/i, tag)
     : html.replace(/<\/head>/i, tag + '</head>');
   fs.writeFileSync(d.file, html);
-  dropped.add('/' + d.rel.replace(/index\.html$/, ''));
+  dropped.add(url);
 }
 
 let removed = 0;
@@ -84,5 +91,6 @@ for (const name of fs.readdirSync(root)) {
   });
   fs.writeFileSync(file, xml);
 }
-console.log('noindex-thin: ' + dropped.size + ' pages set to noindex, ' + removed + ' sitemap entries removed, ' + docs.length + ' pages read');
+console.log('noindex-thin: ' + dropped.size + ' pages set to noindex, ' + removed + ' sitemap entries removed, ' + kept +
+  ' kept for search traffic, ' + docs.length + ' pages read');
 if (dropped.size > docs.length * 0.6) throw new Error('noindex-thin: more than 60% of pages matched; refusing to ship');
