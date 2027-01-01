@@ -58,7 +58,9 @@ const banned = [
   [/\bfreelance\b|\blicen[cs]e\b/i, 'licence']
 ];
 banned.forEach(function (pair) {
-  check('no ' + pair[1], !pair[0].test(text));
+  // Guide URL slugs may contain "price"; only the wording counts.
+  const words = pair[1] === 'price wording' ? text.replace(/\]\([^)]*\)/g, ']') : text;
+  check('no ' + pair[1], !pair[0].test(words));
 });
 
 /* The dated Christmas specials answer (ends 31 Dec 2026) may name its own prices. */
