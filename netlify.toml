@@ -1259,6 +1259,24 @@
   force = true
 
 [[redirects]]
+  from = "/advertise"
+  to = "/media-kit.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/advertise/"
+  to = "/media-kit.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/advertise.html"
+  to = "/media-kit.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/intelligence"
   to = "/intelligence.html"
   status = 301
