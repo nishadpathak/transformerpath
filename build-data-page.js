@@ -229,9 +229,9 @@ function render(model) {
     card('csv_tenders', 'Tenders CSV', '$99', tenderBody, 'csv_tenders') + '\n' +
     card('csv_awards', 'Awards CSV', '$49', awardBody, 'csv_awards') + '\n' +
     card('csv_bundle', 'Bundle', '$249', bundleBody, 'csv_bundle') + '\n' +
+    '</div>\n' +
     regional.sectionHtml(model.regionalRows || []) + '\n' +
     '<section id="focused-data-packs"><h2>Focused data packs — interest only, not on sale</h2><p>Need only one capability vertical (for example OLTC or bushings) or tender window instead of a full register? Those slices are not products yet: there is no price and no checkout. Regional row counts are listed above from the live registers. Until a regional Payment Link exists, the full files above — Tenders $99, Directory $149, Awards $49, Bundle $249, one-time snapshots — are the purchasable options.</p></section>\n' +
-    '</div>\n' +
     '<h2>Licence</h2>\n' +
     '<p id="csv-licence">The public directory dataset record names <a href="' + DIRECTORY_LICENCE + '">' + DIRECTORY_LICENCE + '</a> as its licence. The Terms of Use say: ' + esc(TERMS_SENTENCE) + ' Each row of these CSV files also carries this licence line: ' + esc(csv.LICENCE) + '</p>\n' +
     '<h2>Delivery</h2>\n' +

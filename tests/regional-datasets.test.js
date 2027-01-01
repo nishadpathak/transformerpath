@@ -12,6 +12,7 @@ const dirTotal = rows.reduce(function (sum, row) { return sum + row.directoryRow
 const tenderTotal = rows.reduce(function (sum, row) { return sum + row.tenderRows; }, 0);
 assert.strictEqual(dirTotal, directory.companies.length);
 assert.strictEqual(tenderTotal, tenders.tenders.length);
+assert.ok(rows.length <= 9);
 
 require('../build-data-page').build();
 const data = fs.readFileSync('data.html', 'utf8');
