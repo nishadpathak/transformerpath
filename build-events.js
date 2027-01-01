@@ -526,7 +526,7 @@ function ldScript(pageUrl, crumbs, input, extraNodes) {
 
 function shell(title, desc, canonical, body, ld, eventId, flags) {
   flags = flags || {};
-  const badge = eventId ? paidListings.featuredEventHtml(eventId, PAID_LISTINGS) : '';
+  const badge = eventId ? paidListings.featuredEventHtml(eventId, PAID_LISTINGS) + paidListings.featuredExhibitorsHtml(eventId, PAID_LISTINGS) : '';
   const withBadge = badge && body.indexOf('</h1>') >= 0 ? body.replace('</h1>', '</h1>' + badge) : (badge + body);
   const pay = paidListings.featuredEventPayHtml({
     eventId: eventId || '',
@@ -534,20 +534,20 @@ function shell(title, desc, canonical, body, ld, eventId, flags) {
     className: 'btn btn-amber btn-sm',
     style: 'margin:0 8px 8px 0'
   });
-  /* An online session has no exhibitor floor. The $399 control is an unpaid
-   * offer, so it is omitted. A paid Featured Event badge still renders. */
-  const exhibitorInquiry = flags.online ? '' : paidListings.featuredExhibitorInquiryHtml({
+  /* An online session has no exhibitor floor, so the $399 exhibitor offer is
+   * omitted. A paid Featured Event badge still renders. */
+  const exhibitorPay = flags.online ? '' : paidListings.featuredExhibitorPayHtml({
     eventId: eventId || '',
     className: 'btn btn-outline'
   });
   const offerLine = flags.online
     ? 'Feature this event on TransformerPath — Featured Event is $299 per event.'
-    : 'Feature your company on TransformerPath — Featured Event is $299 per event. Featured Exhibitor is planned at $399 per event; checkout is not open.';
+    : 'Feature your company on TransformerPath — Featured Event is $299 per event. Featured Exhibitor is $399 per event.';
   /* Nothing is sold against an event that has ended. */
   const offerBlock = flags.ended
     ? '<div style="font-size:.85rem;color:var(--muted);margin-bottom:12px">This event has ended, so Featured Event checkout is closed for it.</div>' +
       '<a class="btn btn-outline btn-sm" href="../../events.html">See upcoming events</a>'
-    : '<div style="font-size:.8rem;color:var(--muted);margin-bottom:12px">' + offerLine + '</div>' + pay + exhibitorInquiry;
+    : '<div style="font-size:.8rem;color:var(--muted);margin-bottom:12px">' + offerLine + '</div>' + pay + exhibitorPay;
   const robots = flags.noindex ? 'noindex,follow' : 'index,follow';
   const role = flags.role ? ' data-tp-event-role="' + esc(flags.role) + '"' : '';
   const eid = flags.eventId ? ' data-tp-event-id="' + esc(flags.eventId) + '"' : '';

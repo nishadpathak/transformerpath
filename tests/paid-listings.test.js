@@ -65,15 +65,8 @@ async function main() {
   const checkout = require('../functions/create-checkout');
 
   const continuation = require('../functions/checkout-continue');
-  let exhibitorLeadWrites = 0;
-  continuation._leadInsertForTests = async function () { exhibitorLeadWrites++; return { saved: true }; };
-  const closedExhibitor = { httpMethod: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product: 'featured_exhibitor', email: 'buyer@example.test', event_id: 'middle-east-energy' }) };
-  const legacyExhibitor = await checkout.handler(closedExhibitor);
-  const currentExhibitor = await continuation.handler(closedExhibitor);
-  const htmlExhibitor = await continuation.handler({ httpMethod: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, queryStringParameters: { product: 'featured_exhibitor' }, body: 'email=buyer%40example.test' });
-  delete continuation._leadInsertForTests;
-  check('both site endpoints block new exhibitor checkout before lead write or Stripe', [legacyExhibitor,currentExhibitor].every(function (result) { const b = JSON.parse(result.body); return result.statusCode === 409 && b.error === 'checkout_unavailable' && !b.url && !b.payment_link; }) && exhibitorLeadWrites === 0);
-  check('no-script exhibitor checkout POST cannot redirect to payment', htmlExhibitor.statusCode === 409 && !htmlExhibitor.headers.Location && /checkout is not available/.test(htmlExhibitor.body));
+  const endedExhibitor = await checkout.handler({ httpMethod: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product: 'featured_exhibitor', email: 'buyer@example.test', event_id: 'gcc-power-2025' }) });
+  check('exhibitor checkout refuses an ended event', endedExhibitor.statusCode === 400 && JSON.parse(endedExhibitor.body).error === 'event ended');
 
   let res = await checkout.handler({ httpMethod: 'GET' });
   check('create-checkout GET is 405', res.statusCode === 405);
@@ -456,8 +449,8 @@ async function main() {
   });
   check('event pages use the payment link', cardPages.length > 20 && linkedPages.length === cardPages.length && leftoverWidgets.length === 0, 'cards=' + cardPages.length + ' linked=' + linkedPages.length + ' leftover=' + leftoverWidgets.length);
   const template = fs.readFileSync('build-events.js', 'utf8');
-  check('event card template keeps the active event and planned exhibitor prices distinct', template.includes('Featured Event is $299 per event. Featured Exhibitor is planned at $399 per event; checkout is not open.'));
-  check('online event cards omit the exhibitor inquiry', template.includes("flags.online ? '' : paidListings.featuredExhibitorInquiryHtml"));
+  check('event card template shows both event prices', template.includes('Featured Event is $299 per event. Featured Exhibitor is $399 per event.'));
+  check('online event cards omit the exhibitor inquiry', template.includes("flags.online ? '' : paidListings.featuredExhibitorPayHtml"));
 
   function jsHits(dir, hits) {
     fs.readdirSync(dir).forEach(function (name) {
@@ -490,17 +483,21 @@ async function main() {
   check('exhibitor payment link URL lives in that same constant', exhibitorHits.length === 1 && exhibitorHits[0] === './lib/paid-listings.js', exhibitorHits.join(','));
   ['events.html', 'pricing.html', 'sponsor.html', 'exhibitions.html'].forEach(function (file) {
     const html = fs.readFileSync(file, 'utf8');
-    check(file + ' shows an exhibitor inquiry without a payment link', html.includes('Ask about Featured Exhibitor') && !html.includes('/checkout/?product=featured_exhibitor') && !html.includes(exhibitorLink));
+    check(file + ' sells exhibitor placement through the checkout gate', html.includes('/checkout/?product=featured_exhibitor') && !html.includes(exhibitorLink));
   });
   const checkoutGate = require('../lib/checkout-gate');
-  check('cached and generated exhibitor CTAs resolve to the sponsor inquiry', checkoutGate.gateQuery({product:'featured_exhibitor',event:'middle-east-energy'}) === '/sponsor.html#featured-exhibitor' && checkoutGate.paymentUrl('featured_exhibitor') === '');
-  const inquiry = paid.featuredExhibitorInquiryHtml({eventId:'middle-east-energy'});
-  check('event and exhibition generator uses the inquiry component', inquiry.includes('/sponsor.html#featured-exhibitor') && inquiry.includes('data-track-event="middle-east-energy"') && !inquiry.includes('checkout') && fs.readFileSync('build-exhibitions.js','utf8').includes('paidListings.featuredExhibitorInquiryHtml'));
+  check('exhibitor CTAs resolve to the checkout gate', checkoutGate.gateQuery({product:'featured_exhibitor',event:'middle-east-energy'}).indexOf('/checkout/?product=featured_exhibitor') === 0);
+  const offer = paid.featuredExhibitorPayHtml({eventId:'middle-east-energy'});
+  check('event and exhibition generator uses the exhibitor pay component', offer.includes('/checkout/?product=featured_exhibitor') && offer.includes('event=middle-east-energy') && offer.includes('$399') && fs.readFileSync('build-exhibitions.js','utf8').includes('paidListings.featuredExhibitorPayHtml'));
+  const exRow = { product: 'featured_exhibitor', event_id: 'middle-east-energy', company_name: 'Example <Co>', website: 'https://example.test/', status: 'verified', reviewer: 'r', reviewed_at: '2027-01-02', verification_evidence: 'e' };
+  const exHtml = paid.featuredExhibitorsHtml('middle-east-energy', { listings: [exRow] });
+  check('a reviewed exhibitor renders on its event page', exHtml.includes('FEATURED EXHIBITOR') && exHtml.includes('Example &lt;Co&gt;') && exHtml.includes('rel="sponsored noopener"'));
+  check('an unreviewed or other-event exhibitor does not render', paid.featuredExhibitorsHtml('middle-east-energy', { listings: [Object.assign({}, exRow, { status: 'paid_pending_verification' })] }) === '' && paid.featuredExhibitorsHtml('other', { listings: [exRow] }) === '');
   const commerce = JSON.parse(fs.readFileSync('data/commerce.json', 'utf8'));
   const commerceExhibitor = commerce.sections.reduce(function (found, section) {
     return found || (section.products || []).filter(function (product) { return product.id === 'featured_exhibitor'; })[0];
   }, null);
-  check('commerce catalog describes the planned price but does not sell exhibitor placement', commerceExhibitor && commerceExhibitor.price === 399 && commerceExhibitor.checkout_available === false && !commerceExhibitor.payment_link && commerceExhibitor.cta_url === '/sponsor.html#featured-exhibitor');
+  check('commerce catalog sells exhibitor placement through the gate', commerceExhibitor && commerceExhibitor.price === 399 && !commerceExhibitor.payment_link && commerceExhibitor.cta_url === '/checkout/?product=featured_exhibitor');
   const retiredWebinarCode = '14A3co8Kc6ln77Wc1AfYY07';
   check('hosted webinar is not a sellable payment link', !paid.PAYMENT_LINKS.hosted_webinar && !paid.HOSTED_WEBINAR_PAYMENT_LINK);
   check('webinars page is not published', !fs.existsSync('webinars.html'));
@@ -1374,13 +1371,13 @@ async function main() {
       && card.indexOf('$699') < 0;
   })());
   check('pricing keeps the featured event link', pricingSource.indexOf('href="/checkout/?product=featured_event"') >= 0 && pricingSource.indexOf(link) < 0 && pricingSource.indexOf('Feature this event — $299') >= 0);
-  check('pricing separates exhibitor inquiries from legacy fulfilment', pricingSource.includes('Ask about Featured Exhibitor') && pricingSource.includes('paid=featured_exhibitor#contact') && !pricingSource.includes('/checkout/?product=featured_exhibitor'));
+  check('pricing sells exhibitor placement and keeps the fulfilment form', pricingSource.includes('/checkout/?product=featured_exhibitor') && pricingSource.includes('paid=featured_exhibitor#contact'));
   check('pricing adds featured listings plus tax', pricingSource.indexOf('id="featured-listings"') >= 0 && pricingSource.indexOf('href="/checkout/?product=featured_listing"') >= 0 && pricingSource.indexOf('href="/checkout/?product=featured_verified"') >= 0 && pricingSource.indexOf(paid.PAYMENT_LINKS.featured_listing.url) < 0 && pricingSource.indexOf('$299') >= 0 && pricingSource.indexOf('$699') >= 0 && pricingSource.indexOf('plus tax') >= 0);
   check('pricing adds the component sponsor', pricingSource.indexOf('id="component-sponsor"') >= 0 && pricingSource.indexOf('href="/checkout/?product=component_sponsor"') >= 0 && pricingSource.indexOf(paid.PAYMENT_LINKS.component_sponsor.url) < 0 && pricingSource.indexOf('Sponsor this section, $199/mo') >= 0 && pricingSource.indexOf('plus tax') >= 0);
   const pricingText = pricingSource.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   check('pricing featured prices use yr and mo labels', pricingSource.indexOf('$299/yr') >= 0 && pricingSource.indexOf('$699/yr') >= 0 && pricingSource.indexOf('$199/mo') >= 0 && !/\$\d[\d,]*\s*\/\s*year\b/i.test(pricingText));
   const advertisePage = fs.readFileSync('sponsor.html', 'utf8');
-  check('sponsorship preserves other offers and separates the exhibitor inquiry', advertisePage.includes('Ask about Featured Exhibitor') && !advertisePage.includes('/checkout/?product=featured_exhibitor') && advertisePage.includes('id="featured-listings"') && advertisePage.includes('id="component-sponsor"') && advertisePage.includes('core steel') && advertisePage.includes('$199/mo plus tax'));
+  check('sponsorship preserves other offers and sells the exhibitor placement', advertisePage.includes('/checkout/?product=featured_exhibitor') && advertisePage.includes('id="featured-listings"') && advertisePage.includes('id="component-sponsor"') && advertisePage.includes('core steel') && advertisePage.includes('$199/mo plus tax'));
 
   const claimFile = fs.readFileSync('claim.html', 'utf8');
   const claimNote = claimFile.slice(claimFile.indexOf('id="claimSetupNote"'), claimFile.indexOf('id="claimSetupNote"') + 420);
