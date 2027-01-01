@@ -1066,8 +1066,12 @@ for (const [file, fn, label] of jobs) {
     fs.writeFileSync(file, page, 'utf8');
     if (file === 'jobs.html') {
       const indexHtml = page
-        .replace(/<link rel="canonical" href="https:\/\/transformerpath.com\/jobs\/?">/, '<link rel="canonical" href="https://transformerpath.com/jobs.html">')
-        .replace(/<meta property="og:url" content="https:\/\/transformerpath.com\/jobs\/?">/, '<meta property="og:url" content="https://transformerpath.com/jobs.html">');
+        .replace(/<title>[\s\S]*?<\/title>/, '<title>Post a transformer job | TransformerPath</title>')
+        .replace(/<link rel="canonical" href="https:\/\/transformerpath.com\/jobs(?:\.html|\/)?">/, '<link rel="canonical" href="https://transformerpath.com/jobs.html">\n<meta name="robots" content="noindex,follow">')
+        .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Post a transformer job | TransformerPath">')
+        .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Post one transformer vacancy for review on transformerpath.com/jobs/. The apply URL is checked before listing. Checkout stays closed until a Payment Link exists">')
+        .replace(/<meta property="og:url" content="https:\/\/transformerpath.com\/jobs(?:\.html|\/)?">/, '<meta property="og:url" content="https://transformerpath.com/jobs.html">')
+        .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Post one transformer vacancy for review on transformerpath.com/jobs/. The apply URL is checked before listing. Checkout stays closed until a Payment Link exists">');
       fs.writeFileSync('jobs/index.html', indexHtml, 'utf8');
     }
     console.log('OK  ' + file.padEnd(18) + ' pre-rendered ' + String(out.records).padStart(6) + ' records');
