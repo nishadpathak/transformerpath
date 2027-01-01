@@ -17,8 +17,21 @@
   var KEY = 'tp-cookie-consent';
   var started = false;
 
-  function getConsent() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function setConsent(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  // The choice is shared with sourcing. and services. through a first-party
+  // cookie, because localStorage is per host.
+  var SHARED = /(^|\.)transformerpath\.com$/i.test(location.hostname || '');
+  function sharedCookie(value, maxAge) {
+    if (!SHARED) return;
+    try { document.cookie = 'tp_consent=' + value + '; domain=.transformerpath.com; path=/; max-age=' + maxAge + '; SameSite=Lax; Secure'; } catch (e) {}
+  }
+  function getConsent() {
+    try {
+      var m = SHARED && /(?:^|;\s*)tp_consent=(accepted|essential)(?:;|$)/.exec(document.cookie || '');
+      if (m) { localStorage.setItem(KEY, m[1]); return m[1]; }
+      return localStorage.getItem(KEY);
+    } catch (e) { return null; }
+  }
+  function setConsent(v) { try { localStorage.setItem(KEY, v); } catch (e) {} sharedCookie(v, 31536000); }
 
   function notify(value) {
     try {
@@ -39,7 +52,7 @@
       'font-size:.82rem;line-height:1.4;');
     b.innerHTML =
       '<div class="tp-consent-inner">' +
-      '<div class="tp-consent-copy">Essential cookies run the site. Accept adds Google Analytics cookies and Microsoft Clarity session replay. Ads by Google AdSense. <a href="/privacy.html">Privacy policy</a>.</div>' +
+      '<div class="tp-consent-copy">Essential cookies run the site. Accept adds Google Analytics cookies and Microsoft Clarity session replay. Ads by Google AdSense. <a href="' + (/^(sourcing|services)\./i.test(location.hostname || '') ? 'https://transformerpath.com' : '') + '/privacy.html">Privacy policy</a>.</div>' +
       '<div class="tp-consent-actions">' +
       '<button type="button" data-c="accept">Accept</button>' +
       '<button type="button" data-c="essential">Essential only</button>' +
@@ -100,6 +113,7 @@
 
   window.tpResetConsent = function () {
     try { localStorage.removeItem(KEY); } catch (e) {}
+    sharedCookie('', 0);
     started = false;
     notify(getConsent());
     var existing = document.getElementById('tp-consent');
