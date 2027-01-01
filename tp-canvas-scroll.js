@@ -229,3 +229,27 @@
   if (document.readyState === 'complete') init();
   else window.addEventListener('load', init);
 })();
+
+/* De-crowd callouts: keep a readable set, hide ones that would touch. The
+ * hidden parts can still be clicked, and zooming in brings labels back. */
+(function () {
+  if (typeof document === 'undefined' || !window.requestAnimationFrame) return;
+  var frame = 0;
+  function tick() {
+    window.requestAnimationFrame(tick);
+    if (frame++ % 3) return;
+    var els = document.querySelectorAll('.lbl, .tp3d-lbl');
+    var max = window.innerWidth <= 760 ? 6 : 10, kept = [];
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.style.display === 'none') continue;
+      var r = el.getBoundingClientRect();
+      var hit = kept.length >= max || kept.some(function (k) {
+        return r.left < k.right + 14 && r.right > k.left - 14 && r.top < k.bottom + 16 && r.bottom > k.top - 16;
+      });
+      el.style.visibility = hit ? 'hidden' : '';
+      if (!hit) kept.push(r);
+    }
+  }
+  window.requestAnimationFrame(tick);
+})();

@@ -410,6 +410,9 @@ body {
   transform: scale(1.25);
 }
 
+/* desktop: caption sits at the top so it never covers the toolbar */
+@media (min-width: 1000px) { #lab-caption { left: 14px; transform: none; top: 132px; bottom: auto; width: 300px; } }
+
 /* mode & view toolbar — bottom-left */
 #lab-toolbar {
   position: absolute;
