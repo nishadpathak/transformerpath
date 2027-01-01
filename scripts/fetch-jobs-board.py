@@ -146,6 +146,45 @@ def hammond():
     return rows
 
 
+def resa():
+    base = 'https://recruiting2.ultipro.com/RES1015RPLLC/JobBoard/dc0817a6-b35b-4938-ae2a-d5d14087e134'
+    d = js(base + '/JobBoardView/LoadSearchResults', {'opportunitySearch': {'Top': 200, 'Skip': 0, 'QueryString': 'transformer', 'OrderBy': [], 'Filters': []},
+           'matchCriteria': {'PreferredJobs': [], 'Educations': [], 'LicenseAndCertifications': [], 'Skills': [], 'hasNoLicenses': False, 'SkippedSkills': []}})
+    rows = []
+    for o in d['opportunities']:
+        if not re.search(r'transformer|field tech|power systems', o['Title'], re.I):
+            continue
+        a = (o.get('Locations') or [{}])[0].get('Address') or {}
+        country = (a.get('Country') or {}).get('Name', '')
+        place = ', '.join(x for x in [a.get('City'), (a.get('State') or {}).get('Name'), country] if x)
+        rows.append(row('RESA Power', o['Title'], place, f"{base}/OpportunityDetail?opportunityId={o['Id']}", day(o.get('PostedDate')), country))
+    return rows
+
+
+def pinpoint(employer, slug):
+    rows = []
+    for j in js(f'https://{slug}.pinpointhq.com/postings.json')['data']:
+        loc = j.get('location') or {}
+        place = loc.get('name') or ', '.join(x for x in [loc.get('city'), loc.get('province')] if x)
+        rows.append(row(employer, j['title'], place, j['url'], '', 'United States'))
+    return rows
+
+
+def nowak():
+    t = req('https://www.careers-page.com/the-nowak-group')
+    rows = []
+    for m in re.finditer(r'<a href="(/the-nowak-group/job/[A-Z0-9]+)" class="text-secondary">\s*<h5[^>]*>\s*(.*?)\s*(?:<i [^>]*></i>\s*)?</h5>.*?fa-map-marker-alt"\s*></i>\s*(.*?)\s*</span>', t, re.S):
+        title = re.sub(r'\s+', ' ', m.group(2))
+        if not re.search(r'transformer|neta|test|substation|relay', title, re.I):
+            continue
+        place = re.sub(r'\s+', ' ', m.group(3))
+        parts = place.split(', ')
+        if len(parts) == 3 and parts[0] == parts[1]:
+            place = f'{parts[0]}, {parts[2]}'
+        rows.append(row('The Nowak Group (recruiter)', title, place, 'https://www.careers-page.com' + m.group(1), '', place.split(',')[-1].strip()))
+    return rows
+
+
 def paylocity(employer, path):
     t = req('https://recruiting.paylocity.com/recruiting/jobs/All/' + path)
     m = re.search(r'window\.pageData = (\{.*?\});\s*\n', t, re.S)
@@ -168,6 +207,9 @@ SOURCES = [
     ('Hammond Power Solutions', hammond),
     ('Maddox', lambda: greenhouse('Maddox Transformer', 'maddoxindustrialtransformer')),
     ('CAM TRAN', lambda: workable('CAM TRAN', 'camtran')),
+    ('RESA Power', resa),
+    ('Emerald Transformer', lambda: pinpoint('Emerald Transformer', 'emeraldtransformer')),
+    ('Nowak Group', nowak),
     ('VanTran', lambda: paylocity('VanTran Transformers', 'bcdf9e68-390f-4301-9ef0-35fa3efddf66/VanTran')),
 ]
 
