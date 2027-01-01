@@ -30,6 +30,12 @@
     });
   }
 
+  // Rows of several buttons must keep saying what each one follows.
+  function named(b, text) {
+    var name = b.closest('.intel-follow-row') && b.getAttribute('data-follow-label');
+    return name ? text.replace(/^(Follow(ing)?)/, '$1 ' + name).replace('Sign in to follow', 'Follow ' + name) : text;
+  }
+
   function init() {
     var buttons = Array.prototype.slice.call(document.querySelectorAll('.follow-btn'));
     if (!buttons.length) return;
@@ -39,7 +45,8 @@
     if (!TP || !TP.ready || !TP.user) {
       buttons.forEach(function (b) {
         b.setAttribute('aria-disabled', 'true');
-        b.innerHTML = 'Sign in to follow';
+        b.innerHTML = named(b, 'Sign in to follow');
+        b.title = 'Sign in to follow';
         b.onclick = function () { window.location.href = '/workspace.html'; };
       });
       // One-time: listen for auth to upgrade buttons.
@@ -54,7 +61,7 @@
         var label = b.getAttribute('data-follow-label') || subject;
         TP.isFollowing(type, subject).then(function (is) {
           b.classList.toggle('following', !!is);
-          b.innerHTML = is ? 'Following ✓' : 'Follow';
+          b.innerHTML = named(b, is ? 'Following ✓' : 'Follow');
           b.setAttribute('aria-pressed', is ? 'true' : 'false');
         });
       });
@@ -69,7 +76,7 @@
         var was = b.classList.contains('following');
         var done = was ? TP.unfollow(type, subject) : TP.follow({ type: type, subject: subject, label: label });
         done.then(function (ok) {
-          if (ok) { b.classList.toggle('following', !was); b.innerHTML = was ? 'Follow' : 'Following ✓'; b.setAttribute('aria-pressed', was ? 'false' : 'true'); }
+          if (ok) { b.classList.toggle('following', !was); b.innerHTML = named(b, was ? 'Follow' : 'Following ✓'); b.setAttribute('aria-pressed', was ? 'false' : 'true'); }
         });
       };
     });
