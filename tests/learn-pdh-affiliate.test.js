@@ -10,13 +10,14 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
-const PDH_URL = 'https://pdh-pro.com?fpr=transformerpath-197f5d';
+const COURSE = 'https://www.pdh-pro.com/course/power-transformer-maintenance?fpr=transformerpath-197f5d';
+const CATEGORY = 'https://www.pdh-pro.com/course_category/electrical-engineering?fpr=transformerpath-197f5d';
 const surfaces = [
-  ['learn.html', 'learn'],
-  ['academy.html', 'academy'],
-  ['jobs.html', 'jobs'],
+  ['learn.html', 'learn', COURSE],
+  ['academy.html', 'academy', COURSE],
+  ['jobs.html', 'jobs', CATEGORY],
 ];
-for (const [file, placement] of surfaces) {
+for (const [file, placement, PDH_URL] of surfaces) {
   const html = read(file);
   const linkIdx = html.indexOf('href="' + PDH_URL + '"');
   assert(linkIdx !== -1, file + ' links to the PDH Pro affiliate URL');
