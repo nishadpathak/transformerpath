@@ -54,7 +54,7 @@ assert.ok(twice.indexOf('data-tp-monetization') < twice.indexOf('data-tp-seo="re
  'calculator.html', 'markets/saudi-arabia/index.html'].forEach(function (rel) {
   assert.strictEqual(ads.wantsAds(rel), false, rel);
 });
-assert.strictEqual(ads.slotConfigured(), false, 'slot still placeholder/collapsed — do not claim ad revenue');
+assert.strictEqual(ads.slotConfigured(), true, 'in-content ad unit id is set');
 
 /* Data page packaging clarity. */
 const data = fs.readFileSync(path.join(root, 'data.html'), 'utf8');
