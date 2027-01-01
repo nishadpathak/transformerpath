@@ -166,6 +166,14 @@
       ]
     },
     {
+      "id": "sourcing_desk",
+      "label": "Matched sourcing RFQs when available",
+      "delivery": "built",
+      "products": [
+        "verified"
+      ]
+    },
+    {
       "id": "buyer_inquiry_routing",
       "label": "Direct buyer inquiry routing",
       "delivery": "coming_soon",
@@ -569,6 +577,11 @@
             {
               "id": "logo_brochure_upload",
               "label": "Logo, catalogue PDF and photo gallery",
+              "delivery": "built"
+            },
+            {
+              "id": "sourcing_desk",
+              "label": "Matched sourcing RFQs when available",
               "delivery": "built"
             },
             {
