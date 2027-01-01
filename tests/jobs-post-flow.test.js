@@ -17,8 +17,10 @@ assert.ok(html.indexOf('data-jobs-rfq-pay="jobs" hidden') !== -1);
 assert.ok(html.indexOf('Checkout is closed') !== -1);
 assert.ok(html.indexOf('$199') !== -1 && html.indexOf('$299') !== -1);
 assert.ok(/moderat|review/i.test(html));
-assert.ok(toml.indexOf('from = "/jobs/"') !== -1 && toml.indexOf('to = "/jobs.html"') !== -1);
-assert.ok(toml.indexOf('status = 200') !== -1);
+assert.ok(toml.indexOf('from = "/jobs"') !== -1 && toml.indexOf('to = "/jobs/"') !== -1);
+assert.ok(fs.existsSync('jobs/index.html'));
+assert.ok(fs.readFileSync('jobs/index.html', 'utf8').indexOf('Checkout is closed') !== -1);
+assert.ok(toml.indexOf('from = "/jobs/"') === -1 || toml.indexOf('to = "/jobs.html"') === -1);
 
 const review = fs.readFileSync('tests/review-automation.test.js', 'utf8');
 assert.ok(review.indexOf("deadline: '2027-12-31'") !== -1);
