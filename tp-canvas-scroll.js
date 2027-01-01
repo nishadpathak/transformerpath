@@ -253,3 +253,35 @@
   }
   window.requestAnimationFrame(tick);
 })();
+
+/* The 3D pages' title bar and mode buttons sat underneath the site header, so
+ * the buttons could not be clicked. Keep the bar (and the panel) below it. */
+(function () {
+  if (typeof document === 'undefined') return;
+  function place() {
+    var bar = document.getElementById('topbar'), head = document.querySelector('body > header');
+    if (!bar || !head || getComputedStyle(bar).position !== 'absolute') return;
+    bar.style.top = '';
+    var sw = document.getElementById('modeswitch'), narrow = window.innerWidth <= 760;
+    if (sw) {
+      bar.style.flexWrap = narrow ? 'wrap' : '';
+      bar.style.height = narrow ? 'auto' : '';
+      bar.style.padding = narrow ? '8px 10px' : '';
+      sw.style.marginLeft = narrow ? '0' : '';
+    }
+    var gap = head.getBoundingClientRect().bottom - bar.getBoundingClientRect().top;
+    var panel = document.getElementById('panel');
+    if (panel) { panel.style.top = ''; panel.style.maxHeight = ''; }
+    if (gap <= 2) return;
+    bar.style.top = (bar.offsetTop + gap) + 'px';
+    if (panel && window.innerWidth > 760) {
+      var top = bar.offsetTop + bar.offsetHeight + 6;
+      panel.style.top = top + 'px';
+      panel.style.maxHeight = 'calc(100% - ' + (top + 16) + 'px)';
+    }
+  }
+  function later() { setTimeout(place, 100); }
+  window.addEventListener('load', function () { place(); setTimeout(place, 1200); setTimeout(place, 4000); });
+  window.addEventListener('resize', later);
+  document.addEventListener('click', later);
+})();
