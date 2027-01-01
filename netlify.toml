@@ -1254,8 +1254,14 @@
 
 [[redirects]]
   from = "/jobs"
-  to = "/jobs.html"
+  to = "/jobs/"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/jobs/"
+  to = "/jobs.html"
+  status = 200
   force = true
 
 [[redirects]]

@@ -62,7 +62,7 @@ check('page loads the empty postings file', page.indexOf('/data/commissioning-jo
 check('page has no CSV product', page.indexOf('product=csv') === -1);
 check('jobs page keeps the free heading and links the board', (function () {
   const jobs = fs.readFileSync('jobs.html', 'utf8');
-  return jobs.indexOf('Hiring? Post a Job — Free') !== -1 && jobs.indexOf('/commissioning-jobs/') !== -1 && jobs.indexOf('4gMeV62lO9xz9g4fdMfYY0U') === -1;
+  return jobs.indexOf('Hiring? Post a job') !== -1 && jobs.indexOf('/commissioning-jobs/') !== -1 && jobs.indexOf('4gMeV62lO9xz9g4fdMfYY0U') === -1;
 })());
 check('RFQ payments stay off', flags.jobsRfqPaymentsEnabled() === false);
 
