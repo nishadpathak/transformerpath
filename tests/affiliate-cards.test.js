@@ -6,8 +6,8 @@ const assert = require('assert');
 const { PARTNERS, PAGES, card, stamp, START } = require('../build-affiliate-cards.js');
 
 const analytics = fs.readFileSync('analytics.js', 'utf8');
-const subIdRule = new RegExp('^(?:guides|knowledge|markets)_[a-z0-9_]{1,80}_(?:qima|pdh_pro|volza)$');
-assert(analytics.includes('(?:guides|knowledge|markets)_[a-z0-9_]{1,80}_(?:qima|pdh_pro|volza)'), 'analytics keeps the new sub-ids');
+const subIdRule = new RegExp('^(?:guides|knowledge|markets)_[a-z0-9_]{1,80}_(?:qima|pdh_pro|volza|ctc)$');
+assert(analytics.includes('(?:guides|knowledge|markets)_[a-z0-9_]{1,80}_(?:qima|pdh_pro|volza|ctc)'), 'analytics keeps the new sub-ids');
 assert(analytics.includes('activities|guides|knowledge|markets'), 'analytics keeps the new placements');
 
 for (const [file, key, placement, subId] of PAGES) {
