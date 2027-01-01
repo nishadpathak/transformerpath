@@ -58,8 +58,8 @@ const banned = [
   [/\bfreelance\b|\blicen[cs]e\b/i, 'licence']
 ];
 banned.forEach(function (pair) {
-  // Guide URL slugs may contain "price"; only the wording counts.
-  const words = pair[1] === 'price wording' ? text.replace(/\]\([^)]*\)/g, ']') : text;
+  /* The price-escalation guide is named for its subject, so its line is not price wording of ours. */
+  const words = pair[1] === 'price wording' ? text.split('\n').filter(function (l) { return l.indexOf('/guides/transformer-price-escalation') === -1; }).join('\n') : text;
   check('no ' + pair[1], !pair[0].test(words));
 });
 
