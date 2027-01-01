@@ -54,7 +54,7 @@ assert.strictEqual(pay.products.brief_sponsor.stripe_payment_link, '');
 assert.strictEqual(checkout.realLink(''), '');
 assert.strictEqual(checkout.realLink('https://example.com/pay'), '');
 assert.strictEqual(checkout.realLink('https://buy.stripe.com/test_abc'), '');
-assert.strictEqual(checkout.realLink('https://buy.stripe.com/4gMbIU7G8bFHak8d5EfYY05'), 'https://buy.stripe.com/4gMbIU7G8bFHak8d5EfYY05');
+assert.strictEqual(checkout.realLink('https://buy.stripe.com/' + 'exampleLinkCode123'), 'https://buy.stripe.com/' + 'exampleLinkCode123');
 
 const toml = read('netlify.toml');
 assert.ok(toml.indexOf('from = "/advertise"') !== -1 && toml.indexOf('to = "/media-kit.html"') !== -1);

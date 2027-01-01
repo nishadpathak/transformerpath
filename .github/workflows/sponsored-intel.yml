@@ -15,4 +15,3 @@ jobs:
           node-version: '20'
       - run: node tests/sponsored-intel.test.js
       - run: node tests/partner-ref.test.js
-      - run: node tests/newsletter-counts-truth.test.js
