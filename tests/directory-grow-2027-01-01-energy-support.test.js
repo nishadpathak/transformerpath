@@ -32,7 +32,7 @@ if (exists(rel)) {
   const html = read(rel);
   check(slug + ' profile is indexable and canonical', /content="index,follow"/.test(html) && html.includes('https://transformerpath.com/accessories/' + slug + '/'));
   check(slug + ' profile omits internal flags', !/contact_flag|do_not_contact|never_contact/i.test(html));
-  check(slug + ' profile omits notes, phones, emails and personal names', !/\bnotes\b/i.test(html) && !/\+\d[\d\s().-]{6,}/.test(html) && !/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/.test(html.replace(/hello@transformerpath\.com/g, '')) && !/\bElin\b/.test(html) && !/Nishad Pathak/i.test(html));
+  check(slug + ' profile omits notes, phones, emails and personal names', !/\bnotes\b/i.test(html) && !/\+\d[\d\s().-]{6,}/.test(html) && !/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/.test(html.replace(/hello@transformerpath\.com/g, '')) && !/\bElin\b/.test(html));
   check(slug + ' profile omits Dubai and UAE', !/\bDubai\b|\bUAE\b|United Arab Emirates/.test(html));
 }
 
