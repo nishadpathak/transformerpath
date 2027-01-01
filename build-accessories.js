@@ -117,6 +117,17 @@ function groupLocations(s) {
   return items.length ? '<section aria-labelledby="group-locations"><h2 id="group-locations">Worldwide group locations</h2><p>These are group sites, not all part of this local legal entity. Confirm the site and the scope for your order.</p><ul>' + items.join('') + '</ul></section>' : '';
 }
 
+/* The part pages this supplier appears on, each with a quote button for it. */
+const { PARTS } = require('./build-part-hubs');
+function partQuoteHtml(s) {
+  if (/inactive|retired/i.test(String(s.listing_status || ''))) return '';
+  const parts = PARTS.filter((p) => fs.existsSync('parts/' + p.slug + '/index.html') && (s.categories || []).some((c) => p.match.test(c)));
+  if (!parts.length) return '';
+  return '<h2>Request a quote by part</h2><ul>' + parts.map((p) =>
+    '<li><a href="/parts/' + p.slug + '/" style="color:var(--accent)">' + esc(p.plural) + '</a> · <a href="/rfq.html?spec=' + encodeURIComponent(p.plural) + '&amp;company=' + encodeURIComponent(s.name) + '" style="color:var(--accent);font-weight:600" data-track="rfq_started" data-track-supplier="' + esc(s.name) + '">Request quote</a></li>').join('') +
+    '</ul><p style="font-size:.8rem;color:var(--muted)">Your request goes to TransformerPath for review, not straight to the company. No price or stock is checked here.</p>';
+}
+
 function page(s) {
   const slug = accessoryPublicSlug(s);
   const url = 'https://transformerpath.com/accessories/' + slug + '/';
@@ -144,6 +155,7 @@ function page(s) {
     exhibitorTags.block(exhibitorTags.forSlug(slug), { claim: true, officialWebsite: s.website }) +
     ((s.categories && s.categories.length) ? '<h2>Product categories</h2><div style="margin:4px 0 8px">' + catPills(s.categories) + '</div>' : '') +
     groupLocations(s) +
+    partQuoteHtml(s) +
     compLinks(s) +
     '<h2>Company record</h2><table>' +
     '<tr><th>Company</th><td>' + esc(s.name) + (s.parent_group ? ' <span class="sub-l">(' + esc(s.parent_group) + ')</span>' : '') + '</td></tr>' +
