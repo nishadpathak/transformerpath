@@ -16,7 +16,7 @@
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
 <link rel="stylesheet" href="style.css?v=16">
 <link rel="stylesheet" href="tp-nav.css?v=16">
-<link rel="stylesheet" href="find-a-part.css?v=1">
+<link rel="stylesheet" href="find-a-part.css?v=2">
 <script src="tp-theme.js?v=15" defer></script>
 <script src="tp-parts.js?v=1" defer></script>
 </head>
@@ -27,7 +27,7 @@
 </header>
 <main id="main" tabindex="-1" class="part-main">
   <section class="part-hero" aria-labelledby="part-title">
-    <p class="part-kicker">SOURCING PILOT · THREE PART FAMILIES</p>
+    <p class="part-kicker">SOURCING PILOT · PART AND EQUIPMENT FAMILIES</p>
     <h1 id="part-title">Find a transformer part</h1>
     <p>Start with the part, not the company. Check published specs, see who makes or supplies it, and open a draft RFQ for the items you choose.</p>
   </section>
@@ -37,8 +37,8 @@
   <section id="parts-app" aria-labelledby="parts-results-title">
     <form id="parts-filters" class="part-filters" role="search" aria-label="Find transformer parts" hidden>
       <div><label for="part-search">Model, material or supplier</label><input id="part-search" type="search" maxlength="100" placeholder="e.g. RD11, nitrile, 25 kV"></div>
-      <div><label for="part-category">Part family</label><select id="part-category"><option value="">All part families</option><option value="bushing">Bushings</option><option value="gasket">Gaskets</option><option value="tap-changer">Tap changers</option></select></div>
-      <div><label for="part-role">Supplier role</label><select id="part-role"><option value="">All supplier roles</option><option>Manufacturer</option><option>Distributor / stockist</option></select></div>
+      <div><label for="part-category">Part family</label><select id="part-category"><option value="">All part families</option><option value="bushing">Bushings</option><option value="gasket">Gaskets</option><option value="tap-changer">Tap changers</option><option value="dga">Dissolved gas analysis</option><option value="sampling">Oil sampling</option><option value="moisture">Water content</option><option value="oil-treatment">Oil treatment</option><option value="hv-test">High-voltage test sets</option></select></div>
+      <div><label for="part-role">Supplier role</label><select id="part-role"><option value="">All supplier roles</option><option>Manufacturer</option><option>Supplier</option><option>Distributor / stockist</option></select></div>
       <button type="reset" class="part-action">Clear filters</button>
     </form>
     <h2 id="parts-results-title">Source-backed options</h2>
@@ -124,6 +124,76 @@
       <dl class="part-specs"><div><dt>Highest equipment voltage (Um)</dt><dd>72.5 / 123 / 170 kV by configuration</dd></div><div><dt>Maximum rated through-current</dt><dd>1,300 A</dd></div><div><dt>Maximum rated step voltage</dt><dd>4,500 V</dd></div><div><dt>Tap changer type</dt><dd>Vacuum on-load</dd></div></dl>
       <p class="part-evidence">Source checked <time datetime="2026-11-25">25 Nov 2026</time>. <a href="https://www.reinhausen.com/fileadmin/downloadcenter/products/oltc/vr/flyer/in5062036_en.pdf">Supplier specification<span class="sr-only"> for VACUTAP VR · VRS III 1300 Y</span></a> · <a href="/accessories/maschinenfabrik-reinhausen-mr-reinhausen-group/">Directory profile<span class="sr-only"> for Maschinenfabrik Reinhausen</span></a></p>
       <button type="button" class="part-action" data-shortlist="mr-vrs-iii-1300-y" aria-pressed="false" aria-label="Shortlist VACUTAP VR · VRS III 1300 Y" hidden>Shortlist</button>
+    </article>
+    <article class="part-card" data-part-id="mobil-gc-2" aria-labelledby="part-mobil-gc-2">
+      <p class="part-tags">Dissolved gas analysis <span>·</span> Model</p>
+      <h3 id="part-mobil-gc-2"><a href="/find-a-part/mobil-gc-2/">Mobil GC 2</a></h3>
+      <p class="part-supplier">Energy Support GmbH <span>·</span> Germany <span>·</span> <strong>Manufacturer</strong></p>
+      <img src="/media/portable-dga-gas-chromatograph.webp" alt="Portable gas chromatograph in an open rugged case, with the front-panel brand mark blurred" width="640" height="360" loading="lazy">
+      <p>Portable gas chromatograph for on-site dissolved-gas analysis. The product page states ASTM D3612, IEC 60567, and 11 gases plus total gas content.</p>
+      <dl class="part-specs"><div><dt>Standards</dt><dd>ASTM D3612 and IEC 60567</dd></div><div><dt>Gases</dt><dd>11 gases plus total gas content</dd></div><div><dt>Measurement</dt><dd>Gas-in-oil analysis with vacuum extraction and GC</dd></div><div><dt>Measuring range</dt><dd>0.1 – 100,000 ppm</dd></div></dl>
+      <p class="part-evidence">Source checked <time datetime="2027-01-01">1 Jan 2027</time>. <a href="https://energy-support.de/en/produkte/mobil-gc-2">Official product page<span class="sr-only"> for Mobil GC 2</span></a> · <a href="/education/energy-support/">Company listing<span class="sr-only"> for Energy Support GmbH</span></a></p>
+      <button type="button" class="part-action" data-shortlist="mobil-gc-2" aria-pressed="false" aria-label="Shortlist Mobil GC 2" hidden>Shortlist</button>
+    </article>
+    <article class="part-card" data-part-id="toga-gc-2" aria-labelledby="part-toga-gc-2">
+      <p class="part-tags">Dissolved gas analysis <span>·</span> Model</p>
+      <h3 id="part-toga-gc-2"><a href="/find-a-part/toga-gc-2/">Toga GC 2</a></h3>
+      <p class="part-supplier">Energy Support GmbH <span>·</span> Germany <span>·</span> <strong>Manufacturer</strong></p>
+      <img src="/media/laboratory-dga-gas-chromatograph.webp" alt="Laboratory gas chromatograph with a syringe autosampler carousel, brand mark blurred" width="640" height="360" loading="lazy">
+      <p>Laboratory gas chromatograph with mercury-free vacuum degassing. The product page states 11 dissolved gases and total gas content to ASTM D3612 and IEC 60567.</p>
+      <dl class="part-specs"><div><dt>Standards</dt><dd>ASTM D3612 and IEC 60567</dd></div><div><dt>Gases</dt><dd>11 gases plus total gas content</dd></div><div><dt>Degassing</dt><dd>Multi-stage mercury-free vacuum degassing</dd></div><div><dt>Hydrocarbon sensitivity</dt><dd>0.1 ppm</dd></div></dl>
+      <p class="part-evidence">Source checked <time datetime="2027-01-01">1 Jan 2027</time>. <a href="https://energy-support.de/en/produkte/toga-gc-2">Official product page<span class="sr-only"> for Toga GC 2</span></a> · <a href="/education/energy-support/">Company listing<span class="sr-only"> for Energy Support GmbH</span></a></p>
+      <button type="button" class="part-action" data-shortlist="toga-gc-2" aria-pressed="false" aria-label="Shortlist Toga GC 2" hidden>Shortlist</button>
+    </article>
+    <article class="part-card" data-part-id="online-dga" aria-labelledby="part-online-dga">
+      <p class="part-tags">Dissolved gas analysis <span>·</span> Model</p>
+      <h3 id="part-online-dga"><a href="/find-a-part/online-dga/">Online DGA Monitoring</a></h3>
+      <p class="part-supplier">Energy Support GmbH <span>·</span> Germany <span>·</span> <strong>Manufacturer</strong></p>
+      <img src="/media/online-dga-monitoring-cabinet.webp" alt="Open outdoor cabinet for online dissolved-gas monitoring, with the internal brand mark blurred" width="640" height="360" loading="lazy">
+      <p>Online dissolved-gas monitor for power transformers. The product page states ASTM D3612, IEC 60567, 11 gases plus total gas content, and up to 3 transformers.</p>
+      <dl class="part-specs"><div><dt>Standards</dt><dd>ASTM D3612 and IEC 60567</dd></div><div><dt>Gases</dt><dd>11 gases plus total gas content</dd></div><div><dt>Degassing</dt><dd>Vacuum extraction, ASTM D3612 Method A</dd></div><div><dt>Transformers</dt><dd>Up to 3 with one device</dd></div></dl>
+      <p class="part-evidence">Source checked <time datetime="2027-01-01">1 Jan 2027</time>. <a href="https://energy-support.de/en/produkte/online-dga">Official product page<span class="sr-only"> for Online DGA Monitoring</span></a> · <a href="/education/energy-support/">Company listing<span class="sr-only"> for Energy Support GmbH</span></a></p>
+      <button type="button" class="part-action" data-shortlist="online-dga" aria-pressed="false" aria-label="Shortlist Online DGA Monitoring" hidden>Shortlist</button>
+    </article>
+    <article class="part-card" data-part-id="osm2-pro" aria-labelledby="part-osm2-pro">
+      <p class="part-tags">Oil sampling <span>·</span> Model</p>
+      <h3 id="part-osm2-pro"><a href="/find-a-part/osm2-pro/">OSM2 Pro</a></h3>
+      <p class="part-supplier">Energy Support GmbH <span>·</span> Germany <span>·</span> <strong>Manufacturer</strong></p>
+      <img src="/media/automatic-oil-sampling-box.webp" alt="Open portable oil sampling case holding four glass syringes, panel and side brand marks blurred" width="640" height="360" loading="lazy">
+      <p>Automatic oil sampling box for contamination-free insulating-oil samples at the transformer. The official product page states compliance with DIN EN 60475.</p>
+      <dl class="part-specs"><div><dt>Standard</dt><dd>DIN EN 60475</dd></div><div><dt>Weight</dt><dd>7.5 kg without syringes; 8 kg with 4 filled 50 ml syringes</dd></div><div><dt>Dimensions</dt><dd>40 × 30 × 23 cm</dd></div><div><dt>Syringes</dt><dd>4 × 50 ml</dd></div></dl>
+      <p class="part-evidence">Source checked <time datetime="2027-01-01">1 Jan 2027</time>. <a href="https://energy-support.de/en/produkte/osm2-pro">Official product page<span class="sr-only"> for OSM2 Pro</span></a> · <a href="/education/energy-support/">Company listing<span class="sr-only"> for Energy Support GmbH</span></a></p>
+      <button type="button" class="part-action" data-shortlist="osm2-pro" aria-pressed="false" aria-label="Shortlist OSM2 Pro" hidden>Shortlist</button>
+    </article>
+    <article class="part-card" data-part-id="pocket-titrator-kf" aria-labelledby="part-pocket-titrator-kf">
+      <p class="part-tags">Water content <span>·</span> Model</p>
+      <h3 id="part-pocket-titrator-kf"><a href="/find-a-part/pocket-titrator-kf/">Pocket Titrator KF</a></h3>
+      <p class="part-supplier">Energy Support GmbH <span>·</span> Germany <span>·</span> <strong>Manufacturer</strong></p>
+      <img src="/media/coulometric-karl-fischer-titrator.webp" alt="Portable coulometric Karl Fischer titrator with glass cell, front brand marks blurred" width="640" height="360" loading="lazy">
+      <p>Portable coulometric Karl Fischer analyser for water content. The product page states direct sample injection and automatic electrolysis control.</p>
+      <dl class="part-specs"><div><dt>Method</dt><dd>Coulometric Karl Fischer titration</dd></div><div><dt>Measuring range</dt><dd>1 ppm – 100 %</dd></div><div><dt>Sensitivity</dt><dd>Smaller than 1 ppm</dd></div><div><dt>Resolution</dt><dd>0.1 µg</dd></div></dl>
+      <p class="part-evidence">Source checked <time datetime="2027-01-01">1 Jan 2027</time>. <a href="https://energy-support.de/en/produkte/pocket-titrator-kf">Official product page<span class="sr-only"> for Pocket Titrator KF</span></a> · <a href="/education/energy-support/">Company listing<span class="sr-only"> for Energy Support GmbH</span></a></p>
+      <button type="button" class="part-action" data-shortlist="pocket-titrator-kf" aria-pressed="false" aria-label="Shortlist Pocket Titrator KF" hidden>Shortlist</button>
+    </article>
+    <article class="part-card" data-part-id="es-2000" aria-labelledby="part-es-2000">
+      <p class="part-tags">Oil treatment <span>·</span> Model</p>
+      <h3 id="part-es-2000"><a href="/find-a-part/es-2000/">ES 2000</a></h3>
+      <p class="part-supplier">Energy Support GmbH <span>·</span> Germany <span>·</span> <strong>Manufacturer</strong></p>
+      <img src="/media/online-oil-drying-filtration-unit.webp" alt="Online oil drying and filtration unit on a metal stand, tank and housing brand marks blurred" width="640" height="360" loading="lazy">
+      <p>Online insulating-oil drying and filtration unit. The product page states bypass filtration during transformer operation, without shutting the transformer down.</p>
+      <dl class="part-specs"><div><dt>Process</dt><dd>Bypass filtration, online during transformer operation</dd></div><div><dt>Filter fineness</dt><dd>3 µm absolute</dd></div><div><dt>Residual moisture</dt><dd>&lt; 5 ppm stable residual moisture</dd></div><div><dt>Drying capacity</dt><dd>1,500 ml per drying cartridge</dd></div></dl>
+      <p class="part-evidence">Source checked <time datetime="2027-01-01">1 Jan 2027</time>. <a href="https://energy-support.de/en/produkte/es-2000">Official product page<span class="sr-only"> for ES 2000</span></a> · <a href="/education/energy-support/">Company listing<span class="sr-only"> for Energy Support GmbH</span></a></p>
+      <button type="button" class="part-action" data-shortlist="es-2000" aria-pressed="false" aria-label="Shortlist ES 2000" hidden>Shortlist</button>
+    </article>
+    <article class="part-card" data-part-id="ac-dielectric-test-sets" aria-labelledby="part-ac-dielectric-test-sets">
+      <p class="part-tags">High-voltage test sets <span>·</span> Product family</p>
+      <h3 id="part-ac-dielectric-test-sets"><a href="/find-a-part/ac-dielectric-test-sets/">AC Dielectric Test Sets</a></h3>
+      <p class="part-supplier">Maker: High Voltage, Inc. <span>·</span> Supplier: Energy Support GmbH <span>·</span> Germany <span>·</span> <strong>Supplier</strong></p>
+      <img src="/media/ac-dielectric-hv-test-sets.webp" alt="Two portable high-voltage AC dielectric test sets in open cases, brand marks blurred" width="640" height="360" loading="lazy">
+      <p>AC dielectric test sets offered by Energy Support GmbH. The product page names High Voltage, Inc. as the maker and describes portable VLF AC test sets.</p>
+      <dl class="part-specs"><div><dt>Maker</dt><dd>High Voltage, Inc.</dd></div><div><dt>Supplier</dt><dd>Energy Support GmbH</dd></div><div><dt>Technology</dt><dd>VLF – Very Low Frequency, AC technology</dd></div><div><dt>Use</dt><dd>Functional, diagnostic, breakdown and preventive maintenance testing</dd></div></dl>
+      <p class="part-evidence">Source checked <time datetime="2027-01-01">1 Jan 2027</time>. <a href="https://energy-support.de/en/produkte/high-voltage-inc">Official product page<span class="sr-only"> for AC Dielectric Test Sets</span></a> · <a href="/education/energy-support/">Company listing<span class="sr-only"> for Energy Support GmbH</span></a></p>
+      <button type="button" class="part-action" data-shortlist="ac-dielectric-test-sets" aria-pressed="false" aria-label="Shortlist AC Dielectric Test Sets" hidden>Shortlist</button>
     </article>
     </div>
     <section class="part-shortlist" id="part-shortlist" aria-labelledby="part-shortlist-title" hidden>

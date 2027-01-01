@@ -1,0 +1,343 @@
+{
+  "updated": "2027-01-01",
+  "note": "Source-backed equipment product records for the find-a-part catalogue. Specs are taken only from the cited official product page or datasheet. No price is published on those pages.",
+  "company": {
+    "name": "Energy Support GmbH",
+    "slug": "energy-support",
+    "country": "Germany",
+    "city": "Neuss",
+    "website": "https://www.energy-support.de"
+  },
+  "products": [
+    {
+      "id": "mobil-gc-2",
+      "slug": "mobil-gc-2",
+      "name": "Mobil GC 2",
+      "category": "dga",
+      "category_label": "Dissolved gas analysis",
+      "kind": "Model",
+      "role": "Manufacturer",
+      "maker": "Energy Support GmbH",
+      "supplier": "Energy Support GmbH",
+      "description": "Portable gas chromatograph for on-site dissolved-gas analysis. The product page states ASTM D3612, IEC 60567, and 11 gases plus total gas content.",
+      "source_url": "https://energy-support.de/en/produkte/mobil-gc-2",
+      "datasheet_url": "https://energy-support.de/web/datenblaetter/Mobil-GC-2-Datasheet-EN.pdf",
+      "image": "/media/portable-dga-gas-chromatograph.webp",
+      "image_alt": "Portable gas chromatograph in an open rugged case, with the front-panel brand mark blurred",
+      "specs": [
+        {
+          "label": "Standards",
+          "value": "ASTM D3612 and IEC 60567"
+        },
+        {
+          "label": "Gases",
+          "value": "11 gases plus total gas content"
+        },
+        {
+          "label": "Measurement",
+          "value": "Gas-in-oil analysis with vacuum extraction and GC"
+        },
+        {
+          "label": "Measuring range",
+          "value": "0.1 – 100,000 ppm"
+        },
+        {
+          "label": "Resolution",
+          "value": "0.1 ppm"
+        },
+        {
+          "label": "Internal gas supply",
+          "value": "Argon and hydrogen, up to 40 h continuous operation"
+        },
+        {
+          "label": "Weight",
+          "value": "19 kg"
+        },
+        {
+          "label": "Dimensions",
+          "value": "480 × 500 × 310 mm"
+        },
+        {
+          "label": "Housing",
+          "value": "Pelicase"
+        }
+      ]
+    },
+    {
+      "id": "toga-gc-2",
+      "slug": "toga-gc-2",
+      "name": "Toga GC 2",
+      "category": "dga",
+      "category_label": "Dissolved gas analysis",
+      "kind": "Model",
+      "role": "Manufacturer",
+      "maker": "Energy Support GmbH",
+      "supplier": "Energy Support GmbH",
+      "description": "Laboratory gas chromatograph with mercury-free vacuum degassing. The product page states 11 dissolved gases and total gas content to ASTM D3612 and IEC 60567.",
+      "source_url": "https://energy-support.de/en/produkte/toga-gc-2",
+      "datasheet_url": "https://energy-support.de/web/datenblaetter/Toga-GC-2-Datasheet-EN.pdf",
+      "image": "/media/laboratory-dga-gas-chromatograph.webp",
+      "image_alt": "Laboratory gas chromatograph with a syringe autosampler carousel, brand mark blurred",
+      "specs": [
+        {
+          "label": "Standards",
+          "value": "ASTM D3612 and IEC 60567"
+        },
+        {
+          "label": "Gases",
+          "value": "11 gases plus total gas content"
+        },
+        {
+          "label": "Degassing",
+          "value": "Multi-stage mercury-free vacuum degassing"
+        },
+        {
+          "label": "Hydrocarbon sensitivity",
+          "value": "0.1 ppm"
+        },
+        {
+          "label": "Sample volume",
+          "value": "30 – 50 ml"
+        },
+        {
+          "label": "Autosampler",
+          "value": "Optional, 16 or 32 syringes"
+        },
+        {
+          "label": "Power consumption",
+          "value": "< 500 W"
+        },
+        {
+          "label": "Weight",
+          "value": "28 kg"
+        },
+        {
+          "label": "Dimensions",
+          "value": "520 × 330 × 370 mm"
+        }
+      ]
+    },
+    {
+      "id": "online-dga",
+      "slug": "online-dga",
+      "name": "Online DGA Monitoring",
+      "category": "dga",
+      "category_label": "Dissolved gas analysis",
+      "kind": "Model",
+      "role": "Manufacturer",
+      "maker": "Energy Support GmbH",
+      "supplier": "Energy Support GmbH",
+      "description": "Online dissolved-gas monitor for power transformers. The product page states ASTM D3612, IEC 60567, 11 gases plus total gas content, and up to 3 transformers.",
+      "source_url": "https://energy-support.de/en/produkte/online-dga",
+      "datasheet_url": "https://energy-support.de/web/datenblaetter/Online-DGA-V2-Handout-EN.pdf",
+      "image": "/media/online-dga-monitoring-cabinet.webp",
+      "image_alt": "Open outdoor cabinet for online dissolved-gas monitoring, with the internal brand mark blurred",
+      "specs": [
+        {
+          "label": "Standards",
+          "value": "ASTM D3612 and IEC 60567"
+        },
+        {
+          "label": "Gases",
+          "value": "11 gases plus total gas content"
+        },
+        {
+          "label": "Degassing",
+          "value": "Vacuum extraction, ASTM D3612 Method A"
+        },
+        {
+          "label": "Transformers",
+          "value": "Up to 3 with one device"
+        },
+        {
+          "label": "Housing",
+          "value": "AC-controlled outdoor cabinet, IP55"
+        },
+        {
+          "label": "Dimensions",
+          "value": "1700 × 1600 × 700 mm (W × H × D)"
+        },
+        {
+          "label": "Power supply",
+          "value": "230 V, 50–60 Hz, 1400 W"
+        },
+        {
+          "label": "Calibration",
+          "value": "Built-in 10 L calibration gas mixture"
+        }
+      ]
+    },
+    {
+      "id": "osm2-pro",
+      "slug": "osm2-pro",
+      "name": "OSM2 Pro",
+      "category": "sampling",
+      "category_label": "Oil sampling",
+      "kind": "Model",
+      "role": "Manufacturer",
+      "maker": "Energy Support GmbH",
+      "supplier": "Energy Support GmbH",
+      "description": "Automatic oil sampling box for contamination-free insulating-oil samples at the transformer. The official product page states compliance with DIN EN 60475.",
+      "source_url": "https://energy-support.de/en/produkte/osm2-pro",
+      "datasheet_url": "https://energy-support.de/web/uploads/4c79019f-OSM2-Handout-Master-2026-EN.pdf",
+      "image": "/media/automatic-oil-sampling-box.webp",
+      "image_alt": "Open portable oil sampling case holding four glass syringes, panel and side brand marks blurred",
+      "specs": [
+        {
+          "label": "Standard",
+          "value": "DIN EN 60475"
+        },
+        {
+          "label": "Weight",
+          "value": "7.5 kg without syringes; 8 kg with 4 filled 50 ml syringes"
+        },
+        {
+          "label": "Dimensions",
+          "value": "40 × 30 × 23 cm"
+        },
+        {
+          "label": "Syringes",
+          "value": "4 × 50 ml"
+        },
+        {
+          "label": "Sample media",
+          "value": "Mineral oil, natural ester, synthetic oil"
+        },
+        {
+          "label": "Battery",
+          "value": "4 Ah NiMH, 12 V DC"
+        },
+        {
+          "label": "Flush volumes",
+          "value": "4 / 3 / 2 / 1.1 / 0.55 l"
+        }
+      ]
+    },
+    {
+      "id": "pocket-titrator-kf",
+      "slug": "pocket-titrator-kf",
+      "name": "Pocket Titrator KF",
+      "category": "moisture",
+      "category_label": "Water content",
+      "kind": "Model",
+      "role": "Manufacturer",
+      "maker": "Energy Support GmbH",
+      "supplier": "Energy Support GmbH",
+      "description": "Portable coulometric Karl Fischer analyser for water content. The product page states direct sample injection and automatic electrolysis control.",
+      "source_url": "https://energy-support.de/en/produkte/pocket-titrator-kf",
+      "datasheet_url": "https://energy-support.de/web/datenblaetter/Pocket-Titrator-KF-Datasheet-EN.pdf",
+      "image": "/media/coulometric-karl-fischer-titrator.webp",
+      "image_alt": "Portable coulometric Karl Fischer titrator with glass cell, front brand marks blurred",
+      "specs": [
+        {
+          "label": "Method",
+          "value": "Coulometric Karl Fischer titration"
+        },
+        {
+          "label": "Measuring range",
+          "value": "1 ppm – 100 %"
+        },
+        {
+          "label": "Sensitivity",
+          "value": "Smaller than 1 ppm"
+        },
+        {
+          "label": "Resolution",
+          "value": "0.1 µg"
+        },
+        {
+          "label": "Sample volume",
+          "value": "0.001 – 10 ml"
+        },
+        {
+          "label": "Weight",
+          "value": "1.5 kg without case and reagent"
+        },
+        {
+          "label": "Dimensions",
+          "value": "150 × 200 × 60 mm"
+        }
+      ]
+    },
+    {
+      "id": "es-2000",
+      "slug": "es-2000",
+      "name": "ES 2000",
+      "category": "oil-treatment",
+      "category_label": "Oil treatment",
+      "kind": "Model",
+      "role": "Manufacturer",
+      "maker": "Energy Support GmbH",
+      "supplier": "Energy Support GmbH",
+      "description": "Online insulating-oil drying and filtration unit. The product page states bypass filtration during transformer operation, without shutting the transformer down.",
+      "source_url": "https://energy-support.de/en/produkte/es-2000",
+      "datasheet_url": "https://energy-support.de/web/datenblaetter/ES-2000-Datasheet-EN.pdf",
+      "image": "/media/online-oil-drying-filtration-unit.webp",
+      "image_alt": "Online oil drying and filtration unit on a metal stand, tank and housing brand marks blurred",
+      "specs": [
+        {
+          "label": "Process",
+          "value": "Bypass filtration, online during transformer operation"
+        },
+        {
+          "label": "Filter fineness",
+          "value": "3 µm absolute"
+        },
+        {
+          "label": "Residual moisture",
+          "value": "< 5 ppm stable residual moisture"
+        },
+        {
+          "label": "Drying capacity",
+          "value": "1,500 ml per drying cartridge"
+        },
+        {
+          "label": "Pump",
+          "value": "Self-priming, with pressure and leak monitoring"
+        },
+        {
+          "label": "Moisture sensor",
+          "value": "Indicates the drying level"
+        }
+      ]
+    },
+    {
+      "id": "ac-dielectric-test-sets",
+      "slug": "ac-dielectric-test-sets",
+      "name": "AC Dielectric Test Sets",
+      "category": "hv-test",
+      "category_label": "High-voltage test sets",
+      "kind": "Product family",
+      "role": "Supplier",
+      "maker": "High Voltage, Inc.",
+      "supplier": "Energy Support GmbH",
+      "description": "AC dielectric test sets offered by Energy Support GmbH. The product page names High Voltage, Inc. as the maker and describes portable VLF AC test sets.",
+      "source_url": "https://energy-support.de/en/produkte/high-voltage-inc",
+      "datasheet_url": "",
+      "image": "/media/ac-dielectric-hv-test-sets.webp",
+      "image_alt": "Two portable high-voltage AC dielectric test sets in open cases, brand marks blurred",
+      "specs": [
+        {
+          "label": "Maker",
+          "value": "High Voltage, Inc."
+        },
+        {
+          "label": "Supplier",
+          "value": "Energy Support GmbH"
+        },
+        {
+          "label": "Technology",
+          "value": "VLF – Very Low Frequency, AC technology"
+        },
+        {
+          "label": "Use",
+          "value": "Functional, diagnostic, breakdown and preventive maintenance testing"
+        },
+        {
+          "label": "Form",
+          "value": "Portable test sets"
+        }
+      ]
+    }
+  ]
+}

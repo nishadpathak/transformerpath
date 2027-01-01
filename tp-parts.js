@@ -82,6 +82,62 @@
       "company": "Maschinenfabrik Reinhausen",
       "slug": "maschinenfabrik-reinhausen-mr-reinhausen-group",
       "role": "Manufacturer"
+    },
+    {
+      "id": "mobil-gc-2",
+      "category": "dga",
+      "title": "Mobil GC 2",
+      "company": "Energy Support GmbH",
+      "slug": "energy-support",
+      "role": "Manufacturer"
+    },
+    {
+      "id": "toga-gc-2",
+      "category": "dga",
+      "title": "Toga GC 2",
+      "company": "Energy Support GmbH",
+      "slug": "energy-support",
+      "role": "Manufacturer"
+    },
+    {
+      "id": "online-dga",
+      "category": "dga",
+      "title": "Online DGA Monitoring",
+      "company": "Energy Support GmbH",
+      "slug": "energy-support",
+      "role": "Manufacturer"
+    },
+    {
+      "id": "osm2-pro",
+      "category": "sampling",
+      "title": "OSM2 Pro",
+      "company": "Energy Support GmbH",
+      "slug": "energy-support",
+      "role": "Manufacturer"
+    },
+    {
+      "id": "pocket-titrator-kf",
+      "category": "moisture",
+      "title": "Pocket Titrator KF",
+      "company": "Energy Support GmbH",
+      "slug": "energy-support",
+      "role": "Manufacturer"
+    },
+    {
+      "id": "es-2000",
+      "category": "oil-treatment",
+      "title": "ES 2000",
+      "company": "Energy Support GmbH",
+      "slug": "energy-support",
+      "role": "Manufacturer"
+    },
+    {
+      "id": "ac-dielectric-test-sets",
+      "category": "hv-test",
+      "title": "AC Dielectric Test Sets",
+      "company": "Energy Support GmbH",
+      "slug": "energy-support",
+      "role": "Supplier"
     }
   ],
   "categories": {
@@ -99,6 +155,31 @@
       "label": "Tap changers",
       "rfq": "Tap-Changers (OLTC/DETC)",
       "checklist": "Confirm on-load or off-circuit duty, equipment voltage, through-current, step voltage, power flow, tap sequence and mounting/control interface."
+    },
+    "dga": {
+      "label": "Dissolved gas analysis",
+      "rfq": "Monitoring & Protection",
+      "checklist": "Confirm laboratory, portable or online duty, the gases and standards required, sample handling, and the transformer or site interface."
+    },
+    "sampling": {
+      "label": "Oil sampling",
+      "rfq": "Testing / Site Services",
+      "checklist": "Confirm oil type, syringe volume, sampling standard, and whether the transformer is open or hermetically sealed."
+    },
+    "moisture": {
+      "label": "Water content",
+      "rfq": "Testing / Site Services",
+      "checklist": "Confirm the measuring method, range, sample volume, and whether the work is laboratory or field."
+    },
+    "oil-treatment": {
+      "label": "Oil treatment",
+      "rfq": "Transformer Oil & Fluids",
+      "checklist": "Confirm online or offline duty, oil type, moisture and particle targets, and the transformer connection points."
+    },
+    "hv-test": {
+      "label": "High-voltage test sets",
+      "rfq": "Testing / Site Services",
+      "checklist": "Confirm the test type, voltage class, and whether the set is for field or laboratory use. Ask the supplier for the exact model."
     }
   }
 };
