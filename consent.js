@@ -39,7 +39,7 @@
       'font-size:.82rem;line-height:1.4;');
     b.innerHTML =
       '<div class="tp-consent-inner">' +
-      '<div class="tp-consent-copy">We use essential cookies to keep the site working. We count visits with privacy-respecting, cookieless analytics; Google Analytics cookies load only with your consent. With your consent we also use Microsoft Clarity for behaviour analytics and session replay. Advertising uses Google AdSense; visitors in the EEA, UK and Switzerland get Google&rsquo;s privacy message before personalized ads. <a href="/privacy.html">Privacy policy</a>.</div>' +
+      '<div class="tp-consent-copy">Essential cookies run the site. Accept adds Google Analytics cookies and Microsoft Clarity session replay. Ads by Google AdSense. <a href="/privacy.html">Privacy policy</a>.</div>' +
       '<div class="tp-consent-actions">' +
       '<button type="button" data-c="accept">Accept</button>' +
       '<button type="button" data-c="essential">Essential only</button>' +
