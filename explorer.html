@@ -534,7 +534,7 @@ let oilMesh;
   const mot = box(3,4.5,3,M.steelDk); mot.position.set(-25.4,6,5); g.add(mot);
   oilRoot.add(g);
   reg(g,'On-load tap-changer (OLTC)',
-   'Adjusts HV turns under load, for example ±10% in 17 positions (16 steps of 1.25%), to hold the LV voltage as network load swings. That is usual on larger free-breathing distribution units. Many small hermetic tanks use an off-circuit tap switch instead. The diverter uses transition resistors, or vacuum interrupters on modern units, with maintenance out toward 300 000 operations. The motor box below follows the AVR relay.',
+   'Adjusts HV turns under load, for example ±10% in 17 positions (16 steps of 1.25%), to hold the LV voltage as network load swings. Most distribution transformers instead have an off-circuit tap switch (typically ±2 × 2.5%), changed only with the unit de-energised. An on-load unit is fitted where voltage has to be held under load, and is shown here for that case. The diverter uses transition resistors, or vacuum interrupters on modern units, with maintenance out toward 300 000 operations. The motor box below follows the AVR relay.',
    [-14,0,0],'oltc');
 }
 
