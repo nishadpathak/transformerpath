@@ -295,6 +295,23 @@ for (let i = 0; i < STAT_HTML.length; i++) {
   }
 }
 
+/* The citable-core answer blocks print counts in prose ("283 tenders
+   tracked"), not in data-stat nodes. Re-stamp them from the site-stats.json
+   written above, or a newly added tender leaves the committed block one
+   behind and tests/blueprint-schema.test.js fails the build. Loaded here, not
+   at the top, because the module reads site-stats.json when required. */
+const citable = require('./lib/citable-core');
+Object.keys(citable.BLOCKS).forEach((p) => {
+  if (!fs.existsSync(p)) return;
+  const html = fs.readFileSync(p, 'utf8');
+  if (!html.includes('citable-core:start')) return;
+  const next = citable.stamp(html, p);
+  if (next !== html) {
+    fs.writeFileSync(p, next);
+    htmlPatched++;
+  }
+});
+
 /* Directory headlines are not data-stat nodes. The SSR block, the count
    line and the Dataset size are what crawlers and no-JS readers see.
    They use the same public company count as site-stats.manufacturers. */
