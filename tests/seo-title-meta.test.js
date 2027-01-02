@@ -23,8 +23,8 @@ const stats = JSON.parse(fs.readFileSync('data/site-stats.json', 'utf8'));
 /* Tenders are re-derived at build (267 in the source snapshot, 274 live
    2026-12-18), so bind to the register on file, never a typed total. */
 const tenderRegister = JSON.parse(fs.readFileSync('data/tenders.json', 'utf8')).tenders;
-check(stats.manufacturers === 1125 && stats.tenders === tenderRegister.length && stats.tenders >= 267 && stats.awards === 74,
-  'real counts on file: 1125 manufacturers, tenders = register length, 74 awards');
+check(stats.manufacturers === 1136 && stats.tenders === tenderRegister.length && stats.tenders >= 267 && stats.awards === 74,
+  'real counts on file: 1136 manufacturers, tenders = register length, 74 awards');
 
 budgets('capability 765kV', tm.capabilityCopy('765 kV Transformer Manufacturers', 11));
 check(tm.capabilityCopy('765 kV Transformer Manufacturers', 11).title.indexOf('(11)') !== -1,
