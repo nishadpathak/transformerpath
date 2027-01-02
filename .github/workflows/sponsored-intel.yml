@@ -13,5 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      # The committed media kit lags each new intel item; Netlify rebuilds it,
+      # so rebuild it here too before comparing counts.
+      - run: node build-media-kit.js
       - run: node tests/sponsored-intel.test.js
       - run: node tests/partner-ref.test.js

@@ -14,7 +14,7 @@ jobs:
       - run: npm ci
       - run: node tests/paid-listings.test.js
       - run: node tests/verified-manufacturer-flow.test.js
-      - run: node build-manufacturer-intel.js && node build-canonical-entities.js && node apply-sourced-facility-evidence.js && node build-directory-index.js && node build-site-stats.js && node build_ssr.js && node scripts/write-claim-listing-pages.js --html-only
+      - run: node build-manufacturer-intel.js && node build-canonical-entities.js && node apply-sourced-facility-evidence.js && node build-directory-index.js && node build-company-pages.js && node build-site-stats.js && node build_ssr.js && node scripts/write-claim-listing-pages.js --html-only
       - run: node tests/claim-listing.test.js
       - run: node check-paid-badges.js
       - run: node check-verified-ctas.js
