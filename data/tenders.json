@@ -1,20 +1,20 @@
 {
   "schema": "https://transformerpath.com/tenders.schema.json",
   "$comment": "First-class tenders. Derived from source-backed project/intel data; never fabricated. Public metadata + official links only.",
-  "updated": "2026-12-26",
+  "updated": "2027-01-02",
   "stats": {
-    "generated_at": "2026-12-26T14:55:21.779Z",
+    "generated_at": "2027-01-02T02:43:54.634Z",
     "total": 281,
     "by_status": {
-      "OPEN": 9,
-      "CLOSING_SOON": 3,
+      "OPEN": 8,
+      "CLOSING_SOON": 2,
+      "CLOSED": 92,
       "UNDATED": 28,
       "EXPECTED": 67,
       "EVALUATION": 4,
       "PROCUREMENT_PLAN": 1,
       "FRAMEWORK": 5,
-      "AWARDED": 74,
-      "CLOSED": 90
+      "AWARDED": 74
     },
     "by_region": {
       "Africa": 12,
@@ -407,8 +407,8 @@
       "project_country": "Switzerland",
       "supplier_country": null,
       "source_country": null,
-      "status": "OPEN",
-      "statusLabel": "Open",
+      "status": "CLOSING_SOON",
+      "statusLabel": "Closing soon",
       "statusGroup": "Open",
       "deadline": "2027-01-15"
     },
@@ -511,9 +511,9 @@
       "project_country": "Eswatini",
       "supplier_country": null,
       "source_country": null,
-      "status": "CLOSING_SOON",
-      "statusLabel": "Closing soon",
-      "statusGroup": "Open",
+      "status": "CLOSED",
+      "statusLabel": "Closed",
+      "statusGroup": "Closed",
       "deadline": "2026-12-30"
     },
     {
@@ -563,9 +563,9 @@
       "project_country": "India",
       "supplier_country": null,
       "source_country": null,
-      "status": "CLOSING_SOON",
-      "statusLabel": "Closing soon",
-      "statusGroup": "Open",
+      "status": "CLOSED",
+      "statusLabel": "Closed",
+      "statusGroup": "Closed",
       "deadline": "2026-12-28"
     },
     {
