@@ -19,32 +19,100 @@
     else fn();
   }
 
-  /* Happy New Year 2027 note. Shows until the end of 8 January 2027 (UTC+4),
-     then stops by itself. The close button hides it for this visitor. */
-  ready(function () {
-    if (Date.now() >= Date.parse('2027-01-09T00:00:00+04:00')) return;
-    try { if (localStorage.getItem('tp-ny2027') === 'closed') return; } catch (e) {}
-    var main = document.querySelector('main') || document.body;
-    if (document.getElementById('tp-ny2027')) return;
-    var box = document.createElement('div');
-    box.id = 'tp-ny2027';
-    box.setAttribute('role', 'note');
-    box.style.cssText = 'display:flex;gap:10px;align-items:center;justify-content:center;background:#f5a623;color:#0d1b2e;padding:10px 14px;font-size:.95rem;font-weight:700;line-height:1.35;text-align:center';
-    var text = document.createElement('span');
-    text.textContent = 'Happy New Year 2027! Wishing you a safe year and projects that energise on time.';
-    var close = document.createElement('button');
-    close.type = 'button';
-    close.setAttribute('aria-label', 'Close new year message');
-    close.textContent = '\u00d7';
-    close.style.cssText = 'background:none;border:0;color:inherit;font-size:1.4rem;line-height:1;cursor:pointer;padding:0 4px;min-width:32px;min-height:32px';
-    close.addEventListener('click', function () {
-      box.remove();
-      try { localStorage.setItem('tp-ny2027', 'closed'); } catch (e) {}
+  /* Greeting banner for holidays and national days, driven by
+     data/greetings.json. One line per occasion: "from" (and optional "to")
+     is MM-DD for a date that repeats every year, or YYYY-MM-DD for a moving
+     festival, which needs a new line each year. Dates follow the visitor's
+     own calendar day. Occasions sharing a day are all shown. The close button
+     hides that day's greeting for this visitor. Preview any day with
+     ?greet=YYYY-MM-DD. */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function onDay(g, ymd) {
+    var from = g.from || '';
+    var to = g.to || from;
+    var day = from.length === 10 ? ymd : ymd.slice(5);
+    if (from <= to) return day >= from && day <= to;
+    return day >= from || day <= to; /* e.g. 31 December to 8 January */
+  }
+
+  /* Countries sharing a greeting on one day go on one line:
+     "... to our readers in Guatemala and Costa Rica." */
+  function merge(rows) {
+    var out = [], seen = {};
+    rows.forEach(function (g) {
+      var m = g.country && /^(.*) in (.+)\.$/.exec(g.text);
+      if (!m) { out.push(g); return; }
+      var k = m[1] + '|' + (g.local || '');
+      if (!seen[k]) {
+        seen[k] = { head: m[1], places: [], local: g.local, lang: g.lang };
+        out.push(seen[k]);
+      }
+      var row = seen[k], p = row.places;
+      p.push(m[2]);
+      row.text = row.head + ' in ' + (p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0]) + '.';
     });
-    box.appendChild(text);
-    box.appendChild(close);
-    if (main === document.body) main.insertBefore(box, main.firstChild);
-    else main.parentNode.insertBefore(box, main);
+    return out;
+  }
+
+  ready(function () {
+    if (!window.fetch) return;
+    var now = new Date();
+    var ymd = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    var preview = /[?&]greet=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+    if (preview) ymd = preview[1];
+    fetch('/data/greetings.json')
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) { show(list.filter(function (g) { return onDay(g, ymd); }), ymd); })
+      .catch(function () {});
+
+    function show(today, ymd) {
+      if (!today.length || document.getElementById('tp-greeting')) return;
+      /* One key per occasion and season, so a multi-day greeting stays closed,
+         including New Year across the year boundary. */
+      var year = Number(ymd.slice(0, 4));
+      var key = 'tp-greet:' + today.map(function (g) {
+        var wraps = (g.to || g.from) < g.from;
+        return g.id + '-' + (wraps && ymd.slice(5) <= g.to ? year - 1 : year);
+      }).join(',');
+      try {
+        if (!preview) {
+          if (localStorage.getItem(key) === 'closed') return;
+          if (key === 'tp-greet:new-year-2026' && localStorage.getItem('tp-ny2027') === 'closed') return;
+        }
+      } catch (e) {}
+      var main = document.querySelector('main') || document.body;
+      var box = document.createElement('div');
+      box.id = 'tp-greeting';
+      box.setAttribute('role', 'note');
+      box.style.cssText = 'display:flex;gap:10px;align-items:center;justify-content:center;background:#f5a623;color:#0d1b2e;padding:10px 14px;font-size:.95rem;font-weight:700;line-height:1.35;text-align:center';
+      var text = document.createElement('div');
+      merge(today).forEach(function (g) {
+        var line = document.createElement('div');
+        if (g.local) {
+          var local = document.createElement('bdi');
+          local.lang = g.lang || '';
+          local.textContent = g.local;
+          line.appendChild(local);
+          line.appendChild(document.createTextNode(' \u00b7 '));
+        }
+        line.appendChild(document.createTextNode(g.text));
+        text.appendChild(line);
+      });
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Close greeting');
+      close.textContent = '\u00d7';
+      close.style.cssText = 'background:none;border:0;color:inherit;font-size:1.4rem;line-height:1;cursor:pointer;padding:0 4px;min-width:32px;min-height:32px';
+      close.addEventListener('click', function () {
+        box.remove();
+        try { localStorage.setItem(key, 'closed'); } catch (e) {}
+      });
+      box.appendChild(text);
+      box.appendChild(close);
+      if (main === document.body) main.insertBefore(box, main.firstChild);
+      else main.parentNode.insertBefore(box, main);
+    }
   });
 
   ready(function () {
