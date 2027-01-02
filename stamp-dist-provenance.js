@@ -50,6 +50,19 @@ const comment =
   ' latest_intel_date=' + buildJson.latest_intel_date +
   ' manufacturer_count=' + buildJson.manufacturer_count + ' -->';
 
+/* Parent brand line, once per page, inside the last real footer. */
+const BRAND_LINE = '<div class="tp-brandline" style="text-align:center;font-size:.85rem;padding:8px 16px">' +
+  '<a href="https://vnamspath.com" style="color:inherit;text-decoration:underline">A VNAMSPath brand</a></div>';
+
+function addBrandLine(html) {
+  if (html.indexOf('class="tp-brandline"') !== -1) return html;
+  // Ignore any </footer> written inside a script string (same-length mask).
+  const masked = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, function (m) { return ' '.repeat(m.length); });
+  const at = masked.toLowerCase().lastIndexOf('</footer>');
+  if (at === -1) return html;
+  return html.slice(0, at) + BRAND_LINE + html.slice(at);
+}
+
 function stampHtml(file) {
   let html = fs.readFileSync(file, 'utf8');
   html = html.replace(/\s*<meta name="tp-build-(?:commit|at)"[^>]*>/gi, '');
@@ -82,7 +95,7 @@ function stampHtml(file) {
       ' data-tp-latest-intel-date="' + buildJson.latest_intel_date + '"' +
       ' data-tp-manufacturer-count="' + buildJson.manufacturer_count + '">';
   });
-  fs.writeFileSync(file, html);
+  fs.writeFileSync(file, addBrandLine(html));
 }
 
 const htmlFiles = [];

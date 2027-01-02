@@ -95,7 +95,7 @@ const FILES_FROM_MIXED_DIRS = [
 const ROOT_JS = [
   'analytics.js', 'breakeven-calculator.js', 'checkout-email.js', 'claim-listing.js', 'consent.js', 'course-gate.js', 'data-checkout.js', 'event-badges.js', 'fem-leakage.js',
   'follow-button.js', 'form-notify.js', 'intel-feed-ui.js', 'material-latest.js', 'quote-request.js', 'rfq-engine.js',
-  'site-stats.js', 'supabase-config.js', 'supabase.js', 'sw.js',
+  'site-stats.js', 'supabase-config.js', 'supabase.js', 'sw.js', 'tp-form-store.js',
   'directory-nav.js', // header link to directory sections; stamped pages and data.html load it
   'tp-affiliate.js', 'tp-chat.js', 'tp-directory.js', 'tp-feedback.js', 'tp-freshness.js', 'tp-nav.js', 'tp-pwa.js', 'tp-parts.js', 'tp-learn.js',
   'google-auth-config.js', 'tp-auth.js',

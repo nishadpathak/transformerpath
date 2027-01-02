@@ -14,6 +14,13 @@
 (function () {
   'use strict';
 
+  /* Keep a copy of form submissions (tp-form-store.js). */
+  if (document.head && document.querySelector && !document.querySelector('script[src="/tp-form-store.js"]')) {
+    var formStore = document.createElement('script');
+    formStore.src = '/tp-form-store.js';
+    document.head.appendChild(formStore);
+  }
+
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
