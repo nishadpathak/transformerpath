@@ -38,7 +38,22 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
   // production GA4, and respects the site consent implementation (consent.js
   // gates AdSense; we gate GA4 on the SAME choice so no non-essential
   // measurement cookie is set until the visitor opts in).
-  var PROD_HOST = /^transformerpath\.com$/i.test(location.hostname);
+  // The apex plus the two TransformerPath subdomains that include this file.
+  var PROD_HOST = /^(?:(?:sourcing|services|jobs)\.)?transformerpath\.com$/i.test(location.hostname);
+  // One consent choice across those hosts. localStorage is per host, so the
+  // choice is mirrored in a first-party cookie on .transformerpath.com.
+  function syncSharedConsent() {
+    if (!PROD_HOST) return;
+    try {
+      var m = /(?:^|;\s*)tp_consent=(accepted|essential)(?:;|$)/.exec(document.cookie || '');
+      var local = localStorage.getItem('tp-cookie-consent');
+      if (m) { if (m[1] !== local) localStorage.setItem('tp-cookie-consent', m[1]); }
+      else if (local === 'accepted' || local === 'essential') {
+        document.cookie = 'tp_consent=' + local + '; domain=.transformerpath.com; path=/; max-age=31536000; SameSite=Lax; Secure';
+      }
+    } catch (e) { /* storage blocked: stay with this host's choice */ }
+  }
+  syncSharedConsent();
   function consentOk() {
     try { return localStorage.getItem('tp-cookie-consent') === 'accepted'; } catch (e) { return false; }
   }
@@ -194,7 +209,7 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
      page explicitly supplies a known role. */
   var ENUMS = {
     user_role: ['utility_epc', 'oem_manufacturer', 'component_supplier', 'engineer_consultant', 'unknown'],
-    page_type: ['ai_lab', 'tenders', 'markets', 'manufacturers', 'guides', 'pricing', 'rfq', 'intel', 'data', 'learn', 'events', 'home', 'checkout', 'claim', 'suppliers', 'tools', 'jobs', 'students', 'other'],
+    page_type: ['ai_lab', 'tenders', 'markets', 'manufacturers', 'guides', 'pricing', 'rfq', 'intel', 'data', 'learn', 'events', 'home', 'sourcing', 'services', 'checkout', 'claim', 'suppliers', 'tools', 'jobs', 'students', 'other'],
     scope_grade: ['confirmed', 'inferred', 'unknown'],
     offer_id: ['tenders_csv_99', 'data_csvs', 'learning_199', 'engineering_pro_599', 'verified_profile', 'sponsorship'],
     mode: ['tender_intel', 'inquiry_builder', 'iec_ieee_qa', 'supplier_matcher', 'spec_finder'],
@@ -203,6 +218,8 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
   };
   function pageType() {
     var path = cleanPath(location.pathname);
+    var sub = /^(sourcing|services|jobs)\./i.exec(location.hostname || '');
+    if (sub) return sub[1].toLowerCase();
     if (/^\/ai-lab(?:\/|$)/.test(path)) return 'ai_lab';
     if (/^\/pricing(?:\.html)?$/.test(path)) return 'pricing';
     if (/^\/rfq(?:\.html)?$/.test(path)) return 'rfq';
@@ -286,18 +303,60 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
       // Keep the existing report breakdown for this event only.
       // Live KKday buttons use the activities slug; kkday is accepted too.
       if (name === 'affiliate_click' && props) {
-        if (/^(?:(?:event|trip)_[a-z][a-z0-9_]{1,80}_(?:hotel|flight|insurance|esim|transfer|car|kkday|activities)|(?:learn|academy|jobs)_pdh_pro|for_manufacturers_postiz|for_manufacturers_pandadoc|for_manufacturers_volza)$/.test(props.sub_id || '') &&
+        if (/^(?:(?:event|trip)_[a-z][a-z0-9_]{1,80}_(?:hotel|flight|insurance|esim|transfer|car|kkday|activities)|(?:learn|academy|jobs)_pdh_pro|for_manufacturers_postiz|for_manufacturers_pandadoc|for_manufacturers_volza|for_manufacturers_snov|buyers_guide_qima|(?:guides|knowledge|markets)_[a-z0-9_]{1,80}_(?:qima|pdh_pro|volza|ctc|stallcup))$/.test(props.sub_id || '') &&
             !/\d{5}/.test(props.sub_id)) p.sub_id = props.sub_id;
-        if (/^(?:hotel|flight|insurance|esim|learn|academy|jobs|for_manufacturers|transfer|car|kkday|activities)$/.test(props.placement || '')) p.placement = props.placement;
+        if (/^(?:hotel|flight|insurance|esim|learn|academy|jobs|for_manufacturers|buyers_guide|transfer|car|kkday|activities|guides|knowledge|markets)$/.test(props.placement || '')) p.placement = props.placement;
       }
       if (provider === 'plausible') {
         window.plausible(name, { props: p, u: baseLocation() });
       } else if (provider === 'ga4') {
         window.gtag('event', name, p);
       }
+      // GA4 key event: checkout_started
+      // with a plan comes only from /checkout/ just before the Stripe hand-off
+      // (the link-click variant carries no plan).
+      if (name === 'checkout_started' && props && props.plan) beginCheckout(props.plan);
     } catch (e) { /* analytics must never break the page */ }
   }
   window.TP_TRACK = track;
+
+  function beginCheckout(plan) {
+    var offer = PRODUCT_OFFER[plan] || '';
+    var params = { plan: plan };
+    if (OFFER_PRICE[offer]) { params.value = OFFER_PRICE[offer]; params.currency = 'USD'; }
+    track('begin_checkout', params);
+  }
+
+  /* ── Confirmed leads ──────────────────────────────────────────────────
+     Every on-site form saves with fetch() to "/" (Netlify Forms) and profile
+     quote requests go to the quote_requests table. Watch for the server's OK
+     and report only the form's own name. No field value is read or sent. */
+  var NOT_A_LEAD = /feedback|correct|contribute|support|ecosystem/;
+  function leadForm(input, init) {
+    try {
+      if (String((init && init.method) || '').toUpperCase() !== 'POST') return '';
+      var url = new URL(String((input && input.url) || input), location.href);
+      if (/\/rest\/v1\/quote_requests$/.test(url.pathname)) return 'quote_request';
+      if (url.origin !== location.origin || url.pathname !== '/' || !init.body) return '';
+      var body = typeof init.body === 'string' ? new URLSearchParams(init.body) : init.body;
+      var name = String((body.get && body.get('form-name')) || '');
+      if (body.get && body.get('bot-field')) return '';
+      return /^[a-z][a-z0-9_-]{0,40}$/i.test(name) && !NOT_A_LEAD.test(name) ? name : '';
+    } catch (e) { return ''; }
+  }
+  function confirmedLead(form) {
+    track('generate_lead', { form: form });
+    if (form === 'quote_request' || form === 'rfq') track('quote_request', { form: form });
+  }
+  if (typeof window.fetch === 'function') {
+    var nativeFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var form = leadForm(input, init);
+      var result = nativeFetch.apply(window, arguments);
+      if (form) result.then(function (r) { if (r && r.ok) confirmedLead(form); }, function () {});
+      return result;
+    };
+  }
 
   var TIER_VALUE = { learner: 199, professional: 599, enterprise: 1999 };
 
@@ -368,11 +427,26 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
     /* ── Lead ─────────────────────────────────────────────────────────────
        Every Netlify form on the site, identified by its own name so you can
        distinguish attempts without counting them as confirmed leads. */
-    document.querySelectorAll('form[data-netlify="true"]').forEach(function (f) {
+    document.querySelectorAll('form[data-netlify="true"], form[name][method="post" i]').forEach(function (f) {
       f.addEventListener('submit', function () {
         if (!f.hasAttribute('data-track-form')) track('form_submit_attempt', { form: f.getAttribute('name') || 'unnamed' });
       });
     });
+
+    // Native (non-fetch) form posts land on a thank-you page. Count it once,
+    // and only when the visitor arrived there from a page on this host.
+    var landed = cleanPath(location.pathname);
+    var thanks = /^\/claim-listing\/received\/?$/.test(landed) ? 'claim-listing' :
+      (/^\/request-received\/?$/.test(landed) && /^sourcing\./i.test(location.hostname) ? 'sourcing-rfq' : '');
+    if (thanks && document.referrer.indexOf(location.origin + '/') === 0) {
+      var seenKey = 'tp-lead-' + thanks;
+      var seenLead = false;
+      try { seenLead = !!sessionStorage.getItem(seenKey); sessionStorage.setItem(seenKey, '1'); } catch (e) {}
+      if (!seenLead) {
+        confirmedLead(thanks);
+        if (thanks === 'sourcing-rfq') track('quote_request', { form: thanks });
+      }
+    }
 
     /* ── Gated-content hit ────────────────────────────────────────────────
        Someone reached a paid page without access. High-intent, and the
@@ -638,6 +712,12 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
     // The profile already records official_website_click. A second event on the same click is a double fire.
     if (link.getAttribute('data-track')) return;
     var href = link.getAttribute('href') || '';
+    // Email, phone and WhatsApp clicks: the method only, never the address.
+    var contact = /^mailto:/i.test(href) ? 'email' : /^tel:/i.test(href) ? 'phone' :
+      /^https?:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(href) ? 'whatsapp' : '';
+    if (contact) { track('contact_click', { method: contact, section: pageSection() }); return; }
+    // Direct Stripe Payment Link: the click is the hand-off.
+    if (/^https:\/\/buy\.stripe\.com\//i.test(href)) { beginCheckout('payment_link'); return; }
     if (!/^https?:\/\//i.test(href)) return;
     // Own host, tag/checkout/social plumbing and affiliate placements have
     // their own events (checkout_start, social_*, affiliate_click).
@@ -755,6 +835,8 @@ var CLARITY_ID = "zy0utbrxpb"; // Microsoft Clarity project ID (optional)
   })();
 
   window.addEventListener('tp-consent-changed', syncConsent);
+  // Another TransformerPath host may have changed the choice while away.
+  window.addEventListener('pageshow', function () { syncSharedConsent(); syncConsent(); });
   window.addEventListener('storage', function (event) {
     if (!event.key || event.key === 'tp-cookie-consent') syncConsent();
   });

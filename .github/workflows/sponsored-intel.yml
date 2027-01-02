@@ -1,0 +1,17 @@
+name: sponsored intel
+
+on:
+  pull_request:
+  push:
+    branches: [main, "cursor/**"]
+
+jobs:
+  sponsored-intel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node tests/sponsored-intel.test.js
+      - run: node tests/partner-ref.test.js

@@ -329,6 +329,12 @@ exports.handler = async function (event) {
     : gate.cleanSlug(body.slug || body.company_slug || query.slug || query.company_slug);
   const eventId = attribution.field === 'event_id' ? attribution.value
     : gate.cleanSlug(body.event || body.event_id || query.event || query.event_id);
+  if ((product === 'featured_event' || product === 'featured_exhibitor') && require('../lib/paid-listings').eventEnded(eventId)) {
+    return failure(event, 400, 'event_ended', {
+      field: 'event_id',
+      message: 'That event has already ended, so it cannot be featured. Payment did not start.'
+    });
+  }
   const component = attribution.field === 'component' ? attribution.value
     : gate.normalizeComponent(body.component || query.component);
   const token = String(body.tp_placement || query.tp_placement || '');

@@ -36,6 +36,11 @@ of payment.
 | `event_view`, `tender_view` | Event / tender detail pages |
 | `learn_view`, `learn_engaged` | Learn, guides, engineer-track, knowledge pages; engaged = 75% scroll |
 | `paywall_view` | Premium-content gate shown |
+| `generate_lead` (`form`) | Server accepted a lead form or profile quote request (or the claim / sourcing thank-you page) |
+| `quote_request` (`form`) | RFQ Board, profile quote request or Sourcing Desk request accepted |
+| `sign_up` (`method`) | First sign-in of an account created within the last hour |
+| `begin_checkout` (`plan`, `value`, `currency`) | Hand-off to Stripe |
+| `contact_click` (`method`) | Email, phone or WhatsApp link click; the address is never sent |
 | `checkout_start` | Stripe payment-link / checkout / paid-plan click (`tier`/`plan`, `value`) |
 | `checkout_return` | Return to pricing with an `unlocked` tier — not a purchase |
 | `signup_started` | Create-account CTA, magic-link request, or Google sign-in click (`method`) — not a created account |
@@ -52,10 +57,10 @@ of payment.
 
 ## Account-side items (need GA4 admin access — not done in code)
 
-- Mark key events/conversions: `rfq_submitted`, `checkout_start`,
-  `supplier_claim_started`, `signup_started`, `affiliate_click`,
-  `newsletter_submit_attempt` (or a confirmed newsletter event once a
-  sender exists).
+- Mark key events: `generate_lead`, `quote_request`, `sign_up`,
+  `begin_checkout`, `contact_click`, `affiliate_click`.
+- The tag also runs on `sourcing.` and `services.` once those sites include
+  `https://transformerpath.com/consent.js` and `/analytics.js`.
 - Register custom dimensions for the parameters above (`section`, `tool`,
   `method`, `plan`, `tier`, `kind`, `source`, `manufacturer`, `country`,
   `sub_id`, `placement`) so they are reportable.

@@ -252,15 +252,6 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
 })();
 </script>
 <main id="main" tabindex="-1">
-<section data-christmas-special style="background:#0d1b2e;color:#fff;padding:18px 16px;text-align:center;border-bottom:3px solid #f5a623">
-  <p style="margin:0 0 6px;font-weight:800;font-size:1.05rem">🎄 Christmas specials — until 31 Dec 2026</p>
-  <p style="margin:0 0 12px;color:#dbe6f2">Learning <s>$199</s> <b style="color:#f5a623">$149</b> for 12 months, no auto-renewal · Featured + Verified <s>$699/yr</s> <b style="color:#f5a623">$599</b> for 12 months plus tax, single payment</p>
-  <p style="margin:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-    <a href="/checkout/?product=learning_christmas" style="background:#f5a623;color:#0d1b2e;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none">Claim Learning — $149</a>
-    <a href="/checkout/?product=featured_verified_christmas" style="background:#fff;color:#0d1b2e;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none">Claim Featured + Verified — $599</a>
-  </p>
-</section>
-<script>if(Date.now()>Date.parse('2026-12-31T20:00:00Z')){document.querySelectorAll('[data-christmas-special]').forEach(function(e){e.remove()})}</script>
 <section class="hero learn-hero">
   <div class="container">
     <h1>Learn Transformer <span>Design</span></h1>
@@ -616,7 +607,7 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
       <h2 id="pdh-pro-title-learn" style="margin:0 0 8px">Need PDH hours for PE licence renewal?</h2>
       <p style="color:var(--muted);margin:0 0 12px">TransformerPath Learn builds transformer engineering knowledge; it is not a continuing-education credit provider. If you also need PDH hours for licence renewal, PDH Pro is one external option for online continuing-education courses.</p>
       <p style="color:var(--muted);font-size:.88rem;margin:0"><strong>Affiliate disclosure:</strong> the link below is an affiliate link. TransformerPath may earn a commission if you buy through it, at no extra cost to you. See the <a href="/affiliate-disclosure.html">affiliate disclosure</a>.</p>
-      <p style="margin:14px 0"><a href="https://pdh-pro.com?fpr=transformerpath-197f5d" target="_blank" rel="sponsored nofollow noopener" data-track="affiliate_click" data-track-partner="PDH Pro" data-track-context="learn" data-track-sub_id="learn_pdh_pro" data-track-placement="learn" style="display:inline-block;background:var(--amber);color:var(--navy);font-weight:800;padding:12px 22px;border-radius:10px;text-decoration:none">Visit PDH Pro for continuing-education courses &rarr;</a></p>
+      <p style="margin:14px 0"><a href="https://www.pdh-pro.com/course/power-transformer-maintenance?fpr=transformerpath-197f5d" target="_blank" rel="sponsored nofollow noopener" data-track="affiliate_click" data-track-partner="PDH Pro" data-track-context="learn" data-track-sub_id="learn_pdh_pro" data-track-placement="learn" style="display:inline-block;background:var(--amber);color:var(--navy);font-weight:800;padding:12px 22px;border-radius:10px;text-decoration:none">PDH Pro: Power Transformer Maintenance course (3 PDH) &rarr;</a></p>
       <p style="color:var(--muted);font-size:.88rem;margin:0">TransformerPath does not accredit courses and does not award PDH or PE credit. Whether a course counts toward your licence renewal depends on your licensing board &mdash; acceptance varies by board, so check your board&rsquo;s rules before you buy.</p>
     </section>
 
@@ -683,7 +674,7 @@ if (Date.now() > Date.parse('2026-12-31T23:59:59Z')) document.documentElement.cl
   <h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--ink)">Validation example</h3>
   <p style="margin:0 0 8px;font-size:.88rem;color:var(--text)"><b>Inputs.</b> 3-phase, 1,000 kVA, 11 kV / 0.433 kV, Dyn11 (HV delta, LV star), 50 Hz, peak flux 1.65 T, current density 2.8 A/mm², K = 0.45.</p>
   <p style="margin:0 0 8px;font-size:.88rem;color:var(--text)"><b>Expected.</b> Volts per turn 14.23 V, net core area 388 cm², HV turns 773 (delta, 11,000 V per winding), LV turns 17.6 → 18, HV line current 52.5 A, HV winding current 30.3 A, LV line and winding current 1,333 A, HV conductor 10.8 mm², LV conductor 476 mm². Rounding LV to 18 turns makes the real volts per turn 250.0 / 18 = 13.89 V. The flux density then falls to 1.65 × 13.89 / 14.23 ≈ 1.61 T, and HV becomes 11,000 / 13.89 ≈ 792 turns. A designer fixes the LV turns first and recomputes from there.</p>
-  <p style="margin:0;font-size:.84rem;color:var(--muted)"><b>References.</b> Line current is I = S / (√3 · U) for three phases, the rated-current relation in IEC 60076-1, with U in volts. Winding voltage is the line voltage divided by √3 for star and equal to the line voltage for delta. Winding current equals the line current for star and is the line current divided by √3 for delta. Turns are that phase voltage divided by volts per turn. Net core area uses the sinusoidal EMF equation E = 4.44 · f · N · B · A, rearranged as A = Eₜ / (4.44 · f · B). Conductor area is winding current divided by current density. K√kVA (total kVA) is an empirical starting value for volts per turn, not an IEC constant. K ≈ 0.45 is the value usually quoted for three-phase core-type oil-immersed power transformers (A. K. Sawhney, <i>A Course in Electrical Machine Design</i>, transformer design chapter).</p>
+  <p style="margin:0;font-size:.84rem;color:var(--muted)"><b>References.</b> Line current is I = S / (√3 · U) for three phases, the rated-current relation in IEC 60076-1, with U in volts. Winding voltage is the line voltage divided by √3 for star and equal to the line voltage for delta. Winding current equals the line current for star and is the line current divided by √3 for delta. Turns are that phase voltage divided by volts per turn. Net core area uses the sinusoidal EMF equation E = 4.44 · f · N · B · A, rearranged as A = Eₜ / (4.44 · f · B). Conductor area is winding current divided by current density. K√kVA (total kVA) is an empirical starting value for volts per turn, not an IEC constant. K ≈ 0.45 is the value usually quoted for three-phase core-type oil-immersed distribution transformers, and about 0.6 to 0.7 for power transformers (A. K. Sawhney, <i>A Course in Electrical Machine Design</i>, transformer design chapter).</p>
 </div>
 
 <script>

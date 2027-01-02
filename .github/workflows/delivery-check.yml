@@ -1,0 +1,44 @@
+name: delivery-check
+
+on:
+  schedule:
+    - cron: "40 */3 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: ["functions/delivery-check.js", "functions/lib/delivery-mark.js", "tests/delivery-check.test.js"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node tests/delivery-check.test.js
+      - name: Open one issue per paid order with no delivery record
+        if: github.event_name != 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const res = await fetch('https://transformerpath.com/.netlify/functions/delivery-check');
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok || !body.ok) { core.setFailed('delivery check could not run: ' + res.status); return; }
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner, repo: context.repo.repo, state: 'all', per_page: 100
+            });
+            for (const order of body.orders) {
+              if (!/^[A-Za-z0-9]{1,8}$/.test(order.ref) || !/^\d{4}-\d{2}-\d{2}$/.test(order.date)) continue;
+              const title = 'Paid order to check: ' + order.date + ' ref ' + order.ref;
+              if (issues.some((i) => i.title === title)) continue;
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title: title,
+                assignees: [context.repo.owner],
+                body: 'A Stripe payment on ' + order.date + ' (payment id ends ' + order.ref + ') has no record that the buyer got what they paid for.\n\nOpen Stripe > Payments, find it, make sure the buyer has access or the listing is live, then close this issue.'
+              });
+            }

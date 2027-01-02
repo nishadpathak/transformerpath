@@ -301,11 +301,57 @@ const CSS = '<style>' +
   '.ph-tbl tbody tr:hover{background:rgba(245,166,35,.07)}' +
   '.ph-tbl td:last-child{white-space:nowrap;text-align:right}' +
   '.ph-faq details[open]{border-color:var(--amber)}' +
+  '.ph-common:after{content:none}' +
+  '.ph-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}.ph-filter[hidden],.ph-tbl tr[hidden]{display:none!important}' +
+  '.ph-filter input,.ph-filter select{flex:1 1 200px;min-width:0;padding:10px 12px;font-size:16px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}' +
   '@media (max-width:640px){.ph-wrap{padding-top:24px}.ph-wrap h1{font-size:1.55rem}.ph-hero{padding:18px 16px 14px}' +
   '.ph-tbl thead{display:none}.ph-tbl,.ph-tbl tbody,.ph-tbl tr,.ph-tbl td{display:block;width:100%}' +
   '.ph-tbl tr{border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin:0 0 10px;background:var(--card)}' +
   '.ph-tbl td{border:0;padding:3px 0}.ph-tbl td:last-child{text-align:left;padding-top:8px}}' +
   '</style>';
+
+/* Facts already stated on the quote form and these pages. No delivery, warranty
+ * or returns promise is made here: those are the supplier's terms. */
+const BEFORE_ORDER_HTML =
+  '<h2>Before you order</h2>\n<ul>' +
+  '<li>TransformerPath is a directory. It does not sell, stock or ship these parts.</li>' +
+  '<li>Ask the supplier to state price, lead time, delivery terms, warranty and returns in the quote, before you order.</li>' +
+  '<li>Confirm drawings, ratings and test certificates against your transformer.</li>' +
+  '<li>Questions about a request: <a href="mailto:hello@transformerpath.com">hello@transformerpath.com</a></li></ul>\n';
+
+/* Small standard parts bought as replacements, shown first on /parts/. */
+const COMMON = {
+  'temperature-indicators': ['Oil and winding temperature gauges', 'Send: OTI or WTI, range, switches, capillary length'],
+  'silica-gel-breathers': ['Silica gel breathers', 'Send: gel weight, connection size, standard or maintenance-free'],
+  'buchholz-relays': ['Buchholz relays', 'Send: pipe size, contacts, oil type']
+};
+
+function commonHtml(built) {
+  const cards = Object.keys(COMMON).map(function (slug) {
+    const b = built.find(function (x) { return x.part.slug === slug; });
+    if (!b) return '';
+    return '<div class="ph-card ph-common" style="padding-right:16px"><b>' + esc(COMMON[slug][0]) + '</b><span class="ph-note">' + esc(COMMON[slug][1]) + '</span>' +
+      '<div class="ph-cta" style="margin:10px 0 0"><a class="btn btn-amber btn-sm" href="' + rfqHref(b.part) + '" data-track="rfq_started" data-track-category="' + slug + '">Request a quote</a>' +
+      '<a class="btn btn-outline btn-sm" href="/parts/' + slug + '/">' + b.list.length + ' suppliers</a></div></div>';
+  }).join('\n');
+  return '<h2>Common replacement parts</h2>\n<div class="ph-grid">' + cards + '</div>\n';
+}
+
+/* Name and country filter for a long supplier table. Rows stay in the HTML. */
+function filterHtml(countries) {
+  return '<div class="ph-filter" hidden><input type="search" id="ph-q" placeholder="Search company or city" aria-label="Search suppliers">' +
+    '<select id="ph-country" aria-label="Filter by country"><option value="">All countries</option>' +
+    countries.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></div>' +
+    '<p class="ph-note" id="ph-count" role="status" aria-live="polite"></p>\n';
+}
+
+const FILTER_JS = '<script>(function(){var f=document.querySelector(".ph-filter");if(!f)return;f.hidden=false;' +
+  'var q=document.getElementById("ph-q"),c=document.getElementById("ph-country"),n=document.getElementById("ph-count"),' +
+  'rows=[].slice.call(document.querySelectorAll(".ph-tbl tbody tr"));' +
+  'function run(){var t=q.value.trim().toLowerCase(),k=c.value,s=0;rows.forEach(function(r){' +
+  'var ok=(!k||r.getAttribute("data-country")===k)&&(!t||(r.cells[0].textContent+" "+r.cells[1].textContent).toLowerCase().indexOf(t)>-1);' +
+  'r.hidden=!ok;if(ok)s++;});n.textContent=t||k?(s?s+" of "+rows.length+" suppliers shown":"No supplier matches. Clear the search or send a part request below."):"";}' +
+  'q.addEventListener("input",run);c.addEventListener("change",run);})();</script>\n';
 
 function page(opts) {
   return '<!DOCTYPE html>\n<html lang="en" data-theme="dark">\n<head>\n' +
@@ -340,7 +386,7 @@ function partPage(part, list) {
     const name = s.profile ? '<a href="/accessories/' + esc(s.slug) + '/">' + esc(s.name) + '</a>' : esc(s.name);
     const where = [s.city, s.country].filter(Boolean).map(esc).join(', ');
     const status = esc(s.status || 'Listed') + (s.checked ? '<br><span class="ph-note">Reviewed ' + esc(s.checked) + '</span>' : '');
-    return '<tr><td><b>' + name + '</b></td><td>' + where + '</td><td>' + esc(s.role) + '</td><td>' + status + '</td>' +
+    return '<tr data-country="' + esc(s.country) + '"><td><b>' + name + '</b></td><td>' + where + '</td><td>' + esc(s.role) + '</td><td>' + status + '</td>' +
       '<td><a class="btn btn-outline btn-sm" href="' + rfqHref(part, { company: s.name }) + '" data-track="rfq_started" data-track-supplier="' + esc(s.name) + '">Request quote</a></td></tr>';
   }).join('\n');
 
@@ -371,11 +417,14 @@ function partPage(part, list) {
     '<h2>What to put in your RFQ</h2>\n<ul>' + part.rfq.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>\n' +
     (standards.length ? '<p class="ph-note">Standards cited by the listed suppliers: ' + standards.map(function (x) { return '<span class="ph-pill">' + esc(x) + '</span>'; }).join(' ') + '</p>\n' : '') +
     '<h2>Listed ' + esc(lowerPart(part.plural)) + ' suppliers (' + list.length + ')</h2>\n' +
+    (list.length > 6 ? filterHtml(countries) : '') +
     '<div class="ph-tbl-wrap"><table class="ph-tbl"><thead><tr><th>Company</th><th>Location</th><th>Role</th><th>Listing status</th><th></th></tr></thead><tbody>\n' + rows + '\n</tbody></table></div>\n' +
     '<p class="ph-note">Data from the TransformerPath accessories directory. Confirm specifications, test certificates, lead time and price with the supplier before ordering.</p>\n' +
     '<p class="ph-note">Exact model obsolete or not listed? <a href="/rfq.html?path=part&amp;spec=' + encodeURIComponent(part.plural) + '" data-track="rfq_part_unlisted" data-track-category="' + esc(part.slug) + '">Send a part request</a> with the transformer and part nameplates. <a href="/parts/#hard-to-find">What to include</a>.</p>\n' +
+    BEFORE_ORDER_HTML +
     '<h2>Frequently asked questions</h2>\n<div class="ph-faq">' + faqHtml + '</div>\n' +
-    '<h2>Related</h2>\n<p><a href="' + knowledgeHref + '">Knowledge: how it works</a> · <a href="' + compHref + '">Component category</a> · <a href="/find-a-part.html">Find a part by specification</a> · <a href="/parts/">All transformer parts</a> · <a href="/accessories.html">Accessories directory</a></p>';
+    '<h2>Related</h2>\n<p><a href="' + knowledgeHref + '">Knowledge: how it works</a> · <a href="' + compHref + '">Component category</a> · <a href="/find-a-part.html">Find a part by specification</a> · <a href="/parts/">All transformer parts</a> · <a href="/accessories.html">Accessories directory</a></p>' +
+    (list.length > 6 ? FILTER_JS : '');
 
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#page', url: url, name: part.plural + ' suppliers',
@@ -444,7 +493,8 @@ function indexPage(built) {
     '<p class="ph-lead">Pick a part to see who supplies it, what to put in your request, and a free quote request that goes to TransformerPath for review.</p>\n' +
     '<ul class="ph-stats"><li><b>' + built.length + '</b><span>part types</span></li><li><b>' + total + '</b><span>supplier listings</span></li><li><b>Free</b><span>quote request</span></li></ul>\n' +
     '<div class="ph-cta"><a class="btn btn-amber" href="/rfq.html" data-track="rfq_parts_index">Request a quote</a><a class="btn btn-outline btn-sm" href="/find-a-part.html">Find a part by specification</a></div></section>\n' +
-    '<div class="ph-grid">' + cards + '</div>\n' +
+    commonHtml(built) +
+    '<h2>All part types</h2>\n<div class="ph-grid">' + cards + '</div>\n' +
     '<h2>Larger components and materials</h2>\n<p>' +
     ['bushings', 'oltc', 'radiators', 'protection-monitoring'].map(function (s) {
       const label = { bushings: 'Bushings', oltc: 'Tap changers', radiators: 'Radiators', 'protection-monitoring': 'Protection and monitoring' }[s];
@@ -452,7 +502,7 @@ function indexPage(built) {
     }).join(' · ') +
     ' · <a href="/materials/transformerboard/">Transformerboard</a> · <a href="/materials/crgo/">CRGO core steel</a> · <a href="/materials/ctc/">CTC conductors</a> · <a href="/materials/fluids/">Insulating fluids</a> · <a href="/components/high-voltage-insulators.html">High-voltage insulators</a></p>\n' +
     '<p class="ph-note">Looking for a specific model? <a href="/find-a-part.html">Find a part by specification</a> or browse the <a href="/accessories.html">accessories directory</a>.</p>\n' +
-    HARD_TO_FIND_HTML;
+    HARD_TO_FIND_HTML + '\n' + BEFORE_ORDER_HTML;
   const jsonLd = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#page', url: url,
     name: 'Transformer parts and accessories suppliers', description: description, isPartOf: { '@id': ORIGIN + '/#website' },
     mainEntity: { '@type': 'ItemList', numberOfItems: built.length, itemListElement: built.map(function (b, i) {
@@ -463,22 +513,26 @@ function indexPage(built) {
   return page({ title: 'Transformer parts and accessories suppliers | TransformerPath', description: description, canonical: url, jsonLd: jsonLd, body: body });
 }
 
-const built = [];
-PARTS.forEach(function (part) {
-  if (!fs.existsSync(path.join('knowledge', part.knowledge + '.html'))) throw new Error('missing knowledge page ' + part.knowledge);
-  const list = suppliersFor(part);
-  if (list.length < 3) { console.log('parts: skipped ' + part.slug + ' (' + list.length + ' suppliers)'); return; }
-  fs.mkdirSync(path.join('parts', part.slug), { recursive: true });
-  fs.writeFileSync(path.join('parts', part.slug, 'index.html'), partPage(part, list));
-  built.push({ part: part, list: list });
-});
-fs.mkdirSync('parts', { recursive: true });
-fs.writeFileSync(path.join('parts', 'index.html'), indexPage(built));
-fs.writeFileSync(path.join('data', 'part-hubs.json'), JSON.stringify({
-  note: 'Generated by build-part-hubs.js. Part type pages under /parts/.',
-  updated: built.reduce(function (d, b) { const u = latestChecked(b.list); return u > d ? u : d; }, ''),
-  parts: built.map(function (b) { return { slug: b.part.slug, name: b.part.plural, knowledge: b.part.knowledge, suppliers: b.list.length, updated: latestChecked(b.list) }; })
-}, null, 2) + '\n');
-console.log('part hubs: ' + built.length + ' pages, ' + built.reduce(function (n, b) { return n + b.list.length; }, 0) + ' supplier rows');
+function main() {
+  const built = [];
+  PARTS.forEach(function (part) {
+    if (!fs.existsSync(path.join('knowledge', part.knowledge + '.html'))) throw new Error('missing knowledge page ' + part.knowledge);
+    const list = suppliersFor(part);
+    if (list.length < 3) { console.log('parts: skipped ' + part.slug + ' (' + list.length + ' suppliers)'); return; }
+    fs.mkdirSync(path.join('parts', part.slug), { recursive: true });
+    fs.writeFileSync(path.join('parts', part.slug, 'index.html'), partPage(part, list));
+    built.push({ part: part, list: list });
+  });
+  fs.mkdirSync('parts', { recursive: true });
+  fs.writeFileSync(path.join('parts', 'index.html'), indexPage(built));
+  fs.writeFileSync(path.join('data', 'part-hubs.json'), JSON.stringify({
+    note: 'Generated by build-part-hubs.js. Part type pages under /parts/.',
+    updated: built.reduce(function (d, b) { const u = latestChecked(b.list); return u > d ? u : d; }, ''),
+    parts: built.map(function (b) { return { slug: b.part.slug, name: b.part.plural, knowledge: b.part.knowledge, suppliers: b.list.length, updated: latestChecked(b.list) }; })
+  }, null, 2) + '\n');
+  console.log('part hubs: ' + built.length + ' pages, ' + built.reduce(function (n, b) { return n + b.list.length; }, 0) + ' supplier rows');
+}
+
+if (require.main === module) main();
 
 module.exports = { PARTS: PARTS };

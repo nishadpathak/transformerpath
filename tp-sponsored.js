@@ -5,12 +5,13 @@
  * sponsor links use rel="sponsored nofollow".
  */
 (function (root) {
-  var ALLOWED = /(?:^|\/)(?:guides\/|calculator\.html|intel\.html|intel\/)/i;
+  var ALLOWED = /(?:^|\/)(?:guides\/|calculator\.html|intel\.html|subscribe\.html|intel\/)/i;
 
   function allowedPath(pathname) {
     var path = String(pathname || '');
     if (path === '/calculator.html' || path === 'calculator.html') return true;
     if (path === '/intel.html' || path === 'intel.html') return true;
+    if (path === '/subscribe.html' || path === 'subscribe.html' || path === '/subscribe' || path === 'subscribe') return true;
     if (path.indexOf('/guides/') === 0 || path.indexOf('guides/') === 0) return true;
     if (path.indexOf('/intel/') === 0 || path.indexOf('intel/') === 0) return true;
     return ALLOWED.test(path);

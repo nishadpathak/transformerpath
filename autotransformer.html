@@ -266,48 +266,52 @@ RET_X.forEach(x=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,H,22
 [1,-1].forEach(s=>{const yk=new THREE.Mesh(new THREE.BoxGeometry(116,9,9),M.core);yk.position.set(0,Y0+H/2+s*H/2,0);coreGrp.add(yk);});
 root.add(coreGrp);reg(coreGrp,'core','5-limb core','The magnetic circuit shared by all the windings. Two return limbs keep the yoke low and give zero-sequence flux a path for the YNa connection.');
 
-/* windings per limb: tertiary (inner) → common (lower) → series (upper) */
-const COMMON_Y0=Y0+6, COMMON_H=40, SERIES_H=26, GAP=3;
+/* windings per limb: tertiary (inner) → common → series (outer) */
+/* concentric coils, cut away toward the camera: tertiary (inner), common, series (outer) */
+const WY0=Y0+10, WH=58, WY1=WY0+WH;
+const R_COM=9.4, R_SER=12.4;
 const wTert=new THREE.Group(),wCommon=new THREE.Group(),wSeries=new THREE.Group(),juncGrp=new THREE.Group();
 LIMB_X.forEach(x=>{
-  const ter=new THREE.Mesh(new THREE.CylinderGeometry(7,7,COMMON_H+SERIES_H,36,1,true),M.tert);ter.position.set(x,COMMON_Y0+(COMMON_H+SERIES_H)/2,0);wTert.add(ter);
-  const com=new THREE.Mesh(new THREE.CylinderGeometry(10,10,COMMON_H,40,1,true),M.common);com.position.set(x,COMMON_Y0+COMMON_H/2,0);wCommon.add(com);
-  const serY=COMMON_Y0+COMMON_H+GAP;
-  const ser=new THREE.Mesh(new THREE.CylinderGeometry(10,10,SERIES_H,40,1,true),M.series);ser.position.set(x,serY+SERIES_H/2,0);wSeries.add(ser);
-  // junction ring (auto point = IV terminal tap) between common top and series bottom
-  const j=new THREE.Mesh(new THREE.TorusGeometry(10.6,1.1,10,40),M.junc);j.rotation.x=Math.PI/2;j.position.set(x,COMMON_Y0+COMMON_H+GAP/2,0);juncGrp.add(j);
+  const coil=(r,mat,open,grp)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,WH,48,1,true,.75+open/2,Math.PI*2-open),mat);c.position.set(x,WY0+WH/2,0);grp.add(c);};
+  coil(7,M.tert,0,wTert);coil(R_COM,M.common,1.1,wCommon);coil(R_SER,M.series,2.1,wSeries);
+  // IV junction: both series ends tie back to the top of the common winding
+  [[WY1+1,(R_COM+R_SER)/2,(R_SER-R_COM)/2+.3],[WY0-1,R_SER,.6]].forEach(([y,r,tube])=>{const j=new THREE.Mesh(new THREE.TorusGeometry(r,tube>1?1.1:tube,10,48),M.junc);j.rotation.x=Math.PI/2;j.position.set(x,y,0);juncGrp.add(j);});
+  const link=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,WH+2,10),M.junc);link.position.set(x,WY0+WH/2,-R_SER-.6);juncGrp.add(link);
 });
 root.add(wTert,wCommon,wSeries,juncGrp);
 reg(wCommon,'common','Common winding','Carried by <b>both</b> circuits. It sits between the neutral and the junction (IV) tap; the current in it is the <b>difference</b> I<sub>IV</sub> − I<sub>HV</sub>, which is why an autotransformer uses less copper than a two-winding unit.');
-reg(wSeries,'series','Series winding','In series above the common. HV = series + common in series, so the HV terminal is the top of the series winding; the IV terminal is the junction below it.');
+reg(wSeries,'series','Series winding','The outer coil, concentric with the common winding, and electrically in series with it. Drawn here as a centre-entry winding: the HV line enters at mid-height and both ends return to the IV junction. Real designs also use other lead arrangements.');
 reg(wTert,'tert','Delta tertiary','A buried delta close to the core. It carries third-harmonic magnetising current and stabilises the neutral — an autotransformer with an earthed star pair needs that path. It is normally unloaded. A station may load it for auxiliary or reactive duty; it is not the main LV winding.');
 reg(juncGrp,'junc','Auto junction (IV tap)','The electrical join between common and series windings — the <b>220 kV (IV) terminal</b> is tapped here. This shared point is what removes the galvanic isolation of a two-winding transformer.');
 
 /* terminals / leads */
-const HV_Y=COMMON_Y0+COMMON_H+GAP+SERIES_H+6;
+const HV_Y=WY1+12, HV_A=-.8, HV_R=R_SER+1.6, HV_DX=HV_R*Math.sin(HV_A), HV_DZ=HV_R*Math.cos(HV_A);
 const termGrp=new THREE.Group();
 const leads=[]; // for flow animation: {mesh}
 LIMB_X.forEach(x=>{
-  // HV lead up from series top
-  const hv=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,14,12),M.hv);hv.position.set(x,HV_Y,0);termGrp.add(hv);
-  const hvb=new THREE.Mesh(new THREE.SphereGeometry(2,12,10),M.hv);hvb.position.set(x,HV_Y+8,0);termGrp.add(hvb);
-  // IV lead from junction out to the side
-  const iv=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,16,12),M.lead);iv.rotation.z=Math.PI/2;iv.position.set(x,COMMON_Y0+COMMON_H+GAP/2,16);termGrp.add(iv);
+  // HV line enters the series winding at mid-height and rises to its terminal
+  const y0=WY0+WH/2, hv=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,HV_Y+8-y0,12),M.hv);hv.position.set(x+HV_DX,(y0+HV_Y+8)/2,HV_DZ);termGrp.add(hv);
+  const hvb=new THREE.Mesh(new THREE.SphereGeometry(2,12,10),M.hv);hvb.position.set(x+HV_DX,HV_Y+8,HV_DZ);termGrp.add(hvb);
+  // IV lead from the junction out to the front
+  const iv=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,10,12),M.lead);iv.rotation.x=Math.PI/2;iv.position.set(x,WY1+1,R_COM+6.5);termGrp.add(iv);
 });
 root.add(termGrp);
-reg(termGrp,'term','HV &amp; IV terminals','Orange = <b>400 kV HV</b> leads from the series-winding tops; grey = <b>220 kV IV</b> leads tapped from the junctions. Their star points share the neutral.');
+reg(termGrp,'term','HV &amp; IV terminals','Orange = <b>400 kV HV</b> leads from the mid-height of each series winding; grey = <b>220 kV IV</b> leads tapped from the junctions. Their star points share the neutral.');
 
 /* neutral bus joining all common bottoms */
-const neu=new THREE.Mesh(new THREE.BoxGeometry(88,1.6,1.6),M.neu);neu.position.set(0,COMMON_Y0-2,0);
+const neu=new THREE.Group();
+const nbar=new THREE.Mesh(new THREE.BoxGeometry(64,1.4,1.4),M.neu);nbar.position.set(0,WY0-4,13.5);neu.add(nbar);
+LIMB_X.forEach(x=>{const st=new THREE.Mesh(new THREE.BoxGeometry(1,1,13.5-R_COM),M.neu);st.position.set(x,WY0-4,(13.5+R_COM)/2);neu.add(st);
+  const up=new THREE.Mesh(new THREE.BoxGeometry(1,4,1),M.neu);up.position.set(x,WY0-2,R_COM);neu.add(up);});
 root.add(neu);reg(neu,'neu','Common neutral','The bottoms of the common windings join to one earthed neutral — brought out to a neutral bushing and solidly earthed.');
 
 /* current-path particles: HV(top) -> series -> junction -> common -> neutral, on centre limb */
 const flowGrp=new THREE.Group();root.add(flowGrp);
 const dots=[];for(let i=0;i<26;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.8,7,7),new THREE.MeshBasicMaterial({color:0xffe08a}));d.visible=false;flowGrp.add(d);dots.push({m:d,t:i/26});}
 const flowPath=new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0,HV_Y+6,0),new THREE.Vector3(0,COMMON_Y0+COMMON_H+GAP+SERIES_H/2,10),
-  new THREE.Vector3(0,COMMON_Y0+COMMON_H+GAP/2,11),new THREE.Vector3(0,COMMON_Y0+COMMON_H/2,10),
-  new THREE.Vector3(0,COMMON_Y0-2,0)]);
+  new THREE.Vector3(HV_DX,HV_Y+6,HV_DZ),new THREE.Vector3(HV_DX,WY0+WH/2,HV_DZ),
+  new THREE.Vector3(-R_SER*.9,WY1-4,R_SER*.5),new THREE.Vector3(0,WY1+2,11),
+  new THREE.Vector3(0,WY0+WH/2,R_COM+.6),new THREE.Vector3(0,WY0-4,13.5)]);
 
 /* ===== toggles ===== */
 const swatch={core:'#47556a',common:'#c97a3d',series:'#3da5f4',tert:'#1d7a4f',junc:'#ffd36a',term:'#f5a623',neu:'#8a9bb0'};
@@ -349,11 +353,11 @@ function selectPart(k){const p=PARTS[k];if(!p)return;info.innerHTML=`<b>${p.name
 const labels=[];
 function mkLabel(text,pos,key){const e=document.createElement('div');e.className='lbl';e.textContent=text;if(key)e.addEventListener('click',()=>selectPart(key));stage.appendChild(e);labels.push({el:e,pos});}
 mkLabel('HV 400 kV',new THREE.Vector3(0,HV_Y+10,0),'term');
-mkLabel('Series',new THREE.Vector3(10,COMMON_Y0+COMMON_H+GAP+SERIES_H/2,0),'series');
-mkLabel('IV 220 kV (junction)',new THREE.Vector3(0,COMMON_Y0+COMMON_H+GAP/2,17),'junc');
-mkLabel('Common',new THREE.Vector3(10,COMMON_Y0+COMMON_H/2,0),'common');
-mkLabel('Tertiary Δ',new THREE.Vector3(-26,COMMON_Y0+8,0),'tert');
-mkLabel('Neutral',new THREE.Vector3(-40,COMMON_Y0-2,0),'neu');
+mkLabel('Series',new THREE.Vector3(R_SER,WY0+WH-8,0),'series');
+mkLabel('IV 220 kV (junction)',new THREE.Vector3(0,WY1+2,17),'junc');
+mkLabel('Common',new THREE.Vector3(R_COM*.5,WY0+30,R_COM*.9),'common');
+mkLabel('Tertiary Δ',new THREE.Vector3(-26+5,WY0+8,5),'tert');
+mkLabel('Neutral',new THREE.Vector3(-30,WY0-4,14),'neu');
 let labelsOn=true;document.getElementById('bLabels').onclick=function(){labelsOn=!labelsOn;this.classList.toggle('on',labelsOn);};
 let rotating=false;document.getElementById('bRotate').onclick=function(){rotating=!rotating;this.classList.toggle('on',rotating);};
 document.getElementById('bReset').onclick=()=>{sph={r:190,th:.75,ph:1.02};target.set(0,Y0+H/2,0);applyCam();};

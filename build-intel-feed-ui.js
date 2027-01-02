@@ -288,7 +288,7 @@ function fromCurated(it, desk, regionKey, regionLabel, defaultCls) {
     lang: it.lang || ''
   };
   if (it.evidence_grade) post.evidenceGrade = it.evidence_grade;
-  if (it.evidence_note) post.evidenceNote = it.evidence_note;
+  if (it.evidence_note) post.evidenceNote = String(it.evidence_note).replace(/\s*No competitor-site text (was|is) copied\./gi, '');
   if (it.already_bought) post.alreadyBought = true;
   if (it.equipment_scope) post.equipment_scope = it.equipment_scope;
   if (it.transformer_scope_confirmed != null) post.transformer_scope_confirmed = it.transformer_scope_confirmed;
@@ -414,7 +414,11 @@ FACTORIES.forEach(function (f) {
   let dated = parseItemDate(f.status || f.backer || '');
   const _statusFuture = !!(dated.dateObj && dated.dateObj.getTime() > TODAY.getTime());
   const _statusMilestone = /commercial production|operations expected|mass-prod|COD|target(?:ed)?\s+(?:online|COD)|online\s+20\d{2}/i.test(f.status || '');
-  if (_statusFuture || _statusMilestone) {
+  /* A month or year in a factory status is a milestone, not a source day.
+   * Once that month arrives it is no longer "future", and a month label
+   * such as "Jan 2027" is not a NewsArticle date. Keep the byline undated. */
+  const _statusCoarse = dated.precision === 'month' || dated.precision === 'year';
+  if (_statusFuture || _statusMilestone || _statusCoarse) {
     dated = { iso: null, label: '', precision: 'unknown', dateObj: null };
   }
   const ageTier = classifyAgeTier(dated.dateObj);

@@ -80,6 +80,18 @@
     readyResolve({ configured: TP.configured, user: TP.user });
   }
 
+  // GA4 sign_up, once, for an account created in the last hour. Sends the
+  // sign-in method only, never the email or user id.
+  function reportSignUp(user) {
+    try {
+      var created = user && Date.parse(user.created_at);
+      if (!created || Date.now() - created > 3600000 || !window.TP_EVENT) return;
+      if (localStorage.getItem('tp-signup-reported') === user.created_at) return;
+      localStorage.setItem('tp-signup-reported', user.created_at);
+      var provider = user.app_metadata && user.app_metadata.provider;
+      window.TP_EVENT('sign_up', { method: provider === 'google' ? 'google' : 'email' });
+    } catch (e) { /* analytics must never break sign-in */ }
+  }
   function redirectTo() { return window.location.origin + '/workspace.html'; }
 
   /* ------------------------------------------------------------------ *
@@ -197,6 +209,7 @@
 
     supabase.auth.onAuthStateChange(function (_event, session) {
       setUser(session ? session.user : null);
+      reportSignUp(session && session.user);
     });
 
     /* saved items */

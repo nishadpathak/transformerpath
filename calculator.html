@@ -357,7 +357,7 @@
           <option value="iec">IEC 60076 (international)</option>
           <option value="ieee">IEEE / ANSI C57.12 (60 Hz)</option>
           <option value="doe">US DOE 10 CFR 431 / NEMA (60 Hz)</option>
-          <option value="gso">GSO / SASO — GCC, 50 °C ambient</option>
+          <option value="gso">GSO / SASO — GCC, 50 °C ambient (set 60 Hz for Saudi Arabia)</option>
           <option value="is">IS 2026 / IS 1180 (India)</option>
           <option value="en">EN 50588-1 / EU 548 Eco-design</option>
           <option value="gb">GB/T 1094 + GB 20052 (China)</option>
@@ -596,7 +596,7 @@
       </div>
 
       <div class="card">
-        <h2>15 · Short-circuit thermal withstand <span class="tag">adiabatic, copper conductor, IEC 60076-5</span></h2>
+        <h2>15 · Short-circuit thermal withstand <span class="tag">copper conductor, IEC 60076-5 formula</span></h2>
         <div class="calcrow" style="margin-bottom:10px">
           <div><label>Fault duration t (s)</label><input id="scDur" type="number" value="2" step="0.5" min="0.2" max="5" oninput="calc()"></div>
           <div><label>Winding temp. before fault θᵢ (°C)</label><input id="scTi" type="number" value="105" step="5" oninput="calc()"></div>
@@ -687,13 +687,13 @@
       <div class="card">
         <h2>19 · Acoustic Noise &amp; Sound Power Level <span class="tag">IEC 60076-10 / NEMA TR-1</span></h2>
         <div class="table-wrap"><table class="res" id="t_noise"></table></div>
-        <div class="note" style="margin-top:10px"><b>Method:</b> Core magnetostriction sound power $L_{WA} \approx 45 + 10\log_{10}(W_{\text{core}}) + 20\log_{10}(B_m/1.7) + \Delta L_{\text{fans}}$. Sound pressure $L_p$ is calculated over the measurement surface contour at 1 m/2 m distance per IEC 60076-10.</div>
+        <div class="note" style="margin-top:10px"><b>Method:</b> Core magnetostriction sound power L<sub>WA</sub> ≈ 45 + 10 log<sub>10</sub>(core mass, kg) + 20 log<sub>10</sub>(B<sub>m</sub>/1.7) + fan allowance. Sound pressure L<sub>p</sub> is calculated over the measurement surface contour at 1 m/2 m distance per IEC 60076-10.</div>
       </div>
 
       <div class="card">
         <h2>20 · Harmonic Loading, K-Factor &amp; Inverter Derating <span class="tag">IEEE C57.110 / IEC 61378-1</span></h2>
         <div class="table-wrap"><table class="res" id="t_harmonic"></table></div>
-        <div class="note" style="margin-top:10px"><b>Method:</b> Harmonic currents from solar inverters, wind converters and data center UPS rectifiers increase winding eddy-current losses ($P_{\text{EC}} \propto h^2$). Harmonic Loss Factor $F_{\text{HL}}$ evaluates maximum permissible continuous loading to prevent premature insulation thermal degradation.</div>
+        <div class="note" style="margin-top:10px"><b>Method:</b> Harmonic currents from solar inverters, wind converters and data center UPS rectifiers increase winding eddy-current losses (P<sub>EC</sub> ∝ h²). Harmonic Loss Factor F<sub>HL</sub> evaluates maximum permissible continuous loading to prevent premature insulation thermal degradation.</div>
       </div>
 
       <footer>
@@ -744,7 +744,7 @@ const STDS={
         ["Tolerance — impedance (2-wdg)","±7.5 %"],["Tolerance — impedance (3-wdg)","±10 %"],
         ["Loss reference temp (rise + 20 K)","85 °C oil / 135 °C dry"],
         ["Oil winding rise / hot-spot","65 K / 80 K"]]},
- gso:{name:"GSO / SASO (IEC-based)", freq:60, oilRef:75, dryRef:120, meanOil:40,
+ gso:{name:"GSO / SASO (IEC-based)", freq:50, oilRef:75, dryRef:120, meanOil:40,
    oilRise:"50 K top-oil / 55 K wdg (50 °C ambient)", dryRise:"90 K (50 °C ambient)",
    amb:"50 °C max (GCC)", tolShort:"+15 % each loss / +10 % total",
    tol:[["Tolerance — total losses","+10 %"],["Tolerance — each loss (NLL/LL)","+15 %"],
@@ -1150,13 +1150,11 @@ function calc(){
 
   sec("Short-circuit thermal withstand (adiabatic, copper)");
   {
-    const t=Math.max(0.2,+$("scDur").value||2), Ti=+$("scTi").value||105, LIMIT=250;
+    const t=Math.max(0.2,+$("scDur").value||2), Ti=+$("scTi").value||105, LIMIT=r.dry?350:250; // IEC 60076-5 Table 3, copper: oil (class A) 250, dry (class F) 350
     const JscLV=r.dlv*r.Isc, JscHV=r.dhv*r.Isc;              // fault current density = rated density x SC multiple (A/mm²)
-    // Correct adiabatic copper rise: Δθ = J²·ρ·t/(c·γ). Convert J (A/mm²) to A/m² (×1e6),
-    // ρ (Ω·m) = ρ(Ω·mm²/m)·1e-6, c=385 J/(kg·K), γ=DCU (8890 kg/m³)  => Δθ ≈ 0.0062·J²·t.
-    const CCU=385, rhoSC=0.0211*(235+r.refT)/310, kSC=(1e6*rhoSC)/(CCU*DCU);
-    const dTLV=kSC*JscLV*JscLV*t, dTHV=kSC*JscHV*JscHV*t;    // deg C (J in A/mm², t in s)
-    const TfLV=Ti+dTLV, TfHV=Ti+dTHV;
+    // IEC 60076-5:2006 4.1.5, copper: θ1 = θ0 + 2(θ0+235) / (106000/(J²t) − 1), J in A/mm², t in s.
+    const scTemp=J=>{const d=106000/(J*J*t)-1; return d>0?Ti+2*(Ti+235)/d:Infinity;};
+    const TfLV=scTemp(JscLV), TfHV=scTemp(JscHV);
     const CUMELT=1083; // copper melting point, deg C — the adiabatic formula is meaningless past this
     const okLV=TfLV<=LIMIT, okHV=TfHV<=LIMIT;
     const showT=Tf=>Tf>CUMELT?"> "+fmt(CUMELT,0)+" °C (melts before this — formula invalid this far past limit)":fmt(Tf,0)+" °C";
@@ -1167,7 +1165,7 @@ function calc(){
       row("Initial temperature θᵢ",fmt(Ti,0)+" °C")+
       row("Final temperature — LV",showT(TfLV),okLV?"hl":"warnrow")+
       row("Final temperature — HV",showT(TfHV),okHV?"hl":"warnrow")+
-      row("Limit (normal Kraft paper, copper)",fmt(LIMIT,0)+" °C")+
+      row("Limit, copper (IEC 60076-5 Table 3, "+(r.dry?"dry class F":"oil-immersed class A")+")",fmt(LIMIT,0)+" °C")+
       row("Verdict",(okLV&&okHV)?"✓ within limit at "+fmt(t,1)+" s":"⚠ EXCEEDS limit — needs faster protection clearing, lower rated current density, or thermally upgraded paper",(okLV&&okHV)?"hl":"warnrow");
   }
 
@@ -2507,7 +2505,7 @@ function calcExtendedModules(r) {
     <tr><td>No-load loss capitalisation (A = ${fmt(costA, 0)}/kW)</td><td>${fmt(capP0, 0)}</td></tr>
     <tr><td>Load loss capitalisation (B = ${fmt(costB, 0)}/kW)</td><td>${fmt(capPk, 0)}</td></tr>
     <tr class="hl"><td>Total Capitalised Losses</td><td>${fmt(totalCapLosses, 0)}</td></tr>
-    <tr class="hl" style="color:var(--amber)"><td>Total Owning Cost (TOC, ${tocYears}-year horizon)</td><td>${fmt(tocTotal, 0)}</td></tr>
+    <tr class="hl" style="color:var(--amber)"><td>Total Owning Cost (A and B as entered, ${tocYears}-year basis)</td><td>${fmt(tocTotal, 0)}</td></tr>
     <tr><td>Capitalised Losses / CAPEX Ratio</td><td>${fmt((totalCapLosses / (capex || 1)) * 100, 1)} %</td></tr>
   `;
   const elToc = $('t_toc');
@@ -2557,7 +2555,7 @@ function calcExtendedModules(r) {
   const effectiveTopRise = fluidData.topRise + Math.min(insBonusRise, 15);
   const effectiveWdgRise = fluidData.wdgRise + insBonusRise;
   const effectiveHotSpot = fluidData.hotSpot + insBonusRise;
-  const adjRadArea = (r.radArea || 50) * fluidData.radFactor;
+  const adjRadArea = r.dry ? null : (r.Srad || 0) * fluidData.radFactor;
 
   let fluidHtml = `
     <tr><td>Selected Dielectric Fluid</td><td>${fluidData.name} (${fluidData.std})</td></tr>
@@ -2565,7 +2563,7 @@ function calcExtendedModules(r) {
     <tr><td>Fire Safety Classification</td><td>${fluidData.kClass}</td></tr>
     <tr><td>Kinematic Viscosity @ 40 °C</td><td>${fluidData.visc}</td></tr>
     <tr><td>Viscosity Cooling Area Multiplier</td><td>× ${fmt(fluidData.radFactor, 2)}</td></tr>
-    <tr><td>Recommended Radiator Surface (adjusted)</td><td>${fmt(adjRadArea, 1)} m²</td></tr>
+    <tr><td>Radiator surface, adjusted for this fluid</td><td>${adjRadArea === null ? "not used for dry-type" : fmt(adjRadArea, 1) + " m²"}</td></tr>
     <tr><td>Insulation System</td><td>${insName}</td></tr>
     <tr class="hl"><td>Max Top-Liquid Rise (IEC 60076-14)</td><td>${effectiveTopRise} K</td></tr>
     <tr class="hl"><td>Max Winding Average Rise</td><td>${effectiveWdgRise} K</td></tr>
@@ -2577,7 +2575,7 @@ function calcExtendedModules(r) {
 
   // --- 19. Acoustic Noise & Sound Power ---
   const wCore_kg = r.Wfe || 2000;
-  const bm = r.bm || 1.70;
+  const bm = r.Bm || 1.70;
   const isOnaf = (r.cool || "").includes("AF");
   
   // Core sound power level Lwa = 45 + 10*log10(Wcore) + 20*log10(Bm/1.7)
@@ -2587,14 +2585,14 @@ function calcExtendedModules(r) {
 
   // Measurement surface area at 1m contour: S = 1.25 * Htank * 2*(Ltank + Wtank + 4)
   const lTank = (r.Wfr || 1.8) + 0.4;
-  const wTank = (r.Dfr || 0.8) + 0.4;
+  const wTank = (r.D4 || 0.8) + 0.4;
   const hTank = (r.Hfr || 2.0) + 0.5;
   const sm1 = 1.25 * hTank * 2 * (lTank + wTank + 4);
   const lp1m = lwa_total - 10 * Math.log10(Math.max(1, sm1));
   const lp2m = lp1m - 3.0; // 3 dB attenuation for 2m
 
   // NEMA TR-1 benchmark limit for rating
-  const kva = r.Sin || 1000;
+  const kva = r.S || 1000;
   let nemaLimit = 58;
   if (kva <= 500) nemaLimit = 56;
   else if (kva <= 1000) nemaLimit = 58;
@@ -2609,11 +2607,11 @@ function calcExtendedModules(r) {
   const margin = nemaLimit - lp1m;
 
   let noiseHtml = `
-    <tr><td>Core Sound Power Level ($L_{WA,\text{core}}$)</td><td>${fmt(lwa_core, 1)} dBA</td></tr>
+    <tr><td>Core Sound Power Level (L<sub>WA</sub> core)</td><td>${fmt(lwa_core, 1)} dBA</td></tr>
     ${isOnaf ? `<tr><td>Cooling Fan Noise Contribution</td><td>+${fmt(fanNoiseAdder, 1)} dBA</td></tr>` : ``}
-    <tr class="hl"><td>Total Sound Power ($L_{WA}$)</td><td>${fmt(lwa_total, 1)} dBA</td></tr>
-    <tr><td>Sound Pressure Level @ 1 m contour ($L_{pA, 1\text{m}}$)</td><td>${fmt(lp1m, 1)} dBA</td></tr>
-    <tr><td>Sound Pressure Level @ 2 m contour ($L_{pA, 2\text{m}}$)</td><td>${fmt(lp2m, 1)} dBA</td></tr>
+    <tr class="hl"><td>Total Sound Power (L<sub>WA</sub>)</td><td>${fmt(lwa_total, 1)} dBA</td></tr>
+    <tr><td>Sound Pressure Level @ 1 m contour (L<sub>pA</sub> 1 m)</td><td>${fmt(lp1m, 1)} dBA</td></tr>
+    <tr><td>Sound Pressure Level @ 2 m contour (L<sub>pA</sub> 2 m)</td><td>${fmt(lp2m, 1)} dBA</td></tr>
     <tr><td>NEMA TR-1 Maximum Allowable Limit</td><td>${nemaLimit} dBA</td></tr>
     <tr class="hl" style="color:${margin >= 0 ? '#10b981' : 'var(--bad)'}">
       <td>NEMA TR-1 Compliance Margin</td>
@@ -2656,17 +2654,17 @@ function calcExtendedModules(r) {
   const pec_pu = 0.12;
   const maxLoadRatio = Math.sqrt((1 + pec_pu) / (1 + fhl * pec_pu));
   const maxLoadPct = maxLoadRatio * 100;
-  const deratedCapacity_kVA = (r.Sin || 1000) * maxLoadRatio;
+  const deratedCapacity_kVA = (r.S || 1000) * maxLoadRatio;
 
   let harmHtml = `
     <tr><td>Application Profile</td><td>${profLabel}</td></tr>
-    <tr><td>Harmonic Loss Factor ($F_{\text{HL}}$, IEEE C57.110)</td><td>${fmt(fhl, 2)}</td></tr>
+    <tr><td>Harmonic Loss Factor (F<sub>HL</sub>, IEEE C57.110)</td><td>${fmt(fhl, 2)}</td></tr>
     <tr><td>Fundamental Eddy Loss (base)</td><td>${fmt(basePec_kW, 2)} kW</td></tr>
     <tr><td>Harmonic Eddy Loss under Spectrum</td><td>${fmt(harmPec_kW, 2)} kW (+${fmt(extraEddy_kW, 2)} kW)</td></tr>
     <tr><td>Total Load Loss under Harmonic Spectrum</td><td>${fmt(totalHarmPk_kW, 2)} kW</td></tr>
-    <tr class="hl"><td>Max Continuous Load Capability (without derating)</td><td>${fmt(maxLoadPct, 1)} %</td></tr>
+    <tr class="hl"><td>Highest continuous load on this spectrum</td><td>${fmt(maxLoadPct, 1)} %</td></tr>
     <tr><td>Derated Continuous Rating</td><td>${fmt(deratedCapacity_kVA, 0)} kVA</td></tr>
-    <tr class="hl" style="color:var(--amber)"><td>Recommended Standard K-Factor Rating</td><td>K-${kFactor}</td></tr>
+    <tr class="hl" style="color:var(--amber)"><td>Typical K-rating for this duty (illustrative, measure the spectrum)</td><td>K-${kFactor}</td></tr>
   `;
   const elHarm = $('t_harmonic');
   if (elHarm) elHarm.innerHTML = harmHtml;
