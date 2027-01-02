@@ -21,7 +21,7 @@ function exists(href) {
 assert.strictEqual(lib.HUBS.length, 10, 'ten directory hubs');
 assert.strictEqual(lib.STATS.manufacturers, 1209);
 assert.strictEqual(lib.STATS.manufacturingCountries, 108);
-assert.strictEqual(lib.RENTAL.companies.length, 21, 'rental register count');
+assert.strictEqual(lib.RENTAL.companies.length, 41, 'rental register count');
 assert.ok(lib.STATS.updated >= '2026-12-15', 'census date bound, not invented');
 // Census label/dateModified derive from site-stats.updated, never hard-coded
 // (a fixed "15 Dec 2026" label drifted behind the 19 Dec census).
@@ -89,7 +89,7 @@ assert.strictEqual(lib.stamp('<html></html>', 'index.html'), '<html></html>', 'n
 // blueprint spot checks
 const byFile = Object.fromEntries(lib.HUBS.map(h => [h.file, h]));
 assert.ok(byFile['manufacturers.html'].lead.includes('1209 companies across 108 manufacturing countries'));
-assert.ok(byFile['rental-emergency.html'].lead.includes('21 companies that rent transformers or mobile substations'));
+assert.ok(byFile['rental-emergency.html'].lead.includes('41 companies that rent transformers or mobile substations'));
 assert.ok(byFile['rental-emergency.html'].lead.includes('never assume a spare or rental unit fits a substation bay'));
 assert.ok(byFile['rental-emergency.html'].verify.includes('Electrical and bay compatibility'));
 assert.ok(byFile['rental-emergency.html'].verify.includes('earthing against the target bay'));
@@ -126,7 +126,7 @@ assert.ok(svc.extra[0][1].includes('DGA history'), 'service baselines');
 for (const href of ['/manufacturers.html', '/rental-emergency.html', '/components/bushings/', '/components/radiators/', '/data.html', '/rfq.html']) {
   assert.ok(svc.links.some(([h]) => h === href), 'services links ' + href);
 }
-assert.ok(svc.links.some(([, label]) => label.includes('21 companies')), 'rental count bound');
+assert.ok(svc.links.some(([, label]) => label.includes('41 companies')), 'rental count bound');
 for (const f of ['laboratories.html', 'services.html']) {
   const html = read(f);
   assert.ok(!html.includes('/directory/testing-labs/') && !html.includes('/directory/service-and-repair/'), f + ' no invented supplied URL');
