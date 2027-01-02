@@ -22,6 +22,18 @@
 
 # / and /index.html both returned 200 for the same document.
 [[redirects]]
+  from = "/manufacturers/minel-trafo-a-s/"
+  to = "/manufacturers/comel-belgrade/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/manufacturers/minel-trafo-a-s"
+  to = "/manufacturers/comel-belgrade/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/index.html"
   to = "/"
   status = 301
