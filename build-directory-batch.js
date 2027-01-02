@@ -61,6 +61,7 @@ function profile(section, row) {
     '<p>' + esc(metaDesc.visibleText(outreach.scrubPublic(row.description || ''))) + '</p>' +
     (section.dir === 'manufacturers' ? require('./lib/ep-shanghai-floor').standTagHtml(row.slug) : '') +
     require('./lib/stated-profile').extraFacts(row) +
+    (/^https:\/\//.test(row.reference_url || '') ? '<p><a href="' + esc(row.reference_url) + '" target="_blank" rel="noopener nofollow">' + esc(row.reference_label || 'Public record') + '</a></p>' : '') +
     (row.affiliate_url ? affiliateHtml(row) : '') +
     '<p>Location: ' + esc(loc) + (row.website && !row.affiliate_url ? ' · <a href="' + esc(row.website) + '"' + (section.dir === 'manufacturers' ? ' target="_blank" rel="noopener nofollow" data-track="official_website_click" data-track-manufacturer="' + esc(row.name) + '"' : '') + '>Official website</a>' : '') + '</p>' +
     (row.source ? '<p style="font-size:.85rem;color:var(--muted)">Source: ' + esc(row.source) + '.' + (/^\d{4}-\d{2}-\d{2}/.test(String(row.last_verified || '')) ? ' Checked ' + esc(row.last_verified) + '.' : '') + '</p>' : '') +
