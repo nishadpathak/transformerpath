@@ -19,7 +19,7 @@ function exists(href) {
 }
 
 assert.strictEqual(lib.HUBS.length, 10, 'ten directory hubs');
-assert.strictEqual(lib.STATS.manufacturers, 1136);
+assert.strictEqual(lib.STATS.manufacturers, 1133);
 assert.strictEqual(lib.STATS.manufacturingCountries, 102);
 assert.strictEqual(lib.RENTAL.companies.length, 21, 'rental register count');
 assert.ok(lib.STATS.updated >= '2026-12-15', 'census date bound, not invented');
@@ -88,7 +88,7 @@ assert.strictEqual(lib.stamp('<html></html>', 'index.html'), '<html></html>', 'n
 
 // blueprint spot checks
 const byFile = Object.fromEntries(lib.HUBS.map(h => [h.file, h]));
-assert.ok(byFile['manufacturers.html'].lead.includes('1136 companies across 102 manufacturing countries'));
+assert.ok(byFile['manufacturers.html'].lead.includes('1133 companies across 102 manufacturing countries'));
 assert.ok(byFile['rental-emergency.html'].lead.includes('21 companies that rent transformers or mobile substations'));
 assert.ok(byFile['rental-emergency.html'].lead.includes('never assume a spare or rental unit fits a substation bay'));
 assert.ok(byFile['rental-emergency.html'].verify.includes('Electrical and bay compatibility'));
