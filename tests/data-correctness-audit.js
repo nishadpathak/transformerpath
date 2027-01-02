@@ -42,12 +42,13 @@ check('an explicit closed reason beats the word tender', itemIsActive(labeled, T
 const makers = JSON.parse(fs.readFileSync('data/manufacturer-intel.json', 'utf8')).companies;
 const ireland = makers.find(function (c) { return c.slug === 'cg-power-systems-ireland-formerly-pauwels-ireland'; });
 check('Ireland profile is on file', !!ireland);
-check('Cavan does not carry the 146,000 MVA group figure', !ireland.reported_mva);
+check('Cavan does not carry the 146,000 MVA group figure', !ireland.reported_mva && !ireland.reported_annual_mva);
 check('Cavan does not carry the 400 kV group figure', !ireland.reported_voltage);
 check('the note says the figures are Bhopal and Malanpur', /Bhopal and Malanpur/.test(ireland.sources.capability_note) && /not a sourced rating for the Cavan plant/.test(ireland.sources.capability_note));
 
 const india = makers.find(function (c) { return c.slug === 'cg-power-and-industrial-solutions'; });
-check('the Indian CG record still has the annual-report capacity', india && /146,000/.test(String(india.reported_mva || '')));
+check('the Indian CG record still has the annual-report capacity', india && /146,000/.test(String(india.reported_annual_mva || '')));
+check('the Indian CG record does not store annual capacity as unit MVA', india && !/146,000/.test(String(india.reported_mva || '')));
 
 const feed = JSON.parse(fs.readFileSync('data/intel.json', 'utf8'));
 check('the North America copy of the AEP Ohio item is gone', !feed['North America']);
@@ -181,11 +182,12 @@ check('the only reviewed verified listing is Bey Trafo', verifiedListings.length
   && verifiedListings[0].verification_evidence);
 
 const brasil = makers.find(function (c) { return c.slug === 'hitachi-energy-brasil'; });
-check('Hitachi Energy Brasil does not carry the 500,000 MVA group figure', brasil && !brasil.reported_mva, brasil && brasil.reported_mva);
+check('Hitachi Energy Brasil does not carry the 500,000 MVA group figure', brasil && !brasil.reported_mva && !brasil.reported_annual_mva, brasil && (brasil.reported_mva || brasil.reported_annual_mva));
 check('Hitachi Energy Brasil does not carry the 1200 kV group figure', brasil && !brasil.reported_voltage, brasil && brasil.reported_voltage);
 check('Hitachi Energy Brasil says the group figures are not its rating', brasil && /not a sourced rating for this site/.test((brasil.sources && brasil.sources.capability_note) || ''));
 const hitachiHq = makers.find(function (c) { return c.name === 'Hitachi Energy (global HQ)'; });
-check('the Hitachi group record still has the 500,000 MVA filing', hitachiHq && /500,000/.test(String(hitachiHq.reported_mva || '')));
+check('the Hitachi group record still has the 500,000 MVA filing', hitachiHq && /500,000/.test(String(hitachiHq.reported_annual_mva || '')));
+check('the Hitachi group record stores 1,500 MVA as the unit rating', hitachiHq && /1,?500/.test(String(hitachiHq.reported_mva || '')), hitachiHq && hitachiHq.reported_mva);
 check('Hitachi Energy Brasil headquarters is not the Zurich group office', !brasil || !/Zurich|Switzerland/.test(String(brasil.headquarters || '')));
 
 const facilities = JSON.parse(fs.readFileSync('data/facilities.json', 'utf8'));
@@ -205,7 +207,7 @@ check('Brasil profile does not show 1200 kV as its rating', !/1200 kV/.test(bras
 
 ['ge-vernova-hvdc-transformers', 'ge-vernova-grid-solutions', 'ge-vernova-tandd-india'].forEach(function (slug) {
   const row = makers.find(function (c) { return c.slug === slug; });
-  check(slug + ' does not carry the 350,000 MVA group figure', row && !row.reported_mva, row && row.reported_mva);
+  check(slug + ' does not carry the 350,000 MVA group figure', row && !row.reported_mva && !row.reported_annual_mva, row && (row.reported_mva || row.reported_annual_mva));
   check(slug + ' does not carry the 550 kV group figure', row && !row.reported_voltage, row && row.reported_voltage);
   check(slug + ' says the group filing is not its rating', row && /not a sourced rating for this site/.test((row.sources && row.sources.capability_note) || ''));
   const page = fs.readFileSync('manufacturers/' + slug + '/index.html', 'utf8');
@@ -215,7 +217,8 @@ check('Brasil profile does not show 1200 kV as its rating', !/1200 kV/.test(bras
 const geGroup = fs.readFileSync('manufacturers/ge-vernova/index.html', 'utf8');
 check('the GE Vernova group profile still shows the 350,000 MVA filing', /350,000/.test(geGroup));
 const hico = makers.find(function (c) { return c.name === 'HICO America (Hyosung)'; });
-check('HICO America keeps its only published Greensburg filing', hico && /75,000/.test(String(hico.reported_mva || '')), hico && hico.reported_mva);
+check('HICO America keeps its only published Greensburg filing', hico && /75,000/.test(String(hico.reported_annual_mva || '')), hico && hico.reported_annual_mva);
+check('HICO America does not store the Greensburg annual filing as unit MVA', hico && !/75,000/.test(String(hico.reported_mva || '')), hico && hico.reported_mva);
 
 if (failed) {
   console.error('DATA CORRECTNESS AUDIT FAILED (' + failed + ')');

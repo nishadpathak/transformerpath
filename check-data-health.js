@@ -332,12 +332,15 @@ function checkAnnualMvaAsUnit() {
   const lines = [];
   let hard = 0;
 
+  const unitMva = require('./lib/unit-mva');
   const intel = (readJson('data/manufacturer-intel.json', {}).companies) || [];
   intel.forEach(function (c) {
-    const mva = c.reported_mva;
-    if (typeof mva === 'number' && mva > 2500) {
+    const n = unitMva.parseMvaNumber(c.reported_mva);
+    const annualNum = unitMva.parseMvaNumber(c.reported_annual_mva);
+    if (n == null) return;
+    if (unitMva.looksLikeAnnualCapacity(c.reported_mva) || (annualNum != null && annualNum === n) || (n > 2500 && !unitMva.isVerifiedUnitMva(n, String(c.reported_mva || '')))) {
       hard++;
-      fail('annual-mva', c.name + ' reported_mva=' + mva + ' looks like annual throughput used as unit rating');
+      fail('annual-mva', c.name + ' reported_mva=' + c.reported_mva + ' looks like annual throughput used as unit rating');
     }
   });
 
@@ -358,9 +361,13 @@ function checkAnnualMvaAsUnit() {
 
   const dir = (readJson('data/directory-index.json', {}).companies) || [];
   dir.forEach(function (c) {
-    if (typeof c.mva === 'number' && c.mva > 2500 && !c.annual_mva_capacity) {
+    if (c.kind && c.kind !== 'manufacturer') return;
+    const n = unitMva.directoryUnitMva(c);
+    const annualNum = unitMva.parseMvaNumber(c.annual_capacity && (c.annual_capacity.num != null ? c.annual_capacity.num : c.annual_capacity.value));
+    if (n == null) return;
+    if (unitMva.looksLikeAnnualCapacity(c.mva && c.mva.value) || (annualNum != null && annualNum === n) || n > 2500) {
       hard++;
-      fail('annual-mva', (c.name || c.canonical_id) + ' directory mva=' + c.mva + ' without annual_mva_capacity disambiguation');
+      fail('annual-mva', (c.name || c.canonical_id) + ' directory mva=' + n + ' looks like annual throughput used as unit rating');
     }
   });
 
