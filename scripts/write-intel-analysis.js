@@ -37,10 +37,10 @@ function table(t) {
   const src = t.headers.indexOf('Source');
   return '<h2>The numbers</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.92rem">' +
     '<caption style="text-align:left;padding-bottom:6px">' + esc(t.caption) + '</caption><thead><tr>' +
-    t.headers.map(function (h) { return '<th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)">' + esc(h) + '</th>'; }).join('') +
+    t.headers.map(function (h) { return '<th scope="col" style="text-align:left;padding:6px 5px;border-bottom:1px solid var(--border)">' + esc(h) + '</th>'; }).join('') +
     '</tr></thead><tbody>' + t.rows.map(function (r) {
       return '<tr>' + r.map(function (c, i) {
-        return '<td style="padding:6px 8px;border-bottom:1px solid var(--border)">' + (i === src ? ext(c, 'Listing') : esc(c)) + '</td>';
+        return '<td style="padding:6px 5px;border-bottom:1px solid var(--border)">' + (i === src ? ext(c, 'Listing') : esc(c)) + '</td>';
       }).join('') + '</tr>';
     }).join('') + '</tbody></table></div>';
 }
@@ -81,7 +81,7 @@ list.forEach(function (p) {
 
 const START = '<!-- intel-analysis:start -->';
 const END = '<!-- intel-analysis:end -->';
-const block = START + '<div class="intel-analysis" style="margin:14px 0;max-width:72ch">' +
+const block = START + '<div class="intel-analysis" style="margin:14px auto;max-width:72ch;text-align:left">' +
   '<h2 style="font-size:1.05rem;margin:0 0 8px">Our analysis</h2>' +
   list.slice(0, 3).map(function (p, i) {
     return '<div style="border-left:3px solid #f5a623;padding:2px 0 2px 12px;margin:0 0 10px">' +
