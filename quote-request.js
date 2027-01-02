@@ -80,6 +80,25 @@
     }).then(function (res) { return { ok: !!(res && res.ok) }; }, function () { return { ok: false }; });
   }
 
+  // Supabase emails nobody, so also send a Netlify "contact" submission,
+  // which alerts hello@transformerpath.com. The company is not emailed.
+  function alertOwner(row) {
+    var lines = ['QUOTE REQUEST for ' + (row.maker_name || row.maker_slug) + ' (' + row.maker_slug + ')'];
+    [['Company', 'company'], ['Country', 'country'], ['Product', 'product'], ['Voltage / MVA', 'voltage_mva'],
+      ['Quantity', 'quantity'], ['Timeline', 'timeline'], ['Message', 'message'], ['Page', 'page_path']].forEach(function (f) {
+      if (row[f[1]]) lines.push(f[0] + ': ' + row[f[1]]);
+    });
+    var body = new URLSearchParams({
+      'form-name': 'contact', name: row.name, email: row.email,
+      topic: 'Quote request', message: lines.join('\n')
+    });
+    return fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString()
+    }).then(function (res) { return !!(res && res.ok); }, function () { return false; });
+  }
+
   function mount(maker) {
     if (document.getElementById('tp-quote-open')) return;
     var style = document.createElement('style');
@@ -182,11 +201,13 @@
         page_path: location.pathname
       };
       showNote('Saving your request…');
-      loadConfig().then(function (cfg) {
+      var saved = loadConfig().then(function (cfg) {
         if (!cfg) return { ok: false };
         return insertLead(row, cfg);
-      }).then(function (res) {
-        if (!res || !res.ok) {
+      });
+      Promise.all([saved, alertOwner(row)]).then(function (done) {
+        // Either copy is enough: the request has reached TransformerPath.
+        if (!(done[0] && done[0].ok) && !done[1]) {
           form.removeAttribute('data-sending');
           if (submitBtn) submitBtn.disabled = false;
           showNote('We could not save this request. Email hello@transformerpath.com. Nothing was sent to the company.');
