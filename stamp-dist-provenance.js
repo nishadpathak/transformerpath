@@ -52,7 +52,14 @@ const comment =
 
 /* Parent brand line, once per page, inside the last real footer. */
 const BRAND_LINE = '<div class="tp-brandline" style="text-align:center;font-size:.85rem;padding:8px 16px">' +
-  '<a href="https://vnamspath.com" style="color:inherit;text-decoration:underline">A VNAMSPath brand</a></div>';
+  '<a href="https://vnamspath.com" style="color:inherit;text-decoration:underline">A VNAMSPath brand</a>' +
+  '<div style="margin-top:4px">Also in the family: ' + [
+    ['https://clinicaltrialgrowth.com', 'CTGrowth', 'Clinical research'],
+    ['https://languagepath.org', 'LanguagePath', 'Languages'],
+    ['https://machinerulepath.com', 'MachineRulePath', 'Machinery rules']
+  ].map(function (b) {
+    return '<a href="' + b[0] + '" style="color:inherit;text-decoration:underline">' + b[1] + '</a> (' + b[2] + ')';
+  }).join(' &middot; ') + '</div></div>';
 
 function addBrandLine(html) {
   if (html.indexOf('class="tp-brandline"') !== -1) return html;
